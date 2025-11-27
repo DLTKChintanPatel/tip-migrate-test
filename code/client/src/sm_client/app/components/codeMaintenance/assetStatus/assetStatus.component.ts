@@ -1,7 +1,8 @@
+// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -68,10 +69,10 @@ export class AssetStatus extends BaseComponentController implements OnInit, OnDe
 
     deleteSelectedRecord() {
         if(this.systemGeneratedAssetStatuses.includes(this.domain.currentSelectedRecord.gtStatusCode)){
-            let warningMessage = this.vari[0].SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE;
-            warningMessage = warningMessage.replace("%1%", this.vari[0].STATUS_CODE +" "+this.domain.currentSelectedRecord.gtStatusCode);
+            let warningMessage = this.getVariMessage('SYSTEM_GENERATED_CODE_UNABLE_TO_REMOVE_MESSAGE');
+            warningMessage = warningMessage.replace("%1%", this.getVariMessage('STATUS_CODE') + " " + this.domain.currentSelectedRecord.gtStatusCode);
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-        }else{
+        } else {
             this.deleteOrReactivateSelectedRecord(false);
         }
     }

@@ -1,5 +1,5 @@
 'use strict';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DocumentViewerQueryService } from './tcList.service';
@@ -83,8 +83,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     @ViewChild(AssetNumberFindFormComponent) set AssetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
     }
-    
-    constructor(public tcListService: DocumentViewerQueryService, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, protected router: Router) {
+
+    constructor ( public tcListService: DocumentViewerQueryService, public sfeDomain: ShopFloorExecutionDomain,
+        public traceableConfigurationService: TraceableConfigurationService, public domain: TraceableConfigurationDomain,
+        tipSharedService: TipSharedService, protected router: Router ) {
         super( "tcList", domain, traceableConfigurationService, tipSharedService, router )
         this.shelfLifeUpdateModalData = {};
     }
@@ -94,7 +96,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         super.onInit();
 
         this.domain.clear();
-       
+
        this.tcListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
        this.tcListConfigGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
        this.tcCompletionApprovalGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
@@ -105,8 +107,13 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            this.domain.accessType = stateParams.accessType;
        }
 
+       // Store stateToReturn for Done button (Test/Inspection, Receiving Inspection, IP Inspection)
+       if (stateParams && stateParams.stateToReturn) {
+           this.domain.stateToReturn = stateParams.stateToReturn;
+       }
+
        this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
-     
+
        this.needListRefresh = false;
 
        if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
@@ -125,14 +132,15 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            this.domain.tcCompletionApprovalGridData = [];
        }
 
-       this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
+
+       this.subscribeToEventQueueService(this.sfeDomain, "OPERATION_CHANGED", (event) => {
            self.getTcList();
        });
 
        this.traceableConfigList = [];
 
        if ( this.vari ) {
-           
+
        } else {
            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
                self.vari = self.angularDataService.returnLanguage();
@@ -142,7 +150,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        }
 
        if ( this.domain.isShopFloorTc ) {
-        this.domain.externalDomain = this.shopfloorexecutiondomain;
+        this.domain.externalDomain = this.sfeDomain;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.tab = 'TC';
         }
@@ -781,7 +789,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         if (selectedRows && selectedRows[0].toolNum) {
             this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
         }
-       
+
     }
 
     clearGridSelection() {
@@ -803,7 +811,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-                        this.shopfloorexecutiondomain.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then( result => {
+                        this.sfeDomain.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then( result => {
                             if (result.lessSerialValidationFailed) {
                                 return;
                             }
@@ -879,7 +887,22 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.domain.navigatingFromTcCompletionApprovalModal = true;
             hideModal('#tcCompletionApprovalModal');
             this.navigate([navigateToState], params);
-       
+
+       }
+
+       // Done button functionality for Test/Inspection, Receiving Inspection, IP Inspection
+       canClickDone() {
+           return this.domain.stateToReturn &&
+                  (this.domain.stateToReturn.includes("testinspect") ||
+                   this.domain.stateToReturn.includes("ipinspectresult") ||
+                   this.domain.stateToReturn.includes("traceableresult"));
+       }
+
+       onDoneClick() {
+           if (this.domain.stateToReturn) {
+               this.tipSharedService.uiRouter.stateService.go(this.domain.stateToReturn);
+               this.domain.stateToReturn = null;
+           }
        }
 
        checkRecordLockStatus(lockSn) {
@@ -893,7 +916,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             if (result && result) {
                 if ( !(result.isLocked && result.lockedBy != this.userData.loginId) && !(result.isLocked && result.lockedBy == this.userData.loginId)) {
                     this.refreshData();
-                } 
+                }
                 return result;
             }
 
@@ -907,4 +930,5 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         }
     }
 }
+
 

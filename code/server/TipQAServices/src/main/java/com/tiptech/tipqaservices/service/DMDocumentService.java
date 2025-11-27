@@ -716,7 +716,7 @@ public class DMDocumentService {
     
     public DocumentFamilyViewResponseDTO getDocumentFamilyViewAll(
             DocumentFamilyViewRequestDTO req) throws IllegalAccessException, InvocationTargetException {
-        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
         List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(),
                 req.getDmsn());
@@ -737,6 +737,11 @@ public class DMDocumentService {
                 //setting parent record for tree view with parentId of 0(top node)
                 DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
                 BeanUtils.copyProperties(parentTree, upperLevel);
+                // Get documentStoredAs from DM_RELEASED table
+                DmReleased dmReleased = dmDocumentDAO.getDmReleased(upperLevel.getBusinessUnit(), upperLevel.getDmsn(), upperLevel.getDocRev());
+                if (dmReleased != null) {
+                    parentTree.setDocumentStoredAs(dmReleased.getDocumentStoredAs());
+                }
                 parentTree.setKeyId(upperLevel.getDmDocumentHistPk());
                 parentTree.setParentId(0L);
                 tempTree.add(parentTree);
@@ -768,6 +773,7 @@ public class DMDocumentService {
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
                 if ( upperLevel != null ) {
                     BeanUtils.copyProperties( tempTree, upperLevel );
+                    tempTree.setDocumentStoredAs(lowerList1.getDocumentStoredAs());
                     tempTree.setParentId( req.getDmDocumentHistPk() );
                     DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
                     responseTemp = documentFamilyViewsAll( upperLevel, showAllDocs );
@@ -1469,6 +1475,12 @@ public class DMDocumentService {
                 saveDocument.setDocTitle(temp.getFilename());
             }
             PropertyHelper.copyProperties(req.getDmDocument(), saveDocument, PropertyHelper.getNullPropertyNames(req.getDmDocument()));
+            
+            // This ensures mass uploaded documents inherit template capability from their DM Type
+            if("T".equals(dmType.getUseAsFillInTemplate())){
+                saveDocument.setIsFillInTemplate("T");
+            }
+            
             saveDocument.setFilename(temp.getFilename());
             saveDocument.setDateModified(dateUtils.getCurrentUTCDate());
             saveDocument.setDateCreate(dateUtils.getCurrentUTCDate());
@@ -1904,15 +1916,20 @@ public class DMDocumentService {
                             dmDocument.getBusinessUnit());
                     for(DmChildDocsResponseDTO child : childDocs) {
                         if(child.getOwnedByParent().equals("T")){
-                            DmAppr childAppr = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
+                            List<DmAppr> childApprList = dmApprDAO.getDmAppr(child.getChildDmsn(), req.getPresp(),
                                     child.getChildDocRev(), businessUnits);
-                            if(!isNull(childAppr) && isNullorEmpty(childAppr.getApprovalStatus())) {
-                                childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                                childAppr.setApprovalStatus(req.getApprovalStatus());
-                                if(req.getApprovalStatus()!= null){
-                                    childAppr.setDatetimeAppr(currentDateTime);
+                            if(childApprList != null && !childApprList.isEmpty()) {
+                                // Find records with empty/null approval status and update them
+                                for(DmAppr childAppr : childApprList) {
+                                    if(isNullorEmpty(childAppr.getApprovalStatus())) {
+                                        childAppr.setApprovedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                                        childAppr.setApprovalStatus(req.getApprovalStatus());
+                                        if(req.getApprovalStatus()!= null){
+                                            childAppr.setDatetimeAppr(currentDateTime);
+                                        }
+                                        dmApprDAO.saveOrUpdate(childAppr);
+                                    }
                                 }
-                                dmApprDAO.saveOrUpdate(childAppr);
                             }
                         }
                     }
@@ -2072,14 +2089,15 @@ public class DMDocumentService {
                 
                 if ( "T".equals(dmType.getAutoReleaseDoc()) ) {
                     dmDocument.setDmStatus("REL");
+                    dmDocument.setDateReleased(dateUtils.getCurrentUTCDate());
                     DmAppr tempAppr = new DmAppr(0, dmDocument.getDmsn(), userInfo.getLoginId(), dmDocument.getDocRev(),
                             1L, userInfo.getLoginId(), dateUtils.getCurrentUTCDate(), "ACC",
                             dmDocument.getBusinessUnit());
                     dmApprDAO.saveOrUpdate(tempAppr); 
                     dmDocument.setWhoResp(userInfo.getLoginId());
-                    if(dmType.getFrequencyNumber() != null) {
-                        dmDocument.setDocReviewDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentUTCDate(),
-                                dmType.getFrequencyNumber(), dmDocument.getBusinessUnit()));
+                    if(shouldUpdateDocumentReviewDate(dmType, dmDocument)) {
+                        Date revDate = calculateDocumentReviewDate(dmType, dateUtils.getCurrentUTCDate());
+                        dmDocument.setDocReviewDate(revDate);
                     }
                     dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit(), dmDocument.getDocReviewDate()));
                     //updates current and saves current into hist
@@ -2112,14 +2130,16 @@ public class DMDocumentService {
                                 response.setLoginIdList(apprGrpResponse.getLoginIdList());
                                 return response;
                             }
+                        } else {
+                            dmDocument.setWhoResp(approvalList.get(0).getPresp());
                         }
                     }
                     boolean sendEmailAllowed = false;
                     Long numberOfAvailableRows = -1L * (long) approvalList.size();
                     for(DmAppr tempGrp : approvalList){
-                        DmAppr existAppr = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
+                        List<DmAppr> existApprList = dmApprDAO.getDmAppr(tempGrp.getDmsn(), tempGrp.getPresp(),
                                 tempGrp.getDocRev(), Arrays.asList(tempGrp.getBusinessUnit()));
-                        if(isNull(existAppr)){
+                        if(existApprList == null || existApprList.isEmpty()){
                             if(!numberOfAvailableRows.equals(0L)) {
                                 tempGrp.setAsmntOrder(numberOfAvailableRows);
                                 numberOfAvailableRows = numberOfAvailableRows + 1L;
@@ -2132,7 +2152,7 @@ public class DMDocumentService {
                            }
                            sendEmailAllowed = true;
                         }
-                          
+
                     }
                     List<DmAppr> approvalResponse = dmApprDAO.getDmAppr(dmDocument.getDmsn(), Arrays.asList(dmDocument.getBusinessUnit()));
                     if(!approvalList.get(0).getPresp().equals(approvalList.get(0).getPresp().toUpperCase())) {//Not approval group
@@ -2220,40 +2240,11 @@ public class DMDocumentService {
                         dmType.getReqReviewScheduled()) && !isNullorEmpty(
                         dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && dmDocument.getDocReviewDate() != null && (dmType.getAlwEditPeriodicReview() != null && "M".equals(
                         dmType.getAlwEditPeriodicReview()))) {
-                    //Use the use entered date (leave the date as is)
-                } else if (("T".equals(dmType.getReqReviewScheduled()) && !isNullorEmpty(
-                        dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && !"N".equals(
-                        dmType.getAlwEditPeriodicReview())) || ("T".equals(
-                        dmType.getReqReviewScheduled()) && !isNullorEmpty(
-                        dmType.getFrequencyType()) && dmType.getFrequencyNumber() != null && "N".equals(
-                        dmType.getAlwEditPeriodicReview()) && dmDocument.getDocReviewDate() == null)) {
+                    //Use the user entered date (leave the date as is)
+                } else if (shouldUpdateDocumentReviewDate(dmType, dmDocument)) {
                     //Use the system calculated date
-                    Date revDate = null;
-                    Short sres = dmType.getFrequencyNumber();
-                    int cnt = sres != null ? sres : 0;
-                    Date now = dateUtils.getCurrentUTCDate();
-                    Date tnow = DateUtils.truncate( now );
-                    switch ( dmType.getFrequencyType() ) {
-                        case "D":
-                            revDate = dateUtils.addDay( tnow, cnt );
-                            break;
-                        case "W":
-                            revDate = dateUtils.addDay( tnow, cnt * 7 );
-                            break;
-                        case "M":
-                            revDate = DateUtils.addOrSubtractMonths( tnow, cnt );
-                            break;
-                        case "Y":
-                            revDate = DateUtils.addOrSubtractMonths( tnow, cnt * 12 );
-                            break;
-                        default:
-                            revDate = tnow;
-                            break;
-                    }
-                    if ( revDate.before( now ) ) {
-                        revDate = now;
-                    }
-                    dmDocument.setDocReviewDate( revDate );
+                    Date revDate = calculateDocumentReviewDate(dmType, dateUtils.getCurrentUTCDate());
+                    dmDocument.setDocReviewDate(revDate);
                 }
                 String taskPlanValidation = validateTaskPlanCompleted(dmDocument, "WR");
                 if(!isNullorEmpty(taskPlanValidation)){
@@ -2409,6 +2400,50 @@ public class DMDocumentService {
 
         return response;
 
+    }
+
+    private boolean shouldUpdateDocumentReviewDate(DmType dmType, DmDocument dmDocument) {
+        boolean reviewScheduleConfigured = "T".equals(dmType.getReqReviewScheduled())
+                && !isNullorEmpty(dmType.getFrequencyType())
+                && !isNull(dmType.getFrequencyNumber());
+
+        if (!reviewScheduleConfigured) {
+            return false;
+        }
+
+        return !"N".equals(dmType.getAlwEditPeriodicReview())
+                || ("N".equals(dmType.getAlwEditPeriodicReview()) && isNull(dmDocument.getDocReviewDate()));
+    }
+
+    private Date calculateDocumentReviewDate(DmType dmType, Date baseDate) {
+        Date revDate = null;
+        Short sres = dmType.getFrequencyNumber();
+        int cnt = sres != null ? sres : 0;
+        Date tnow = DateUtils.truncate(baseDate);
+        
+        switch (dmType.getFrequencyType()) {
+            case "D":
+                revDate = dateUtils.addDay(tnow, cnt);
+                break;
+            case "W":
+                revDate = dateUtils.addDay(tnow, cnt * 7);
+                break;
+            case "M":
+                revDate = DateUtils.addOrSubtractMonths(tnow, cnt);
+                break;
+            case "Y":
+                revDate = DateUtils.addOrSubtractMonths(tnow, cnt * 12);
+                break;
+            default:
+                revDate = tnow;
+                break;
+        }
+
+        if (revDate.before(baseDate)) {
+            revDate = baseDate;
+        }
+        
+        return revDate;
     }
 
     private boolean isLinkedNcClosedWhileProcessingToREL(DmDocument document){
@@ -3130,17 +3165,20 @@ public class DMDocumentService {
     public DmRecordGetResponseDTO getDmRecord(DmRecordGetRequestDTO req) throws Exception {
         DmRecordGetResponseDTO response = new DmRecordGetResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        DmDocument dmRecord = new DmDocument();
-        GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
-        String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, req.getLoginId());
-        String projectNumberAccess = projectAccess.getProjectAccess(busUnit, req.getLoginId());
-        long sigNumOfPrjCh = busUnit.getSigNumOfPrjCh() != null ? busUnit.getSigNumOfPrjCh() : 0L;
-        String activateAcByProgCode = !isNull(busUnit.getgBusinessUnitExt()) ? busUnit.getgBusinessUnitExt().getActivateAcByProgCode() : "F";
-        dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), req.getRowBu(), req.getLoginId(), programCodeAccess, projectNumberAccess, activateAcByProgCode,
-                busUnit.getActivateProjAccs(), busUnit.getInclNullProjects(), sigNumOfPrjCh);
+        
+        // Retrieve document from its business unit
+        DmDocument dmRecord = dmDocumentDAO.getDmDocumentRecord(req.getDmsn(), Arrays.asList(req.getRowBu()));
+        
         if(isNull(dmRecord)) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-            response.setMessage("ACCESS_DENIED_DO_NOT_HAVE_PERMISSION_TO_VIEW_DOCUMENT");
+            response.setMessage("DOCUMENT_NOT_FOUND");
+            return response;
+        }
+        
+        // Validate access permissions
+        if(!validateDocumentAccess(req, dmRecord, businessUnits)) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+            response.setMessage("ACCESS_DENIED");
             return response;
         }
         getNcRecordForDm(dmRecord);
@@ -3208,6 +3246,53 @@ public class DMDocumentService {
         
 
         return response;
+    }
+    
+    /**
+     * Validates document access for cross-BU scenarios with program code access
+     * Business Rules:
+     * - MBU users: Full access if they have DM type access
+     * - CBU users: Only program code access allowed for cross-BU documents
+     */
+    private boolean validateDocumentAccess(DmRecordGetRequestDTO req, DmDocument dmRecord, List<String> businessUnits) {
+        boolean isCrossBU = !req.getBusinessUnit().equals(req.getRowBu());
+        
+        // For same-BU access (user in MBU where document was created)
+        if(!isCrossBU) {
+            Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(req.getBusinessUnit(), businessUnits, userInfo.getSecurityGroups());
+            List<String> dmTypesView = allowDenyMap.get("DMTypesView");
+            return dmTypesView != null && dmTypesView.contains(dmRecord.getDmTypeCode());
+        }
+        
+        // For cross-BU access (CBU user accessing MBU document)
+        // Check program code access in the document's business unit (where access is configured)
+        if(dmRecord.getProgramCode() != null) {
+            try {
+                // KEY FIX: Check program code access in DOCUMENT'S business unit, not user's BU
+                GBusinessUnit docBusUnit = businessUnitDAO.getGBusinessUnit(req.getRowBu());
+                String programCodeAccess = programAccess.getProgramCodeAccess(docBusUnit, req.getLoginId());
+                
+                if("A".equals(programCodeAccess)) {
+                    return hasSpecificProgramCodeAccess(req.getLoginId(), businessUnits, dmRecord.getProgramCode());
+                }
+            } catch (SQLException e) {
+                logger.error("Error getting program code access for cross-BU validation", e);
+            }
+        }
+        
+        return false; // Deny access for cross-BU scenarios without proper program code access
+    }
+    
+    /**
+     * Checks if user has specific program code access for the document's program code
+     */
+    private boolean hasSpecificProgramCodeAccess(String loginId, List<String> businessUnits, String documentProgramCode) {
+        try {
+            return programDAO.hasUserProgramCodeAccess(loginId, businessUnits, documentProgramCode);
+        } catch (Exception e) {
+            logger.error("Error checking specific program code access", e);
+            return false;
+        }
     }
 
     public BaseDTO voidDocument(DMVoidDocumentRequestDTO req) throws SQLException, Throwable {

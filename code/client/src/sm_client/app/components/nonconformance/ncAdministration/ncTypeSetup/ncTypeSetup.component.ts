@@ -1,5 +1,7 @@
+// LINT_TAG 703862EFD8F68D6DEA56848364A10F243326698FA60871CA1775FC86604C59C2
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -29,7 +31,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ],
   })
 export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     ncTypeSetupDomain: NcTypeSetupDomain;
@@ -51,6 +53,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.activate();
+        this.domain.onBusinessUnitUpdated(this.userData);
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.useHistory = false;
@@ -311,16 +314,13 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if ( this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 ) {
-                    let rowIndex = this.domain.ncTypeListGridData.indexOf( this.domain.ncType );
-                    if ( rowIndex > -1 ) {
-                        this.domain.ncTypeListGridData.splice( rowIndex, 1 );
-                    }
-					this.domain.ncTypeListGridData = [];
-                    this.navigate(['/app/nctypesetup/nctypelist'], {});
+                    this.domain.ncTypeGridDataSource.removeFromGrid({"typeCode": this.domain.ncType.typeCode, "businessUnit": this.domain.ncType.businessUnit});
+                    this.navigateWithReload('/app/nctypesetup/nctypelist', {});
                 }
             }
         });
     }
+
 
     prevRecord() {
         if (this.domain.ncTypeGridResults && this.domain.ncTypeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
@@ -391,12 +391,12 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
         if (memoText) {
             let htmlText = memoText;
-            // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
+            $log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
             wrapped.find( "meta" ).remove();
             wrapped.find( "title" ).remove();
             memoText = wrapped.html();
-            // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
         } else {
             return memoText;
@@ -441,7 +441,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         };
         this.ncTypeSetupService.getPopupCodeSetupData(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
+                $log.info('popupCodeSetupData: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -449,6 +449,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 }
             });
     }
+
 
     checkValidityBeforeSaving() {
         if (this.domain.ncType.activateGtFieldSection === 'T' && this.domain.ncType.appliesToGt === 'F') {

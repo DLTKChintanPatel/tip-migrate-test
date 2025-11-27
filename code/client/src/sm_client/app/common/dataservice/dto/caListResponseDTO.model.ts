@@ -5,4 +5,5 @@ import { CaPwadmin } from '../domain/caPwadmin.model';
 export interface CaListResponseDTO extends BaseDTO {
     caresponseDTO?: CAListResultDTO[];
     caPwadmin?: CaPwadmin;
+    totalCount?: number;
 }

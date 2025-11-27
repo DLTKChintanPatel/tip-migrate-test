@@ -27,7 +27,7 @@ export class MdRoutingCommonController extends  BaseComponentController  {
     }
 
     refreshInstructionRecord(): void {
-        let routeData = this.domain.selectedRouting;
+        let routeData = this.domain.routingData?.routeCode;
         if ( routeData ) {
             let params: RoutingDataRequestDTO = {
                 "businessUnit":      routeData.businessUnit,
@@ -38,7 +38,7 @@ export class MdRoutingCommonController extends  BaseComponentController  {
                 "planNumber":        routeData.planNumber,
                 "planRevision":      routeData.planRevision,
                 "rStatus":           this.domain.active ? "A" : "I",
-                "mrpRouteRev":       routeData.mrpRouteRev,
+                "routingRevision":       routeData.routingRevision,
                 "ignoreRouteRev":    true
             };
             this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
@@ -50,7 +50,6 @@ export class MdRoutingCommonController extends  BaseComponentController  {
                     } else {
                         if (data) {
                             this.domain.routingData = data;
-                            this.domain.routingList[this.domain.selectedRoutingIndex] = data.routeCode;
                             this.domain.dispatchEvent('RECORD_REFRESHED');
                         }
                     }

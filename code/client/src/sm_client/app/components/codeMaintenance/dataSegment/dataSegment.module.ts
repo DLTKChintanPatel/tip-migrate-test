@@ -4,14 +4,14 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // 
+// //
 import { RouterModule } from "@angular/router";
 import { DatasegmentqueryModule } from './dataSegmentQuery/dataSegmentQuery.module';
 import { DatasegmentlistModule } from './dataSegmentList/dataSegmentList.module';
 import { DataSegmentDetailModule } from './dataSegmentDetail/dataSegmentDetail.module';
 import { DataSegment } from './dataSegment.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// 
+//
 // MIGRATION: State import disabled
 import { FormsModule } from '@angular/forms';
 

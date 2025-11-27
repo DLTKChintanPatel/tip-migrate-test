@@ -6,6 +6,7 @@ import java.util.List;
 public class TextBoxAndAttachmentTypeDTO extends DataSegmentTypeCommonDTO{
     private String textBoxValue;
 	private String textBoxLabel;
+	private List<MemoTextForReportDTO> memoTextContent;
 	private List<String> fileNames;
 	private boolean showAttachmentsBool;
 
@@ -39,5 +40,13 @@ public class TextBoxAndAttachmentTypeDTO extends DataSegmentTypeCommonDTO{
 
     public void setShowAttachmentsBool(boolean showAttachmentsBool) {
         this.showAttachmentsBool = showAttachmentsBool;
+    }
+
+    public List<MemoTextForReportDTO> getMemoTextContent() {
+        return memoTextContent;
+    }
+
+    public void setMemoTextContent(List<MemoTextForReportDTO> memoTextContent) {
+        this.memoTextContent = memoTextContent;
     }
 }

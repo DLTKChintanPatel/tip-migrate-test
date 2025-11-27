@@ -97,7 +97,6 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     }
 
     queryData() {
-        console.log( 'queryData' );
         if (this.domain.queryData.supplier) {
             this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
         }
@@ -118,10 +117,9 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
         };
         this.assetinventoryQueryService.getAssetInventoryList( params )
             .subscribe( data => {
-                console.log( 'getAssetInventoryList: ', data );
                 let message = data.message;
                 if (message && data.messageType != "INFO") {
-                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    let warningMessage = this.getVariMessage(message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (message) {

@@ -201,11 +201,16 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     isAuditApproved(){
-        if(!isNullOrUndefined(this.domain.amRecord) && !isNullOrUndefined(this.domain.amRecord.auditApproved) && this.domain.amRecord.auditApproved === 'T') {
-            return true;
-          }else if(!isNullOrUndefined(this.domain.amRecord) && !isNullOrUndefined(this.domain.amRecord.auditApproved) && this.domain.amRecord.auditApproved === 'F'){
-            return false;
-          }
+        const selectedRow = this.domain.getSelectedListRow();
+        if (!selectedRow) {
+            return true; // No row selected, button should be disabled
+        }
+
+        if (!isNullOrUndefined(selectedRow.auditApproved) && selectedRow.auditApproved === 'T') {
+            return true; // Approved audit, button should be disabled
+        }
+
+        return false; // Row selected and not approved, button should be enabled
     }
     canCancelAudits() {
         return this.domain.recordChanged;
@@ -586,7 +591,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult') {
             return canView;
         }
-        if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly()) {
+        if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly() && this.domain.getSelectedListRow()) {
             if ((this.domain.getAmPwadmin().alwRvrsRvsCls == "T" && this.domain.getSelectedListRow().auditStatus == "C") 
                 || (this.domain.getAmPwadmin().alwRvrsRvsOther == "T" && this.domain.getSelectedListRow().auditStatus == "S")) {
                 canView = true;
@@ -596,6 +601,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     clickReverse() {
+        if (!this.domain.getSelectedListRow()) return;
         if (this.domain.getSelectedListRow().auditStatus == "S") {
             showModal('#AmRevFromS');
         } else {
@@ -648,12 +654,14 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     async emailReport() {
         const params = await this.prepParamsForReport();
-        this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params});
+        const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
+        this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params, listContainer: listContainer});
     }
 
     async downloadProcessReport() {
         const params = await this.prepParamsForReport();
-        this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params});
+        const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
+        this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params, listContainer: listContainer});
     }
 
     printRelAttachDisable() {
@@ -674,10 +682,11 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     async reportSelectChoice(choice: string) {
         const params = await this.prepParamsForReport();
+        const listContainer = (params.reportOption != "listOfAllAm") ? "amsnList" : null;
         if (choice == 'download') {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params});
+            this.tipDownloadFileComponent.downloadFileFromServer({method: 'POST', name: 'am/getReport', fields: params, listContainer: listContainer});
         } else if (choice == 'email') {
-            this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params});
+            this.tipEmailReportComponent.openEmailReport({emailClass: "AmReportRequestDTO", emailParams: params, listContainer: listContainer});
         }
     }
 
@@ -690,30 +699,27 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         return isValid;
     }
 
-     async prepParamsForReport() {
+    async prepParamsForReport() {
         let params: AmReportRequestDTO = {};
         params.amsn = this.domain.sequenceNumber;
         params.amNumber = "";
         params.amBusinessUnit = this.domain.businessUnit
-        params.reportBusinessUnit = ((this.domain.amRecord && this.domain.amRecord.businessUnit) ?  this.domain.amRecord.businessUnit : this.userData.businessUnit);
+        params.reportBusinessUnit = ((this.domain.amRecord && this.domain.amRecord.businessUnit) ? this.domain.amRecord.businessUnit : this.userData.businessUnit);
         params.amsnList = [];
         params.reportOption = this.processReport.reportOption;
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.headerImage = this.processReport.headerImage;
-        if (this.processReport.reportOption == "selectedAm") {
+        if(this.processReport.reportOption == "selectedAm") {
             let selectedRows = this.domain.gridStateInfo?.allSelectedRows;
             params.amsnList = selectedRows.map(item => item.rowData.amsn);  
-        }else if(this.processReport.reportOption == "selectedHeaderAm"){
-            const headerRow = this.domain.gridStateInfo?.selectedHeaderRow;
-            const matchedRow = this.domain.gridStateInfo.allSelectedRows?.find(row => row.rowIndex == headerRow?.rowIndex);
-            params.amsnList = matchedRow?.rowData.amsn;  
-        }else if (!this.processReport || !this.processReport.reportOption) {
+        } else if(this.processReport.reportOption == "selectedHeaderAm") {
+            params.amsnList = [this.domain.sequenceNumber];
+        } else if(!this.processReport || !this.processReport.reportOption) {
             params.amsn = this.domain.selectedListRow.amsn;
         } else {
-            if(this.domain.lastQuery){
+            if(this.domain.lastQuery) {
                 await this.loadListForAuditDownload(this.domain.lastQuery, undefined, true);
                 params.amsnList = this.domain.auditListForDownload.map(item => item.amsn);
-                    
             }
         }
         params.amsn = this.domain.selectedListRow.amsn;

@@ -159,8 +159,9 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.operationMethodList = [
             { "value": '', "name": this.vari[0].BLANK },
             { "value": 'I', "name": this.vari[0].OPERATION_METHOD_IN_PROCESS_INSPECTION },
-            { "value": 'S', "name": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION },
-            { "value": 'N', "name": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING }
+            { "value": 'N', "name": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING },
+            { "value": 'P', "name": this.vari[0].OPERATION_METHOD_PARENT_OPERATION },
+            { "value": 'S', "name": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION }            
         ]
         this.reqSfeWitnessList = [
             { "value": '', "name": '' },

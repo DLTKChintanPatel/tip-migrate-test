@@ -195,8 +195,8 @@ export class DmTaskCodeFindFormComponent implements OnInit {
     }
 
     dmTaskCodeGridClickOK(): void {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     dmTaskCodeGridClickCancel(): void {
@@ -220,7 +220,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
     }
 
     showFindForm(fromModule: string, multiSelect?: boolean): void {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         if (fromModule == 'DM') {
             this.fromDmModule = true;

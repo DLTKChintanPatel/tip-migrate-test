@@ -54,11 +54,15 @@ public class GCommCodeDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
-        List<GCommCode> commCodes = queryList(GCommCode.class, conditions, session);;
+        List<GCommCode> commCodes = queryList(GCommCode.class, conditions, session);
         return commCodes;
     }
-     
+
     public List<GCommCode> getCommodityCodeList(String commodityCode, String description, List<String> businessUnitList){
+        return getCommodityCodeList(commodityCode, description, businessUnitList, false);
+    }
+
+    public List<GCommCode> getCommodityCodeList(String commodityCode, String description, List<String> businessUnitList, boolean includeInactive){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         if(!isNullorEmpty(commodityCode)){
@@ -81,11 +85,13 @@ public class GCommCodeDAO extends BaseDAO {
         }
 
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        if (!includeInactive) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        }
         List<OrderCondition> orders = new ArrayList<>();
 		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "commRefNum"));
 
-        List<GCommCode> commCodes = queryList(GCommCode.class, conditions, orders, session);;   
+        List<GCommCode> commCodes = queryList(GCommCode.class, conditions, orders, session);
         return commCodes;
     }
 
@@ -503,10 +509,10 @@ public class GCommCodeDAO extends BaseDAO {
         if(!isNullorEmpty(req.getCommDesc())){
             if(req.getCommDesc().contains("_") || req.getCommDesc().contains("%"))
             {
-                predicates.add(builder.like(root.get("commDesc"), req.getCommDesc()));
+                predicates.add(builder.like(builder.lower(root.get("commDesc")), req.getCommDesc().toLowerCase()));
             }
             else{
-                predicates.add(builder.equal(root.get("commDesc"), req.getCommDesc()));
+                predicates.add(builder.equal(builder.lower(root.get("commDesc")), req.getCommDesc().toLowerCase()));
             }
         }
         if(req.getOpportunityCount() != null) {

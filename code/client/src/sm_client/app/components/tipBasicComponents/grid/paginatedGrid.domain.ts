@@ -36,7 +36,7 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 	}
 
 	shouldPerformOpenQueryOnGridLoad() {
-		return this.isGridUninitializedAfterRecordCreation && listNullOrEmpty(this.getAllSelectedListRows())
+		return this.isGridUninitializedAfterRecordCreation && listNullOrEmpty(this.getAllSelectedListRows());
 	}
 
 	setSelectedHeaderRowIndex(index: number): void {
@@ -86,6 +86,7 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
     }
 
 	getRowMetaDataByRowKey(key: any): TipPaginatedGridRowMetaData {
+		// Standard single key handling
 		const keyString = this.gridStateInfo.rowKeyProperty;
 
 		let rowData = this.gridStateInfo.allSelectedRows?.find(row => row.rowKey == key);
@@ -103,5 +104,13 @@ export class PaginatedGridDomain<RowType, EventType> extends EventQueueService<E
 		}
 
 		return rowData;
+	}
+
+
+	updateSelectedHeaderRowData(record: any) {
+		if(this.getListGridHeaderPageResults().length > this.gridStateInfo.selectedHeaderRowIndex) {
+			this.getListGridHeaderPageResults()[this.gridStateInfo.selectedHeaderRowIndex] = record;
+        	this.gridStateInfo.selectedHeaderRow.rowData = record;
+		}
 	}
 }

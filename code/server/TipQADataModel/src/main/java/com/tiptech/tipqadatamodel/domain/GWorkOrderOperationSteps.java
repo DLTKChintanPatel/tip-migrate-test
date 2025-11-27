@@ -16,7 +16,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     private String workOrder;
     private long stepSn;
     private long groupId;
-    private long routeRev;
+    private long auditTrailRevision;
     private String operationCode;
     private long stepOrder;
     private String altOperation;
@@ -88,7 +88,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
             this.groupId = ((BigDecimal) queryResponse[2]).longValueExact();
         }
         if (queryResponse[3] != null) {
-            this.routeRev = ((BigDecimal) queryResponse[3]).longValueExact();
+            this.auditTrailRevision = ((BigDecimal) queryResponse[3]).longValueExact();
         }
         this.operationCode = (String) queryResponse[4];
         if (queryResponse[5] != null) {
@@ -161,7 +161,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     }
 
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId,
-                                    long routeRev, String operationCode, long stepOrder, String altOperation,
+                                    long auditTrailRevision, String operationCode, long stepOrder, String altOperation,
                                     String businessUnit, String operationStatus, String launchExternalType,
                                     String RStatus, long hostItemid, long stepOrderSub, String fromHost,
                                     String reworkStep, long stepOrderMtsn, long stepOrderAttachmentGrp,
@@ -171,7 +171,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.workOrder = workOrder;
         this.stepSn = stepSn;
         this.groupId = groupId;
-        this.routeRev = routeRev;
+        this.auditTrailRevision = auditTrailRevision;
         this.operationCode = operationCode;
         this.stepOrder = stepOrder;
         this.altOperation = altOperation;
@@ -193,7 +193,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
     }
 
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId,
-                                    long routeRev, String operationCode, long stepOrder, String altOperation,
+                                    long auditTrailRevision, String operationCode, long stepOrder, String altOperation,
                                     BigDecimal operationHours, String businessUnit, String workCenter,
                                     String operationStatus, String deptCode, String reworkType, String processCode,
                                     String toolNum, String priorityOverrideType, String skillLevel,
@@ -209,7 +209,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.workOrder = workOrder;
         this.stepSn = stepSn;
         this.groupId = groupId;
-        this.routeRev = routeRev;
+        this.auditTrailRevision = auditTrailRevision;
         this.operationCode = operationCode;
         this.stepOrder = stepOrder;
         this.altOperation = altOperation;
@@ -280,12 +280,12 @@ public class GWorkOrderOperationSteps extends DomainBase {
         this.groupId = groupId;
     }
 
-    public long getRouteRev() {
-        return this.routeRev;
+    public long getAuditTrailRevision() {
+        return this.auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getOperationCode() {
@@ -651,7 +651,7 @@ public class GWorkOrderOperationSteps extends DomainBase {
                 ", workOrder='" + workOrder + '\'' +
                 ", stepSn=" + stepSn +
                 ", groupId=" + groupId +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +
                 ", operationCode='" + operationCode + '\'' +
                 ", stepOrder=" + stepOrder +
                 ", altOperation='" + altOperation + '\'' +

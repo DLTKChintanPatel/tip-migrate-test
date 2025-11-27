@@ -158,6 +158,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     methodElementArrayList: { value?: string; label?: string; }[];
     levelElementArrayList: { value?: string; label?: string; }[];
     aqlDisable: boolean;
+    classCodeOrMethodToggling: boolean;
    
     percentQtyDisable: boolean;
     isToolNumberDisable: boolean;
@@ -240,7 +241,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         });
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.updateDmWhereUsedList();
-        })
+        });
+        this.subscribeToEventQueueService(this.domain, "COPY_HEADER", () => {
+            this.setMemoAndAttachment()
+        });
         this.getAttachmentSettings();
     }
 
@@ -525,15 +529,16 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         }
     }
 
-    measurementReqToggle() {
+    measurementTypeChanged(): void {
         this.dataChanged();
         this.enableDisableMeasurmentReq();
+        this.defaultPreloadDataCaptureInfo();
+        this.domain.record.numberRowsPerPiece = null;
     }
 
-    enableDisableMeasurmentReq () {
+    enableDisableMeasurmentReq(): void {
         this.measurementReqDisable = this.domain.record.measurementType == 'A';
         this.domain.record.measurementReq = this.domain.record.measurementType == 'A' ? "F" : this.domain.record.measurementReq;
-        this.defaultPreloadDataCaptureInfo();
     }
 
     measurementRequiredToggle() {
@@ -595,7 +600,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if ( this.domain.record.planCode == "1916" ) {
             this.domain.record.inspectionLevel = null;  
         }
+        this.classCodeOrMethodToggling = true;
         this.classCodeChanged();
+        this.classCodeOrMethodToggling = false;
     }
 
     classCodeChanged () {
@@ -605,9 +612,11 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     }
 
     methodToggle() {
+        this.classCodeOrMethodToggling = true;
         this.domain.record.inspectionLevel = null;
         this.dataChanged();
         this.methodChanged();
+        this.classCodeOrMethodToggling = false;
     }
 
     methodChanged () {
@@ -644,10 +653,14 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 // if (!tarr.map(item => item.inspectionLevel).includes(this.domain.record.inspectionLevel)) {
                 switch (level) {
                     case 'Minor':
-                        this.domain.record.inspectionLevel = this.domain.ipSetup.initMinorSampLvl1916;
+                        if (this.classCodeOrMethodToggling) {
+                            this.domain.record.inspectionLevel = this.domain.ipSetup.initMinorSampLvl1916;
+                        }
                         break;
                     case 'Major':
-                        this.domain.record.inspectionLevel = this.domain.ipSetup.initMajorSampLvl1916;
+                        if (this.classCodeOrMethodToggling) {
+                            this.domain.record.inspectionLevel = this.domain.ipSetup.initMajorSampLvl1916;
+                        }
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
@@ -662,7 +675,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
+                tarr = this.levelList.filter( item => item.planCode == pcode || !this.isPlanCodeSpecial() );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }
@@ -1657,6 +1670,13 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if (this.externalScope) {
             this.externalScope.critRecordEdited = true;
         }
+    }
+
+    preloadQtyTypeChanged(): void {
+        if (this.domain.record.preloadQtyType != "S") {
+            this.domain.record.numberRowsPerPiece = null;
+        }
+        this.dataChanged();
     }
 
      updateDmWhereUsedList(): void {

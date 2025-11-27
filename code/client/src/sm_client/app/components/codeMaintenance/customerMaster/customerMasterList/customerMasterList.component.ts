@@ -9,11 +9,12 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/a
 import {CustomerMasterDomain} from "../customerMaster.domain";
 import {CustomerMasterListService} from "./customerMasterList.service";
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
-import {GCustomer} from "src/sm_client/app/common/dataservice/domain/gCustomer.model";
-import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GCustomer} from "../../../../common/dataservice/domain/gCustomer.model";
+import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import $log from "hlog";
+import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import { Router } from '@angular/router';
 
 @Component({
@@ -29,7 +30,6 @@ import { Router } from '@angular/router';
 export class CustomerMasterList extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerMasterListService: CustomerMasterListService;
     domain: CustomerMasterDomain;
-    gridInfo: CodeMaintenanceGridInfo<GCustomer> = {};
 
     gridContainer: string;
     gridGenericName: string;
@@ -39,6 +39,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     @ViewChild(GridComponent) dataGrid: GridComponent;
     clickTimer: any;
     lastRowCLickedId: number;
+    isSettingInitialSelection: boolean = false;
 
     constructor(customerMasterListService: CustomerMasterListService,
                 customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
@@ -91,15 +92,19 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
         gridConfig.columns = this.customerMasterListService.getListGridColumns(this.vari[0]);
+        gridConfig.keyExpr = 'gcustomerPk';
         gridConfig.editing = {
             "mode": 'row'
         };
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         gridConfig.paging = {
-            "pageSize": 15
+            "enabled": false
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
+            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -111,20 +116,49 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
                     changeRecordSelection: this.changeSelectedRow.bind(this),
                 });
             }
-            this.setRecord(this.domain.currentSelectedRecord);
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
+            // Ensure first record selection after all grid operations complete
+            setTimeout(() => {
+                if (this.domain.originalGridData.length > 0 && e.component.getVisibleRows().length > 0) {
+                    this.isSettingInitialSelection = true;
+                    const firstRecord = e.component.getVisibleRows()[0].data;
+                    this.domain.currentSelectedRecord = firstRecord;
+                    this.domain.currentRecordIndex = 0;
+                    // Clear any existing selection first, then select
+                    e.component.clearSelection();
+                    e.component.selectRows([firstRecord], false);
+                    // Call setRecord AFTER selection to avoid clearing it
+                    this.setRecord(firstRecord);
+                    this.isSettingInitialSelection = false;
+                }
+            }, 300);
         };
 
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
+
+        // Override state restoration to ensure first record selection
+        let originalStateStoring = gridConfig.stateStoring;
+        if (originalStateStoring) {
+            let originalOnLoad = originalStateStoring.customLoad;
+            originalStateStoring.customLoad = () => {
+                let state = originalOnLoad ? originalOnLoad() : {};
+                // Remove selection from stored state to prevent clearing our selection
+                if (state && state.selectedRowKeys) {
+                    delete state.selectedRowKeys;
+                }
+                return state;
+            };
+        }
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
+            $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex(customer => customer.gcustomerPk == e.selectedRowsData[0].gcustomerPk);
-                this.loadCustomerSiteData(false);
+                // Use setTimeout to avoid blocking UI during navigation
+                setTimeout(() => this.loadCustomerSiteData(false), 0);
             }
         };
 
@@ -133,22 +167,12 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
                 if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
-                    this.lastRowCLickedId = e.rowIndex;
-                    // console.log('double');
-                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        this.navToTab('generalTab');
-                    }
+                    // Double click - navigate to general tab
+                    this.navToTab('generalTab');
                 } else {
-                    this.clickTimer = setTimeout(() => {
-                        if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                            this.domain.currentSelectedRecord = e.data;
-                            this.domain.currentRecordIndex = this.domain.currentGridResults.findIndex(customer => customer.gcustomerPk == e.data.gcustomerPk);
-                        }
-                    }, 350);
+                    this.clickTimer = setTimeout(() => {}, 350);
                 }
                 this.lastRowCLickedId = e.rowIndex;
-                this.setRecord(this.domain.currentSelectedRecord);
-                this.changeSelectedRow();
             }
         };
 
@@ -157,7 +181,18 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
 
     changeSelectedRow() : void {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        if (this.domain.currentSelectedRecord && dataGrid) {
+            const keyExpr = dataGrid.option('keyExpr') as string;
+            const keyValue = this.domain.currentSelectedRecord[keyExpr];
+            dataGrid.selectRows([keyValue], false);
+
+            // Scroll to the selected record after selection
+            setTimeout(() => {
+                const selectedRowIndex = dataGrid.getRowIndexByKey(keyValue);
+                if (selectedRowIndex >= 0) {
+                    dataGrid.navigateToRow(keyValue);
+                }
+            }, 50);
+        }
     }
 }

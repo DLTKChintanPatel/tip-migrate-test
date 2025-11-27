@@ -6,18 +6,14 @@
             <h4>{{ vari[0].DATA_SEGMENTS}}</h4>
         </div>
         <div class="col-md-4 col-sm-4">
-            <button id='dataSegmentButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
-                <i class="glyphicon glyphicon-step-backward noMargin"></i>
-            </button>
-            <button id='dataSegmentButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
-                <i class="glyphicon glyphicon-backward noMargin"></i>
-            </button>
-            <button id='dataSegmentButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
-                <i class="glyphicon glyphicon-forward noMargin"></i>
-            </button>
-            <button id='dataSegmentButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
-                <i class="glyphicon glyphicon-step-forward noMargin"></i>
-            </button>
+        <tip-nav-bar #dsNavBar
+        *ngIf = "!hidden()"
+        [lang]= "vari[0]"
+        [currentGridState] = "domain.gridStateInfo"
+        [allowPrevious] = "allowPrev()"
+        [allowNext] = "allowNext()"
+        (onNavigation) = "navigateDsRecord($event)"
+    ></tip-nav-bar>
             <button id='dataSegmentButton5' class="btn" title="New" [disabled]="domain.createNewDisable || domain.viewOnly || (domain.currentSelectedDataSegment && domain.currentSelectedDataSegment.rstatus == 'I') || !domain.active" (click)="createNewSegment()">
                 <i class="glyphicon glyphicon-plus noMargin"></i>
             </button>

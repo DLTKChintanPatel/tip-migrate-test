@@ -153,6 +153,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 	instructionAttachSettings: TipAttachmentSettings;
 	auditTextAttachSettings: TipAttachmentSettings;
 	accountabilityValues: { label: string; value: string; }[];
+    classCodeOrMethodToggling: boolean;
 
 	riCommonCritHistGridHelper: GridHelper;
     @ViewChild('riCommonCritHistGrid') riCommonCritHistGrid: GridComponent;
@@ -398,12 +399,16 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         }
     }
 
+    measurementTypeChanged(): void {
+        this.dataChanged();
+        this.enableDisableMeasurmentReq();
+        this.defaultPreloadDataCaptureInfo();
+        this.domain.selectedListRow.numberRowsPerPiece = null;
+    }
+
     enableDisableMeasurmentReq(): void {
         this.measurementReqDisable = this.domain.selectedListRow.measurementType == 'A';
         this.domain.selectedListRow.measurementReq = this.domain.selectedListRow.measurementType == 'A' ? "F" : this.domain.selectedListRow.measurementReq;
-        this.defaultPreloadDataCaptureInfo();
-        this.setDfltMachineDataTestName();
-        this.dataChanged();
     }
 
     changeMeasurementReq(): void {
@@ -479,10 +484,12 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     classCodeChanged(): void {
         if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( this.domain.selectedListRow.classification && this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
+                this.classCodeOrMethodToggling = true;
                 this.getAqlSampleListByPlanCode();
                 this.enableDisableBasedOnPlanCode();
                 this.dependentListPopulateDefault();
                 this.oldClassification = this.domain.selectedListRow.classification;
+                this.classCodeOrMethodToggling = false;
             } else {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.showOkWarningMessage(this.warningMessage).then( ()=> {
@@ -513,9 +520,11 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         } else {
             this.oldMethod = this.domain.selectedListRow.planCode;
         }
+        this.classCodeOrMethodToggling = true;
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
+        this.classCodeOrMethodToggling = false;
         this.dataChanged();
     }
 
@@ -553,10 +562,14 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 if (!tarr.map(item => item.inspectionLevel).includes(this.domain.selectedListRow.inspectionLevel)) {
                     switch (level) {
                         case 'Minor':
-                            this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
+                            if (this.classCodeOrMethodToggling) {
+                                this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
+                            }
                             break;
                         case 'Major':
-                            this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
+                            if (this.classCodeOrMethodToggling) {
+                                this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
+                            }
                             break;
                         case 'Critical':
                             tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
@@ -630,12 +643,10 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     defaultPreloadDataCaptureInfo(): void {
-        if (!this.dataLoading) {
-            if ( this.domain.selectedListRow.measurementType == "A" ) {
-                this.domain.selectedListRow.preloadQtyType = "1";
-            } else if ( this.domain.selectedListRow.measurementType == "V" ) {
-                this.domain.selectedListRow.preloadQtyType = "M";
-            }
+        if ( this.domain.selectedListRow.measurementType == "A" ) {
+            this.domain.selectedListRow.preloadQtyType = "1";
+        } else if ( this.domain.selectedListRow.measurementType == "V" ) {
+            this.domain.selectedListRow.preloadQtyType = "M";
         }
     }
 
@@ -799,6 +810,13 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         if ( this.domain.selectedListRow && this.isDataModified && !this.isScreenReadOnly) {
             this.domain.requiredToolsList = this.domain.requiredToolsList;
         }
+    }
+
+    preloadQtyTypeChanged(): void {
+        if (this.domain.selectedListRow.preloadQtyType != "S") {
+            this.domain.selectedListRow.numberRowsPerPiece = null;
+        }
+        this.dataChanged();
     }
 
     setDfltMachineDataTestName(): void {
@@ -1646,18 +1664,25 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     getValidFloatingNumber(val: string): string {
         if (isNullOrEmpty(val)) {
             return val;
+        } else if (val.startsWith('.') && val.length > 1) {
+            return '0' + val;
         } else if (val == '.') {
             return '0' + val;
         } else {
-            while (val.length > 0) {
-                let tmp = parseFloat(val).toString();
-                if (tmp == val || (val[val.length - 1] == '.' && val.substr(0, val.length - 1) == tmp)) {
-                    return val;
-                } else {
-                    val = val.substr(0, val.length - 1);
+            let numericValue = parseFloat(val);
+            if (!isNaN(numericValue)) {
+                return val;
+            } else {
+                while (val.length > 0) {
+                    let tmp = parseFloat(val).toString();
+                    if (tmp == val || (val[val.length - 1] == '.' && val.substr(0, val.length - 1) == tmp)) {
+                        return val;
+                    } else {
+                        val = val.substr(0, val.length - 1);
+                    }
                 }
+                return val;
             }
-            return val;
         }
     }
 

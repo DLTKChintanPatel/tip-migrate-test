@@ -29,6 +29,8 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { Observable } from "rxjs";
 import { OperationCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeResponseDTO.model";
+import { TipQaUiElement } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -443,6 +445,205 @@ export class TestInspectCreateService {
 
     findWorkOrderList(qryParams: SfeFindWorkOrderListRequestDTO) {
         return this.angularDataService.findWorkOrderList(qryParams);
+    }
+
+    getUserPref(params: UserSettingsRequestDTO) {
+        return this.angularDataService.getUserPref(params).pipe(map(response => response.body));
+    }
+
+    getSnPwAdmin(params: any) {
+        return this.angularDataService.getSnPwAdmin(params).pipe(map(response => response.body));
+    }
+
+    checkConfigurationExists(params: any) {
+        // Check if traceable configuration exists for the given serial/part/workorder
+        // TODO: Implement backend API call when endpoint is ready
+        // return this.angularDataService.checkTcConfigExists(params).pipe(map(response => response.body));
+
+        // For now, return mock response - always return false to allow creation
+        return new Observable(observer => {
+            observer.next({ configExists: false });
+            observer.complete();
+        });
+    }
+
+    createTc(params: any) {
+        // Create traceable configuration via backend
+        // Use the real backend endpoint
+        return this.angularDataService.createTc(params).pipe(map(response => response.body));
+    }
+
+    getTccTop(self): TipQaUiElement[] {
+        let tccTopView: TipQaUiElement[] = [
+            {
+                "id": "tccOperationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "OPERATION_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "operationCode",
+                "ngClickEvent": self.openOperationFind.bind(self)
+            },
+            {
+                "id": "tccWorkOrder",
+                "elementType": "searchableinput",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "workOrder"
+            },
+            {
+                "id": "tccPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "partNumber"
+            },
+            {
+                "id": "tccPartRevision",
+                "elementType": "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "partRevision"
+            },
+            {
+                "id": "tccSerialNumber",
+                "elementType": "input",
+                "displayLabelID": "SERIAL_NUMBER",
+                "isVisible": false,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "serialNumber"
+            }
+        ];
+        return tccTopView;
+    }
+
+    getTccMiddle(self): TipQaUiElement[] {
+        let tccMiddleView: TipQaUiElement[] = [
+            {
+                "id": "tccQuantity",
+                "elementType": "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "quantity"
+            },
+            {
+                "id": "tccLotCode",
+                "elementType": "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "lotCode"
+            },
+            {
+                "id": "tccDateCode",
+                "elementType": "input",
+                "displayLabelID": "DATE_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "dateCode"
+            },
+            {
+                "id": "tccHeatCode",
+                "elementType": "input",
+                "displayLabelID": "HEAT_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "heatCode"
+            },
+            {
+                "id": "tccTraceCode",
+                "elementType": "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "traceCode"
+            },
+            {
+                "id": "tccReceiverNum",
+                "elementType": "input",
+                "displayLabelID": "RECEIVER_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "receiverNum"
+            }
+        ];
+        return tccMiddleView;
+    }
+
+    getTccBottom(self): TipQaUiElement[] {
+        let tccBottomView: TipQaUiElement[] = [
+            {
+                "id": "useTraceBom",
+                "elementType": "uicheckbox",
+                "displayLabelID": "USE_TRACE_BOM",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "useTraceBom"
+            },
+            {
+                "id": "usePickList",
+                "elementType": "uicheckbox",
+                "displayLabelID": "USE_WO_PICK_LIST",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "usePickList"
+            },
+            {
+                "id": "ulComments",
+                "elementType": "textarea",
+                "displayLabelID": "UPPER_LEVEL_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": self.tccData,
+                "bindValue": "ulComments"
+            }
+        ];
+        return tccBottomView;
     }
 
 }

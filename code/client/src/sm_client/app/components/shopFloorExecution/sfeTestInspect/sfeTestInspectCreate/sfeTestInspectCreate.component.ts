@@ -924,7 +924,17 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.isMultiple) {
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
-        this.createNC();
+
+        // Run validation before creating NC
+        this.clickSubmitSNBeforeValidation()
+            .then(() => {
+                // Validation passed, proceed with creating NC
+                this.createNC();
+            })
+            .catch(() => {
+                // Validation failed, do not proceed with NC creation
+                console.log('NC creation cancelled due to validation failure');
+            });
     }
     // End NC Create Functions
     //******************************************************************************************
@@ -1458,10 +1468,10 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     updateOperationStepRow(): void {
-        if (this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.routeRev) {
+        if (this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.workOrder && this.domain.currentOperationInfo.woOperationStepRecord.auditTrailRevision) {
             let params: WorkOrderOperationRequestDTO = {
                 "workOrder":     this.domain.currentOperationInfo.woOperationStepRecord.workOrder,
-                "routeRev":      this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
+                "auditTrailRevision": this.domain.currentOperationInfo.woOperationStepRecord.auditTrailRevision,
                 "businessUnit":  this.domain.currentOperationInfo.woOperationStepRecord.businessUnit,
                 "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint ? "T" : "F"
             };
@@ -1739,65 +1749,84 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         hideModal("#serialCompletionModal");
     }
 
-    clickSubmitSN(allowOpenNc: boolean = false) {
-        // check if any are retest, make sure all same
-        this.asnList = [];
-        this.unList = [];
-        for (let sn of this.domain.assignedSerialNumbers) {
-            let idx = this.gSerialUnassigned.findIndex( item => {
-                return item == sn;
-            });
-            if (idx > -1) {
-                this.unList.push(sn);
-            } else {
-                this.asnList.push(sn);
-            }
-        }
-        if (this.asnList.length) {
-            this.isRetest = true;
-        } else {
-            this.isRetest = false;
-        }
-        this.dataObject.serialNumberList = this.domain.assignedSerialNumbers;
-        // check nc
-        this.openNcSnList = [];
-        let params = {
-            "workOrder":     this.dataObject.gWorkOrders.workOrder,
-            "businessUnit":  this.dataObject.gWorkOrders.businessUnit,
-            "serialNumbers": this.dataObject.serialNumberList,
-        };
-        this.sfeTestInspectCreateService.getOpenNcSnList(params).subscribe(result => {
-            this.openNcSnList = result.openNcList;
-            if (this.openNcSnList && this.openNcSnList.length == 0) {
-                //if no openSn, just complete
-                if (!objectIsEmpty(this.dataObject.serialNumberList)) {
-                    this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
+    clickSubmitSN(allowOpenNc: boolean = false): Promise<any> {
+        return new Promise((resolve, reject) => {
+            // check if any are retest, make sure all same
+            this.asnList = [];
+            this.unList = [];
+            for (let sn of this.domain.assignedSerialNumbers) {
+                let idx = this.gSerialUnassigned.findIndex( item => {
+                    return item == sn;
+                });
+                if (idx > -1) {
+                    this.unList.push(sn);
+                } else {
+                    this.asnList.push(sn);
                 }
+            }
+            if (this.asnList.length) {
+                this.isRetest = true;
             } else {
-                //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
-                if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" && !allowOpenNc) {
-                    this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
-                    this.showYesNoWarningMessageForTestInspCret(this.warningMessage, () => this.clickSubmitSN(true));
-                }   // eslint-disable-line
-                //if warn is true allowOpen is false, show "not allowed" modal
-                else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
-                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
-                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
-                }  // eslint-disable-line
-                //if allowOpen is still false show "not allowed" modal
-                else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
-                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
-                    this.showOkWarningMessageForTestInspCret(this.warningMessage);
-                }  // eslint-disable-line
-                //if warn is false, and allow is true, just do it.
-                else if ((this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") || allowOpenNc) {
+                this.isRetest = false;
+            }
+            this.dataObject.serialNumberList = this.domain.assignedSerialNumbers;
+            // check nc
+            this.openNcSnList = [];
+            let params = {
+                "workOrder":     this.dataObject.gWorkOrders.workOrder,
+                "businessUnit":  this.dataObject.gWorkOrders.businessUnit,
+                "serialNumbers": this.dataObject.serialNumberList,
+            };
+            this.sfeTestInspectCreateService.getOpenNcSnList(params).subscribe(result => {
+                this.openNcSnList = result.openNcList;
+                if (this.openNcSnList && this.openNcSnList.length == 0) {
+                    //if no openSn, just complete
                     if (!objectIsEmpty(this.dataObject.serialNumberList)) {
                         this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
+                        resolve('checkforNotCompeteSnOperations called');
+                    } else {
+                        resolve('no serial numbers to process');
+                    }
+                } else {
+                    //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
+                    if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T" && !allowOpenNc) {
+                        this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
+                        this.showYesNoWarningMessageForTestInspCret(this.warningMessage,
+                            () => {
+                                // Yes clicked - resolve the original promise by recursively calling clickSubmitSN
+                                this.clickSubmitSN(true).then(resolve).catch(reject);
+                            },
+                            () => {
+                                // No clicked - reject the promise
+                                reject('User cancelled operation');
+                            }
+                        );
+                    }   // eslint-disable-line
+                    //if warn is true allowOpen is false, show "not allowed" modal
+                    else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "T" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
+                        this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
+                        this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                        reject('Operation not allowed with open NC');
+                    }  // eslint-disable-line
+                    //if allowOpen is still false show "not allowed" modal
+                    else if (this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "F") {
+                        this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
+                        this.showOkWarningMessageForTestInspCret(this.warningMessage);
+                        reject('Operation not allowed with open NC');
+                    }  // eslint-disable-line
+                    //if warn is false, and allow is true, just do it.
+                    else if ((this.domain.currentOperationInfo.operation.warnOfOpenNc == "F" && this.domain.currentOperationInfo.operation.allowProWOpennc == "T") || allowOpenNc) {
+                        if (!objectIsEmpty(this.dataObject.serialNumberList)) {
+                            this.checkforNotCompeteSnOperations(this.dataObject.serialNumberList);
+                            resolve('checkforNotCompeteSnOperations called');
+                        } else {
+                            resolve('no serial numbers to process');
+                        }
                     }
                 }
-            }
-            this.skipRetestValidation = false;
-            this.queryParamsChanged();
+                this.skipRetestValidation = false;
+                this.queryParamsChanged();
+            });
         });
     }
     
@@ -1805,9 +1834,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if ("T" == this.domain.currentOperationInfo.operation.preventIfPriorIncomplete) {
             let openParams: WorkOrderSnOperationsListRequestDTO = {
                 "workOrder":    this.domain.selectedWorkOrderData.workOrder,
-                "routeRev":     this.domain.selectedWorkOrderData.routeRev,
+                "auditTrailRevision": this.domain.selectedWorkOrderData.auditTrailRevision,
                 "businessUnit": this.userData.businessUnit,
-
                 "serialNumList": this.domain.assignedSerialNumbers,
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
@@ -2434,9 +2462,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         }
     }
 
-    clickSubmitSNBeforeValidation(): void {
-        this.checkSerialsForNcHoldStatusWorkflow().then(() => {
-            this.clickSubmitSN();
+    clickSubmitSNBeforeValidation(): Promise<any> {
+        return this.checkSerialsForNcHoldStatusWorkflow().then(() => {
+            return this.clickSubmitSN();
         });
     }
 

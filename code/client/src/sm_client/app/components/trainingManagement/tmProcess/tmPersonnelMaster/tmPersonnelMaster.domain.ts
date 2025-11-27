@@ -1,3 +1,4 @@
+// LINT_TAG 29D250A1D42B218201E777C06D95BB57DC7C714832767461DB2FC9A50D876296
 'use strict';
 import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -10,6 +11,7 @@ import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { PaginatedGridDomain } from '../../../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type TmPersonnelMasterDomainEventTypes = DOMAIN_EVENT_TYPES.RECORD_CHANGED |
                                                 DOMAIN_EVENT_TYPES.CREATE_RECORD |
@@ -27,7 +29,7 @@ export type RevisionInfo = {
 @Injectable({
     providedIn: 'root',
 })
-export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMasterDomainEventTypes, any> implements DomainInterface {
+export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO, TmPersonnelMasterDomainEventTypes>implements DomainInterface {
     businessUnit: string;
     originalGridData: (TmPersonnelDTO) [];
     currentGridResults: (TmPersonnelDTO) [];
@@ -52,7 +54,7 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
     qfQuery: QueryBuilderQueryType;
     revisionInfo: RevisionInfo = {};
     newBuRecord: boolean;
-    
+
     constructor () {
         super();
         this.buIndependent = true;
@@ -69,6 +71,7 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
     }
 
     clear () {
+        this.initGridStateInfo();
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
@@ -167,6 +170,7 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
 
     createRecord() {
         this.newRecord = true;
+        this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
@@ -191,5 +195,14 @@ export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMaster
         })
 
         return allowedTransition;
+    }
+
+    getKeyName(): string {
+        return "pisn";
+    }
+
+
+    initGridStateInfo() {
+        this.resetGridStateInfo(this.getKeyName());
     }
 }

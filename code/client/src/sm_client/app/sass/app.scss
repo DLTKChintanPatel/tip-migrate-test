@@ -578,6 +578,18 @@ input[type="button"].btn-block {
   width: 484px !important;
 }
 
+.tip-pop-up-box-width-100px {
+  width: 100px !important;
+}
+
+.tip-pop-up-box-width-130px {
+  width: 130px !important;
+}
+
+.tip-pop-up-box-width-150px {
+  width: 150px !important;
+}
+
 .tip-pop-up-box-width-180px {
   width: 180px !important;
 }
@@ -589,6 +601,10 @@ input[type="button"].btn-block {
 .tip-pop-up-box-5 {
   width: 200px !important;
   margin-left: 15px;
+}
+
+.tip-pop-up-box-width-220px {
+  width: 220px !important;
 }
 
 .width-percentage-20 {
@@ -4820,6 +4836,12 @@ span.left-menu-icon {
   width: 10px;
 }
 
+.icon-position-5 {
+  margin-left: -32px;
+  line-height: 32px;
+  width: 10px;
+}
+
 .side_Menu a {
   border: solid;
   color: #BFC1C5;
@@ -4892,7 +4914,9 @@ div.camera-modal > div.modal-dialog {
 }
 
 .dx-datagrid-filter-row,
-.dx-datagrid-filter-row .dx-editor-cell .dx-texteditor-input
+.dx-datagrid-filter-row .dx-editor-cell .dx-texteditor-input,
+.dx-treelist-filter-row,
+.dx-treelist-filter-row .dx-editor-cell .dx-texteditor-input
 {
     background-color: #FAD6D3;
 }
@@ -4991,7 +5015,7 @@ a.title, a > span.title {
 }
 
 /**following changes are for AC > Business Unit > Interface > Overwrite Settings grid so that the lookup button is not overlapped by scroll bar*/
-#gridAgentOverwriteSettingsContainer, #menuItemAccessListGridContainer, #caTaskPlanTemplateResultListGridContainer, #apqTaskPlanGridContainer, #caLinkedDocumentGridContainer, #gtPreventiveMaintenanceGridContainer, #workOrderCallBoardGridContainer, #imSetupExcludedLocationGridContainer {
+#gridAgentOverwriteSettingsContainer, #menuItemAccessListGridContainer, #caTaskPlanTemplateResultListGridContainer, #apqTaskPlanGridContainer, #caLinkedDocumentGridContainer, #gtPreventiveMaintenanceGridContainer, #workOrderCallBoardGridContainer, #imSetupExcludedLocationGridContainer, #tcLowerLevelGridContainer {
      .dx-scrollbar-vertical,
      .dx-scrollbar-vertical .dx-scrollable-scroll {
          width: 10px !important;

@@ -1,42 +1,43 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { GSubscriptionIdent } from "src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model";
-import { BusinessUnitOnlyRequestDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model";
-import { ChCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chCustomDataGetRequestDTO.model";
-import { ChCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/chCustomDataSaveRequestDTO.model";
-import { ChProductComplaintListDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintListDTO.model";
-import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
-import { ChReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/chReverseRequestDTO.model";
-import { ChSerialProductDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductDTO.model";
-import { ChSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionDeleteRequestDTO.model";
-import { ChSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionListRequestDTO.model";
-import { ChSubscriptionSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionSaveRequestDTO.model";
-import { ChSubscriptionUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionUpdateRequestDTO.model";
-import { ChTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/chTypeRequestDTO.model";
-import { ComplaintCleanupRequestDTO } from "src/sm_client/app/common/dataservice/dto/complaintCleanupRequestDTO.model";
-import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
-import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignChRequestDTO.model";
-import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
-import { SubscriptionIdentifierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
+import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
+import { ChCustomDataGetRequestDTO } from "../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
+import { ChCustomDataSaveRequestDTO } from "../../common/dataservice/dto/chCustomDataSaveRequestDTO.model";
+import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
+import { ChReverseRequestDTO } from "../../common/dataservice/dto/chReverseRequestDTO.model";
+import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
+import { ChSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/chSubscriptionDeleteRequestDTO.model";
+import { ChSubscriptionListRequestDTO } from "../../common/dataservice/dto/chSubscriptionListRequestDTO.model";
+import { ChSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/chSubscriptionSaveRequestDTO.model";
+import { ChSubscriptionUpdateRequestDTO } from "../../common/dataservice/dto/chSubscriptionUpdateRequestDTO.model";
+import { ChTypeRequestDTO } from "../../common/dataservice/dto/chTypeRequestDTO.model";
+import { ComplaintCleanupRequestDTO } from "../../common/dataservice/dto/complaintCleanupRequestDTO.model";
+import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
+import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
+import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { dateToFrmtDate } from "../../utils/dateUtils";
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
-import { ComplaintHandlingDTO } from "src/sm_client/app/common/dataservice/dto/complaintHandlingDTO.model";
-import { ChListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chListResponseDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { ChTypeReportListsResponseDTO } from "src/sm_client/app/common/dataservice/dto/chTypeReportListsResponseDTO.model";
+import { ComplaintHandlingDTO } from "../../common/dataservice/dto/complaintHandlingDTO.model";
+import { ChListResponseDTO } from "../../common/dataservice/dto/chListResponseDTO.model";
+import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
+import { ChTypeReportListsResponseDTO } from "../../common/dataservice/dto/chTypeReportListsResponseDTO.model";
+import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
+import { Correct } from "../../common/dataservice/domain/correct.model";
 
 @Injectable({
     providedIn: "root"
 })
 export class ComplaintHandlingService {
-    constructor(private angularDataService: AngularDataService) {   
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getChTypeList ( ) {
@@ -119,10 +120,6 @@ export class ComplaintHandlingService {
         return this.angularDataService.reassignCh(params).pipe(map(response => response.body));
     }
 
-    saveChProductComplaint(params: ChProductComplaintListDTO) {
-        return this.angularDataService.saveChProductComplaint(params).pipe(map(response => response.body));
-    }
-
     getAllocatedBasedOnLetterForEvaluation(params: ChSerialProductDTO) {
         return this.angularDataService.getAllocatedBasedOnLetterForEvaluation(params).pipe(map(response => response.body));
     }
@@ -150,9 +147,13 @@ export class ComplaintHandlingService {
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
         return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(response => response.body));
     }
-    
+
     queryChList(params: QueryRequestDTO): Observable<ChListResponseDTO> {
         return this.angularDataService.queryChList(params).pipe(map(response => response.body));
+    }
+
+    getCorrectRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean): Observable<Correct> {
+        return this.angularDataService.getCorrectRecord(params, hideLoadPanel).pipe(map(response => response.body));
     }
 
     getChTypeListGridColumns ( lang: Map<string, string> ): TipGridColumn[] {
@@ -194,7 +195,7 @@ export class ComplaintHandlingService {
                     "dataSource":  subscriptionIdentifiers,
                     "valueExpr":   "subscriptionIdent",
                     "displayExpr": "subscriptionIdent"
-                },  
+                },
             },
             {
                 "alignment":    'center',
@@ -296,4 +297,4 @@ export class ComplaintHandlingService {
         ];
         return columns;
     }
-} 
+}

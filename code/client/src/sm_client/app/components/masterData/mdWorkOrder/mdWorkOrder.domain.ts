@@ -218,10 +218,11 @@ export type QueryType = {
     rawMaterial?: string
     commonStock?: string
     projAbbrev?: string
-    mdRoutingTemplateUsed?: string
+    //mdRoutingTemplateUsed?: string
+    mdTemplateRouteCodeUsed?: string
     mdRoutingTemplateRev?: number
     mdRoutingNum?: number
-    mdMRPRev?: string
+    mdRoutingRev?: string
     mdWOTemplateUsed?: string
     mdWOTemplateRev?: number
     planNumber?: number

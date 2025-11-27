@@ -7,7 +7,9 @@
                     <tip-query-builder 
                         [queryBuilderConfig]="queryArg"
                         [lang]='vari[0]'
-                        (query)="queryCh($event)">
+                        [quickFindQuery]="domain.qfQuery"
+                        (query)="queryCh($event)"
+                        (clearQuery)="clearChQuery()">
                     </tip-query-builder>
                 </div>
             </div>

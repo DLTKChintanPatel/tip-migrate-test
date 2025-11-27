@@ -232,7 +232,8 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     async downloadReport(): Promise<void> {
         if (await this.isReportRequestValid()) {
             const params = this.prepParamsForReport();
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params});
+            const listContainer = (params.reportOption != reportOptionEnum.LIST_OF_ALL_SM) ? "vnumberList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'supplierMasterReport', fields: params, listContainer: listContainer});
         }
     }
 
@@ -303,7 +304,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     }
     
     async loadListForReportDownload(): Promise<SupplierListResultDTO[]> {
-        const params = {...this.domain.query, exportingData: true};
+        const params = {...this.domain.lastQuery, exportingData: true};
         const data = await firstValueFrom(this.supplierMasterService.getSupplierListData(params as QueryRequestDTO));
         if (data.message) {
             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

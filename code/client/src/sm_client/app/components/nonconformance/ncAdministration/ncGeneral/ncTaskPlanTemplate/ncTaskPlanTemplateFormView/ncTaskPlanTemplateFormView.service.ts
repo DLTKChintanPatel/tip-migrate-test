@@ -13,6 +13,7 @@ import { SaveNcTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataser
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { Observable } from 'rxjs';
 import { NcTaskPlanTemplateNameResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameResponseDTO.model';
+import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 
 @Injectable({
     providedIn: 'root',
@@ -62,7 +63,7 @@ export class NcTaskPlanTemplateFormViewService {
         );
     }
 
-    getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string; name: any; }[]) {
+    getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string; name: any; }[], ncPwAdmin?: NcPwadmin) {
         let columns : Array<TipGridColumn> = [
             {
 				"id":	'ncTaskPlanTemplateFormViewGrid1',
@@ -78,8 +79,9 @@ export class NcTaskPlanTemplateFormViewService {
                 "alignment":    'center',
                 "dataField":    'taskDesc',
                 "caption":      lang['DESCRIPTION'],
-                "allowEditing": true,
-                "editCellTemplate": "taskDescEditTemplate"
+                "allowEditing": ncPwAdmin?.allowEditDescTaskPlanTemp == 'T',
+                "editCellTemplate": ncPwAdmin?.allowEditDescTaskPlanTemp ? "taskDescEditTemplate" : undefined,
+                "cssClass": ncPwAdmin?.allowEditDescTaskPlanTemp ? '' : 'readonly'
             },
             {
 				"id":	'ncTaskPlanTemplateFormViewGrid3',

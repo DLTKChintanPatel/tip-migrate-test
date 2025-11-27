@@ -111,13 +111,13 @@ export class CriticalityCodeFindFormComponent implements OnInit {
     }
 
 	clickCriticalityCodeOkFunction() {
-		this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+		this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     criticalityCodeGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {
@@ -127,7 +127,7 @@ export class CriticalityCodeFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

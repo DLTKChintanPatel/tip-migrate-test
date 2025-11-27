@@ -17,17 +17,19 @@ import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
-import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
-import { CmCreateOrUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateResponseDTO.model";
-import { CmProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
-import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
+import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
+import { CmCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/cmCreateOrUpdateResponseDTO.model";
+import { CmProcessToNextStatusRequestDTO } from "../../common/dataservice/dto/CmProcessToNextStatusRequestDTO.model";
+import { ApprovalGroupRequestDTO } from "../../common/dataservice/dto/approvalGroupRequestDTO.model";
+import { PartNumberRequestDTO } from "../../common/dataservice/dto/partNumberRequestDTO.model";
+import { PartNumberResponseDTO } from "../../common/dataservice/dto/partNumberResponseDTO.model";
 
 @Injectable({
     providedIn: "root"
 })
 export class ChangeManagementService {
     constructor ( private angularDataService: AngularDataService ) {
-        
+
     }
 
     getCmTypeListGridColumns(lang: Map<string, string> ) : TipGridColumn[] {
@@ -131,7 +133,7 @@ s
     recordLockStatus(request: RecordLockingRequestDTO): Observable<RecordLockStatusDTO> {
         return this.angularDataService.recordLockStatus(request).pipe(map(result => result.body));
     }
-    
+
     updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
         return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
     }
@@ -142,6 +144,13 @@ s
 
     checkApprForceLoginId(request: ApprovalGroupRequestDTO) {
         return this.angularDataService.checkApprForceLoginId(request).pipe(map(response => response.body));
+    }
+
+    validatePO(params: PartNumberRequestDTO) : Observable<PartNumberResponseDTO> {
+
+        return this.angularDataService.validatePO(params).pipe(
+            map(res => res.body)
+        );
     }
 
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {

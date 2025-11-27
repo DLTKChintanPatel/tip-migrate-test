@@ -1,4 +1,3 @@
-import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -14,7 +13,8 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from './../../../../utils/objectUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
   selector: 'tip-data-segment-find-form',
   templateUrl: './dataSegmentFindForm.html',
@@ -46,7 +46,7 @@ export class DataSegmentFindFormComponent implements OnInit {
     segmentTypeList: { id: string; name: any; }[];
     fromEmbeded: boolean;
     moduleList: string[];
-    
+
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {};
         this.fromModule = {};
@@ -65,8 +65,8 @@ export class DataSegmentFindFormComponent implements OnInit {
         this.gridInfo = {
             "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                gridContainer, 
-                this.getDataSegmentListGridColumns(), 
+                gridContainer,
+                this.getDataSegmentListGridColumns(),
                 this.multiSelect,
                 this.dataSegmentGridClickOK.bind(this)
                 ),
@@ -341,8 +341,11 @@ export class DataSegmentFindFormComponent implements OnInit {
     }
 
     dataSegmentGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
         this.findFormComponent.hideFindForm();
+        if(!listNullOrEmpty(selectedRows)) {
+            this.onOkClicked.emit(selectedRows);
+        }
     }
 
     dataSegmentGridClickCancel() {
@@ -389,7 +392,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             this.multiSelect = multiSelect;
             this.prepareGridInfo();
         }
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
         if (embedded && embedded == true) {
@@ -465,4 +468,4 @@ type Modules = {
     SpecificInstruction?: boolean;
 }
 
-export type DataSegmentFindFormEvent = CustomElementDTO[]// Missing CommonModule export
+export type DataSegmentFindFormEvent = CustomElementDTO[]

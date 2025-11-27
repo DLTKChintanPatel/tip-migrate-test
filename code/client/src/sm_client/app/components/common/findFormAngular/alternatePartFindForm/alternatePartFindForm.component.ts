@@ -235,8 +235,8 @@ export class AlternatePartFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel() {
@@ -258,7 +258,7 @@ export class AlternatePartFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean, partNumber?: string) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.findFormData.partNumber = partNumber;
         this.loadAuxillaryData();

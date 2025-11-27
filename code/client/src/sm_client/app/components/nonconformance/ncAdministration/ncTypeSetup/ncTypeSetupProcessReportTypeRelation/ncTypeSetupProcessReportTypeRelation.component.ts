@@ -1,5 +1,7 @@
+// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +29,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         CommonModule,
         GridComponent,
         FormsModule
-    ],    
+    ],
 })
 export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GetNcTypeToNcProcessReportTypeDTO, NcTypeSetupDomain, NcTypeSetupProcessReportTypeRelationService> {
@@ -49,7 +51,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
     @ViewChild("ncTypeSetupProcessReportTypeRelationGrid") dataGrid: GridComponent;
 
     constructor(relationService: NcTypeSetupProcessReportTypeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, protected router: Router) {
+        public ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, protected router: Router) {
         super("ncTypeSetupProcessReportTypeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
@@ -100,6 +102,34 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
     }
 
     loadGridData() {
+        // Ensure process report list is loaded before loading grid data
+        if (!this.domain.processReportList || this.domain.processReportList.length === 0) {
+            this.loadProcessReportListFirst().then(() => {
+                this.loadGridDataInternal();
+            });
+        } else {
+            this.loadGridDataInternal();
+        }
+    }
+
+    private loadProcessReportListFirst(): Promise<void> {
+        return new Promise((resolve) => {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            if (this.showChildBUCheckBox()) {
+                params["queryLbu"] = true;
+            }
+            this.ncTypeSetupService.getNcProcessReportTypeRecordsList(params).subscribe(data => {
+                if (!data.message) {
+                    this.domain.processReportList = data.processReportList ? data.processReportList : [];
+                }
+                resolve();
+            });
+        });
+    }
+
+    private loadGridDataInternal() {
         if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().typeCode) {
             let params = {
                 "typeCode": this.domain.getCurrentSelectedRecord().typeCode,
@@ -145,7 +175,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'ncRptType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                    $log.info('onValueChanged', args);
                     e.row.data.ncRptType = args.value;
                     e.editorOptions.maxLength = 20;
                     this.domain.relationDataEdited = true;
@@ -228,7 +258,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
                     this.domain.relationDataEdited = false;
                 }
             });
-        } 
+        }
     }
 
     isSaveInvalid() {
@@ -303,12 +333,12 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
     }
 
     cleanup ( eventType, transitionInfo ) {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
+        $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
+                $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -321,7 +351,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
+                $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

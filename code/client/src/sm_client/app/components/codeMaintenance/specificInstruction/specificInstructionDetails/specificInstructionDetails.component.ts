@@ -1,5 +1,7 @@
+// LINT_TAG 7DD95730B84715445B042AF002DEB20B113B4F80441990B7ADD2892361D0402C
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -11,9 +13,9 @@ import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPl
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
-import { delay, map } from 'rxjs/operators';
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
+import { addElementsToEditor, addSingleCustomElementToEditor, cleanTinyMCEEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, removeSpanElementIfRedundant, showModal, getTinyMCEEditorHtmlElement, addElementsToAuditTrail, shouldRemoveSpanElementIfRedundant } from '../../../../utils/htmlComponentUtils';
+import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -178,7 +180,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAttachmentSettings = {};
 
         this.getSnSetUp ();
-       
+
         this.customDataCaptureView = [];
         this.elementRef = elementRef;
         this.customElementData = {};
@@ -187,9 +189,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAuditTrailSelectedRecord = {};
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
-        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
-        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
+        this.stateParams = this.tipSharedService.uiRouter.globals.params;
         this.tinyMceLoaded = false;
+        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinymceFirstLoad = true;
         this.isAuditTrailGridContentReady = false;
         this.isAuditTrailScreen = false;
@@ -213,11 +215,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.subscribeToEventQueueService(this.domain, "REACTIVATE_SPECIFIC_INSTRUCTION", () => {
             self.openReactivateConfirmModal();
         });
-        
+
         this.subscribeToEventQueueService(this.domain, "CANCEL_CHANGES", () => {
             self.cancelChanges();
         });
-       
+
         this.subscribeToEventQueueService(this.domain, "COPY_HEADER", () => {
             self.createNewSpecificInstruction( true );
         });
@@ -226,9 +228,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (self.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
                 self.lockStatusCheck(self.domain.currentSelectedSpecificInstructionRecord.specInstSn, self.notificationService, self.domain);
             }
+            this.domain.screenIsViewOnly = false;
             self.initializeVariables();
         });
-        
+
         this.subscribeToEventQueueService(this.domain, "AUDIT_TRAIL", () => {
             self.openAuditTrailModal();
         });
@@ -246,7 +249,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.navigateWithReload('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist', {});
             }
         });
-       
+
         this.subscribeToEventQueueService(this.domain, "MANUFACTURING_PLAN_RECORD_CHANGED", () => {
             this.performPostNavigationOperationOnMfgPlan(self);
         });
@@ -257,15 +260,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            this.tinyMceLoaded = false;
             this.performPostNavigationOperationOnMfgPlan(self);
             this.initAttachmentBars();
-            this.getSpecificInstructionForPlan("Details",this);
-        });
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
-            console.log('Record Refreshed');
-            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
+            this.getSpecificInstructionForPlan("Details", this);
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -276,10 +274,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         super.onDestroy();
     }
 
-    onInitMce(event: any) {
-        console.log('Editor initialized:', event);
-      }
-  
     ngOnInit(): void {
         super.onInit();
         this.stateParams = this.navigationService.getCurrentParams();
@@ -311,11 +305,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (this.domain.createNewRecord) {
             this.domain.createNewRecord = false;
             this.createNewSpecificInstruction();
+        } else if (!objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) && this.domain.currentSelectedSpecificInstructionRecord.specInstSn) {
+            // Only initialize if there's a valid selected record with specInstSn
+            this.getAndInitializeRecord();
         } else {
+            // Initialize empty specific instruction form when no record is selected
             this.initializeVariables();
-        }
-        if (this.specificInstructionRecord?.specInstSn > 0) {
-            this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
         }
     }
 
@@ -327,8 +322,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
-    performPostNavigationOperationOnMfgPlan(self: any) {
-        self.domain.reloadOpSteps = true;
+    performPostNavigationOperationOnMfgPlan(self: SpecificInstructionDetailsComponent) {
+        self.domain.clearDomain();
+        cleanTinyMCEEditor(self.tinyMceEditor);
         self.getOperationStepsOfRoutingUnderMFGPlan();
     }
 
@@ -484,7 +480,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.tinyMceEditor.editor.nodeChanged();
             }, 300)
             cleanTinyMCEEditor(this.tinyMceEditor);
-               
+
         }
     }
 
@@ -534,8 +530,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.domain.isCopyHeaderDisable = false;
         this.domain.reactivateDisable = !this.canEditSpecInst() || this.domain.accessType != 'E';
         this.domain.isCreatingNewSpecificInstruction = false;
-        this.specificInstructionRecord = !objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ? 
-                                                        this.domain.currentSelectedSpecificInstructionRecord : 
+        this.specificInstructionRecord = !objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) ?
+                                                        this.domain.currentSelectedSpecificInstructionRecord :
                                                         this.getDefaultEmptySpecificInstructionRecord();
         this.domain.auditTrailDisable = !(this.specificInstructionRecord.snSpecInstructionsPk > 0);
         this.originalSpecificInstruction = lodash.cloneDeep( this.specificInstructionRecord );
@@ -569,9 +565,15 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     checkIfTinyMceLoaded(): Promise<boolean> {
+        if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+            this.showLoadPanel();
+        }
         return new Promise((resolve) => {
             const check = () => {
                 if (this.tinyMceLoaded) {
+                    if(this.isInMfgPlanSpecificInstruction()) {
+                         this.hideLoadPanel();
+                    }
                     resolve(true);
                 } else {
                     setTimeout(check, 100); // Adjust the interval as needed
@@ -611,7 +613,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             let manufacturingPlansPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             let condition = planApprovalStatus != 'NEW'
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
-            || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
+            || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A'
+            || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
             this.domain.screenIsViewOnly = this.domain.screenIsViewOnly || condition;
         }
         this.visibleAttachmentSettings.isViewOnly = this.domain.screenIsViewOnly || this.domain.isSpecficInstructionAddToPlan || (this.specificInstructionRecord.businessUnit && this.specificInstructionRecord.businessUnit != this.userData.businessUnit);
@@ -628,7 +631,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }, 300)
         }
         this.domain.isDataModified = false;
-       
+
     }
 
     openAuditTrailModal () {
@@ -689,17 +692,17 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         gridConfig.height = 300;
         gridConfig.stateStoring = this.specificInstructionAuditListHelper.initGridStateStoring();
         gridConfig.toolbar = this.specificInstructionAuditListHelper.getToolBarConfig(gridConfig.columns);
-       
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
+            $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
 
             if ( self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
                 this.isAuditTrailGridContentReady = true;
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info( 'filter', filter );
+                $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
@@ -722,7 +725,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if ( filter || sortOptions ) {
                     self.mapSource.load()
                         .done( function ( items ) {
-                            // TODO: Fix hlog usage - $log.info( 'My filtered datasource', items );
+                            $log.info( 'My filtered datasource', items );
                             self.currentSpecificInstructionAuditTrailGridResults = items;
                             if ( !self.auditTrailFirstLoad ) {
                                 self.currentRecordIndex = 0;
@@ -737,7 +740,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
 
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
+            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.isAuditTrailGridContentReady = false;
                 this.specificInstructionAuditTrailSelectedRecord = e.data;
@@ -762,9 +765,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "screenName": "specificInstructions"
             };
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-                // TODO: Fix hlog usage - $log.info("params: ", params);
+                $log.info("params: ", params);
                 const data = await firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params));
-                // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
+                $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -944,7 +947,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     loadSpecificInstrucion(instruction?: any): Promise<void> {
         let promise = Promise.resolve();
         this.specificInstructionRecord.specificInstruction = "";
-        instruction = instruction ? instruction : this.specificInstructionRecord; 
+        instruction = instruction ? instruction : this.specificInstructionRecord;
         if (instruction) {
             let specificInstrucionRequestDto = {
                 "moduleType":   "SN",
@@ -997,6 +1000,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 } else {
                     if (this.isSpecificInstructionCommentUpdated) {
                         this.updateRecordChangedField();
+                    } else {
+                        console.log('DATASEGMENT_DEBUG: isSpecificInstructionCommentUpdated is FALSE - NOT updating comment field');
                     }
                     params = {
                         "isSpecificInstructionDetailUpdated":  true,
@@ -1118,13 +1123,34 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor);
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         let elements = editorElement.getElementsByClassName("customElement");
+
         let redundantElementIds = [];
         for (var i = 0; i < elements.length; i++) {
             let id = this.getElementIdFromID(elements[i].id);
             if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(removeSpanElementIfRedundant(saveHtml, id, redundantElementIds, this.customDataCaptureView)) {
+
+                // Check if this span is in TinyMCE offscreen selection (should always be removed)
+                let isOffscreenSelection = elements[i].parentElement?.classList.contains('mce-offscreen-selection');
+                let shouldRemove = false;
+                if (isOffscreenSelection) {
+                    // Always remove TinyMCE offscreen selection duplicates
+                    console.log(`DATASEGMENT_DEBUG: REMOVING span id=${id} - TinyMCE offscreen selection`);
+                    shouldRemove = true;
+                } else if (redundantElementIds.includes(id)) {
+                    // Remove legitimate duplicates (but this should be rare due to isDuplicateDataSegment prevention)
+                    console.log(`DATASEGMENT_DEBUG: REMOVING span id=${id} - legitimate duplicate`);
+                    shouldRemove = true;
+                } else {
+                    // Keep the first visible span and mark ID as seen
+                    console.log(`DATASEGMENT_DEBUG: KEEPING span id=${id} - primary visible span`);
                     redundantElementIds.push(id);
+                }
+
+                if(shouldRemove) {
+                    // Remove the specific span element, not just any span with this ID
+                    let spanHtml = elements[i].outerHTML;
+                    saveHtml = saveHtml.replace(spanHtml, "");
                     continue;
                 }
                 // remove all divs that is outside of the element span
@@ -1132,6 +1158,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 wrapped.find('div.atchbar').remove();
                 wrapped.find('div#cdc-' + elements[i].id).remove();
                 wrapped.find('div#tle-' + elements[i].id).remove();
+                redundantElementIds.push(id);
                 saveHtml  = wrapped.html();
             }
         }
@@ -1158,10 +1185,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         // Create a temporary DOM element to manipulate the content
         const tempDiv = document.createElement('div');
         tempDiv.innerHTML = content;
-      
+
         // Select all elements with the data-mce-bogus attribute
         const bogusElements = tempDiv.querySelectorAll('[data-mce-bogus]');
-      
+
         bogusElements.forEach((bogusEl) => {
             const parentP = bogusEl.parentElement;
             // Remove the bogus element itself
@@ -1176,7 +1203,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 }
             }
         });
-      
+
         // Return the modified content as a string
         return tempDiv.innerHTML;
       }
@@ -1243,7 +1270,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let params = {
             "timeLapseEventData": operationTimeLapseDataList
         };
-        
+
         return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe(map(response => response.body ))).then(data => {
             // TODO: Fix hlog usage - $log.info('routingList: ', data);
             if (data.message) {
@@ -1289,6 +1316,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
+    showLoadPanel() : void {
+        this.tipSharedService.angularDataService.updateRequests(null);
+    }
+
+    hideLoadPanel() : void {
+        this.angularDataService.updateResponses(null);
+    }
+
     getOperationTimeLapseDataList (customDataCaptureView) {
         if ( customDataCaptureView.isDataModified ) {
             this.isDataModified = true;
@@ -1323,9 +1358,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            // TODO: Fix hlog usage - $log.info("params: ", params);
+            $log.info("params: ", params);
             const data = await firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params));
-            // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
+            $log.info("getAllCustomElements: ", data);
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1357,7 +1392,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                                 };
                             }
                         }
-                        
+
                         //Convert String to JSON object
                         if (element.attributes && element.elementType != 'timeLapseEvent') {
                             let lData = JSON.parse(element.attributes);
@@ -1469,8 +1504,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
+
     getSnSetUp () {
-        this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
+        if(isObjectNullOrEmpty(this.domain.snSetupObj)) {
+             this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal("#specificInstructionDetailsWarningModal");
@@ -1478,6 +1515,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.domain.snSetupObj = data.snSetup;
             }
         } );
+        }
     }
 
     warningModalClickOk () {
@@ -1548,12 +1586,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             return;
         }
         hideModal("#assetTypeDataSegmentModal");
-       
+
         let newElementToAdd = lodash.cloneDeep(this.assetSegmentRecordToAdd);
         newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
         this.prepareElementToDisplay(newElementToAdd);
         this.createHtml(newElementToAdd);
-       
+
     }
 
     setAssetRecordTypeElementLabel(elementToView) {
@@ -1611,7 +1649,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         if (newElementToAdd.elementType === 'timeLapseEvent') {
             this.prepareTimeLapseEvent(newElementToAdd, true);
             // For other data segments, this flag is turned on from creatHtml function
-            this.isSpecificInstructionCommentUpdated = true;    
+            this.isSpecificInstructionCommentUpdated = true;
         } else {
             this.prepareElementToDisplay(newElementToAdd);
             self.createHtml(newElementToAdd);
@@ -1718,7 +1756,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         ];
         this.customDataCalcGridData = {};
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
-        
+
         if(this.domain.currentSelectedSpecificInstructionRecord && this.domain.currentSelectedSpecificInstructionRecord.length > 0) {
             this.selectOperationStepBasedOnSelectedInstructionRecord();
         }
@@ -1803,7 +1841,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             gridConfig.stateStoring = this.opCodeCustomDataCalcGridHelper.initGridStateStoring();
             gridConfig.toolbar = this.opCodeCustomDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
         }
-        
+
         return gridConfig;
     }
 
@@ -1934,7 +1972,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         //marker
         return firstValueFrom(this.angularDataService.getSpecInstOperationInfo(params).pipe(map(response => response.body ))).then(data => {
-            // TODO: Fix hlog usage - $log.info('routingList: ', data);
+            $log.info('routingList: ', data);
             let temp:any[] = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -2020,7 +2058,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.createHtml(timeLapseEvent);
                 this.isDataModified = true;
                 //this.customDataCaptureView.push( timeLapseEvent );
-                
+
             } else {
                 const data = await this.getOperationTimeLapseData(this.specificInstructionRecord.goperationPk, timeLapseEvent.guiElementsPk, this.specificInstructionRecord.snSpecInstructionsPk);
                 let attributes = timeLapseEvent.attributes;
@@ -2143,7 +2181,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
+            $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
                 if (e.row.data.elementType == 'timeLapseEvent') {
@@ -2181,11 +2219,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkGoingToStateToSaveModifiedData(transitionInfo) && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2193,6 +2231,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 }
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.specificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                }
+                if(!this.tinyMceLoaded && this.isInMfgPlanSpecificInstruction()) {
+                    this.hideLoadPanel();
                 }
                 break;
             case "unloadHandler":
@@ -2241,7 +2282,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     "editCellTemplate": () => {
                         if (!this.domain.screenIsViewOnly) {
                             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
-                              return 'assetNumberEditTemplate';    
+                              return 'assetNumberEditTemplate';
                             } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
                                 return 'assetFamilyEditTemplate';
                             }
@@ -2288,7 +2329,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (refreshColumnOnly) {
                 return;
             }
-            
+
         };
 
         gridConfig.onCellClick = (e) => {
@@ -2305,7 +2346,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
 
         gridConfig.onRowUpdating = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
+            $log.info('onRowUpdating', e);
             if (e.newData.assetValue) {
                 this.validateAssetValue(e.newData.assetValue);
             }
@@ -2462,6 +2503,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     dataModified(): void {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelChanges();
+            this.domain.screenIsViewOnly = true;
+            this.checkForEditable();
+            return;
+        }
         this.domain.isDataModified = true;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
@@ -2476,5 +2523,30 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
     }
 
-}   
+    getAndInitializeRecord() {
+        let params = {
+            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord.RStatus,
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.usingChildren,
+            "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
+        };
+
+        this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body )).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = data.message;
+                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (data.specificInstructionList) {
+                    this.domain.currentSelectedSpecificInstructionRecord = data.specificInstructionList[0];
+                }
+            }
+            this.initializeVariables();
+            if (this.specificInstructionRecord?.specInstSn > 0) {
+                this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+            }
+        });
+    }
+
+}
+
 

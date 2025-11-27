@@ -42,6 +42,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
     queryArg: QueryBuilderConfig;
     autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;};
+    qfQuery: CmProcessQueryParams;
     cmListGridContainer: string;
     cmListGenericName: string;
     cmListGridConfig: TipGridConfig<CmListResultDTO>;
@@ -69,7 +70,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         this.addCol = {
             "showDetail": {
                     "display": true,
-                    "label":   'SHOW_DETAIL',
+                    "label":   'SHOW_TASK_PLANNING_DETAIL',
                     "val":     this.domain.showDetail
                 }
             };
@@ -127,6 +128,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
             this.loadCmList(this.passedQuery);
             this.passedQuery = null;
         } else if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+            this.qfQuery = this.domain.qfQuery;
             this.createMapSource();
             setTimeout(() => {
                 this.buildAdditionalGridColumns();
@@ -138,6 +140,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
     }
 
     queryData(queryParams: QueryParamsType) {
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
         this.loadCmList(queryParams.params);
     }
 

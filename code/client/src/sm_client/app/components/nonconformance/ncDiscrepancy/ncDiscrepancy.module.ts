@@ -1,10 +1,6 @@
 import { CommonModule } from "@angular/common";
-// MIGRATION: UI-Router removed
-
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-// MIGRATION: Replacing UI-Router with Angular Router
-// 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { CorrectiveActionFindFormModule } from "src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.module";
@@ -17,7 +13,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// 
+//
 // MIGRATION: State import disabled
 import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";

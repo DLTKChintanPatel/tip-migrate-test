@@ -205,7 +205,10 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
         }
     }
 
-    saveChanges() {
+   async saveChanges() {
+        if (!await this.validateAllLoginIds()) {
+            return;
+        }
         this.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
             "caTypeRecord": this.domain.currentSelectedRecord,
@@ -621,6 +624,38 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
                 null, null, "Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+    }
+
+    // Validate all login IDs by calling validateAssignTo API
+    async validateAllLoginIds(): Promise<boolean> {
+        const loginIdFields = ['wcaAssignmnt', 'wcaAssignmntCc', 'flwAssignmnt', 'flwAssignmntCc', 'waitClsAssignmnt', 'waitClsAssignmntCc'];      
+        for (let field of loginIdFields) {
+            const loginId = this.domain.currentSelectedRecord[field];
+            if (loginId && loginId.trim() !== '') {
+                const isValid = await this.validateSingleLoginId(loginId);
+                if (!isValid) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    // Validate a single login ID
+    private validateSingleLoginId(loginId: string): Promise<boolean> {
+        return new Promise((resolve) => {
+            let params = {
+                "loginId": loginId,
+            };
+            this.angularDataService.validateAssignToData(params, true).subscribe({
+                next: (data) => {
+                    resolve(!data.message);
+                },
+                error: (error) => {
+                    resolve(false);
+                }
+            });
+        });
     }
 }
 

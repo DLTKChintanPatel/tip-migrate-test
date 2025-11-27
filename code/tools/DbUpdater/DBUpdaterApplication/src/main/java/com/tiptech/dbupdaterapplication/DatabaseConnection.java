@@ -103,7 +103,7 @@ public class DatabaseConnection {
             return connectionSettings;
         } catch (Exception e) {
             System.out.println(e.getMessage());
-            return  null;
+             return null;
         }
     }
 
@@ -740,41 +740,187 @@ public class DatabaseConnection {
 
     public static ConnectionSettings getConnectionSettingsFromDeployedDb() {
         ConnectionSettings connectionSettings = null;
-
+        StringBuilder debugInfo = new StringBuilder();
+        
         try {
-            TipCryptoUtil cryptoUtil = new TipCryptoUtil();
-            String fileName = System.getenv("TIPWEB_INSTALL_DIR");
-            if (Settings.os.contains("linux")) {
-                fileName = fileName + "/apache-tomcat/conf/Catalina/localhost/TipQAWeb.xml";
-            } else {
-                fileName = fileName + "\\apache-tomcat\\conf\\Catalina\\localhost\\TipQAWeb.xml";
+            debugInfo.append("=== DEBUG INFO - ").append(new java.util.Date()).append(" ===\n");
+            
+            // Check environment variable
+            String installDir = System.getenv("TIPWEB_INSTALL_DIR");
+            debugInfo.append("TIPWEB_INSTALL_DIR: ").append(installDir != null ? installDir : "NULL").append("\n");
+            
+            if (installDir == null) {
+                debugInfo.append("ERROR: TIPWEB_INSTALL_DIR environment variable not set\n");
+                writeDebugFile(debugInfo.toString());
+                connectionSettings.setDatabaseName("ENV_VAR_NULL");
+                return connectionSettings;
             }
-
+            
+            // Build file path
+            String fileName;
+            if (Settings.os.contains("linux")) {
+                fileName = installDir + "/apache-tomcat/conf/Catalina/localhost/TipQAWeb.xml";
+            } else {
+                fileName = installDir + "\\apache-tomcat\\conf\\Catalina\\localhost\\TipQAWeb.xml";
+            }
+            debugInfo.append("Target file path: ").append(fileName).append("\n");
+            
+            // Check if file exists
             File xmlfile = new File(fileName);
+            debugInfo.append("File exists: ").append(xmlfile.exists()).append("\n");
+            debugInfo.append("File can read: ").append(xmlfile.canRead()).append("\n");
+            debugInfo.append("File length: ").append(xmlfile.length()).append(" bytes\n");
+            debugInfo.append("File absolute path: ").append(xmlfile.getAbsolutePath()).append("\n");
+            
+            if (!xmlfile.exists()) {
+                debugInfo.append("ERROR: File does not exist\n");
+                writeDebugFile(debugInfo.toString());
+                connectionSettings.setDatabaseName("FILE_NOT_FOUND");
+                return connectionSettings;
+            }
+            
+            if (!xmlfile.canRead()) {
+                debugInfo.append("ERROR: Cannot read file (permission denied)\n");
+                writeDebugFile(debugInfo.toString());
+                connectionSettings.setDatabaseName("PERMISSION_DENIED");
+                return connectionSettings;
+            }
+            
+            // Try to read file content
+            String fileContent = "";
+            try {
+                java.nio.file.Path path = java.nio.file.Paths.get(fileName);
+                fileContent = new String(java.nio.file.Files.readAllBytes(path));
+                debugInfo.append("File content length: ").append(fileContent.length()).append(" characters\n");
+                debugInfo.append("First 200 chars of content:\n").append(
+                    fileContent.length() > 200 ? fileContent.substring(0, 200) + "..." : fileContent
+                ).append("\n");
+            } catch (Exception readEx) {
+                debugInfo.append("ERROR reading file content: ").append(readEx.getMessage()).append("\n");
+                writeDebugFile(debugInfo.toString());
+                connectionSettings.setDatabaseName("READ_ERROR");
+                return connectionSettings;
+            }
+            
+            // Parse XML
+            debugInfo.append("Attempting to parse XML...\n");
             DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
             Document doc = dBuilder.parse(xmlfile);
             doc.getDocumentElement().normalize();
-
+            debugInfo.append("XML parsed successfully\n");
+            
+            // Look for Resource elements
             NodeList nodeList = doc.getElementsByTagName("Resource");
+            debugInfo.append("Found ").append(nodeList.getLength()).append(" Resource elements\n");
+            
             for (int temp = 0; temp < nodeList.getLength(); temp++) {
                 Node nNode = nodeList.item(temp);
+                debugInfo.append("Processing Resource element ").append(temp).append("\n");
+                
                 if (nNode.getNodeType() == Node.ELEMENT_NODE) {
                     Element element = (Element) nNode;
                     String username = element.getAttribute("username");
                     String encryptedPassword = element.getAttribute("password");
-                    String password = cryptoUtil.decrypt(encryptedPassword);
                     String fullConnectionUrl = element.getAttribute("url");
-                    String databaseName = StringUtils.substringBetween(fullConnectionUrl, "databaseName=", ";");
-                    String databaseType = fullConnectionUrl.contains("jdbc:sqlserver://") ? "mssql" : "oracle";
-                    String connectionUrl = databaseType.equals("oracle") ? fullConnectionUrl : getSanitizedConnectionUrl(fullConnectionUrl);
-
-                    connectionSettings = new ConnectionSettings(connectionUrl, username, password, databaseName, databaseType);
+                    String name = element.getAttribute("name");
+                    String type = element.getAttribute("type");
+                    
+                    debugInfo.append("  name: ").append(name).append("\n");
+                    debugInfo.append("  type: ").append(type).append("\n");
+                    debugInfo.append("  username: ").append(username).append("\n");
+                    debugInfo.append("  password: ").append(encryptedPassword != null && !encryptedPassword.isEmpty() ? "[ENCRYPTED]" : "EMPTY").append("\n");
+                    debugInfo.append("  url: ").append(fullConnectionUrl).append("\n");
+                    
+                    if (fullConnectionUrl != null && !fullConnectionUrl.isEmpty()) {
+                        // Try to decrypt password
+                        String password = "";
+                        try {
+                            TipCryptoUtil cryptoUtil = new TipCryptoUtil();
+                            password = cryptoUtil.decrypt(encryptedPassword);
+                            debugInfo.append("  password decrypted: SUCCESS\n");
+                        } catch (Exception decryptEx) {
+                            debugInfo.append("  password decrypt ERROR: ").append(decryptEx.getMessage()).append("\n");
+                        }
+                        
+                        // Extract database name using manual parsing to handle all scenarios
+                        String databaseName = null;
+                        debugInfo.append("  extracting databaseName from URL...\n");
+                        
+                        if (fullConnectionUrl.contains("databaseName=")) {
+                            debugInfo.append("    found 'databaseName=' in URL\n");
+                            
+                            // Step 1: Find the start position after "databaseName="
+                            int startIndex = fullConnectionUrl.indexOf("databaseName=") + "databaseName=".length();
+                            debugInfo.append("    start index after 'databaseName=': ").append(startIndex).append("\n");
+                            
+                            // Step 2: Extract everything after "databaseName="
+                            String afterDatabaseName = fullConnectionUrl.substring(startIndex);
+                            debugInfo.append("    text after 'databaseName=': '").append(afterDatabaseName).append("'\n");
+                            
+                            // Step 3: Find the next semicolon (if any)
+                            int semicolonIndex = afterDatabaseName.indexOf(";");
+                            debugInfo.append("    semicolon index: ").append(semicolonIndex).append("\n");
+                            
+                            // Step 4: Extract the value
+                            if (semicolonIndex != -1) {
+                                // There's a semicolon, so take everything before it
+                                databaseName = afterDatabaseName.substring(0, semicolonIndex);
+                                debugInfo.append("    scenario: middle/first parameter (has semicolon after)\n");
+                            } else {
+                                // No semicolon found, so it's the last parameter - take everything
+                                databaseName = afterDatabaseName;
+                                debugInfo.append("    scenario: last/only parameter (no semicolon after)\n");
+                            }
+                            
+                            // Step 5: Trim any whitespace (just in case)
+                            databaseName = databaseName.trim();
+                            debugInfo.append("    final databaseName after trim: '").append(databaseName).append("'\n");
+                        } else {
+                            debugInfo.append("    'databaseName=' not found in URL\n");
+                        }
+                        
+                        debugInfo.append("  extracted databaseName: ").append(databaseName != null ? databaseName : "NULL").append("\n");
+                        
+                        // Determine database type
+                        String databaseType = fullConnectionUrl.contains("jdbc:sqlserver://") ? "mssql" : "oracle";
+                        debugInfo.append("  detected databaseType: ").append(databaseType).append("\n");
+                        
+                        // Get connection URL
+                        String connectionUrl = databaseType.equals("oracle") ? fullConnectionUrl : getSanitizedConnectionUrl(fullConnectionUrl);
+                        debugInfo.append("  processed connectionUrl: ").append(connectionUrl).append("\n");
+                        
+                        // Create connection settings
+                        connectionSettings = new ConnectionSettings(connectionUrl, username, password, databaseName, databaseType);
+                        debugInfo.append("ConnectionSettings created successfully\n");
+                        
+                        // Write debug info to file
+                        writeDebugFile(debugInfo.toString());
+                        return connectionSettings;
+                    }
                 }
             }
+            
+            debugInfo.append("No valid Resource element found with URL\n");
+            writeDebugFile(debugInfo.toString());
+            connectionSettings.setDatabaseName("NO_VALID_RESOURCE");
+            
         } catch (Exception ex) {
+            debugInfo.append("EXCEPTION: ").append(ex.getClass().getSimpleName()).append("\n");
+            debugInfo.append("MESSAGE: ").append(ex.getMessage()).append("\n");
+            debugInfo.append("STACK TRACE:\n");
+            for (StackTraceElement element : ex.getStackTrace()) {
+                debugInfo.append("  ").append(element.toString()).append("\n");
+                if (debugInfo.length() > 2000) { // Limit size
+                    debugInfo.append("  ... (truncated)\n");
+                    break;
+                }
+            }
+            
+            writeDebugFile(debugInfo.toString());
             System.out.println(ex.getMessage());
         }
+        
         return connectionSettings;
     }
 
@@ -825,6 +971,94 @@ public class DatabaseConnection {
     public static void syncGtMasterTooUsageFromRiToolUsage(ConnectionSettings connectionSettings, String fileName) throws Exception {
         if(!isFileAlreadyExecuted(fileName.substring(0, fileName.length() - 4), connectionSettings)) {
             new SyncRiToolUsage().syncOldData(connectionSettings);
+        }
+    }
+
+    private static void writeDebugFile(String debugContent) {
+        try {
+            // Create debug file in the TipQA logs directory
+            String installDir = System.getenv("TIPWEB_INSTALL_DIR");
+            String debugFileName;
+            
+            if (Settings.os.contains("linux")) {
+                debugFileName = installDir + "/apache-tomcat/TipQA/logs/dbupdater_debug.log";
+            } else {
+                debugFileName = installDir + "\\apache-tomcat\\TipQA\\logs\\dbupdater_debug.log";
+            }
+            
+            // Ensure the logs directory exists
+            File logDir = new File(debugFileName).getParentFile();
+            if (!logDir.exists()) {
+                logDir.mkdirs();
+            }
+            
+            // Check file size and rotate if necessary (limit: 5MB)
+            File debugFile = new File(debugFileName);
+            final long MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+            
+            if (debugFile.exists() && debugFile.length() > MAX_FILE_SIZE) {
+                rotateDebugFile(debugFile);
+            }
+            
+            // Write debug content to file (append mode to keep history)
+            try (java.io.FileWriter fw = new java.io.FileWriter(debugFileName, true);
+                 java.io.BufferedWriter bw = new java.io.BufferedWriter(fw)) {
+                bw.write(debugContent);
+                bw.write("\n" + "=".repeat(50) + "\n\n");
+                bw.flush();
+            }
+            
+            // Print the file location to console (in case it's visible)
+            System.out.println("Debug info written to: " + debugFileName);
+            
+        } catch (Exception e) {
+            // Fallback: if file writing fails, print to console
+            System.err.println("Failed to write debug file: " + e.getMessage());
+            System.err.println("Debug content:");
+            System.err.println(debugContent);
+        }
+    }
+    
+    private static void rotateDebugFile(File currentFile) {
+        try {
+            String currentPath = currentFile.getAbsolutePath();
+            String baseName = currentPath.substring(0, currentPath.lastIndexOf('.'));
+            String extension = currentPath.substring(currentPath.lastIndexOf('.'));
+            
+            // Keep maximum of 3 backup files (dbupdater_debug.log.1, .2, .3)
+            final int MAX_BACKUP_FILES = 3;
+            
+            // Shift existing backup files
+            for (int i = MAX_BACKUP_FILES; i > 1; i--) {
+                File oldBackup = new File(baseName + extension + "." + (i - 1));
+                File newBackup = new File(baseName + extension + "." + i);
+                
+                if (oldBackup.exists()) {
+                    if (newBackup.exists()) {
+                        newBackup.delete(); // Delete oldest backup
+                    }
+                    oldBackup.renameTo(newBackup);
+                }
+            }
+            
+            // Move current file to .1
+            File firstBackup = new File(baseName + extension + ".1");
+            if (firstBackup.exists()) {
+                firstBackup.delete();
+            }
+            currentFile.renameTo(firstBackup);
+            
+            System.out.println("Debug log rotated. Backup created: " + firstBackup.getName());
+            
+        } catch (Exception e) {
+            System.err.println("Failed to rotate debug log: " + e.getMessage());
+            // If rotation fails, just truncate the current file to prevent it from growing indefinitely
+            try {
+                new java.io.FileWriter(currentFile.getAbsolutePath(), false).close();
+                System.out.println("Debug log truncated due to rotation failure.");
+            } catch (Exception truncateEx) {
+                System.err.println("Failed to truncate debug log: " + truncateEx.getMessage());
+            }
         }
     }
 

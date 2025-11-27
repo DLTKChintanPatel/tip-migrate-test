@@ -17,6 +17,10 @@ import { NcCustInterfacePopup2 } from '../domain/ncCustInterfacePopup2.model';
 import { NcGenericPop13 } from '../domain/ncGenericPop13.model';
 import { NcWorkCenterPopup } from '../domain/ncWorkCenterPopup.model';
 import { NcGenericPop7 } from '../domain/ncGenericPop7.model';
+import { NcDeviceHistoryPopup } from '../domain/ncDeviceHistoryPopup.model';
+import { CaEnvironmentPopup } from './caEnvironmentPopup.model';
+import { CaEnvironmentWitness } from './caEnvironmentWitness.model';
+import { NcGenericPop4DTO } from '../domain/ncGenericPop4.model';
 
 export interface TipPopupRequestResponseDTO extends BaseDTO {
     moduleType?: string;
@@ -40,4 +44,8 @@ export interface TipPopupRequestResponseDTO extends BaseDTO {
     ncGenericPop13List?: NcGenericPop13[];
     ncWorkCenterPopupList?: NcWorkCenterPopup[];
     ncGenericPop7List?: NcGenericPop7[];
+    ncDeviceHistoryPopupList?: NcDeviceHistoryPopup[];
+    caEnvironmentPopupList?: CaEnvironmentPopup[];
+    caEnvironmentWitnessList?: CaEnvironmentWitness[];
+    ncGenericPop4List?: NcGenericPop4DTO[];
 }

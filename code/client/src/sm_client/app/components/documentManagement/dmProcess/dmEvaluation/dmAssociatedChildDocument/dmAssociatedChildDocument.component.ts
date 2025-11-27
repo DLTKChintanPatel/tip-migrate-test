@@ -317,7 +317,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                     }
                 });
             } else {
-                this.showWarningMessage("ENTER_VALID_GROUP_ID");
+                this.showWarningMessage("ENTER_VALID_DM_NUMBER");
             }
         }
     }

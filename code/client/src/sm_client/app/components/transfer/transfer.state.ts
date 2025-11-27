@@ -20,6 +20,8 @@ import { TransferComponent } from "./transfer.component";
     "apqsn":   null,
     "ncsn":   null,
     "dmsn":   null,
+    "rsksn":  null,
+    "cmsn":   null,
     "businessUnit": null,
     "workFlowChangedFromFavorite": null
   }

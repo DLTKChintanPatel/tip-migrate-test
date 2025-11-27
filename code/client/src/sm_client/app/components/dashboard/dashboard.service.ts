@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { showModal } from '../../utils/htmlComponentUtils';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
@@ -683,6 +683,7 @@ export class DashboardService {
                                     ]
                                 };
                                 params["conditions"] = JSON.stringify(cond);
+                                params["isFromDashboard"] = true;
                                 let navigateToState = '/app/documentmanagement/dmprocess/dmlist';
                                 params["menuAccessMap"] = 'DMfrmDmProcess646';
                                 thisSvc.navigateToScreen(self, options.data.businessUnit, navigateToState, params);
@@ -748,7 +749,8 @@ export class DashboardService {
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
-                                    "queryType": "dashboard"
+                                    "queryType": "dashboard",
+                                    "respForAppr": options.data.loginid
                                 };
                                 let navigateToState = '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanlist';
                                 params["menuAccessMap"] = 'SFEfrmManufacturingPlan822';
@@ -953,7 +955,7 @@ export class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    1176,
+                                            "columnValue":    1441,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.loginid ]
                                         },
@@ -1909,7 +1911,8 @@ export class DashboardService {
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
-                                    "queryType": "dashboard"
+                                    "queryType": "dashboard",
+                                    "respForAppr": options.data.approvalGroup
                                 };
                                 let navigateToState = '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanlist';
                                 params["menuAccessMap"] = 'SFEfrmManufacturingPlan822';
@@ -2109,7 +2112,7 @@ export class DashboardService {
                                     "relation":   "AND",
                                     "conditions": [
                                         {
-                                            "columnValue":    1176,
+                                            "columnValue":    1441,
                                             "operationValue": "1",
                                             "criteriaValue":  [ options.data.approvalGroup ]
                                         },

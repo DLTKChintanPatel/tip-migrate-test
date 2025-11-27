@@ -72,8 +72,8 @@ export class StepOrderFindFormComponent implements OnInit {
             },
             {
                 alignment: 'center',
-                dataField: 'routeRev',
-                caption:   this.lang.ROUTE_REVISION,
+                dataField: 'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
+                caption:   this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
             },
             {
                 alignment: 'center',
@@ -126,8 +126,8 @@ export class StepOrderFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel() {
@@ -150,7 +150,7 @@ export class StepOrderFindFormComponent implements OnInit {
         if (workOrder) {
             this.multipleSelect = additionalParams.multipleSelection;
             this.findStepOrder(workOrder, operationCode, apliesToFilter, additionalParams);
-            this.findFormComponent.showFindForm();
+            this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         } else {
             let warningMessage = this.lang.PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

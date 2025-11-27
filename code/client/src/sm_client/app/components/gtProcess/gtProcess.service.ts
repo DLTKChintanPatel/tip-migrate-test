@@ -1,18 +1,24 @@
+// LINT_TAG 2B9F502D916A3E358FC1366E0AE244A5579667D7305ED9C55FEBF4AF9315216E
 'use strict';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
-import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
-import { GtPreventMaintenanceResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceResponseListDTO.model';
-import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
-import { GtReverseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtReverseRequestDTO.model';
-import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { SaveUpdateGtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGtProcessRequestDTO.model';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
-import { RecordLockingResponseDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model';
+import { HttpResponse } from '@angular/common/http';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { GetAssetStatusListRequestDTO } from '../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
+import { GtPreventMaintenanceRequestDTO } from '../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
+import { GtPreventMaintenanceResponseListDTO } from '../../common/dataservice/dto/gtPreventMaintenanceResponseListDTO.model';
+import { GtProcessRequestDTO } from '../../common/dataservice/dto/gtProcessRequestDTO.model';
+import { GtReverseRequestDTO } from '../../common/dataservice/dto/gtReverseRequestDTO.model';
+import { GtTypeGetRequestDTO } from '../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { SaveUpdateGtProcessRequestDTO } from '../../common/dataservice/dto/saveUpdateGtProcessRequestDTO.model';
+// RECONCILIATION: Import DTOs for selection validation
+import { GtProcessSelectionValidationRequestDTO } from '../../common/dataservice/dto/gtProcessSelectionValidationRequestDTO.model';
+import { GtProcessSelectionValidationResponseDTO } from '../../common/dataservice/dto/gtProcessSelectionValidationResponseDTO.model';
+import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
+import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
+import { RecordLockingResponseDTO } from '../../common/dataservice/dto/recordLockingResponseDTO.model';
+
 
 @Injectable({
   providedIn: 'root',
@@ -168,6 +174,13 @@ export class GtProcessService {
     saveUpdateGtProcess(params: SaveUpdateGtProcessRequestDTO) {
         return this.angularDataService.saveUpdateGtProcess(params).pipe(
         map(response => response.body)
+        );
+    }
+
+    // RECONCILIATION: Validate GT Process selections against current query criteria
+    validateGtProcessSelections(params: GtProcessSelectionValidationRequestDTO): Observable<GtProcessSelectionValidationResponseDTO> {
+        return this.angularDataService.validateGtProcessSelections(params).pipe(
+            map((response: HttpResponse<GtProcessSelectionValidationResponseDTO>) => response.body)
         );
     }
 

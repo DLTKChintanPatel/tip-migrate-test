@@ -4,7 +4,7 @@ export interface GetWorkOrderOperationStepsForMassUpdateRequestDTO extends BaseR
     operationCode?: string;
     stepOrder?: string;
     stepOrderSub?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     fromRoutingScreen?: boolean;
     planNumber?: number;
     planRevision?: number;

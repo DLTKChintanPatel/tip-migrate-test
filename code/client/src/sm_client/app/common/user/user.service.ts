@@ -74,18 +74,7 @@ export class UserService {
                 $('#UserValidationMessage').find('#body').html(this.userData.message);
                 reject(this.userData.message);
             }
-    
-            //mob: A delayed Warning and continue
-            // - "License is expired with an Expiration date". Still within 30 days grace period without overageDelay (3 seconds hardcoded, overageDelayInSeconds = 0)
-            // - "Overage Count Exceeded" with an overage delay of 3 or more seconds (overageDelayInSeconds >= 3 seconds )
-            if ((this.userData.message && this.userData.messageType === "INFO") || (this.userData.overageDelayInSeconds > 0)){
-                showModal('#licenseVerificationMessage');
-                $('#licenseVerificationMessage').find('#body').html(this.userData.message);
-                setTimeout(function () {
-                    hideModal('#licenseVerificationMessage');
-                }, (this.userData.overageDelayInSeconds > 0 ? this.userData.overageDelayInSeconds * 1000 : 3000));
-            }
-    
+           
             if (!this.userData.isAuthenticated) {
                 reject(this.userData.message);
             }

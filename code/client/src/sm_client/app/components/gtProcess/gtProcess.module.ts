@@ -5,11 +5,11 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // 
+// //
 import { RouterModule } from "@angular/router";
 import { GtProcess }  from './gtProcess.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// 
+//
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.module";

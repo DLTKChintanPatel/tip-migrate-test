@@ -22,8 +22,8 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private String description;
     private Long routingNumber;
     private String routingReleased;
-    private Long routeRev;
-    private String mrpRevision;
+    private Long auditTrailRevision;
+    private String routingRevision;
     private String alternate;
     private String hostOrganization;
     private String orgRouteCode;
@@ -47,9 +47,12 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     private Long planRevision;
     private String workCenterDesc;
     private boolean allowMaxRecordsLimit;
-    private String mrpRouteRev;
+    private String routingRevisionSecond;
     private String partNumber;
     private String partRevision;
+    private Boolean requireTotalCount;
+    private java.util.Map<String, String> loadOptions;
+    private Boolean exportingData;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -123,20 +126,20 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
         this.routingReleased = routingReleased;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
-    public String getMrpRevision() {
-        return mrpRevision;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRevision(String mrpRevision) {
-        this.mrpRevision = mrpRevision;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getAlternate() {
@@ -251,12 +254,12 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
         this.allowMaxRecordsLimit = allowMaxRecordsLimit;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevisionSecond() {
+        return routingRevisionSecond;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevisionSecond(String routingRevisionSecond) {
+        this.routingRevisionSecond = routingRevisionSecond;
     }
 
     public String getPartNumber() {
@@ -273,5 +276,30 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
+    }
+
+
+    public Boolean getRequireTotalCount() {
+        return requireTotalCount;
+    }
+
+    public void setRequireTotalCount(Boolean requireTotalCount) {
+        this.requireTotalCount = requireTotalCount;
+    }
+
+    public java.util.Map<String, String> getLoadOptions() {
+        return loadOptions;
+    }
+
+    public void setLoadOptions(java.util.Map<String, String> loadOptions) {
+        this.loadOptions = loadOptions;
+    }
+
+    public Boolean getExportingData() {
+        return exportingData;
+    }
+
+    public void setExportingData(Boolean exportingData) {
+        this.exportingData = exportingData;
     }
 }

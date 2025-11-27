@@ -8,10 +8,11 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmStatusUpdateService } from "./smStatusUpdate.svc";
+import $log from 'hlog';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { CodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, STATUS_CODE_TYPE } from "src/sm_client/app/components/common/enums-angular";
@@ -21,10 +22,11 @@ import { SupplierStatusDTO } from "src/sm_client/app/common/dataservice/dto/supp
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import dxDataGrid, { EditorPreparingEvent } from 'devextreme/ui/data_grid';
+import dxDataGrid, { EditorPreparingEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowRemovedEvent } from 'devextreme/ui/data_grid';
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import * as lodash from 'lodash';
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import lodash from "lodash";
 
 @Component({
     selector: 'sm-status-update',
@@ -104,12 +106,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
             if(this.statusToBeSaved){
-                this.saveSupplierStatus(this.statusToBeSaved); 
-            } 
+                this.saveSupplierStatus(this.statusToBeSaved);
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_CANCEL", () => {
-            this.clickCancel(); 
+            this.clickCancel();
         });
     }
 
@@ -176,6 +178,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             "RStatus":           'A'
         };
         const data = await firstValueFrom(this.supplierMasterService.getSupplierStatusList(params));
+        $log.info('Received: ', data);
         this.statusCodes = data.supplierStatusCodes;
         this.statusCodes.sort((a, b) => (a.supplierStatus > b.supplierStatus) ? 1 : -1);
     }
@@ -194,6 +197,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             "startEditAction": "click"
         };
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<SupplierStatusDTO, SupplierStatusDTO>) => {
+            $log.info('onEditorPreparing', e);
             // Only make non-supplier status and non-creason fields readonly
             if (e.parentType == "dataRow" && e.dataField !== "supplierStatus" && e.dataField !== "creason") {
                 e.editorOptions.disabled = e.row.data.cdatetime ? true : false;
@@ -202,11 +206,13 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             // Set up special handling for supplierStatus field
             if (e.dataField == "supplierStatus") {
                 e.editorOptions.onValueChanged = (args) => {
-                    this.onStatusCodeChange(args.value, e); 
+                    $log.info('onValueChanged', args);
+                    this.onStatusCodeChange(args.value, e);
                 };
             }
             if(e.dataField == "creason") {
                 e.editorOptions.onValueChanged = (args) => {
+                    $log.info('onValueChanged', args);
                     e.row.data.creason = args.value;
                 };
             }
@@ -247,6 +253,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     clickAdd(): void {
+        $log.info('clickAdd');
         let newSupplierStatus = {
             "loginId":                     this.userData.loginId,
             "businessUnit":                this.userData.businessUnit,
@@ -266,6 +273,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     saveSupplierStatus(rowData?: SupplierStatusDTO): void {
+        $log.info("rowData: " + rowData);
         if(this.validateNewStatus(rowData)) {
 
             this.smSupStatusGrid.getGridInstance().saveEditData().then(() => {
@@ -286,6 +294,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                         "supplierStatus":              rowData
                     };
                     return this.smStatusUpdateService.saveSupplierStatus(request, true).subscribe(data => {
+                        $log.info('Received: ', data);
                         if (data.message) {
                             this.showWarningMessage(data.message);
                             if (data.messageType == 'INFO') {
@@ -296,6 +305,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                             let index: number = this.smSupplierStatusGridData.indexOf(rowData);
                             this.smSupplierStatusGridData[index] = data.supplierStatusList[0];
                             this.domain.dataEdited = false;
+                            if (this.domain.currentSupplier) {
+                                this.domain.currentSupplier.supplierStatus = rowData.supplierStatus;
+                                if (rowData.newStatus) {
+                                    this.domain.currentSupplier.mrp_Status = rowData.newStatus;
+                                }
+                            }
                             this.originalGridData = lodash.cloneDeep(this.smSupplierStatusGridData);
                         }
                     });
@@ -329,12 +344,13 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             this.userCanEdit = this.userCanEdit && !stateParams.readOnly;
             this.domain.fromSn = stateParams.amsn;
             this.domain.doneReturn = stateParams.returnDest;
-            
+
             if (this.domain.doneReturn == "/app/auditprocess/auditresult") {
                 this.domain.setSupplierReadOnly(lodash.get(this.navigationService.getCurrentParams(), 'data.params.readOnly'));
             }
 
             promise = firstValueFrom(this.supplierMasterService.getSupplierListData(params)).then(data => {
+                $log.info("from stateParams result: ", data);
                 if (data.message) {
                     this.showWarningMessage(data.message).then(() => {
                         this.goDone();
@@ -374,11 +390,11 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataEdited) {
                     this.showMessageBox("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -399,8 +415,8 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         }
         return true;
     }
-
     addButtonDisable() {
         return (this.isSmStatusUpdateViewOnly || this.domain.dataEdited);
     }
+
 }

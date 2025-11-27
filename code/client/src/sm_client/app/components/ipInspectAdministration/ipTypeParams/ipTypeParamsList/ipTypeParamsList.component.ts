@@ -165,7 +165,6 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
             e.component.endUpdate();
             this.domain.ipTypeParamsGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
         };
-        gridConfig.stateStoring = this.ipTypeParamsGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.onRowClick = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

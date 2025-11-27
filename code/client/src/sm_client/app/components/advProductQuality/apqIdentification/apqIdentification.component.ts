@@ -3,44 +3,45 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import * as lodash from 'lodash';
+import lodash from "lodash";
+import $log from 'hlog';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AdvProductQualityRequestDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaDropDownSelectOptions, TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipQaDropDownSelectOptions, TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality.domain";
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTypeDomain } from "../apqAdministration/moduleSetup/apqType/apqType.domain";
-import { TipUiSortableOptions, TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
-import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
@@ -94,6 +95,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     // Find forms
     isOwnerValid: boolean;
+    warningMessage: string;
+    originalPONumber: string;
+    originalPOLineNumber: number;
+    originalReleaseNumber: number;
+    loadedApqPn: string;
 
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
@@ -155,8 +161,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain, public router: Router,
-        private cdr: ChangeDetectorRef) {
+        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain, public router: Router) {
         super( 'apqIdentification', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
 
         let url = new URL(window.location.href);
@@ -172,17 +177,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.domain.currentTab = this.name;
     }
 
-    // TrackBy function to help Angular track array changes
-    trackByElementId(index: number, element: TipQaUiElement): any {
-        return element ? element.id : index;
-    }
-
     ngOnInit(): void {
         super.onInit();
-        
+
         // Initialize language variables - this was missing and causing vari[0] to be undefined
         this.vari = this.angularDataService.returnLanguage();
-        
+
         if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
@@ -230,7 +230,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.initializeUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.initializeApqIdentificationFields();
         });
 
@@ -241,16 +241,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     ngAfterViewInit(): void {
-        // Check if vari is initialized before proceeding
-        if (this.vari) {
-            this.initializeApqIdentificationFields();
-        } else {
-            // Wait for language to be ready, then initialize
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
-                this.initializeApqIdentificationFields();
-            });
-        }
+        this.initializeApqIdentificationFields();
     }
 
     setLanguageFromUiConfiguration() {
@@ -262,9 +253,6 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     initializeUILayout() {
         this.loadUILayout().then(() => {
-            // Force Angular change detection after arrays are populated
-            this.cdr.detectChanges();
-            
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
@@ -287,10 +275,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier")
                 ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
                 : false);
+            this.setSupplierAndSiteCodeReadOnly(true);
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             this.subscribeForRecordLockNotification();
         });
+
     }
 
     getAllAttachmentBarSettings () {
@@ -307,6 +297,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     getApqRecordForIdentification() {
         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
+        this.loadedApqPn = this.apqRecord.apqPn;
     }
 
     getCombinedArrayOfAllSection() {
@@ -423,14 +414,14 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 return super.loadUILayout(params).then(result => {
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
-                        // this.domain.uiLayout = result;
+                        // this.domain.uiLayout = result; // TODO:
                         if (uiLayoutObj) {
-                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
+                            $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
+                            $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -610,7 +601,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.formatDatesToString(apqRecordParams.apqRecord);
 
         this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
+            $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -620,7 +611,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 }
             } else {
                 if (this.dmWhereUsedDataChanged && data?.apqData?.apqRecord?.apqsn) {
-                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "APQ", data.apqData.apqRecord.apqsn, 
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "APQ", data.apqData.apqRecord.apqsn,
                         data.apqData.apqRecord.apqsn, data.apqData.apqRecord.apqPn);
                 }
                 let apqRecord = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
@@ -679,7 +670,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    updateSiteCode(siteCodeReadOnly: boolean) {
+    updateSiteCode(siteCodeReadOnly: boolean = false) {
         if (this.apqRecord) {
             if (this.userData.restrictSupplier && isNullOrEmptyZeroAsNotNull(this.apqRecord.siteCode)) {
                 let siteCodeList: string[] = [];
@@ -715,11 +706,16 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
                 .then(result => result.body)
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    let siteCodeList = [];
+                    if (data.siteCodeList) {
+                        siteCodeList = data.siteCodeList;
+                    } else if (this.apqRecord.siteCode) {
+                        siteCodeList = [this.apqRecord.siteCode];
+                    }
                     if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                         this.apqRecord.siteCode = "";
                     }
-                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r }));
                 });
         }
     }
@@ -732,14 +728,17 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
-        if (this.apqRecord) {
+        if (this.apqRecord && selectedRow && selectedRow.length > 0) {
             this.apqRecord.apqPo = selectedRow[0].poNumber;
             this.apqRecord.apqLn = selectedRow[0].poLine;
             this.apqRecord.releaseNum = selectedRow[0].releaseNum;
             this.apqRecord.apqPn = selectedRow[0].partNumber;
+            this.apqRecord.apqSupplier = selectedRow[0].supplier;
+            this.apqRecord.siteCode = selectedRow[0].siteCode;
+            this.updateSiteCode(false);
+            this.updateSupplierAndSiteCodeField(false, this.apqRecord);
             this.loadPartNumberDetails(this.apqRecord.apqPn);
-            // this.updateSiteCode();
-            this.partNumberChanged();
+            this.partNumberChanged(true);
             this.focusId = "apqPo";
             this.doFocus();
         }
@@ -788,7 +787,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.partInfoFromItemMaster(selectedRow[0]);
         }
-        this.partNumberChanged();
+        this.partNumberChanged(true);
         this.focusId = "apqPn";
         this.doFocus();
     }
@@ -1001,7 +1000,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     lookupSupplier () {
         this.updateSiteCode(false);
     }
-    
+
     addDataSegment() {
         this.dataSegmentFindForm.loadComponent()
             .then(element => super.addDataSegment(element))
@@ -1009,10 +1008,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     lookupPartNumber () {
         if (this.apqRecord && this.apqRecord.apqPn) {
-            this.loadPartNumberDetails(this.apqRecord.apqPn)
-                .then(() => this.partNumberChanged());
+            this.loadPartNumberDetails(this.apqRecord.apqPn).then(() => {
+                this.partNumberChanged(true);
+            });
         } else {
             this.partInfoFromItemMaster({});
+            this.loadedApqPn = "";
         }
     }
 
@@ -1155,6 +1156,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "bindValue":               "apqPo",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openPoNumberFindForm.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "maxlength":               20,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1174,6 +1177,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "dataSource":          this.apqRecord,
                 "bindValue":               "apqLn",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1193,6 +1198,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "dataSource":          this.apqRecord,
                 "bindValue":               "releaseNum",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             this.lookUpPODetails.bind(this),
+                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
                 "minimum":                 0,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1315,7 +1322,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "dataSource":          this.apqRecord,
                 "bindValue":               "apqPn",
                 "ngClickEvent":        this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":       this.partNumberChanged.bind(this),
+                "ngChangeEvent":       this.partNumberChanged.bind(this, false),
                 "ngBlurEvent":         this.lookupPartNumber.bind(this),
                 "maxlength":               50,
                 "isLockIconVisible":       true,
@@ -1773,8 +1780,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (this.isFromUIConfig && this.apqTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
-                ...this.standardView
-    ]
+                ...this.standardView,
+            ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;
@@ -1807,8 +1814,213 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    partNumberChanged(): void {
+    partNumberChanged(shouldDoFlowOver: boolean): void {
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
+
+        if(shouldDoFlowOver) {
+            this.flowOverCustomElementFromItemMaster();
+        }
     }
-}// Missing CommonModule export
+
+    flowOverCustomElementFromItemMaster(): void {
+        if (this.apqRecord && this.apqRecord.apqPn && this.apqRecord.apqPn != this.loadedApqPn) {
+            this.handleFlowableCustomElementFromItemMaster(this.apqRecord.apqPn);
+            this.loadedApqPn = this.apqRecord.apqPn;
+        }
+    }
+
+    handleFlowableCustomElementFromItemMaster(partNumber) {
+        let params = {
+            "partNumber":                  partNumber,
+            "businessUnit":                this.userData.businessUnit,
+            "fetchFlowableCustomElements": true
+        };
+        this.tipSharedService.angularDataService.getItemMaster(params).subscribe(data => {
+            if (data.body.message) {
+               this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.body.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.body.itemMaster && data.body.flowableCustomElements && data.body.flowableCustomElements.length > 0) {
+                this.flowItemMasterCustomDataToApqRec(data.body.flowableCustomElements);
+            }
+        });
+    }
+
+    flowItemMasterCustomDataToApqRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
+    }
+
+    loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "poNumber":     isNullOrEmptyString(this.apqRecord.apqPo) ? this.apqRecord.apqPo : (this.apqRecord.apqPo).toUpperCase(),
+            "poLine":       this.apqRecord.apqLn,
+            "releaseNum":   this.apqRecord.releaseNum
+        };
+        this.advProductQualityService.validatePO(params)
+            .subscribe(data => {
+                let message = data.message;
+                if (message && shouldDisplayValidation) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.poValidationFailure();
+                    } else {
+                        this.clearPartNumberAndRelatedFields();
+
+                        if (this.domain.getApqType().poNumberValidate === 'L') {
+                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                .then(response => {
+                                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.poValidationSuccess(data);
+                                    } else {
+                                        this.poValidationFailure();
+                                    }
+                                });
+                        } else {
+                            this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.poValidationFailure();
+                        }
+                    }
+                } else {
+                    this.poValidationSuccess(data);
+                }
+            });
+    }
+
+    poValidationFailure(): void {
+        this.updateSupplierAndSiteCodeField();
+    }
+
+    poValidationSuccess(data: PartNumberResponseDTO) {
+        this.updateSupplierAndSiteCodeField(false, data);
+        this.updateSiteCode(false);
+        if (data.partNumber && data.partNumber !== this.apqRecord.apqPn) {
+            this.apqRecord.apqPn = data.partNumber;
+            this.loadedApqPn = this.apqRecord.apqPn;
+            this.loadPartNumberDetails(this.apqRecord.apqPn);
+            this.partNumberChanged(true);
+        }
+    }
+
+    setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {
+        this.isSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted).then(isFieldReadOnly => {
+			if (this.lookUpUIElementById?.has("apqSupplier")) {
+				this.lookUpUIElementById.get("apqSupplier").isReadOnly = (isFieldReadOnly || this.domain.getApqType()?.lockSupplierFld == 'T');
+			}
+			if (this.lookUpUIElementById?.has("siteCode")) {
+				this.lookUpUIElementById.get("siteCode").isReadOnly = (isFieldReadOnly || this.domain.getApqType()?.lockSiteCode == 'T') ;
+			}
+		});
+    }
+
+    validatePoValues(): boolean {
+        return (this.apqRecord?.apqPo && this.apqRecord.apqLn != null && this.apqRecord.releaseNum != null);
+    }
+
+    clearPartNumberAndRelatedFields() {
+        this.apqRecord.apqPn = "";
+        this.loadedApqPn = this.apqRecord.apqPn;
+        this.apqRecord.partDescription = "";
+        this.apqRecord.mfgPartNumber = "";
+        this.apqRecord.apqCommodity = "";
+        this.apqRecord.apqPnRev = "";
+        this.apqRecord.apqMslLevel = "";
+        this.apqRecord.apqBuyer = "";
+        this.apqRecord.apqModelNumber = "";
+        this.apqRecord.apqPartCriticality = "";
+        this.apqRecord.apqDrawNum = "";
+       this.updateSupplierAndSiteCodeField();
+    }
+
+    lookUpPODetails() {
+        if (this.isPoValuesUpdated()) {
+            if (this.validatePoValues()) {
+                this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getApqType()?.poNumberValidate));
+            } else {
+                this.updateSupplierAndSiteCodeField();
+            }
+        }
+    }
+
+    lookUpPODetailsBeforeUpdate() {
+        this.originalPONumber = this.apqRecord.apqPo;
+        this.originalPOLineNumber = this.apqRecord.apqLn;
+        this.originalReleaseNumber = this.apqRecord.releaseNum;
+    }
+
+    isPoValuesUpdated(): boolean {
+        return (this.apqRecord.apqPo != this.originalPONumber || this.apqRecord.apqLn != this.originalPOLineNumber || this.apqRecord.releaseNum != this.originalReleaseNumber);
+    }
+
+    isValidSupplierAndPoNumberCombination(isInvalidPoForSupplierRestricted: boolean = false): boolean {
+        if(this.domain.supplierRestrictionObj.supplierRestricted) {
+            return !isInvalidPoForSupplierRestricted;
+        }
+        return !isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier);
+    }
+
+    isSupplierAndSiteCodeReadOnly(needValidationCheck: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {
+        if(!needValidationCheck) {
+			return Promise.resolve((this.validatePoValues() && this.isValidSupplierAndPoNumberCombination(isInvalidPoForSupplierRestricted)) ||
+			this.readOnlyBasedOnSupplier("apqSupplier") || this.isIdentificationViewOnly());
+		} else {
+			return this.isValidPo().then(isValidPoNumber => {
+				if((this.validatePoValues() && isValidPoNumber) ||
+				this.readOnlyBasedOnSupplier("apqSupplier") || this.isIdentificationViewOnly() ) {
+					return true;
+				} else {
+					return false;
+				}
+			})
+		}
+    }
+
+    isValidPo(): Promise<boolean> {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "poNumber":     isNullOrEmptyString(this.apqRecord.apqPo) ? this.apqRecord.apqPo : (this.apqRecord.apqPo).toUpperCase(),
+            "poLine":       this.apqRecord.apqLn,
+            "releaseNum":   this.apqRecord.releaseNum
+        };
+        let isValidPoNumber = true;
+        return firstValueFrom(this.advProductQualityService.validatePO(params))
+            .then(data => {
+                if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
+                    isValidPoNumber = false;
+                }
+                return isValidPoNumber;
+            })
+
+    }
+
+    updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
+		let isInvalidPoForSupplierRestricted: boolean = false;
+        let apqSupplier = "";
+        if(!isNullOrEmptyZeroAsNotNull(data?.apqSupplier)) {
+            apqSupplier = data?.apqSupplier;
+        } else if(!isNullOrEmptyZeroAsNotNull(data?.supplier)) {
+            apqSupplier = data?.supplier;
+        }
+        if((!isNullOrEmptyZeroAsNotNull(apqSupplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
+            this.apqRecord.apqSupplier = apqSupplier;
+            this.apqRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
+        } else {
+            this.apqRecord.apqSupplier = this.userData.restrictSupplier;
+            this.apqRecord.siteCode = this.userData.restrictSupplierSite;
+            isInvalidPoForSupplierRestricted = true;
+        }
+		this.setSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted);
+	}
+
+}

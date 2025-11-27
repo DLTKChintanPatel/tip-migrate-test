@@ -283,9 +283,9 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PARTREV_REQUIRED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.setFieldFocus("partRevision");
             });
-        } else if (this.isManufacturingPlanRequired() && this.isNullOrEmpty(this.workOrderData.mrpRouteRev)) {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ENTER_MRP_REVISION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.setFieldFocus("mrpRouteRev");
+        } else if (this.isManufacturingPlanRequired() && this.isNullOrEmpty(this.workOrderData.routingRevision)) {  // TFS-2506375
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ENTER_ROUTING_REVISION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.setFieldFocus("routingRevision");  // TFS-2506375
             });
         } else if ((!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0) || this.workOrderData.orderQty == 0) {
             let warningMessage = this.vari[0].ENTER_ORDER_QTY;
@@ -650,7 +650,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         if (this.queryWO) {
             this.domain.currentWorkOrderData.workOrder = data.workOrder;
         } else if (this.queryWOTemplateUsed) {
-            this.domain.currentWorkOrderData.woRoutingTemplate = data.workOrder;
+            this.domain.currentWorkOrderData.workOrderTemplateUsed = data.workOrder;  // TFS-2506375: Renamed from woRoutingTemplate
         } else {
             if (data.workOrder) {
                 let params: WorkOrderRequestDTO = {
@@ -665,19 +665,21 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         })
                     } else if (data.workOrder) {
                         let woData = data.workOrder;
-                        this.domain.currentWorkOrderData.woRoutingTemplate = woData.workOrder;
+                        this.domain.currentWorkOrderData.workOrderTemplateUsed = woData.workOrder;  // TFS-2506375: Renamed from woRoutingTemplate
                         let warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
                         warningMessage = warningMessage.replace("%1%", woData.workOrder);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.okClick();
                         })
-                        this.workOrderData.woRoutingTemplate = woData.workOrder;
-                        this.workOrderData.woRoutingTemplateRev = woData.routeRev;
+                        this.workOrderData.workOrderTemplateUsed = woData.workOrder;  // TFS-2506375: Renamed from woRoutingTemplate
+                        this.workOrderData.woRoutingTemplateRev = woData.auditTrailRevision;
                         this.workOrderData.templateRoutingSeqIdUsed = null;
                         this.workOrderData.templateRouteCodeUsed = "";
                         this.workOrderData.templateRouteRevUsed = null;
                         this.workOrderData.templateRouteNumberUsed = null;
-                        this.workOrderData.mrpRouteRev = "";
+                        this.workOrderData.routingRevision = woData.routingRevision || "";  // TFS-2506375: Auto-populate Routing Revision from Work Order if exists
+                        this.workOrderData.planNumber = woData.planNumber;  // TFS-2506375: Auto-populate Plan Number from Work Order
+                        this.workOrderData.planRevision = woData.planRevision;  // TFS-2506375: Auto-populate Plan Revision from Work Order
                         this.skipSpecificRouting = false;
                         this.domain.recordEdited = true;
                         this.getWorkOrderAssociatedPlan();
@@ -771,13 +773,13 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         this.okClick();
                     })
                     this.workOrderData.templateRouteCodeUsed = routeCodeRowData.routeCode;
-                    this.workOrderData.templateRouteRevUsed = routeCodeRowData.routeRev;// May be it's a counter.
+                    this.workOrderData.templateRouteRevUsed = routeCodeRowData.auditTrailRevision;// May be it's a counter.
                     this.workOrderData.templateRouteNumberUsed = routeCodeRowData.routeNumber;
                     this.workOrderData.templateRoutingSeqIdUsed = routeCodeRowData.routingSequenceId;
-                    //this.workOrderData.mrpRouteRev = routeCodeRowData.mrpRouteRev;
+                     this.workOrderData.routingRevision = routeCodeRowData.routingRevision;  // TFS-2506375 Obtain Routing Revision from Route Code
                     this.workOrderData.planNumber = routeCodeRowData.planNumber;
                     this.workOrderData.planRevision = routeCodeRowData.planRevision;
-                    this.workOrderData.woRoutingTemplate = "";
+                    this.workOrderData.workOrderTemplateUsed = "";  // TFS-2506375: Renamed from woRoutingTemplate
                     this.workOrderData.woRoutingTemplateRev = null;
                     this.skipSpecificRouting = false;
                     this.domain.recordEdited = true;
@@ -821,7 +823,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrder) {
             let params: WoOpStepRelRequestDTO = {
                 "workOrder":    this.domain.selectedListRow.workOrder,
-                "routeRev":     this.domain.selectedListRow.routeRev,
+                "auditTrailRevision":     this.domain.selectedListRow.auditTrailRevision,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -926,7 +928,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             "partNumber":   this.workOrderData.partNumber,
             "partRevision": this.workOrderData.partRevision,
             "alternate":    this.workOrderData.alternate,
-            "mrpRouteRev":  this.workOrderData.mrpRouteRev,
+            "routingRevision":  this.workOrderData.routingRevision,  // TFS-2506375: Renamed from mrpRouteRev
             "routeNumber":  lodash.get(this, "workOrderData.routeNumber", 1),
             "businessUnit": this.userData.businessUnit
         };

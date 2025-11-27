@@ -20,10 +20,10 @@
             <button id='menuItemAccessDetailsButton4' class="btn" [disabled]="!domain.accessTypeChanged || domain.viewOnlyUser" (click)="confirmCancelChanges()">{{vari[0].CANCEL}}</button>
         </div>
         <div class="col-md-4">
-            <button id='menuItemAccessDetailsButton5' class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button id='menuItemAccessDetailsButton6' class="btn" title="Back" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button id='menuItemAccessDetailsButton7' class="btn" title="Forward" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button id='menuItemAccessDetailsButton8' class="btn" title="End" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton5' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="isFirstRecordDisabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton6' class="btn" title="Back" (click)="prevRecord()" [disabled]="isFirstRecordDisabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton7' class="btn" title="Forward" (click)="nextRecord()" [disabled]="isLastRecordDisabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='menuItemAccessDetailsButton8' class="btn" title="End" (click)="lastRecord()" [disabled]="isLastRecordDisabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         </div>
     </div>
     <p></p>

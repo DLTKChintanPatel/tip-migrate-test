@@ -61,6 +61,8 @@ import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateIntervalControlRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateRelatedSegmentRequestDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -118,6 +120,9 @@ public class ItemMasterService {
     
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private ValidationService validationService;
 
     @Autowired
     private ExportLicenseService exportLicenseSvc;
@@ -272,7 +277,62 @@ public class ItemMasterService {
                     itemMasterRecord = new GItemMaster();
                 }
             }
-            if(isNullorEmpty(response.getMessage()) && (itemMasterRecord != null)){          
+            if(isNullorEmpty(response.getMessage()) && (itemMasterRecord != null)){
+
+                // Validate Part Group before save
+                if (!isNullorEmpty(request.getPartGroup())) {
+                    ResultAndMessage validationResult = validationService.validatePartGroup(
+                        request.getPartGroup(), businessUnitList, ValidationType.Validation);
+
+                    if (!validationResult.isSuccessful) {
+                        response.setMessage("PLEASE_ENTER_A_VALID_PART_GROUP");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+                }
+
+                // Validate Factory Code before save
+                if (!isNullorEmpty(request.getFactoryCode())) {
+                    ResultAndMessage validationResult = validationService.validateFactory(
+                        request.getFactoryCode(), request.getBusinessUnit(), ValidationType.Validation, EnumTypes.MODULE_NAME.IM);
+
+                    if (!validationResult.isSuccessful) {
+                        response.setMessage("Please enter a valid Factory Code before continuing");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+                }
+
+                // Validate Commodity Code before save
+                if (!isNullorEmpty(request.getCommRefNum())) {
+                    ResultAndMessage validationResult = validationService.validateCommodityCode(
+                        request.getCommRefNum(), businessUnitList, ValidationType.Validation);
+
+                    if (!validationResult.isSuccessful) {
+                        response.setMessage("Please enter a valid Commodity Code before continuing");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+                }
+
+                // Validate Route Code/Route Number before save
+                if (!isNullorEmpty(request.getRouteCodeSn()) && (request.getRouteNumber() == null || request.getRouteNumber() <= 0)) {
+                    response.setMessage("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+
+                if (!isNullorEmpty(request.getRouteCodeSn()) && request.getRouteNumber() != null && request.getRouteNumber() > 0) {
+                    ResultAndMessage validationResult = validationService.validateRouteCode(
+                        request.getRouteCodeSn(), request.getRouteNumber(), businessUnitList, ValidationType.Validation);
+
+                    if (!validationResult.isSuccessful) {
+                        response.setMessage("PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING");
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return response;
+                    }
+                }
+
 
                 if(req.isIsCreating()){
                     if(hasValidSnBasedOnSNpattern(request, response)){
@@ -285,7 +345,7 @@ public class ItemMasterService {
                         updateItemMasterDTO(itemMasterRecord, request);
                     }
                     else{
-                        return response;                   
+                        return response;
                     }
                 }
                 else if(req.isIsUpdating()){
@@ -334,6 +394,7 @@ public class ItemMasterService {
         GBusinessUnit parentBuObj = getParentBuObject(buObj);
         if("F".equals(buObj.getBuIsMasterBu()) && (buObj.getParentBu() == null || !buObj.getParentBu().equals(buObj.getBusinessUnit())) && "T".equals(parentBuObj.getAllowMassUpdateItemMaster())){
             List<String> businessUnitList = businessUnitService.getChildBusinessUnits(parentBuObj.getBusinessUnit());
+            businessUnitList.remove(buObj.getBusinessUnit());
             List<GItemMaster> allItemMasterFromCBU = itemDAO.getItemMasterListFromAllCBUByPn(businessUnitList, currentRecord.getPartNumber());
             if(!isNull(allItemMasterFromCBU)){
                 for(GItemMaster itemMaster: allItemMasterFromCBU){
@@ -550,6 +611,40 @@ public class ItemMasterService {
         List<ItemMasterDTO> reqData = request.getItemMasterList();
         List<ItemMasterDTO> updatedItemMasterList = new ArrayList<>();
         if(!isNull(reqData) && !reqData.isEmpty()){
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(reqData.get(0).getBusinessUnit());
+
+            // Validate Part Group for Mass Update
+            if(request.getClearPartGroup().equals("F") && !isNullorEmpty(request.getPartGroup())) {
+                ResultAndMessage validationResult = validationService.validatePartGroup(
+                    request.getPartGroup(), businessUnitList, ValidationType.Validation);
+
+                if (!validationResult.isSuccessful) {
+                    response.setMessage("PLEASE_ENTER_A_VALID_PART_GROUP");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+
+            // Validate Route Code/Route Number for Mass Update
+            if(request.getClearRouteCode().equals("F") && !isNullorEmpty(request.getRouteCode()) &&
+               (request.getRouteNumber() == null || request.getRouteNumber() <= 0)) {
+                response.setMessage("ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+
+            if(request.getClearRouteCode().equals("F") && !isNullorEmpty(request.getRouteCode()) &&
+               request.getRouteNumber() != null && request.getRouteNumber() > 0) {
+                ResultAndMessage validationResult = validationService.validateRouteCode(
+                    request.getRouteCode(), request.getRouteNumber(), businessUnitList, ValidationType.Validation);
+
+                if (!validationResult.isSuccessful) {
+                    response.setMessage("PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                    return response;
+                }
+            }
+
             for(ItemMasterDTO  itemMasterDTO: reqData){
                 GItemMaster itemMaster = itemDAO.getItemMaster(itemMasterDTO.getPartNumber(), itemMasterDTO.getBusinessUnit());
                 if(request.getClearRouteCode().equals("T") && isNullorEmpty(request.getRouteCode())){

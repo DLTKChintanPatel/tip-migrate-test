@@ -891,14 +891,7 @@ public class NonconformanceListService {
                     break;
                 case "SHAND_NC_MEMO":
                     sql.append("(");
-                    queryService.buildCriteriaString("NC_MEMO_TEXT.MEMO_TEXT", curr.getOp(), curr.getValues(), curr.getOp().getTemplate(), sql);
-//                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-//                        sql.append("CATSEARCH(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
-//                    } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-//                        sql.append("CONTAINS(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
-//                    } else {
-//                        sql.append("1 = 1");
-//                    }
+                    queryService.buildOptimizedMemoTextQuery("NC_MEMO_TEXT.MEMO_TEXT", sql, curr);
                     sql.append(")");
                     criteria.set(critIdx, sql.toString());
                     break;
@@ -1101,7 +1094,7 @@ public class NonconformanceListService {
         Map<Long, List<NcSQMListDTO>> resultMap = nonconformanceListDAO.getListNcForPagination(supplierSiteCodeMap ,
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions,
                 buList, utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode(),
-                userInfo.getLoginId(), !isNullorEmpty(userInfo.getRestrictSupplier()), includeFailChain, loadOptions, exportingData);
+                userInfo.getLoginId(), !isNullorEmpty(userInfo.getRestrictSupplier()), includeFailChain, loadOptions, exportingData, showLine);
 
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
         Long totalCount = 0L;
@@ -1151,4 +1144,5 @@ public class NonconformanceListService {
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         return queryListPagination(qOptions, false, false, false, null, null, null, null, false);
     }
+
 }

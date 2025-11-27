@@ -1,19 +1,21 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter} from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef} from '@angular/core';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { TipQaUiElement } from '../tip-qa-ui.types';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
-import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-check-box',
   templateUrl: './tip-qa-ui-check-box.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
         DxCheckBoxModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
     @Input() isDisabled: boolean;
@@ -22,17 +24,22 @@ export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
     @Output() valueChange = new EventEmitter<string>();
 
     checkBoxValue: boolean;
-    
-    constructor() {
+
+    constructor(private cdr: ChangeDetectorRef) {
     }
 
     ngOnInit(): void {
         this.setCheckBoxValue();
+        this.cdr.markForCheck();
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes["value"]) {
           this.setCheckBoxValue();
+          this.cdr.markForCheck();
+        }
+        if (changes["element"] && this.element) {
+          this.cdr.markForCheck();
         }
     }
 
@@ -49,11 +56,13 @@ export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
         if (this.element.ngChangeCheckboxEvent) {
             this.element.ngChangeCheckboxEvent(event, this.element);
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 
     setCheckBoxValue(): void {
-        this.checkBoxValue = this.value == null ? undefined : 
+        this.checkBoxValue = this.value == null ? undefined :
             (this.value == "T") ? true : false;
-        
+        this.cdr.markForCheck();
     }
 }

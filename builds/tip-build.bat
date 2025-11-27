@@ -46,6 +46,8 @@ REM To make a production build, references to localhost need to be removed.
 powershell -command "& {(Get-Content .\src\sm_client\login.html) | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/sm/login''', 'ajax(''/TipQAWeb/sm/login'''} | Set-Content .\src\sm_client\login.html}"
 powershell -command "& {(Get-Content .\src\sm_client\sfe\login.html) | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/sm/login''', 'ajax(''/TipQAWeb/sm/login'''} | Set-Content .\src\sm_client\sfe\login.html}"
 powershell -command "& {(Get-Content .\src\sm_client\home.html)  | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/authorize''', 'ajax(''/TipQAWeb/authorize'''} | Set-Content .\src\sm_client\home.html}"
+powershell -command "& {(Get-Content .\src\sm_client\home.html) | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/sqm/getUser''', 'ajax(''/TipQAWeb/sqm/getUser'''} | Set-Content .\src\sm_client\home.html}"
+powershell -command "& {(Get-Content .\src\sm_client\home.html) | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/getLanguageBasedOnPreference''', 'ajax(''/TipQAWeb/getLanguageBasedOnPreference'''} | Set-Content .\src\sm_client\home.html}"
 powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.html)  | ForEach-Object { $_ -replace 'assets', 'TipQAWeb/views/assets'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.html}"
 powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache)  | ForEach-Object { $_ -replace 'assets', 'TipQAWeb/views/assets'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache}"
 powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache)  | ForEach-Object { $_ -replace 'images', 'TipQAWeb/views/images'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache}"
@@ -124,7 +126,7 @@ goto :EOF
 set serverHash=%~1
 set clientHash=%~2
 set teamcityBuildNum=%~3
-set CostpointViewCompatibleVersion=2.0
+set CostpointViewCompatibleVersion=2.1
 set OracleViewCompatibleVersion=1.4
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DteamcityBuildNum=%teamcityBuildNum% -DCostpointViewCompatibleVersion=%CostpointViewCompatibleVersion% -DOracleViewCompatibleVersion=%OracleViewCompatibleVersion% -DexcludedFolders="asset/**, handheldasset/**"
 
@@ -176,7 +178,7 @@ call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash% -DCostpoint
 cd ..
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\..\..\builds\product\SQLViewUtility.jar
 copy /B SQLViewUtiltyApplication\target\SQLViewUtility.jar ..\..\..\builds\build_root\SQLViewUtility.jar
-copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV20.zip ..\..\..\builds\product\TIPQAcpupdatesV20.zip
+copy /B SQLViewUtiltyApplication\target\TIPQAcpupdatesV21.zip ..\..\..\builds\product\TIPQAcpupdatesV21.zip
 
 cd ..
 cd ..
@@ -195,7 +197,7 @@ del .\tipqa-help.zip
 xcopy /s \\hq1fsprd1vs\DeltekProducts\TIP\Operations\thirdparty\tomcat10\apache-tomcat.zip build_root\apache-tomcat.zip* /Y
 
 
-call builder-cli build TIPQA.xml windows-x64 --setvars project.outputDirectory=product/ project.version="10.19.3"
+call builder-cli build TIPQA.xml windows-x64 --setvars project.outputDirectory=product/ project.version="10.20"
 
 del .\build_root\apache-tomcat.zip
 

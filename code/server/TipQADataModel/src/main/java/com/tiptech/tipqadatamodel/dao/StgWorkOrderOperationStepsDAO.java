@@ -94,7 +94,7 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
     }
 
     public GWorkOrderOperationSteps getGWoOperationSteps(String workOrder, Long stepOrder, Long stepOrderSub,
-                                                         Long routeRev, String hostOrganization, Long hostItemid,
+                                                         Long auditTrailRevision, String hostOrganization, Long hostItemid,
                                                          String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
 
@@ -117,8 +117,8 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
         sql.append(" AND gwoos2.STEP_ORDER = gwoos.STEP_ORDER \n");
         sql.append(" AND gwoos2.STEP_ORDER_SUB = gwoos.STEP_ORDER_SUB \n");
         sql.append(" AND gwoos2.BUSINESS_UNIT = gwoos.BUSINESS_UNIT \n");
-        if(routeRev != null) {
-            sql.append(" AND gwoos2.ROUTE_REV <= :routeRev \n");
+        if(auditTrailRevision != null) {
+            sql.append(" AND gwoos2.AUDIT_TRAIL_REVISION <= :auditTrailRevision \n");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append(" AND ROWNUM = 1");
@@ -133,8 +133,8 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
         query.setParameter("stepOrderSub", stepOrderSub);
         query.setParameter("hostItemId", hostItemid);
         query.setParameter("businessUnit", businessUnit);
-        if(routeRev != null) {
-            query.setParameter("routeRev", routeRev);
+        if(auditTrailRevision != null) {
+            query.setParameter("auditTrailRevision", auditTrailRevision);
         }
 
         GWorkOrderOperationSteps response = (GWorkOrderOperationSteps) query.uniqueResult();
@@ -147,17 +147,23 @@ public class StgWorkOrderOperationStepsDAO extends BaseDAO {
             response.setStepOrderSub(stepOrderSub);
             response.setHostOrganization(hostOrganization);
             response.setHostItemid(hostItemid);
-            response.setRouteRev(routeRev);
+            response.setAuditTrailRevision(auditTrailRevision);
         }
 
         return response;
     }
 
     public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit) {
+        return getStgWoOperationSteps(routeHeaderId, businessUnit, Boolean.TRUE);
+    }
+
+    public List<StgWorkOrderOperationSteps> getStgWoOperationSteps(long routeHeaderId, String businessUnit, Boolean includeRStatus) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        if(Boolean.TRUE.equals(includeRStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        }
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         conditions.add(new QueryCondition(ConditionType.EQ, "workOrderRouteHeaderId", routeHeaderId));

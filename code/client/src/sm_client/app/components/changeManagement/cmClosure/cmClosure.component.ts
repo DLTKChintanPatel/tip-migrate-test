@@ -2,7 +2,8 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import * as lodash from 'lodash';
+import lodash from "lodash";
+import $log from 'hlog';
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -20,8 +21,8 @@ import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtil
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
@@ -63,10 +64,13 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
+
+    @ViewChild(TipZoomMemoFormComponent)
+    zoomMemoForm: TipZoomMemoFormComponent;
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmClosureService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain, router: Router) {
         super('cmClosure', domain, tipSharedService, notificationService, changeManagementService, router);
-        
+
     }
 
     ngOnInit(): void {
@@ -275,12 +279,12 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
+                            $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
+                            $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -370,7 +374,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         this.formatDatesToString(cmRecordParams.cmRecord);
 
         this.changeManagementService.saveOrUpdateCmRecord(cmRecordParams).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
+            $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -387,7 +391,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                         this.domain.doNotCheckRecordLockStatus = true;
                         this.subscribeForRecordLockNotification();
                         this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                        this.initializeCmClosureFields() 
+                        this.initializeCmClosureFields()
                     });
             }
         });
@@ -514,7 +518,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                 "attachmentSettings":      this.closureAttachSettings,
                 "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
                 "dataSource":              this.cmRecord,
-                "dataSourceName":          "cmRecord", 
+                "dataSourceName":          "cmRecord",
                 "bindValue":               "closureComment",
                 "width":                   "col-md-12",
                 "ngChangeEvent":           this.updateClosureComment.bind(this),
@@ -555,4 +559,4 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}// Missing CommonModule export
+}

@@ -1,6 +1,7 @@
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
 'use strict';
+import $log from 'hlog';
 import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';
@@ -63,7 +64,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     documentReversalWarning: string;
     documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
-  
+
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
         this.domain.warehouseFindForm.componentSetter(e);
     }
@@ -91,7 +92,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     @ViewChild(PartFamilyFindFormComponent) set PartFamilyFindFormInit(e: PartFamilyFindFormComponent) {
         this.domain.partFamilyFindForm.componentSetter(e);
     }
-   
+
     @ViewChild(PartGroupFindFormComponent) set PartGroupFindFormInit(e: PartGroupFindFormComponent) {
         this.domain.partGroupFindForm.componentSetter(e);
     }
@@ -121,7 +122,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         super("riMaintenance", receivingMaintenanceService, domain, tipSharedService, router);
         this.riMaintenanceService = receivingMaintenanceService;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         this.findFormLoaded = {};
@@ -162,11 +163,11 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
 
         super.activate();
         this.validateUnAuthorizedMBUAccess("RIfrmRiRecord70","");
-    
+
     }
     ngOnDestroy(): void {
         super.onDestroy();
-        
+
     }
 
     ngAfterViewInit(): void {
@@ -228,6 +229,8 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         }
     }
 
+
+
     allowFirst() {
         return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentRiMaintenanceGridResults.length;
     }
@@ -276,7 +279,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
 
         return firstValueFrom (this.receivingMaintenanceService.getSiPwAdmin(params))
             .then(data => {
-                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
+                $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.navigate(['error'], {
                         "data": data.message
@@ -291,7 +294,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     checkNavigationValidity(transitionInfo?: StateTransitionInfo) {
         let tabs = [ "rimaintenanceidentification", "rimaintenancedatedetail", "rimaintenanceclausecode", "rimaintenancetraceablecodes" ];
         for (let tab of tabs) {
-            
+
          if (transitionInfo.goingToState.includes(tab)) {
                  return true;
             }
@@ -305,7 +308,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -324,7 +327,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 break;
             }
             case "tip:logout":
-                // TODO: Fix hlog usage - $log.info("unloadHandler");
+                $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }
@@ -357,7 +360,8 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createNewRecord": true,
                 "createInspOrigin": this.createInspOrigin
             };
-            this.navigate(['/app/rimaintenance/rimaintenanceidentification'], params);
+            this.domain.recordNew = true;
+            this.navigateWithReload('/app/rimaintenance/rimaintenanceidentification', params);
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
@@ -401,7 +405,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         };
         setHtmlConfigToComponent(this.documentReversalCommentsContainer, editorConfig);
     }
-    
+
     clickReverseButton() {
         if (this.getInspStatus() == 'C') {
             this.documentReversalWarning = this.getVariMessage('REVERSE_STARTED_WARN');
@@ -417,13 +421,13 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             }
         }
     }
-    
+
     showReversalCommentModalAndReverseInspection() {
         this.documentReversalCommentModel = "";
         this.documentReversalAskComments = this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T';
         showModal('#riMaintDocumentReversalMess');
     }
-    
+
     documentReversalClickOk() {
         let reversalComment = this.documentReversalCommentModel;
         if (this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T') {
@@ -453,4 +457,6 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.documentReversalCommentModel = "";
     }
 }
+
+
 

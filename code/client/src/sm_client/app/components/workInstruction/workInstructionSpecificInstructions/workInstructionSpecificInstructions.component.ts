@@ -11,7 +11,7 @@ import { workInstructionSpecificInstructionsService } from "./workInstructionSpe
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { getFirstTinyMCEEditorHtmlElement, removeSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
+import { getFirstTinyMCEEditorHtmlElement, removeSpanElementIfRedundant, shouldRemoveSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 
 import * as lodash from 'lodash';
@@ -480,14 +480,15 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         for (let i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
-                if(removeSpanElementIfRedundant(saveHtml, elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {
-                    redundantElementIds.push(elements[i].id);
+                if(shouldRemoveSpanElementIfRedundant(elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {
+                    saveHtml = removeSpanElementIfRedundant(saveHtml, elements[i].id);
                     continue;
                 }
                 let wrapped = $("<div>" + saveHtml + "</div>");
                 wrapped.find('div.atchbar').remove();
                 wrapped.find('div#cdc-' + elements[i].id).remove();
                 wrapped.find('div#tle-' + elements[i].id).remove();
+                redundantElementIds.push(elements[i].id);
                 saveHtml  = wrapped.html();
             }
         }
@@ -700,8 +701,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         }
         let manufacturingPlanRequired = lodash.cloneDeep(this.domain.workInstructions.selectedWo.manufacturingPlanRequired);
         this.domain.workInstructions.selectedWo = workOrder;
-        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
         this.domain.workInstructions.selectedWo.manufacturingPlanRequired = manufacturingPlanRequired;
         this.convertDates(this.domain.workInstructions.selectedWo);
         if (this.domain.workInstructions.workOrderList) {

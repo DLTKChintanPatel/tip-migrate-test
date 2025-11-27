@@ -1,37 +1,35 @@
 import { Injectable } from "@angular/core";
-import { EventQueueService } from "../../appEvent/event.queue.service";
-import { Correct } from "src/sm_client/app/common/dataservice/domain/correct.model";
-import { CorrectiveActionResponseDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionResponseDTO.model";
-import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";
-import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
-import { CaProcessQueryParams } from "./caList/caList.component";
-import { CaTypeRptTypeRel } from "src/sm_client/app/common/dataservice/domain/caTypeRptTypeRel.model";
-import { GFracasIdentifier } from "src/sm_client/app/common/dataservice/domain/gFracasIdentifier.model";
-import { GPartCriticality } from "src/sm_client/app/common/dataservice/domain/gPartCriticality.model";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { Correct } from "../../common/dataservice/domain/correct.model";
+import { BasicDropdownElement } from "../../types/tipBasicTypes";
+import { CorrectiveActionResponseDTO } from "../../common/dataservice/dto/correctiveActionResponseDTO.model";
+import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
+import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
+import { CaTypeRptTypeRel } from "../../common/dataservice/domain/caTypeRptTypeRel.model";
+import { GFracasIdentifier } from "../../common/dataservice/domain/gFracasIdentifier.model";
+import { GPartCriticality } from "../../common/dataservice/domain/gPartCriticality.model";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { GProcessCodes } from "src/sm_client/app/common/dataservice/domain/gProcessCodes.model";
-import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
-import { GRiskAssessmentLevel } from "src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model";
-import { GCauseCodes } from "src/sm_client/app/common/dataservice/domain/gCauseCodes.model";
-import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";
-import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { CaCategory } from "src/sm_client/app/common/dataservice/domain/caCategory.model";
-import { CalineCaCo } from "src/sm_client/app/common/dataservice/domain/calineCaCo.model";
-import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
-import { CalineD } from "src/sm_client/app/common/dataservice/domain/calineD.model";
-import { CalineCls } from "src/sm_client/app/common/dataservice/domain/calineCls.model";
-import { CaHumanFactorCategory } from "src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model";
-import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
-import { CaTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanDTO.model";
+import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
+import { GCategory } from "../../common/dataservice/domain/GCategory.model";
+import { GRiskAssessmentLevel } from "../../common/dataservice/domain/gRiskAssessmentLevel.model";
+import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
+import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
+import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
+import { CaCategory } from "../../common/dataservice/domain/caCategory.model";
+import { CalineCaCo } from "../../common/dataservice/domain/calineCaCo.model";
+import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
+import { CalineD } from "../../common/dataservice/domain/calineD.model";
+import { CalineCls } from "../../common/dataservice/domain/calineCls.model";
+import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
-import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
-import { popupOkClickType, TipPopupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
-import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
+import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { UserData } from "../../common/user/user";
 
-export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED" 
+export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED"
                         | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED" | "TIP_POPUP_OK_CLICKED" | "RECORD_REFRESHED"
                         | "OPEN_FORCE_LOGIN_MODAL" | "REVERSE_CA";
 
@@ -87,15 +85,9 @@ export interface ExtendedCaRecord extends Correct {
 @Injectable({
     providedIn: "root"
 })
-export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any> implements DomainInterface{
-    userData: any;
-    currentGridResults: CAListResultDTO[];
-    originalCaGridData: CAListResultDTO[];
-    selectedListRow: CAListResultDTO;
-    allSelectedListRows: CAListResultDTO[];
-    currentCaRecordIndex: number;
+export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,CADomainEvents> implements DomainInterface{
+    userData: UserData;
     headerInfo: CaProcessHeaderInfo;
-    originalCurrentSelectedRow: CAListResultDTO;
     caPwadmin: CaPwadmin;
     lockedSn: number;
     lockedByOther: boolean;
@@ -106,7 +98,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     userHasEditAccess: boolean;
     subscribedRecords: number[];
     userHasViewAccessCaType: boolean;
-    
+
     caProcessTypeList: CaTypeRptTypeRel[];
     caTypeToCaProcessReportList:  CaTypeRptTypeRel[];
     allAttachmentBarSettings: any[];
@@ -116,7 +108,6 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     memoMap: Map<any, any>;
     amIdentificationParams: any;
     allowPreviousModule: boolean;
-    gridList: CAListResultDTO[];
     reassignEnabled: any;
     caReturnState: string;
     relatedCaTypeAllowsEdit: any;
@@ -124,9 +115,6 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 	pwadminLoaded: Promise<any>;
 	isCAFromAM: boolean;
     showDetailed: boolean;
-    qfQuery: QueryBuilderQueryType;
-    query: CaProcessQueryParams;
-    startMs: number;
     updateCaType: () => void;
 	caReturnStateCasn: any;
 	factoryListCache: any;
@@ -140,6 +128,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 	addedNewLine: boolean;
     topicSubscribers: any[] = [];
     popupCodeSetupData: PopupSetupResponseDTO;
+    workShiftList: BasicDropdownElement[];
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
     popupOkClickedData: popupOkClickType;
     isRecordRefreshing: boolean = false;
@@ -147,14 +136,14 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     nextRowIndex: number = -1;
     reverseComments: string;
     stateToReturnFromParent: string = null;
+    lastQuery: QueryBuilderQueryType = {};
+    qfQuery: QueryBuilderQueryType;
+    private readonly KEY_NAME = 'compositeKey';
 
     constructor () {
         super();
         this.userData = {};
-        this.currentGridResults = [];
-        this.originalCaGridData = [];
         this.headerInfo = {};
-        this.currentCaRecordIndex = 0;
         this.lockedByOther = false;
         this.lockedSn = 0;
         this.caPwadmin = null;
@@ -178,29 +167,34 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     }
 
     clear () {
-        //this.setCAList({});
-        //this.setDomainData({});
+        this.clearDomainData();
+        this.initGridStateInfo();
+    }
+
+    clearDomainData(): void {
         this.isStateFromCaUIConfig = false;
         this.caData = {};
         this.userHasEditAccess = false;
         this.allAttachmentBarSettings = [];
         this.allAttachmentBarComponents = [];
-        this.currentGridResults = [];
-        this.originalCaGridData = [];
-        this.currentCaRecordIndex = 0;
         this.clearMemoText();
         this.showDetailed = false;
         this.popupCodeSetupData = null;
+        this.workShiftList = null;
         this.processEnabled = false;
-    } 
+    }
 
     clearMemoText () {
         this.memoMap = new Map();
     }
 
-    // dumpToLog () {
-    //     $log.info( 'apDomain ', AP.get( this ) );
-    // }
+    initGridStateInfo() {
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
+    }
 
     setAmIdentificationParams( data ) {
         this.amIdentificationParams = data;
@@ -211,6 +205,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
         this.amIdentificationParams = {};
         this.allowPreviousModule = false;
         this.popupCodeSetupData = null;
+        this.workShiftList = null;
     }
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
@@ -229,32 +224,6 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
 
     getCaRecord () {
         return this.caData.caResults;
-    }
-
-    // Object that holds the current selected grid row data
-    getSelectedListRow () {
-        return this.selectedListRow;
-    }
-
-    setSelectedListRow ( selectedListRow ) {
-        this.selectedListRow = selectedListRow;
-    }
-
-    // Object that holds the current list grid data
-    setCurrentGridResults ( results ) {
-        this.currentGridResults = results;
-    }
-
-    getCurrentGridResults () {
-        return this.currentGridResults;
-    }
-
-    setGridResults(results) {
-        this.gridList = results;
-    }
-
-    getGridResults() {
-        return this.gridList;
     }
 
     // users PwAdmin security priv information
@@ -382,5 +351,4 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
-
 }

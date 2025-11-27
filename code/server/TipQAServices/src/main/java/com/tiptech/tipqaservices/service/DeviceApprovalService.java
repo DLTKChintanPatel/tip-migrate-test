@@ -23,6 +23,8 @@ import com.tiptech.tipqadatamodel.dto.DeviceApprovalIpRecordDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalNonconformDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderValidationDTO;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dto.DeviceApprovalRiRecordDTO;
 import com.tiptech.tipqadatamodel.dto.GWorkOrderStepRoutingDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -57,6 +59,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.HashMap;
+import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.DateUtils.formatDateTime;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -108,6 +112,7 @@ public class DeviceApprovalService {
     private Boolean removeFailChainChildRecs = false;
     private Boolean useAltOpDeviceApproval = false;
     private Boolean showAllNcViewConfig = false;
+    private List<WorkOrderValidationDTO> currentWorkOrderValidations;
 
     private static boolean nullOrEmpty(String s) {
         return s == null || s.isEmpty();
@@ -246,6 +251,7 @@ public class DeviceApprovalService {
         }
         exceptionsFound = false;
         indentLevel = 1;
+        currentWorkOrderValidations = new ArrayList<>();
 
         StringBuilder sbDeviceInfo = new StringBuilder(200);
         sbDeviceInfo.append("Part Number ");
@@ -345,6 +351,8 @@ public class DeviceApprovalService {
             resultList.addAll(resultHist);
             logger.log(Level.DEBUG, "Setting results list : " + resultList.toString());
             responseDTO.setResults(resultList);
+            responseDTO.setWorkOrderValidations(currentWorkOrderValidations);
+            logger.log(Level.DEBUG, "Setting work order validations : " + currentWorkOrderValidations.size() + " validations found");
         }
         return responseDTO;
     }
@@ -481,7 +489,6 @@ public class DeviceApprovalService {
         List<String> resultList = new ArrayList();
         List<String> checkList;
         SnUpperLevel lowerUpperLevel; // = new SnUpperLevel();
-        DeviceApprovalRequestDTO newRequest = new DeviceApprovalRequestDTO();
 
         if(aRequest.getPrintPartDesc() != null && aRequest.getPrintPartDesc()) {
             resultList.add(getLineMessage(snUpperLevel, true));
@@ -513,6 +520,14 @@ public class DeviceApprovalService {
         if(isNull(snLowerLevelList)) {
             throw new IllegalArgumentException(objToString(snLowerLevelList, List.class));
         }
+        // Collect Work Order validations for this level
+        if ("T".equals(snSetup.getEvalWoCompFailAsExcept())) {
+            List<String> acceptedCombinations = (aRequest.getAcceptedWorkOrderCombinations() != null) ?
+                    aRequest.getAcceptedWorkOrderCombinations() : new ArrayList<>();
+            List<WorkOrderValidationDTO> levelValidations = checkWorkOrderCompletionStatus(snLowerLevelList, acceptedCombinations);
+            currentWorkOrderValidations.addAll(levelValidations);
+        }
+
         for(SnLowerLevel newSnLowerLevel : snLowerLevelList) {
             indentLevel = indentLevel + 1;
 
@@ -521,6 +536,7 @@ public class DeviceApprovalService {
             }
 
             // get from root request
+            DeviceApprovalRequestDTO newRequest = new DeviceApprovalRequestDTO();
             newRequest.setCheckException(aRequest.getCheckException());
             newRequest.setBusinessUnit(aRequest.getBusinessUnit());
             newRequest.setMasterBusinessUnit(aRequest.getMasterBusinessUnit());
@@ -535,6 +551,7 @@ public class DeviceApprovalService {
             newRequest.setTraceCode(newSnLowerLevel.getTraceCode());
             newRequest.setOrderNum(newSnLowerLevel.getWorkOrder());
             newRequest.setInventoryItemNumber(!isNull(newSnLowerLevel.getSnLowerLevelExt()) ? newSnLowerLevel.getSnLowerLevelExt().getInventoryItemNumber() : null);
+            newRequest.setAcceptedWorkOrderCombinations(aRequest.getAcceptedWorkOrderCombinations());
             lowerUpperLevel = deviceApprovalDAO.getSnUpperLevel(newRequest, true, snSetup);
 
             if(lowerUpperLevel == null) {
@@ -688,6 +705,9 @@ public class DeviceApprovalService {
 
         // Similar to where we call:  TSnReports.FillNcSerialData
         List<DeviceApprovalNonconformDTO> nonconformList = deviceApprovalDAO.getNonconforms(snUpperLevel, showAllNcViewConfig, snSetup, isFromException);
+        logger.trace("DEBUG checkNonconforms - NC List size: " + (nonconformList != null ? nonconformList.size() : 0));
+        logger.trace("DEBUG checkNonconforms - Parameters: showAllNcViewConfig=" + showAllNcViewConfig + ", isFromException=" + isFromException);
+        
         for(DeviceApprovalNonconformDTO nonconform : nonconformList) {
             logger.debug("Processing Non conformance : " + nonconform);
 
@@ -723,17 +743,22 @@ public class DeviceApprovalService {
 //                }
             } else {
 //                if(isNull(aRequest) || (!isNull(aRequest) && aRequest.getIsCheckClosedNonAcceptedDispoNC())){
+                // For lot-code-based NCs (ncOpenNotUnique = "T"), don't pass upper level serial number
+                // as the NC was created without a serial number
+                List<String> businessUnitListPC = businessUnitService.getChildParentBusinessUnitList(nonconform.getBusinessUnit());
+                String serialNumberForDispCheck = "T".equals(nonconform.getNcOpenNotUnique()) ? null : snUpperLevel.getUlSerialNumber();
                 result = deviceApprovalDAO.getNcDispInfo(
                         nonconform.getNcsn(),
                         nonconform.getBusinessUnit(),
-                        snUpperLevel.getUlSerialNumber(),
+                        serialNumberForDispCheck,
                         snUpperLevel.getUlPartNumber(),
                         snUpperLevel.getUlLotCode(),
                         snUpperLevel.getUlDateCode(),
                         snUpperLevel.getUlHeatCode(),
                         snUpperLevel.getUlTraceCode(),
                         snUpperLevel.getInventoryItemNumber(),
-                        nonconform.getNcDateCls());
+                        nonconform.getNcDateCls(),
+                        businessUnitListPC);
                 logger.debug("Result after checking for NC disposition information is :" + result);
                 if(result.length() > 0) {
                     sbMsg.append(getExcept(indentLevel, "UNACCEPTABLE NC DISPOSITION"));
@@ -1180,5 +1205,157 @@ public class DeviceApprovalService {
         }
         response.setTcApproveList(tcApproveList);
         return response;
+    }
+
+    private List<WorkOrderValidationDTO> checkWorkOrderCompletionStatus(List<SnLowerLevel> snLowerLevelList, List<String> acceptedCombinations) throws SQLException {
+        List<WorkOrderValidationDTO> workOrderValidations = new ArrayList<>();
+        if(!isNull(snLowerLevelList) && snLowerLevelList.size() > 0) {
+            List<String> businessUnits = businessUnitService.getSiblingBusinessUnits(snLowerLevelList.get(0).getBusinessUnit());
+            try {
+                for (SnLowerLevel snLowerLevel : snLowerLevelList) {
+                    if (!nullOrEmpty(snLowerLevel.getLlSerialNumber())) {
+                        workOrderValidations.addAll(checkSerialNumberWorkOrders(snLowerLevel, businessUnits, acceptedCombinations));
+                    } else if (!nullOrEmpty(snLowerLevel.getLotCode())) {
+                        workOrderValidations.addAll(checkLotCodeWorkOrders(snLowerLevel, businessUnits, acceptedCombinations));
+                    }
+                }
+            } catch (Exception e) {
+                logger.error("Error checking Work Order completion status separately: " + e.getMessage(), e);
+            }
+        }
+
+        return workOrderValidations;
+    }
+
+    private List<WorkOrderValidationDTO> checkSerialNumberWorkOrders(SnLowerLevel snLowerLevel, List<String> businessUnits, List<String> acceptedCombinations) throws SQLException {
+        List<WorkOrderValidationDTO> workOrderValidations = new ArrayList<>();
+
+        List<Object[]> workOrderAssociations = deviceApprovalDAO.getWorkOrderAssociationsForSerialNumber(
+            snLowerLevel.getLlPartNumber(),
+            snLowerLevel.getLlSerialNumber(),
+            businessUnits
+        );
+
+        if (workOrderAssociations == null || workOrderAssociations.isEmpty()) {
+            return workOrderValidations;
+        }
+
+        for (Object[] wo : workOrderAssociations) {
+            String workOrder = (String) wo[0];
+            String workOrderStatus = (String) wo[1];
+            BigDecimal woQty = wo[2] != null ? BigDecimal.valueOf(((Number) wo[2]).longValue()) : null;
+            String partNumber = (String) wo[3];
+            String bu = (String) wo[4];
+
+            if (!"CMP".equalsIgnoreCase(workOrderStatus) && !"CLS".equalsIgnoreCase(workOrderStatus)) {
+                String rawData = createSerialNumberRawData(snLowerLevel.getLlSerialNumber(), partNumber, workOrder, workOrderStatus, woQty, bu);
+
+                if (woQty != null && woQty.compareTo(BigDecimal.ONE) == 0) {
+                    WorkOrderValidationDTO validation = new WorkOrderValidationDTO(
+                        "PREVENT",
+                        "EXCEPTION_OPEN_SERIALIZED_WO_FOR_DEVICE_APPROVE_PREVENT",
+                        rawData
+                    );
+                    workOrderValidations.add(validation);
+                } else {
+                    String combinationKey = denull(snLowerLevel.getLlSerialNumber()) + "#" + denull(partNumber) + "#" + denull(snLowerLevel.getBusinessUnit());
+                    boolean isAccepted = acceptedCombinations != null && acceptedCombinations.contains(combinationKey);
+
+                    if (!isAccepted) {
+                        WorkOrderValidationDTO validation = new WorkOrderValidationDTO(
+                            "SOFT",
+                            "EXCEPTION_OPEN_SERIALIZED_WO_FOR_DEVICE_APPROVE_WARNING",
+                            rawData
+                        );
+                        workOrderValidations.add(validation);
+                    }
+                }
+            }
+        }
+
+        return workOrderValidations;
+    }
+
+    private List<WorkOrderValidationDTO> checkLotCodeWorkOrders(SnLowerLevel snLowerLevel, List<String> businessUnits, List<String> acceptedCombinations) throws SQLException {
+        List<WorkOrderValidationDTO> workOrderValidations = new ArrayList<>();
+
+        List<Object[]> workOrderAssociations = deviceApprovalDAO.getWorkOrderAssociationsForLotCode(
+            snLowerLevel.getLlPartNumber(),
+            snLowerLevel.getLotCode(),
+            businessUnits
+        );
+
+        if (workOrderAssociations == null || workOrderAssociations.isEmpty()) {
+            return workOrderValidations;
+        }
+
+        for (Object[] wo : workOrderAssociations) {
+            String workOrder = (String) wo[0];
+            String workOrderStatus = (String) wo[1];
+            BigDecimal woQty = wo[2] != null ? BigDecimal.valueOf(((Number) wo[2]).longValue()) : null;
+            String partNumber = (String) wo[3];
+            String bu = (String) wo[4];
+
+            if (!"CMP".equalsIgnoreCase(workOrderStatus) && !"CLS".equalsIgnoreCase(workOrderStatus)) {
+                String rawData = createLotCodeRawData(snLowerLevel.getLotCode(), partNumber, workOrder, workOrderStatus, woQty, bu);
+
+                if (woQty != null && woQty.compareTo(BigDecimal.ONE) == 0) {
+                    WorkOrderValidationDTO validation = new WorkOrderValidationDTO(
+                        "PREVENT",
+                        "EXCEPTION_OPEN_LOT_WO_FOR_DEVICE_APPROVE_PREVENT",
+                        rawData
+                    );
+                    workOrderValidations.add(validation);
+                } else {
+                    String combinationKey = denull(snLowerLevel.getLotCode()) + "#" + denull(partNumber) + "#" + denull(snLowerLevel.getBusinessUnit());
+                    boolean isAccepted = acceptedCombinations != null && acceptedCombinations.contains(combinationKey);
+
+                    if (!isAccepted) {
+                        WorkOrderValidationDTO validation = new WorkOrderValidationDTO(
+                            "SOFT",
+                            "EXCEPTION_OPEN_LOT_WO_FOR_DEVICE_APPROVE_WARNING",
+                            rawData
+                        );
+                        workOrderValidations.add(validation);
+                    }
+                }
+            }
+        }
+
+        return workOrderValidations;
+    }
+
+    private String createSerialNumberRawData(String serialNumber, String partNumber, String workOrder, String workOrderStatus, BigDecimal woQty, String businessUnit) {
+        String jsonData = null;
+        try {
+            Map<String, Object> dataMap = new HashMap<>();
+            dataMap.put("serialNum", denull(serialNumber));
+            dataMap.put("partNum", denull(partNumber));
+            dataMap.put("workOrder", denull(workOrder));
+            dataMap.put("status", denull(workOrderStatus));
+            dataMap.put("quantity", woQty);
+            dataMap.put("businessUnit", businessUnit);
+            jsonData = new ObjectMapper().writeValueAsString(dataMap);
+        } catch (Exception e) {
+            logger.error("Error creating JSON rawData: " + e.getMessage(), e);
+        }
+        return jsonData;
+    }
+
+    private String createLotCodeRawData(String lotCode, String partNumber, String workOrder, String workOrderStatus, BigDecimal woQty, String businessUnit) {
+        String jsonData = null;
+        try {
+            Map<String, Object> dataMap = new HashMap<>();
+            dataMap.put("lotCode", denull(lotCode));
+            dataMap.put("partNum", denull(partNumber));
+            dataMap.put("workOrder", denull(workOrder));
+            dataMap.put("status", denull(workOrderStatus));
+            dataMap.put("quantity", woQty);
+            dataMap.put("businessUnit", businessUnit);
+            jsonData = new ObjectMapper().writeValueAsString(dataMap);
+        } catch (Exception e) {
+            logger.error("Error creating JSON rawData: " + e.getMessage(), e);
+        }
+        return jsonData;
     }
 }

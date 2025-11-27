@@ -40,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.ItemMasterRelSegmentDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseWithPickListDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
 import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
@@ -94,99 +95,99 @@ public class ItemDAO extends BaseDAO {
     PaginationUtilDAO paginationUtilDAO;
 
     private static enum ItemMasterListColumns {
-        partNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_NUMBER")),
-        partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
-        businessUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "BUSINESS_UNIT")),
-        partIsOnHold(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_IS_ON_HOLD")),
-        mslLevel(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSL_LEVEL")),
-        partRevision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_REVISION")),
-        partCriticalityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_CRITICALITY_CODE")),
-        appliesToFracas(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "APPLIES_TO_FRACAS")),
-        unitOfMeasure(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "UNIT_OF_MEASURE")),
-        commRefNum(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COMM_REF_NUM")),
+        partNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_NUMBER", "dataType", "string")),
+        partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC", "dataType", "string")),
+        businessUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+        partIsOnHold(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_IS_ON_HOLD", "dataType", "string")),
+        mslLevel(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSL_LEVEL", "dataType", "string")),
+        partRevision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_REVISION", "dataType", "string")),
+        partCriticalityCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_CRITICALITY_CODE", "dataType", "string")),
+        appliesToFracas(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "APPLIES_TO_FRACAS", "dataType", "string")),
+        unitOfMeasure(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "UNIT_OF_MEASURE", "dataType", "string")),
+        commRefNum(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COMM_REF_NUM", "dataType", "string")),
 
-        classCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_CODE")),
-        invCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INV_CODE")),
+        classCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_CODE", "dataType", "string")),
+        invCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INV_CODE", "dataType", "string")),
 
-        partGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_GROUP")),
+        partGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_GROUP", "dataType", "string")),
 
-        factoryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "FACTORY_CODE")),
+        factoryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "FACTORY_CODE", "dataType", "string")),
 
-        routeCodeSn(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_CODE_SN")),
+        routeCodeSn(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_CODE_SN", "dataType", "string")),
 
-        routeNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_NUMBER")),
+        routeNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ROUTE_NUMBER", "dataType", "number")),
         // F4 & L4
-        partBuyer(Map.of("dbName", "G_ITEM_MASTER", "columnName1" , "PART_BUYER")),
+        partBuyer(Map.of("dbName", "G_ITEM_MASTER", "columnName1" , "PART_BUYER", "dataType", "string")),
 
-        partPlanner(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_PLANNER")),
-        prodGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROD_GROUP")),
+        partPlanner(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_PLANNER", "dataType", "string")),
+        prodGroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROD_GROUP", "dataType", "string")),
 
-        productSubgroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRODUCT_SUBGROUP")),
-        shelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SHELF_LIFE" )),
+        productSubgroup(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRODUCT_SUBGROUP", "dataType", "string")),
+        shelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SHELF_LIFE", "dataType", "number" )),
 
-        patternNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PATTERN_NUMBER")),
+        patternNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PATTERN_NUMBER", "dataType", "string")),
 
-        classKDefectLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_K_DEFECT_LIMIT")),
-        excessiveReworkLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_REWORK_LIMIT")),
-       // auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2")), //F2 &
-       excessiveDeliddingLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_DELIDDING_LIMIT")),
-        tariffCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TARIFF_CODE")),
-        whoModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "WHO_MODIFIED")),
-        dateModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DATE_MODIFIED")),
-        modelNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MODEL_NUMBER")),
+        classKDefectLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CLASS_K_DEFECT_LIMIT", "dataType", "number")),
+        excessiveReworkLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_REWORK_LIMIT", "dataType", "number")),
+       // auditperformedByName(Map.of("dbName", "AC_IDS2", "columnName1", "FIRSTNAME", "aliasName1", "F2", "columnName2", "LASTNAME", "aliasName2", "L2")); //F2 &
+       excessiveDeliddingLimit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXCESSIVE_DELIDDING_LIMIT", "dataType", "number")),
+        tariffCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TARIFF_CODE", "dataType", "string")),
+        whoModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "WHO_MODIFIED", "dataType", "string")),
+        dateModified(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DATE_MODIFIED", "dataType", "string")),
+        modelNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MODEL_NUMBER", "dataType", "string")),
 
      //   endUsePartModelNumberLoginId(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT")),
-        designAuthority(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DESIGN_AUTHORITY")),
-        traceBySerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SERIAL_NUMBER")),
-        traceByLotCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_LOT_CODE")),
-        traceByDateCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_DATE_CODE")),
-        traceByReceiverNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_RECEIVER_NUMBER")),
-        traceByHeatCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_HEAT_CODE")),
-        traceByTraceCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_TRACE_CODE")),
+        designAuthority(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DESIGN_AUTHORITY", "dataType", "string")),
+        traceBySerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SERIAL_NUMBER", "dataType", "string")),
+        traceByLotCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_LOT_CODE", "dataType", "string")),
+        traceByDateCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_DATE_CODE", "dataType", "string")),
+        traceByReceiverNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_RECEIVER_NUMBER", "dataType", "string")),
+        traceByHeatCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_HEAT_CODE", "dataType", "string")),
+        traceByTraceCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_TRACE_CODE", "dataType", "string")),
 
-        traceByWorkOrder(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_WORK_ORDER")),
-        traceByUid(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_UID")),
-        traceByInventoryItemNumber(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "TRACE_BY_INVENTORY_ITEM_NUMBER")),
+        traceByWorkOrder(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_WORK_ORDER", "dataType", "string")),
+        traceByUid(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_UID", "dataType", "string")),
+        traceByInventoryItemNumber(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "TRACE_BY_INVENTORY_ITEM_NUMBER", "dataType", "string")),
 
-        itemMake(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_MAKE")),
-        itemBuy(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_BUY")),
-        itemCfeGfe(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_CFE_GFE")),
-        inspRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INSP_REQUIRED")),
-        riPlanningRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RI_PLANNING_REQUIRED")),
-        autoGenSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "AUTO_GEN_SERIAL_NUMBER")),
-        startingSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "STARTING_SERIAL_NUMBER")),
-        lastSerialNumberUsed(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LAST_SERIAL_NUMBER_USED")),
-        serialNumberUniqueness(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SERIAL_NUMBER_UNIQUENESS")),
-        proprietary(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROPRIETARY")),
-        countryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COUNTRY_CODE")),
-        drawingNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DRAWING_NUMBER")),
-        lineReplaceableUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LINE_REPLACEABLE_UNIT")),
-        configurationRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CONFIGURATION_REQUIRED")),
-        prvntWoCloseOpenIp(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_IP")),
-        prvntWoCloseOpenNc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_NC")),
-        prvntWoCloseMissingConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_MISSING_CONFIG")),
-        prvntWoCloseIncompConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_INCOMP_CONFIG")),
-        prvntWoCloseDeviceConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_DEVICE_CONFIG")),
-        prvntWoCloseRoutedQty(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_ROUTED_QTY")),
-        traceByShelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SHELF_LIFE")),
-        lifeCycleDuration(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LIFE_CYCLE_DURATION")),
-        timeControlledItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TIME_CONTROLLED_ITEM")),
-        softwareRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_REQUIRED")),
-        hazmatControlled(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "HAZMAT_CONTROLLED")),
-        msdsNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSDS_NUMBER")),
-        nationalStockNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "NATIONAL_STOCK_NUMBER")),
-        softwareType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_TYPE")),
-        itemType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_TYPE")),
-        cotsItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COTS_ITEM")),
-        promptCustSnInfo(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROMPT_CUST_SN_INFO")),
-        allowQtyGreaterThanOne(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ALLOW_QTY_GREATER_THAN_ONE")),
-        manageByAssetNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MANAGE_BY_ASSET_NUMBER")),
-        externallyManaged(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXTERNALLY_MANAGED")),
-        customerReportable(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CUSTOMER_REPORTABLE")),
-        receivingOpportunityCount(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RECEIVING_OPPORTUNITY_COUNT")),
-        suppressMatAllocToHost(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "SUPPRESS_MAT_ALLOC_TO_HOST")),
-        partType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_TYPE")),
-        revision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "REVISION"));
+        itemMake(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_MAKE", "dataType", "string")),
+        itemBuy(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_BUY", "dataType", "string")),
+        itemCfeGfe(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_CFE_GFE", "dataType", "string")),
+        inspRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "INSP_REQUIRED", "dataType", "string")),
+        riPlanningRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RI_PLANNING_REQUIRED", "dataType", "string")),
+        autoGenSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "AUTO_GEN_SERIAL_NUMBER", "dataType", "string")),
+        startingSerialNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "STARTING_SERIAL_NUMBER", "dataType", "string")),
+        lastSerialNumberUsed(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LAST_SERIAL_NUMBER_USED", "dataType", "string")),
+        serialNumberUniqueness(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SERIAL_NUMBER_UNIQUENESS", "dataType", "string")),
+        proprietary(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROPRIETARY", "dataType", "string")),
+        countryCode(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COUNTRY_CODE", "dataType", "string")),
+        drawingNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "DRAWING_NUMBER", "dataType", "string")),
+        lineReplaceableUnit(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LINE_REPLACEABLE_UNIT", "dataType", "string")),
+        configurationRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CONFIGURATION_REQUIRED", "dataType", "string")),
+        prvntWoCloseOpenIp(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_IP", "dataType", "string")),
+        prvntWoCloseOpenNc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_OPEN_NC", "dataType", "string")),
+        prvntWoCloseMissingConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_MISSING_CONFIG", "dataType", "string")),
+        prvntWoCloseIncompConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_INCOMP_CONFIG", "dataType", "string")),
+        prvntWoCloseDeviceConfig(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_DEVICE_CONFIG", "dataType", "string")),
+        prvntWoCloseRoutedQty(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PRVNT_WO_CLOSE_ROUTED_QTY", "dataType", "string")),
+        traceByShelfLife(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TRACE_BY_SHELF_LIFE", "dataType", "string")),
+        lifeCycleDuration(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "LIFE_CYCLE_DURATION", "dataType", "number")),
+        timeControlledItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "TIME_CONTROLLED_ITEM", "dataType", "string")),
+        softwareRequired(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_REQUIRED", "dataType", "string")),
+        hazmatControlled(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "HAZMAT_CONTROLLED", "dataType", "string")),
+        msdsNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MSDS_NUMBER", "dataType", "string")),
+        nationalStockNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "NATIONAL_STOCK_NUMBER", "dataType", "string")),
+        softwareType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "SOFTWARE_TYPE", "dataType", "string")),
+        itemType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_TYPE", "dataType", "string")),
+        cotsItem(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "COTS_ITEM", "dataType", "string")),
+        promptCustSnInfo(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PROMPT_CUST_SN_INFO", "dataType", "string")),
+        allowQtyGreaterThanOne(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ALLOW_QTY_GREATER_THAN_ONE", "dataType", "string")),
+        manageByAssetNumber(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "MANAGE_BY_ASSET_NUMBER", "dataType", "string")),
+        externallyManaged(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "EXTERNALLY_MANAGED", "dataType", "string")),
+        customerReportable(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "CUSTOMER_REPORTABLE", "dataType", "string")),
+        receivingOpportunityCount(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "RECEIVING_OPPORTUNITY_COUNT", "dataType", "number")),
+        suppressMatAllocToHost(Map.of("dbName", "G_ITEM_MASTER_EXT", "columnName1", "SUPPRESS_MAT_ALLOC_TO_HOST", "dataType", "string")),
+        partType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_TYPE", "dataType", "string")),
+        revision(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "REVISION", "dataType", "number"));
 
         private  Map<String, String> itemMasterListColumnIndicator;
 
@@ -1545,6 +1546,8 @@ public class ItemDAO extends BaseDAO {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
+        List<String> partWithCustRel = null;
+        boolean customerRestricted = false;
         if(!isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0) {
             partWithSuppRel = getPartNumberListHavingRelWithSupplier(buList, supplierSiteCodeMap, activeBySiteCode);
             if(isNull(partWithSuppRel) || partWithSuppRel.isEmpty()) {
@@ -1632,6 +1635,10 @@ public class ItemDAO extends BaseDAO {
         if(supplierRestricted) {
             sql.append("    AND PART_NUMBER IN :pnlist \n");
         }
+        // Customer restriction - apply customer-based part number filtering
+        if(customerRestricted) {
+            sql.append("    AND PART_NUMBER IN :custpnlist \n");
+        }
         if(!isNullorEmpty(altMfgPart)){
             sql.append("    AND PART_NUMBER IN ( \n");
             sql.append("        SELECT PART_NUMBER \n");
@@ -1695,6 +1702,10 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(partWithSuppRel)) {
             query.setParameter("pnlist", partWithSuppRel);
         }
+        // Bind customer part number list parameter
+        if(!isNull(partWithCustRel)) {
+            query.setParameter("custpnlist", partWithCustRel);
+        }
         query.setParameter("rStatus", "A");
         if(!isNull(altMfgPart)) {
             query.setParameter("altMfgPart", altMfgPart);
@@ -1720,15 +1731,17 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
-        return findPartNumberListWithPagination(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId);
+    public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request, Map<String, Set<String>> supplierSiteCodeMap, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId, String customerNumber) {
+        return findPartNumberListWithPagination(buList, request, supplierSiteCodeMap, sessionFactory.getCurrentSession(), activeBySiteCode, loadOptions, exportingData, loginId, customerNumber);
     }
 
     public Map<Long, List<GItemMaster>> findPartNumberListWithPagination(List<String> buList, FindPartNumberRequestDTO request,
-                                                             Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId) {
+                                                             Map<String, Set<String>> supplierSiteCodeMap, Session session, boolean activeBySiteCode, Map<String, String>loadOptions, Boolean exportingData, String loginId, String customerNumber) {
         String partNumber = request.getPartNumber();
         List<String> partWithSuppRel = null;
         boolean supplierRestricted = false;
+        List<String> partWithCustRel = null;
+        boolean customerRestricted = false;
         Long skipRows = 0L;
         Long takeRows =  0L;
         if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
@@ -1746,10 +1759,13 @@ public class ItemDAO extends BaseDAO {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions.containsKey("filter")) {
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = PartNumberFindFromColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             filterString = filterString.replaceAll("G_ITEM_MASTER", "PN");
         }
         if  (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
@@ -1765,6 +1781,19 @@ public class ItemDAO extends BaseDAO {
             }
             supplierRestricted = true;
         }
+
+        // Customer filtering logic - ensures customers only see parts they are authorized to access
+        if (!isNullorEmpty(customerNumber)) {
+            partWithCustRel = getPartNumberListHavingRelWithCustomer(buList, customerNumber);
+            if(isNull(partWithCustRel) || partWithCustRel.isEmpty()) {
+                // Customer has no parts - return empty result
+                logger.debug("Customer " + customerNumber + " has no part number relationships. Returning empty result.");
+                return new HashMap();
+            }
+            customerRestricted = true;
+            logger.debug("Customer restriction applied: " + customerNumber + " has access to " + partWithCustRel.size() + " parts");
+        }
+
         if (request.isIsTypeAhead()) {
             partNumber = partNumber + "%";  //When using with auto complete text box
         }
@@ -1872,6 +1901,10 @@ public class ItemDAO extends BaseDAO {
         if(supplierRestricted) {
             sql.append("    AND PN.PART_NUMBER IN :pnlist \n");
         }
+        // Customer restriction - apply customer-based part number filtering
+        if(customerRestricted) {
+            sql.append("    AND PN.PART_NUMBER IN :custpnlist \n");
+        }
         if(!isNullorEmpty(altMfgPart)){
             sql.append("    AND PN.PART_NUMBER IN ( \n");
             sql.append("        SELECT PART_NUMBER \n");
@@ -1977,6 +2010,10 @@ public class ItemDAO extends BaseDAO {
         if(!isNull(partWithSuppRel)) {
             query.setParameter("pnlist", partWithSuppRel);
         }
+        // Bind customer part number list parameter
+        if(!isNull(partWithCustRel)) {
+            query.setParameter("custpnlist", partWithCustRel);
+        }
         query.setParameter("rStatus", "A");
         if(!isNull(altMfgPart)) {
             query.setParameter("altMfgPart", altMfgPart);
@@ -2002,6 +2039,11 @@ public class ItemDAO extends BaseDAO {
         if (!isNullorEmpty(request.getBusinessUnit() )) {
             query.setParameter("businessUnit", request.getBusinessUnit());
         }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+
         query.setParameter("loginId", loginId);
         if(exportingData != null && !exportingData) {
             query.setParameter("skipRows", skipRows);
@@ -2284,6 +2326,31 @@ public class ItemDAO extends BaseDAO {
         query.setParameterList("businessUnits", businessUnits);
 
         List<String> partList =  query.list();
+
+        return partList;
+    }
+
+    /**
+     * Get list of part numbers that have relationship with the given customer
+     * This ensures customers can only see parts they are authorized to access
+     * @param businessUnits - List of business units to search within
+     * @param customerNumber - Customer number to filter by
+     * @return List of part numbers related to the customer
+     */
+    public List<String> getPartNumberListHavingRelWithCustomer(List<String> businessUnits, String customerNumber) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT DISTINCT PART_NUMBER ");
+        sb.append(" FROM G_CUSTOMER_PARTS ");
+        sb.append(" WHERE ");
+        sb.append(" CUSTOMER_NUMBER = :customerNumber ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnits) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("customerNumber", customerNumber);
+        query.setParameterList("businessUnits", businessUnits);
+
+        List<String> partList = query.list();
 
         return partList;
     }
@@ -4739,10 +4806,13 @@ public class ItemDAO extends BaseDAO {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
 
+        Map<String, Object> filterParams = new HashMap<>();
         if(loadOptions.containsKey("filter")){
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = ItemMasterListColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
         Map<Long, List<GetItemMasterQueryResponseObject>> resultMap = new HashMap<>();
@@ -4756,7 +4826,7 @@ public class ItemDAO extends BaseDAO {
         sql.append(businessUnitsCte.getQueryString()).append(",");
 
         // Create ItemMaster CTE using PaginationUtilDAO  
-        CteQueryResponseDTO itemMasterInfoCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, "AM_AUDIT_TO_PN", "PART_NUMBER", true, businessUnitsCte.getCteName());
+        CteQueryResponseDTO itemMasterInfoCte = PaginationUtilDAO.getItemMastersCTE("ItemMasterInfo", lockString, null, null, true, businessUnitsCte.getCteName());
         sql.append(itemMasterInfoCte.getQueryString()).append(",");
 
         CteQueryResponseDTO exportLicenseCte = PaginationUtilDAO.getExportLicensesCTE("ExportLicenses", lockString, currentDate, businessUnitsCte.getCteName());
@@ -5891,8 +5961,6 @@ public class ItemDAO extends BaseDAO {
             query.setParameter("partType", request.getPartType());
         }
 
-//        query.setParameter("rStatus", request.getrStatus());
-
         query.setParameter("loginId", loginId);
         query.setParameterList("buList", businessUnitList); // For BusinessUnitsCTE
         
@@ -5907,6 +5975,9 @@ public class ItemDAO extends BaseDAO {
                 query.setParameter("takeRows", takeRows);
             }
         }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
 
         List<Object[]> resultList = query.list();
 
@@ -5920,84 +5991,4 @@ public class ItemDAO extends BaseDAO {
         resultMap.put(totalCount, itemMasterList);
         return resultMap;
     }
-
-    private String parseFilterOptionsToSqlString(JsonNode filterOptions) {
-        if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual() && isComparisonOperator(filterOptions.get(1).asText())) {
-            String dbColumnInfo = "";
-            StringBuilder baseResultInfo = new StringBuilder();
-            String column = filterOptions.get(0).asText();
-            String operator = filterOptions.get(1).asText();
-            String value = "";
-            String[] splitValue = null;
-
-            Map<String, String> mappedColumn = ItemMasterListColumns.getMappedColumn(column);
-
-
-            if(mappedColumn.containsKey("dbName") && mappedColumn.get("dbName").startsWith("AC_IDS")){
-                dbColumnInfo = "CONCAT(COALESCE("+mappedColumn.get("dbName")+"."+mappedColumn.get("columnName1")+", ''), ' ',COALESCE("
-                        +mappedColumn.get("dbName")+"."+mappedColumn.get("columnName2")+", ''))";
-            }else if(mappedColumn.containsKey("dbName") && mappedColumn.containsKey("columnName1") && !mappedColumn.containsKey("columnName2")) {
-                dbColumnInfo = mappedColumn.get("dbName") +"." + mappedColumn.get("columnName1");
-            }
-
-            // Handle numbers and strings
-            if (filterOptions.get(2).isNumber()) {
-                if("contains".equals(operator)){
-                    value = "'%" + filterOptions.get(2).asText() + "%'";
-                }else{
-                    value = filterOptions.get(2).asText();
-                }
-            } else if (dateUtils.isValidDate(filterOptions.get(2).asText())) {
-                // Handle date values
-                boolean skipConvert = Set.of("hostLastImportDate").contains(column);
-                String filterValue = paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText(), skipConvert);
-                value = isMSSQLDatabase() ? "'" + filterValue + "'" :
-                        "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
-            } else {
-                if ("contains".equals(operator) || "notcontains".equals(operator)) {
-                    value = "'%" + filterOptions.get(2).asText() + "%'";
-                } else if ("startswith".equals(operator)) {
-                    value = "'" + filterOptions.get(2).asText() + "%'";
-                } else if ("endswith".equals(operator)) {
-                    value = "'%" + filterOptions.get(2).asText() + "'";
-                } else {
-                    value = "'" + filterOptions.get(2).asText() + "'";
-                }
-                if (!isMSSQLDatabase()) {
-                    dbColumnInfo = "UPPER(" + dbColumnInfo + ")";
-                    value = "UPPER(" + value + ")";
-                }
-            }
-
-            if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
-                baseResultInfo.append(dbColumnInfo).append("  LIKE ").append(value);
-            } else if ("notcontains".equals(operator)) {
-                baseResultInfo.append(dbColumnInfo).append(" NOT LIKE ").append(value);
-            } else {
-                baseResultInfo.append(dbColumnInfo + " " + operator + " " + value);
-            }
-
-            return baseResultInfo.toString();
-        }
-        StringBuilder filterString = new StringBuilder();
-        filterOptions = paginationUtilDAO.removeNullFromFilterOption(filterOptions);
-        for (int i = 0; i < filterOptions.size(); i++) {
-            JsonNode element = filterOptions.get(i);
-
-            if (element.isTextual() && isLogicalOperator(element.asText())) {
-                // Logical operator (and/or)
-                filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
-            } else if (element.isArray()) {
-                // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element)).append(")");
-            }
-        }
-
-        return filterString.toString();
-    }
-
-    private static boolean isLogicalOperator(String operator) {
-        return operator.equalsIgnoreCase("and") || operator.equalsIgnoreCase("or");
-    }
-
 }

@@ -83,7 +83,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     segmentRecord: SfeSpcDataEntryUpdateRequestDTOExtendedType = {};
     segmentTypeList: { id: string; name: any; }[];
     selectedElementType: { id: string; name: any; } = {id: "", "name": ""};
-    
+    duplicates: boolean = false;
     selectedTimeLapseIndex: number;
     submitData: {invItemNumber: string};
     timeLapseRowLookUp: CustomElementDTO[];
@@ -1097,12 +1097,29 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (this.segmentRecord.defaultSelectedOption) {
             customAttributes.defaultSelectedOption = this.segmentRecord.defaultSelectedOption;
         }
-        if (this.segmentRecord.radioGroupOptions) {
+        if (this.segmentRecord.radioGroupOptions && typeof this.segmentRecord.radioGroupOptions === 'string') {
             customAttributes.radioGroupOptions = this.segmentRecord.radioGroupOptions.split(',');
         }
         if (this.segmentRecord.dropDownOptions) {
             customAttributes.dropdownselection = this.segmentRecord.dropDownOptions.split(',');
             if (customAttributes.dropdownselection.length != 0) {
+                // Check for duplicate values
+                this.duplicates = this.hasDuplicatesInDropdownOptions(customAttributes.dropdownselection);
+                if (this.duplicates) {
+                    this.warningMessage = this.getVariMessage('DUPLICATE_DROPDOWN_OPTIONS_IN_DATA_SEGMENT');
+                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
+                            const dropdownField = document.getElementById('dataSegmentDetail7') as HTMLInputElement;
+                            if (dropdownField) {
+                                dropdownField.focus();
+                                //dropdownField.select();
+                            }
+                        }, 100);
+                    });
+
+                    return;
+                }
+                
                 for (let i = 0; i < customAttributes.dropdownselection.length; i++ ) {
                     if (customAttributes.dropdownselection[i].length > 81) {
                         this.warningMessage = this.vari[0].DROPDOWN_OPTION_LIMIT_WARNING;
@@ -1187,6 +1204,26 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         params.attributes = JSON.stringify(customAttributes);
         //create clob---End
         params.businessUnit = this.userData.businessUnit;
+        
+        // Validate radio group options for duplicates
+        if (this.selectedElementType?.id === 'radiogroup' && this.segmentRecord.radioGroupOptions) {
+            const radioOptions = this.segmentRecord.radioGroupOptions.split(',').map(opt => opt.trim()).filter(opt => opt !== '');
+            this.duplicates = this.hasDuplicatesInDropdownOptions(radioOptions);
+            if (this.duplicates) {
+                this.warningMessage = this.getVariMessage('DUPLICATE_RADIO_OPTIONS_IN_DATA_SEGMENT');
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        const radioField = document.getElementById('dataSegmentDetail6') as HTMLInputElement;
+                        if (radioField) {
+                            radioField.focus();
+                            //radioField.select();
+                        }
+                    }, 100);
+                });
+                return;
+            }
+        }
+
         //Prepare data to send to server-- end
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
             if ((data as any).message) {
@@ -1212,9 +1249,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
                     this.domain.label = this.segmentRecord.label;
                     if (this.newRecord) {
-                        this.domain.originalGridData = this.domain.originalGridData ? this.domain.originalGridData : [];
-                        this.domain.originalGridData.push( this.domain.currentSelectedDataSegment );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.isGridUninitializedAfterRecordCreation = true;
                     } else {
                         this.updateDataSegmentGridListData(this.domain.currentSelectedDataSegment);
                     }
@@ -2412,5 +2447,46 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             }
         }
         return editCellTemplate;
+    }
+
+    private hasDuplicatesInDropdownOptions(array: string[]): boolean {
+      const trimmedArray = array.map(item => item.trim()).filter(item => item.length > 0);
+      const seen = new Set<string>();
+
+      for (const item of trimmedArray) {
+          if (seen.has(item)) {
+              return true;
+            }
+          seen.add(item);
+      }
+      return false;
+  }
+
+    validateDefaultRadioGroupOption(): void {
+        if (this.selectedElementType?.id === 'radiogroup' &&
+            this.segmentRecord.defaultSelectedOption &&
+            this.segmentRecord.radioGroupOptions) {
+
+            const radioOptions = this.segmentRecord.radioGroupOptions.split(',')
+                .map(opt => opt.trim())
+                .filter(opt => opt !== '');
+            const defaultOption = this.segmentRecord.defaultSelectedOption.trim();
+
+            // Case-insensitive comparison to handle potential case mismatches
+            const defaultOptionLower = defaultOption.toLowerCase();
+            const radioOptionsLower = radioOptions.map(opt => opt.toLowerCase());
+
+            if (defaultOption && !radioOptionsLower.includes(defaultOptionLower)) {
+                this.warningMessage = 'Default Radio Group Option value "' + defaultOption + '" does not exist in Radio Group Options. Please ensure the default option is included in the comma-separated list.';
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        const defaultRadioField = document.getElementById('dataSegmentDetail5') as HTMLInputElement;
+                        if (defaultRadioField) {
+                            defaultRadioField.focus();
+                        }
+                    }, 100);
+                });
+            }
+        }
     }
 }

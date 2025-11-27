@@ -7,7 +7,8 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain";
 import { MdWorkOrderService } from "./mdWorkOrder.service";
 import { MdWorkOrderCommonController } from "./mdWorkOrderCommon.controller";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import $log from 'hlog';
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -15,7 +16,7 @@ import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/wo
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import * as lodash from 'lodash';
+import lodash from "lodash";
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive";
@@ -34,7 +35,7 @@ import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirect
         CapitalizeDirective
     ],})
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    
+
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.domain.auditTrailComponent.componentSetter(element);
     }
@@ -63,7 +64,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.domain.allAttachmentBarComponents = [];
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.domain.isBUOracleERPIntegrated = data;
-        }); 
+        });
         this.domain.screenIsViewOnly = false;
 
         if (this.tipSharedService.navigationService.getCurrentParams().accessType) {
@@ -95,7 +96,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         //         this.navigate(['error'], { "data": this.warningMessage });
         //     }
         // }
-       
+
     }
 
     navigateToListTab(): void {
@@ -165,6 +166,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.domain.dispatchEvent('WORK_ORDER_CREATE');
         this.navigateToWorkOrderTab();
         this.domain.recordEdited = true;
+        this.domain.isGridUninitializedAfterRecordCreation = true
 
     }
 
@@ -176,7 +178,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
             };
             this.mdWorkOrderService.deleteWorkOrderData(params)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('workOrderList: ', data);
+                    $log.info('workOrderList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -231,7 +233,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 this.domain.selectedListRow.partStdCost = null;
                 this.domain.selectedListRow.actualCost = null;
                 this.domain.selectedListRow.totalIncurredCost = null;
-                this.domain.selectedListRow.routeRev = null;
+                this.domain.selectedListRow.auditTrailRevision = null;
                 this.domain.selectedListRow.planNumber = null;
                 this.domain.selectedListRow.planRevision = null;
             }
@@ -249,7 +251,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 "workOrder":    this.domain.selectedListRow.workOrder
             };
             let promise1 = firstValueFrom(this.mdWorkOrderService.getWOQueryResult(queryParams)).then(data => {
-                // TODO: Fix hlog usage - $log.info("getWOQueryResult: ", data);
+                $log.info("getWOQueryResult: ", data);
                 let workOrderQueryResult = {};
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -272,7 +274,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                     "workOrder":    this.domain.selectedListRow.workOrder
                 };
                 this.mdWorkOrderService.getWorkOrder(params).subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('getWorkOrder: ', data);
+                    $log.info('getWorkOrder: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -301,7 +303,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
             "businessUnit": this.userData.businessUnit,
         };
         this.mdWorkOrderService.getSfeWorkOrderPriorityList(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('getWorkOrder: ', data);
+            $log.info('getWorkOrder: ', data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -348,7 +350,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     }
 
     setCurrentRecord(rowData: WorkOrderQueryResultMod): void {
-        // TODO: Fix hlog usage - $log.info("setSelectedWorkOrderData");
+        $log.info("setSelectedWorkOrderData");
         this.domain.currentWoRecordIndex = this.domain.currentWoRecordIndex;
         this.domain.selectedListRow = rowData;
         this.domain.setSelectedListRow(rowData);
@@ -374,6 +376,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                             let warningMessage = data.message;
                             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
+                            let reactivatedWorkOrder = this.domain.selectedListRow.workOrder;
                             let index = this.domain.originalGridData.indexOf(this.domain.selectedListRow);
                             if (index >= 0) {
                                 this.domain.originalGridData.splice(index, 1);
@@ -385,6 +388,8 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                                 }
                             }
                             this.domain.selectedListRow = {};
+                            this.domain.setDeletionPerformed(true, reactivatedWorkOrder);
+                            this.domain.dispatchEvent('RELOAD_WO_LIST');
                             this.navigate(['/app/masterdata/mdworkorder/wolist']);
                         }
                     });
@@ -417,5 +422,5 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 element.showAuditTrail("G", this.domain.selectedListRow.workOrder, this.domain.selectedListRow.businessUnit);
             })
     }
-    
-}// Missing CommonModule export
+
+}

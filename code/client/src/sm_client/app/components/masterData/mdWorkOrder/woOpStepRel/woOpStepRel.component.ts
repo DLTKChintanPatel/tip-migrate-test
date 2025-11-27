@@ -185,8 +185,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     loadData(): void {
         if (this.domain.selectedListRow) {
-            this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
-            this.maxRouteRev = this.domain.selectedListRow.routeRev;
+            this.auditTrailRouteRev = this.domain.selectedListRow.auditTrailRevision;
+            this.maxRouteRev = this.domain.selectedListRow.auditTrailRevision;
         } else {
             this.auditTrailRouteRev = null;
             this.maxRouteRev = null;
@@ -510,8 +510,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                             ...data.workOrder
                         };
                         this.convertDates(this.domain.selectedListRow);
-                        this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
-                        this.maxRouteRev = this.domain.selectedListRow.routeRev;
+                        this.auditTrailRouteRev = this.domain.selectedListRow.auditTrailRevision;
+                        this.maxRouteRev = this.domain.selectedListRow.auditTrailRevision;
                         this.opStepListGridData = data.woOperationStepsList;
                         this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
                         this.domain.newRecord = false;
@@ -558,7 +558,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     getListGridConfigs(): TipGridConfig<WoOpStepResultTextDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.workOrderStepGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.routeRev));
+        gridConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.auditTrailRevision));
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling.mode = "standard";
@@ -881,10 +881,10 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     getRouteCodeData(isFromNavigation: boolean): void {
-        if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev && this.auditTrailRouteRev != null) {
+        if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.auditTrailRevision && this.auditTrailRouteRev != null) {
             let params: WoOpStepRelRequestDTO = {
                 "workOrder":    this.domain.selectedListRow.workOrder,
-                "routeRev":     this.auditTrailRouteRev,
+                "auditTrailRevision":     this.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -921,7 +921,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     showFindFormEllipses(options: any): boolean {
-        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly && this.auditTrailRouteRev == this.domain.selectedListRow.routeRev;
+        return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly && this.auditTrailRouteRev == this.domain.selectedListRow.auditTrailRevision;
     }
 
     getOperationCodes(): Promise<void> {
@@ -949,7 +949,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 || (data.fromHost == 'T' && !this.allowEditRouteFromHost)
                 || !this.canEditSteps()
                 || this.viewOnly
-                || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
+                || (this.auditTrailRouteRev != this.domain.selectedListRow.auditTrailRevision);
             this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
             this.operationNotes = data.text;
         }
@@ -1059,7 +1059,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' ))
             || !this.canEditSteps()
             || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
-            || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
+            || (this.auditTrailRouteRev != this.domain.selectedListRow.auditTrailRevision);
      }
 
     updateDmWhereUsedList(): void {
@@ -1105,7 +1105,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
 
     allowNextAndLast(): boolean {
-        return this.auditTrailRouteRev < this.domain.selectedListRow.routeRev;
+        return this.auditTrailRouteRev < this.domain.selectedListRow.auditTrailRevision;
     }
 
     getWoOpRelDataForSpecificRouteRevision(nav: string): void {
@@ -1120,16 +1120,16 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 this.auditTrailRouteRev++;
                 break;
             case 'last':
-                this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
+                this.auditTrailRouteRev = this.domain.selectedListRow.auditTrailRevision;
                 break;
         }
         this.getRouteCodeData(true);
-        this.gridListConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.routeRev));
+        this.gridListConfig.columns = this.woOpStepRelService.getListGridColumns(this.vari[0], this.domain.selectedListRow.planNumber, (this.auditTrailRouteRev == this.domain.selectedListRow.auditTrailRevision));
         this.isAttachmentBarViewOnly();
     }
 
     isAttachmentBarViewOnly(): void {
-        this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || this.viewOnly || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
+        this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly || this.viewOnly || (this.auditTrailRouteRev != this.domain.selectedListRow.auditTrailRevision);
         this.setupAttachBars(this.stepOrderAttachSettings);
     }
 

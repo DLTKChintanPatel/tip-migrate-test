@@ -5,12 +5,13 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName } from "../baseComponent.controller";
 import {  ComplaintHandlingDomain } from "./complaintHandling.domain";
 import { ComplaintHandlingService } from "./complaintHandling.service";
-import * as lodash from 'lodash';
-import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import lodash from 'lodash';
+import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
-import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
+import $log from 'hlog';
+import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
+import { ChIdentification } from "../../common/dataservice/domain/chIdentification.model";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
 import { ChCca } from "src/sm_client/app/common/dataservice/domain/chCca.model";
 import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
@@ -44,10 +45,11 @@ import { NcCustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto
 import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
-import { ChSerialEvaluation } from "src/sm_client/app/common/dataservice/domain/chSerialEvaluation.model";
-import { ChSerialProductDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductDTO.model";
-import { ReassignChRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignChRequestDTO.model";
-import { ReassignFindFormReassignEvent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
+import { ChSerialEvaluation } from "../../common/dataservice/domain/chSerialEvaluation.model";
+import { ChSerialProductDTO } from "../../common/dataservice/dto/chSerialProductDTO.model";
+import { ReassignChRequestDTO } from "../../common/dataservice/dto/reassignChRequestDTO.model";
+import { ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { hideModal } from "../../utils/htmlComponentUtils";
 import { LinkedNcCreationParams } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 
@@ -85,8 +87,8 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     serialToCreateNc: ChSerialEvaluation[];
     chDomainData: ComplaintHandlingDTO;
 
-    ncIdentificationStateRedirectionParams: { 
-        ncsn?: number; 
+    ncIdentificationStateRedirectionParams: {
+        ncsn?: number;
         stateToReturn?: string;
         ncCreatingFromCH?: boolean;
         fromModule?: string;
@@ -105,7 +107,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.currentStateName = this.stateInfoService.getCurrentState();
         this.previousStateName = this.stateInfoService.getPreviousState();
         this.domain.allAttachmentBarComponents = [];
-        
+
         this.getPwadmin();
         this.getCaPwadmin();
         this.getNcPwadmin();
@@ -145,7 +147,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     setReassignButton(): void {
         this.currentStateName = this.stateInfoService.getCurrentState();
-        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1 
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.currentStateName.indexOf('chlist') == -1
         && !this.domain.chData?.chRecord?.isChViewOnly
         && !this.domain.lockedByOther && this.domain.chData?.chRecord?.chStatus != 'CLS'
         && this.domain.getPwadmin() && this.domain.getPwadmin().alwReassign == "T" && this.domain.relatedChTypeAllowsEdit);
@@ -160,7 +162,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
             this.complainthandlingservice.getChPwAdmin(params)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
+                    $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -177,7 +179,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.complainthandlingservice.getCaPwAdmin(params).subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('get ca pwadmin: ', data);
+                $log.info('get ca pwadmin: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -195,7 +197,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             };
             this.complainthandlingservice.getNcPwAdmin(params)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
+                    $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -468,7 +470,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     unlockCh(chsn: number, cleanup?: boolean): void {
         // if ( this.domain.lockedChsn != 0 ) {
-        if (chsn != 0 && !this.domain.lockedByOther ) {
+        if (chsn != 0) {
             let params: ChRecordGetRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
@@ -501,7 +503,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             };
             let self = this;
             return firstValueFrom(this.complainthandlingservice.complaintHandlingLock(params)).then( result => {
-                // TODO: Fix hlog usage - $log.info("lockCh result: ", result);
+                $log.info("lockCh result: ", result);
                 if ( result && result && result.lockStatus ) {
                     self.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.lockStatus);
                     if ( result && result && result.lockStatus && result.lockStatus.lockedBy == self.userData.loginId) {
@@ -661,6 +663,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         });
     }
 
+
     subscribeRecordLockUpdate(record: ChIdentification): void {
         if (this.notificationService) {
             if (record && record.chsn > 0) {
@@ -682,9 +685,6 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     chDataWasSaved() {
-		if (this.domain.isChCreating) {
-			this.domain.isGridUninitializedAfterRecordCreation = true;
-		}
         this.resetEditFlags();
         if (this.domain.chData?.chRecord?.chsn) {
             this.unlockCh(this.domain.chData.chRecord.chsn);
@@ -739,7 +739,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     //         "chType":       this.chType,
     //         "businessUnit": this.userData.businessUnit
     //     };
-       
+
     //     return this.angularDataService.saveUpdateChType(params).then(data => {
     //         if (data.data.message) {
     //             this.messageDialogBoxService.show(this.getVariMessage(data.data.message), MESSAGE_DIALOG_BOX.OK);
@@ -1418,7 +1418,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 moduleSn : chRecord.chsn,
                 letter : letter,
                 record : chRecord,
-                isRequired : isRequired 
+                isRequired : isRequired
             };
             this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
             element.openPopup5Why(params);
@@ -1427,7 +1427,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -1449,5 +1449,58 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                     this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
         });
+    }
+
+    /**
+     * Common method to get CA details based on casn value.
+     * Updates the caStatus of the provided target object.
+     *
+     * @param casn The CA sequence number to look up
+     * @param target The target object to update with caStatus
+     */
+    getCaDetails(casn: number, target: { caStatus?: string }): void {
+        if (!casn) {
+            return;
+        }
+        const params: CorrectiveActionRequestDTO = {
+            "casn":         casn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.complainthandlingservice.getCorrectRecord(params, true).subscribe(data => {
+            if (data.message) {
+                this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
+            } else if (data.casn) {
+                target.caStatus = data.caStatus;
+            }
+        });
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("CH hasUnsavedChanges called - isChCreating:", this.domain.isChCreating, "isChUpdating:", this.domain.isChUpdating);
+
+        // Check if user is currently creating or updating a CH record
+        if (this.domain.isChCreating || this.domain.isChUpdating) {
+            $log.info("CH has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        if (this.domain.chData && this.chDataCopy) {
+            // Use lodash deep equality check to detect any changes in the data
+            const hasDataChanges = !lodash.isEqual(this.domain.chData, this.chDataCopy);
+            $log.info("CH data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("CH form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking CH records on confirmed exit");
+        // Unlock the current CH record if it exists
+        if (this.domain.chData?.chRecord?.chsn && this.domain.lockedChsn !== 0) {
+            this.unlockCh(this.domain.chData.chRecord.chsn, true);
+        }
     }
 }

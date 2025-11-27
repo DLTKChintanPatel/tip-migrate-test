@@ -1,3 +1,4 @@
+// LINT_TAG 7515CD23BF2D20440B1A574176704772E6ECBB9B8829D69C031629493D595EC0
 'use strict';
 
 import { Injectable } from "@angular/core";
@@ -20,7 +21,8 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
 import { Observable } from "rxjs";
-import { ApqCreateOrUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateResponseDTO.model";
+import { ApqCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/apqCreateOrUpdateResponseDTO.model";
+import { PartNumberRequestDTO } from "../../common/dataservice/dto/partNumberRequestDTO.model";
 @Injectable({
     providedIn: "root"
 })
@@ -125,4 +127,8 @@ export class AdvProductQualityService {
     validateDocumentReassignmentUser(request: PortalRequestDTO) {
         return this.angularDataService.validateDocumentReassignmentUser(request);
     }
+
+    validatePO(params: PartNumberRequestDTO) {
+            return this.angularDataService.validatePO(params).pipe(map(result => result.body));
+        }
 }

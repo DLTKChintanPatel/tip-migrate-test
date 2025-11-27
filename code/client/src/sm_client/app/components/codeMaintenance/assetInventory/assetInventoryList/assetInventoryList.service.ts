@@ -1,12 +1,15 @@
+// LINT_TAG 55E4FB13F6DF5415BBA4247F73243E321AD32FF67423B568CCA328ED6BA9D5CF
 'use strict';
 
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
-import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
-import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
-import { AssetInventoryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
+import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
+import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
+import { Observable } from 'rxjs';
+import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
+import { AssetInventoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryResponseDTO.model';
 
 @Injectable({
     providedIn: 'root',
@@ -19,19 +22,13 @@ export class AssetInventoryListService {
       this.angularDataService = angularDataService;
     }
 
-    getGTMasterRecord(params: GtMasterRequestDTO) {
+    getGTMasterRecord(params: GtMasterRequestDTO): Observable<GtMasterResponseDTO> {
         return this.angularDataService.getGTMasterRecord(params).pipe(
           map(response => response.body)
         );
     }
 
-    deleteReactiveGtMaster(params: GtMasterDeleteReactivetDTO) {
-        return this.angularDataService.deleteReactiveGtMaster(params).pipe(
-          map(response => response.body)
-        );
-    }
-
-    saveUpdateAssetinventory(params: AssetInventoryUpdateRequestDTO) {
+    saveUpdateAssetinventory(params: AssetInventoryUpdateRequestDTO): Observable<AssetInventoryResponseDTO> {
         return this.angularDataService.saveUpdateAssetinventory(params).pipe(
           map(response => response.body)
         );

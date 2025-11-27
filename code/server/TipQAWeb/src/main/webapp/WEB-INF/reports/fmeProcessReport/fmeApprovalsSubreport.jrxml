@@ -5,7 +5,7 @@
 	<property name="ireport.zoom" value="2.143588810000004"/>
 	<property name="ireport.x" value="390"/>
 	<property name="ireport.y" value="0"/>
-	<parameter name="fmeApprovalComments" class="java.lang.String"/>
+	<parameter name="fmeApprovalCommentsContent" class="java.util.List"/>
 	<parameter name="fmeApprovalAttachments" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
@@ -16,7 +16,7 @@
 	<field name="approvedby" class="java.lang.String"/>
 	<field name="approvalStatus" class="java.lang.String"/>
 	<columnHeader>
-		<band height="45" splitType="Stretch">
+		<band height="60" splitType="Stretch">
 			<textField>
 				<reportElement positionType="Float" x="0" y="14" width="69" height="30" uuid="31dbd1b3-9d0f-4c56-86b3-98a465fe7b7f"/>
 				<box bottomPadding="0">
@@ -78,7 +78,7 @@
 				<textFieldExpression><![CDATA["Approval Status"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement positionType="Float" x="1" y="44" width="555" height="1" uuid="098d765c-d605-4286-a9d4-1acf12f2583e">
+				<reportElement positionType="Float" x="1" y="59" width="555" height="1" uuid="098d765c-d605-4286-a9d4-1acf12f2583e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 			</line>
@@ -134,30 +134,30 @@
 		</band>
 	</detail>
 	<summary>
-		<band height="65">
+		<band height="80">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="026612a4-2e48-4fbc-af99-c18900b11291">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{fmeApprovalComments} != null || $P{fmeApprovalComments} != "")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($P{fmeApprovalCommentsContent} != null && !$P{fmeApprovalCommentsContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA["Approval Comments"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="1" y="15" width="554" height="15" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f7b41587-99e2-4a4b-a3aa-41854f32d11a">
+			<subreport>
+				<reportElement positionType="Float" x="1" y="15" width="554" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f7b41587-99e2-4a4b-a3aa-41854f32d11a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{fmeApprovalCommentsContent} != null && !$P{fmeApprovalCommentsContent}.isEmpty())]]></printWhenExpression>
 				</reportElement>
-				<textElement markup="html"/>
-				<textFieldExpression><![CDATA[$P{fmeApprovalComments}]]></textFieldExpression>
-			</textField>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{fmeApprovalCommentsContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="555" height="15" backcolor="#F0F0F0" uuid="e1a451ce-2af8-4eb4-b4ef-df731f031bf7">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="45" width="555" height="15" backcolor="#F0F0F0" uuid="e1a451ce-2af8-4eb4-b4ef-df731f031bf7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textFieldExpression><![CDATA["Attachment"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="1" y="45" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
+				<reportElement positionType="Float" x="1" y="60" width="554" height="20" uuid="25a344df-761f-4756-bce7-818d55b38ed1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{fmeApprovalAttachments})]]></dataSourceExpression>

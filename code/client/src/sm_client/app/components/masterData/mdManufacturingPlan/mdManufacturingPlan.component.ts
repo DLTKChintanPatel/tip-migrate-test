@@ -79,7 +79,9 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
         this.vari = this.angularDataService.returnLanguage();
-        this.routingAccessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N";
+        // Fix Bug #2319898: Check SFE Routing permission for Manufacturing Plans (SFE module)
+        // Manufacturing Plans are in SFE module, so routing tab should check SFE routing access (SFEfrmGRouting827)
+        this.routingAccessType = this.userData.menuAccessMap.SFEfrmGRouting827 ? this.userData.menuAccessMap.SFEfrmGRouting827.accessType : "N";
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         this.hideRoutingTab = this.routingAccessType == "N";
         this.domain.allAttachmentBarComponents = [];
@@ -231,9 +233,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
         this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
+        this.getLatestManufacturingPlan(false, true);
         this.domain.isScreenReadOnly = this.checkScreenReadOnly();
-        this.getLatestManufacturingPlan();
-        this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
 
     allowPrev() {
@@ -274,7 +275,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "priorPlanOnHold":      'T',
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
-            "mrpRouteRev":          "NEW",
+            "routingRevision":      "NEW",  // TFS-2506384: Changed from mrpRouteRev
             "routeNumber":          1,
             "approvalMtsn":         0,
             "attachGrpAppr":        0,
@@ -289,6 +290,31 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         } else if (!this.domain.currentSelectedRecord.partRevision) {
             this.showWarningMessage('PARTREV_REQUIRED', this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
+            // TFS-2506384: For DELTEK, validate Part Revision matches Routing Revision when saving existing records (after initial save)
+            if (this.doesBuHaveDeltekInterfaceProfile() &&
+                !this.domain.newRecord &&
+                this.domain.currentSelectedRecord.routingRevision &&
+                this.domain.currentSelectedRecord.partRevision !== this.domain.currentSelectedRecord.routingRevision) {
+
+                // Show PREVENT-UM-0003 message
+                let message = this.getVariMessage('PREVENT_UM_0003')
+                    .replace('%1%', this.domain.currentSelectedRecord.partRevision)
+                    .replace('%2%', this.domain.currentSelectedRecord.routingRevision);
+
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(() => {
+                        // Set focus back to Part Revision field
+                        setTimeout(() => {
+                            const partRevField = document.getElementById('partRevisionMfg');
+                            if (partRevField) {
+                                partRevField.focus();
+                            }
+                        }, 100);
+                    });
+                // Cancel save - do not dispatch save event
+                return;
+            }
+
             //! TODO - Migrate AttachmentBar
             // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.domain.dispatchEvent("SAVE_MANUFACTURING_PLAN_RECORD_CHANGES");
@@ -388,7 +414,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || !this.domain.ifMfgPlanLatest()
         || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 )
-        || this.planAccessType != 'E';
+        || this.planAccessType != 'E'
+        || (this.domain.lockedSn != 0 || this.domain.lockedByOther);
     }
 
     disabledPriorReleasedPlan() {
@@ -461,6 +488,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                     this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                     this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                     this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.domain.setDisableUpdatedPlanStatus(false);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                     if (previousPlanIndex != -1) {
                         this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
@@ -478,7 +506,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         const response = await this.showWarningMessage('CANCEL_PLAN_REVISION_WARNING_MESSAGE', this.enums.MESSAGE_DIALOG_BOX.YESNO);
 
         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-            let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.domain.currentSelectedRecord.planNumber, this.domain.currentSelectedRecord.planRevision, this.domain.currentSelectedRecord.businessUnit);
+            let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.domain.currentSelectedRecord.planNumber, this.domain.currentSelectedRecord.planRevision, this.domain.currentSelectedRecord.businessUnit, "CANCEL_PLAN_REVISION");
             if (isPlanAssociatedRecordLocked) {
                 return;
             }
@@ -507,6 +535,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                         this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
                         this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                        this.domain.setDisableUpdatedPlanStatus(false);
                         let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
                         if (previousPlanIndex != -1) {
                             this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
@@ -801,11 +830,11 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "routeCode":         routeData.routeCode,
             "alternate":         routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
+            "auditTrailRevision": routeData.auditTrailRevision,  // TFS-2506384: Changed from routeRev to auditTrailRevision
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
+            "routingRevision":   routeData.routingRevision,  // TFS-2506384: Changed from mrpRouteRev
             "rStatus":           "A"
         };
         return new Promise( resolve => { this.mdManufacturingPlanService.getRoutingData(params)
@@ -821,10 +850,10 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     })
 }
 
-cancelTravelerReport() {
-    hideModal("#travelerReportModal");
-   // angular.element('#travelerReportModal').modal('hide');
-}
+    cancelTravelerReport() {
+        hideModal("#travelerReportModal");
+    // angular.element('#travelerReportModal').modal('hide');
+    }
 
     attachmentValueChanged() {
         window.localStorage.setItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS, this.domain.includeAttachments);
@@ -832,11 +861,6 @@ cancelTravelerReport() {
 
     graphicImageValueChanged() {
         window.localStorage.setItem(LOCAL_STORAGE_KEYS.MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE, this.domain.includeGraphicImage);
-    }
-
-    workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {
-      //  this.findFormData.workOrder = data.workOrder;
-        this.findFormComponent.showFindForm();
     }
 
     checkBoxToggled(event: any): void {
@@ -851,7 +875,22 @@ cancelTravelerReport() {
         || !this.isMfgPlanFormView()
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) 
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
-        && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
+         && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
+    }
+
+
+    // TFS-2506384: Disable Routing Revision field with DELTEK-specific logic
+    disableRoutingRevisionField() {
+        // For DELTEK interface: Read-only by default unless user has alwEditMfgPlanHeader permission
+        if (this.doesBuHaveDeltekInterfaceProfile()) {
+            return this.domain.isScreenReadOnly
+                || !this.isMfgPlanFormView()
+                || this.domain.sfeSetup.alwEditMfgPlanHeader != 'T'
+                || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T'
+                && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
+        }
+        // For non-DELTEK interface: Use standard header field logic
+        return this.disableMfgPlanHeaderSelectedFields();
     }
 
     checkScreenReadOnly() {

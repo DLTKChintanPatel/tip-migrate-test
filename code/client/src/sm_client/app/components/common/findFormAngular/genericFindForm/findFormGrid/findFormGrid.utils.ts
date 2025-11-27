@@ -3,22 +3,17 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { Enums } from "../../../enums-angular";
-
 export class FindFormGridUtils {
     clickTimer: Date = null;
     currentTimer: Date = null;
     lastRowCLickedId: number = null;
-    constructor() {
-
-    }
+    constructor() {}
 
     updateGridConfigForFindForm <T> (gridConfig: TipGridConfig<T>, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function): void {
         gridConfig.columns = columns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.height = 320;
+        gridConfig.height = 600;
         gridConfig.selection = {
             "mode":                 multiSelect ? 'multiple' : 'single',
             "showCheckBoxesMode":   multiSelect ? 'always' : 'none',
@@ -34,10 +29,10 @@ export class FindFormGridUtils {
         gridConfig.onInitialized = (e) => {
 				const state = e.component?.state();
 				if (!state.pageSize) {
-					e.component?.pageSize(100); 
+					e.component?.pageSize(100);
 				}
 		}
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         let isRowSelectionInitialized: boolean = false;
         gridConfig.onContentReady = (e) => {
@@ -59,12 +54,12 @@ export class FindFormGridUtils {
                 headerFilterView._initializePopupContainer({});
                 headerFilterView.render();
             }
-            
+
             headerFilterView._popupContainer.on( "shown", ( f: ShownEvent ) => {
                 console.info( 'colum chooser open event' );
                 restoreTabIndex = removeNegativeTabIndexFromExistingModals();
             } );
-            
+
             headerFilterView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
                 console.info( 'colum chooser open event' );
                 if(restoreTabIndex) {
@@ -79,12 +74,12 @@ export class FindFormGridUtils {
                 columnChooserView._initializePopupContainer({});
                 columnChooserView.render();
             }
-            
+
             columnChooserView._popupContainer.on( "shown", ( f: ShownEvent ) => {
                 console.info( 'colum chooser open event' );
                 restoreTabIndexForColumnChooser = removeNegativeTabIndexFromExistingModals();
             } );
-            
+
             columnChooserView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
                 console.info( 'colum chooser open event' );
                 if(restoreTabIndexForColumnChooser) {
@@ -123,12 +118,12 @@ export class FindFormGridUtils {
     getDefaultFindFormGridConfig (gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);
         this.updateGridConfigForFindForm(gridConfig, columns, multiSelect, gridDoubleClickAction, onRowSelected);
-        
+
         return gridConfig;
     }
 
-    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams, 
-        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, 
+    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams,
+        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function,
         onRowSelected?: Function): TipGridConfig<T> {
         const config = gridComp.getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
@@ -136,7 +131,7 @@ export class FindFormGridUtils {
 		const superOnSelectionChanged = config.onSelectionChanged
 		config.onSelectionChanged = (e) => {
 			e.component.option('pager.infoText', gridComp.getGridFooterInfoText(e.selectedRowKeys.length));
-			
+
 			if (superOnSelectionChanged) {
 				superOnSelectionChanged(e);
 			}

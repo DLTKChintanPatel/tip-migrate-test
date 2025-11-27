@@ -22,4 +22,11 @@ export interface TCMInventoryMassUpdateRequestDTO extends BaseRequestDTO {
     remainingContainerQtyUpdate?: number;
 	massReasonForAdjustmentOfContainerQty?: string;
 	manufactureDateToCalculateShelfExpDate?: string;
+
+	// Enhanced Modal Fields (Bug TFS-2331817)
+	newLifeLimitExpDate?: string;
+	newMechanicalLifeMinutes?: number;
+	newHandlingLifeMinutes?: number;
+	newAccumulatedTime?: number;
+	newStagingLifeMinutes?: number;
 }

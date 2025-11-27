@@ -1,5 +1,7 @@
+// LINT_TAG 975707EA2C6040E2D98582E50DE953C1F959ACCB3941030F53C22FFA7C151774
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,9 +17,9 @@ import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPl
 import { SpecificInstructionComponent } from '../specificInstruction.component';
 import DevExpress from 'devextreme';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { isNullOrEmpty, isObjectNullOrEmpty } from '../../../../utils/objectUtils';
 import { map } from 'rxjs/operators';
 import DataSource from 'devextreme/data/data_source';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
@@ -52,7 +54,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     isAllInstructionMismatchedWithOperationStep: any;
     specificInstructionListGridCanEdit: boolean;
     specificInstructionGridHelper: any;
-    
+
     constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, public notificationService: NotificationService, router: Router) {
         super("specificinstructionlist", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService, router);
         super.activate();
@@ -114,6 +116,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.performPostNavigationOperationOnMfgPlan();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
@@ -140,7 +143,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
     ngAfterViewInit(): void{
       this.specificInstructionGridHelper = new GridHelper(this.angularDataService, this.specificInstructionListGridContainer, this.specificInstructionListGenericName, this.specificInstructionListGridComponent.getGridInstance());
-      this.loadData();   
+      this.loadData();
     }
 
     performPostNavigationOperationOnMfgPlan() {
@@ -206,7 +209,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady Here in content ready');
+            $log.info('onContentReady Here in content ready');
             console.log("onContentReady Here in content ready");
             e.component.beginUpdate();
             superOnContentReady(e);
@@ -215,7 +218,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
             if (this.specificInstructionGridData && this.specificInstructionGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
+                $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.currentSelectedSpecificInstructionRecord;
@@ -242,7 +245,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 if (filter || sortOptions) {
                     self_.mapSource.load()
                         .then(function (items) {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
+                            $log.info('My filtered datasource', items);
                             self_.domain.currentSpecificInstructionGridResults = items;
                             if (!self_.domain.firstLoad && !self_.isAllInstructionMismatchedWithOperationStep) {
                                 self_.domain.currentRecordIndex = items.findIndex(row => row.snSpecInstructionsPk == self_.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
@@ -258,7 +261,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 }
             }
 
-                // TODO: Fix hlog usage - $log.info("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults);
+                $log.info("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults);
                 console.log("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults);
             }
             if (this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep && !this.isAllInstructionMismatchedWithOperationStep) {
@@ -282,10 +285,10 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         //let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
            // superOnRowScroll(e);
             const data = e.selectedRowsData[0];
-            if(!this.domain.currentSelectedSpecificInstructionRecord){
+            if(data){
                 this.domain.currentSelectedSpecificInstructionRecord = data;
             }
             this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
@@ -300,7 +303,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         };
 
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
+            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (!this.isInMfgPlanSpecificInstruction()) {
@@ -355,7 +358,8 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     }
 
     getSnSetUp () {
-        this.specificInstructionListService.getSnSetup().subscribe( data =>{
+        if(isObjectNullOrEmpty(this.domain.snSetupObj)) {
+               this.specificInstructionListService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal("#specificInstructionWarningModal");
@@ -363,6 +367,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.domain.snSetupObj = data.snSetup;
             }
         } );
+        }
     }
 
     filterSpecInstGrid(firstLoad?) {
@@ -376,7 +381,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                     record.operationCode == this.domain.selectedStep.operationCode &&
                     record.partNumber == this.domain.snSetupObj.substPartNumber &&
                     record.workOrder == this.domain.snSetupObj.substWorkOrder &&
-                    (record.stepOrder ==  this.domain.selectedStep.stepOrder || isNullOrEmpty(record.stepOrder)) && 
+                    (record.stepOrder ==  this.domain.selectedStep.stepOrder || isNullOrEmpty(record.stepOrder)) &&
                     (record.stepOrderSub ==  this.domain.selectedStep.stepOrderSub || isNullOrEmpty(record.stepOrderSub))
                 ));
             }
@@ -441,7 +446,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                     this.domain.isCopyHeaderDisable = true;
                     this.domain.auditTrailDisable = true;
                     this.specificInstructionListGridCanEdit = !this.canEditSpecificInstruction();
-                    dataGrid.selectRowsByIndexes([rowIndex]); 
+                    dataGrid.selectRowsByIndexes([rowIndex]);
                 }
             }
         });

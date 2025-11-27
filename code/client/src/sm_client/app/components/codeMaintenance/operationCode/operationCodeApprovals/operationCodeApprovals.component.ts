@@ -1,5 +1,7 @@
+// LINT_TAG BF88693152831D303FA436A2F84EB33986CF42416220E4C03A7C00B94F351596
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -19,6 +21,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 
 @Component({
 	selector: 'operation-code-approvals',
@@ -38,8 +41,8 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     stateParams: any;
     moduleName: String;
 
-    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService, protected router: Router) {
-        super("operationCodeApprovals", angularDataService, navigationService, operationcodedomain, tipSharedService, router);  
+    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
+        super("operationCodeApprovals", angularDataService, navigationService, operationcodedomain, tipSharedService, router);
         super.activate();
         //this.parentScope = $scope.$parent.$parent.vm;
         this.operationCodeApprovalsService = operationCodeApprovalsService;
@@ -57,11 +60,18 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
+        });
+
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
+            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
         });
 
         this.viewOnlyCheck();
@@ -114,11 +124,11 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     }
 
     cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
                     this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
                 }
@@ -137,4 +147,5 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
         return true;
     }
 }
+
 

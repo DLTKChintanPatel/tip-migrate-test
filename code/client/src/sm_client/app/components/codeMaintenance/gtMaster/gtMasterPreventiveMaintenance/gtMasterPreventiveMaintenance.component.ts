@@ -334,7 +334,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                     e.component.columnOption("intervalType", "allowEditing", e.data.pmType == 'Interval' ? true : false);
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'intervalsQtyToDate') {
-                    e.component.columnOption("intervalsQtyToDate", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                    e.component.columnOption("intervalsQtyToDate", "allowEditing", false);
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'pmLastIntervalCompleted') {
                     e.component.columnOption("pmLastIntervalCompleted", "allowEditing", e.data.pmType == 'Interval' ? true : false);
@@ -409,6 +409,8 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             } else if (e.dataField == "pmIntervalFrequency") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.pmIntervalFrequency = args.value;
+                    e.row.data.pmIntervalsDue = e.row.data.pmIntervalsDue ? e.row.data.pmIntervalsDue: 
+                        e.row.data.pmIntervalFrequency + (e.row.data.pmLastIntervalCompleted? e.row.data.pmLastIntervalCompleted : 0);
                   //  e.row.data.pmIntervalsDue = args.value + e.row.data.intervalsQtyToDate;
                     this.dataModified();
                 };

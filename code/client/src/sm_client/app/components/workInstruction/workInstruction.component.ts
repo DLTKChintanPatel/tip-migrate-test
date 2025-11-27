@@ -1,5 +1,6 @@
 import { Router, RouterModule } from '@angular/router';
 'use strict';
+import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { NavigationService } from '../../services/navigation.service';
@@ -74,7 +75,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     ]
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
-    
+
     workOrderMRUValues: any;
     routeCodeMRUValues: any;
     partNumberMRUValues: any;
@@ -210,25 +211,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             });
     }
 
-    allowApprovalTab() {
-        if (this.tipSharedService.navigationService.getCurrentState().name.includes('/app/workinstruction/workinstructionquery')) {
-            return false;
-        }
-        if (this.domain.workInstructions.queryType == 'routing') {
-            if (this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            if (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.planNumber || this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
-                return true;
-            } else {
-                return false;
-            }
-        }
-    }
-
     setHeader () {
         // this.domain.workInstructions.header = {};
         switch ( this.domain.workInstructions.queryType ) {
@@ -247,7 +229,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
                 }
                 break;
-            default: //, TODO: Fix hlog usage - $log.info( "We somehow have not picked a queryType.");
+            default:
+                $log.info( "We somehow have not picked a queryType.");
                 break;
         }
     }
@@ -341,8 +324,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.populateHeaderForWorkOrderType();
             this.domain.workInstructions.header.manufacturingPlanRequired = this.domain.workInstructions.selectedWo.manufacturingPlanRequired;
             this.domain.workInstructions.header.planApprovalStatus = this.domain.workInstructions.selectedWo.planApprovalStatus;
-            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
         } else if (this.domain.workInstructions.selectedRouting) {
             this.domain.workInstructions.selectedRouting.routingSequenceId = this.domain.workInstructions.header.routingSequenceId;
         }
@@ -489,8 +472,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         }
                         this.handleUpdatedWorkOrders(data.approvedWorkOrders);
                         lodash.merge(this.domain.workInstructions.selectedWo, data.workOrder);
-                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
@@ -545,14 +528,14 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         };
         this.angularDataService.workInstChangeEvent( params ).pipe(map(res => res.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
+                $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
                     this.domain.workInstructions.selectedWo = data.workOrder;
-                    this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                    this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                    this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                    this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                     this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
@@ -592,15 +575,15 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.angularDataService.workInstCancelEvent( params ).pipe(map(res => res.body))
             .subscribe( data => {
                 data = data.data;
-                // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
+                $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
                     if (data.workOrder) {
                         this.domain.workInstructions.selectedWo = data.workOrder;
-                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.routeRev;
-                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.routeRev;
+                        this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
+                        this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
@@ -750,7 +733,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         //     "dataSource": 'vm.results',
         // };
         travelerReportGridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
             this.travelerReportSelectedSteps = e.selectedRowsData;
         };
         travelerReportGridConfig.selection = {
@@ -767,7 +750,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "workOrder":    this.domain.workInstructions.selectedWo.workOrder
         };
         this.angularDataService.getWorkInstructionChangeEvents( params ).pipe(map(res => res.body)).subscribe( data => {
-            // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
+            $log.info( 'workInstruction: ', data );
             if ( data.message ) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -779,7 +762,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     processTravelerReport() {
-        
+
         let dataGrid = this.travelerReportGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
@@ -803,7 +786,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         params.project = this.domain.workInstructions.selectedWo.project ? this.domain.workInstructions.selectedWo.project : "";
         params.workCenter = this.domain.workInstructions.selectedWo.workCenter ? this.domain.workInstructions.selectedWo.workCenter : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
-        params.woRoutingTemplate = this.domain.workInstructions.selectedWo.woRoutingTemplate ? this.domain.workInstructions.selectedWo.woRoutingTemplate : "";
+        params.workOrderTemplateUsed = this.domain.workInstructions.selectedWo.workOrderTemplateUsed ? this.domain.workInstructions.selectedWo.workOrderTemplateUsed : "";  // TFS-2506375: Renamed from woRoutingTemplate
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
         params.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
         params.allStepCount = this.opGridData.length;
@@ -832,7 +815,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.angularDataService.workOrderPlanApprovalUpdate( params ).pipe(map(res => res.body))
                 .subscribe( data => {
                     data = data.data;
-                    // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
+                    $log.info( 'workInstruction: ', data );
                     if ( data && data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
@@ -851,7 +834,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
         this.angularDataService.getIpSetup().pipe(map(res => res.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'Get Ip, Setup: ', data );
+                $log.info( 'Get Ip Setup: ', data );
                 if ( data.message ) {
                     this.navigate(['error'], { "data": data.message });
                 } else {
@@ -908,7 +891,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     updateWorkOrderData(targetWorkOrderObj, sourceWorkOrderObj) {
         if (targetWorkOrderObj && sourceWorkOrderObj) {
-            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "routeRev", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
+            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "auditTrailRevision", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
             let nullAllowed = new Set([ "holdStepOrder", "holdStepOrderSub", "changeEventParentWorkOrder" ]);
             keysToUpdate
                 .filter(key => sourceWorkOrderObj[key] != null || nullAllowed.has(key))
@@ -1151,10 +1134,10 @@ export type DataObject = {
     mdPartStandardCost?: number
     mdActualCost?: number
     mdTotalIncurCost?: number
-    mdRoutingTemplateUsed?: string
+    mdTemplateRouteCodeUsed?: string
     mdRoutingTemplateRev?: number
     mdRoutingNum?: number
-    mdMRPRev?: string
+    mdRoutingRev?: string  // TFS-2506384: Renamed from mdMRPRev to match ROUTING_REVISION
     mdWOTemplateUsed?: string
     mdWOTemplateRev?: number
     mdRoutingType?: string

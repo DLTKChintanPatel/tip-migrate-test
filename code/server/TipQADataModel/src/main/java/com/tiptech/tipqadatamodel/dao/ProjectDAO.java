@@ -55,17 +55,19 @@ public class ProjectDAO extends BaseDAO {
     private PaginationUtilDAO paginationUtilDAO; // *** NEW: Add this dependency ***
 
     // *** NEW: Internal enum for column mapping (similar to ItemDAO.ItemMasterListColumns) ***
+    // Bug 2441819: Added dataType information for case-insensitive sorting support
+    // Field types verified from GProject.java domain entity
     private static enum ProjectFindFromColumns {
-        contract(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT")),
-        project(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT")),
-        dateModified(Map.of("dbName", "G_PROJECT", "columnName1", "DATE_MODIFIED")),
-        businessUnit(Map.of("dbName", "G_PROJECT", "columnName1", "BUSINESS_UNIT")),
-        priorityRating(Map.of("dbName", "G_PROJECT", "columnName1", "PRIORITY_RATING")),
-        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC")),
-        appliesToFracas(Map.of("dbName", "G_PROJECT", "columnName1", "APPLIES_TO_FRACAS")),
-        contractType(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT_TYPE")),
-        rStatus(Map.of("dbName", "G_PROJECT", "columnName1", "R_STATUS")),
-        programCode(Map.of("dbName", "G_PROJECT", "columnName1", "PROGRAM_CODE"));
+        contract(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT", "dataType", "string")),
+        project(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT", "dataType", "string")),
+        dateModified(Map.of("dbName", "G_PROJECT", "columnName1", "DATE_MODIFIED", "dataType", "date")),
+        businessUnit(Map.of("dbName", "G_PROJECT", "columnName1", "BUSINESS_UNIT", "dataType", "string")),
+        priorityRating(Map.of("dbName", "G_PROJECT", "columnName1", "PRIORITY_RATING", "dataType", "string")),
+        projectDesc(Map.of("dbName", "G_PROJECT", "columnName1", "PROJECT_DESC", "dataType", "string")),
+        appliesToFracas(Map.of("dbName", "G_PROJECT", "columnName1", "APPLIES_TO_FRACAS", "dataType", "string")),
+        contractType(Map.of("dbName", "G_PROJECT", "columnName1", "CONTRACT_TYPE", "dataType", "string")),
+        rStatus(Map.of("dbName", "G_PROJECT", "columnName1", "R_STATUS", "dataType", "string")),
+        programCode(Map.of("dbName", "G_PROJECT", "columnName1", "PROGRAM_CODE", "dataType", "string"));
 
         private Map<String, String> projectListColumnIndicator;
 
@@ -192,9 +194,9 @@ public class ProjectDAO extends BaseDAO {
                         }
                         if(!isNullorEmpty(request.getProjectDesc())){
                             if(request.getProjectDesc().contains("%") || request.getProjectDesc().contains("_")) {
-                                sql.append(" AND (PROJECT_DESC LIKE :projectDesc)\n" );
+                                sql.append(" AND LOWER(PROJECT_DESC) LIKE LOWER(:projectDesc)\n" );
                             } else {
-                                sql.append(" AND (PROJECT_DESC = :projectDesc)\n" );
+                                sql.append(" AND LOWER(PROJECT_DESC) = LOWER(:projectDesc)\n" );
                             }
                         }
                         if(!isNull(businessUnits) && !businessUnits.isEmpty()){
@@ -430,11 +432,11 @@ public class ProjectDAO extends BaseDAO {
 
         //CODE ADDED FOR CHECKING CONTRACT NULL
         if (req.isFromContractFindForm()) {
-            sql.append("AND GP.CONTRACT IS NOT NULL ");
+            //sql.append("AND GP.CONTRACT IS NOT NULL ");
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                sql.append("AND TRIM(GP.CONTRACT) IS NOT NULL AND TRIM(GP.CONTRACT) <> '' ");
+                sql.append("AND GP.CONTRACT IS NOT NULL AND LENGTH(TRIM(GP.CONTRACT)) > 0 ");
             } else {
-                sql.append("AND GP.CONTRACT <> '' ");
+                sql.append("AND GP.CONTRACT IS NOT NULL AND GP.CONTRACT <> '' ");
             }
         }
 
@@ -607,11 +609,13 @@ public class ProjectDAO extends BaseDAO {
 
             // IMPORTANT: Add the same contract filter for the count query when fromContractFindForm is true--CODE ADDED FOR TOTALCOUNT OF CONTRACT
             if (req.isFromContractFindForm()) {
-                countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL ");
+                //countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL ");
                 if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                    countSqlBuilder.append("AND TRIM(GP.CONTRACT) IS NOT NULL AND TRIM(GP.CONTRACT) <> '' ");
+                    //countSqlBuilder.append("AND TRIM(GP.CONTRACT) IS NOT NULL AND TRIM(GP.CONTRACT) <> '' ");
+                    countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL AND LENGTH(TRIM(GP.CONTRACT)) > 0 ");
                 } else {
-                    countSqlBuilder.append("AND GP.CONTRACT <> '' ");
+                   // countSqlBuilder.append("AND GP.CONTRACT <> '' ");
+                    countSqlBuilder.append("AND GP.CONTRACT IS NOT NULL AND GP.CONTRACT <> '' ");
                 }
             }
 
@@ -867,41 +871,51 @@ public class ProjectDAO extends BaseDAO {
 
         switch (operation.toLowerCase()) {
             case "contains":
-                condition.append(field).append(" LIKE '%").append(value).append("%'");
+                //condition.append(field).append(" LIKE '%").append(value).append("%'");
+                condition.append("UPPER(").append(field).append(") LIKE UPPER('%").append(value).append("%')");
                 break;
             case "notcontains":
-                condition.append(field).append(" NOT LIKE '%").append(value).append("%'");
+                //condition.append(field).append(" NOT LIKE '%").append(value).append("%'");
+                condition.append("UPPER(").append(field).append(") NOT LIKE UPPER('%").append(value).append("%')");
                 break;
             case "startswith":
-                condition.append(field).append(" LIKE '").append(value).append("%'");
+                //condition.append(field).append(" LIKE '").append(value).append("%'");
+                condition.append("UPPER(").append(field).append(") LIKE UPPER('").append(value).append("%')");
                 break;
             case "endswith":
-                condition.append(field).append(" LIKE '%").append(value).append("'");
+                //condition.append(field).append(" LIKE '%").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") LIKE UPPER('%").append(value).append("')");
                 break;
             case "=":
             case "equals":
-                condition.append(field).append(" = '").append(value).append("'");
+                //condition.append(field).append(" = '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") = UPPER('").append(value).append("')");
                 break;
             case "<>":
             case "!=":
             case "notequals":
-                condition.append(field).append(" <> '").append(value).append("'");
+                //condition.append(field).append(" <> '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") <> UPPER('").append(value).append("')");
                 break;
             case ">":
             case "greaterthan":
-                condition.append(field).append(" > '").append(value).append("'");
+                //condition.append(field).append(" > '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") > UPPER('").append(value).append("')");
                 break;
             case ">=":
             case "greaterthanorequal":
-                condition.append(field).append(" >= '").append(value).append("'");
+                //condition.append(field).append(" >= '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") >= UPPER('").append(value).append("')");
                 break;
             case "<":
             case "lessthan":
-                condition.append(field).append(" < '").append(value).append("'");
+                //condition.append(field).append(" < '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") < UPPER('").append(value).append("')");
                 break;
             case "<=":
             case "lessthanorequal":
-                condition.append(field).append(" <= '").append(value).append("'");
+                //condition.append(field).append(" <= '").append(value).append("'");
+                condition.append("UPPER(").append(field).append(") <= UPPER('").append(value).append("')");
                 break;
             case "isblank":
                 condition.append("(").append(field).append(" IS NULL OR ").append(field).append(" = '')");

@@ -1,5 +1,6 @@
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -205,7 +206,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.disableEditPieceLevelData = false;
         this.screenIsViewOnly = false;
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
-       
+
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self.initializeVariables();
             if (self.domain.currentSelectedOperationRecord.goperationPk) {
@@ -220,7 +221,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 self.lockStatusCheck(self.domain.currentSelectedOperationRecord.goperationPk, self.notificationService, self.domain);
             }
         });
-        
+
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             self.updateRecordsToElementsRelation();
         });
@@ -237,6 +238,17 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
+            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+        });
+
+        super.activate();
+        this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
+
+
+
     }
 
     ngOnInit(): void {
@@ -250,7 +262,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         } else {
             this.screenIsViewOnly = true;
         }
-        
+
     }
 
     ngOnDestroy(): void {
@@ -264,7 +276,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         if (this.domain.currentSelectedOperationRecord.goperationPk) {
 
             this.initializeCustomVariable();
-          
+
         }
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig();
@@ -543,9 +555,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.customDataCaptureView = [];
         this.originalTimeLapseEvents = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            // TODO: Fix hlog usage - $log.info("params: ", params);
+            $log.info("params: ", params);
             this.operationCustomDataCaptureService.getAllCustomElements(params).subscribe(data => {
-                // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
+                $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -561,7 +573,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         this.printLabel = data.customRecordDetail.printLabel;
                         this.labelHeader = data.customRecordDetail.labelHeader;
                     } else {
-                        this.enableCustomDataCapture = false; 
+                        this.enableCustomDataCapture = false;
                         this.printLabel = "F";
                         this.labelHeader = null;
                     }
@@ -574,7 +586,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         });
 
                         this.customDataCaptureView = data.elements;
-                       
+
                         for (let i = 0; i < this.customDataCaptureView.length; i++) {
                             this.customDataCaptureView[i].isPrintIconVisible = true;
                             if (this.customDataCaptureView[i].elementType == "recordAsset") {
@@ -601,11 +613,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     }
                     this.loadPieceLevelDataCaptureGrid();
                     let self = this;
-                   
+
                         self.originalCustomDataCaptureView = lodash.cloneDeep(self.customDataCaptureView);
                         self.isDataModified = false;
                         self.domain.saveDataDisable = true;
-                    
+
                 }
             });
         } else {
@@ -633,7 +645,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         gridConfig['columns'] = this.generateColumnsFromElements();
         gridConfig['stateStoring'] = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig['columns']);
-    
+
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -696,7 +708,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     prepareElementToDisplay( elementToView ) {
-        
+
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
@@ -791,6 +803,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     dataModified () {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelChanges();
+            this.setScreenViewOnly();
+            return;
+        }
         this.isDataModified = true;
         this.domain.saveDataDisable = false;
 
@@ -1080,7 +1097,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                         }
                         this.loadUILayoutOerationCustomDataCapture();
                         this.loadPieceLevelDataCaptureGrid();
-                       
+
                         this.dataModified();
                     }
                 }
@@ -1245,7 +1262,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 let isNewElement = newElement.guiElementsPk ? false : true;
 
                 //Database method used here has a response DTO that does not have property named element
-                //Ticket created: 
+                //Ticket created:
                 // if ( data.element ) {
                 //     newElement.guiElementsPk = data.element.guiElementsPk;
                 //     newElement.id = data.element.elementId;
@@ -1301,7 +1318,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             if ( result && lodash.isString( result.layoutObject ) ) {
                 let uiLayoutObj = JSON.parse( result.layoutObject );
                 if ( uiLayoutObj ) {
-                    // TODO: Fix hlog usage - $log.info( "Loading custom layout from server" );
+                    $log.info( "Loading custom layout from server" );
                     let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.customDataCaptureView ] );
                     let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.customDataCaptureView ] );
                     if ( uiLayoutObj.customDataCaptureView ) {
@@ -1341,7 +1358,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        // TODO: Fix hlog usage - $log.info( "UI Layout save obj:", params );
+        $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result =>{
             if ( result.message ) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -1351,11 +1368,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( (this.isDataModified || !this.domain.saveDataDisable) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1434,7 +1451,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
+            $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
                 if (e.row.data.elementType == 'timeLapseEvent') {
@@ -1531,7 +1548,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe( map(response => response.body))).then(data => {
-            // TODO: Fix hlog usage - $log.info('routingList: ', data);
+            $log.info('routingList: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal("#generalRoutingOpWarningModal");
@@ -1552,11 +1569,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal("#warningMess");
-               
+
                // angular.element('#warningMess').modal('show');
             } else {
                 dataSegmentListGridData = data.customElements;
-                
+
             }
             return dataSegmentListGridData;
         });
@@ -1577,7 +1594,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
 
         return firstValueFrom(this.angularDataService.getRoutingOpCodes(params).pipe( map(response => response.body ) )).then(data => {
-            // TODO: Fix hlog usage - $log.info('routingList: ', data);
+            $log.info('routingList: ', data);
             let temp : GOperation[] = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -1588,7 +1605,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     item.operationCodeCollectionPk = item.goperationPk;
                     delete item.goperationPk;
                     return item;
-        
+
                 });
             }
             return temp;
@@ -1634,9 +1651,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 "method": "Static"
             }
         ];
-        
+
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
-        
+
     }
 
     getCustomDataCalcGridColumns(lang: Map<string, string>) {
@@ -1711,7 +1728,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     getCustomDataCalcGridConfig() {
-        
+
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
         gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
         gridConfig.columnAutoWidth = true;
@@ -1795,7 +1812,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
+            $log.info('onContentReady');
             this.invItemNumberGridData = e.component.getVisibleRows().map(row => row.data);
             if (self.invItemNumberGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
@@ -1810,7 +1827,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
             this.currentInvItemNumberSelectedRecord = e.component.getSelectedRowsData()[0];
         };
 
@@ -1937,7 +1954,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
 
         gridConfig.onRowUpdating = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
+            $log.info('onRowUpdating', e);
             if (e.newData.assetValue) {
                 this.validateAssetValue(e.newData.assetValue);
             }
@@ -1987,7 +2004,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     trackTabBy(obj: any) {
         return obj.value;
     }
-    
+
     onAssetValueChange(e : ValueChangedEvent){
         if(e.value){
             this.gridKey.assetValue = e.value;
@@ -2022,4 +2039,4 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             this.customDataCaptureView.forEach(element => element.canPrint = false);
         }
     }
-}// Missing CommonModule export
+}

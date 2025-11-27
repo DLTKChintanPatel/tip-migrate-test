@@ -175,6 +175,7 @@ public class SnSetupDTO {
     @Basic(fetch = FetchType.EAGER)
     private Clob traceReportConfig;
     private String intervalWarningTemplate;
+    private String evalWoCompFailAsExcept;
 
     // non db fields
     private String traceReportConfigString;
@@ -1364,6 +1365,14 @@ public class SnSetupDTO {
     public void setTraceReportConfigString(String traceReportConfigString) throws SQLException {
         this.traceReportConfig = stringToClob(traceReportConfigString);
         this.traceReportConfigString = traceReportConfigString;
+    }
+
+    public String getEvalWoCompFailAsExcept() {
+        return evalWoCompFailAsExcept;
+    }
+
+    public void setEvalWoCompFailAsExcept(String evalWoCompFailAsExcept) {
+        this.evalWoCompFailAsExcept = evalWoCompFailAsExcept;
     }
 
     public Clob stringToClob(String str) throws SQLException {

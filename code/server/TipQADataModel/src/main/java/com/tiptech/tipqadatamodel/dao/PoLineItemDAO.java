@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItemAudit;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.enums.PoNumberFindFormColumns;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -42,6 +43,19 @@ public class PoLineItemDAO extends BaseDAO{
     PaginationUtilDAO paginationUtilDAO;
     final static Logger logger = LogManager.getLogger(PoLineItemDAO.class);
     
+    /**
+     * Generates composite key expression for PO line items
+     * Always returns poNumber|releaseNum|poLine since PO requires all three components
+     * @return SQL expression for composite key
+     */
+    private String getCompositeKeyExpression() {
+        List<String> pkList = new ArrayList<>();
+        pkList.add("RI_PO_LINE_ITEM.PO_NUMBER");
+        pkList.add("CAST(RI_PO_LINE_ITEM.RELEASE_NUM AS VARCHAR(50))");
+        pkList.add("CAST(RI_PO_LINE_ITEM.PO_LINE AS VARCHAR(50))");
+        return getNestedConcatString(pkList, "'|'").toString();
+    }
+    
     public Map<Long, List<RiPoLineItemDTO>> getPoNumberPerModuleWithPagination(List<String> buList, FindFormPoListRequestDTO req, boolean activeBySiteCode) {
         Map<Long, List<RiPoLineItemDTO>> resultMap = new HashMap<>();
         List<RiPoLineItemDTO> response = new ArrayList<>();
@@ -51,6 +65,7 @@ public class PoLineItemDAO extends BaseDAO{
         Long takeRows = 0L;
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         String lockString = "";
         String currentDate = "";
         
@@ -71,7 +86,10 @@ public class PoLineItemDAO extends BaseDAO{
             // Handle filtering
             if (req.getLoadOptions().containsKey("filter")) {
                 Map<String, Map<String, String>> result = PoNumberFindFormColumns.toMap();
-                filterString = paginationUtilDAO.getFilterString(req.getLoadOptions().get("filter"), result);
+                ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(req.getLoadOptions().get("filter"), result);
+                filterString = filterCriteria.getFilterString();
+                filterParams = filterCriteria.getParameters();
+                filterString = filterString.replace("#compositeKey", getCompositeKeyExpression());
                 // Do not replace table names here as they are referenced directly in the CTE
             }
         }
@@ -102,7 +120,8 @@ public class PoLineItemDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER.PART_GROUP,\n");
         sql.append("        G_VENDOR.V_NAME,\n");
         sql.append("        RI_PO_LINE_ITEM.SITE_CODE,\n");
-        sql.append("        RI_PO_LINE_ITEM.PART_REVISION\n");
+        sql.append("        RI_PO_LINE_ITEM.PART_REVISION,\n");
+        sql.append("        ").append(getCompositeKeyExpression()).append(" AS compositeKey\n");
         sql.append("    FROM RI_PO_LINE_ITEM ").append(lockString).append("\n");
         sql.append("    LEFT JOIN G_ITEM_MASTER ").append(lockString).append("\n");
         sql.append("        ON (RI_PO_LINE_ITEM.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER)\n");
@@ -208,15 +227,41 @@ public class PoLineItemDAO extends BaseDAO{
                 if (columnInfo != null) {
                     // Use the actual DB column name for sorting
                     String columnName = columnInfo.get("columnName1");
-                    sql.append("PR.").append(columnName).append(" ").append(sortOrder);
+                    String columnExpression = "PR." + columnName;
+                    
+                    // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+                    if ("string".equals(columnInfo.get("dataType"))) {
+                        // Handle NULL values properly in case-insensitive sorting
+                        columnExpression = "UPPER(COALESCE(" + columnExpression + ", ''))";
+                    }
+                    
+                    sql.append(columnExpression).append(" ").append(sortOrder);
+                    
+                    // Add Oracle-specific NULL handling to match SQL Server behavior
+                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                        if ("ASC".equalsIgnoreCase(sortOrder)) {
+                            sql.append(" NULLS FIRST");  // Blanks first in ascending
+                        } else {
+                            sql.append(" NULLS LAST");   // Blanks last in descending  
+                        }
+                    }
                 } else {
-                    // If no mapping found, fallback to a safe default
-                    sql.append("PR.PO_NUMBER ").append(sortOrder);
+                    // If no mapping found, fallback to a safe default with case-insensitive sorting
+                    sql.append("UPPER(COALESCE(PR.PO_NUMBER, ''))").append(" ").append(sortOrder);
+                    
+                    // Add Oracle-specific NULL handling to match SQL Server behavior
+                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                        if ("ASC".equalsIgnoreCase(sortOrder)) {
+                            sql.append(" NULLS FIRST");  // Blanks first in ascending
+                        } else {
+                            sql.append(" NULLS LAST");   // Blanks last in descending  
+                        }
+                    }
                 }
             }
         } else {
-            // Default sorting
-            sql.append(" ORDER BY PR.PO_NUMBER ASC");
+            // Default sorting with case-insensitive support (Bug 2441819)
+            sql.append(" ORDER BY UPPER(COALESCE(PR.PO_NUMBER, '')) ASC");
         }
         
         // Add pagination at the end of the query (not in the CTE)
@@ -269,7 +314,11 @@ public class PoLineItemDAO extends BaseDAO{
                 query.setParameter("siteCode", req.getSiteCode());
             }
         }
-        
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
+
         // Process query results
         List<Object[]> queryResponse = query.list();
         Long totalCount = 0L;
@@ -287,10 +336,11 @@ public class PoLineItemDAO extends BaseDAO{
             temp.setPartGroup((String) item[8]);
             temp.setSiteCode((String) item[10]);
             temp.setPartRevision((String) item[11]);
+            temp.setCompositeKey((String) item[12]);
             
             // Get total count from the last column
-            if (totalCount == 0 && item.length > 12) {
-                totalCount = ((Number) item[12]).longValue();
+            if (totalCount == 0 && item.length > 13) {
+                totalCount = ((Number) item[13]).longValue();
             }
             
             response.add(temp);
@@ -415,7 +465,7 @@ public class PoLineItemDAO extends BaseDAO{
          if(!StringHelper.isNullorEmpty(req.getSiteCode())) {
              query.setParameter("siteCode", req.getSiteCode());
          }
-         
+
          List<Object[]> queryResponse = query.list();
          
          for (Object item[] : queryResponse) {

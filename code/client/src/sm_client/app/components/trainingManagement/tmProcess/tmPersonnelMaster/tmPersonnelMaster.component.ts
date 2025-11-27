@@ -1,5 +1,7 @@
+// LINT_TAG B421DBEF774B3DE45C1A0952355D97617E16953F9B6B83491EC316FB26CB2AEE
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
@@ -26,7 +28,8 @@ import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataser
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { TmPersonnelMasterAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterAuditRequestDTO.model';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
-import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components/common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
+import { PersonnelToSkillRelPromptComponent } from '../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
+import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 @Component({
     selector: 'tm-personnel-master',
@@ -39,7 +42,7 @@ import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components
         FormsModule,
         PersonnelToSkillRelPromptComponent,
         GridComponent
-    ],    
+    ],
 })
 export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -125,6 +128,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     createNewSegment() {
         this.domain.createRecord();
+		this.domain.currentRecord = this.getNewRecord();
         this.navToFormViewTab();
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.CREATE_RECORD);
     }
@@ -154,7 +158,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
         this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
+                $log.info('saveOrUpdatePersonnelMaster: ', data);
                 if (data && data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -164,6 +168,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                         this.domain.originalGridData.splice(index, 1);
                     }
                     this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.pisn);
                     if (this.domain.currentGridResults.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
@@ -172,12 +177,12 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
-                        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                     } else {
                         this.domain.currentSelectedRecord = {};
                         this.domain.saveCancel();
                         this.navToQueryTab();
                     }
+                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                 }
             });
     }
@@ -201,7 +206,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
                     this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
                         .subscribe(data => {
-                            // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
+                            $log.info('saveOrUpdatePersonnelMaster: ', data);
                             if (data && data.message) {
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -219,57 +224,20 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                                         this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
-                                    this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                                 } else {
                                     this.domain.currentSelectedRecord = {};
                                     this.domain.saveCancel();
                                     this.navToQueryTab();
                                 }
+                                this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                             }
                         });
                 }
             });
     }
 
-    prevRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    nextRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    firstRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    lastRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    setRecord(record: TmPersonnelDTO) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
-    }
-
-    allowPrev () {
-        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
-    }
-
-    allowNext () {
-        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+    isEditingRecord(): boolean {
+        return this.domain.recordEdited || this.domain.newRecord;
     }
 
     loadTmPmHistoryData() {
@@ -340,7 +308,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig.onRowClick = (e) =>{
@@ -353,7 +321,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     getDepartmentList() {
-        // TODO: Fix hlog usage - $log.info('departmentList');
+        $log.info('departmentList');
         if (!this.domain.departmentList || this.domain.departmentList.length == 0) {
             let params: CodeMaintenanceDepartmentListRequestDTO = {
                 "rStatus":      "A",
@@ -362,7 +330,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
             };
             this.tmPersonnelMasterService.getDepartmentListForCodeMaintenance(params)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('departmentList: ', data);
+                    $log.info('departmentList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -407,5 +375,13 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                 this.domain.tmSetup = data.setup;
             }
         });
+    }
+
+    areNavigationButtonsHidden(): boolean {
+        return this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist";
+    }
+
+    setDataOnNavigation(data: TipNavigationEvent): void {
+        this.setRecord(data.record);
     }
 }

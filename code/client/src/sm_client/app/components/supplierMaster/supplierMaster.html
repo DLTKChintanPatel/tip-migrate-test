@@ -16,9 +16,9 @@
         <span class="left-menu-icon">
             <img src="images/icons/black_icons/supplier_management_black.png" title="Supplier Management">
         </span>
-        <label>{{vari[0].SUPPLIER}}: </label> 
-        <span class="blue-text"  style="display: inline-block;">{{domain.currentSupplier?.supplier}} - {{domain.currentSupplier?.supplierName }}</span>  
-        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a> 
+        <label>{{vari[0].SUPPLIER}}: </label>
+        <span class="blue-text"  style="display: inline-block;">{{domain.currentSupplier?.supplier}} - {{domain.currentSupplier?.supplierName }}</span>
+        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         <div style="padding-left:.74em;" [hidden]="!activateBySiteCode">
             {{vari[0].SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{domain.currentSiteCode}}</span>
         </div>
@@ -179,7 +179,7 @@
                     {{vari[0].SM_SUPPLIER_RECOVERY}}
             </a>
         </li>
-        <li id="qualitativeAnalysis" role="presentation" routerLinkActive="active" style="max-width:16em" *ngIf="domain.accessMap.qic">
+        <li id="qualitativeAnalysis" role="presentation" routerLinkActive="active" style="max-width:16em" *ngIf="domain.accessMap.tsQualitativeAnalysis7">
             <a id="tab_6" attr.title="{{vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smqualitativeanalysis']"
                 *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_QUALITATIVE_ANALYSIS}}
@@ -219,7 +219,7 @@
                 {{vari[0].SUPPLIER_REACTIVATE_CONFIRM}}
             </div>
             <div class="modal-footer">
-                <button id='supplierMasterButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="reactivateSupplier(true)"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>            
+                <button id='supplierMasterButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="reactivateSupplier(true)"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
                 <button id='supplierMasterButton17' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
             </div>
         </div>
@@ -258,7 +258,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='supplierMasterButton20' type="button" class="btn-sm btn-primary" [disabled]="isNullOrUndefined(domain.selectedSrCategoryForNewSmRecord)" 
+                <button id='supplierMasterButton20' type="button" class="btn-sm btn-primary" [disabled]="isNullOrUndefined(domain.selectedSrCategoryForNewSmRecord)"
                     (click)="okClickedFromSrCatergoryModal()">{{vari[0].OK}}</button>
                 <button id='supplierMasterButton21' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
             </div>
@@ -274,7 +274,7 @@
                 <h5 class="modal-title text-center">{{vari[0].SUPPLIER_MASTER}}</h5>
                 <div class="modal-title text-right">
                     <button id='supplierMasterReportCancelButton' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button id='supplierMasterReportDownloadButton' type="button" class="btn-sm btn-primary" 
+                    <button id='supplierMasterReportDownloadButton' type="button" class="btn-sm btn-primary"
                     (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -323,7 +323,7 @@
                     </div>
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
-                            <div class="row"> 
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>

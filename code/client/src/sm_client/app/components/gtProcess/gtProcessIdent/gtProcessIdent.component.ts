@@ -1,3 +1,4 @@
+// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
@@ -6,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import $log from 'hlog';
 import { GtProcessIdentService } from './gtProcessIdent.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -14,14 +16,16 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import {  MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
-import * as lodash from 'lodash';
-import { TipQaUiElement, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import lodash from 'lodash';
+import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { isNullOrUndefined } from '../../../utils/objectUtils';
+
 
 @Component({
 	selector: 'gt-process-list',
@@ -56,7 +60,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
         this.vari = this.angularDataService.languageObject;
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         let self = this;
@@ -71,47 +75,52 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            this.navigateWithReload(['/app/gtprocess/gtprocessident'], {});
+            $log.info('GT_PROCESS_CHANGED event received - updating UI');
+            // Data loading is now handled by common controller, just update UI
+            if (self.criticalView && self.criticalView.length > 0) {
+                // Update dataSource references to point to the new gtProcessIdent object
+                self.criticalView.forEach(element => {
+                    element.dataSource = self.domain.gtProcessIdent;
+                });
+                self.commentsView.forEach(element => {
+                    element.dataSource = self.domain.gtProcessIdent;
+                });
+                // Update views with the loaded data
+                self.updateViews(self);
+            }
         } );
 
         this.sro = true;
 
-        this.domain.gtProcessIdent = {};
-        if (self.domain.gtSelectRow) {
-            if (self.domain.gtCalRecord) {
-                self.domain.gtProcessIdent = lodash.cloneDeep(self.domain.gtCalRecord);
-            } else {
-                self.domain.gtProcessIdent.toolNum = self.domain.gtSelectRow.toolNum;
-                self.domain.gtProcessIdent.businessUnit = self.domain.gtSelectRow.businessUnit;
-                self.domain.gtProcessIdent.calDueDate = self.domain.gtSelectRow.calDueDate;
-            }
-            self.domain.gtProcessIdent.priority = self.domain.gtSelectRow.priority;
-            self.domain.gtProcessIdent.toolCriticalityCode = self.domain.gtSelectRow.toolCriticalityCode;
-            self.domain.gtProcessIdent.gtStatusCode = self.domain.gtSelectRow.gtStatusCode;
-            self.domain.gtProcessIdent.owningDepartment = self.domain.gtSelectRow.owningDepartment;
-            self.domain.gtProcessIdent.modelNum = self.domain.gtSelectRow.modelNum;
-            self.domain.gtProcessIdent.toolFamily = self.domain.gtSelectRow.toolFamily;
-            self.domain.gtProcessIdent.custodian = self.domain.gtSelectRow.custodian;
-            self.domain.gtProcessIdent.calStatus = self.domain.gtSelectRow.calStatus;
-            self.domain.gtProcessIdent.commRefNum = self.domain.gtSelectRow.commRefNum;
-            self.domain.gtProcessIdent.locationCode = self.domain.gtSelectRow.locationCode;
-            self.domain.gtProcessIdent.category = self.domain.gtSelectRow.category;
-            self.domain.gtProcessIdent.location = self.domain.gtSelectRow.location;
-            self.domain.gtProcessIdent.toolNumDesc = self.domain.gtSelectRow.toolNumDesc;
-            if (self.domain.gtProcessIdent.gtsn
-                && (self.domain.gtSelectRow.inspStatus != 'C'
-                || (self.domain.currentProcessChoice == 'P' && self.domain.gtSelectRow.inspStatus == 'C' && self.domain.gtData.gtPwadmin?.allowEditClosedPm == 'T')
-                || (self.domain.currentProcessChoice == 'C' && self.domain.gtSelectRow.inspStatus == 'C' && self.domain.gtData.gtPwadmin?.editClosedCal == 'T'))) {
-                this.sro = false;
-            }
+        // Initialize gtProcessIdent to prevent undefined errors
+        if(isNullOrUndefined(this.domain.gtProcessIdent)){
+             this.domain.gtProcessIdent = {};
         }
 
+
+        // Data loading is now handled by the main container component
+        // Just update the views if we have data
+        if (this.domain.gtSelectRow) {
+            if (this.criticalView && this.criticalView.length > 0) {
+                this.updateViews(this);
+            }
+        }
     }
+
+
 
     ngAfterViewInit(): void {
         this.defaultUiFields();
+
+        // Ensure gtProcessIdent is initialized before calling updateViews
+        if (!this.domain.gtProcessIdent) {
+            this.domain.gtProcessIdent = {};
+        }
+
         this.updateViews(this);
     }
+
+
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -131,7 +140,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         };
         this.setupAttachBars( this.commentAttachSettings );
     }
-    
+
     defaultUiFields() {
         this.criticalView = [
             {
@@ -511,7 +520,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     updateViews(self) {
-        // TODO: Fix hlog usage - $log.info('updateViews');
+        $log.info('updateViews');
         self.dataLoading = true;
         this.domain.recordEdited = false;
         self.formatDate(self);
@@ -553,7 +562,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
             }
         }
     }
-    
+
     getAllAttachmentBar(): TipAttachmentBarComponent[] {
         let attachmentBarArray : TipAttachmentBarComponent[] = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
         return attachmentBarArray;
@@ -567,13 +576,13 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
                 // let goingToState = transitionInfo.goingToState;
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 // this.saveData();
                 if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
                     this.domain.wasRecordLockbyOther = this.domain.lockedByOther;

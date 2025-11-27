@@ -10,7 +10,8 @@ import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChIdentificationService } from "./chIdentification.service";
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { ChSerialMaster } from "src/sm_client/app/common/dataservice/domain/chSerialMaster.model";
@@ -115,6 +116,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     traceBySerialGridHelper: GridHelper;
     continueWithoutSaving: boolean;
     isSerialRemoved: boolean;
+    originalChQtyCh: number;
     isTraceBySerialDisabled: boolean;
     isTraceByLotDateHeatDisabled: boolean;
     isTraceByNoneDisabled: boolean;
@@ -164,7 +166,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     @ViewChild('traceBySerialGrid') traceBySerialDataGrid: GridComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    
+
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element);
     }
@@ -184,7 +186,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router) {
         super("chIdentification", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
-            
+
             // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
             //     this.domain.setChType(this.stateParams.chType);
             //     this.isFrom
@@ -194,6 +196,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     ngOnInit(): void {
         super.onInit();
         this.domain.updateChType = this.updateChType.bind(this);
+        // Initialize original quantity tracking
+        this.originalChQtyCh = 0;
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.stateName =  this.tipSharedService.stateInfoService.getCurrentState();
         //if redirected from a ca-link
@@ -415,13 +419,16 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 if (this.isSfeLinkedSerializedCh()) {
                     this.handleLinkedSerializedAssignment();
                 }
-            } 
-            
+            }
+
             if(this.chsn) {
                 this.getSerialCreate(false);
             }
         }
-        this.chRecord.chQtyCh = this.domain.isChCreating ? this.chRecord.chLotQty || 0 : this.chRecord.chQtyCh;
+        // Set initial quantity for new records
+        if (this.domain.isChCreating) {
+            this.chRecord.chQtyCh = this.chRecord.chLotQty || 0;
+        }
     }
 
     isSfeLinkedSerializedCh(): boolean {
@@ -479,7 +486,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.saveData();
         }
     }
-    
+
     saveData(): void {
         if (this.domain.isChCreating && !this.serialsAlreadyAssigned) {
             if (this.isSfeLinkedSerializedCh()) {
@@ -493,7 +500,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     updateViews(): void {
-        // TODO: Fix hlog usage - $log.info('updateViews');
+        $log.info('updateViews');
         this.formatDate();
         this.populateCodes();
         this.chRecordOrig = lodash.cloneDeep(this.chRecord);
@@ -655,11 +662,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             } else {
                 this.chIdentificationService.saveChIdentification(chRecordParams)
                     .subscribe(data => {
-                        // TODO: Fix hlog usage - $log.info('Received: ', data);
+                        $log.info('Received: ', data);
                         let message = data.message;
                         if (message) {
                             this.handleValidationErrors(message);
                         } else {
+                            if (this.domain.isChCreating) {
+                                this.domain.isGridUninitializedAfterRecordCreation = true;
+                            }
                             this.getChRecordInfo(data).then(() => {
                                 //Can not save cutom element data without CHSN
                                 this.saveCustomElementsData();
@@ -685,7 +695,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
         return firstValueFrom(this.chIdentificationService.getChRecord(reqParams))
             .then(chData => {
-                // TODO: Fix hlog usage - $log.info("getChRecord: ", chData);
+                $log.info("getChRecord: ", chData);
                 if (chData.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.doFocus();
@@ -799,7 +809,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     isElementValid(element: TipQaUiElement): void {
-        // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
+        $log.info("isElementValid --> " + element);
 
         if (element.isRequired &&
             ((element.isCustomElement && this.isNullOrEmpty(this.customElementData[element.bindValue])) ||
@@ -1004,11 +1014,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 for (let i = 0; i < this.serialMasterList.length; i++) {
                     let serial: TraceSerialGridRecod = {...this.serialMasterList[i], serialNumber: this.serialMasterList[i].sn};
                     this.traceBySerialGridData.push(serial);
-                }               
-                
+                }
+
                 if(shouldOpenSerialModal) {
                     this.createSerial();
-                }                
+                }
             }
         });
     }
@@ -1035,7 +1045,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.disOkRemoveSerialBtn = false;
             }
         }
-        // TODO: Fix hlog usage - $log.info('traceBySerialOk');
+        $log.info('traceBySerialOk');
         if (this.validateTraceBySerial()) {
             hideModal("#traceBySerial");
             this.processNextFromSerialModel();
@@ -1044,7 +1054,23 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     processNextFromSerialModel(): void {
-        this.chRecord.chQtyCh = this.traceBySerialGridData.length;
+        // Ensure original quantity is stored before processing
+        this.storeOriginalQuantityIfNeeded();
+
+        // ROBUST APPROACH: Always preserve original quantity if user manually entered one
+        // and serial count is 0 (i.e., all serials were removed)
+        if (this.originalChQtyCh > 0 && this.traceBySerialGridData.length === 0) {
+            // User had originally entered a quantity and now all serials are removed
+            // Preserve the original quantity regardless of serialization status
+            this.chRecord.chQtyCh = this.originalChQtyCh;
+        } else if (this.chRecord.chSerials === 'F' && this.originalChQtyCh > 0) {
+            // For explicitly non-serialized items, always preserve original quantity
+            this.chRecord.chQtyCh = this.originalChQtyCh;
+        } else {
+            // For truly serialized items or when no original quantity exists, use serial count
+            this.chRecord.chQtyCh = this.traceBySerialGridData.length;
+        }
+
         // if (this.isTraceByLotDateHeat) {
         //     angular.element('#traceBySerial').modal('hide');
         //     angular.element('#traceByLot').modal('show');
@@ -1052,6 +1078,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         // } else {
         this.populateChSerialMaster(this.traceBySerialGridData);
         this.saveChDataToDb();
+
+        // Dispatch event to notify other components
+        this.domain.dispatchEvent("CH_MODIFY_KEY_DATA_UPDATED");
         // }
     }
 
@@ -1270,7 +1299,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
+                        $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.customerIdentificationView, uiLayoutObj.reportedByView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -1290,9 +1319,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         }
                     }
                 } else {
-                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.chTypeObject.chType);
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.chTypeObject.chType);
                     if (result && result.message) {
-                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
+                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView, this.quantityView, this.customerIdentificationView, this.reportedByView, this.CHDrawerView);
@@ -1471,6 +1500,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             //Lock the record
             super.lockChRecord(this.chRecord.chsn);
         }
+        // Store original quantity when user modifies data
+        this.storeOriginalQuantityIfNeeded();
     }
 
     checkChQuantity(): void {
@@ -1508,8 +1539,18 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     positiveValue(): void {
         this.chRecord.chLotQty = this.nullIfNotPos(this.chRecord.chQtyCh);
         this.chRecord.chQtyCh = this.nullIfNotPos(this.chRecord.chQtyCh);
+        // Store original quantity when user enters it
+        this.storeOriginalQuantityIfNeeded();
         // this.checkChQuantity();
     }
+
+    storeOriginalQuantityIfNeeded(): void {
+        // Store the original quantity if not already stored and if it's a valid positive number
+        if (!this.originalChQtyCh && this.chRecord.chQtyCh > 0) {
+            this.originalChQtyCh = this.chRecord.chQtyCh;
+        }
+    }
+
 
     defaultUiFields(): void {
         this.CHDrawerView = [
@@ -2436,7 +2477,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
+        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.getVariMessage("ERROR_SAVING_UI_LAYOUT") + result.message;
@@ -2486,14 +2527,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         //     'editing.allowAdding':   'vm.gridcanedit',
         // };
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
+            $log.info('onEditingStart', e);
             let currentRowIndex: number = GridHelper.gridGetRowIndexByKey(this.traceBySerialDataGrid.getGridInstance(), e.key);
             if (this.selectedRowIndex !== currentRowIndex) {
                 e.component.selectRows([e.key], false);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowsData.length > 0) {
                 let currentRowIndex: number = GridHelper.gridGetRowIndexByKey(this.traceBySerialDataGrid.getGridInstance(), e.selectedRowsData[0]);
@@ -2518,12 +2559,12 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             // }
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
+            $log.info('onRowClick', e);
             // let defer = this.getCA(e.data);
             // defer.then(data => {
             //     $log.info('Received Selected Row Data: ', data);
             //     if (data.message) {
-            //         this.navigate(['error'], { queryParams: { data: data.message } });
+            //         this.$state.go('error', { data: data.message });
             //     }else{
             //         if(data){
             //             this.domain.setDomainData(data);
@@ -2536,7 +2577,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         gridConfig.onContentReady = (e) => {
             if(this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
-                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;  
+                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;
             }
         };
 
@@ -2545,7 +2586,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     columnValueChanged(e, fieldName: string): void {
         e.editorOptions.onValueChanged = (args) => {
-            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+            $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
         };
     }
@@ -2576,7 +2617,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         if (this.chRecord) {
             switch (eventType) {
@@ -2595,7 +2636,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         }
                     }
                     super.cleanup();
-                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                    $log.info("goingtostate=", transitionInfo.goingToState);
                     // this.saveDataAfterValidation();
                     if ((!transitionInfo.goingToState.includes("app.complainthandling") || transitionInfo.goingToState.includes("app.complainthandling.chlist")) && this.chRecord && this.chRecord.chsn > 0) {
                         super.unlockCh(this.chRecord.chsn);
@@ -2619,7 +2660,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     break;
                 }
                 case "tip:logout":
-                    // TODO: Fix hlog usage - $log.info("unloadHandler");
+                    $log.info("unloadHandler");
                     super.cleanup();
                     if (this.chRecord && this.chRecord.chsn > 0) {
                         this.saveChDataToDb(true);
@@ -2635,7 +2676,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     openCustomerFindForm() {
         this.customerFindFormComponent.loadComponent().then(customerFindForm => {
-            customerFindForm.showFindForm();  
+            customerFindForm.showFindForm();
         });
     }
 
@@ -2790,7 +2831,24 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     addLinkedSerials(serialNumbers: string[]): void {
         let qty: number = serialNumbers.length;
-        this.chRecord.chQtyCh = qty;
+
+        // Store original quantity before modifying
+        this.storeOriginalQuantityIfNeeded();
+
+        // ROBUST APPROACH: Always preserve original quantity if user manually entered one
+        // and serial count is 0 (i.e., all serials were removed)
+        if (this.originalChQtyCh > 0 && qty === 0) {
+            // User had originally entered a quantity and now all serials are removed
+            // Preserve the original quantity regardless of serialization status
+            this.chRecord.chQtyCh = this.originalChQtyCh;
+        } else if (this.chRecord.chSerials === 'F' && this.originalChQtyCh > 0) {
+            // For explicitly non-serialized items, always preserve original quantity
+            this.chRecord.chQtyCh = this.originalChQtyCh;
+        } else {
+            // For truly serialized items or when no original quantity exists, use serial count
+            this.chRecord.chQtyCh = qty;
+        }
+
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
@@ -2869,12 +2927,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.numberOfSn = this.traceBySerialGridData.length;
     }
 
-    /**
-     * Converts UI-Router state names to Angular route paths
-     * @param state - UI-Router state name (e.g., 'app.complainthandling.chidentification')
-     * @returns Angular route path (e.g., '/app/complainthandling/chidentification')
-     */
-    
 }
 
 export { ChIdentificationComponent as ChIdentification };

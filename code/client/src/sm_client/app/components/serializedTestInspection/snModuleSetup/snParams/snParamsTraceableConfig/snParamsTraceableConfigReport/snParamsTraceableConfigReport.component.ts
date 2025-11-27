@@ -26,7 +26,6 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 	snTraceTemplateGridGenericName: string;
     snTraceTemplateConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
-	firstLoad: boolean;
 
     constructor(public domain: SnParamsDomain, public snParamsService: SnParamsService, public tipSharedService: TipSharedService, 
         private snParamsTraceableConfigReportService: SnParamsTraceableConfigReportService, router: Router) {
@@ -38,7 +37,6 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
 	ngOnInit(): void {
 		super.onInit();
-        this.firstLoad = true;
 
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.setGridLayout();
@@ -62,9 +60,12 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
     saveGridState() {
         let dataGrid = this.dataGrid.getGridInstance();
-        this.dataChanged();
-        dataGrid.refresh();
-        this.domain.selectedListRow.traceReportConfigString = JSON.stringify(dataGrid.state());
+        dataGrid.saveEditData().then(() => {
+            this.dataChanged();
+            dataGrid.refresh().then(() => {
+                this.domain.selectedListRow.traceReportConfigString = JSON.stringify(dataGrid.state());
+            });
+        });
     }
 
     getListGridConfigs() {
@@ -92,11 +93,8 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
         gridConfig.onOptionChanged = (e) => {
             if (e.name === "columns") {
-                if (this.firstLoad) {
-                    this.firstLoad = false;
-                    return;
-                }
-                if (e.previousValue != null) {
+                if ((e.previousValue == true && e.value == false) 
+                || (e.previousValue == false && e.value == true) ) {
                     this.saveGridState();
                 }
             }

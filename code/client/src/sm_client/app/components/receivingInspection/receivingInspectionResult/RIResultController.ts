@@ -1,5 +1,7 @@
+// LINT_TAG DC4A1C92386755AA0F99340C626359EFB4CC26F9B9276AE65040335A375A0363
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import moment from 'moment';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -42,7 +44,8 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dat
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
 
 // For handling the common functionality
 @Component({
@@ -110,7 +113,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     acceptingRiTransactPkList: number[];
     changedNonTraceableOpenQuantity: number;
     linkedNCExist: boolean;
-    
+
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -359,12 +362,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         if (result && lodash.isString(result.layoutObject)) {
                             let uiView = JSON.parse(result.layoutObject);
                             if (result.layoutObject) {
-                                // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
+                                $log.info("Loading custom layout from server");
                                 this.processUILayoutString(uiView);
                             }
                         } else {
                             if (result && result.message) {
-                                // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
+                                $log.warn("Error from server on uiLoad: ", result.message);
                             }
                         }
                         resolve([]);
@@ -541,8 +544,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     return true;
                 } else if (this.name == "traceableResultRI") {
                     if (isNullOrEmpty(criteria.serialNum) && (
-                        !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode) 
-                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().heatCode) 
+                        !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode)
+                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().heatCode)
                         || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().dateCode))
                     ) {
                         return true;
@@ -558,7 +561,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
-        if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
+        // Check if this is FAI scenario with items accepted but incomplete setup
+        const isFaiWithAcceptedItems = this.riFirstArticle &&
+                                       this.domain.modifiedRiIdentRec.riRecord.qtyAccepted > 0 &&
+                                       this.riFirstArticle.faiComplete === 'F';
+
+        if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0 && !isFaiWithAcceptedItems) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
             return;
@@ -583,7 +591,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }).catch(err => { });
         } else {
             this.performInspectionComplete(ignoreRequiredToolValidation);
-        }  
+        }
     }
 
     performInspectionComplete(ignoreRequiredToolValidation?: boolean){
@@ -764,9 +772,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                                 if (!spcCritSnMap.has(result.spcCritSn)) {
                                     promises.push(this.initializeSpcSession(result));
-                                    spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
+                                    spcCritSnMap.set(result.spcCritSn, {
+                                        "critType": result.critType,
+                                        "measures": [result.measure]
+                                    });
                                 } else {
-                                    spcCritSnMap.get(result.spcCritSn).push(result.measure);
+                                    spcCritSnMap.get(result.spcCritSn).measures.push(result.measure);
                                 }
                             }
                         }
@@ -777,8 +788,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                 sessionMap.set(session.spcCritSn, session.sessionSn);
                             }
                             let promises1 = [];
-                            spcCritSnMap.forEach((measures, spcCritSn) => {
-                                promises1.push(this.actuallySubmitSpcData(spcCritSn, sessionMap.get(spcCritSn), measures));
+                            spcCritSnMap.forEach((data, spcCritSn) => {
+                                promises1.push(this.actuallySubmitSpcData(
+                                    spcCritSn,
+                                    sessionMap.get(spcCritSn),
+                                    data.measures,
+                                    data.critType
+                                ));
                             });
                             Promise.all(promises1).then(() => {
                                 resolve(true);
@@ -832,12 +848,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         });
     }
 
-    actuallySubmitSpcData(critSn, sessionSn, measures) {
+    actuallySubmitSpcData(critSn: number, sessionSn: number, measures: number[], critType: string) {
         return new Promise((resolve, reject) => {
-            let params = {
+            let params: SpcNumResultsRegisterRequestDTO = {
                 "sessionSn":    sessionSn,
                 "critSn":       critSn,
                 "measures":     measures,
+                "critType":     critType,
                 "businessUnit": this.domain.riIdentRec.riRecord.businessUnit,
             };
             this.receivingInspectionService.registerSpcNumResults(params).subscribe(data => {
@@ -1397,10 +1414,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
-                
+
                 saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
             }
-            // TODO: Fix hlog usage - $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
+            $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
 
         this.receivingInspectionService.riSaveRiCriteriaList(saveInspectionRowRequestDTO).subscribe(result => {
@@ -1436,7 +1453,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "risn":         this.domain.currentSelectedRI.risn
         };
         return firstValueFrom(this.receivingInspectionService.getRiCriteriaList(params)).then(data => {
-            // TODO: Fix hlog usage - $log.info("getRiCriteriaList result: ", data);
+            $log.info("getRiCriteriaList result: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1503,7 +1520,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
-        
+
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -1512,7 +1529,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
+            $log.info('onContentReady');
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -1520,10 +1537,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
+            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(e.key, true);
             }
@@ -1687,7 +1704,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
         let allAttachListToCombine: CombineAttachmentRequestDTO[] = [];
-        criteriaList.forEach(criterion => {           
+        criteriaList.forEach(criterion => {
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if(this.domain.riSetup.critInstToNc == 'T') {
                 let attachment = {
@@ -1756,7 +1773,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let riRecord = Object.assign({}, this.domain.riIdentRec.riRecord);
         riRecord.qtyInsp = qtyInsp;
         riRecord.qtyMrb = qtyMrb;
-        let propertyMap: Map<string, string>; 
+        let propertyMap: Map<string, string>;
         let objMap = {
             "ncRecNum":             "receiverNum",
             "ncPn":                 "partNumber",
@@ -1794,7 +1811,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         for (const [key, value] of Object.entries(objMap)) {
             propertyMap.set(key, value);
           }
-          
+
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         let params: LinkedNcCreationParams = {
             "parentRecord":      riRecord,     //Object from where you want to copy data to NC identification
@@ -1931,7 +1948,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             element.showFindForm(false, true, copyToAttachmentDTO);
         });
     }
-    
+
     memoTextFindFormGridClickOK(data: MemoTextFindFormResponse): void {
         let rowData = this.domain.modifiedRiIdentRec.riRecord;
         if (data.textAction == 'P' && rowData) {
@@ -1960,7 +1977,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             params.risn = this.tipSharedService.stateInfoService.stateInfo.currentStateParams.risn;
         }
         return firstValueFrom(this.receivingInspectionService.getRIIdent(params)).then(data => {
-            // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
+            $log.info("getRIIdent results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 // angular.element('#warningMessRiIdent').modal('show');
@@ -2050,7 +2067,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
+        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -2095,16 +2112,16 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 item.action = 'O';
             }
         });
-        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - currentTotalOpenQuantity);
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + currentTotalOpenQuantity);
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(Math.max(0, this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - currentTotalOpenQuantity));
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(currentTotalOpenQuantity);
     }
 
     resetNonTraceableQuantities(): void {
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen += this.changedNonTraceableOpenQuantity;
         this.quantities.qtyOpenNew = this.changedNonTraceableOpenQuantity;
-        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= this.changedNonTraceableOpenQuantity;
-        this.quantities.qtyAcceptedNew -= this.changedNonTraceableOpenQuantity;
-        this.quantities.qtyAcceptedChanged -= this.changedNonTraceableOpenQuantity;
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = Math.max(0, this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - this.changedNonTraceableOpenQuantity);
+        this.quantities.qtyAcceptedNew = Math.max(0, this.quantities.qtyAcceptedNew - this.changedNonTraceableOpenQuantity);
+        this.quantities.qtyAcceptedChanged = Math.max(0, this.quantities.qtyAcceptedChanged - this.changedNonTraceableOpenQuantity);
         this.changedNonTraceableOpenQuantity = 0;
     }
 

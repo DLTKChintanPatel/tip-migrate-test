@@ -15,7 +15,9 @@ public class SpcNumResultsRegisterRequestDTO extends BaseRequestDTO {
 
     private long sessionSn;
     private long critSn;
+
     private List<BigDecimal> measures;
+    private String critType;
 
     public long getSessionSn() {
         return sessionSn;
@@ -39,5 +41,13 @@ public class SpcNumResultsRegisterRequestDTO extends BaseRequestDTO {
 
     public void setMeasures(List<BigDecimal> measures) {
         this.measures = measures;
+    }
+
+    public String getCritType() {
+        return critType;
+    }
+
+    public void setCritType(String critType) {
+        this.critType = critType;
     }
 }

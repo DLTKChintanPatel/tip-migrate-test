@@ -608,7 +608,7 @@ export  class IpInspectInspectService {
                 },
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
-                    if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countResultRows(options.data.pk) == 1 && options.data.failQty > 0) 
+                    if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countResultRows(options.data.pk) == 1 && options.data.failQty > 0)
                         || options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
                         container[0].innerText = options.data.defectCode ? self.calculateCellValueForDefectCode(options.data.defectCode, options.data.businessUnit) : "";
                     } else {
@@ -837,7 +837,7 @@ export  class IpInspectInspectService {
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data && options.data.measurementType == 'V' ) {
-                        container[0].innerText = isNullOrUndefined(options.data.stddev) ? 
+                        container[0].innerText = isNullOrUndefined(options.data.stddev) ?
                                                     options.data.stddev : options.data.stddev.toFixed(6);
                     } else {
                         container[0].innerText = '';
@@ -896,13 +896,21 @@ export  class IpInspectInspectService {
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement);
                     if (options.data && options.data.measurementType == 'V' ) {
-                        container[0].innerText = isNullOrUndefined(options.data.mean) ? 
+                        container[0].innerText = isNullOrUndefined(options.data.mean) ?
                                                     options.data.mean : options.data.mean.toFixed(6);
                     } else {
                         container[0].innerText = '';
                     }
                 },
-			}];
+			},
+            {
+                "alignment":    'center',
+                "dataField":    'percentQty',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang['QUANTITY_OR_PERCENTAGE']
+            }
+        ];
 
         return columns;
     }

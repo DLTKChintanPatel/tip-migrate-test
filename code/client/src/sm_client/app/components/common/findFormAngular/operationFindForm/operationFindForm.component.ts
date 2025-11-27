@@ -436,8 +436,8 @@ export class OperationFindFormComponent implements OnInit {
                 data.planNumber == row.planNumber &&
                 data.planRevision == row.planRevision &&
                 data.businessUnit == row.businessUnit));
+                this.findFormComponent.hideFindForm();
         this.onOkClicked.emit(selectedRows);
-        this.findFormComponent.hideFindForm();
     }
 
     clickCancel() {
@@ -458,7 +458,7 @@ export class OperationFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean) {
         this.setAppliesToCheckbox();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

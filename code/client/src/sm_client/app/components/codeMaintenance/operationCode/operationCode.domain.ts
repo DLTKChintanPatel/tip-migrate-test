@@ -1,3 +1,6 @@
+// LINT_TAG 468FB11A0A5E6EF1F0A769D6FFDEA13C6387F7DA7DE1E0D27A1E89023F36A40
+
+import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
@@ -6,13 +9,14 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
-import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
+import { MODULE_NAME } from '../../common/enums-angular';
+import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'APQ_VOID_CHANGED' |
     'CANCEL_DATA' |
-    'SAVE_DATA' | 
+    'SAVE_DATA' |
     'DELETE_DATA' |
     'CREATE_OPERATION_CODE'|
     'PLAN_ADDED_TO_OPERATION_CODE' |
@@ -21,9 +25,10 @@ export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'APPROVAL_PARENT_RECORD_CHANGED' |
     'UPDATE_LANG'|
     'LANGUAGE_READY' |
-    'SET_SCREEN_VIEW_ONLY' | 
-    'REFRESH_RECORD' | 
-    'RECORD_REFRESHED';
+    'SET_SCREEN_VIEW_ONLY' |
+    'REFRESH_RECORD' |
+    'RECORD_REFRESHED' |
+    'SUBSCRIBE_PLAN_UPDATE';
 
 const OC = new WeakMap();
 
@@ -97,11 +102,11 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     }
 
     dumpToLog() {
-        // TODO: Fix hlog usage - $log.info('operationCodeDomain', OC.get(this));
+        $log.info('operationCodeDomain', OC.get(this));
     }
 
     onBusinessUnitUpdated(userData: any) {
-      
+
     }
 
     shouldClear(userData: any): boolean {
@@ -109,7 +114,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     }
 
     clear(){
-        
+
     }
 
     setScreenReadOnly(): void {
@@ -125,5 +130,5 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     refreshSelectedRecord(): void {
         this.dispatchEvent('REFRESH_RECORD');
     }
-    
+
 }

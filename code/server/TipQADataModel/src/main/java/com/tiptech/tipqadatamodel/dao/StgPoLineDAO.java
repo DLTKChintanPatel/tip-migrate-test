@@ -378,6 +378,19 @@ public class StgPoLineDAO extends BaseDAO{
         ClassValidationDTO validationDto = new ClassValidationDTO(poLineItemClause, logId, agentInfo, currentTime, logs);
         poLineItemClause.validateAllStringColumns(validationDto);
     }
+
+    public List<StgPoLineItemClause> getStgPolineItemClauses(String businessUnit, String poNumber, long poLine) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        List<OrderCondition> orderConditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poNumber", poNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "poLine", poLine));
+        String transType[] = {"A", "U", "D"};
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        return queryList(StgPoLineItemClause.class, conditions, orderConditions, session);
+    }
+
 //
 //
 

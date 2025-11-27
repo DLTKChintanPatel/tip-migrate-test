@@ -176,14 +176,12 @@ export class GtMasterPreventiveMaintenanceService {
             {
                 "alignment":    'center',
                 "dataField":    'intervalsQtyToDate',
-                "allowEditing": true,
+                "allowEditing": false,
                 "dataType":     'number',
                 "caption":      lang.CURRENT_INTERVAL,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.intervalsQtyToDate ? options.data.intervalsQtyToDate : '');
-                    if (options.data.pmType != 'Interval') {
-                        $(container).addClass('tip-light-gray-background');
-                    }
+                    $(container).addClass('tip-light-gray-background');
                 }
             },
             {
@@ -219,7 +217,7 @@ export class GtMasterPreventiveMaintenanceService {
                 "dataType":     'number',
                 "caption":      lang.INTERVAL_DUE,
                 "cellTemplate": (container, options) => {
-                    $(container).append(options.data.pmIntervalFrequency && options.data.pmLastIntervalCompleted ? options.data.pmIntervalFrequency + options.data.pmLastIntervalCompleted : '');
+                    $(container).append(options.data.pmIntervalFrequency ? options.data.pmIntervalFrequency + (options.data.pmLastIntervalCompleted ?? 0 ) : '');
                     if (options.data.pmType != 'Interval') {
                         $(container).addClass('tip-light-gray-background');
                     }

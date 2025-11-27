@@ -23,7 +23,8 @@ import { TcDetail } from "./tcDetail.component";
     "snSetup":        null,
     "snPwadmin":      null,
     "ulsn":           null,
-    "accessType":     null
+    "accessType":     null,
+    "stateToReturn":  null
 },
   
 };*/

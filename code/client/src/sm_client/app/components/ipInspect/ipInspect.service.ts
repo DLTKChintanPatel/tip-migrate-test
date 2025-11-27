@@ -250,6 +250,10 @@ export class IpInspectService {
         return this.angularDataService.getIpInspectionDetails(params).pipe(map(response => response.body));
     }
 
+    loadIpAttachments(params: IPInspectionResponseDTO) {
+        return this.angularDataService.loadIpAttachments(params).pipe(map(response => response.body));
+    }
+
     createIpRecord(params: IPInspectionResponseDTO) {
         return this.angularDataService.createIpRecord(params).pipe(map(response => response.body));
     }

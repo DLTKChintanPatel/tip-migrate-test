@@ -56,8 +56,8 @@ export class MdManufacturingPlanRoutingService {
         },
         {
             "alignment": 'center',
-            "dataField": 'routeRev',
-            "caption":   lang["ROUTING_REVISION"]
+            "dataField": 'auditTrailRevision',  // TFS-2506384: Changed from routeRev to auditTrailRevision
+            "caption":   lang["AUDIT_TRAIL_REVISION"]  // TFS-2506384: Changed from ROUTING_REVISION to AUDIT_TRAIL_REVISION
         },
         {
             "alignment": 'center',
@@ -66,8 +66,8 @@ export class MdManufacturingPlanRoutingService {
         },
         {
             "alignment": 'center',
-            "dataField": 'mrpRouteRev',
-            "caption":   lang["MPR_REVISION"]
+            "dataField": 'routingRevision',  // TFS-2506384: Changed from mrpRouteRev
+            "caption":   lang["ROUTING_REVISION"]
         },
         {
             "alignment": 'center',

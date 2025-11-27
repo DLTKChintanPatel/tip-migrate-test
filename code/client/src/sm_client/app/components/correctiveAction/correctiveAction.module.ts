@@ -12,11 +12,11 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 // MIGRATION: Replacing UI-Router with Angular Router
-// 
+//
 import { RouterModule } from "@angular/router";
 // import { CorrectiveActionRoutingModule } from './correctiveAction-routing.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// 
+//
 // MIGRATION: State import disabled
 import { CorrectiveActionComponent } from "./correctiveAction.component";
 import { CaListModule } from "./caList/caList.module";

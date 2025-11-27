@@ -115,13 +115,13 @@ export class WorkCenterFindFormComponent implements OnInit {
     }
 
     workCenterGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     workCenterGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {
@@ -131,7 +131,7 @@ export class WorkCenterFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean, locateCode?: string) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.locateCode = locateCode;
     }

@@ -33,6 +33,7 @@
 	<field name="htmlTable" class="java.lang.String"/>
 	<field name="text" class="java.lang.String"/>
 	<field name="image" class="java.awt.Image"/>
+	<field name="memoTextContent" class="java.util.List"/>
 	<field name="dataSegmentTypesDTO" class="java.util.ArrayList"/>
 	<title>
 		<band splitType="Stretch"/>
@@ -40,7 +41,7 @@
 	<detail>
 		<band height="151" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[$F{htmlTable} != null || !$F{htmlTable}.isEmpty()]]></printWhenExpression>
+			<printWhenExpression><![CDATA[($F{memoTextContent} == null || $F{memoTextContent}.isEmpty()) && ($F{htmlTable} != null && !$F{htmlTable}.isEmpty())]]></printWhenExpression>
 			<componentElement>
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="2" width="752" height="149" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" backcolor="#FFFFFF" uuid="332dd551-e8cd-4cb0-a11f-7325f481017b">
 					<property name="net.sf.jasperreports.export.html.class" value=""/>
@@ -52,7 +53,16 @@
 		</band>
 		<band height="30" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[$F{text} != null || !$F{text}.isEmpty()]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$F{memoTextContent} != null && !$F{memoTextContent}.isEmpty()]]></printWhenExpression>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="752" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="a1b2c3d4-e5f6-7890-abcd-ef1234567890"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{memoTextContent})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["../shared/MemoTextReportWithDefaultFont.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="30" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[($F{memoTextContent} == null || $F{memoTextContent}.isEmpty()) && ($F{text} != null && !$F{text}.isEmpty())]]></printWhenExpression>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="752" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="892c5253-222c-4bf8-838b-e2c1263d8339"/>
 				<textElement markup="html">
@@ -63,7 +73,7 @@
 		</band>
 		<band height="30">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<printWhenExpression><![CDATA[$F{image} != null]]></printWhenExpression>
+			<printWhenExpression><![CDATA[($F{memoTextContent} == null || $F{memoTextContent}.isEmpty()) && ($F{image} != null)]]></printWhenExpression>
 			<image scaleImage="RealSize" hAlign="Center" vAlign="Middle">
 				<reportElement stretchType="ContainerBottom" x="0" y="0" width="752" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3152be24-2097-4223-b4e7-bbd64368e9a7"/>
 				<imageExpression><![CDATA[$F{image}]]></imageExpression>

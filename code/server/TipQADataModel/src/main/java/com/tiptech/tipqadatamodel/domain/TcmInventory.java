@@ -106,6 +106,10 @@ public class TcmInventory extends DomainBase {
     private Long storageLifeDays;
     private Long handlingLifeMinutes;
     private Long handlingLifeWarningMinutes;
+    
+    // Enhanced Requalification Modal Fields (Bug TFS-2331817)
+    private Long stagingLifeMinutes;
+    private Long accumulatedTime;
 
     //    non db fields
     private String partDesc;
@@ -716,5 +720,23 @@ public class TcmInventory extends DomainBase {
 
     public void setInventoryStatusType(String inventoryStatusType) {
         this.inventoryStatusType = inventoryStatusType;
+    }
+
+    // Enhanced Requalification Modal Getters and Setters (Bug TFS-2331817)
+
+    public Long getStagingLifeMinutes() {
+        return stagingLifeMinutes;
+    }
+
+    public void setStagingLifeMinutes(Long stagingLifeMinutes) {
+        this.stagingLifeMinutes = stagingLifeMinutes;
+    }
+
+    public Long getAccumulatedTime() {
+        return accumulatedTime;
+    }
+
+    public void setAccumulatedTime(Long accumulatedTime) {
+        this.accumulatedTime = accumulatedTime;
     }
 }

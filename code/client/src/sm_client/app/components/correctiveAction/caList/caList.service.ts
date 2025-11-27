@@ -236,22 +236,19 @@ export class CaListService {
             {
                 "alignment": 'center',
                 "dataField": 'caDateReq',
-                "dataType": 'string',
-                // "dataType":  "date",
+                "dataType":  "date",
                 "caption": lang.DATE_RESPONSE_DUE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateResponseReceived',
-                "dataType": 'string',
-                // "dataType":  "date",
+                "dataType":  "date",
                 "caption": lang.DATE_RESPONSE_RECEIVED
             },
             {
                 "alignment": 'center',
                 "dataField": 'caFlwActionDue',
-                "dataType": 'string',
-                // "dataType":  "date",
+                "dataType":  "date",
                 "caption": lang.DATE_ACTION_DUE
             },
             {
@@ -373,22 +370,19 @@ export class CaListService {
             {
                 "alignment": 'center',
                 "dataField": 'caExtension',
-                "dataType": 'string',
-                // "dataType":  "date",
+                "dataType":  "date",
                 "caption": lang.DATE_EXTENDED
             },
             { // NEWLY ADDED
                 "alignment": 'center',
                 "dataField": 'customerDueDate',
-                "dataType": 'string',
-                // "dataType":  "date",
+                "dataType":  "date",
                 "caption": lang.CUSTOMER_DUE_DATE
             },
             { // NEWLY ADDED
                 "alignment": 'center',
                 "dataField": 'dateSubmitToCust',
-                "dataType": 'string',
-                // "dataType":  "date",
+                "dataType":  "date",
                 "caption": lang.DATE_SUBMITTED_TO_CUSTOMER
             },
             {
@@ -436,8 +430,7 @@ export class CaListService {
             {
                 "alignment": 'center',
                 "dataField": 'processDateCls',
-                "dataType": 'string',
-                // "dataType":  "date",
+                "dataType":  "date",
                 "caption": lang.DATE_COMPLETED
             },
             { // NEWLY ADDED
@@ -468,7 +461,7 @@ export class CaListService {
             { // NEWLY ADDED
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType": 'string',
+                "dataType": 'date',
                 "caption": lang.DATE_NEXT_ESCALATION_DUE
             },
             { // NEWLY ADDED
@@ -558,8 +551,7 @@ export class CaListService {
             {
                 "alignment": 'center',
                 "dataField": 'flwDateModified',
-                "dataType": 'string',
-                // "dataType":  "date",
+                "dataType":  "date",
                 "caption": lang.FLW_DATE_MODIFIED
             },
             { // NEWLY ADDED
@@ -590,7 +582,7 @@ export class CaListService {
             { // NEWLY ADDED
                 "alignment": 'center',
                 "dataField": 'datePcaVerified',
-                "dataType": 'string',
+                "dataType": 'date',
                 "caption": lang.DATE_PCA_VERIFIED_1
             },
             { // NEWLY ADDED
@@ -609,7 +601,7 @@ export class CaListService {
             { // NEWLY ADDED
                 "alignment": 'center',
                 "dataField": 'dateEffectVerified',
-                "dataType": 'string',
+                "dataType": 'date',
                 "caption": lang.DATE_EFFECTIVENESS_VERIFIED
             },
             { // NEWLY ADDED

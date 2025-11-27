@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -35,6 +36,10 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import NonconformanceService from '../../../../nonconformance.service';
+
 @Component({
     selector: 'nc-task-plan-template-form-view',
     templateUrl: './ncTaskPlanTemplateFormView.html',
@@ -44,14 +49,14 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    DxHtmlEditorModule,    
+    DxHtmlEditorModule,
     DxTextBoxModule,
     GridComponent,
     TipAttachmentBarComponent,
     ReassigneeFindFormComponent,
     NcTaskCodeFindFormComponent
   ]
-    
+
 })
 export class NcTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService;
@@ -92,27 +97,33 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     readOnly: boolean;
     gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>;
     multiSelectFormViewFindForm: boolean;
+    private ncPwAdmin: NcPwadmin;
+    nonconformanceService: NonconformanceService;
+    private ncPwAdminLoaded: boolean = false;
 
     constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, nonconformanceService?: NonconformanceService, router: Router) {
         super("ncTaskPlanTemplateFormView", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService, router);
 
         this.ncTaskPlanTemplateFormViewService = ncTaskPlanTemplateFormViewService;
         this.domain = ncTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.nonconformanceService = nonconformanceService || null;
         this.currentNcTaskPlanTemplateRelationGridData = [];
         this.ncTaskPlanTemplateRelationGridData = [];
         this.updatedNcTaskPlanTemplateRelationGridData = [];
         this.memoText = "";
-        
+
         this.ncTaskPlanTemplateLowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER;
         this.ncTaskPlanTemplateLowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME;
         this.relationNewRecord = false;
         this.selectedRelation = null;
         this.record = {};
         this.multiSelectFormViewFindForm = false;
+        this.ncPwAdmin = {} as NcPwadmin;
+        this.ncPwAdmin.allowEditDescTaskPlanTemp = 'F';
     }
 
     ngOnInit(): void {
@@ -148,6 +159,42 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         });
         this.getAttachmentSettings();
         this.taskPlanTypeList = this.ncTaskPlanTemplateFormViewService.getTaskPlanTypeList(this.vari[0]);
+        this.initializeNcPwAdmin();
+    }
+
+    private async initializeNcPwAdmin(): Promise<void> {
+        if (this.ncPwAdminLoaded || !this.userData?.loginId || !this.userData?.businessUnit || !this.nonconformanceService) {
+            return;
+        }
+        try {
+            const params: pwAdminRequestDTO = {
+                loginId: this.userData.loginId,
+                businessUnit: this.userData.businessUnit
+            };
+            const data = await firstValueFrom(this.nonconformanceService.getNcPwAdmin(params)) as any;
+            if (data?.ncPwAdmin && !data.message) {
+                this.ncPwAdmin = data.ncPwAdmin;
+                this.refreshGridColumns();
+            } else {
+                console.warn('Failed to load NC PwAdmin permissions, using defaults');
+            }
+        } catch (error) {
+            console.error('Error loading NC PwAdmin:', error);
+        } finally {
+            this.ncPwAdminLoaded = true;
+        }
+    }
+
+    private refreshGridColumns(): void {
+        if (!this.dataGrid?.getGridInstance()) return;
+        if (this.ncPwAdmin?.allowEditDescTaskPlanTemp === 'T') {
+            const newColumns = this.ncTaskPlanTemplateFormViewService.getListGridColumns(
+                this.vari[0],
+                this.taskPlanTypeList,
+                this.ncPwAdmin
+            );
+            this.dataGrid.getGridInstance().option('columns', newColumns);
+        }
     }
 
     ngOnDestroy(): void {
@@ -155,7 +202,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit() {
-        this.ncTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.ncTaskPlanTemplateLowerGridContainer, 
+        this.ncTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.ncTaskPlanTemplateLowerGridContainer,
                 this.ncTaskPlanTemplateLowerGridGenericName, this.dataGrid.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();
@@ -249,7 +296,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncTaskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.ncTaskPlanTemplateFormViewService.getListGridColumns(this.vari[0], this.taskPlanTypeList);
+        gridConfig.columns = this.ncTaskPlanTemplateFormViewService.getListGridColumns(this.vari[0], this.taskPlanTypeList, this.ncPwAdmin);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -260,7 +307,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             "mode": 'standard'
         };
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             let keys = e.component.getSelectedRowKeys();
             let lastSelectedRow = this.selectedRelation;
             if (!this.currentNcTaskPlanTemplateRelationGridData || this.currentNcTaskPlanTemplateRelationGridData.length == 0) {
@@ -281,7 +328,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
+            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.relationDataEdited) {
                     this.setRelationRecord(e.data);
@@ -301,7 +348,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 e.component.columnOption("taskCode", "allowEditing", true);
                 e.component.columnOption("taskSequence", "allowEditing", true);
                 e.component.columnOption("assignTo", "allowEditing", true);
-                e.component.columnOption("taskDesc", "allowEditing", true);
+                e.component.columnOption("taskDesc", "allowEditing", this.ncPwAdmin?.allowEditDescTaskPlanTemp == 'T');
             }
             if (!this.domain.relationDataEdited) {
                 this.setRelationRecord(e.data);
@@ -312,13 +359,13 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
+            $log.info('onEditingStart', e);
             if (this.domain.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
                 e.cancel = true;
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
+            $log.info( 'onEditorPreparing', e );
             e.editorOptions.onValueChanged = (args) => {
                 if (e.dataField == "taskCode") {
                     e.row.data.taskCode = args.value;
@@ -328,7 +375,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     e.row.data.assignTo = args.value;
                 } else if (e.dataField == "taskDesc") {
                     e.row.data.taskDesc = args.value;
-                    e.row.data.isEdited = "T"; // Mark as edited when taskDesc changes
+                    e.row.data.isEdited = "T";
                 }
                 this.domain.relationDataEdited = true;
                 this.dataGrid.getGridInstance().refresh();
@@ -509,7 +556,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     .subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);                    
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             if (!this.multiSelectFormViewFindForm) {
                                 this.setParamOnError();
                             }
@@ -540,7 +587,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return false;
                         });
-                    } else {                        
+                    } else {
                         this.loadData(lodash.get(data, 'taskPlanTemplateNameData', []));
                         return true;
                     }
@@ -586,7 +633,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 this.setMemoAndAttachment();
                 this.dataGrid.getGridInstance().refresh();
             });
-        
+
     }
 
     setParamOnError() {
@@ -647,7 +694,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 		this.selectedRelation.taskCode = e.value.toUpperCase();
         this.domain.relationDataEdited = true;
 	}
-    
+
     onTaskDescValueChanged(e: ValueChangedEvent, options) {
         if (options?.data) {
             options.data.taskDesc = e.value;
@@ -751,7 +798,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             };
             this.ncTaskPlanTemplateFormViewService.saveTaskPlanUpperData(params)
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('saveUpdateNcTaskPlanTemplate: ', data);
+                    $log.info('saveUpdateNcTaskPlanTemplate: ', data);
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -765,17 +812,17 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 });
         }
     }
-    
+
     filterBy(record: NcTaskPlanTemplateUpper, item: NcTaskPlanTemplateUpper) {
         return item?.ncTaskPlanTemplateUppPk == record?.ncTaskPlanTemplateUppPk;
     }
-    
+
     cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

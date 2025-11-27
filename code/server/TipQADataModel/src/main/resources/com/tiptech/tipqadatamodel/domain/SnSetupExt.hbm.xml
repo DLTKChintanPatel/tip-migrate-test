@@ -56,6 +56,9 @@
         <property name="intervalWarningTemplate" type="string">
             <column length="100" name="INTERVAL_WARNING_TEMPLATE"/>
         </property>
+        <property name="evalWoCompFailAsExcept" type="string">
+            <column length="1" name="EVAL_WO_COMP_FAIL_AS_EXCEPT" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>

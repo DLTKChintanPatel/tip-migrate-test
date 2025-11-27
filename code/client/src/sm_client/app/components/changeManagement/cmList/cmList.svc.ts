@@ -316,6 +316,12 @@ export class CmListService {
         return [
             {
                 "alignment": 'center',
+                "dataField": 'taskSequence',
+                "dataType": 'number',
+                "caption":   lang['TASK'] + " - " + lang['TASK_SEQUENCE']
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'dueDate',
                 "dataType":  'date',
                 "caption":   lang['DATE_DUE']

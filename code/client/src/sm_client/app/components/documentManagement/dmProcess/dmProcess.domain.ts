@@ -1,27 +1,27 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import * as lodash from 'lodash';
-import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { AuditFindFormComponent, AuditFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.component";
-import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import lodash from "lodash";
+import $log from 'hlog';
+import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { AuditFindFormComponent, AuditFindFormEvent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
 import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { ExtendedDmData } from "./dmProcessCommon.controller";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
-import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
-import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
-import { DomainInterface } from "../../../interfaces/domain.interface";
-export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED";
+import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
+export type DmDomainEvents = "SELECTED_ROW_CHANGED" | "DM_CANCEL_CHANGES" | "DM_SAVE_CHANGES" | "DM_PROCESS_SAVE" | "PROCESS_DM" | "RECORD_REFRESHED" | "SET_SCREEN_VIEW_ONLY";
 
 @Injectable({
     providedIn: "root"
@@ -207,46 +207,36 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
         this.loginIdGridData = [];
         this.defaultContacts = [];
 
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
-            "releasedList": [],
-            "history":      [],
-            "keyword":      [],
-            "dmType":       {}
-        };
-
-        this.copyDmData = null;
+        this.setDmData({});
         this.initGridStateInfo();
     }
 
     clearDmData(): void {
-        this.dmData = {
-            "dmRecord":     {},
-            "approvals":    [],
-            "childDocs":    [],
-            "customers":    [],
-            "suppliers":    [],
-            "items":        [],
-            "released":     null,
-            "releasedList": [],
-            "history":      [],
-            "keyword":      [],
-            "dmType":       {}
+        this.dmData = this.getDefaultDmData();
+    }
+
+    getDefaultDmData(): ExtendedDmData {
+        return {
+            dmRecord:     {},
+            approvals:    [],
+            childDocs:    [],
+            customers:    [],
+            suppliers:    [],
+            items:        [],
+            releasedList: [],
+            history:      [],
+            keyword:      [],
+            dmType:       {}
         };
     }
 
     setDmData(data: ExtendedDmData): void {
-        this.dmData = data;
-        if (!this.dmData.dmType) {
-            this.dmData.dmType = {}; 
-        }
-        this.copyDmData = lodash.cloneDeep(data);
+        // Merge defaults with incoming data, replacing null/undefined with defaults
+        this.dmData = lodash.mergeWith(this.getDefaultDmData(), data, (objValue, srcValue) => {
+            return srcValue ?? objValue;
+        });
+
+        this.copyDmData = lodash.cloneDeep(this.dmData);
     }
 
     //for when only certain screens are updated and not all data is returned
@@ -268,6 +258,10 @@ export class DmProcessDomain extends PaginatedGridDomain<DmDocument, DmDomainEve
 
     getPwadmin(): DmPwadmin {
         return this.pwAdmin;
+    }
+
+    getDmType (){
+        return this.dmData.dmType;
     }
 
     setCurrentGridResults(results: DmDocument[]): void {

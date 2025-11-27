@@ -132,7 +132,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         super.onInit();
         this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
-        this.domain.isScreenReadOnly = this.domain?.currentSelectedRecord?.rStatus == 'I' || this.planAccessType != 'E';
+        this.domain.isScreenReadOnly = this.domain?.currentSelectedRecord?.rStatus == 'I' || this.planAccessType != 'E' || this.domain.getDisableUpdatedPlanStatus();
         this.activate();
     }
 
@@ -161,6 +161,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 lodash.merge(this.domain.currentSelectedRecordOriginalData, data.gManufacturingPlan);
                 lodash.merge(this.domain.currentSelectedRecord, data.gManufacturingPlan);
                 this.domain.latestManufacturingPlan = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                this.domain.setDisableUpdatedPlanStatus(false);
                 this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
             }
         });
@@ -397,6 +398,22 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     async readyForApproval() {
+        // TFS-2506384: For DELTEK, validate Part Revision matches Routing Revision before Ready For Approval
+        if (this.doesBuHaveDeltekInterfaceProfile()) {
+            const currentPartRevision = this.domain.currentSelectedRecord?.partRevision;
+            const currentRoutingRevision = this.domain.currentSelectedRecord?.routingRevision;
+
+            if (currentPartRevision !== currentRoutingRevision) {
+                let preventMessage = this.getVariMessage('PREVENT_UM_0003')
+                    .replace('%1%', currentPartRevision)
+                    .replace('%2%', currentRoutingRevision);
+
+                await this.messageDialogBoxService.show(preventMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                // Cancel the Ready For Approval operation
+                return;
+            }
+        }
+
         let message = this.vari[0].SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
         const response = await this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -405,11 +422,12 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             }
             if (this.doOtherApprovalsHasStatus()) {
                 //checking lock status of plan associated records
-                let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.planNumber, this.planRevision, this.businessUnit);
+                let isPlanAssociatedRecordLocked = await this.getPlanAssociatedLockedRecordsStatus(this.planNumber, this.planRevision, this.businessUnit, "READY_FOR_APPROVAL");
                 if (isPlanAssociatedRecordLocked) {
                     return;
                 }
                 if (this.checkForOutdatedPlanAndlockRecord()) {
+                    this.viewOnly = true;
                     return;
                 }
                 this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -454,6 +472,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 if (this.checkForOutdatedPlanAndlockRecord()) {
+                    this.viewOnly = true;
                     return;
                 }
                 this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -480,6 +499,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     addRequirement() {
         if (this.checkForOutdatedPlanAndlockRecord()) {
+            this.viewOnly = true;
             return;
         }
         this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
@@ -525,6 +545,10 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     validateApproval(status, index = 0) {
         if (index == this.selectedRowDataList.length) {
             this.markApprovalAs(status);
+            return;
+        }
+        if (this.checkForOutdatedPlanAndlockRecord()) {
+            this.viewOnly = true;
             return;
         }
         this.currentSelectedIndex = index;
@@ -587,6 +611,10 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     markApprovalAs(status) {
+        if (this.checkForOutdatedPlanAndlockRecord()) {
+            this.viewOnly = true;
+            return;
+        }
         let message = "";
         if (status == "ACC") {
             message = this.getVariMessage("MARK_LINE_AS_APPROVED");
@@ -610,9 +638,6 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     continueMarkApprovalAs(status) {
-        if (this.checkForOutdatedPlanAndlockRecord()) {
-            return;
-        }
         let params = {
             "planNumber":         this.planNumber,
             "planRevision":       this.planRevision,
@@ -672,6 +697,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
     addMemoText() {
         if (this.checkForOutdatedPlanAndlockRecord()) {
+            this.viewOnly = true;
             return;
         }
         this.setAttachmentBars();

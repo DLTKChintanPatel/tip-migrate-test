@@ -9,22 +9,23 @@ import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import $log from 'hlog';
+import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import * as lodash from 'lodash';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import lodash from 'lodash';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
-import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { TipSkillValidationComponent } from 'src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.component';
-import { TipSkillLevelOverrideComponent } from 'src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.component';
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { SkillValidationParams, TipSkillValidationComponent } from '../../common/tipSkillValidation/tipSkillValidation.component';
+import { TipSkillLevelOverrideComponent } from '../../common/tipSkillLevelOverride/tipSkillLevelOverride.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -47,6 +48,7 @@ import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import {  SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
 
 @Component({
 	selector: 'gt-process-query',
@@ -97,13 +99,12 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     screenViewOnly: boolean;
     loggedInUserSkillLevels: string[];
     resultRemarksAttachSettings: TipAttachmentSettings;
-    gtToolCriteriaGridConfig: TipGridConfig<any>;
+    gtToolCriteriaGridConfig: TipGridConfig<gtToolCriteriaDTO>;
     gtToolCriteriagridCanEdit: boolean;
     gridInstance : dxDataGrid<any, any>;
     selectedRowIndex: number;
     findingList: GFindingCodes[];
     actionList: GActionCodes[];
-    showInspectionText: boolean;
     instructionAttachSettings: TipAttachmentSettings;
     instructionEditAttachSettings: TipAttachmentSettings;
     zoom: number;
@@ -115,6 +116,8 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     instructionsEditMemo: any;
     imageSrc: any;
     sanitizer: DomSanitizer;
+    handlingSelection: boolean;
+    currentColumnClicked: string;
 
     gtToolCriteriaGridDataGridHelper:  GridHelper;
     @ViewChild("gtToolCriteriaGrid") gtToolCriteriaGrid: GridComponent;
@@ -123,10 +126,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     @ViewChild("instructionEditAttachment") instructionEditAttachmentBar: TipAttachmentBarComponent;
     memo: any;
     standardTextFindForm = new LazyLoadedChildHelper<StandardTextFindFormComponent>();
+
     @ViewChild(StandardTextFindFormComponent) set standardTextFindFormInit(element: StandardTextFindFormComponent) {
         this.standardTextFindForm.componentSetter(element);
     }
-    
+
     commonCriteriaFindForm = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
     @ViewChild(CommonCriteriaFindFormComponent) set commonCriteriaFindFormInit(element: CommonCriteriaFindFormComponent) {
         this.commonCriteriaFindForm.componentSetter(element);
@@ -160,10 +164,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.critAssetUsageEntry.componentSetter(e);
     }
     @ViewChild('gtInspectionImageDiv', { static: false }) gtInspectionImageDiv: ElementRef;
-    
+
     constructor(gtProcessToolCriteriaService: GtProcessToolCriteriaService, gtProcessDomain: GtProcessDomain, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, gtProcessService: GtProcessService, public notificationService: NotificationService, snaitizer: DomSanitizer, protected router: Router) {
         super("gtProcessToolCriteria", angularDataService, navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService, router);
-        
+
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = gtProcessDomain;
@@ -193,6 +197,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
         this.findFormLoaded = {};
+        this.selectedCriteria = {};
 
         let self = this;
         this.subscribeToEventQueueService(this.domain as any, 'SAVE_DATA', function () {
@@ -208,13 +213,15 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            self.domain.resetToolCriteria();
+            // Refresh grid data from domain (which should have current record's data)
+            self.gtToolCriteriaGridData = self.domain.toolCriteria ? self.domain.toolCriteria : [];
+            self.loadInspectionData();
             this.navigateWithReload(['/app/gtprocess/gtprocesstoolcriteria'], {});
         } );
     }
 
     ngAfterViewInit() : void {
-        this.gtToolCriteriaGridDataGridHelper = new GridHelper(this.angularDataService, this.gtToolCriteriaGridContainer, 
+        this.gtToolCriteriaGridDataGridHelper = new GridHelper(this.angularDataService, this.gtToolCriteriaGridContainer,
             this.gtToolCriteriaGenericName, this.gtToolCriteriaGrid.getGridInstance());
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
         this.activateCal(this);
@@ -231,7 +238,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         return this.selectedCriteria && !this.screenViewOnly && this.hasValidationPassed(this.selectedCriteria.critCode, this.selectedCriteria.gtCalResultPk);
     }
 
-    checkSkillValidation(params) {
+    checkSkillValidation(params: SkillValidationParams) {
         if (!this.domain.viewOnlyUser && (!this.validatingSkillLevel || params.value != this.validatingSkillLevelValue || params.valueSn != this.validatingSkillLevelValueSn) && !this.hasValidationPassed(this.validationData.critCode, this.validationData.gtCalResultPk)) {
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
@@ -358,14 +365,14 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             "pageSize": 10
         };
         gridConfig.onRowPrepared = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowPrepared', e );
+            $log.info( 'onRowPrepared', e );
         };
         gridConfig.sorting = {
             "mode": 'none'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
+            $log.info( 'onContentReady', e );
             superOnContentReady( e);
             this.gridInstance = this.gtToolCriteriaGrid.getGridInstance();
             if (this.gtToolCriteriaGridData && this.gtToolCriteriaGridData.length > 0) {
@@ -375,7 +382,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     e.component.selectRowsByIndexes( [0]);
                     this.selectedRowIndex = 0;
                     if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                        let params = {
+                        let params: SkillValidationParams = {
                             "value":       this.selectedCriteria.critCode,
                             "valueSn":     this.selectedCriteria.gtCalResultPk,
                             "valueType":   "gtCriteria",
@@ -393,72 +400,22 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
-            if (e.selectedRowsData.length > 0 && this.selectedCriteria && (e.selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != e.selectedRowsData[0].critType)) {
-                if (this.selectedCriteria.measure != null && this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
-                    this.showWarningIfTargetNull();
-                    return;
-                }
-                if (this.domain.recordEdited) {
-                    this.futureRowIndex = this.getIndexOfCriteriaInGrid(e.selectedRowsData[0]);
-                    if (this.checkPassFail() && this.checkResultText()) {
-                        this.saveCritRows().then( () => {
-                            this.selectedCriteria = lodash.cloneDeep(this.gtToolCriteriaGridData[this.futureRowIndex]);
-                            this.selectedRowIndex = lodash.cloneDeep(this.futureRowIndex);
-                            this.futureRowIndex = null;
-                            this.loadInspectionData();
-                            if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                                let params = {
-                                    "value":       this.selectedCriteria.critCode,
-                                    "valueSn":     this.selectedCriteria.gtCalResultPk,
-                                    "valueType":   "gtCriteria",
-                                    "modLinkFrom": "GT_CAL_RESULT",
-                                    "module":      "GT"
-                                };
-                                this.validationData = this.selectedCriteria;
-                                this.checkSkillValidation(params);
-                            }
-                        });
-                    } else {
-                        e.component.selectRowsByIndexes( [this.selectedRowIndex] );
-                    }
-                   
-                } else {
-                    this.selectedCriteria = e.selectedRowsData[0];
-                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
-                    this.loadInspectionData();
-                    if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
-                        let params = {
-                            "value":       this.selectedCriteria.critCode,
-                            "valueSn":     this.selectedCriteria.gtCalResultPk,
-                            "valueType":   "gtCriteria",
-                            "modLinkFrom": "GT_CAL_RESULT",
-                            "module":      "GT"
-                        };
-                        this.validationData = this.selectedCriteria;
-                        this.checkSkillValidation(params);
-                    }
-                }
-            } else {
-                if (this.futureRowIndex == null) {
-                    if (e.selectedRowsData.length > 0) {
-                        this.selectedCriteria = e.selectedRowsData[0];
-                    }
-                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
-                    this.loadInspectionData();
-                }
-            }
+            $log.info( 'onSelectionChanged', e );
+            this.handleSelection(e.component.getSelectedRowsData());
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
+            $log.info( 'onRowClick', e );
             // if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
             //     let currentRow = this.gtToolCriteriaGridData.indexOf( e.data );
             //     e.component.selectRowsByIndexes( currentRow );
             // }
         };
         gridConfig.onCellClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onCellClick', e );
+            $log.info( 'onCellClick', e );
             e.component.selectRowsByIndexes( [e.rowIndex] );
+            if(e.data && e.rowType === "data") {
+                this.currentColumnClicked = e.column.dataField;
+            }
             if (e.data?.toleranceType == "R") {
                 e.component.columnOption("target", "allowEditing", true);
             } else {
@@ -466,7 +423,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             }
         };
         gridConfig.onEditingStart = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
+            $log.info( 'onEditingStart', e );
             if (e.data && this.hasValidationFailed(e.data.critCode, e.data.pk)) {
                 e.cancel = true;
             }
@@ -485,14 +442,14 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             e.component.selectRowsByIndexes( [currentRow] );
         };
         gridConfig.onCellPrepared = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowPrepared', e );
+            $log.info( 'onRowPrepared', e );
             if ( e.column?.dataField == 'target' && e.data?.toleranceType == 'R') {
                 $(e.cellElement).removeClass('readonly');
-            } 
+            }
         };
         gridConfig.onEditorPreparing = ( e ) => {
             if (e.parentType == 'dataRow') {
-                // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
+                $log.info( 'onEditorPreparing', e );
                 if (e.dataField == "attribute" || e.dataField == "operationStatus") {
                     e.editorOptions.onFocusIn = function (e1) {
                         if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
@@ -500,7 +457,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                 e1.component.open();
                             }
                             if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
-                                let params = {
+                                let params: SkillValidationParams = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.gtCalResultPk,
                                     "valueType":   "gtCriteria",
@@ -538,45 +495,45 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 e.editorOptions.onValueChanged = function (args) {
                     if (self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk)) {
                         if (e.dataField == "passFail") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             e.row.data.passFail = args.value;
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                             self.processMatchCrit(e.row.data);
                         }
                         if (e.dataField == "piece") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             e.row.data.piece = args.value;
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
                         if (e.dataField == "beforeCal") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             e.row.data.beforeCal = args.value;
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                             self.processMatchCrit(e.row.data);
                         }
                         if (e.dataField == "afterCal") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             e.row.data.afterCal = args.value;
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                             self.processMatchCrit(e.row.data);
                         }
                         if (e.dataField == "operationStatus") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             e.row.data.operationStatus = args.value;
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                             self.processMatchCrit(e.row.data);
                         }
                         if (e.dataField == "measure") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             self.onMeasurementChange(e.row.data, args.value);
                         }
                         if (e.dataField == "attribute") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             e.row.data.attribute = args.value;
                             if (e.row.data.attribute) {
                                 if (e.row.data.attribute == "PASS") {
@@ -589,20 +546,20 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                             self.setHasChanged();
                         }
                         if (e.dataField == "actionCode") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             e.row.data.actionCode = args.value;
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
                         if (e.dataField == "findingCode") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             e.row.data.findingCode = args.value;
                             e.row.data.actionCode = null;
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
                         if (e.dataField == "target") {
-                            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                            $log.info('onValueChanged', args);
                             if(args.previousValue === null || e.row.data.measure === null) {
                                 e.row.data.target = args.value;
                                 e.row.data.specMin = e.row.data.target - e.row.data.negativeTolerance;
@@ -618,17 +575,17 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                                         e.row.data.specMin = e.row.data.target - e.row.data.negativeTolerance;
                                         e.row.data.specMax = e.row.data.target + e.row.data.positiveTolerance;
                                         e.row.data.isEdited = true;
-                                        self.onMeasurementChange(e.row.data, e.row.data.measure); 
+                                        self.onMeasurementChange(e.row.data, e.row.data.measure);
                                     } else {
                                         e.row.data.target = args.previousValue;
-                                       
+
                                     }
                                 });
                             }
                         }
                     } else {
                         if (!self.hasValidationPassed(e.row.data.critCode, e.row.data.gtCalResultPk) && self.isEligibleForSkillLevelValidation()) {
-                            let params = {
+                            let params: SkillValidationParams = {
                                 "value":       e.row.data.critCode,
                                 "valueSn":     e.row.data.gtCalResultPk,
                                 "valueType":   "gtCriteria",
@@ -649,6 +606,18 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         gridConfig.toolbar = this.gtToolCriteriaGridDataGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
+
+     changeSelectedRecord() {
+       let dataGrid = this.gtToolCriteriaGrid.getGridInstance();
+       dataGrid.selectRowsByIndexes([this.selectedRowIndex]).then(() => {
+              if(this.currentColumnClicked && dataGrid.columnOption(this.currentColumnClicked, "allowEditing")) {
+                  dataGrid.focus(dataGrid.getCellElement(this.selectedRowIndex, this.currentColumnClicked));
+                  dataGrid.editCell(this.selectedRowIndex, this.currentColumnClicked);
+                  this.currentColumnClicked = null;
+              }
+        });
+    }
+
 
     showWarningIfTargetNull() {
         let warning = this.getVariMessage("PLEASE_SET_CRITERIA_CODE_TARGET_VALUE");
@@ -709,12 +678,10 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     expandGtInspectGrid() {
-        this.showInspectionText = false;
         this.gtToolCriteriaGrid.getGridInstance().option('height', 750);
     }
 
     shrinkGtInspectGrid() {
-        this.showInspectionText = true;
         this.gtToolCriteriaGrid.getGridInstance().option('height', 500);
     }
 
@@ -779,7 +746,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     setTimeout(() => {
                         e.component.beginUpdate();
                         e.component.selectRowsByIndexes([ index ]);
-                        // TODO: Fix hlog usage - $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                        $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
                         e.component.focus(e.component.getCellElement(index, e.dataField));
                         e.component.editCell(index, e.dataField);
                         e.component.endUpdate();
@@ -851,7 +818,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     getAttachmentImage(attachmentGrpSignature) {
         if (attachmentGrpSignature) {
-            // In Current code, We are saving visible attachment in IP_CRIT_ATTACH table for GT default criteia. 
+            // In Current code, We are saving visible attachment in IP_CRIT_ATTACH table for GT default criteia.
             let params: AttachmentRequestDTO = {
                 "moduleType":    this.selectedCriteria && this.selectedCriteria.critType == 'D' ? 'IP' : 'GT',
                 "rStatus":       'A',
@@ -861,7 +828,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 "attachmentGrp": attachmentGrpSignature
             };
             this.gtProcessToolCriteriaService.getAdhocAttachment(params).subscribe(result => {
-                if (result.attachment) {
+                if (result && result.attachment) {
                     this.inspectionImage = result.attachment;
                 } else {
                     this.inspectionImage = this.transparentImage;
@@ -922,7 +889,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     createTimeStamp () {
-        // TODO: Fix hlog usage - $log.info( 'createTimeStamp()' );
+        $log.info( 'createTimeStamp()' );
         let currentTime = moment().format( "MMM DD, YYYY" ) + " at " + moment().format( "h:mm:ss A" ) + ' (' + this.getVariMessage("LOCAL_TIME") + ')';
 
         let userData = super.getUser().getUserData();
@@ -973,7 +940,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             input.focus();
         }
         input.scrollTop = scrollPos;
-        // TODO: Fix hlog usage - $log.info( $( input ).val() );
+        $log.info( $( input ).val() );
         this.gtToolCriteriaGridData[this.selectedRowIndex].resultText = input.value || '';
         this.gtToolCriteriaGridData[this.selectedRowIndex].isResultTextRevised = true;
         this.gtToolCriteriaGridData[this.selectedRowIndex].isEdited = true;
@@ -1009,7 +976,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     addMeasurement() {
         //copy the values from the current row.
-        // TODO: Fix hlog usage - $log.info( "Insert row.  Previous row is:", this.selectedCriteria );
+        $log.info( "Insert row.  Previous row is:", this.selectedCriteria );
 
         var newRow : any = lodash.merge( {}, this.gtToolCriteriaGridData[this.selectedRowIndex] ); //SHALLOW COPY the row.
         this.appendMeasurement( newRow, this.selectedRowIndex );
@@ -1102,7 +1069,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 rpp = rowsPerPiece;
                 break;
             default:
-                // TODO: Fix hlog usage - $log.warn( "Unknown preloadQtyType value when evaluating deletion of measurement row." );
+                $log.warn( "Unknown preloadQtyType value when evaluating deletion of measurement row." );
         }
         if ( numRows < 1 ) {
             numRows = 1;
@@ -1128,71 +1095,71 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }
     }
 
-    saveCritRows ( ) {
-        return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            let saveToolCriteriaRowRequestDTO = {
-                "assetNumber":  this.domain.gtSelectRow.toolNum,
-                "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "isInit":       false,
-                "toolCriteria": [],
+    async saveCritRows(): Promise<boolean> {
+
+        await TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings);
+
+        let saveToolCriteriaRowRequestDTO = {
+            "assetNumber": this.domain.gtSelectRow.toolNum,
+            "businessUnit": this.domain.gtSelectRow.businessUnit,
+            "isInit": false,
+            "toolCriteria": [],
+        };
+        let findingPopulatedWithoutAction = false;
+        for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
+            var saveChecks = {
+                "isNewCriteriaRow": false,
+                "isNewMeasurement": false,
+                "isResultTextRevised": false
             };
-            let findingPopulatedWithoutAction = false;
-            for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
-                var saveChecks = {
-                    "isNewCriteriaRow":    false,
-                    "isNewMeasurement":    false,
-                    "isResultTextRevised": false
-                };
-                if ( !this.gtToolCriteriaGridData[i].isNewCriteriaRow ) {
-                    this.gtToolCriteriaGridData[i].isNewCriteriaRow = false;
-                }
-                if ( !this.gtToolCriteriaGridData[i].isNewMeasurement ) {
-                    this.gtToolCriteriaGridData[i].isNewMeasurement = false;
-                }
-                if ( !this.gtToolCriteriaGridData[i].isResultTextRevised ) {
-                    this.gtToolCriteriaGridData[i].isResultTextRevised = false;
-                }
-
-                if (this.gtToolCriteriaGridData[i].findingCode && this.gtToolCriteriaGridData[i].findingCode !== "" &&
-                    !this.gtToolCriteriaGridData[i].actionCode) {
-                    findingPopulatedWithoutAction = true;
-                    break;
-                }
-
-                this.processResultsRemarks( this.gtToolCriteriaGridData[i] );
-
-                this.gtToolCriteriaGridData[i] = lodash.merge( {}, saveChecks, this.gtToolCriteriaGridData[i] ); //set some defaults.
-                // TODO: Fix hlog usage - $log.info( "rowData: ", this.gtToolCriteriaGridData[i] );
-                saveToolCriteriaRowRequestDTO.toolCriteria.push( this.gtToolCriteriaGridData[i] );
+            if (!this.gtToolCriteriaGridData[i].isNewCriteriaRow) {
+                this.gtToolCriteriaGridData[i].isNewCriteriaRow = false;
             }
-            // TODO: Fix hlog usage - $log.info( 'saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO );
-            if (findingPopulatedWithoutAction) {
-                let message = this.vari[0].PLEASE_ENTER_ACTION;
-                this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+            if (!this.gtToolCriteriaGridData[i].isNewMeasurement) {
+                this.gtToolCriteriaGridData[i].isNewMeasurement = false;
+            }
+            if (!this.gtToolCriteriaGridData[i].isResultTextRevised) {
+                this.gtToolCriteriaGridData[i].isResultTextRevised = false;
+            }
+
+            if (this.gtToolCriteriaGridData[i].findingCode && this.gtToolCriteriaGridData[i].findingCode !== "" &&
+                !this.gtToolCriteriaGridData[i].actionCode) {
+                findingPopulatedWithoutAction = true;
+                break;
+            }
+
+            this.processResultsRemarks(this.gtToolCriteriaGridData[i]);
+
+            this.gtToolCriteriaGridData[i] = lodash.merge({}, saveChecks, this.gtToolCriteriaGridData[i]); //set some defaults.
+            $log.info("rowData: ", this.gtToolCriteriaGridData[i]);
+            saveToolCriteriaRowRequestDTO.toolCriteria.push(this.gtToolCriteriaGridData[i]);
+        }
+        $log.info('saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO);
+        if (findingPopulatedWithoutAction) {
+            let message = this.vari[0].PLEASE_ENTER_ACTION;
+            this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else {
+            const data = await firstValueFrom(this.gtProcessService.saveUpdateGtProcess(saveToolCriteriaRowRequestDTO));
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
+                return false;
             } else {
-                return firstValueFrom(this.gtProcessService.saveUpdateGtProcess( saveToolCriteriaRowRequestDTO )).then( data =>{
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.updateDmWhereUsedList();
-                        this.domain.setToolCriteria(data.toolCriteria);
-                        //this.domain.toolCriteria = data.toolCriteria;
-                        this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                        if (!this.selectedRowIndex || this.selectedRowIndex < 0) {                             this.selectedRowIndex = 0;
-                        }
-                        this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
-                        this.domain.recordEdited = false;
-                        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
-                            super.unlockRecord(this.domain.gtSelectRow.gtsn);
-                        }
-                    }
-                    Promise.resolve("");
-                    
-                } );
+                this.updateDmWhereUsedList();
+                this.domain.setToolCriteria(data.toolCriteria);
+                //this.domain.toolCriteria = data.toolCriteria;
+                if (!this.selectedRowIndex || this.selectedRowIndex < 0) { //TODO:
+                    this.selectedRowIndex = 0;
+                }
+                this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
+                this.domain.recordEdited = false;
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                }
+                 return true;
             }
-        // });
-        });
+        }
     }
 
     compareToolNumAndAssetNum() {
@@ -1245,6 +1212,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     saveGSkillOverrideList(attachmentGrp: number, whoApproved: string, overrideComments: string) {
 
+
         let skillLevelOverride: GSkillLevelOverride = {
             modLinkFrom : "GT_CAL_RESULT",
             modLinkPk : this.validationData.gtCalResultPk,
@@ -1252,7 +1220,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             overrideAttachmentGrp : attachmentGrp,
             whoApproved : whoApproved,
             businessUnit : this.domain.gtSelectRow.businessUnit,
-        } 
+        }
 
         let memoRequest: MemoRequestDTO = {
             moduleType: "GT",
@@ -1550,7 +1518,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
+        $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "messageHandler":
@@ -1558,11 +1526,11 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 doLogout = false;
                 break;
             case "stateChange": {
-                // TODO: Fix hlog usage - $log.info( "cleanup event: ", transitionInfo );
+                $log.info( "cleanup event: ", transitionInfo );
                 this.domain.wasRecordLockbyOther = this.domain.lockedByOther;
                 if ( transitionInfo) {
                     let goingTo = transitionInfo.goingToState;
-                    // TODO: Fix hlog usage - $log.info( "goingtostate=", goingTo );
+                    $log.info( "goingtostate=", goingTo );
                     if (this.domain.recordEdited) {
                         doLogout = false;
                         this.messageDialogBoxService.show("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -1609,6 +1577,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         return doLogout;
     }
 
+
     openAssetNumberFindFormModal() {
         this.assetNumberFindForm.loadComponent().then(component => {
             component.showFindForm(false);
@@ -1640,6 +1609,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         };
         setHtmlConfigToComponent(this.instructionHtmlEditorComponent, editorConfig);
     }
+
 
     setEditorConfigForRes() {
         let self = this;
@@ -1806,4 +1776,78 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultRemarksAttachmentBar, this.instructionEditAttachmentBar]);
     }
+
+    async handleSelection(data: gtToolCriteriaDTO[]) {
+            if (this.handlingSelection) {
+                return;
+            }
+            let selectedRowsData = data;
+
+            if (selectedRowsData.length > 0 && this.selectedCriteria && (selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != selectedRowsData[0].critType)) {
+                if (this.selectedCriteria.measure != null && this.selectedCriteria.target == null && this.selectedCriteria.toleranceType === "R") {
+                    this.showWarningIfTargetNull();
+                    return;
+                }
+                if (this.domain.recordEdited) {
+                    this.futureRowIndex = this.getIndexOfCriteriaInGrid(selectedRowsData[0]);
+                    if (this.checkPassFail() && this.checkResultText()) {
+                        this.handlingSelection = true;
+                        this.saveCritRows().then((isSaved) => {
+                            setTimeout(() => {
+                                this.handlingSelection = false;
+                                if (isSaved) {
+                                    this.selectedCriteria = lodash.cloneDeep(this.gtToolCriteriaGridData[this.futureRowIndex]);
+                                    this.selectedRowIndex = lodash.cloneDeep(this.futureRowIndex);
+                                    this.futureRowIndex = null;
+                                    // this.loadInspectionData();
+                                    this.changeSelectedRecord();
+                                    if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
+                                        let params: SkillValidationParams = {
+                                            "value": this.selectedCriteria.critCode,
+                                            "valueSn": this.selectedCriteria.gtCalResultPk,
+                                            "valueType": "gtCriteria",
+                                            "modLinkFrom": "GT_CAL_RESULT",
+                                            "module": "GT"
+                                        };
+                                        this.validationData = this.selectedCriteria;
+                                        this.checkSkillValidation(params);
+                                    }
+
+                                } else {
+                                    this.changeSelectedRecord();
+                                }
+
+                            }, 100)
+                        });
+
+                    } else {
+                        this.changeSelectedRecord();
+                    }
+
+                } else {
+                    this.selectedCriteria = selectedRowsData[0];
+                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
+                    this.loadInspectionData();
+                    if (this.selectedCriteria && this.isEligibleForSkillLevelValidation()) {
+                        let params: SkillValidationParams = {
+                            "value": this.selectedCriteria.critCode,
+                            "valueSn": this.selectedCriteria.gtCalResultPk,
+                            "valueType": "gtCriteria",
+                            "modLinkFrom": "GT_CAL_RESULT",
+                            "module": "GT"
+                        };
+                        this.validationData = this.selectedCriteria;
+                        this.checkSkillValidation(params);
+                    }
+                }
+            } else {
+                if (this.futureRowIndex == null) {
+                    if (selectedRowsData.length > 0) {
+                        this.selectedCriteria = selectedRowsData[0];
+                    }
+                    this.selectedRowIndex = this.getIndexOfCriteriaInGrid(this.selectedCriteria);
+                    this.loadInspectionData();
+                }
+            }
+        }
 }

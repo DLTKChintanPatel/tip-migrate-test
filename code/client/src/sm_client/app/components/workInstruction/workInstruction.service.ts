@@ -231,7 +231,7 @@ export class workInstructionService {
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.WORK_ORDER_ROUTING_TEMPLATE_USED
+                "caption":   lang.TEMPLATE_ROUTE_CODE_USED
             },
             {
                 "alignment": 'center',

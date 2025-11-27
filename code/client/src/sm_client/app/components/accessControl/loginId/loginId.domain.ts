@@ -17,6 +17,8 @@ import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicCompon
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
+const KEY_NAME = 'compositeKey';
+
 export type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
                      "REFRESH_SECURITY_GROUP_DATA" |
                      "LOGIN_ID_RECORD_CHANGED" |
@@ -97,8 +99,13 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
         this.recordCreationInProcess = false;
     }
     initGridStateInfo() {
-		this.resetGridStateInfo("loginid");
-	}
+        this.resetGridStateInfo(KEY_NAME);
+    }
+
+    getKeyName(): string {
+        return KEY_NAME;
+    }
+
     onBusinessUnitUpdated(userData: any): void {
         this.setUserData(userData);
     }
@@ -112,7 +119,6 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
     }
     
     clear () {
-        // AP.set( this, {} );
         this.acPwAdmin = null;
         this.savedQuery = null;
         this.gridRefreshClicked = false;

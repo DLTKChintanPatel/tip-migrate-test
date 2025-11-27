@@ -175,6 +175,13 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         treeListConfig.selection = {
             "mode": 'multiple',
         };
+        treeListConfig.scrolling = {
+            "mode": "virtual",
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        };
         let superContentReady = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
             superContentReady(e);

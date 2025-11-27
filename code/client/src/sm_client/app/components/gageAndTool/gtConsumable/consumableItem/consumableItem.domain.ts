@@ -56,6 +56,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
         this.originalGridData = [];
         this.currentGridResults = [];
         this.currentSelectedRecord = {};
+        this.clearQueryData();
     }
 
     getOriginalGridData() {

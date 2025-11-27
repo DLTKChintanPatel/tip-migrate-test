@@ -742,6 +742,10 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 let warningMessage = this.getVariMessage('DATE_SKILL_OBTAINED_CANNOT_EXCEED_TODAY');
                 this.showWarningMessage(warningMessage);
                 return false;
+            } else if (record.dateExtended && record.dateSkillExpires && compareDateWithoutTime(record.dateExtended, record.dateSkillExpires) <= 0) {
+                let warningMessage = this.getVariMessage('DATE_EXTENDED_MUST_BE_GREATER_THAN_DATE_SKILL_EXPIRES');
+                this.showWarningMessage(warningMessage);
+                return false;
             }
 
         }

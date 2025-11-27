@@ -1,6 +1,6 @@
 'use strict';
 import moment from 'moment';
-import * as lodash from 'lodash';
+import lodash, { isNull } from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -85,7 +85,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     isReload: boolean;
     sfeRO:boolean;
     moduleType:string= "appliesToIpCriteria";
-    showInspectionText:boolean;
     validatingSkillLevel:boolean;
     validationData: any;
     validatingSkillLevelValue:any;
@@ -95,6 +94,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     zoom:number;
     inspectionImage:any;
     transparentImage:any;
+    previousCriteria: {
+        pk?: number;
+        critSN?: number;
+        critType?: string;
+        critCode?: string;
+    };
     ipInspectInspectiongridCanEdit:boolean;
     critRequiredTools:IpCritRequiredToolsExtended[];
     ipToolUsageData:IpToolUsageDTO[];
@@ -231,7 +236,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
         this.zoom = 1;
-        this.showInspectionText = true;
+        this.previousCriteria = {};
         this.validationData = null;
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
@@ -252,7 +257,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.subscribeToEventQueueService(this.domain, "IP_RECORD_SAVE", (event) => {
             let rows = [];
             for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk 
+                if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk
                     || this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                     rows.push(this.domain.ipInspectInspectionGridData[i]);
                 }
@@ -271,7 +276,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 saveDefer.then( () => {
                     this.loadInspectionData();
                     this.changeSelectedRow();
-                    this.getData();               
+                    this.getData();
                 });
             }, reason => {
                 if (reason) {
@@ -299,7 +304,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.getData();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.unlockIP( false );
             this.domain.selectedRowIndex = -1;
             this.getData();
@@ -428,7 +433,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         doLogout = false;
                         let rows = [];
                         for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                            if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk || 
+                            if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk ||
                                 this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                                 rows.push(this.domain.ipInspectInspectionGridData[i]);
                             }
@@ -504,6 +509,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
+            this.previousCriteria = {};
             this.getInspectionData().then( data => {
                 this.inspectionData = this.domain.inspectDetails;
                 this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
@@ -525,9 +531,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         };
         gridConfig.scrolling = {
             "mode": 'standard'
-        };
-        gridConfig.paging = {
-            "pageSize": 10
         };
         gridConfig.sorting = {
             "mode": 'none'
@@ -562,9 +565,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.onEditorPreparing = ( e ) => {
             let self = this;
             if (e.parentType == 'dataRow') {
-                if (e.dataField == 'defectCode' 
-                    && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countResultRows(e.row.data.pk) == 1 && e.row.data.failQty > 0) 
-                    || e.row.data.isMeasurementFailed 
+                if (e.dataField == 'defectCode'
+                    && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countResultRows(e.row.data.pk) == 1 && e.row.data.failQty > 0)
+                    || e.row.data.isMeasurementFailed
                     || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
                     e.cancel = true;
                     return;
@@ -942,7 +945,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 ) {
                     let rows: InspectionSaveCritDTO[] = [];
                     for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                        if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk 
+                        if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk
                             ||  this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                             rows.push(this.domain.ipInspectInspectionGridData[i]);
                         }
@@ -1027,13 +1030,14 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         let result = true;
         if (this.inspectionData.ipRec.isSerialized === "T") {
             for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                if (this.domain.ipInspectInspectionGridData[i].piece == piece && this.domain.ipInspectInspectionGridData[i].piece != null
+                // Check for duplicate serial numbers on DIFFERENT pieces (this should be flagged as invalid)
+                if (this.domain.ipInspectInspectionGridData[i].piece != piece && this.domain.ipInspectInspectionGridData[i].piece != null
                     && this.domain.ipInspectInspectionGridData[i].piece != "" && this.domain.ipInspectInspectionGridData[i].critCode == critCode
                     && this.domain.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.domain.ipInspectInspectionGridData[i].serialNumber != ""
                     && this.domain.ipInspectInspectionGridData[i].serialNumber != null && this.domain.selectedRowIndex != i && critType != "X" && critType != "I"
                     && this.domain.ipInspectInspectionGridData[i].critType != "X" && this.domain.ipInspectInspectionGridData[i].critType != "I") {
                     result = false;
-                    this.domain.ipInspectInspectionGridData[i].serialNumber = "";
+                    // Don't clear existing serial numbers - just reject the new entry
                     let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
@@ -1434,20 +1438,28 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     loadInspectionData () {
         this.zoom = 1;
-        this.loadMemoTexts();
-        this.resultRemarksAttachSettings.attachmentGrp = this.domain.selectedCriteria.resultAttachmentGrp;
-        this.instructionAttachSettings.attachmentGrp = this.domain.selectedCriteria.attachmentGrp;
-        if ( this.domain.selectedCriteria.attachment != null ) {
-            this.inspectionImage = this.domain.selectedCriteria.attachment;
-            let objectURL = 'data:image/png;base64,' + this.inspectionImage;
-            this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
-        } else {
-            this.inspectionImage = this.transparentImage;
-            let objectURL = 'data:image/png;base64,' + this.inspectionImage;
-            this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+        if (this.isCriteriaChanged()) {
+            this.loadMemoTexts();
+            this.resultRemarksAttachSettings.attachmentGrp = this.domain.selectedCriteria.resultAttachmentGrp;
+            this.instructionAttachSettings.attachmentGrp = this.domain.selectedCriteria.attachmentGrp;
+            if ( this.domain.selectedCriteria.attachment != null ) {
+                this.inspectionImage = this.domain.selectedCriteria.attachment;
+                let objectURL = 'data:image/png;base64,' + this.inspectionImage;
+                this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+            } else {
+                this.inspectionImage = this.transparentImage;
+                let objectURL = 'data:image/png;base64,' + this.inspectionImage;
+                this.image = this.sanitizer.bypassSecurityTrustUrl(objectURL);
+            }
+            this.tryAutoExpandInstructions();
         }
-        this.tryAutoExpandInstructions();
-        this.changeSelectedRow();
+        const current: InspectionSaveCritDTO = this.domain.selectedCriteria;
+        this.previousCriteria = {
+            pk: current.pk,
+            critSN: current.critSN,
+            critType: current.critType,
+            critCode: current.critCode
+        };
     }
 
     openInsertCriteria () {
@@ -1688,15 +1700,27 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "businessUnit": this.userData.businessUnit
             }
         };
+
         this.tipSharedService.angularDataService.getIpInspectionDetailsMemo(params).
         pipe(map(response=>response.body)).subscribe( data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.selectedCriteria.instructions = data.memoHtml;
+                this.processInstructions(this.domain.selectedCriteria);
                 this.tryAutoExpandInstructions();
             }
         });
+        if (this.domain.selectedCriteria && !this.domain.selectedCriteria.isTextRevised) {
+            this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
+                    if (this.domain.selectedCriteria) {
+                        this.domain.selectedCriteria.result = data;
+                        this.processResultsRemarks(this.domain.selectedCriteria);
+                    }
+                }).catch(err => {
+                    this.tipSharedService.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
+            });
+        }
     }
 
     getMemoText(mtsn) {
@@ -2031,7 +2055,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                                 this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
                                                 this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
                                                 this.inspectionData.specificCriteriaDTOList[j].stddev = result.ipCrit[i].stddev;
-                                                this.inspectionData.specificCriteriaDTOList[j].mean = result.ipCrit[i].mean;
                                             }
                                         } else {
                                             if (this.inspectionData.specificCriteriaDTOList[j].riResultPk == result.ipCrit[i].riResultPk) {
@@ -2039,7 +2062,14 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                                 this.inspectionData.specificCriteriaDTOList[j].fValue = result.ipCrit[i].fValue;
                                                 this.inspectionData.specificCriteriaDTOList[j].critIs100PctRequired = result.ipCrit[i].critIs100PctRequired;
                                                 this.inspectionData.specificCriteriaDTOList[j].stddev = result.ipCrit[i].stddev;
-                                                this.inspectionData.specificCriteriaDTOList[j].mean = result.ipCrit[i].mean;
+                                            }
+                                        }
+
+                                        if (this.inspectionData.specificCriteriaDTOList[j].critSN == result.ipCrit[i].critSN) {
+                                            if(!isNull(this.inspectionData.specificCriteriaDTOList[j].measure)) {
+                                               this.inspectionData.specificCriteriaDTOList[j].mean = result.ipCrit[i].mean;
+                                            } else {
+                                                this.inspectionData.specificCriteriaDTOList[j].mean = 0;
                                             }
                                         }
                                     }
@@ -2071,7 +2101,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         this.unlockIP( false );
                         this.resetSaveChecks();
                         this.isInAutoAcceptMode = false;
-                        
+
                         return Promise.resolve();
                     }
                 });
@@ -2613,12 +2643,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     // }
 
     expandIPInspectGrid() {
-        this.showInspectionText = false;
         this.dataGrid?.getGridInstance().option('height', 750);
     }
 
     shrinkIPInspectGrid() {
-        this.showInspectionText = true;
         this.dataGrid?.getGridInstance().option('height', 500);
     }
 
@@ -2830,7 +2858,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         //     'editing.allowUpdating': 'vm.gridcanedit'
         // };
         gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { 
+        gridConfig['editing'] =  {
             "mode": 'cell',
             "allowUpdating": true
         };
@@ -3536,7 +3564,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.isUpDownOrEnterKeyPressed = false;
         }
     }
-    
+
     openAssetUsageEntryModal() {
         this.critAssetUsageEntry.loadComponent().then((element)=>{
             element.openAssetUsageEntry("IP");
@@ -3559,7 +3587,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
                 partAssetNum:   this.domain.ipSelectRow.partNumber,
                 critTaskSerial: savedRow.critCode,
-                seqSuppNum:     this.domain.ipSelectRow.ipsn.toString(), 
+                seqSuppNum:     this.domain.ipSelectRow.ipsn.toString(),
                 attachBarName:  "Result Remarks",
             }
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
@@ -3611,6 +3639,23 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             grid.focus(grid.getCellElement(index, "serialNumber"));
             grid.editCell(index, "serialNumber");
         }
+    }
+
+    isCriteriaChanged(): boolean {
+        const current: InspectionSaveCritDTO = this.domain.selectedCriteria;
+        return this.previousCriteria.pk !== current.pk ||
+               this.previousCriteria.critSN !== current.critSN ||
+               this.previousCriteria.critType !== current.critType ||
+               this.previousCriteria.critCode !== current.critCode;
+    }
+
+    processInstructions ( rowData ) {
+        let  critList = this.domain.ipInspectInspectionGridData.filter( c =>{
+            return ( c.pk === rowData.pk ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        } );
+        critList.forEach( e => {
+            e.instructions = rowData.instructions;
+        } );
     }
 }
 

@@ -1,5 +1,6 @@
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -48,6 +49,8 @@ import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
+import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'fme-identification',
@@ -78,7 +81,7 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 export class FmeIdentificationComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {
         "workSupervisor"?: boolean,
-        "owner"?: boolean 
+        "owner"?: boolean
     };
     isFromUIConfig: boolean;
     fmeRecord: ExtendedFmeRecord;
@@ -96,6 +99,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
+    loadedPn: string;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -110,7 +114,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.poNumberFindForm.componentSetter(element);
     }
 
-    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>(); 
+    supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
     }
@@ -120,12 +124,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.partNumberFindForm.componentSetter(element);
     }
 
-    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>(); 
+    programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
         this.programFindForm.componentSetter(element);
     }
 
-    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>(); 
+    projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(element);
     }
@@ -140,12 +144,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.productSubGroupFindForm.componentSetter(element);
     }
 
-    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>(); 
+    contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
         this.contractFindForm.componentSetter(element);
     }
 
-    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>(); 
+    customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
         this.customerFindForm.componentSetter(element);
     }
@@ -162,8 +166,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    constructor(public fmeIdentificationService: FmeIdentificationService, 
-        public domain: FailureModeEffectsDomain, 
+    constructor(public fmeIdentificationService: FmeIdentificationService,
+        public domain: FailureModeEffectsDomain,
         public failureModeEffectsService: FailureModeEffectsService,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -180,6 +184,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.isFromUIConfig = true;
             this.domain.clear();
             this.fmeRecord = {};
+            this.loadedPn = "";
             this.domain.setFmeType(this.fmeTypeDomain.currentSelectedRecord);
         }
 
@@ -253,6 +258,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.fmeRecord = {};
+                this.loadedPn = "";
                 uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                 this.uiConfigSetup();
             } else {
@@ -286,6 +292,11 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     getFmeRecordForIdentification() {
         this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord() ? this.domain.getFmeRecord() : {});
+        if(this.fmeRecord){
+            this.loadedPn = this.fmeRecord.fmePn;
+        } else {
+            this.loadedPn = "";
+        }
     }
 
     getCombinedArrayOfAllSection() {
@@ -411,12 +422,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         this.domain.uiLayout = result;
                         if (uiLayoutObj) {
-                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
+                            $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
+                            $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                 });
@@ -565,7 +576,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
         this.failureModeEffectsService.saveOrUpdateFmeRecord(fmeRecordParams).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
+            $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -577,8 +588,9 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
+                this.loadedPn = this.fmeRecord.fmePn;
                 if (this.dmWhereUsedDataChanged) {
-                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn, 
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn,
                     this.fmeRecord.fmesn, this.fmeRecord.fmePn);
                 }
                 this.saveCustomElementsData(this.domain.getFmeRecord())
@@ -745,14 +757,16 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0]) {
-            this.partInfoFromItemMaster(selectedRows[0]);
+            if(this.loadedPn !== selectedRows[0].partNumber){
+                this.loadPartNumberDetails(selectedRows[0].partNumber);
+            }
         }
         this.partNumberChanged();
         this.focusId = "fmePn";
         this.doFocus();
     }
 
-    partInfoFromItemMaster(rec) {
+    partInfoFromItemMaster(rec, flowableCustomElements?: ImCustomData[]) {
         if (this.fmeRecord) {
             this.isPrevDrawNumSameToCurDrawNum(this.fmeRecord.fmeDrawNum, rec.drawingNumber);
             this.fmeRecord.fmePn = rec.partNumber;
@@ -767,7 +781,22 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             this.fmeRecord.fmeDrawNum = rec.drawingNumber;
             this.fmeRecord.planner = rec.partPlanner;
             this.fmeRecord.fmeBuyer = rec.partBuyer;
+            this.loadedPn = rec.partNumber;
+        } else {
+            this.loadedPn = "";
         }
+        if (!listNullOrEmpty(flowableCustomElements)) {
+            this.flowItemMasterCustomDataToFmeRec(flowableCustomElements);
+        }
+    }
+
+    flowItemMasterCustomDataToFmeRec(flowableCustomElementsData: ImCustomData[]): void {
+        // Filter custom elements based on configured elements for this FME type (similar to NC implementation)
+        let filteredCustomElements = flowableCustomElementsData.filter(customElement => {
+            // Check if the custom element's elementId exists in the current UI layout
+            return this.lookUpUIElementById && this.lookUpUIElementById.has(customElement.elementId);
+        });
+        this.assignCustomDataToElement(filteredCustomElements, false, "G", true);
     }
 
     isPrevDrawNumSameToCurDrawNum(prevFmeDrawNum: string, curFmeDrawNum: string) {
@@ -907,12 +936,13 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
+                "partNumber":                  partNumber,
+                "businessUnit":                this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             this.fmeIdentificationService.getItemMaster(params).subscribe(data => {
                 if (data.itemMaster) {
-                    this.partInfoFromItemMaster(data.itemMaster);
+                    this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements);
                 }
             });
         }
@@ -935,26 +965,29 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-    lookupPartNumber () {
-        if (this.fmeRecord && this.fmeRecord.fmePn) {
-            let params: ItemMasterRequestDTO = {
-                "partNumber":   this.fmeRecord.fmePn,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.fmeIdentificationService.getItemMaster(params)
-                .subscribe(data => {
-                    if (data.message) {
-                        this.showWarningMessage(data.message);
-                    } else  if (data.itemMaster) {
-                        this.partInfoFromItemMaster(data.itemMaster);
-                    } else {
-                        //Clear the part number associated fields when there is no valid pn record for the corresponding part number input
-                        this.partInfoFromItemMaster({});
-                    }
-                    this.dataModified();
-                });
-        } else {
-            this.partInfoFromItemMaster({});
+    lookupPartNumber() {
+        if (this.loadedPn !== this.fmeRecord.fmePn) {
+            if (this.fmeRecord && this.fmeRecord.fmePn) {
+                let params: ItemMasterRequestDTO = {
+                    "partNumber": this.fmeRecord.fmePn,
+                    "businessUnit": this.userData.businessUnit,
+                    "fetchFlowableCustomElements": true
+                };
+                this.fmeIdentificationService.getItemMaster(params)
+                    .subscribe(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                        } else if (data.itemMaster) {
+                            this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements);
+                        } else {
+                            this.loadedPn = this.fmeRecord.fmPn;
+                        }
+                        this.dataModified();
+                    });
+            } else {
+                this.partInfoFromItemMaster({});
+                this.loadedPn = "";
+            }
         }
     }
 
@@ -1815,10 +1848,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getFmeType()?.poNumberValidate));
-            } else {
-                this.fmeRecord.fmeSupplier = "";
-                this.fmeRecord.siteCode = "";
-                this.updateSupplierAndSiteCodeStatus();
             }
         }
     }
@@ -1841,7 +1870,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             .subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    if (shouldDisplayValidation) {  
+                    if (shouldDisplayValidation) {
                         if (message.indexOf("exception") >= 0) {
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();

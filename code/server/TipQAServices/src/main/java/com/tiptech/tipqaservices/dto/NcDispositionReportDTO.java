@@ -9,6 +9,7 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop7;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
@@ -23,6 +24,8 @@ import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcDisPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcFailureLevelPopupDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop4DTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
@@ -47,8 +50,10 @@ public class NcDispositionReportDTO {
     private long revision;
     private BigDecimal costOfQuality;
     private String investigation;
+    private List<MemoTextForReportDTO> investigationContent;
     private String investigationAttachment;
     private String dispInst;
+    private List<MemoTextForReportDTO> dispositionInstructionContent;
     private String attachment;
     private String traceableItemsAlloc;
     private String dispositionDesc;
@@ -67,6 +72,7 @@ public class NcDispositionReportDTO {
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
     private List<NcGenericPop7> ncGenericPop7List;
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
+    private List<NcGenericPop4DTO> ncGenericPop4List;
 
     //Nc Cost Popup
     private BigDecimal shopTime;
@@ -189,6 +195,14 @@ public class NcDispositionReportDTO {
         this.dispInst = dispInst;
     }
 
+    public List<MemoTextForReportDTO> getDispositionInstructionContent() {
+        return dispositionInstructionContent;
+    }
+
+    public void setDispositionInstructionContent(List<MemoTextForReportDTO> dispositionInstructionContent) {
+        this.dispositionInstructionContent = dispositionInstructionContent;
+    }
+
     public String getAttachment() {
         return attachment;
     }
@@ -210,6 +224,14 @@ public class NcDispositionReportDTO {
 
     public void setInvestigation(String investigation) {
         this.investigation = investigation;
+    }
+
+    public List<MemoTextForReportDTO> getInvestigationContent() {
+        return investigationContent;
+    }
+
+    public void setInvestigationContent(List<MemoTextForReportDTO> investigationContent) {
+        this.investigationContent = investigationContent;
     }
 
     public String getInvestigationAttachment() {
@@ -521,5 +543,13 @@ public class NcDispositionReportDTO {
 
     public void setNcFailureLevelPopupDTOList(List<NcFailureLevelPopupDTO> ncFailureLevelPopupDTOList) {
         this.ncFailureLevelPopupDTOList = ncFailureLevelPopupDTOList;
+    }
+
+    public List<NcGenericPop4DTO> getNcGenericPop4List() {
+        return ncGenericPop4List;
+    }
+
+    public void setNcGenericPop4List(List<NcGenericPop4DTO> ncGenericPop4List) {
+        this.ncGenericPop4List = ncGenericPop4List;
     }
 }

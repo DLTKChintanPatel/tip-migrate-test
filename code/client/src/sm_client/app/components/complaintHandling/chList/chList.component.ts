@@ -81,6 +81,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.chListGenericName = GRID_CONTAINERS_GENERIC_NAMES.COMPLAINT_HANDLING_LIST_GENERIC_NAME;
         this.pivotGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LIST_PIVOT_GRID_CONTAINER;
         this.pivotGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_LIST_PIVOT_GRID_GENERIC_NAME;
+        this.domain.isPivotGridUpdated = false;
         this.domain.setProcessEnabled(false);
         this.domain.sName = this.lastDotName(this.currentStateName);
 
@@ -107,8 +108,8 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
         this.subscribeToEventQueueService(this.domain, "SFE_RECORD_CHANGED", () => {
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
             this.domain.clearRecordSpecificDomainData();
-            if (this.domain.query) {
-                this.loadChListGrid(this.domain.query);
+            if (this.domain.lastQuery) {
+                this.loadChListGrid(this.domain.lastQuery);
             }
         });
     }
@@ -187,14 +188,15 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
 
     loadListGridBasedOnPreviousActions(): void {
         if (this.passedQuery) {
+            this.shouldNavigateToIdentification = true;
             this.loadChListGrid(this.passedQuery);
             this.passedQuery = null;
         } else if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.chListDataGrid);
             this.loadChListGrid();
-        } else if (!isObjectNullOrEmpty(this.domain.query)) {
+        } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.queryArg.autoLoad = false;
-            this.loadChListGrid(this.domain.query);
+            this.loadChListGrid(this.domain.lastQuery);
         }
     }
 
@@ -209,7 +211,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             params.loadOptions = this.chListDataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
         }
         
-        this.domain.query = params;
+        this.domain.lastQuery = params;
         this.setupCustomStoreForQuery(params);
     }
     
@@ -229,9 +231,6 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else if (!isPivotGridQuery && !params.exportingData) {
-                const currentPageIndex = this.chListDataGrid.getGridInstance().pageIndex();
-                this.domain.gridStateInfo.pageData.set(currentPageIndex, chListGridData);
-                this.chListDataGrid.updateSelectedRowIndex(currentPageIndex);
                 this.domain.pwAdmin = data.chPwadmin;
             }
             this.domain.isPivotGridUpdated = isPivotGridQuery;
@@ -261,30 +260,40 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     }
 
     updatePivotDataSource(): void {
-        this.performChListQuery(this.domain.query, true).then((response) => {
+        if (isObjectNullOrEmpty(this.domain.lastQuery)) {;
+            return;
+        }
+        this.performChListQuery(this.domain.lastQuery, true).then((response) => {
             this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns());
         });
     }
 
     refreshData(): void {
-        if (this.domain.query) {
+        if (this.domain.lastQuery) {
             this.queryArg.autoLoad = false;
             this.shouldNavigateToIdentification = true;
-            this.loadChListGrid(this.domain.query);
+            this.loadChListGrid(this.domain.lastQuery);
         }
     }
 
-    queryCh(event: QueryParamsType): void {
-        if(event.params.radioChoice === "SUM") {
+    queryCh(queryParams: QueryParamsType): void {
+        if(queryParams.params.radioChoice === "SUM") {
             this.domain.sumDelRadioValue.radio1.check = true;
             this.domain.sumDelRadioValue.radio2.check = false;
         } else {
             this.domain.sumDelRadioValue.radio1.check = false;
             this.domain.sumDelRadioValue.radio2.check = true;
         }
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
         this.domain.initGridStateInfo();
-        this.shouldNavigateToIdentification = !event.params.previewQuery;
-        this.loadChListGrid(event.params);
+        this.shouldNavigateToIdentification = !queryParams.params.previewQuery;
+        this.loadChListGrid(queryParams.params);
+    }
+
+    clearChQuery(): void {
+        this.domain.qfQuery = null;
     }
 
     loadSfeQuery(workOrder: ShopFloorWorkOrderItem): void {
@@ -303,7 +312,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
             };
             params.conditions = JSON.stringify(q);
             params.ignoreSupplierRestriction = true;
-            this.domain.query = params;
+            this.domain.lastQuery = params;
         }
         this.domain.sfeOperation = this.domain.externalDomain.currentOperationInfo;
         this.domain.sfeClockState = this.domain.externalDomain.sfeClockState;

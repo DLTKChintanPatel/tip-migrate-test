@@ -15,6 +15,8 @@ import {RiPoLineItemDTO} from "src/sm_client/app/common/dataservice/domain/riPoL
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
+const KEY_NAME = 'compositeKey';
+
 @Component({
   selector: 'tip-po-number-find-form',
   templateUrl: './poNumberFindForm.html',
@@ -92,13 +94,16 @@ export class PoNumberFindFormComponent implements AfterViewInit {
         const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
      
+        // Ensure keyExpr is set to use composite key
+        gridConfig.keyExpr = this.getKeyName();
+        
         return gridConfig;
     }
 
     prepareGetGridConfigParams(gridContainer: string): TipGridConfigPreparationParams {
         return {
             "isListGrid": false,
-            "dataSource": this.poCustomStore,
+            "dataSource": this.poCustomStore, // Will be set by setupCustomStoreForQuery
             "gridContainer": gridContainer,
         } as TipGridConfigPreparationParams;
     }
@@ -186,12 +191,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
         }
         
         const params = this.getPoNumberQueryParams();
-        this.gridInfo.gridData = this.getCustomStoreForPoNumberQuery(params);
-        //this.gridInfo.rowSelectionKey = this.FIND_FORM_GRID_ROW_KEY;
-        
-        // 2025-06-05: Reset preserveSelection for new queries to ensure page/selection clearing
-        // This allows the clearing logic in navigateToListTab to run for new queries
-        this.findFormComponent.preserveSelection = false;
+        this.gridInfo.gridData = this.setupCustomStoreForQuery(params);
         
         this.findFormComponent.navigateToListTab();
     }
@@ -215,56 +215,15 @@ export class PoNumberFindFormComponent implements AfterViewInit {
         return params;
     }
     
-    getCustomStoreForPoNumberQuery(params: FindFormPoListRequestDTO): CustomStore {
-        // Create a custom composite key from poNumber and poLine as a string
-        // This is a workaround since setupCustomStoreForQuery expects a string key
-        const customStore = this.setupCustomStoreWithCompositeKey(params);
-        this.poCustomStore = customStore;
-        return customStore;
+    getKeyName(): string {
+        return KEY_NAME;
     }
     
-    // Custom method to create a CustomStore with a composite key
-    setupCustomStoreWithCompositeKey(params: FindFormPoListRequestDTO): CustomStore {
-        // 2025-06-05: Add missing grid state management logic from setupCustomStoreForQuery
-        // This ensures page state gets cleared for new queries and preserved for cached queries
-        const gridComponent = this.findFormGridComponent?.dataGrid;
-        if (gridComponent?.gridHelper && (!gridComponent.currentGridState || 
-            (gridComponent.currentGridState.listQueryInitiated && !gridComponent.currentGridState.shouldUpdateSelectionOnNextLoad))) {
-            sessionStorage.removeItem(gridComponent.gridHelper.genericConfigName);
-        }
-        
-        let useParamsFilter = true;
-        const customStore = new CustomStore({
-            // Define composite key as an array of fields
-            "key": ["poNumber", "releaseNum", "poLine"],
-            "load": (loadOptions) => {
-                // 2025-06-05: Enhanced to use same validation logic as setupCustomStoreForQuery
-                // This fixes export and selection issues by using proper load options processing
-                if (this.findFormGridComponent.dataGrid.isValidLoadOptions(loadOptions)) {
-                    
-                    // 2025-06-05: Use standard extractValidLoadOptionsAsPlainObject method
-                    // This includes proper export filter handling, sort processing, and GridHelper methods
-                    const plainObject = this.findFormGridComponent.dataGrid.extractValidLoadOptionsAsPlainObject(loadOptions);
-                    
-                    // Handle filter with useParamsFilter flag (same as standard method)
-                    if (useParamsFilter) {
-                        plainObject.filter = params.loadOptions?.filter;
-                        useParamsFilter = false;
-                    }
-                    
-                    if (plainObject) {
-                        params.loadOptions = plainObject;
-                    }
-                    
-                    // Set standard export and pagination flags (same as standard method)
-                    params.exportingData = this.isExporting ? true : false;
-                    params.requireTotalCount = true;
-                    
-                    return this.performPoNumberQuery(params);
-                }
-            }
-        });
-        
+    setupCustomStoreForQuery(params: FindFormPoListRequestDTO): CustomStore {
+        // Use framework's standard method with server-generated composite key
+        const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(this.getKeyName(), params,
+            (queryParams) => this.performPoNumberQuery(queryParams));
+        this.poCustomStore = customStore;
         return customStore;
     }
     
@@ -290,8 +249,8 @@ export class PoNumberFindFormComponent implements AfterViewInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel() {
@@ -323,7 +282,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
             }
         }
         this.loadAuxillaryData();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

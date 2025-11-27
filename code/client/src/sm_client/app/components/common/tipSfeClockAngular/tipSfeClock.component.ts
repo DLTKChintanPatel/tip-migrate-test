@@ -1049,7 +1049,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "stepOrder":       stepOrderRealtedData?.stepOrder ? stepOrderRealtedData.stepOrder : 0,
             "stepOrderSub":    stepOrderRealtedData?.stepOrderSub ? stepOrderRealtedData.stepOrderSub : 0,
             "businessUnit":    this.userData.businessUnit,
-            "routeRev":        stepOrderRealtedData?.routeRev ? stepOrderRealtedData.routeRev : 0,
+            "auditTrailRevision": stepOrderRealtedData?.auditTrailRevision ? stepOrderRealtedData.auditTrailRevision : 0,
             "mfgQty":          null,
             "partNumber":      wORelatedData?.partNumber ? wORelatedData.partNumber : null,
             "operationCode":   stepOrderRealtedData?.operationCode ? stepOrderRealtedData.operationCode : null
@@ -1068,7 +1068,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 "stepOrder":       this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
                 "stepOrderSub":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
                 "businessUnit":    this.userData.businessUnit,
-                "routeRev":        this.sfeDomain.currentOperationInfo.woOperationStepRecord.routeRev ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
+                "auditTrailRevision": this.sfeDomain.currentOperationInfo.woOperationStepRecord.auditTrailRevision ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.auditTrailRevision : 0,
                 "mfgQty":          null,
                 "partNumber":      this.sfeDomain.selectedWorkOrderData.partNumber,
                 "operationCode":   this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode

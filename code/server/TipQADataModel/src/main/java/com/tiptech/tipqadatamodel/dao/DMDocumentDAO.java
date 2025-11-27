@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.DmWhereUsedChangeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRecordDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDmNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
@@ -53,6 +54,7 @@ import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.ProgramAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -488,7 +490,7 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( " d.doc_rev, \n" );
         sql.append( " r.doc_rev_index, \n" );
         sql.append( " r.dmrsn AS RelDmrsn, \n" );
-        sql.append( " r.filename, \n" );
+        sql.append( " dd.filename, \n" );
         sql.append( " d.dm_category, \n" );
         sql.append( " d.dm_type_code, \n" );
         sql.append( " d.dmrsn, \n" );
@@ -3290,11 +3292,20 @@ public class DMDocumentDAO extends BaseDAO {
         if (("T").equals(doc.getAlwReleaseSecdOnly()) && doc.getFilenameSecondary() != null && doc.getDmrsnSecondary() != 0) {
             dmReleased.setDmrsn(doc.getDmrsnSecondary());
             dmReleased.setFilename(doc.getFilenameSecondary());
+            // Get repository for secondary document to get correct documentStoredAs
+            dmRepo = getDmRepository(doc.getBusinessUnit(), doc.getDmrsnSecondary());
+        } else {
+            logger.info("CONDITION NOT MET - Using primary repository");
         }
+
         if(!isNull(dmRepo)){
            dmReleased.setDocumentStoredAs(dmRepo.getDocumentStoredAs());
+        } else {
+           logger.info("dmRepo is NULL - documentStoredAs not set");
         }
-        logger.info("Release Doc:" + dmReleased.toString());
+        logger.info("=== About to save DmReleased: dmsn=" + dmReleased.getDmsn() +
+                    ", dmrsn=" + dmReleased.getDmrsn() +
+                    ", documentStoredAs=" + dmReleased.getDocumentStoredAs() + " ===");
         Session session = sessionFactory.openSession();
         Boolean isSuccess = false;
         try {
@@ -3563,27 +3574,30 @@ public class DMDocumentDAO extends BaseDAO {
         Long totalCount = 0L;
         String filterString = "";
         String lockString = "";
-// TODO
-//        if (selects != null && selects.size() > 0) {
-//            paginationUtilDAO.updateEnumWithCustomFields(selects);
-//        }
+
+        if (CollectionUtils.isNotEmpty(selects)) {
+            paginationUtilDAO.updateEnumWithCustomFields(selects);
+        }
 
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             lockString = "WITH (NOLOCK)";
-        } 
+        }
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
-        if (loadOptions.containsKey("sort")) {
+        if (loadOptions != null && loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
         }
+        Map<String, Object> filterParams = new HashMap<>();
         Map<String, Map<String,String>> columnMapping = DmDocumentColumns.toMap();
-        if (loadOptions.containsKey("filter")) {
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+        if (loadOptions != null && loadOptions.containsKey("filter")) {
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(loadOptions.get("filter"), columnMapping);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
 
-        if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
         }
-        if (loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
+        if (loadOptions != null && loadOptions.size() > 0 && !isNull(loadOptions.get("skip"))) {
             skipRows = Long.parseLong(loadOptions.get("skip"));
         }
 
@@ -3644,6 +3658,10 @@ public class DMDocumentDAO extends BaseDAO {
         Map<String, Date> dates = qOptions.getDates();
         for ( String key : dates.keySet() ) {
             query.setParameter(key, dates.get(key));
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         List<DmDocumentResultDTO> response = new ArrayList<>();
@@ -3821,24 +3839,22 @@ public class DMDocumentDAO extends BaseDAO {
             i++;
             dto.setCmRecordPk(item[i] != null ? ((BigDecimal)item[i]).longValue() : null);
             i++;
-            dto.setProjectDesc((String) item[i]);
+            dto.setProjectDesc((String) item[i++]);
 
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if (!selects.isEmpty()) {
-                int z = 80;
                 for ( SelectDTO s : selects ) {
-                    z++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[z], dto.getBusinessUnit()));
+                    data.setCustomValue(dateUtils.convertDateTimeOfCustomDataSegmentToBuTime(data.getName(), item[i++], dto.getBusinessUnit()));
                     addFields.add(data);
                 }
             }
             dto.setAdditionalFields(addFields);
-            totalCount = ((Number) item[++i]).longValue();
+            totalCount = ((Number) item[i]).longValue();
 
             response.add(dto);
         }

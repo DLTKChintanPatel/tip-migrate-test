@@ -593,7 +593,23 @@ public class LookupController {
         }
         return response;
     }
-    
+
+    @RequestMapping(value = "/find/getLoginIdListWithPagination", method = RequestMethod.PUT)
+    public FindFormLoginIdResponseDTO getLoginIdListWithPagination(@RequestBody FindFormLoginIdRequestDTO req) {
+        FindFormLoginIdResponseDTO response = null;
+        //this end-point is being called from tip-process-subscription
+        try {
+            if (req != null && req.validate()) {
+                response = lookupService.getLoginIdListWithPagination(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormLoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
     @RequestMapping(value = "/find/getLoginIdList", method = RequestMethod.PUT)
     public FindFormLoginIdResponseDTO getLoginIdList(@RequestBody FindFormLoginIdRequestDTO req) {
         FindFormLoginIdResponseDTO response = null;

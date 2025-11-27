@@ -799,7 +799,21 @@ public class CustomDataCaptureService {
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(element.getElementId()).getRevision() : null;
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getIsLocked(), element.getCanFlowOver(), element.getScreenName(),maxRev);
+                    
+                    // Check if this elementId was updated in the request - apply the updated canFlowOver within this AM Type
+                    String canFlowOverValue = element.getCanFlowOver(); // Default to existing value from same AM Type
+                    for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
+                        if(specData.getElementId() == element.getElementId()) {
+                            // Same elementId was updated - propagate the NEW canFlowOver value to other screens within this AM Type ONLY
+                            canFlowOverValue = specData.getCanFlowOver();
+                            LOGGER.debug("Applying updated canFlowOver='{}' to elementId={} on screen='{}' within AM Type moduleFk={} moduleRev={}", 
+                                        canFlowOverValue, element.getElementId(), element.getScreenName(), 
+                                        customRecordToSave.getModuleFk(), customRecordToSave.getModuleRev());
+                            break;
+                        }
+                    }
+                    
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getIsLocked(), canFlowOverValue, element.getScreenName(),maxRev);
                     LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                 }
@@ -1616,41 +1630,14 @@ public class CustomDataCaptureService {
         updateElement(sessionFactory.getCurrentSession(), request, response);
     }
 
-    public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
-        GUiElements uiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
-        if(!request.isNonUpdateRevision()) {
-            //Create new element with updated data
-            uiElement.setRevision(uiElement.getRevision()+1);
-            uiElement.setDateModified(request.getDateModified());
-            uiElement.setWhoModified(request.getWhoModified());
-        }
-        boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
-        // custom Logic for timeLapse
-        if("timeLapseEvent".equals(uiElement.getElementType())) {
-            updateAttributeForTimeLapseEvent(uiElement);
-        }
-        CustomElementDTO elementDto = new CustomElementDTO();
-        String[] propertiesToIgnore = {"attributes"};
-        PropertyHelper.copyProperties(uiElement, elementDto, propertiesToIgnore);
-        if (uiElement.getAttributes() != null) {
-            Clob clobObject = uiElement.getAttributes();
-            String clobString = clobObject.getSubString(1, (int) clobObject.length());
-            elementDto.setAttributes(clobString);
-        }
-        response.setElement(elementDto);
-        response.setSuccess(success);
-    }
-
-    private void initializeCustomElement(GUiElements uiElement, CustomElementCreateRequestDTO request) throws SQLException {
+    public void setElementProperties(GUiElements uiElement, CustomElementCreateRequestDTO request) {
         uiElement.setLabel(request.getLabel());
+        uiElement.setRevision(uiElement.getRevision()+1);
         uiElement.setElementType(request.getElementType());
-        uiElement.setRStatus("A");
-        uiElement.setRevision(1);
         uiElement.setWhoModified(isNull(request.getWhoModified()) ? request.getLoginId() : request.getWhoModified());
         uiElement.setDateModified(isNull(request.getDateModified()) ? dateUtils.getCurrentUTCDate() : request.getDateModified());
         uiElement.setMruCapable(request.getMruCapable());
         uiElement.setGroupName(request.getGroupName());
-        uiElement.setBusinessUnit(request.getBusinessUnit());
         uiElement.setAppliesToOperation(request.getAppliesToOperation());
         uiElement.setAppliesToNC(request.getAppliesToNC());
         uiElement.setAppliesToRI(request.getAppliesToRI());
@@ -1677,6 +1664,36 @@ public class CustomDataCaptureService {
         uiElement.setSegmentStyleFormData(request.getSegmentStyleFormData());
         uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
         uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
+    }
+
+    public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
+        GUiElements uiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
+        if(!request.isNonUpdateRevision()) {
+            //Create new element with updated data
+            this.setElementProperties(uiElement, request);
+        }
+        boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
+        // custom Logic for timeLapse
+        if("timeLapseEvent".equals(uiElement.getElementType())) {
+            updateAttributeForTimeLapseEvent(uiElement);
+        }
+        CustomElementDTO elementDto = new CustomElementDTO();
+        String[] propertiesToIgnore = {"attributes"};
+        PropertyHelper.copyProperties(uiElement, elementDto, propertiesToIgnore);
+        if (uiElement.getAttributes() != null) {
+            Clob clobObject = uiElement.getAttributes();
+            String clobString = clobObject.getSubString(1, (int) clobObject.length());
+            elementDto.setAttributes(clobString);
+        }
+        response.setElement(elementDto);
+        response.setSuccess(success);
+    }
+
+    private void initializeCustomElement(GUiElements uiElement, CustomElementCreateRequestDTO request) throws SQLException {
+        uiElement.setRStatus("A");
+        uiElement.setRevision(1);
+        uiElement.setBusinessUnit(request.getBusinessUnit());
+        setElementProperties(uiElement, request);
     }
 
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {
@@ -2109,7 +2126,10 @@ public class CustomDataCaptureService {
     public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, String serialnum, String batchNumber, Session session) throws Exception {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
-                if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
+                if((StringHelper.isNullorEmpty(elementData.getSerialNum())
+                        || elementData.getSerialNum().equals(serialnum)
+                        || elementData.getSerialNum().contains("Piece"))
+                        && Objects.equals(batchNumber, elementData.getBatchNumber())) {
 
                     SnCustomData snCustomDataOld = session != null ?
                             customElementDao.getAlreadySnSavedDataForElement(session, elementData.getElementId(),
@@ -2127,7 +2147,9 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setRevision(1);
                         snCustomDataTrans.setSnsn(0);
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
-                        snCustomDataTrans.setSerialNum(serialnum);
+                        if (StringHelper.isNullorEmpty(snCustomDataTrans.getSerialNum())) {
+                            snCustomDataTrans.setSerialNum(serialnum);
+                        }
                         if(session != null) {
                             customElementDao.saveOrUpdate(session, snCustomDataTrans);
                         } else {
@@ -3714,5 +3736,58 @@ public class CustomDataCaptureService {
                 lowerLevel.getCustomElementDataMap().put(elementId, customData);
             }
         }
+    }
+
+    @Transactional
+    public FindCustomElementsResponseDTO findCutomElementsPagination(FindCustomElementsRequestDTO request) throws SQLException {
+        FindCustomElementsResponseDTO response = new FindCustomElementsResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        List<String> businessUnits;
+        if(request.getQueryLbu()) {
+            businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        }
+        
+        // Default loadOptions if null
+        Map<String, String> loadOptions = request.getLoadOptions();
+        if (loadOptions == null) {
+            loadOptions = new HashMap<>();
+        }
+        
+        // Call the paginated DAO method
+        Map<Long, List<GUiElements>> resultMap = customElementDao.findCustomElementsPagination(
+                session, request.getLabel(), request.getElementType(), businessUnits,
+                request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
+                request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
+                request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
+                request.getAppliesToFleetManagement(), request.getDataCaptureLevel(), request.isIsFromDataSegmentQuery(), request.getMachineCapable(),
+                request.getForEventType(), request.getForEventBusinessUnit(), request.getRStatus(), loadOptions, request.getExportingData());
+        
+        // Extract total count and result list from the map (following DMDocumentService pattern)
+        List<GUiElements> customElements = new ArrayList<>();
+        Long totalCount = 0L;
+        if (!resultMap.isEmpty()) {
+            Map.Entry<Long, List<GUiElements>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            customElements = entry.getValue();
+        }
+        response.setTotalCount(totalCount);
+        
+        // Convert entities to DTOs
+        List<CustomElementDTO> customElementsDto = new ArrayList<>();
+        for(GUiElements element : customElements){
+            CustomElementDTO customElement = new CustomElementDTO();
+            String[] propertiesToIgnore = {"attributes"};
+            PropertyHelper.copyProperties(element, customElement, propertiesToIgnore);
+            if(element.getAttributes() != null){
+                Clob clobObject = element.getAttributes();
+                String clobString = clobObject.getSubString(1, (int) clobObject.length());
+                customElement.setAttributes(clobString);
+            }
+            customElementsDto.add(customElement);
+        }
+        response.setCustomElements(customElementsDto);
+        return response;
     }
 }

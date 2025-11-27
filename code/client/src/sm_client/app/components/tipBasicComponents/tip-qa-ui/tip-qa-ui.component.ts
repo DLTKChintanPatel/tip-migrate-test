@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,7 @@ import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-
 import { DxDataGridComponent } from 'devextreme-angular';
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import dxHtmlEditor from "devextreme/ui/html_editor";
+import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
@@ -19,9 +19,16 @@ import { ValidationSetupComponent } from './validation-setup/validation-setup.co
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
 
+interface TipQaUiState {
+    elementValue: any;
+    readOnlyState: any;
+    attachmentLen: any;
+}
+
 @Component({
   selector: 'tip-qa-ui',
   templateUrl: './tip-qa-ui.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -38,30 +45,77 @@ import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-
     ]
 })
 
-export class TipQaUiComponent implements AfterViewInit {
+export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
     @Input() lang: Map<string, string>;
     name: string;
-    uniqueGroups: string[]; 
-    groupedSelectionOptions: GroupedSelectionOptions[]; 
+    uniqueGroups: string[];
+    groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
     vari: Array<Map<string, string>>
-    
+
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
     tipSharedService: TipSharedService;
-    
-    constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService) {
+    private changeTimeout: any;
+    private previousState: TipQaUiState = {
+        elementValue: null,
+        readOnlyState: null,
+        attachmentLen: null
+    };
+
+    constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
         this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
     }
 
+    ngOnInit(): void {
+        if (this.element) {
+            this.updatePreviousState();
+            this.cdr.markForCheck();
+        }
+    }
+
     ngAfterViewInit(): void {
         this.element.dataGrid = this.gridComponent;
         this.element.attachmentBarComponent = this.attachmentBarComponent;
+        this.updatePreviousState();
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['element']) {
+            this.updatePreviousState();
+            this.cdr.markForCheck();
+        }
+    }
+
+    ngDoCheck(): void {
+        const currentState = this.getCurrentState();
+        if (this.hasStateChanged(currentState)) {
+            this.previousState = currentState;
+            this.cdr.markForCheck();
+        }
+    }
+
+    ngOnDestroy(): void {
+        if (this.changeTimeout) {
+            clearTimeout(this.changeTimeout);
+        }
+    }
+
+    private getElementCurrentValue(): any {
+        if (!this.element) return null;
+
+        // Check the actual bound value in dataSource
+        if (this.element.dataSource && this.element.bindValue) {
+            return this.element.dataSource[this.element.bindValue];
+        }
+
+        // Fallback to other possible value properties
+        return this.element.defaultValue || this.element.inputBindValue || null;
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
@@ -94,7 +148,7 @@ export class TipQaUiComponent implements AfterViewInit {
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection as TipQaDropDownSelectOptions[];
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
     }
 
     getElementTypesWithTextArea(): string[] {
@@ -104,14 +158,58 @@ export class TipQaUiComponent implements AfterViewInit {
     htmlEditorOnContentReady(e: EventInfo<dxHtmlEditor>) {
         let instance = e.component;
         let quillInstane = instance.getQuillInstance();
-        quillInstane.on('text-change', (delta, oldDelta, source) => {
-            if (source == 'user') {
-                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
+        // Performance optimizations for faster typing
+        if (quillInstane) {
+            // Optimize Quill's update cycle for faster typing
+            if (quillInstane.options && quillInstane.options.modules && quillInstane.options.modules.keyboard) {
+                quillInstane.options.modules.keyboard.delay = 0;
             }
-        });
+
+            // Reduce history overhead during typing
+            if (quillInstane.history) {
+                quillInstane.history.delay = 1000;
+                quillInstane.history.maxStack = 50;
+            }
+
+            // Disable spell checking to reduce overhead
+            const container = quillInstane.container;
+            if (container) {
+                container.setAttribute('spellcheck', 'false');
+            }
+
+            // Use debounced change detection to reduce excessive calls
+            quillInstane.on('text-change', (delta, oldDelta, source) => {
+                if (source == 'user') {
+                    // Debounce the change event to reduce excessive calls
+                    clearTimeout(this.changeTimeout);
+                    this.changeTimeout = setTimeout(() => {
+                        this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
+                        this.cdr.markForCheck();
+                    }, 50); // Small delay to batch rapid typing
+                }
+            });
+        }
     }
 
     checkifFieldIsNullOrUndefined(field: Object) {
         return isNullOrUndefined(field);
+    }
+
+    private getCurrentState(): TipQaUiState {
+        return {
+            elementValue: this.getElementCurrentValue(),
+            readOnlyState: this.element?.isReadOnly,
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length
+        };
+    }
+
+    private updatePreviousState(): void {
+        this.previousState = this.getCurrentState();
+    }
+
+    private hasStateChanged(currentState: TipQaUiState): boolean {
+        return currentState.elementValue !== this.previousState.elementValue ||
+               currentState.readOnlyState !== this.previousState.readOnlyState ||
+               currentState.attachmentLen !== this.previousState.attachmentLen;
     }
 }

@@ -747,8 +747,8 @@ public class NotificationTemplateService {
             } catch (Exception e) {
                 // will arrive here if coming from cron job, as there is no userInfo object
             }
-            primaryLogins.remove(userLogin);
-            ccLogins.remove(userLogin);
+           // primaryLogins.remove(userLogin);
+            //ccLogins.remove(userLogin);
 
             if (primaryLogins.isEmpty() && !ccLogins.isEmpty() && !isNullorEmpty(userLogin)) {
                 primaryLogins.add(userLogin);
@@ -2521,8 +2521,8 @@ public class NotificationTemplateService {
                                       TEmailOptions emailOptions) {
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
-                String recordLink = " <baseUrl>?state=/app/documentmanagement/dmprocess/dmlist" +
-                        "&dmsn=<dmsn>&businessUnit=<businessUnit> ";
+                String recordLink = " <baseUrl>?state=/app/documentmanagement/dmprocess" +
+                 "/dmevaluation/dmparentdocument&dmsn=<dmsn>&businessUnit=<businessUnit> ";
                 recordLink = recordLink.replace("<baseUrl>", sanitizeRecordLink(emailOptions.smtpHttpEmailOverrideServer));
                 recordLink = recordLink.replace("<dmsn>", String.valueOf(dmRecord.getDmsn()));
                 recordLink = recordLink.replace("<businessUnit>", dmRecord.getBusinessUnit());
@@ -4142,7 +4142,8 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Work Order"), sanitizeString(gWorkOrders.getWorkOrder()));
         text = text.replace(generateKeyForFields("Part Number"), itemMaster.getPartNumber());
         text = text.replace(generateKeyForFields("Part Revision"), sanitizeString(itemMaster.getPartRevision()));
-        text = text.replace(generateKeyForFields("MRP Revision"), gWorkOrders.getMrpRouteRev());
+        // TFS-2506384: Changed key from "MRP Revision" to "Routing Revision"
+        text = text.replace(generateKeyForFields("Routing Revision"), gWorkOrders.getRoutingRevision());
         text = text.replace(generateKeyForFields("Alternate"),
                 gWorkOrders.getAlternate() != null ? gWorkOrders.getAlternate() : "NULL");
 //        text = text.replace(generateKeyForFields("Date Released"), sanitizeString(getDateString(itemMaster.));
@@ -6653,7 +6654,8 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Part Revision"), sanitizeString(manufacturingPlanDTO.getPartRevision()));
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(manufacturingPlanDTO.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "Routing Number"), "" + manufacturingPlanDTO.getRouteNumber());
-        text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(manufacturingPlanDTO.getMrpRouteRev()));
+        // TFS-2506384: Changed key from "MRP Revision" to "Routing Revision"
+        text = text.replace(generateKeyForFields(forSubject, "Routing Revision"), sanitizeString(manufacturingPlanDTO.getRoutingRevision()));
         text = text.replace(generateKeyForFields(forSubject, "Alternate"), sanitizeString(manufacturingPlanDTO.getAlternate()));
         String changeComments = memoService.getMemoText(new MemoRequestDTO("G", "A", manufacturingPlanDTO.getChangeCommentsMtsn() ),manufacturingPlanDTO.getBusinessUnit()).getText();
         text = text.replace(generateKeyForFields(forSubject, "Change Comments"), sanitizeString(changeComments));
@@ -6685,7 +6687,8 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Part Revision"), sanitizeString(manufacturingPlanDTO.getPartRevision()));
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(workOrder.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "Routing Number"), "" + workOrder.getRouteNumber());
-        text = text.replace(generateKeyForFields(forSubject, "MRP Revision"), sanitizeString(workOrder.getMrpRouteRev()));
+        // TFS-2506384: Changed key from "MRP Revision" to "Routing Revision"
+        text = text.replace(generateKeyForFields(forSubject, "Routing Revision"), sanitizeString(workOrder.getRoutingRevision()));
         text = text.replace(generateKeyForFields(forSubject, "Alternate"), sanitizeString(workOrder.getAlternate()));
         String changeComments = memoService.getMemoText(new MemoRequestDTO("G", "A", manufacturingPlanDTO.getChangeCommentsMtsn() ), manufacturingPlanDTO.getBusinessUnit()).getText();
         text = text.replace(generateKeyForFields(forSubject, "Change Comments"), sanitizeString(changeComments));

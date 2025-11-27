@@ -4,10 +4,11 @@ import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
+import $log from "hlog";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterPartNumberService} from "./customerMasterPartNumber.service";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
-import lodash from 'lodash';
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import lodash, {isEqual} from 'lodash';
 import {hideModal, showModal} from "../../../../utils/htmlComponentUtils";
 import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import {CustomerMasterSavePartNumberRelRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
@@ -61,7 +62,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     gridListGenericName: string;
     gridHelper: GridHelper;
     gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
-    
+
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
 
@@ -224,6 +225,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     checkPartFamily() : void {
+        $log.info("curFamily: ", this.curFamily);
         if (this.dispData.partFamily && (!this.curFamily || this.curFamily.partFamily != this.dispData.partFamily) ) {
             let params : ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
@@ -231,6 +233,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             };
             let promise = this.getPart(params);
             promise.subscribe( data => {
+                $log.info("checkPartFamily: ", data);
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
@@ -276,6 +279,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             "partNumberRel": this.dispData
         };
         this.customerMasterPartNumberService.saveUpdateCustomerPartRel(params).subscribe(data => {
+            $log.info("saveUpdateCustomerPartRel result: ", data);
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -333,6 +337,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
 	}
 
     custPartSerialClickSave(): void {
+        $log.info("custPartSerialClickSave: ", this.dispData);
         //validate
         if (!this.dispData.partNumber) {
             let message = this.vari[0].PART_NUMBER_REQUIRED;
@@ -385,6 +390,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 // not part family, do other validations
                 if ( this.userData.businessUnitObj.activateSnSpecialChars == "T" && this.curPart.allowSnSpecialChars != 'T' ) {
                     // check against forbidden characters
+                    $log.info("special characters: ", this.userData.businessUnitObj.specialCharacters);
                     let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
                     if ( regExp.test( this.dispData.patternNumber ) ) {
                         let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
@@ -543,6 +549,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         gridConfig.columns = this.customerMasterPartNumberService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.keyExpr = 'gcustomerPartsPk';
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -555,6 +562,11 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
             }
         };
         gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
+            if (e.selectedRowsData && e.selectedRowsData.length > 0) {
+                this.selectedPartNumber = e.selectedRowsData[0];
+                this.selectedPartNumberIndex = this.partNumberDataObj.findIndex(partNumber => partNumber.gcustomerPartsPk == this.selectedPartNumber.gcustomerPartsPk);
+            }
             this.changeSelectedRow();
         };
         gridConfig.onRowClick = (e) => {
@@ -572,48 +584,78 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     //navigation
+    private updatePartNumberState() {
+        let dataGrid = this.dataGrid.getGridInstance();
+        setTimeout(() => {
+            let selectedKeys = dataGrid.getSelectedRowKeys();
+            if (selectedKeys.length > 0) {
+                this.selectedPartNumber = this.partNumberDataObj.find(item => item.gcustomerPartsPk == selectedKeys[0]);
+                this.selectedPartNumberIndex = this.partNumberDataObj.findIndex(partNumber => partNumber.gcustomerPartsPk == selectedKeys[0]);
+            }
+        }, 10);
+    }
+
     prevPartRecord() {
-        if (this.partNumberDataObj && this.partNumberDataObj.length > 1 && this.selectedPartNumberIndex > 0) {
-            this.selectedPartNumberIndex--;
-            this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-            this.changeSelectedRow();
+        if (!this.dataGrid) return;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let selectedKeys = dataGrid.getSelectedRowKeys();
+        if (selectedKeys.length === 0) return;
+
+        let currentIndex = dataGrid.getRowIndexByKey(selectedKeys[0]);
+        if (currentIndex > 0) {
+            dataGrid.selectRowsByIndexes([currentIndex - 1]);
+            this.updatePartNumberState();
         }
     }
 
     nextPartRecord() {
-        if (this.partNumberDataObj && this.partNumberDataObj.length > 1 && this.selectedPartNumberIndex < this.partNumberDataObj.length - 1) {
-            this.selectedPartNumberIndex++;
-            this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-            this.changeSelectedRow();
+        if (!this.dataGrid) return;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let selectedKeys = dataGrid.getSelectedRowKeys();
+        if (selectedKeys.length === 0) return;
+
+        let currentIndex = dataGrid.getRowIndexByKey(selectedKeys[0]);
+        let totalRows = dataGrid.getVisibleRows().length;
+        if (currentIndex >= 0 && currentIndex < totalRows - 1) {
+            dataGrid.selectRowsByIndexes([currentIndex + 1]);
+            this.updatePartNumberState();
         }
     }
 
     firstPartRecord() {
-        if (this.partNumberDataObj && this.partNumberDataObj.length > 1) {
-            this.selectedPartNumberIndex = 0;
-            this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-            this.changeSelectedRow();
+        if (!this.dataGrid) return;
+        let dataGrid = this.dataGrid.getGridInstance();
+        if (dataGrid.getVisibleRows().length > 0) {
+            dataGrid.selectRowsByIndexes([0]);
+            this.updatePartNumberState();
         }
     }
 
     lastPartRecord() {
-        if (this.partNumberDataObj && this.partNumberDataObj.length > 1) {
-            this.selectedPartNumberIndex = this.partNumberDataObj.length - 1;
-            this.selectedPartNumber = this.partNumberDataObj[this.selectedPartNumberIndex];
-            this.changeSelectedRow();
+        if (!this.dataGrid) return;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let visibleRows = dataGrid.getVisibleRows();
+        if (visibleRows.length > 0) {
+            dataGrid.selectRowsByIndexes([visibleRows.length - 1]);
+            this.updatePartNumberState();
         }
     }
 
     allowPrevPart() {
-        return (this.selectedPartNumberIndex > 0);
+        if (!this.dataGrid) return false;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let selectedKeys = dataGrid.getSelectedRowKeys();
+        if (selectedKeys.length === 0) return false;
+        return dataGrid.getRowIndexByKey(selectedKeys[0]) > 0;
     }
 
     allowNextPart() {
-        let result = false;
-        if (this.partNumberDataObj) {
-            result = (this.selectedPartNumberIndex < (this.partNumberDataObj.length - 1));
-        }
-        return result;
+        if (!this.dataGrid) return false;
+        let dataGrid = this.dataGrid.getGridInstance();
+        let selectedKeys = dataGrid.getSelectedRowKeys();
+        if (selectedKeys.length === 0) return false;
+        let currentIndex = dataGrid.getRowIndexByKey(selectedKeys[0]);
+        return currentIndex >= 0 && currentIndex < dataGrid.getVisibleRows().length - 1;
     }
 
     setParamOnError() {
@@ -622,9 +664,9 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     changeSelectedRow() {
+        if (!this.selectedPartNumber || !this.dataGrid) return;
         let dataGrid = this.dataGrid.getGridInstance();
-        dataGrid.selectRows([this.selectedPartNumber], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.getCurrentRecordIndex(), this.domain.getCurrentSelectedRecord());
+        dataGrid.selectRows([this.selectedPartNumber.gcustomerPartsPk], false);
     }
 
     findPart() {
@@ -636,6 +678,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     partNumberFindFormGridClickOK(rows) {
+        $log.info("partNumberFindFormGridClickOK: ", rows);
         this.curPart = rows[0];
         this.setCurrentPartNumber();
     }
@@ -670,11 +713,11 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.dataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

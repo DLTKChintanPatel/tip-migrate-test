@@ -95,4 +95,14 @@ public class StgWoCustomerDAO extends BaseDAO{
         stgWoCustomer.setHostMrpType(stgWoCustomer.validate("HOST_MRP_TYPE", stgWoCustomer.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
         stgWoCustomer.setHostOrganization(stgWoCustomer.validate("HOST_ORGANIZATION", stgWoCustomer.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
     }
+
+    public List<StgWoCustomer> getWoCustomer(String businessUnit, String workOrder){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        String transType[] = {"A", "U", "D"};
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+        return queryList(StgWoCustomer.class, conditions, session);
+    }
 }

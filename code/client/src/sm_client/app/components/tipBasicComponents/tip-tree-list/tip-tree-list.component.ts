@@ -98,7 +98,7 @@ export class TipTreeListComponent implements OnInit {
         "enabled": false
       },
       "scrolling": {
-        "mode": "virtual",
+        "mode": "standard",
         "showScrollbar":   "always",
         "useNative":       false,
         "scrollByContent": true,

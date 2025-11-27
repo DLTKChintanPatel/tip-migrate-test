@@ -2,9 +2,10 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
-import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
-export type MdManufacturingPlanRoutingDomainEventType = 'SET_SCREEN_VIEW_ONLY' | 
-    'REFRESH_RECORD' | 
+import { MODULE_NAME } from '../../../common/enums-angular';
+import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
+export type MdManufacturingPlanRoutingDomainEventType = 'SET_SCREEN_VIEW_ONLY' |
+    'REFRESH_RECORD' |
     'RECORD_REFRESHED';
 
 @Injectable({
@@ -17,17 +18,18 @@ export class MdManufacturingPlanRoutingDomain extends EventQueueService<MdManufa
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.RO;
     usingChildren: boolean;
+    latestManufacturingPlan: ManufacturingPlanDTO;
     constructor () {
         super();
         this.lockedSn = 0;
         this.usingChildren = false;
     }
-    
+
     setScreenReadOnly(): void {
         this.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
     resetEditFlags(): void {
-        
+
     }
     refreshSelectedRecord(): void {
         this.dispatchEvent('REFRESH_RECORD');

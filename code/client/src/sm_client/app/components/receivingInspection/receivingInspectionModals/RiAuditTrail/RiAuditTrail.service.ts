@@ -592,5 +592,77 @@ export class RiAuditTrailService {
         }
         return columns;
     }
+
+    getRiCriteriaAuditTrailListGridColumns(lang: Map<string, string> ) {
+        let columns: Array<TipGridColumn> = [
+        {
+            "alignment": 'center',
+            "dataField": 'passQty',
+            "caption":   lang['PASS_QTY']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'failQty',
+            "caption":   lang['FAIL_QTY']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationStatus',
+            "caption":   lang['OPERATION_STATUS']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'defectCode',
+            "caption":   lang['DEFECT_CODE']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'isTextRevised',
+            "caption":   lang['IS_TEXT_REVISED']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'resultMtsn',
+            "caption":   lang['RESULT_MTSN']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revision',
+            "caption":   lang['REVISION']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'loginId',
+            "caption":   lang['LOGIN_ID']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revisionDate',
+            "dataType":  'datetime',
+            "caption":   lang['REVISION_DATE']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'originatingBusinessUnit',
+            "caption":   lang['ORIGINATING_BUSINESS_UNIT']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'resultAttachmentGrp',
+            "caption":   lang['RESULT_ATTACHMENT_GRP']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'instAttachmentGrp',
+            "caption":   lang['INST_ATTACHMENT_GRP']
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang['BUSINESS_UNIT']
+        }
+        ];
+        return columns;
+    }
 }
 

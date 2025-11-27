@@ -7,6 +7,8 @@ import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice
 import { ReprocessForAutomationReqDTO } from "src/sm_client/app/common/dataservice/dto/reprocessForAutomationReqDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { RiMassReassignRequestDTO } from "src/sm_client/app/common/dataservice/dto/riMassReassignRequestDTO.model";
+import { Observable } from "rxjs";
+import { RIIdentificationRecordDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRecordDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -15,7 +17,7 @@ export class ReceivingInspectionListService {
     constructor(private angularDataService: AngularDataService) {
     }
 
-    getRIIdent(params: RIIdentificationRequestDTO) {
+    getRIIdent(params: RIIdentificationRequestDTO): Observable<RIIdentificationRecordDTO> {
         return this.angularDataService.getRIIdent(params).pipe(map(result => result.body));
     }
 

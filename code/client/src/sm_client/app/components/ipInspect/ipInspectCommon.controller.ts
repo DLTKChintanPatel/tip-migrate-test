@@ -54,6 +54,7 @@ import { ProductGroupFindFormEvent } from "src/sm_client/app/components/common/f
 import { ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { prepareSingularMessage } from "../../utils/tipUtils";
 import { populateCustomerName } from "../../utils/customerUtils";
+import { IPInspectionResponseDTO } from "../../common/dataservice/dto/iPInspectionResponseDTO.model";
 
 export class IpInspectCommonController extends BaseComponentController {
 
@@ -129,6 +130,8 @@ export class IpInspectCommonController extends BaseComponentController {
     preventIpTypeValiadtion: boolean;
     showLimitedRecord: boolean;
     recordLockIsProcessing: boolean = false;
+    isFirstLoadPartNumber: boolean = false;
+    loadedPartNumber: string;
     ipCreationResolveFunc: () => void;
 
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
@@ -604,8 +607,10 @@ export class IpInspectCommonController extends BaseComponentController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
@@ -646,6 +651,14 @@ export class IpInspectCommonController extends BaseComponentController {
                             default:
                                 break;
                         }
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
+                        }
                     }
                 }
             }
@@ -664,6 +677,7 @@ export class IpInspectCommonController extends BaseComponentController {
             } else if (data.itemMaster) {
                 this.populatePartNumberRelatedFields(data.itemMaster, data.flowableCustomElements, populateOnlyCustomFields);
             }
+            this.loadedPartNumber = this.domain.inspectDetails.ipRec.partNumber;
         });
     }
 
@@ -674,9 +688,10 @@ export class IpInspectCommonController extends BaseComponentController {
             this.domain.inspectDetails.ipRec.partRevision = this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : itemMasterRec.partRevision;
             this.domain.inspectDetails.ipRec.partCriticalityCode = itemMasterRec.partCriticalityCode;
         }
-        if (flowableCustomElements && flowableCustomElements.length > 0) {
+        if (flowableCustomElements && flowableCustomElements.length > 0 && !this.isFirstLoadPartNumber && this.domain.inspectDetails.ipRec.partNumber != this.loadedPartNumber) {
             this.flowItemMasterCustomDataToIpRec(flowableCustomElements);
         }
+        this.isFirstLoadPartNumber = false;
     }
 
     flowItemMasterCustomDataToIpRec(flowableCustomElementsData) {
@@ -961,6 +976,7 @@ export class IpInspectCommonController extends BaseComponentController {
             let params: IPInspectDetailRequestDTO = {
                 "lockRecord": this.canEditIP(),
                 "businessUnit": this.userData.businessUnit,
+                "restrictAttachmentLoading": true
             };
             if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk) {
                 params.ipRecordPk = this.domain.ipSelectRow.ipRecordPk;
@@ -976,6 +992,10 @@ export class IpInspectCommonController extends BaseComponentController {
                         });
                 } else {
                     this.domain.inspectDetails = data;
+
+                    // Load attachments asynchronously in background (non-blocking)
+                    this.loadAttachmentsInBackground();
+
                     if (params.ipRecordPk == null) {
                         this.domain.ipSelectRow = lodash.cloneDeep(this.domain.inspectDetails.ipRec);
                     }
@@ -1020,6 +1040,38 @@ export class IpInspectCommonController extends BaseComponentController {
 
     getIPInspectDTO (params: IPInspectDetailRequestDTO) {
         return firstValueFrom(this.ipInspectService.getIpInspectionDetails( params )).then( data => data );
+    }
+
+    loadAttachmentsInBackground() {
+        // Load attachments in background
+        if (this.domain.inspectDetails.specificCriteriaDTOList &&
+            this.domain.inspectDetails.specificCriteriaDTOList.length > 0) {
+
+            this.loadAttachmentsAsync(this.domain.inspectDetails).then(response => {
+                if (response && response.specificCriteriaDTOList) {
+                    // Build a map of attachments by composite key
+                    const attachmentMap = new Map();
+                    response.specificCriteriaDTOList.forEach(c => {
+                        const key = `${c.pk}_${c.critSN}_${c.critType}`;
+                        attachmentMap.set(key, c.attachment);
+                    });
+
+                    // Update attachments in inspectDetails by looping through original list
+                    this.domain.inspectDetails.specificCriteriaDTOList.forEach(c => {
+                        const key = `${c.pk}_${c.critSN}_${c.critType}`;
+                        if (attachmentMap.has(key)) {
+                            c.attachment = attachmentMap.get(key);
+                        }
+                    });
+                }
+            }).catch(error => {
+                console.error('Error loading attachments:', error);
+            });
+        }
+    }
+
+    loadAttachmentsAsync (inspectDetails: IPInspectionResponseDTO) {
+        return firstValueFrom(this.ipInspectService.loadIpAttachments( inspectDetails )).then( data => data );
     }
 
     cleanup ( eventType?, transitionInfo? ) {
@@ -2680,10 +2732,12 @@ export class IpInspectCommonController extends BaseComponentController {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
+                        this.customDataDivArray = [];
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.adminDrawerView.push(data.elements[i]);
+                            this.customDataDivArray.push(data.elements[i].elementId);
                         }
                     }
                 }
@@ -2912,8 +2966,9 @@ export class IpInspectCommonController extends BaseComponentController {
     async getPartNumberData() {
         if (this.newRec.partNumber && this.domain.locus != "SFE" && this.partNumberModified) {
             let params = {
-                "partNumber":   this.newRec.partNumber,
-                "businessUnit": this.userData.businessUnit
+                "partNumber":                  this.newRec.partNumber,
+                "businessUnit":                this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
            let data = await firstValueFrom(this.ipInspectService.getItemMaster(params));
             if ( data.message ) {
@@ -2924,6 +2979,10 @@ export class IpInspectCommonController extends BaseComponentController {
                 this.domain.part = data.itemMaster;
                 if (this.newRec) {
                     this.setItemMasterRelatedFieldsInCreateIpModal(this.domain.part);
+                    // Flow over custom element data from item master using existing method
+                    if (data.flowableCustomElements && data.flowableCustomElements.length > 0) {
+                        this.flowItemMasterCustomDataToIpRec(data.flowableCustomElements);
+                    }
                     //Needs to be checked on part number changed and op changed.
                     await this.faiCheckAdjust();
                 }
@@ -3294,7 +3353,10 @@ export class IpInspectCommonController extends BaseComponentController {
         if (rowData && rowData.length > 0) {
             if (rowData[0].appliesToIp == 'T') {
                 this.newRec.operationCode = rowData[0].operationCode;
+                this.newRec.stepOrder = null;
+                this.newRec.stepOrderSub = null;
                 this.autoFillProcessCodes();
+                this.populateStepSubStep();
             } else {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_IP'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -3514,6 +3576,8 @@ export class IpInspectCommonController extends BaseComponentController {
             this.previousOpCode = this.newRec.operationCode;
         }
         if ( this.newRec.operationCode && this.domain.locus != "SFE" ) {
+            this.newRec.stepOrder = null;
+            this.newRec.stepOrderSub = null;
             let oparm = {
                 "operation":    this.newRec.operationCode,
                 "businessUnit": this.userData.businessUnit
@@ -4292,4 +4356,33 @@ export class IpInspectCommonController extends BaseComponentController {
     getPartRevForIp(): string {
         return lodash.get(this.newRec, "partRevision", null);
     } 
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("IP hasUnsavedChanges called - flagChange:", this.domain.getFlagChange());
+
+        // Check if flagChange is set (indicates unsaved changes)
+        if (this.domain.getFlagChange()) {
+            $log.info("IP has unsaved changes - flagChange is true");
+            return true;
+        }
+
+        // Check if inspection details have been modified
+        if (this.domain.inspectDetails && this.domain.origDetails) {
+            const hasDataChanges = !lodash.isEqual(this.domain.inspectDetails, this.domain.origDetails);
+            $log.info("IP data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("IP form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking IP records on confirmed exit");
+        if (this.domain.inspectDetails?.ipRec?.ipsn && this.domain.lockedSn !== 0) {
+            this.unlockIP(true);
+        }
+    }
 }

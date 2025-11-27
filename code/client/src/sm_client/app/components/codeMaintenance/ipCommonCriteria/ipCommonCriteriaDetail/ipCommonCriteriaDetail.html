@@ -252,7 +252,7 @@
                     <div class="col-sm-6">
                         <label attr.title="{{vari[0].ATTRIBUTE }}" class="fixed-length">
                             <input id='ipCommonCriteriaDetail13' type="radio" name="specification" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
-                            [(ngModel)]="critRecord.measurementType" (ngModelChange)="enableDisableMeasurmentReq()" value="A" (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:22')" >
+                            [(ngModel)]="critRecord.measurementType" (ngModelChange)="measurementTypeChanged()" value="A" (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:22')" >
                             {{vari[0].ATTRIBUTE}}
                         </label>              
                     </div>
@@ -270,7 +270,7 @@
                     <div class="col-sm-6" >
                         <label attr.title="{{vari[0].VARIABLE }}" class="fixed-length">
                             <input id='ipCommonCriteriaDetail15' type="radio" name="specification" [disabled]="isScreenReadOnly || isToleranceTypeCustom"
-                            [(ngModel)]="critRecord.measurementType" (ngModelChange)="enableDisableMeasurmentReq()" value="V" (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:24')" >
+                            [(ngModel)]="critRecord.measurementType" (ngModelChange)="measurementTypeChanged()" value="V" (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:24')" >
                             {{vari[0].VARIABLE}}
                         </label>                
                     </div>
@@ -349,14 +349,14 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label attr.title="{{vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
-                            <input id='ipCommonCriteriaDetail23' type="radio" name="preloadDataCaptureGrid" [(ngModel)]="critRecord.preloadQtyType" (ngModelChange)="dataChanged()"  [disabled]="isScreenReadOnly" value="1"
+                            <input id='ipCommonCriteriaDetail23' type="radio" name="preloadDataCaptureGrid" [(ngModel)]="critRecord.preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"  [disabled]="isScreenReadOnly" value="1"
                             (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:33')" >
                             {{vari[0].ONE_ROW_PER_CRITERIA}}
                         </label>  
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12"> 
                         <label attr.title="{{vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
-                            <input id='ipCommonCriteriaDetail24' type="radio" name="preloadDataCaptureGrid" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.preloadQtyType" (ngModelChange)="dataChanged()" value="M"
+                            <input id='ipCommonCriteriaDetail24' type="radio" name="preloadDataCaptureGrid" [disabled]="isScreenReadOnly" [(ngModel)]="critRecord.preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()" value="M"
                             (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:34')" >
                             {{vari[0].MINIMUM_SMAPLE_QUANTITY}}
                         </label>                     
@@ -365,7 +365,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label attr.title="{{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
-                            <input id='ipCommonCriteriaDetail25' type="radio" name="preloadDataCaptureGrid"[disabled]="isScreenReadOnly" [(ngModel)]="critRecord.preloadQtyType"  (ngModelChange)="dataChanged()" value="S"
+                            <input id='ipCommonCriteriaDetail25' type="radio" name="preloadDataCaptureGrid"[disabled]="isScreenReadOnly" [(ngModel)]="critRecord.preloadQtyType"  (ngModelChange)="preloadQtyTypeChanged()" value="S"
                             (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:35')" >
                             {{vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE}}
                         </label> 

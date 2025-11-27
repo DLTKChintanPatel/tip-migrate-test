@@ -1,3 +1,4 @@
+// LINT_TAG 7D2CFFAB7C44DA7F66957C101D21DC5BFCF2474649BD8EAEEAE38175696053C1
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -29,7 +30,9 @@ export class CaTypeCaPopUpService {
             TIP_POPUP_IDS.FIVE_WHY_POPUP,
             TIP_POPUP_IDS.CA_CONCLUSION_POPUP,
             TIP_POPUP_IDS.CA_DISCREPANCY_POPUP_1,
-            TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP];
+            TIP_POPUP_IDS.CA_MARINE_LOCATION_POPUP,
+            TIP_POPUP_IDS.CA_ENVIRONMENTAL_POPUP,
+        ];
     }
 
     getPopupCodeSetupData(params: BaseDTO): Observable<PopupSetupResponseDTO> {

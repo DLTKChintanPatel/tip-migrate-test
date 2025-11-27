@@ -2,20 +2,20 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiSpecificCriteriaCopyWizardData, RiSpecificCriteriaDomain} from './riSpecificCriteria.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RiSpecificCriteriaService } from './riSpecificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import * as lodash from 'lodash';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import lodash from 'lodash';
 import { RiSpecificCriteriaCommonController } from './riSpecificCriteriaCommon.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import $log from 'hlog';
 import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
@@ -151,11 +151,11 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     ngAfterViewInit(): void {
         this.getRiPwAdmin();
         this.getRiSetup();
-        this.specCritWizDataGridHelper = new GridHelper(this.angularDataService, this.specCritWizListGridContainer, 
+        this.specCritWizDataGridHelper = new GridHelper(this.angularDataService, this.specCritWizListGridContainer,
             this.specCritWizListGenericName, this.specCritWizDataGrid.getGridInstance());
-        this.newSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.newSpecCritGridContainer, 
+        this.newSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.newSpecCritGridContainer,
             this.newSpecCritGenericName, this.newSpecCritWizDataGrid.getGridInstance());
-        this.prevSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.prevSpecCritGridContainer, 
+        this.prevSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.prevSpecCritGridContainer,
             this.prevSpecCritGenericName, this.prevSpecCritWizDataGrid.getGridInstance());
         this.specCritWizListGridConfig = this.getSpecCritWizListGridConfig();
         this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
@@ -205,6 +205,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         this.domain.setRecordEdited(true);
         this.changeRecordTo(this.domain.getNewRecord(this.userData));
         this.copyHeaderFromCurrentRecord(copyRecord);
+        this.domain.dispatchEvent("COPY_HEADER");
     }
 
     copyHeaderFromCurrentRecord(prevRecord: RiCriteria) {
@@ -355,7 +356,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         };
         gridConfig.height = window.innerHeight - 205;
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
+            $log.info( 'onSelectionChanged', e );
             this.selectedCritCopyFromList = e.selectedRowsData;
             this.prevSpecCritList = lodash.cloneDeep(e.selectedRowsData);
         };
@@ -366,8 +367,14 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     getNewSpecCritWizListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.newSpecCritGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns(this.vari[0], this.showError);
+        gridConfig.columns = this.riSpecificCriteriaService.getListGridColumns(this.vari[0], this.showError, true);
         gridConfig.height = 400;
+        gridConfig.editing = {
+            mode: 'batch',
+            allowUpdating: true,
+            selectTextOnEditStart: true,
+            startEditAction: 'click'
+        };
         gridConfig.stateStoring = this.newSpecCritWizDataGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.newSpecCritWizDataGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -492,12 +499,38 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         }
     }
 
+    //closes modal after successful criteria creation
+    doneFunction() {
+        // If criteria was already created (via Again button), just close the modal
+        if (this.domain.isCritCreated) {
+            hideModal('#copyWizardModal');
+            return;
+        }
+
+        // Otherwise, create criteria first then close the modal
+        this.createCritFromWizard();
+        setTimeout(() => {
+            if (this.domain.isCritCreated) {
+                hideModal('#copyWizardModal');
+            }
+        }, 100);
+    }
+
     againFunction() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
-            });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.createCritFromWizard();
+                        // After saving, restart the wizard
+                        setTimeout(() => {
+                            this.initializeWizardObjs();
+                        }, 100);
+                    } else {
+                        this.initializeWizardObjs();
+                    }
+                });
         } else {
             this.initializeWizardObjs();
         }
@@ -506,9 +539,12 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     copyCritCancelClick() {
         if (!this.domain.isCritCreated) {
             let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.handleFocus(warningMessage);
-            });
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        hideModal('#copyWizardModal');
+                    }
+                });
         } else {
             hideModal('#copyWizardModal');
         }
@@ -605,7 +641,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             component.showFindForm(false);
         });
     }
-     
+
     manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent) {
         if (rows && rows.length > 0 && rows[0]?.manufacturer) {
             if (this.findFormTarget == 'main') {
@@ -624,7 +660,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             component.showFindForm();
         });
     }
-     
+
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
         if (rows && rows.length > 0 && rows[0]?.supplierNumber) {
             if (this.findFormTarget == 'main') {
@@ -643,7 +679,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             component.showFindForm();
         });
     }
-     
+
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
         if (this.findFormTarget == 'main') {
             this.domain.record.partNumber = rows[0].partNumber;
@@ -693,4 +729,25 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     openTab(event: ValueChangedEvent, id: string, specificTab?: string) {
         openTabFunction(event, id, specificTab);
     }
-}// Missing CommonModule export
+
+    createCritFromWizard() {
+        // Capture edited values from the grid before saving
+        this.captureEditedGridData();
+        // Call the parent method to save
+        super.createCritFromWizard();
+    }
+
+    captureEditedGridData() {
+        if (this.newSpecCritWizDataGrid && this.newSpecCritWizDataGrid.getGridInstance()) {
+            const gridInstance = this.newSpecCritWizDataGrid.getGridInstance();
+            // Save any pending edits in the grid
+            gridInstance.saveEditData();
+            // Get the current data source which includes all edits
+            const editedData = gridInstance.getDataSource().items();
+            if (editedData && editedData.length > 0) {
+                // Update the domain with edited data
+                this.domain.newSpecCritList = editedData;
+            }
+        }
+    }
+}

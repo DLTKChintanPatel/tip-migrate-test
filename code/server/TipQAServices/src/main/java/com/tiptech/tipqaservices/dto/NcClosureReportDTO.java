@@ -10,17 +10,20 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
 import com.tiptech.tipqadatamodel.domain.NcDisPopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop10;
 import com.tiptech.tipqadatamodel.domain.NcPdPopup;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 import com.tiptech.tipqadatamodel.domain.NcMarineLocationPopup;
 import com.tiptech.tipqadatamodel.domain.NcWorkCenterPopup;
 import com.tiptech.tipqadatamodel.dto.DataSegmentForReportDTO;
+import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsPopup1ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConclusionPopupReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcConProdPopupPrintReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcCustInterfacePopup2ReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcGenPop1PrintReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcGenericPop4DTO;
 import com.tiptech.tipqadatamodel.dto.NcGenericPop5ReportDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
@@ -37,7 +40,7 @@ public class NcClosureReportDTO {
     private Date dateRev;
     private long revision;
     private BigDecimal quantity;
-    private String closCom;
+    private List<MemoTextForReportDTO> closureCommentContent;
     private String attachment;
     private String traceableItemsAlloc;
     private String revisedBy;
@@ -57,6 +60,7 @@ public class NcClosureReportDTO {
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
     private List<NcWorkCenterPopup> ncWorkCenterPopupList;
     private List<NcDisPopup> ncDisPopupDataList;
+    private List<NcGenericPop4DTO> ncGenericPop4List;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -106,12 +110,12 @@ public class NcClosureReportDTO {
         this.quantity = quantity;
     }
 
-    public String getClosCom() {
-        return closCom;
+    public List<MemoTextForReportDTO> getClosureCommentContent() {
+        return closureCommentContent;
     }
 
-    public void setClosCom(String closCom) {
-        this.closCom = closCom;
+    public void setClosureCommentContent(List<MemoTextForReportDTO> closureCommentContent) {
+        this.closureCommentContent = closureCommentContent;
     }
 
     public String getAttachment() {
@@ -254,5 +258,13 @@ public class NcClosureReportDTO {
 
     public void setNcDisPopupDataList(List<NcDisPopup> ncDisPopupDataList) {
         this.ncDisPopupDataList = ncDisPopupDataList;
+    }
+
+    public List<NcGenericPop4DTO> getNcGenericPop4List() {
+        return ncGenericPop4List;
+    }
+
+    public void setNcGenericPop4List(List<NcGenericPop4DTO> ncGenericPop4List) {
+        this.ncGenericPop4List = ncGenericPop4List;
     }
 }

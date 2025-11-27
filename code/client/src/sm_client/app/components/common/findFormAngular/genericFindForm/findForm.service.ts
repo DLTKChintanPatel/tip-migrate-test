@@ -1,27 +1,42 @@
 import { Injectable } from '@angular/core';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { FindFormGridInfo } from './findForm.types';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FindFormService {
-  private gridInstance: GridComponent;
-  private gridInfo: FindFormGridInfo<any>;
+  private gridInstanceList: GridComponent[] = [];
+  private rowSelectionKeys: string[] = [];
 
   setGridInstance(grid: GridComponent): void {
-    this.gridInstance = grid;
+    this.gridInstanceList.push(grid);
   }
 
   getGridInstance(): GridComponent {
-    return this.gridInstance;
+    if(this.gridInstanceList.length > 0) {
+      return this.gridInstanceList[this.gridInstanceList.length - 1];
+    }
   }
 
-  setGridInfo(gridInfo: FindFormGridInfo<any>): void {
-    this.gridInfo = gridInfo;
+  setSelectionKey(rowSelectionKey: string): void {
+    this.rowSelectionKeys.push(rowSelectionKey);
   }
 
-  getGridInfo(): FindFormGridInfo<any> {
-    return this.gridInfo;
+  getSelectionKey(): string {
+    if(this.rowSelectionKeys.length > 0) {
+      return this.rowSelectionKeys[this.rowSelectionKeys.length - 1];
+    }
+  }
+
+  removeGridInstance(): void {
+    if(this.gridInstanceList.length > 0) {
+      this.gridInstanceList.pop();
+    }
+  }
+
+  removeSelectionKey(): void {
+    if(this.rowSelectionKeys.length > 0) {
+      this.rowSelectionKeys.pop();
+    }
   }
 }

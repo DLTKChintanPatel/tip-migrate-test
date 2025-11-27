@@ -4,10 +4,12 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.tiptech.tipqadatamodel.dto.CteQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -20,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
@@ -75,11 +78,14 @@ public class PaginationUtilDAO extends BaseDAO {
                 "            ELSE 1\n" +
                 "        END AS HAS_COUNTRY_CODE\n" +
                 "    FROM G_ITEM_MASTER " + lockString + "\n" +
-                "    WHERE PART_NUMBER IN (SELECT " + pnColumnName + " FROM " + tableName + " " + lockString + " ");
-        if (useOrigBu) {
-            sql.append("        WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
-        } else {
-            sql.append("        WHERE BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+                " WHERE 1=1\n");
+        if (!isNullorEmpty(tableName) && !isNullorEmpty(pnColumnName)) {
+            sql.append("    AND PART_NUMBER IN (SELECT " + pnColumnName + " FROM " + tableName + " " + lockString + " ");
+            if (useOrigBu) {
+                sql.append("        WHERE ORIG_BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+            } else {
+                sql.append("        WHERE BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + "))\n");
+            }
         }
         sql.append("    AND BUSINESS_UNIT IN (SELECT BUSINESS_UNIT FROM " + businessUnitsCte + " " + lockString + ")\n");
         sql.append(")");
@@ -147,8 +153,12 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
+    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, Map<String, Object> filterParameters) {
+        return parseFilterOptionsToSqlString( filterOptions,  columnMapping,  false, filterParameters);
+    }
 
-    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
+    public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping, boolean shouldSkipDateConversion,
+                                                Map<String, Object> filterParameters) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
             StringBuilder dbColumnInfo = new StringBuilder();
@@ -168,8 +178,8 @@ public class PaginationUtilDAO extends BaseDAO {
 
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
-            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
-            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
+            boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion")) || shouldSkipDateConversion;
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion, filterParameters);
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
                         .append(" LOWER(").append(filterValue).append(") ");
@@ -188,6 +198,7 @@ public class PaginationUtilDAO extends BaseDAO {
         }
         StringBuilder filterString = new StringBuilder();
         filterOptions = removeNullFromFilterOption(filterOptions);
+        shouldSkipDateConversion = shouldSkipDateConversionForDatetimeFilter(filterOptions);
         for (int i = 0; i < filterOptions.size(); i++) {
             JsonNode element = filterOptions.get(i);
 
@@ -196,11 +207,39 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterString.append(" ").append(element.asText().toUpperCase()).append(" ");
             } else if (element.isArray()) {
                 // Recursively handle nested arrays
-                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping)).append(")");
+                filterString.append("(").append(parseFilterOptionsToSqlString(element, columnMapping, shouldSkipDateConversion, filterParameters)).append(")");
+                shouldSkipDateConversion = false;
             }
         }
 
         return filterString.toString();
+    }
+
+    /**
+        Skip date conversion for datetime column filter when users filter dates with a timestamp of "00:00:00".
+        When users apply a date filter with the timestamp "00:00:00", the grid prepares the filter string
+        like this: [[\"columnName\",\">=\",\"01/01/1970 00:00:00\"],\"and\",[\"columnName\",\"<\",\"01/01/1970 00:01:00\"]]
+    */
+
+    private boolean shouldSkipDateConversionForDatetimeFilter(JsonNode filterOptions) {
+        if (filterOptions.isArray()
+                && filterOptions.size() == 3
+                && filterOptions.get(1).isTextual()
+                && "and".equals(filterOptions.get(1).asText())
+                && filterOptions.get(0).isArray()
+                && filterOptions.get(0).size() == 3
+                && DateUtils.isValidDate(filterOptions.get(0).get(2).asText())
+                && filterOptions.get(2).isArray()
+                && filterOptions.get(2).size() == 3
+                && DateUtils.isValidDate(filterOptions.get(2).get(2).asText())
+        ) {
+            Date date1 = dateUtils.parseToUserTimeZone(filterOptions.get(0).get(2).asText());
+            Date date2 = dateUtils.parseToUserTimeZone(filterOptions.get(2).get(2).asText());
+            if (!isNull(date1) && !isNull(date2)) {
+                return DateUtils.removeTime(date1).compareTo(date1) == 0 && DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date2), date2) == 1;
+            }
+        }
+        return false;
     }
     /**
      * Removes null nodes from the given filter option. E.g.: [null, 'or', ['amsn', '=', 105]] -> [['amsn', '=', 105]]
@@ -258,32 +297,141 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
-    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion) {
+    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion,
+                                  Map<String, Object> filterParameters) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
             if ("contains".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "%'";
+                String paramName = "filterParam" + filterParameters.size();
+                filterParameters.put(paramName, "%" + filterValueNode.asText() + "%");
+                filterValue = ":" + paramName;
             } else {
                 filterValue = filterValueNode.asText();
             }
-        } else if (dateUtils.isValidDate(filterValueNode.asText())) {
-            // Handle date values
+        } else if (filterValueNode.isBoolean()) {
+            filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
+        } else if (DateUtils.isValidDate(filterValueNode.asText())) {
+            // Handle date values - dates are already validated so no escaping needed
+            /*
+                Skip date conversion for datetime column filter when users filter dates with a timestamp of "00:00:00".
+                When users apply a date filter with the timestamp "00:00:00", the grid prepares the filter string
+                like this: "00:00:00" >= column and column < "00:01:00"
+            */
+            Date date = dateUtils.parseToUserTimeZone(filterValueNode.asText());
+            boolean isTimeDifferenceOneMinute = DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date), date) == 1;  // Identified the pattern "00:01:00"
+            if ("<".equals(operator) && isTimeDifferenceOneMinute) {
+               skipDateConversion = true;
+            }
             String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
+            // Handle user input
+            String paramName = "filterParam" + filterParameters.size();
+            String userInput = filterValueNode.asText();
             if ("contains".equals(operator) || "notcontains".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "%'";
+                filterParameters.put(paramName, "%" + userInput + "%");
             } else if ("startswith".equals(operator)) {
-                filterValue = "'" + filterValueNode.asText() + "%'";
+                filterParameters.put(paramName, userInput + "%");
             } else if ("endswith".equals(operator)) {
-                filterValue = "'%" + filterValueNode.asText() + "'";
-            } else {
-                filterValue = "'" + filterValueNode.asText() + "'";
+                filterParameters.put(paramName, "%" + userInput);
+            } else if (!"null".equalsIgnoreCase(userInput)) {
+                filterParameters.put(paramName, userInput);
             }
+            filterValue = "null".equalsIgnoreCase(userInput) ? "'" + userInput + "'" : ":" + paramName;
         }
         return filterValue;
+    }
+
+    /**
+     * Handle GT Process special fields returning ParameterizedFilter.
+     * Returns both the SQL filter string and parameter bindings for special fields like
+     * inspStatus and procedureCodeToDisplay.
+     *
+     * @param filterOption JSON filter string from DevExtreme
+     * @return ParameterizedFilter containing filter string and parameter bindings, or null if not a special field
+     */
+    public ParameterizedFilter handleGtProcessSpecialFields(String filterOption) {
+        try {
+            JsonNode rootNode = objectMapper.readTree(filterOption);
+
+            if (rootNode.isArray() && rootNode.size() == 3) {
+                String fieldName = rootNode.get(0).asText();
+                if ("inspStatus".equals(fieldName)) {
+                    String filterString = generateInspStatusFilter(rootNode);
+                    return new ParameterizedFilter(filterString, new HashMap<>());
+                } else if ("procedureCodeToDisplay".equals(fieldName)) {
+                    Map<String, Object> filterParameters = new HashMap<>();
+                    String filterString = generateProcedureCodeFilter(rootNode, filterParameters);
+                    return new ParameterizedFilter(filterString, filterParameters);
+                }
+            }
+            return null;
+
+        } catch (Exception e) {
+            logger.error("Error handling GT Process special fields: " + e.getMessage(), e);
+            return null;
+        }
+    }
+
+    /**
+     * Generate SQL filter for inspStatus field based on business logic
+     */
+    private String generateInspStatusFilter(JsonNode filterNode) {
+        if (filterNode.isArray() && filterNode.size() >= 3) {
+            String fieldName = filterNode.get(0).asText();
+            String operator = filterNode.get(1).asText();
+            String value = filterNode.get(2).asText().toUpperCase().trim();
+
+            if ("inspStatus".equals(fieldName)) {
+                logger.info("Processing inspStatus filter with value: " + value);
+                
+                switch (value) {
+                    case "W": // Waiting - No calibration record exists
+                        return "(GT_CAL_RECORD.GTSN = 0 OR GT_CAL_RECORD.GTSN IS NULL)";
+                        
+                    case "S": // Started - Calibration started but not completed
+                        return "(GT_CAL_RECORD.GTSN > 0 AND (GT_CAL_RECORD.CAL_COMPLETE IS NULL OR GT_CAL_RECORD.CAL_COMPLETE != 'Y'))";
+                        
+                    case "C": // Completed - Calibration completed
+                        return "(GT_CAL_RECORD.GTSN > 0 AND GT_CAL_RECORD.CAL_COMPLETE = 'Y')";
+                        
+                    default:
+                        logger.warn("Invalid inspStatus filter value: " + value);
+                        return "1=0"; // Return no results for invalid values
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Generate SQL filter for procedureCodeToDisplay field
+     * Business Logic: Maps to either crCommRefNum (PM) or commRefNum (Calibration) based on context
+     */
+    private String generateProcedureCodeFilter(JsonNode filterNode, Map<String, Object> filterParameters) {
+        if (filterNode.isArray() && filterNode.size() >= 3) {
+            String fieldName = filterNode.get(0).asText();
+            String operator = filterNode.get(1).asText();
+            String value = filterNode.get(2).asText();
+
+            if ("procedureCodeToDisplay".equals(fieldName)) {
+                logger.info("Processing procedureCodeToDisplay filter with value: " + value);
+
+                // Register two bound parameters (one for each column we're searching)
+                String paramName1 = registerBoundFilterParameter(value, operator, filterParameters);
+                String paramName2 = registerBoundFilterParameter(value, operator, filterParameters);
+
+                // Generate parameterized filter conditions for both columns
+                String pmCommRefFilter = buildParameterizedColumnFilter("GT_PREVENT_MAINTENANCE.COMM_REF_NUM", operator, paramName1);
+                String calCommRefFilter = buildParameterizedColumnFilter("GT_MASTER.COMM_REF_NUM", operator, paramName2);
+
+                // Return OR condition to search both fields
+                return "(" + pmCommRefFilter + " OR " + calCommRefFilter + ")";
+            }
+        }
+        return null;
     }
 
     private Pair<String, List<String>> getTableAndColumnsNameForFiltering(final Map<String, String> mappedColumn) {
@@ -331,17 +479,6 @@ public class PaginationUtilDAO extends BaseDAO {
         return result;
     }
 
-    public String getFilterString(String filterOption, Map<String, Map<String,String>> columnMapping) {
-        String filterString = "";
-        try {
-            JsonNode rootNode = objectMapper.readTree(filterOption);
-            filterString = parseFilterOptionsToSqlString(rootNode, columnMapping);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return filterString;
-    }
-
     public String getSortQueryString(Map<String, String> columnInfo, String sortOrder, String mainResultAlias,
                                      boolean firstOrder) {
         Pair<List<String>, List<String>> aliasAndColumnNames = getAliasAndColumnNames(columnInfo);
@@ -353,7 +490,23 @@ public class PaginationUtilDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(firstOrder ? "ORDER BY " : ", ");
         if (sortingColumn.size() == 1) {
-            sql.append(mainResultAlias + "." + sortingColumn.get(0) + " " + sortOrder + "\n");
+            String columnExpression = mainResultAlias + "." + sortingColumn.get(0);
+            // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+            if (columnInfo != null && "string".equals(columnInfo.get("dataType"))) {
+                // Handle NULL values properly in case-insensitive sorting
+                columnExpression = "UPPER(COALESCE(" + columnExpression + ", ''))";
+            }
+            sql.append(columnExpression + " " + sortOrder);
+            
+            // Add Oracle-specific NULL handling to match SQL Server behavior
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                if ("ASC".equalsIgnoreCase(sortOrder)) {
+                    sql.append(" NULLS FIRST");  // Blanks first in ascending
+                } else {
+                    sql.append(" NULLS LAST");   // Blanks last in descending  
+                }
+            }
+            sql.append("\n");
         } else {
             List<String> sortColStrList = new ArrayList<>();
             for (int idx = 0; idx < sortingColumn.size(); idx++) {
@@ -368,8 +521,25 @@ public class PaginationUtilDAO extends BaseDAO {
                 }
             }
 
-            sql.append(getNestedConcatString(sortColStrList));
+            StringBuilder concatExpression = getNestedConcatString(sortColStrList);
+            // Bug 2441819: Apply case-insensitive sorting for concatenated firstname/lastname columns
+            boolean hasNameColumns = sortingColumn.stream().anyMatch(colName -> 
+                "FIRSTNAME".equalsIgnoreCase(colName) || "LASTNAME".equalsIgnoreCase(colName));
+            if (hasNameColumns) {
+                sql.append("UPPER(").append(concatExpression).append(")");
+            } else {
+                sql.append(concatExpression);
+            }
             sql.append(" " + sortOrder);
+            
+            // Add Oracle-specific NULL handling to match SQL Server behavior  
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                if ("ASC".equalsIgnoreCase(sortOrder)) {
+                    sql.append(" NULLS FIRST");  // Blanks first in ascending
+                } else {
+                    sql.append(" NULLS LAST");   // Blanks last in descending  
+                }
+            }
         }
         return sql.toString();
     }
@@ -467,8 +637,11 @@ public class PaginationUtilDAO extends BaseDAO {
 
         Map<String, String> loadOptions = params.getLoadOptions();
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions != null && loadOptions.containsKey("filter")) {
-            filterString = getFilterString(loadOptions.get("filter"), params.getColumnMapping());
+            ParameterizedFilter filterCriteria = getFilterStringWithParameters(loadOptions.get("filter"), params.getColumnMapping());
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
             if (params.getFilterClauseModifier() != null) {
                 filterString = params.getFilterClauseModifier().apply(filterString);
             }
@@ -493,7 +666,7 @@ public class PaginationUtilDAO extends BaseDAO {
         sql.append("WITH \n");
         sql.append(params.getBaseCte().getQueryString()).append(" \n");
 
-        if (qOptions != null && qOptions.getCriteria() != null) {
+        if (qOptions != null && qOptions.getCriteria() != null && !params.isSkipQoptionsCriteria()) {
             for (String crit : qOptions.getCriteria()) {
                 sql.append(crit);
                 sql.append("\n");
@@ -551,6 +724,9 @@ public class PaginationUtilDAO extends BaseDAO {
             for (var entry : dates.entrySet()) {
                 query.setParameter(entry.getKey(), entry.getValue());
             }
+        }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         if (params.getQueryParametersSetter() != null) {
@@ -683,5 +859,47 @@ public class PaginationUtilDAO extends BaseDAO {
                 ")");
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
+    }
+
+    public ParameterizedFilter getFilterStringWithParameters(String filterOption, Map<String, Map<String,String>> columnMapping) {
+        try {
+            JsonNode rootNode = objectMapper.readTree(filterOption);
+            Map<String, Object> filterParameters = new HashMap<>();
+
+            String filterString = parseFilterOptionsToSqlString(rootNode, columnMapping, filterParameters);
+            return new ParameterizedFilter(filterString, filterParameters);
+        } catch (IOException e) {
+            logger.error("Error parsing filter options", e);
+            return new ParameterizedFilter("", new HashMap<>());
+        }
+    }
+
+    private String registerBoundFilterParameter(String value, String operator, Map<String, Object> filterParameters) {
+        String paramName = "filterParam" + filterParameters.size();
+        String paramValue;
+        switch (operator.toLowerCase()) {
+            case "contains":
+                paramValue = "%" + value + "%";
+                break;
+            case "startswith":
+                paramValue = value + "%";
+                break;
+            case "endswith":
+                paramValue = "%" + value;
+                break;
+            default:
+                paramValue = value;
+                break;
+        }
+        filterParameters.put(paramName, paramValue);
+        return paramName;
+    }
+
+    private String buildParameterizedColumnFilter(String columnName, String operator, String paramName) {
+        if ("=".equals(operator)) {
+            return "LOWER(" + columnName + ") = LOWER(:" + paramName + ")";
+        } else {
+            return "LOWER(" + columnName + ") LIKE LOWER(:" + paramName + ")";
+        }
     }
 }

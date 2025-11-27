@@ -580,7 +580,12 @@ public class LookupService {
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         boolean activeBySiteCode = gBusinessUnit != null && "T".equals(gBusinessUnit.getActivateSupplierBySiteCode());
         String loginId = userInfo.getLoginId();
-        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberListWithPagination(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId);
+
+        // Extract customer number from request only (from CH record)
+        // DO NOT use userInfo.getRestrictCustomer() - only use customer from complaint handling context
+        String customerNumber = request.getCustomerNumber();
+
+        Map<Long, List<GItemMaster>> resultMap = itemDao.findPartNumberListWithPagination(buList, request, request.getSupplierSiteCodeMap(), activeBySiteCode, request.getLoadOptions(),request.getExportingData(), loginId, customerNumber);
         List<GItemMaster> resultList = new ArrayList<>();
         Long totalCount = 0L;
 
@@ -808,9 +813,10 @@ public class LookupService {
             if (loadOptions.containsKey("take")) {
                 take = Integer.parseInt(loadOptions.get("take"));
             }
-            if (loadOptions.containsKey("requireTotalCount")) {
-                requireTotalCount = Boolean.parseBoolean(loadOptions.get("requireTotalCount"));
-            }
+//            if (loadOptions.containsKey("requireTotalCount")) {
+//                requireTotalCount = Boolean.parseBoolean(loadOptions.get("requireTotalCount"));
+//            }
+            requireTotalCount = req.getRequireTotalCount();
         }
         req.setSkipRows((long) skip);
         req.setTakeRows((long) take);
@@ -878,6 +884,32 @@ public class LookupService {
                 .filter(e -> loginIdSet.add(e.getLoginId()))
                 .collect(Collectors.toList());
         response.setLoginIdList(distinctLoginId);
+        return response;
+    }
+
+    public FindFormLoginIdResponseDTO getLoginIdListWithPagination(FindFormLoginIdRequestDTO req) {
+        FindFormLoginIdResponseDTO response = new FindFormLoginIdResponseDTO();
+        List<String> businessUnits = new ArrayList();
+        if(req.isIncludeMBURecord()) {
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        } else {
+            businessUnits.add(req.getBusinessUnit());
+        }
+        GBusinessUnit businessUnitRecord = businessUnitDAO.getGBusinessUnit(req.getBusinessUnit());
+        boolean activeBySiteCode = businessUnitRecord != null && "T".equals(businessUnitRecord.getActivateSupplierBySiteCode());
+        Map<Long, List<FindFormLoginIdDTO>> resultMap = userDAO.getLoginIdListWithPagination(req, businessUnits, activeBySiteCode, req.getLoadOptions(), req.getExportingData());
+        List<FindFormLoginIdDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if(!resultMap.isEmpty()){
+            Map.Entry<Long, List<FindFormLoginIdDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+        Set<String> loginIdSet = new HashSet<>();
+        response.setLoginIdList(resultList);
+        if(req.getRequireTotalCount() != null) {
+            response.setTotalCount(totalCount);
+        }
         return response;
     }
 
@@ -1195,9 +1227,9 @@ public class LookupService {
         List<GModelNumber> modelNumberList = null;
         if(utilService.isSupplierRestricted()) {
             boolean activeBySiteCode = userInfo.isActivateSupplierBySiteCode();
-            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap(), activeBySiteCode);
+            modelNumberList = modelNumberDAO.getModelNumberListSupplierRestricted(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getSupplierSiteCodeMap(), activeBySiteCode, req.getIncludeInactive());
         } else {
-            modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc());
+            modelNumberList = modelNumberDAO.getModelNumberList(businessUnits, req.getModelNumber(), req.getModelDesc(), req.getIncludeInactive());
         }
         response.setModelNumberList(modelNumberList);
         return response;

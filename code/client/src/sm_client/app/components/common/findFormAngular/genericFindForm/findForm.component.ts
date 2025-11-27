@@ -1,10 +1,12 @@
-import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import $log from 'hlog';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
 import { FindFormService } from './findForm.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 
 @Component({
   selector: 'find-form',
@@ -15,8 +17,8 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
         FormsModule
     ]
 })
-export class FindFormComponent implements AfterViewInit {
-	
+export class FindFormComponent implements AfterViewInit, OnDestroy {
+
 	@Input() modalTitle: string;
 	@Input() lang: Map<string, string>;
 	@Input() ignoreDrag: boolean = false;
@@ -26,6 +28,10 @@ export class FindFormComponent implements AfterViewInit {
 	@Input() gridOnlyFindForm: boolean = false;
 	@Input() modalClass: string = "modal";
 	@Input() width: number = 400;
+	@Input() isTipTreeList: boolean = false;
+
+	@Output() onListTabClicked = new EventEmitter();
+
 	@ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
 	@ViewChild('queryTab', { static: false }) queryTabElement: ElementRef;
 	@ViewChild('listTab', { static: false }) listTabElement: ElementRef;
@@ -39,6 +45,19 @@ export class FindFormComponent implements AfterViewInit {
 	findFormService: FindFormService;
 	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
+	needCleanUp: boolean = false;
+	listTabGridHeightDifference: number = 0;
+	additionalTabGridHeightDifference: number = 0;
+	additionalTabGridInstance: GridComponent = null;
+
+	private readonly LIST_GRID_HEIGHT_OFFSET = 100;
+	private readonly ADDITIONAL_GRID_HEIGHT_OFFSET = 100;
+	private readonly SCREEN_BOTTOM_OFFSET = 90;
+	private readonly GRID_TOP_POSITION_OFFSET = 160;
+
+	private get modalContent() {
+		return $(this.findFormElement.nativeElement).find('.modal-content');
+	}
 
 	constructor(findFormService: FindFormService) {
 		this.findFormService = findFormService;
@@ -46,13 +65,29 @@ export class FindFormComponent implements AfterViewInit {
 
 	ngAfterViewInit(): void {
 		if (!this.ignoreResize) {
-			($(this.findFormElement.nativeElement).find('.modal-content') as any).resizable({ "minWidth": this.width, "handles": 'e' });
+			(this.modalContent as any).resizable({
+				"minWidth": this.width,
+				"minHeight": 450,
+				"maxHeight": this.calculateMaxResizableHeight(),
+				"handles": 'e,s,se',
+				"resize": () => {
+					this.updateGridHeightOnResize();
+				}
+			});
 		}
+
 		if (this.width > 400) {
-			($(this.findFormElement.nativeElement).find('.modal-content') as any).width(this.width);
+			(this.modalContent as any).width(this.width);
 		}
 		if (!this.ignoreDrag) {
-			($(this.findFormElement.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
+			(this.modalContent as any).draggable({
+				handle: '.modal-header',
+				"stop": () => {
+					const newMaxHeight = this.calculateMaxResizableHeight();
+					(this.modalContent as any)
+						.resizable('option', 'maxHeight', newMaxHeight);
+				}
+			});
 		}
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -61,13 +96,45 @@ export class FindFormComponent implements AfterViewInit {
         });
 	}
 
-	showFindForm() {
+	ngOnDestroy(): void {
+		const host = this.findFormElement?.nativeElement;
+		if (!host) return;
+		const $findForm: any = $(host);
+		// Remove the specific Bootstrap event
+		$findForm.off('show.bs.modal');
+
+		// Ensure modal is fully torn down (prevents stuck backdrop/body class)
+		try { $findForm.modal('hide'); } catch {}
+		try { $findForm.modal('dispose'); } catch {}
+
+		// Destroy jQuery UI behaviors
+		try {
+			if (this.modalContent.length) {
+				(this.modalContent as any).draggable('destroy');
+				(this.modalContent as any).resizable('destroy');
+			}
+		} catch {}
+	}
+
+	renderFindForm(needCleanUp: boolean = false) {
+		this.needCleanUp = needCleanUp;
 		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
 		else this.navigateToQueryTab();
 		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
+	showFindForm(gridInstance: GridComponent, rowSelectionKey: string, additionalGridInstance?: GridComponent) {
+		this.findFormService.setGridInstance(gridInstance);
+		this.findFormService.setSelectionKey(rowSelectionKey ?? "");
+		this.additionalTabGridInstance = additionalGridInstance;
+		this.renderFindForm(true)
+	}
+
 	hideFindForm() {
+		if (this.needCleanUp) {
+			this.findFormService.removeSelectionKey();
+			this.findFormService.removeGridInstance();
+		}
 		($(this.findFormElement.nativeElement) as any).modal('hide');
 	}
 
@@ -113,11 +180,9 @@ export class FindFormComponent implements AfterViewInit {
 			}
 			this.hideListTab();
 			this.showQueryTab();
-
 			this.preserveSelection = preserveSelection;
-
 		} else {
-			// TODO: Fix hlog usage - $log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
+			$log.info('Find form is in Grid Only mode, cannot navigate to query tab.');
 		}
 	}
 
@@ -129,53 +194,67 @@ export class FindFormComponent implements AfterViewInit {
 			this.hideQueryTab();
 			this.showListTab();
 
-			//select first row if user queries and navigates to list tab and no row is selected
-			this.selectFirstRow = !ignoreSelection;
 			const dataGrid = this.findFormService.getGridInstance();
-			const isSingleSelectionMode = dataGrid.getGridInstance().option('selection.mode') !== 'multiple';
-			const rowSelectionKey = this.findFormService.getGridInfo()?.rowSelectionKey;
-			dataGrid.getGridInstance().option("onContentReady", (e) => {
-				let keys = e.component.getSelectedRowKeys();
-				let gridData = this.findFormService.getGridInfo()?.gridData;
-				const hasGridSingleResult = !isNullOrUndefined(gridData) && gridData.length === 1;
-				if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult)) {
-					GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
-					this.selectFirstRow = false;
-				}
-			});
 
-			dataGrid.getGridInstance().option("onRowClick", (e) => {
-				let dataGrid = this.findFormService.getGridInstance().getGridInstance();
-				if (dataGrid && !e.event.ctrlKey) {
-					if (!isNullOrEmpty(rowSelectionKey)) {
-						dataGrid.selectRows([ e.data[rowSelectionKey] ], false);
-					} else {
-						dataGrid.selectRows([ e.data ], false);
-					}
-				}
-			});
+			// Calculate list tab height difference for resizing
+			const listTabHeight = $(this.listTabElement.nativeElement).height() || 0;
+			const gridHeight = dataGrid.getGridInstance()?.option('height') as number || 0;
+			this.listTabGridHeightDifference = listTabHeight - gridHeight;
+			this.updateGridHeightOnResize();
 
-			if(!this.preserveSelection && !ignoreSelection) {
-				// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
-				// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
-				setTimeout(() => {
-					const dataGrid = this.findFormService.getGridInstance();
-					
-					// Clear selection for new queries
-					dataGrid.getGridInstance().clearSelection();
-					
-					// 2025-06-05: Clear page state for new queries - reset to page 1
-					// This ensures new queries always start on page 1 instead of preserving previous page
-					dataGrid.getGridInstance().option('paging.pageIndex', 0);
-					
-					if (isSingleSelectionMode) {
+			if(this.needCleanUp) {
+				//select first row if user queries and navigates to list tab and no row is selected
+				this.selectFirstRow = !ignoreSelection;
+				const isSingleSelectionMode = !this.isTipTreeList ? dataGrid.getGridInstance().option('selection.mode') !== 'multiple' : true;
+				const rowSelectionKey = this.findFormService.getSelectionKey();
+				dataGrid.getGridInstance().option("onContentReady", (e) => {
+					let keys = e.component.getSelectedRowKeys();
+					let gridData = e.component.getVisibleRows();
+					const hasGridSingleResult = !isNullOrUndefined(gridData) && gridData.length === 1;
+					if (keys.length == 0 && this.selectFirstRow && (isSingleSelectionMode || hasGridSingleResult) && !this.isTipTreeList) {
 						GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+						this.selectFirstRow = false;
+					}
+				});
+
+				dataGrid.getGridInstance().option("onRowClick", (e) => {
+					let grid = dataGrid.getGridInstance();
+					if (grid && !e.event.ctrlKey && !isSingleSelectionMode) {
+						if (!isNullOrEmpty(rowSelectionKey)) {
+							grid.selectRows([ e.data[rowSelectionKey] ], false);
+						} else {
+							grid.selectRows([ e.data ], false);
+						}
+					} else if(this.isTipTreeList) {
+					        e.component.selectRows([e.data], false);
+                                        }
+				});
+
+				if(!this.preserveSelection && !ignoreSelection) {
+					// 2025-06-05: Delay clearing to allow DevExtreme state restoration to complete first
+					// This fixes timing issue where synchronous clearing interferes with asynchronous grid state restoration
+					setTimeout(() => {
+
+					if(!this.isTipTreeList) {
+						// Clear selection for new queries
+						dataGrid.getGridInstance().clearSelection();
+
+						// 2025-06-05: Clear page state for new queries - reset to page 1
+						// This ensures new queries always start on page 1 instead of preserving previous page
+						dataGrid.getGridInstance().option('paging.pageIndex', 0);
+
+						if (isSingleSelectionMode) {
+							GridHelper.scrollToTopAndSelectFirstRecord(dataGrid);
+						}
+                                          } else {
+						this.onListTabClicked.emit();
 					}
 				}, 0); // Allow DevExtreme's async state restoration to run first
 				this.preserveSelection = true;
+				}
+			} else {
+				$log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 			}
-		} else {
-			// TODO: Fix hlog usage - $log.info('Find form is in Grid Only mode, cannot navigate to list tab.');
 		}
 	}
 
@@ -184,8 +263,15 @@ export class FindFormComponent implements AfterViewInit {
 			this.hideQueryTab();
 			this.hideListTab();
 			this.showAdditionalTab();
+
+			// Calculate additional tab height difference for resizing
+			if (this.additionalTabGridInstance) {
+				const additionalTabHeight = $(this.additionalTabElement.nativeElement).height() || 0;
+				const gridHeight = this.additionalTabGridInstance.getGridInstance() ? (this.additionalTabGridInstance.getGridInstance().option('height') as number) : 0;
+				this.additionalTabGridHeightDifference = additionalTabHeight - gridHeight;
+			}
 		} else {
-			// TODO: Fix hlog usage - $log.info('Find form is in Grid Only mode, cannot navigate to additional tab.');
+			$log.info('Find form is in Grid Only mode, cannot navigate to additional tab.');
 		}
 	}
 
@@ -198,4 +284,40 @@ export class FindFormComponent implements AfterViewInit {
 		this.showGridOnly();
 	}
 
-}// Missing CommonModule export
+	private updateGridHeightOnResize(): void {
+		const modalContentHeight = this.modalContent.height();
+		const modalHeaderHeight = this.modalContent.find('.modal-header').outerHeight() || 0;
+
+		// Update list tab grid with its specific height difference
+		const listGridHeight = modalContentHeight - this.LIST_GRID_HEIGHT_OFFSET - modalHeaderHeight - this.listTabGridHeightDifference;
+		const gridInstance = this.findFormService.getGridInstance();
+		if (gridInstance && gridInstance.getGridInstance()) {
+			gridInstance.getGridInstance().option('height', listGridHeight);
+		}
+
+		// Update additional tab grid with its specific height difference
+		if (this.additionalTabGridInstance && this.additionalTabGridInstance.getGridInstance()) {
+			const additionalGridHeight = modalContentHeight - this.ADDITIONAL_GRID_HEIGHT_OFFSET - modalHeaderHeight - this.additionalTabGridHeightDifference;
+			this.additionalTabGridInstance.getGridInstance().option('height', additionalGridHeight);
+		}
+
+		this.updateTabHeightOnResize(this.queryTabElement, modalContentHeight, modalHeaderHeight);
+	}
+
+	private updateTabHeightOnResize(tabElement: ElementRef, modalContentHeight: number, modalHeaderHeight: number): void {
+		if (tabElement && tabElement.nativeElement) {
+			const availableHeight = modalContentHeight - modalHeaderHeight - this.SCREEN_BOTTOM_OFFSET;
+			$(tabElement.nativeElement).css({
+				'max-height': availableHeight + 'px',
+				'overflow-y': 'auto',
+				'padding-left': 20,
+				'padding-right': 20
+			});
+		}
+	}
+
+	private calculateMaxResizableHeight(): number {
+		const modalTop = this.modalContent.offset()?.top || this.GRID_TOP_POSITION_OFFSET;
+		return window.innerHeight - modalTop;
+	}
+}

@@ -61,7 +61,6 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         StepOrderFindFormModule,
         SerialAssignFindFormModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule,
         NcListModule,
         NcIdentificationModule,
         NcDiscrepancyModule,

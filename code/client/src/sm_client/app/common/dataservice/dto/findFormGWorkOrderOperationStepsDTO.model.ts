@@ -9,7 +9,7 @@ export interface FindFormGWorkOrderOperationStepsDTO extends BaseInterface {
     workOrder?: string;
 
     //additional fields
-    routeRev?: number;
+    auditTrailRevision?: number;  // TFS-2506375: Renamed from routeRev
     operationStatus?: string;
     GOperationHistPk?: number;
 }
