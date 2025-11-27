@@ -2,6 +2,10 @@
 package com.tiptech.tipqadatamodel.dto;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.util.List;
+
 public class ChProcessReportFullDTO {
     private long chProcessReportPk;
     private String chRptType;
@@ -50,6 +54,11 @@ public class ChProcessReportFullDTO {
     private boolean pageHeaderTextUpdated;
     private String pageFooterText;
     private boolean pageFooterTextUpdated;
+
+    @JsonIgnore
+    private List<MemoTextForReportDTO> introductionContent;
+    @JsonIgnore
+    private List<MemoTextForReportDTO> closingContent;
 
     public void setChProcessReportPk(long chProcessReportPk) {
         this.chProcessReportPk = chProcessReportPk;
@@ -425,5 +434,21 @@ public class ChProcessReportFullDTO {
 
     public boolean isPageFooterTextUpdated() {
         return pageFooterTextUpdated;
+    }
+
+    public List<MemoTextForReportDTO> getIntroductionContent() {
+        return introductionContent;
+    }
+
+    public void setIntroductionContent(List<MemoTextForReportDTO> introductionContent) {
+        this.introductionContent = introductionContent;
+    }
+
+    public List<MemoTextForReportDTO> getClosingContent() {
+        return closingContent;
+    }
+
+    public void setClosingContent(List<MemoTextForReportDTO> closingContent) {
+        this.closingContent = closingContent;
     }
 }

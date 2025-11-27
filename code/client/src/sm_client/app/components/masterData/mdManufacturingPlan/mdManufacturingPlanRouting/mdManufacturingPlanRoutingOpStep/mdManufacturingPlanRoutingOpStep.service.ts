@@ -1,4 +1,5 @@
-// // 'use strict';
+// // LINT_TAG B9F9B4F94115495FF5E1ABB5C5782AFFB0A7687B5343D8DD4202B1853A44BC95
+// 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
@@ -240,7 +241,16 @@ export class MdManufacturingPlanRoutingOpStepService {
             "caption":      lang["PRIMARY_KEY_PK"],
             "allowEditing": false,
             "dataType":     'number'
-        }];
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'auditTrailRevision',
+            "caption":      lang["AUDIT_TRAIL_REVISION"],
+            "allowEditing": false,
+            "cssClass":     'readonly',
+            "dataType":     'number'
+        },
+        ];
         return columns;
     }
 

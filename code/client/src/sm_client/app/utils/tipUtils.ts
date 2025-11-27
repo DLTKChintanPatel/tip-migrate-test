@@ -3,7 +3,7 @@ import { BasicDropdownElement, TipTriStateCheckbox, TraceableElements } from "..
 import {isNullOrEmpty, isNullOrUndefined} from "./objectUtils";
 import { AdditionalDmWhereUsedData } from "../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { dateToFrmtDate } from "./dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "./dateUtils";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
 export function getVariMessage(vari: any, keyFori18nTranslation: string): string {
@@ -20,7 +20,7 @@ export function getVariMessage(vari: any, keyFori18nTranslation: string): string
     return translatedi18nPropertyValue;
 }
 
-export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean, 
+export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean,
     includeInternalContact: boolean, forceCloseWhenNoData: boolean): SupplierRestrictOptions {
     let supplierParamObj: SupplierRestrictOptions = {};
     if (!supplierRestricted) {
@@ -34,7 +34,7 @@ export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: stri
 }
 
 // FOR SFE
-export function buildfailedOpCode(currRec: any): any {
+export function buildfailedOpCode(currRec) {
     let rec = {
         "stepOrder":         currRec.stepOrder,
         "stepOrderDesc":     currRec.stepOrderDesc,
@@ -55,7 +55,7 @@ export function booleanToTf(value: string|boolean): string {
 }
 
 // Sort objects by letter, such that A-Z come before AA-ZZ
-export function sortByLetter(objects: any[], func: Function): any[] {
+export function sortByLetter (objects: any[], func: Function) {
     let compareLetterLines = (a: any, b: any) => {
         let letterA = letterOfLetterLine(func(a));
         let letterB = letterOfLetterLine(func(b));
@@ -94,7 +94,7 @@ export function sortByLetter(objects: any[], func: Function): any[] {
 }
 
 // Get the letter of a letter/line
-function letterOfLetterLine(letterLine: string): string {
+function letterOfLetterLine (letterLine: string) {
     let letter = '';
     for (let i = 0; i < letterLine.length; i++) {
         if (letterLine[i] >= 'A' && letterLine[i] <= 'Z') {
@@ -105,11 +105,11 @@ function letterOfLetterLine(letterLine: string): string {
 }
 
 // Get the line of a letter/line
-function lineOfLetterLine(letterLine: string): string {
+function lineOfLetterLine (letterLine: string) {
     return letterLine.substring(letterOfLetterLine(letterLine).length, letterLine.length);
 }
 
-export function getListDelimiters(): string {
+export function getListDelimiters() {
     return ",";
 }
 
@@ -142,7 +142,7 @@ export function getAllowTypeList(lang: Map<string, string>): BasicDropdownElemen
     } ];
 }
 
-export function sortSerialNum(snOpList: any[]): any[] {
+export function sortSerialNum(snOpList) {
     snOpList.sort((a, b) => {
         if (a.serialNum < b.serialNum) {
             return -1;
@@ -162,9 +162,9 @@ export function getToFixedOrIntegerValue(value: number, place: number): number {
     }
 }
 
-export function getCircularReplacer(): (key: any, value: any) => any {
+export function getCircularReplacer() {
     const seen = new WeakSet();
-    return (key: any, value: any) => {
+    return (key, value) => {
       if (typeof value === "object" && value !== null) {
         if (seen.has(value)) {
           return;
@@ -181,10 +181,10 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
     setter(dataGrid.state());
 }
 
-export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number, 
+export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number,
     attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
     let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
-    paramTypeCode: paramTypeCode,
+        paramTypeCode: paramTypeCode,
         partAssetNum: partAssetNum,
         critTaskSerial: critTaskSerial?.toString(),
         attachBarName: attachBarName,
@@ -202,16 +202,45 @@ export function isTraceableElement(element: string): boolean {
     return false;
 }
 
-export function convertDateBeforeSavingToDb(params: any, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]): any {
+export function convertDateBeforeSavingToDb(params, elementList: TipQaUiElement[], excludeDateConversionElementId?: TipQaUiElementId[]) {
     elementList.forEach(element => {
-        if ((element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) && !excludeDateConversionElementId?.includes(element.id)) {
-            params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+        if (!excludeDateConversionElementId?.includes(element.id)) {
+            if (element.elementType === "tippopupdatetime") {
+                params[element.bindValue] = dateToFrmtDateDetailedWithoutAmPm(params[element.bindValue]);
+            } else if (element.elementType.startsWith("tipdate") || element.elementType.startsWith("tippopupdate")) {
+                params[element.bindValue] = dateToFrmtDate(params[element.bindValue]);
+            }
         }
     });
     return params;
 }
 
-export function viewMoreViewLessFeature(container: any, options: any, columnName: string, maxLength: number): void {
+export function convertGridDateBeforeSavingToDb(gridData: any[], getGridColumns: (lang: Map<string, string>) => any[]): any[] {
+    if (!gridData || !Array.isArray(gridData) || !getGridColumns) {
+        return gridData;
+    }
+
+    // Get grid columns to identify date and datetime fields
+    const columns = getGridColumns(new Map()); // Pass empty language map since we only need column metadata
+    const dateColumns = columns.filter(col => col.dataType === 'date' || col.dataType === 'datetime');
+
+    if (dateColumns.length === 0) {
+        return gridData;
+    }
+
+    // Convert date fields in each row
+    return gridData.map(row => {
+        const convertedRow = { ...row };
+        dateColumns.forEach(dateColumn => {
+            if (convertedRow[dateColumn.dataField]) {
+                convertedRow[dateColumn.dataField] = dateColumn.dataType === 'datetime' ? dateToFrmtDateDetailedWithoutAmPm(convertedRow[dateColumn.dataField]) : dateToFrmtDate(convertedRow[dateColumn.dataField]);
+            }
+        });
+        return convertedRow;
+    });
+}
+
+export function viewMoreViewLessFeature (container: any, options: any, columnName: string, maxLength: number) {
     // Function to update the content in the grid based on the state
     const updateContent = () => {
         let content = options.data[columnName];

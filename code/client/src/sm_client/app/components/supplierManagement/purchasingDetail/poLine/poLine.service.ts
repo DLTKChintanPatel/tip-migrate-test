@@ -44,11 +44,13 @@ export class PoLineService {
                 "caption":   lang.CLAUSE_ID,
                 "cellTemplate": "clauseIdViewTemplate",
                 "editCellTemplate": "clauseIdEditTemplate",
+                "allowEditing": purchasingDetailService.canEditAndIsActivePO,
             },
             {
                 "alignment": 'center',
                 "dataField": 'clauseDesc',
                 "caption":   lang.DESCRIPTION,
+                "allowEditing": false,
             },
             {
                 "alignment":    'center',

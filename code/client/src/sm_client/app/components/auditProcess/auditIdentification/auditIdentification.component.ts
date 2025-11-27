@@ -400,7 +400,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.activate();  
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
+            this.adminUiDrawer?.handleAdminUIPaneOpenClose("auditIdentificationParentId", false);
         }
         if(!isNullOrUndefined(this.params) && !isNullOrUndefined(this.params.auditApproved) && this.params.auditApproved === 'T') {
             setTimeout(() => {
@@ -1843,7 +1843,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getFieldsForDrawingAsterisks() {
         return [
+            {requiredField: "location", validationField: "locationValidate"},
+            {requiredField: "factoryCode", validationField: "factoryValidate"},
+            {requiredField: "supplier", validationField: "supplierValidate"},
+            {requiredField: "project", validationField: "projectValidate"},
             {requiredField: "programCode", validationField: "programValidate"},
+            {requiredField: "project", validationField: "projectValidate"},
             {requiredField: "fracasIdentifier", validationField: "fracasValidate"},
             {requiredField: "customerNumber", validationField: "customerValidate"},
             {requiredField: "summary", validationField: "forceSummary"},
@@ -1860,6 +1865,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.lookUpUIElementById.get(fieldObj.requiredField).isRequired = true;
                 }
             });
+
+            this.lookUpUIElementById.get("siteCode").isRequired = false;
+            if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById.get("supplier").isRequired) {
+                this.lookUpUIElementById.get("siteCode").isRequired = true;
+            }
+            
 
             this.lookUpUIElementById.get("scheduledDate").isRequired = false;
             if (!this.lookUpUIElementById.get("scheduledDate").isReadOnly) {
@@ -1969,10 +1980,16 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     getValidationFieldWithCorrespondingAmRecordField() {
         return [
+            {requiredField: "location", amRecordBindField: "location"},
+            {requiredField: "supplier", amRecordBindField: "supplier"},
+            {requiredField: "project", amRecordBindField: "project"},
+            {requiredField: "factoryCode", amRecordBindField: "factoryCode"},
             {requiredField: "programCode", amRecordBindField: "programCode"},
+            {requiredField: "project", amRecordBindField: "project"},
             {requiredField: "fracasIdentifier", amRecordBindField: "fracasIdentifier"},
             {requiredField: "customerNumber", amRecordBindField: "customerNumber"},
             {requiredField: "summary", amRecordBindField: "summary"},
+            {requiredField: "siteCode", amRecordBindField: "siteCode"},
             {requiredField: "scheduledDate", amRecordBindField:"scheduledDate"},
             {requiredField: "customerName", amRecordBindField: "customerName"}
         ];
@@ -2689,6 +2706,12 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             return;
         }
 
+        if (this.amTypeData?.projectValidate == 'V' && this.isNullOrEmpty(this.setParams.project)) {
+            this.warningMessage = this.getVariMessage("ENTER_REQUIRED_FIELDS");
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
         if (this.setParams.supplier) {
             this.tipSharedService.angularDataService.addMRUEntry('supplierMRU', this.setParams.supplier);
         }
@@ -2784,6 +2807,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.populateProjectRelatedFields(data.projectList[0]);
                 } else {
                     this.populateProjectRelatedFields({});
+                    if (this.isProjectReq) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_PROJECT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 }
             });
         } else {

@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from "lodash";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { CorrectiveActionService } from "../correctiveAction.service";
@@ -29,11 +30,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
         CommonModule,
         FormsModule,
         GenericHistory
-    ],    
+    ],
 })
 export class CaActionHistoryComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
-	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;
 	caRecord: ExtendedCaRecord;
 	caRecordRec: ExtendedCaRecord;
@@ -137,9 +137,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	}
 
 	loadData(): void {
-		if (this.domain.selectedListRow) {
+		if (this.domain.caData?.caResults) {
 			let params = {
-				"casn": this.domain.selectedListRow.casn,
+				"casn": this.domain.caData.caResults.casn,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caActionHistoryService.getActionHistoryList(params).subscribe(data => {
@@ -171,7 +171,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		};
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
-			// TODO: Fix hlog usage - $log.info('onContentReady', e);
+			$log.info('onContentReady', e);
 			superOnContentReady(e);
 			let self = this;
 			var keys = e.component.getSelectedRowKeys();
@@ -182,7 +182,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 			}
 		};
 		gridConfig.onRowClick = (e) => {
-			// TODO: Fix hlog usage - $log.info('onRowClick', e);
+			$log.info('onRowClick', e);
 			if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.domain.getIsCaUpdating()) {
 				let params = {
 					"mtsn": e.data.agingMtsn,
@@ -192,7 +192,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 			}
 		};
 		gridConfig.onSelectionChanged = (e) => {
-			// TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+			$log.info('onSelectionChanged', e);
 			if (this.domain.getIsCaUpdating()) {
 				let visibleRows = e.component.getVisibleRows();
 				let index = visibleRows.findIndex(row => row.data.caAgingPk == this.selectedActionHistory.caAgingPk);
@@ -202,7 +202,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 			}
 		};
 		gridConfig.onKeyDown = (e) => {
-			// TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
+			$log.info('onEditorPreparing', e);
 			// if (e.dataField) {
 			if (e.event.key == 'ArrowUp' || e.event.key == 'ArrowDown') {
 				let selKey = e.component.getSelectedRowKeys();
@@ -256,9 +256,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	setCanEditActionHistory(): void {
 		this.canEditActionHistory = (this.domain.userHasEditAccess
 			&& this.selectedActionHistory
-			&& this.domain.selectedListRow
 			&& this.latestActionHistoryRecord
-			&& this.domain.selectedListRow.caStatus != 'CLS'
+			&& this.domain.caData?.caResults?.caStatus != 'CLS'
 			&& this.latestActionHistoryRecord.afterResp == this.userData.loginId
 			&& this.latestActionHistoryRecord.caAgingPk == this.selectedActionHistory.caAgingPk);
 	}
@@ -282,7 +281,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	}
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-		// TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+		$log.info("cleanup eventType =" + eventType);
 		switch (eventType) {
 			case "stateChange":
 				if (this.domain.getIsCaUpdating()) {
@@ -290,10 +289,12 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 					break;
 				}
 				super.cleanup();
-				// TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+				$log.info("goingtostate=", transitionInfo.goingToState);
 				// this.saveData();
-				if ((!transitionInfo.goingToState.includes("/app/correctiveaction") || transitionInfo.goingToState.includes("/app/correctiveaction/calist")) && this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
-					super.unlockCa(this.domain.selectedListRow.casn);
+				if ((!transitionInfo.goingToState.includes("/app/correctiveaction")
+					|| transitionInfo.goingToState.includes("/app/correctiveaction/calist"))
+					&& this.domain.caData?.caResults?.casn) {
+					super.unlockCa(this.domain.caData.caResults.casn);
 					this.domain.setCaReturnState(null);
 				}
 				break;
@@ -302,12 +303,12 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				break;
 			case "tip:logout":
 				super.cleanup();
-				if (this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
-					super.unlockCa(this.domain.selectedListRow.casn, true);
+				if (this.domain.caData?.caResults?.casn) {
+					super.unlockCa(this.domain.caData.caResults.casn, true);
 				}
 				break;
 		}
 		return true;
 	}
 
-}// Missing CommonModule export
+}

@@ -194,11 +194,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return queryList(GManufacturingPlan.class, conditions);
     }
 
-    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList, Long routeNumber) {
-        return getManufacturingPlans(planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType, rStatus, businessUnitList, null, false, false, routeNumber);
+    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String routingRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList, Long routeNumber) {
+        return getManufacturingPlans(planNumber, planRevision, partNumber, partRevision, routingRevision, alternate, planningApprovalType, rStatus, businessUnitList, null, false, false, routeNumber);
     }
 
-    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
+    public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String partRevision, String routingRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
                                                           String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevisionForCm, Long routeNumber) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(4096);
@@ -207,18 +207,18 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" FROM G_MANUFACTURING_PLAN gmp \n");
         sql.append("WHERE gmp.BUSINESS_UNIT in (:businessUnitList)\n");
 
-        addConditionalChecksForGetManufacturingPlan(sql, planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType,
+        addConditionalChecksForGetManufacturingPlan(sql, planNumber, planRevision, partNumber, partRevision, routingRevision, alternate, planningApprovalType,
                 rStatus, planApprovalStatus, fetchLatestRevision, ignoreFirstPlanRevisionForCm, routeNumber);
 
         NativeQuery query = session.createNativeQuery(sql.toString(), GManufacturingPlan.class);
 
-        populateParametersForGetMfgPlanSql(query, planNumber, planRevision, partNumber, partRevision, mrbRevision, alternate, planningApprovalType,
+        populateParametersForGetMfgPlanSql(query, planNumber, planRevision, partNumber, partRevision, routingRevision, alternate, planningApprovalType,
                 rStatus, businessUnitList, planApprovalStatus, routeNumber);
 
         return query.list();
     }
 
-    private void populateParametersForGetMfgPlanSql(NativeQuery query, Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
+    private void populateParametersForGetMfgPlanSql(NativeQuery query, Long planNumber, Long planRevision, String partNumber, String partRevision, String routingRevision, String alternate, String planningApprovalType, String rStatus, List<String> businessUnitList,
                                                     String planApprovalStatus, Long routeNumber) {
         query.setParameterList("businessUnitList", businessUnitList);
         if(planNumber != null) {
@@ -234,8 +234,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
         if(!isNullorEmpty(partRevision)) {
             query.setParameter("partRevision", partRevision);
         }
-        if(!isNullorEmpty(mrbRevision)) {
-            query.setParameter("mrpRouteRev", mrbRevision);
+        if(!isNullorEmpty(routingRevision)) {
+            query.setParameter("routingRevision", routingRevision);
         }
         if(!isNullorEmpty(alternate)) {
             query.setParameter("alternate", alternate);
@@ -254,7 +254,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
     }
 
-    private void addConditionalChecksForGetManufacturingPlan(StringBuilder sql, Long planNumber, Long planRevision, String partNumber, String partRevision, String mrbRevision, String alternate, String planningApprovalType, String rStatus,
+    private void addConditionalChecksForGetManufacturingPlan(StringBuilder sql, Long planNumber, Long planRevision, String partNumber, String partRevision, String routingRevision, String alternate, String planningApprovalType, String rStatus,
                                                              String planApprovalStatus, boolean fetchLatestRevision, boolean ignoreFirstPlanRevisionForCm, Long routeNumber) {
         if(planNumber != null) {
             sql.append(" AND gmp.PLAN_NUMBER = :planNumber");
@@ -277,11 +277,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 sql.append(" AND gmp.PART_REVISION = :partRevision");
             }
         }
-        if(!isNullorEmpty(mrbRevision)) {
-            if(mrbRevision.contains("%") || mrbRevision.contains("_")) {
-                sql.append(" AND gmp.MRP_ROUTE_REV LIKE :mrpRouteRev");
+        if(!isNullorEmpty(routingRevision)) {
+            if(routingRevision.contains("%") || routingRevision.contains("_")) {
+                sql.append(" AND gmp.ROUTING_REVISION LIKE :routingRevision");
             } else {
-                sql.append(" AND gmp.MRP_ROUTE_REV = :mrpRouteRev");
+                sql.append(" AND gmp.ROUTING_REVISION = :routingRevision");
             }
         }
         if(!isNullorEmpty(alternate)) {
@@ -343,7 +343,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("gmp.WHO_MODIFIED,\n");
         sql.append("gmp.DATE_MODIFIED,\n");
         sql.append("gmp.ALTERNATE,\n");
-        sql.append("gmp.MRP_ROUTE_REV,\n");
+        sql.append("gmp.ROUTING_REVISION,\n");
         sql.append("gmp.CM_RECORD_PK,\n");
         sql.append("gmp.SHOP_FLOOR_HEADER_MTSN,\n");
         sql.append("gmp.SHOP_FLOOR_HEADER_ATTACH_GRP,\n");
@@ -371,7 +371,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED,");
         sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED,");
         sql.append("        G_MANUFACTURING_PLAN.ALTERNATE,");
-        sql.append("        G_MANUFACTURING_PLAN.MRP_ROUTE_REV,");
+        sql.append("        G_MANUFACTURING_PLAN.ROUTING_REVISION,");
         sql.append("        G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION,");
         sql.append("        G_ITEM_MASTER.PART_DESC,");
         sql.append("        G_ITEM_MASTER.PART_PLANNER,");
@@ -415,7 +415,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED, \n");
         sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED, \n");
         sql.append("        G_MANUFACTURING_PLAN.ALTERNATE, \n");
-        sql.append("        G_MANUFACTURING_PLAN.MRP_ROUTE_REV, \n");
+        sql.append("        G_MANUFACTURING_PLAN.ROUTING_REVISION, \n");
         sql.append("        (SELECT MAX(PLAN_REVISION) FROM G_MANUFACTURING_PLAN P2 ");
         sql.append("WHERE P2.BUSINESS_UNIT = G_MANUFACTURING_PLAN.BUSINESS_UNIT "); 
         sql.append("AND P2.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER) AS LATEST_PLAN_REVISION, \n");
@@ -470,7 +470,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON CM_RECORD.CM_RECORD_PK = G_MANUFACTURING_PLAN.CM_RECORD_PK \n");
     }
     
-    public List<ManufacturingPlanDTO> getManufacturingPlanForDashBoard(List<String> approvalGroup, String businessUnit, List<String> businessUnitList) {
+    public List<ManufacturingPlanDTO> getManufacturingPlanForDashBoard(String respForAppr, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanDTOSelectString(sql);
         sql.append("        FROM G_MANUFACTURING_PLAN");
@@ -482,17 +482,17 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        WHERE G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS != 'APPROVED'");
         sql.append("        AND G_PLAN_APPR.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING')");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
-        sql.append("        AND G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("IN ( :approvalGroup )");
+        sql.append("        AND G_PLAN_APPR.APPROVEDBY").append(getCaseSensitiveCollation()).append("= :respForAppr ");
         sql.append("        AND G_PLAN_APPR.PLAN_APPROVAL_STATUS IS NULL");
         sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         addManufacturingPlanDTOGroupByString(sql);
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("businessUnitList", businessUnitList);
-        query.setParameter("approvalGroup", approvalGroup);
-        
+        query.setParameter("respForAppr", respForAppr);
+
         List<Objects[]> elements = query.list();
         List<ManufacturingPlanDTO> manufacturingPlanList = new ArrayList();
         for(Object[] element : elements) {
@@ -1138,11 +1138,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
             workOrder.setPlanApprovalStatus("APPROVED");
             workOrder.setWhoModifiedRouting(whoModified);
             workOrder.setDateModifiedRouting(now);
-            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+            workOrder.setAuditTrailRevision(workOrder.getAuditTrailRevision() + 1);
             workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision()+1L);
             workOrder.setHoldStepOrder(null);
             workOrder.setHoldStepOrderSub(null);
-            item.setRevision(String.valueOf(workOrder.getRouteRev()));
+            item.setRevision(String.valueOf(workOrder.getAuditTrailRevision()));
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.update(workOrder);
             copyProperties(workOrder, gWorkOrdersAudit);
@@ -1150,7 +1150,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
             
             List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(), 
                     businessUnitList, 
-                    workOrder.getRouteRev());
+                    workOrder.getAuditTrailRevision(),
+                    true);
             if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                 gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
                         .filter(element -> !"APPROVED".equals(element.getPlanApprovalStatus()))
@@ -1159,7 +1160,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                     gWorkOrderOperationStepses.forEach(element -> {
                             element.setPlanApprovalStatus("APPROVED");
-                            element.setRouteRev(workOrder.getRouteRev());
+                            element.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                             element.setDateModifiedStep(workOrder.getDateModifiedRouting());
                             element.setWhoModifiedStep(workOrder.getWhoModifiedRouting());
                         }
@@ -1202,7 +1203,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             sql.append(" AND PLAN_NUMBER = :planNumber\n");
             sql.append(" AND PLAN_REVISION = :planRevision\n");
             sql.append(" AND BUSINESS_UNIT = :businessUnit\n");
-            sql.append(" AND ROUTE_REV = (select max(ROUTE_REV) from\n");
+            sql.append(" AND AUDIT_TRAIL_REVISION = (select max(AUDIT_TRAIL_REVISION) from\n");
             sql.append(" G_ROUTE_OPERATION_STEPS\n");
             sql.append(" WHERE OPERATION_CODE = :operationCode \n");
             sql.append(" AND PLAN_NUMBER = :planNumber\n");
@@ -1274,13 +1275,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         GWorkOrders gWorkOrders = querySingle(session, GWorkOrders.class, conditions);
-        long routeRev = gWorkOrders.getRouteRev();
+        long auditTrailRevision = gWorkOrders.getAuditTrailRevision();
 
         try {
             gWorkOrders.setPlanApprovalStatus("WAITING");
             gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
             gWorkOrders.setWhoModifiedRouting(loginId);
-            gWorkOrders.setRouteRev(routeRev + 1);
+            gWorkOrders.setAuditTrailRevision(auditTrailRevision + 1);
             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision()+1L);
             gWorkOrders.setPlanningApprovalType(planningApprovalType);
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
@@ -1309,12 +1310,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         GWorkOrders gWorkOrders = querySingle(session, GWorkOrders.class, conditions);
-        long routeRev = gWorkOrders.getRouteRev();
+        long auditTrailRevision = gWorkOrders.getAuditTrailRevision();
 
         gWorkOrders.setPlanApprovalStatus("NEW");
         gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         gWorkOrders.setWhoModifiedRouting(loginId);
-        gWorkOrders.setRouteRev(routeRev + 1);
+        gWorkOrders.setAuditTrailRevision(auditTrailRevision + 1);
         gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1L);
         gWorkOrders.setPlanningApprovalType(planningApprovalType);
         GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
@@ -1324,16 +1325,17 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrders.getWorkOrder(),
                 businessUnitList,
-                gWorkOrders.getRouteRev());
+                gWorkOrders.getAuditTrailRevision(),
+                true);
         if (gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0) {
             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
-                    .filter(element -> element.getPlanApprovalStatus().equals("WAITING"))
+                    .filter(element -> "WAITING".equals(element.getPlanApprovalStatus()))
                     .collect(Collectors.toList());
 
             if (gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0) {
                 gWorkOrderOperationStepses.forEach(element -> {
                             element.setPlanApprovalStatus("NEW");
-                            element.setRouteRev(gWorkOrders.getRouteRev());
+                            element.setAuditTrailRevision(gWorkOrders.getAuditTrailRevision());
                             element.setDateModifiedStep(gWorkOrders.getDateModifiedRouting());
                             element.setWhoModifiedStep(gWorkOrders.getWhoModifiedRouting());
                         }
@@ -1813,7 +1815,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_MANUFACTURING_PLAN.WHO_MODIFIED,");
         sql.append(" G_MANUFACTURING_PLAN.DATE_MODIFIED,");
         sql.append(" G_MANUFACTURING_PLAN.ALTERNATE,");
-        sql.append(" G_MANUFACTURING_PLAN.MRP_ROUTE_REV,");
+        sql.append(" G_MANUFACTURING_PLAN.ROUTING_REVISION,");
         sql.append(" G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION,");
         sql.append(" G_ITEM_MASTER.PART_DESC,");
         sql.append(" G_ITEM_MASTER.PART_PLANNER,");
@@ -2010,7 +2012,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     public List<GManufacturingPlan> getAllPlanMatchingHeader(String partNumber,
                                                              String partRevision,
                                                              String alternate,
-                                                             String mrpRouteRev,
+                                                             String routingRevision,
                                                              List<String> busienssUnitList,
                                                              Long ignoringPlanNumber,
                                                              long routeNumber) {
@@ -2021,7 +2023,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
         conditions.add(new QueryCondition(isNullorEmpty(alternate) ? ConditionType.NULL: ConditionType.EQ, "alternate", alternate));
-        conditions.add(new QueryCondition(isNullorEmpty(mrpRouteRev) ? ConditionType.NULL: ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        conditions.add(new QueryCondition(isNullorEmpty(routingRevision) ? ConditionType.NULL: ConditionType.EQ, "routingRevision", routingRevision));
         if(ignoringPlanNumber != null){
             conditions.add(new QueryCondition(ConditionType.NE, "planNumber" ,ignoringPlanNumber));
         }
@@ -2035,7 +2037,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       long planRevision,
                                                                       String partNumber,
                                                                       String partRevision,
-                                                                      String mrpRouteRev,
+                                                                      String routingRevision,
                                                                       String alternate,
                                                                       List<String> businessUnitList,
                                                                       String substituteWorkOrder) {
@@ -2047,7 +2049,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                 planRevision,
                 partNumber,
                 partRevision,
-                mrpRouteRev,
+                routingRevision,
                 alternate,
                 businessUnitList,
                 substituteWorkOrder,
@@ -2061,7 +2063,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       long planRevision,
                                                                       String partNumber,
                                                                       String partRevision,
-                                                                      String mrpRouteRev,
+                                                                      String routingRevision,
                                                                       String alternate,
                                                                       List<String> businessUnitList,
                                                                       String substituteWorkOrder,
@@ -2093,8 +2095,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
             sql.append("        AND A.PART_REVISION = :partRevision");
         }
 
-        if (!isNullorEmpty(mrpRouteRev)) {
-            sql.append("        AND A.MRP_ROUTE_REV = :mrpRouteRev");
+        if (!isNullorEmpty(routingRevision)) {
+            sql.append("        AND A.ROUTING_REVISION = :routingRevision");
         }
 
         if (!isNullorEmpty(alternate)) {
@@ -2140,8 +2142,8 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         query.setParameterList("businessUnitList", businessUnitList);
 
-        if (!isNullorEmpty(mrpRouteRev)) {
-            query.setParameter("mrpRouteRev", mrpRouteRev);
+        if (!isNullorEmpty(routingRevision)) {
+            query.setParameter("routingRevision", routingRevision);
         }
 
         if (!isNullorEmpty(alternate)) {
@@ -2172,7 +2174,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
             childWO.setWhoModifiedRouting(loginId);
             childWO.setPlanApprovalStatus(approvalStatus);
             childWO.setPlanningApprovalType(planApprovalType);
-            childWO.setRouteRev(childWO.getRouteRev() + 1);
+            childWO.setAuditTrailRevision(childWO.getAuditTrailRevision() + 1);
             childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
             GWorkOrdersAudit workOrderAudit = new GWorkOrdersAudit();
             copyProperties(childWO, workOrderAudit);

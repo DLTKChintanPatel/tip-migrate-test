@@ -1,8 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import * as lodash from 'lodash';
-import { EventQueueService } from '../../appEvent/event.queue.service';
-import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import lodash from 'lodash';
+import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
@@ -32,17 +31,18 @@ import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.co
 import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
-import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
-import { PaginatedGridDomain } from 'src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain';
+import { RiRecord } from '../../common/dataservice/domain/riRecord.model';
+import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
+import { RiPwadmin } from '../../common/dataservice/domain/riPwadmin.model';
+import { UserData } from '../../common/user/user';
 import { DomainInterface } from "../../interfaces/domain.interface";
 
-export type ReceivingInspectionDomainEventTypes = 
-"CUSTOM_DATE_TIME_MODIFIED" 
-| "RECEIVING_INSPECTION_RECORD_CHANGED" 
-| "SAVE_RECEIVING_INSPECTION_CHANGES" 
-| "CANCEL_RECEIVING_INSPECTION_CHANGES" 
-| "ADD_SI_RECORD" 
-| "RELOAD_PREVIEW_CRITERIA_TAB" 
+export type ReceivingInspectionDomainEventTypes =
+"CUSTOM_DATE_TIME_MODIFIED"
+| "RECEIVING_INSPECTION_RECORD_CHANGED"
+| "SAVE_RECEIVING_INSPECTION_CHANGES"
+| "CANCEL_RECEIVING_INSPECTION_CHANGES"
+| "RELOAD_PREVIEW_CRITERIA_TAB"
 | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
 | "ADD_RI_DATA_SEGMENT"
 | "RELOAD_CRITERIA_TAB"
@@ -71,15 +71,22 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     beginningSn?: string;
     configCreated?: string;
 }
+
+export interface SkipLotModalResultType {
+    action: 'cancel' | 'continue' | 'skip' | 'none';
+}
+
 @Injectable({
-    providedIn: 'root',
-  })
+    providedIn: 'root'
+})
 export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
+     private readonly KEY_NAME = 'compositeKey';
     stateToReturn: string;
     sessionSn: number;
     isScreenReadOnly: boolean;
     riSetup: RiSetup;
-    riPwAdmin:any;
+    riPwAdmin: RiPwadmin; // SI
+    riPwadmin: RiPwadmin; // RI
     allowViewEditInspections: boolean;
     lockedSn:number;
     uiLayout: any;
@@ -88,10 +95,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     queryCheckBoxData:any;
     validationMap:any;
     recordIsEdited:boolean;
-    receivingInspectionListData: ReceivingInspectionRecordDTO[];
-    currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[];
-    currentRIIndex:number;
-    firstRILoad: boolean;
     currentSelectedRI: RiRecord;
     RIIdentDeliveryDateDetailListData:any[];
     isIdentificationTabEdited: boolean;
@@ -99,24 +102,23 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     drawRedBorderRiIdent: any;
     customElementData: any;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    
     displayLabelID: any;
-    savedDataConfirmMsgs: any;
+    savedDataConfirmMsgs: string[][];
     suffixFocusId: string;
     readOnlyRiRecord:boolean;
     startMs:any;
-    riPwadmin:any;
     recordLockStatusMessage: string;
     lockedByOther:boolean;
     focusId: string;
-    query: any;
     skipMaster: any;
     initiationRecordsSavedLocally: boolean;
     skipLotParamsCashed: any;
     associatedSubtiersIndices: any[];
     qfQuery: QueryBuilderQueryType;
-    userData: any;
+    userData: UserData;
     tipEmailReportComponent: TipEmailReportComponent;
+    riListForDownload: ReceivingInspectionRecordDTO[];
+    updateRiSetup: () => void;
 
     // non-traceable Result
     RINonTraceableResultData: ExtendedLinkedNcDTO[];
@@ -172,8 +174,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     selectedCriteria: RICriteriaRecordDTO;
     riIdentRec: RIIdentificationRecordDTO;
     modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
-    initiationCriteria: boolean;
-    previewCriteria: boolean; 
+    previewCriteria: boolean;
     performNextStepParams: any[];
     editClosedComment: string;
     setIdentificationToEditMode: boolean;
@@ -185,37 +186,34 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
-    gridSettings: any;
-    queryBuilderUsed: boolean;
+    previewCriteriaLoaded: boolean;
+    findFormLoaded: any;
+    skipLotModalResolve: ((value: SkipLotModalResultType) => void) | null;
 
     constructor() {
         super();
         this.isScreenReadOnly = true;
         this.riSetup = {};
-        this.riPwAdmin = {};
         this.riFirstArticle = {};
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
         this.lockedSn = 0;
         this.saveRiSubTiersFromInitiation = false;
-        // Query Check boxes
-        this.queryCheckBoxData = {};
-        this.clearQueryCheckBoxData();
         this.validationMap = new Map();
 
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any): void {
+    onBusinessUnitUpdated(userData: UserData): void {
         this.setUserData(userData)
     }
 
-    setUserData(userData: any): void {
+    setUserData(userData: UserData): void {
         this.userData = userData;
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(userData: UserData): boolean {
         return (!userData || !this.userData || this.userData.businessUnit !== userData.businessUnit)
     }
 
@@ -226,11 +224,12 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.riFirstArticle = {};
 
         // List Tab
-        this.receivingInspectionListData = [];
-        this.currentReceivingInspectionGridResults = [];
-        this.currentRIIndex = -1;
-        this.firstRILoad = true;
         this.currentSelectedRI = {};
+        this.lastQuery = {};
+        this.qfQuery = null;
+        this.queryCheckBoxData = {};
+        this.clearQueryCheckBoxData();
+        this.initGridStateInfo();
 
         // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
@@ -283,6 +282,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 
         // Initiation Modal
         this.initiationData = {};
+        this.initGridStateInfo();
 
         //AssociatedSubTierSupplier Modal
         this.riAssociatedSubTierSuppliersGridData = [];
@@ -291,8 +291,9 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
-        this.queryBuilderUsed = false;
         this.isPendingInitialization = false;
+        this.findFormLoaded = {};
+        this.skipLotModalResolve = null;
     }
 
     clearQueryCheckBoxData() {
@@ -303,6 +304,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.queryCheckBoxData.startedSourceInspection = false;
         this.queryCheckBoxData.completedSourceInspection = false;
         this.queryCheckBoxData.skippable = undefined;
+        this.queryCheckBoxData.showTrace = false;
     }
 
     clearIdentificationTab() {
@@ -329,7 +331,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.clearIdentificationTab();
         this.clearCriteriaTab();
         this.clearResultsTab();
-        
+
         // Handle both active initialization and pending initialization
         this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
         console.log("🔴 [Domain] RESETTING isInitiationStarted = false in cancelChanges()", {
@@ -351,7 +353,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.riSetup = riSetup;
     }
 
-    setRiPwAdmin(riPwAdmin) {
+    setRiPwAdmin(riPwAdmin: RiPwadmin) {
         this.riPwAdmin = riPwAdmin;
         this.allowViewEditInspections = riPwAdmin.allowViewEditInspections == 'T' ? true : false;
     }
@@ -367,12 +369,12 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
             this.isScreenReadOnly = false;
         }
         else if (this.modifiedRiIdentRec?.riRecord?.inspStatus === 'S') {
-           
+
             this.isScreenReadOnly = false;
             //source inspection also needs to be edited 2nd June changed this.recordIsEdited = false to value
             this.recordIsEdited = value;
             // if (this.modifiedRiIdentRec?.riRecord?.inspOrigin === 'S') {
-                
+
             // } else {
             //     this.recordIsEdited = value;
             // }
@@ -381,7 +383,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
             this.recordIsEdited = value;
         }
     }
-    
+
     getOriginalKeyDataGridResult(){
         this.keyDataCurrentData
     }
@@ -398,7 +400,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.currentSelectedKeyDataIndex;
     }
 
-    setCurrentKeyDataGridResult(data): void{    
+    setCurrentKeyDataGridResult(data): void{
         this.currentKeyDataResults= data;
     }
 
@@ -425,7 +427,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     getselectedCriteriaIndex() {
         return this.selectedCriteriaIndex;
     }
-  
+
     setCurrentRiCriteriaGridDataList(currentCriteriaGridData: RICriteriaRecordDTO[]) {
         this.RICriteriaListData = currentCriteriaGridData;
     }
@@ -453,7 +455,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     setCurrentRiTraceableResultList(currentRiTraceableResultList: RiTransactDTO[]) {
         this.currentRITraceableResultList = currentRiTraceableResultList;
     }
-    
+
     getcurrentRiTraceableResultRecord() {
         return this.currentRiTraceableResultRecord;
     }
@@ -483,29 +485,13 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isPendingInitialization = false;
     }
 
-    getGridSetting() {
-        return this.gridSettings;
+    initGridStateInfo(): void {
+		this.resetGridStateInfo(this.getKeyName());
     }
 
-    setGridSetting(gridSetting) {
-        this.gridSettings = gridSetting;
-    }
-
-    initGridStateInfo() {
-		this.resetGridStateInfo("risn");
-    }
-
-    setSelectedListRow(selectedListRow: any): void {
-        this.currentSelectedRI = selectedListRow;
-		this.setSelectedHeaderRowIndex(this.currentRIIndex);
-    }
-
-    getSelectedListRow(): any {
-            return this.currentSelectedRI;
-    }
-
-    getAllSelectedListRows(): any[] {
-        return super.getAllSelectedListRows();
+    getKeyName(): string {
+         return this.KEY_NAME;
     }
 }
+
 

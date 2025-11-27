@@ -463,7 +463,6 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 });
             } else {
                 this.domain.isCritCreated = true;
-                hideModal('#copyWizardModal');
             }
         });
     }

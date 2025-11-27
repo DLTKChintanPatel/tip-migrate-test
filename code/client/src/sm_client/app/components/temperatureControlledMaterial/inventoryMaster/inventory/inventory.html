@@ -104,7 +104,7 @@
                        [(ngModel)]="record.poNumber" maxlength="50"
                        (blur)="getDataByPoNumber()"
                        style="width:80%" name="poNumberInput" autocomplete="off"
-                       (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:5')"><span
+                       (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:5')" capitalize="true"><span
                 [hidden]="isPoNumberDisabled()"
                 (click)="openPoNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"

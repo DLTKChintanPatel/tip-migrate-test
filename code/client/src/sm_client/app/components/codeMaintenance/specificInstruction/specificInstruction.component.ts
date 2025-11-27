@@ -3,6 +3,8 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';
@@ -10,22 +12,24 @@ import { SpecificInstructionDomain } from './specificInstruction.domain';
 import { SpecificInstructionService } from './specificInstruction.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { map } from 'rxjs/operators';
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { RouteCodeFindFormComponent } from '../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../common/enums-angular';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionCommonController } from './specificInstructionCommon.controller';
 import { SpecificInstructionListService } from './specificInstructionList/specificInstructionList.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
+import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularSplitModule } from 'angular-split';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -76,6 +80,9 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
   operationStepsGridContainer: string;
   operationStepsGridGenericName: string;
   operationStepsGridConfig: any;
+  readonly customTopicCode: string = "PLAN-UPDATE";
+  topicSubscribers: any[] = [];
+
   @ViewChild('operationStepsGridComponent') operationStepsGridComponent: GridComponent;
   @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
@@ -85,10 +92,10 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
         this.operationFindFormComponent.componentSetter(element);
     }
-  
+
   constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router){
         super("specificinstruction", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService, router);
-        this.domain = specificInstructionDomain;    
+        this.domain = specificInstructionDomain;
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.tipSharedService = tipSharedService;
         this.angularDataService = angularDataService;
@@ -106,7 +113,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.domain.isNew = false;
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
-            
+
     }
 
     ngOnDestroy(): void {
@@ -146,76 +153,92 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.subscribeToEventQueueService(this.domain, 'HIDE_HEADER', () => {
             this.displayDetail = false;
         });
-      
+        this.subscribeToEventQueueService(this.domain, 'SUBSCRIBE_PLAN_UPDATE', () => {
+            this.subscribeToParentMfgPlanForUpdate();
+        });
+        this.subscribeToParentMfgPlanForUpdate();
     }
-    
+
     ngAfterViewInit(): void {
         this.operationStepsGridHelper = new GridHelper(this.angularDataService, this.operationStepsGridContainer, this.operationStepsGridGenericName, this.operationStepsGridComponent.getGridInstance());
         this.domain.operationStepsGridComponent = this.operationStepsGridComponent;
         if(this.isFromMfgPlan) {
-            this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
-        }  
+            this.operationStepsGridConfig = this.getOperationStepsGridConfig();
+        }
     }
-    
+
+    subscribeToParentMfgPlanForUpdate (): void {
+        if (this.isFromMfgPlan
+            && !objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
+        {
+            let sn: number = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            if (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "APPROVED") {
+                let topic: string = this.customTopicCode + sn + this.userData.businessUnit;
+                this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
+                this.getLatestManufacturingPlan();
+            }
+            this.subscribeAndLockStatusCheckOfParentPlan(sn);
+        }
+    }
+
+    subscribeAndLockStatusCheckOfParentPlan(sn: number): void {
+        let topic = MODULE_NAME.MFG + sn + this.userData.businessUnit;
+        this.subscribeRecordToCustomTopic(topic, this.notificationService, this);
+
+        this.getRecordLockStatusbyDomain(sn, MODULE_NAME.MFG).then(isLocked => {
+            if (isLocked) {
+                this.mdManufacturingPlanDomain.lockedByOther = true;
+            } else {
+                this.mdManufacturingPlanDomain.lockedByOther = false;
+            }
+        }).catch(error => {
+            console.error('Failed to check lock status:', error);
+            // Handle error if needed
+        });
+    }
+
+    onNotificationArrived(data, topic, domain) {
+        let sn: number = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+        let snTopic: string = this.customTopicCode + sn + this.userData.businessUnit;
+        let snTopicPlan: string = MODULE_NAME.MFG + sn + this.userData.businessUnit;
+        if (snTopic == topic) {
+            if (!isNullOrUndefined(data.additionalData)) {
+                this.mdManufacturingPlanDomain.setLatestMfgPlan(data.additionalData as ManufacturingPlanDTO);
+            } else {
+                this.getLatestManufacturingPlan();
+            }
+        } else if(snTopicPlan == topic){
+            this.mdManufacturingPlanDomain.lockedByOther = true;
+        } else {
+            super.onNotificationArrived(data, topic, domain);
+        }
+    }
+
+    getLatestManufacturingPlan() {
+        let params: ManufacturingPlanRequestDTO = {
+            planNumber: this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+            businessUnit: this.mdManufacturingPlanDomain.currentSelectedRecord.businessUnit
+        }
+        this.angularDataService.getLatestManufacturingPlan(params).pipe(map(response => response.body )).subscribe(data =>{
+            if (data.message) {
+                $log.info('Unable to fetch manufacturing latest plan');
+            } else {
+                if (data.manufacturingPlan) {
+                    this.mdManufacturingPlanDomain.setLatestMfgPlan(data.manufacturingPlan);
+                }
+            }
+        });
+    }
+
     refreshSpecificInstructionsList() {
       this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
 
-    // public isInMfgPlanSpecificInstruction() {
-    //     let currentUrl = this.tipSharedService.stateInfoService.stateInfo.currentState;
-    //     return !(currentUrl.includes('app.codemaintenance.specificinstruction'));
-    // }
 
     canCurrentSelectedRecordBeDeleted() {
         return lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.specInstSn", null) != null && lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.RStatus", 'A') == 'A';
     }
-
-    // initStateForManufacturingPlan() {
-    //     if (this.isInMfgPlanSpecificInstruction()) {
-    //         this.domain.hideField = {
-    //             "planNumber":     false,
-    //             "approvalStatus": false,
-    //             "approvalType":   false,
-    //             "planRevision":   false
-    //         };
-
-    //         this.urlNavigateToQuery = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
-    //         this.urlNavigateToList = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist";
-    //         this.urlNavigateToDetails = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails";
-    //     } else {
-    //         this.domain.hideField = {
-    //             "planNumber":     true,
-    //             "approvalStatus": true,
-    //             "approvalType":   true,
-    //             "planRevision":   true
-    //         };
-
-    //         this.urlNavigateToQuery = "app.codemaintenance.specificinstruction.specificinstructionquery";
-    //         this.urlNavigateToList = "app.codemaintenance.specificinstruction.specificinstructionlist";
-    //         this.urlNavigateToDetails = "app.codemaintenance.specificinstruction.specificinstructiondetails";
-    //     }
-    //     this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-    // }
-
-    // canCreateSpecificInstruction() {
-    //     return !(
-    //         this.domain.accessType != 'E' ||
-    //         lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-    //         (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
-    //         (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
-    //         (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.ifMfgPlanLatest())
-    //     ) && (!this.isFromMfgPlan || this.canEditSpecInstBasedOnSfeParam());
-    // }
-
-    // canEditSpecInst() {
-    //     return this.canEditSpecInstBasedOnSfeParam();
-    // }
-
-    // canEditSpecInstBasedOnSfeParam() {
-    //     let record = this.isFromMfgPlan ? this.domain.selectedStep : this.domain.currentSelectedSpecificInstructionRecord;
-    //     return !this.domain.alwEditRouteInspStepOnly
-    //             || this.domain.allowedOpMethods.includes(lodash.get(record, "launchExternalType", ""));
-    // }
 
     getSfeSetup() {
         let params: pwAdminRequestDTO = {
@@ -225,7 +248,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         return firstValueFrom(this.angularDataService.getSFEPwAdmin(params)
             .pipe(map(response => response.body )))
             .then(data => {
-                // TODO: Fix hlog usage - $log.info('get sfepwadmin: ', data);
+                $log.info('get sfepwadmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -233,23 +256,20 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
                 }
-                
+
             });
     }
 
-    // setRecord(record) {
-    //     this.domain.currentSelectedSpecificInstructionRecord = record;
-    //     this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
-    //     if (this.domain.syncOperationStepSelection) {
-    //         this.selectOperationStepBasedOnSelectedInstructionRecord();
-    //     }
-    // }
 
     auditTrail() {
         this.domain.dispatchEvent("AUDIT_TRAIL");
     }
 
     copyHeader() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
+            return;
+        }
         this.domain.dispatchEvent("COPY_HEADER");
     }
 
@@ -330,7 +350,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             }
             this.domain.dispatchEvent("CANCEL_CHANGES");
         });
-    
+
     }
 
     openPartNumber() {
@@ -460,6 +480,10 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     addSpecificInstructionToPlan() {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
+            return;
+        }
         this.showWarningMessage("ADD_SPECIFIC_INSTRUCTION_TO_PLAN_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 if (this.isInMfgPlanSpecificInstruction()) {
@@ -473,13 +497,14 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     disableAddToPlan () {
         let isDisable = (
-            (this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) || !this.domain.currentSelectedSpecificInstructionRecord.businessUnit)
-        || (this.objectIsEmpty(this.mdManufacturingPlanDomain))
-        || (this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
-        || (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"));
+            (objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) || !this.domain.currentSelectedSpecificInstructionRecord.businessUnit)
+        || (objectIsEmpty(this.mdManufacturingPlanDomain))
+        || (objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
+        || (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
+        || (this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus()));
 
-        if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
-            && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+        if (!objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
+            && !objectIsEmpty(this.mdManufacturingPlanDomain)
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == this.domain.currentSelectedSpecificInstructionRecord.planNumber) {
             isDisable = true;
         }
@@ -576,7 +601,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     //     gridConfig.columnAutoWidth = true;
     //     gridConfig.wordWrapEnabled = true;
     //     gridConfig['selection'] = { "mode": 'single' };
-        
+
     //     let superOnContentReady = gridConfig.onContentReady;
     //     gridConfig.onContentReady = ( e ) => {
     //         $log.info( 'onContentReady', e );
@@ -683,11 +708,11 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     // }
 
     isCreateButtonDisabled() {
-        return this.domain.accessType != 'E' || this.domain.createNewDisable || (this.isFromMfgPlan && this.isDisabledFromMfgPlan());
+        return this.domain.accessType != 'E' || this.domain.createNewDisable || (this.isFromMfgPlan && (this.isDisabledFromMfgPlan() || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus()));
     }
 
     isDeleteButtonDisabled() {
-        return this.domain.accessType != 'E' || this.domain.deleteDisable || (this.isFromMfgPlan && this.isDisabledFromMfgPlan()) || !this.canCurrentSelectedRecordBeDeleted();
+        return this.domain.accessType != 'E' || this.domain.deleteDisable || (this.isFromMfgPlan && (this.isDisabledFromMfgPlan() || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus())) || !this.canCurrentSelectedRecordBeDeleted();
     }
 
     isDisabledFromMfgPlan() {
@@ -697,6 +722,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 			|| isObjectNullOrEmpty(this.domain.selectedStep);
     }
 
-
- }
-
+    dataModified(): void {
+        this.domain.isDataModified = true;
+    }
+}

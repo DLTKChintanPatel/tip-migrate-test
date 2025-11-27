@@ -1,5 +1,4 @@
-import * as lodash from 'lodash';
-// MIGRATION: UI-Router removed
+import lodash from "lodash";
 import { NavigationService } from '../../services/navigation.service';
 import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -17,8 +16,8 @@ import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/d
 import { showModal } from "../../utils/htmlComponentUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementService } from "./changeManagement.svc";
@@ -75,6 +74,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.activate();
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("cmsn")) {
             let cmsn = url.searchParams.get("cmsn");
@@ -89,7 +89,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.subscribeForRecordLockNotification();
         }
     }
-    
+
     isComingFromDifferentScreen(): boolean {
         return !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/changemanagement');
     }
@@ -497,7 +497,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
+    assignCustomDataToElement ( dataFromDb, isFlowing?: boolean, isfromOtherModule?: boolean) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let value of this.lookUpUIElementById.values() ) {
@@ -506,20 +506,38 @@ export class ChangemanagementCommonController extends BaseComponentController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'radiogroup':
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
+                            case 'radiogroup':
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
+                                    if(!isFlowing) {
+                                        this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                            this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                            value.memoTextOriginal = "";
+                                        });
+                                    } else {
+                                        this.getItemMasterMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                            this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                            value.memoTextOriginal = "";
+                                        });
+                                    }
                                 } else {
                                     this.customElementData[ dataFromDb[i].elementId ] = "";
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
+                                    if (isfromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule("G" as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "CM", this.userData.businessUnit).then(data => {
+                                            value.attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
+                                } else if(value.attachmentSettings) {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -538,6 +556,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
                             default:
                                 break;
                         }
+                    } else if(typeof value.elementId == "number" && this.customElementData[value.elementId] && !dataFromDb.find(item => item.elementId === value.elementId)) {
+                        this.customElementData[value.elementId] = null;
+                        if(value.attachmentSettings) {
+                            value.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(value.elementType == "radiogroup") {
+                            this.customElementData[ value.elementId ] = this.lookUpUIElementById.get(value.elementId).defaultSelectedOption;
+                        }
                     }
                 }
             }
@@ -548,6 +574,20 @@ export class ChangemanagementCommonController extends BaseComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'CM',
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.changeManagementService.getMemoText( params )).then( data => {
+            if ( data ) {
+                return data;
+            }
+        } );
+    }
+
+    getItemMasterMemoTextByMtsn( mtsn: number ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   'G',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
@@ -998,7 +1038,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.unsubscribeCmRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentCmRecord(), this);
             this.domain.subscribedRecords.push({
-                cmsn: this.getCurrentRecordSn(), 
+                cmsn: this.getCurrentRecordSn(),
                 scope: this
             });
         }
@@ -1009,7 +1049,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
-        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
+        $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
@@ -1371,7 +1411,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -1379,7 +1419,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit,
             "cmsn":         this.domain.cmData.cmRecord.cmsn,
         };
-              
+
         this.changeManagementService.getCmData(params)
             .subscribe(data => {
                 if (data.message) {
@@ -1390,5 +1430,25 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
             });
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("CM hasUnsavedChanges called - isCmCreating:", this.domain.isCmCreating, "isCmUpdating:", this.domain.isCmUpdating);
+
+        // Check if user is currently creating or updating a CM record
+        if (this.domain.isCmCreating || this.domain.isCmUpdating) {
+            $log.info("CM has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking CM records on confirmed exit");
+        // Unlock the current record if it exists
+        if (this.getRecordLockedInCurrentSession() && this.getRecordLockedInCurrentSession() !== 0) {
+            this.unlockCm(this.getRecordLockedInCurrentSession(), true);
+        }
     }
 }

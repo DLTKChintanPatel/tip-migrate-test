@@ -1,14 +1,14 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
@@ -25,13 +25,13 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,        
-        DxCheckBoxModule,        
+        FindFormButtonRowComponent,
+        DxCheckBoxModule,
         FormsModule
     ]
 })
 
-export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
+export class RouteCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() previousState: string;
     @Input() launchExternalTypeList : string[] = [];
@@ -47,7 +47,7 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild('listGrid') findFormListGridComponent : FindFormGridComponent;
     @ViewChild('relationGrid') findFormRelationGridComponent: FindFormGridComponent;
-    
+
     isBUOracleERPIntegrated?: boolean = false;
     partNumberMRUValues: string[];
     ncNumberMRUValues: string[];
@@ -75,7 +75,7 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
 		let gridContainer = 'routeCodeListFindFormGridContainer';
         this.listGridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridListColumns(), 
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridListColumns(),
                                             this.multiSelect, this.routeCodeGridClickOK.bind(this), this.setRouteCodeRowData.bind(this)),
             "gridData":         []
         }
@@ -83,7 +83,7 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
         gridContainer = 'routeCodeRelationFindFormGridContainer';
         this.relationGridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridRelationColumns(), 
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridRelationColumns(),
                                             this.multiSelect),
             "gridData":         []
         }
@@ -104,8 +104,8 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
             },
             {
                 alignment: 'center',
-                dataField: 'routeRev',
-                caption:   this.lang.ROUTE_REVISION,
+                dataField: 'auditTrailRevision',
+                caption:   this.lang.AUDIT_TRAIL_REVISION,
             },
             {
                 alignment: 'center',
@@ -119,8 +119,8 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
             },
             {
                 alignment: 'center',
-                dataField: 'mrpRouteRev',
-                caption:   this.lang.MRP_REVISION,
+                dataField: 'routingRevision',
+                caption:   this.lang.ROUTING_REVISION,
             },
             {
                 alignment: 'center',
@@ -242,8 +242,9 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
                 alignment: 'center',
                 dataField: 'routingSequenceId',
                 caption:   this.lang.ROUTING_SEQUENCE_ID,
-            }
-    ];
+            },
+
+        ];
 
         return columns;
     }
@@ -261,7 +262,7 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
             routeCode:          this.findFormData.routeCode,
             routingNumber:      this.findFormData.routingNumber,
             description:        this.findFormData.description,
-            mrpRevision:        this.findFormData.mrpRevision,
+            routingRevision:        this.findFormData.routingRevision,
             alternate:          this.findFormData.alternate,
             hostOrganization:   this.findFormData.hostOrganization,
             orgRouteCode:       this.findFormData.originalRouteCode,
@@ -291,7 +292,7 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
                 this.routeCodeRowData = this.listGridInfo.gridData[0];
                 this.loadRouteCodeStepOperations();
                 this.findFormComponent.navigateToListTab();
-                
+
                 // After navigating to list tab, ensure list grid is the active one in service
                 setTimeout(() => {
                     this.ensureListGridIsActive();
@@ -299,33 +300,21 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
             }
         });
     }
-    
+
     // Helper method to ensure list grid is the active grid in the service
     ensureListGridIsActive() {
         if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
             this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
-            this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
+            this.findFormListGridComponent.findFormService.setSelectionKey(this.listGridInfo?.rowSelectionKey);
         }
     }
 
     routeCodeGridClickOK() {
         // Ensure we're getting the selection from the list grid (first grid), not the relation grid
+        this.findFormComponent.hideFindForm();
         if (this.findFormListGridComponent) {
             this.onOkClicked.emit(this.findFormListGridComponent.getSelectedRows());
         }
-        this.findFormComponent.hideFindForm();
-    }
-    
-    // Override the default button behavior to ensure we use the correct grid
-    ngAfterViewInit() {
-        // After view init, ensure the list grid is registered with the service for button operations
-        setTimeout(() => {
-            if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
-                // Re-register the list grid as the primary grid for button operations
-                this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
-                this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
-            }
-        }, 500);
     }
 
     routeCodeGridClickCancel() {
@@ -397,13 +386,13 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
         if (this.routeCodeRowData && this.routeCodeRowData.routeCode) {
             let params : GetRouteOperationStepsForMassUpdateRequestDTO = {
                 routeCode:              this.routeCodeRowData.routeCode,
-                routeRev:               this.routeCodeRowData.routeRev,
+                auditTrailRevision:               this.routeCodeRowData.auditTrailRevision,
                 routeNumber:            this.routeCodeRowData.routeNumber,
                 routingSequenceId:      this.routeCodeRowData.routingSequenceId,
                 planNumber:             this.routeCodeRowData.planNumber,
                 planRevision:           this.routeCodeRowData.planRevision,
                 businessUnit:           this.routeCodeRowData.businessUnit ? this.routeCodeRowData.businessUnit : this.userData.businessUnit,
-                mrpRouteRev:            this.routeCodeRowData.mrpRouteRev,
+                routingRevision:            this.routeCodeRowData.routingRevision,
                 launchExternalTypeList: this.launchExternalTypeList,
             };
             this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).subscribe(data => {
@@ -442,17 +431,9 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     // Also ensure list grid is active when form is shown
     showFindForm(currentBusinessUnitOnly?: boolean, multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormListGridComponent.dataGrid, this.listGridInfo?.rowSelectionKey, this.findFormRelationGridComponent.dataGrid);
         this.currentBusinessUnitOnly = currentBusinessUnitOnly;
         this.multiSelect = multiSelect ? multiSelect : false;
-        
-        // Ensure the list grid is the active grid in the service after showing the form
-        setTimeout(() => {
-            if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
-                this.findFormListGridComponent.findFormService.setGridInstance(this.findFormListGridComponent.dataGrid);
-                this.findFormListGridComponent.findFormService.setGridInfo(this.listGridInfo);
-            }
-        }, 600);
     }
 
     isOkDisable() {
@@ -469,7 +450,7 @@ type FindFormDataType = {
     originalRouteCode?: string;
     routingNumber?: number;
     description?: string;
-    mrpRevision?: string;
+    routingRevision?: string;
     alternate?: string;
     hostOrganization?: string;
     orgRouteCode?: string;
@@ -481,10 +462,9 @@ type FindFormDataType = {
     planRevision?: number;
     partNumber?: string;
     partRevision?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     routeNumber?: number;
     routingSequenceId?: number;
-    mrpRouteRev?: string;
 }
 
-export type RouteCodeFindFormEvent = RouteCodeDTO[];// Missing CommonModule export
+export type RouteCodeFindFormEvent = RouteCodeDTO[];

@@ -1,5 +1,7 @@
+// LINT_TAG BDFFAFC3FDAA61BAC921A01F3C8D9FA3388047E764C7D2412614131A7A7E5B20
 'use strict';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,6 +28,8 @@ import { FindFormComponent } from 'src/sm_client/app/components/common/findFormA
 //import SkillLevelFindFormController from 'src/sm_client/app/common/skillLevelFindForm/skillLevelFindForm.controller'
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-skill-level-relation',
@@ -40,7 +44,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     ],  })
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
-    angularDataService : AngularDataService; 
+    angularDataService : AngularDataService;
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
@@ -61,7 +65,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService, protected router: Router) {
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
         super("operationCodeSkillLevelRelation", angularDataService, navigationService, operationcodedomain, tipSharedService, router);
         super.activate();
 
@@ -98,11 +102,18 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         });
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
+        });
+
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
+            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
         });
     }
 
@@ -141,18 +152,18 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     clickAdd () {
-        // TODO: Fix hlog usage - $log.info( "clickAdd" );
+        $log.info( "clickAdd" );
         this.openSkillLevelForm();
     }
     clickDelete () {
-        // TODO: Fix hlog usage - $log.info( "clickDelete" );
+        $log.info( "clickDelete" );
         //TODO: complete delete with create/update function
     }
     clickCancel () {
         this.loadData();
     }
     skillLevelFindFormGridClickOK ( data ) {
-        // TODO: Fix hlog usage - $log.info( 'queryhit: ', data );
+        $log.info( 'queryhit: ', data );
         //TODO: take data from find form query and use create/update function
     }
     openSkillLevelForm () {
@@ -174,7 +185,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
+            $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.skillRelationGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -194,7 +205,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
 
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar =  this.gridHelper.getToolBarConfig(gridConfig['columns']);
-        
+
         return gridConfig;
     }
     getParentOrChildBuAndLoadData (businessUnit) {
@@ -233,6 +244,13 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             }
             this.disabledButton();
         }
+        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            if (!isObjectNullOrEmpty(this.domain.currentSelectedOperationRecord)) {
+                if (this.domain.currentSelectedOperationRecord.planApprovalStatus != "NEW") {
+                    this.screenIsViewOnly = true;
+                }
+            }
+        }
         if ( this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             let params = {
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
@@ -244,7 +262,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     showModal("#operationCodeSkillRelationWarningModal");
-                   
+
                 } else {
                     if ( data.opSkillRelationList ) {
                         this.operationCodeSkillRelationListData = data.opSkillRelationList;
@@ -346,14 +364,14 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         let dataGrid = this.skillRelationGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
-            // TODO: Fix hlog usage - $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
+            $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
             let rowKeys = dataGrid.getSelectedRowKeys();
             if ( rowKeys && rowKeys.length > 0 ) {
                 this.dataModified();
             }
             let self = this;
             lodash.forEach( rowKeys, ( row, key ) => {
-                // TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
+                $log.info( 'clickDelete row', row );
                 let rIndex = dataGrid.getRowIndexByKey( row );
                 dataGrid.deleteRow(rIndex);
             } );
@@ -371,11 +389,11 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -401,6 +419,11 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
     dataModified () {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelData();
+            this.screenIsViewOnly = true;
+            return;
+        }
         this.isDataModified = true;
         this.domain.saveDataDisable = false;
 
@@ -410,4 +433,5 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
 
 }
+
 

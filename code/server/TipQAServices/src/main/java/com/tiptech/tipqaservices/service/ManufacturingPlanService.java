@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
@@ -68,8 +69,10 @@ import com.tiptech.tipqadatamodel.dto.DataSegmentTypeReportDTO;
 import com.tiptech.tipqadatamodel.dto.ElementSpecificDataDTO;
 import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.MfgPlanforDashboardRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
@@ -140,6 +143,7 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationSkillDefectForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
@@ -345,6 +349,9 @@ public class ManufacturingPlanService {
     @Autowired
     private DashboardService dashboardService;
 
+    @Autowired
+    private InterfaceDAO interfaceDAO;
+
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
         List<String> businessUnits;
@@ -539,8 +546,8 @@ public class ManufacturingPlanService {
         GRouteCode routeCode = gRouteCodeDAO.getLatestRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, "A", request.getRouteCode());
         response.setgRouteCode(routeCode);
         if(routeCode != null) {
-            List<GRouteOperationSteps> opSteps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, routeCode.getRouteNumber(),
-                    routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate());
+            List<GRouteOperationSteps> opSteps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getAuditTrailRevision(), routeCode.getRoutingSequenceId(), businessUnitList, routeCode.getRouteNumber(),
+                    routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getRoutingRevision(), routeCode.getAlternate());
             if (opSteps != null && opSteps.size() > 0) {
                 for (GRouteOperationSteps opstep : opSteps) {
                     if (!isNullorEmpty(opstep.getOperationCode())) {
@@ -708,7 +715,7 @@ public class ManufacturingPlanService {
                             plan.getPartRevision(),
                             plan.getPlanNumber(),
                             plan.getPlanRevision(),
-                            plan.getMrpRouteRev(),
+                            plan.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                             plan.getAlternate(),
                             plan.getBusinessUnit(),
                             //origOperation,
@@ -786,10 +793,10 @@ public class ManufacturingPlanService {
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         
-        response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
-        List<GRouteOperationSteps> operationSteps = gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+        response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
+        List<GRouteOperationSteps> operationSteps = gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate());
         routingCodeService.sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
         response.setOperationSteps(operationSteps);
 
@@ -826,7 +833,7 @@ public class ManufacturingPlanService {
                 plan.getPartNumber(),
                 plan.getPartRevision(),
                 plan.getAlternate(),
-                plan.getMrpRouteRev(),
+                plan.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                 businessUnitService.getBusinessUnitList(plan.getBusinessUnit()),
                 plan.getPlanNumber(),
                 plan.getRouteNumber()
@@ -848,8 +855,8 @@ public class ManufacturingPlanService {
         GRouteCode routeCode;
         if(req.isUseHistory()) {
             routeCode = gRouteCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(),
-                    req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(),
-                    businessUnitList, "I", req.getRouteCode().getRouteNumber(), req.getRouteCode().getMrpRouteRev(),
+                    req.getRouteCode().getAuditTrailRevision(), req.getRouteCode().getRoutingSequenceId(),
+                    businessUnitList, "I", req.getRouteCode().getRouteNumber(), req.getRouteCode().getRoutingRevision(),
                     req.getRouteCode().getAlternate());
             routeCode.setRStatus("A");
         } else {
@@ -859,7 +866,7 @@ public class ManufacturingPlanService {
                     req.getRouteCode().getRouteNumber(),
                     req.getRouteCode().getPlanNumber(),
                     req.getRouteCode().getPlanRevision(),
-                    req.getRouteCode().getMrpRouteRev(),
+                    req.getRouteCode().getRoutingRevision(),
                     req.getRouteCode().getAlternate());
         }
 
@@ -879,8 +886,17 @@ public class ManufacturingPlanService {
             plan.setAlternate(routeCode.getAlternate());
         }
         if (plan != null && routeCode != null) {
-            if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
-                plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+
+            // TFS-2506384: Always update Routing Revision to match the route code being added
+            if(!isNullorEmpty(routeCode.getRoutingRevision())) {
+                plan.setRoutingRevision(routeCode.getRoutingRevision());
+
+                // TFS-2506384: For DELTEK interface, Part Revision must match Routing Revision (per requirement JMW-0009.04)
+                if (hasDeltekInterfaceProfile(plan.getBusinessUnit())) {
+                    logger.info("DELTEK interface detected for business unit " + plan.getBusinessUnit() +
+                        " - updating Part Revision to match Routing Revision: " + routeCode.getRoutingRevision());
+                    plan.setPartRevision(routeCode.getRoutingRevision());
+                }
             }
             plan.setRouteNumber(routeCode.getRouteNumber());
         }
@@ -902,13 +918,13 @@ public class ManufacturingPlanService {
         Map<Long, Long> prevSpecInstPkToUpdatedSpecInstSn = new HashMap<>();
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
                 req.getRouteCode().getRouteCode(),
-                req.getRouteCode().getRouteRev(),
+                req.getRouteCode().getAuditTrailRevision(),
                 req.getRouteCode().getRoutingSequenceId(),
                 businessUnitList,
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
                 req.getRouteCode().getPlanRevision(),
-                req.getRouteCode().getMrpRouteRev(),
+                req.getRouteCode().getRoutingRevision(),
                 req.getRouteCode().getAlternate());
 
         logger.error("TEMP : Route Operation Steps retrieved from DB are : "+steps);
@@ -941,7 +957,7 @@ public class ManufacturingPlanService {
                         plan.getPartRevision(),
                         plan.getPlanNumber(),
                         plan.getPlanRevision(),
-                        plan.getMrpRouteRev(),
+                        plan.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                         plan.getAlternate(),
                         plan.getBusinessUnit(),
                         instructionList,
@@ -1042,11 +1058,11 @@ public class ManufacturingPlanService {
         logger.error("TEMP : After saveObjectListOfOperationWithCapture");
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
         logger.error("TEMP : After convertMockDataToCloneDataSegmentForOperation");
-        response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate()));
+        response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeCode.getRoutingRevision(), routeCode.getAlternate()));
         logger.error("TEMP : response routeCode : "+response.getRouteCode());
-        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
+        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
         logger.error("TEMP : response OperationSteps : "+response.getOperationSteps());
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         logger.error("TEMP : After saving/updates to Route");
@@ -1368,15 +1384,15 @@ public class ManufacturingPlanService {
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GRouteCode rc = req.getRouteCode();
-        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeDetail(rc.getRouteCode(), rc.getRouteRev(), rc.getRoutingSequenceId(), businessUnitList, "A",
-                rc.getPlanNumber(), rc.getPlanRevision(), rc.getMrpRouteRev(), rc.getAlternate());
+        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeDetail(rc.getRouteCode(), rc.getAuditTrailRevision(), rc.getRoutingSequenceId(), businessUnitList, "A",
+                rc.getPlanNumber(), rc.getPlanRevision(), rc.getRoutingRevision(), rc.getAlternate());
 
-        List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList,
-                routeCode.getRouteNumber(), routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate());
+        List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getAuditTrailRevision(), routeCode.getRoutingSequenceId(), businessUnitList,
+                routeCode.getRouteNumber(), routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getRoutingRevision(), routeCode.getAlternate());
 
         List<GRouteOperationSteps> addsteps = req.getOperationSteps();
 
-        long newRouteRev = routeCode.getRouteRev() + 1;
+        long newRouteRev = routeCode.getAuditTrailRevision() + 1;
 
         // Optimization 1: Create a map of histPk to operation for quick lookup
         Map<Long, GOperation> operationByHistPkMap = getOperationByHistPkMap(addsteps);
@@ -1447,7 +1463,7 @@ public class ManufacturingPlanService {
             if (shouldClonePlanZeroSpecificInst && canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
                 //TODO: Time Lapse clone: Parameter passing
                 specInstructionService.cloneSpecicInstForOpStepWithPlanZero( addstep.getOperationCode(), addstep.getStepOrder(), addstep.getStepOrderSub(), plan.getPartNumber(), plan.getPartRevision(),
-                        plan.getPlanNumber(), plan.getPlanRevision(), plan.getMrpRouteRev(), plan.getAlternate(), plan.getBusinessUnit(), instructionList, dataSegmentsOfPlanZeroInsts, businessUnitList,
+                        plan.getPlanNumber(), plan.getPlanRevision(), plan.getRoutingRevision(), plan.getAlternate(), plan.getBusinessUnit(), instructionList, dataSegmentsOfPlanZeroInsts, businessUnitList,  // TFS-2506384: Changed from getMrpRouteRev()
                         routeCode.getRouteCode(), routeCode.getRouteNumber(), prevSpecInstPkToUpdatedSpecInstSn
                 );
             }
@@ -1486,8 +1502,8 @@ public class ManufacturingPlanService {
         customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
 
         response.setRouteCode(newRouteCode);
-        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getRouteRev(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
-                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
+        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getAuditTrailRevision(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
+                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getRoutingRevision(), newRouteCode.getAlternate()));
 
         return response;
     }
@@ -1637,7 +1653,7 @@ public class ManufacturingPlanService {
                 GRouteOperationSteps newstep = new GRouteOperationSteps();
                 copyProperties(step, newstep);
                 newstep.setGRouteOperationStepsPk(0);
-                newstep.setRouteRev(newRouteRev);
+                newstep.setAuditTrailRevision(newRouteRev);
                 gRouteOperationStepsDAO.saveOrUpdateGRouteOperationStepsInCurrentTransaction(newstep, true);
             }
         }
@@ -1746,11 +1762,11 @@ public class ManufacturingPlanService {
         newstep.setBusinessUnit(routeCode.getBusinessUnit());
         newstep.setRouteCode(routeCode.getRouteCode());
         newstep.setRouteNumber(routeCode.getRouteNumber());
-        newstep.setRouteRev(newRouteRev);
+        newstep.setAuditTrailRevision(newRouteRev);
         newstep.setRoutingSequenceId(routeCode.getRoutingSequenceId());
         newstep.setPlanNumber(routeCode.getPlanNumber());
         newstep.setPlanRevision(routeCode.getPlanRevision());
-        newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
+        newstep.setRoutingRevision(routeCode.getRoutingRevision());
         newstep.setAlternate(routeCode.getAlternate());
 
         String key = getUniqueKeysForRouteOperationStep(addstep);
@@ -1790,7 +1806,7 @@ public class ManufacturingPlanService {
         copyProperties(routeCode, newRouteCode);
         newRouteCode.setGRouteCodePk(0);
         newRouteCode.setRStatus("A");
-        newRouteCode.setRouteRev(newRouteRev);
+        newRouteCode.setAuditTrailRevision(newRouteRev);
         newRouteCode.setWhoModified(userInfo.getLoginId());
         newRouteCode.setDateModified(now);
         gRouteCodeDAO.saveOrUpdateRouteCodeInCurrentTransaction(newRouteCode, true);
@@ -1830,13 +1846,13 @@ public class ManufacturingPlanService {
         long decrementRevision = (fromUpdatePlan ? 1 : 0);
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
                 req.getRouteCode().getRouteCode(),
-                req.getRouteCode().getRouteRev(),
+                req.getRouteCode().getAuditTrailRevision(),
                 req.getRouteCode().getRoutingSequenceId(),
                 businessUnitList,
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
                 req.getRouteCode().getPlanRevision()- decrementRevision,
-                req.getRouteCode().getMrpRouteRev(),
+                req.getRouteCode().getRoutingRevision(),
                 req.getRouteCode().getAlternate());
         if(fromUpdatePlan) {
             opSteps = steps.stream().map(step -> step).collect(Collectors.toList());
@@ -1998,10 +2014,10 @@ public class ManufacturingPlanService {
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         
-        response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
-        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
+        response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
+        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
         
         //updating custom data element relation that were moved to approved
         if(specificInstResponse != null && instructionListRelation != null
@@ -2032,7 +2048,7 @@ public class ManufacturingPlanService {
         return result;
     }
     
-    public RoutingUpdateResponseDTO removeRoutingFromPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException {
+    public RoutingUpdateResponseDTO removeRoutingFromPlan(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException, IOException {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
         List<Object> saveObjectList = new ArrayList<>();
@@ -2040,6 +2056,31 @@ public class ManufacturingPlanService {
         long planNumber = routeCode.getPlanNumber();
         long planRevision = routeCode.getPlanRevision();
         routeCode.setRStatus("I");
+
+        // TFS-2506384: Update manufacturing plan header when removing routing
+        GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(planNumber, planRevision, businessUnitList, null);
+        if (plan != null) {
+            // Set Routing Revision to 'NEW'
+            plan.setRoutingRevision("NEW");
+
+            // Set Route Number to 1
+            plan.setRouteNumber(1);
+
+            // Set Alternate to blank
+            plan.setAlternate("");
+
+            // TODO TFS-2506384: Verify if Part Revision should also be cleared for DELTEK interface when removing routing
+            // If DELTEK requires Part Revision to match Routing Revision, consider clearing Part Revision here as well
+
+            // Save the updated plan
+            SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
+            savePlanReq.setManufacturingPlan(plan);
+            savePlanReq.setActivateOrInactivate(false);
+            saveUpdateManufacturingPlan(savePlanReq);
+
+            // TFS-2506384: Set the updated plan in response so client can update the header
+            response.setUpdatedPlan(new ManufacturingPlanDTO(plan));
+        }
         List<GOperation> operationList = operationDAO.getOperationCodeListByPlanNumber(null,businessUnitList,req.getPlanNumber(), req.getPlanRevision());
         for(GOperation op: operationList) {
             op.setRStatus("I");
@@ -2053,13 +2094,13 @@ public class ManufacturingPlanService {
         
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
                 routeCode.getRouteCode(),
-                routeCode.getRouteRev(),
+                routeCode.getAuditTrailRevision(),
                 routeCode.getRoutingSequenceId(),
                 businessUnitList,
                 routeCode.getRouteNumber(),
                 planNumber,
                 planRevision,
-                routeCode.getMrpRouteRev(),
+                routeCode.getRoutingRevision(),
                 routeCode.getAlternate());
         // TODO: for each step remove plan number and revision
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
@@ -2072,8 +2113,8 @@ public class ManufacturingPlanService {
         saveObjectList.addAll(updatedOperationSteps);
         gRouteCodeDAO.saveOrUpdateObjects(saveObjectList);
         
-        response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, "A",
-                routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate()));
+        response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeCode.getRouteCode(), routeCode.getAuditTrailRevision(), routeCode.getRoutingSequenceId(), businessUnitList, "A",
+                routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getRoutingRevision(), routeCode.getAlternate()));
         
         return response;
     }
@@ -2284,9 +2325,10 @@ public class ManufacturingPlanService {
         if(validPartNumber == null) {
             errorMessage = "ENTER_VALID_PART_NUMBER";
         }
-        
-        if (isNullorEmpty(manufacturingPlan.getMrpRouteRev())) {
-            errorMessage = "ENTER_MRP_REVISION";
+
+        // TFS-2506384: Changed from getMrpRouteRev() to getRoutingRevision()
+        if (isNullorEmpty(manufacturingPlan.getRoutingRevision())) {
+            errorMessage = "ENTER_ROUTING_REVISION";  // TFS-2506384: Changed from ENTER_MRP_REVISION
         }
 
         if (manufacturingPlan.getRouteNumber() <= 0) {
@@ -2299,7 +2341,7 @@ public class ManufacturingPlanService {
                     null,
                     manufacturingPlan.getPartNumber(),
                     manufacturingPlan.getPartRevision(),
-                    manufacturingPlan.getMrpRouteRev(),
+                    manufacturingPlan.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                     manufacturingPlan.getAlternate(),
                     null,
                     "A",
@@ -2440,7 +2482,7 @@ public class ManufacturingPlanService {
                         routeCodeToInactive.getRouteNumber(),
                         routeCodeToInactive.getPlanNumber(),
                         routeCodeToInactive.getPlanRevision(),
-                        routeCodeToInactive.getMrpRouteRev(),
+                        routeCodeToInactive.getRoutingRevision(),
                         routeCodeToInactive.getAlternate());
                 
                 if(stepsToInactive != null) {
@@ -2520,13 +2562,13 @@ public class ManufacturingPlanService {
                 List<Object> objectsToSaveOrUpdate = new ArrayList();
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                         priorPlanRouteCode.getRouteCode(),
-                        priorPlanRouteCode.getRouteRev(),
+                        priorPlanRouteCode.getAuditTrailRevision(),
                         priorPlanRouteCode.getRoutingSequenceId(),
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
                         priorPlanRouteCode.getPlanRevision(),
-                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getRoutingRevision(),
                         priorPlanRouteCode.getAlternate());
                 
                 for(GWorkOrders workOrder : workOrders) {
@@ -2535,7 +2577,7 @@ public class ManufacturingPlanService {
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
+                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
                     
                     //WR-2019-MFG-PLAN-0022.32
@@ -2545,7 +2587,7 @@ public class ManufacturingPlanService {
                     workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
                     //TODO:From Host
                     
-                    workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
+                    workOrder.setRoutingRevision(priorPlanRouteCode.getRoutingRevision());  // TFS-2506375
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                     workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -2572,7 +2614,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRStatus("A");
                         workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
                         workOrderOperationSteps.setStepOrderMtsn(0);
-                        workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                        workOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         if ("Y".equals(workOrderOperationSteps.getAltOperation())) {
                             workOrderOperationSteps.setOperationStatus("A");
@@ -2719,13 +2761,13 @@ public class ManufacturingPlanService {
             if (priorPlanRouteCode != null) {
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                         priorPlanRouteCode.getRouteCode(),
-                        priorPlanRouteCode.getRouteRev(),
+                        priorPlanRouteCode.getAuditTrailRevision(),  // TFS-2506384: Changed from getRouteRev()
                         priorPlanRouteCode.getRoutingSequenceId(),
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
                         priorPlanRouteCode.getPlanRevision(),
-                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                         priorPlanRouteCode.getAlternate());
                 for(GRouteOperationSteps step: priorRouteSteps) {
                     operationList.add(step.getOperationCode());
@@ -3011,7 +3053,7 @@ public class ManufacturingPlanService {
         findWorkOrderReqDto.setPartRevision(plan.getPartRevision());
         findWorkOrderReqDto.setAlternate(plan.getAlternate());
         findWorkOrderReqDto.setCheckAlternate(true);
-        findWorkOrderReqDto.setMrpRouteRev(plan.getMrpRouteRev());
+        findWorkOrderReqDto.setRoutingRevision(plan.getRoutingRevision());  // TFS-2506375
         findWorkOrderReqDto.setRouteNumber(plan.getRouteNumber());
         findWorkOrderReqDto.setCheckMrpRouteRev(true);
         findWorkOrderReqDto.setExcludeWorkOrderOpSteps(true);
@@ -3038,13 +3080,13 @@ public class ManufacturingPlanService {
             List<Object> objectsToSaveOrUpdate = new ArrayList();
             List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                     priorPlanRouteCode.getRouteCode(),
-                    priorPlanRouteCode.getRouteRev(),
+                    priorPlanRouteCode.getAuditTrailRevision(),  // TFS-2506384: Changed from getRouteRev()
                     priorPlanRouteCode.getRoutingSequenceId(),
                     businessUnitList,
                     priorPlanRouteCode.getRouteNumber(),
                     priorPlanRouteCode.getPlanNumber(),
                     priorPlanRouteCode.getPlanRevision(),
-                    priorPlanRouteCode.getMrpRouteRev(),
+                    priorPlanRouteCode.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                     priorPlanRouteCode.getAlternate());
 
             for (GWorkOrders workOrder : workOrders) {
@@ -3053,20 +3095,20 @@ public class ManufacturingPlanService {
                 populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                 workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
+                workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());  // TFS-2506384: Changed from getRouteRev()
                 workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
                 workOrder.setPlanNumber(planNumber == null ? 0 : planNumber.longValue());
                 workOrder.setPlanRevision(planRevision == null ? 0 : planRevision.longValue());
                 workOrder.setAlternate(plan.getAlternate());
                 workOrder.setPlanApprovalStatus("APPROVED");
                 workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + (increment ? 1 : 0));
-                workOrder.setRouteRev(!isNull(workOrder.getRouteRev()) ? (workOrder.getRouteRev() + (increment ? 1L : 0L)) : 1L);
+                workOrder.setAuditTrailRevision(!isNull(workOrder.getAuditTrailRevision()) ? (workOrder.getAuditTrailRevision() + (increment ? 1L : 0L)) : 1L);
 
                 workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                 workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
                 workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
 
-                workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
+                workOrder.setRoutingRevision(priorPlanRouteCode.getRoutingRevision());  // TFS-2506384: Changed from getMrpRouteRev()
                 workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                 workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                 workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -3103,7 +3145,7 @@ public class ManufacturingPlanService {
                     } else {
                         workOrderOperationSteps.setOperationStatus("W");
                     }
-                    workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                    workOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                     workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     workOrderSerive.decideStepPlanNumberWhileAddingWoOpStep(workOrderOperationSteps);
                     workOrderOperationSteps.setMfgPercentageCmplt(0L);
@@ -3216,6 +3258,7 @@ public class ManufacturingPlanService {
             
             //Transaction is here
              String rivision = null;
+             SnSpecInstructions snSpecInstructionsResponse = null; // Fix for TFS 2467783: Declare outside switch for scope access
              if (request.planItem != null) {
                  GManufacturingChangeRecord changeRecord = null;
                  switch (request.planItem) {
@@ -3225,7 +3268,7 @@ public class ManufacturingPlanService {
                                  request.businessUnit,
                                  userInfo.getLoginId(),
                                  session);
-                         rivision = String.valueOf(gRouteCodeResponse.getRouteRev());
+                         rivision = String.valueOf(gRouteCodeResponse.getAuditTrailRevision());
                          gPlanAppr.setApprovedBy(gRouteCodeResponse.getWhoModified());
                          gPlanAppr.setTransactedBy(gRouteCodeResponse.getWhoModified());
                          gPlanAppr.setItemValue(gRouteCodeResponse.getRouteCode());
@@ -3273,12 +3316,12 @@ public class ManufacturingPlanService {
                          manufacturingPlanDAO.updateRouteOperationStep(gOperationResponse, session);
                          break;
                      case "INSTRUCTIONS":
-                         SnSpecInstructions oldSpecInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), null);
-                         SnSpecInstructions snSpecInstructionsResponse = manufacturingPlanDAO.UpdateGInstruction(request.specInstSn,
-                                 request.businessUnit,
-                                 userInfo.getLoginId(),
-                                 session);
-                         rivision = String.valueOf(snSpecInstructionsResponse.getSpecInstRev());
+                        SnSpecInstructions oldSpecInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), null);
+                        snSpecInstructionsResponse = manufacturingPlanDAO.UpdateGInstruction(request.specInstSn,
+                                request.businessUnit,
+                                userInfo.getLoginId(),
+                                session);
+                        rivision = String.valueOf(snSpecInstructionsResponse.getSpecInstRev());
                          gPlanAppr.setApprovedBy(snSpecInstructionsResponse.getWhoModified());
                          gPlanAppr.setPlanApprovalStatus(snSpecInstructionsResponse.getPlanApprovalStatus());
                          gPlanAppr.setTransactedBy(snSpecInstructionsResponse.getWhoModified());
@@ -3291,7 +3334,9 @@ public class ManufacturingPlanService {
                                  request.planRevision,
                                  businessUnitList,
                                  "S", "WAITING");
-                         updateSnInstructionsDataSegments(snSpecInstructionsResponse, oldSpecInstruction);
+                         // Fix for TFS 2467783: Copy data segments from old revision (source) to new revision (destination)
+                        updateSnInstructionsDataSegments(snSpecInstructionsResponse, oldSpecInstruction);
+                        logger.info("TFS2467783_DEBUG: Direct approval - updateSnInstructionsDataSegments completed successfully");
                          session.flush();
                          session.clear();
                          if (!isNull(changeRecord)) {
@@ -3327,7 +3372,8 @@ public class ManufacturingPlanService {
                          
                          List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrderResponse.getWorkOrder(), 
                                 businessUnitList, 
-                                gWorkOrderResponse.getRouteRev());
+                                gWorkOrderResponse.getAuditTrailRevision(),
+                                 true);
                          if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
                                     .filter(element -> "NEW".equals(element.getPlanApprovalStatus()))
@@ -3336,7 +3382,7 @@ public class ManufacturingPlanService {
                             if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                                 gWorkOrderOperationStepses.forEach(element -> {
                                         element.setPlanApprovalStatus("WAITING");
-                                        element.setRouteRev(gWorkOrderResponse.getRouteRev());
+                                        element.setAuditTrailRevision(gWorkOrderResponse.getAuditTrailRevision());
                                         element.setDateModifiedStep(gWorkOrderResponse.getDateModifiedRouting());
                                         element.setWhoModifiedStep(gWorkOrderResponse.getWhoModifiedRouting());
                                     }
@@ -3443,6 +3489,13 @@ public class ManufacturingPlanService {
                 } else if("INSTRUCTIONS".equals(request.getPlanItem())) {
                     SnSpecInstructions snInstruction = snSpecInstDAO.getSpecificInstructionDetails(request.getSpecInstSn(), request.getBusinessUnit(), session);
                     response.setSnSpecInstructionsResponse(snInstruction);
+
+                    // Fix for TFS 2467783: Migrate data segments to final APPROVED revision
+                    if (snSpecInstructionsResponse != null) {
+                        updateSnInstructionsDataSegments(snInstruction, snSpecInstructionsResponse);
+                        logger.info("TFS2467783_DEBUG: Final APPROVED - updateSnInstructionsDataSegments completed successfully");
+                    }
+
                     GManufacturingChangeRecord changeRecord = updateChangeEventForAll(
                             session,
                             request.getPlanNumber(),
@@ -3556,13 +3609,13 @@ public class ManufacturingPlanService {
                                     workOrderDAO.getGWorkOrder(session, request.getItemValue(), businessUnitList);
                             long changeEventNum = gWorkOrders.getChangeEventNum();
                             gWorkOrders.setChangeEventNum(changeEventNum - 1);
-                            long routeRev = gWorkOrders.getRouteRev();
+                            long auditTrailRevision = gWorkOrders.getAuditTrailRevision();
                             Long newRouteRev = workOrderDAO.getMaxGWoOpStepsRouteRev(session, request.getItemValue(), gWorkOrders.getBusinessUnit());
-                            if(isNull(newRouteRev) || newRouteRev < routeRev) {
-                                newRouteRev = routeRev;
+                            if(isNull(newRouteRev) || newRouteRev < auditTrailRevision) {
+                                newRouteRev = auditTrailRevision;
                             }
                             newRouteRev++;
-                            gWorkOrders.setRouteRev(newRouteRev);
+                            gWorkOrders.setAuditTrailRevision(newRouteRev);
                             gWorkOrders.setWorkOrderRevision(gWorkOrders.getWorkOrderRevision() + 1);
                             gWorkOrders.setPlanApprovalStatus("APPROVED");
                             gWorkOrders.setHoldStepOrder(null);
@@ -3586,7 +3639,7 @@ public class ManufacturingPlanService {
                                 childWO.setPlanApprovalStatus("APPROVED");
                                 childWO.setHoldStepOrder(null);
                                 childWO.setHoldStepOrderSub(null);
-                                childWO.setRouteRev(childWO.getRouteRev() + 1);
+                                childWO.setAuditTrailRevision(childWO.getAuditTrailRevision() + 1);
                                 childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
                                 childWO.setWhoModifiedRouting(userInfo.getLoginId());
                                 childWO.setDateModifiedRouting(now);
@@ -3624,7 +3677,7 @@ public class ManufacturingPlanService {
                                 if(isNull(found)) {
                                     filteredOperationSteps.add(record);
                                 } else {
-                                    if(found.getRouteRev() < record.getRouteRev()) {
+                                    if(found.getAuditTrailRevision() < record.getAuditTrailRevision()) {
                                         filteredOperationSteps.remove(found);
                                         filteredOperationSteps.add(record);
                                     }
@@ -3837,12 +3890,12 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(BaseRequestDTO request) {
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(MfgPlanforDashboardRequestDTO request) {
         ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
         List<String> allowedApprovalGroupsList = getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(userInfo.getBusinessUnit());
-        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlanForDashBoard(allowedApprovalGroupsList, userInfo.getBusinessUnit(), businessUnitList));
+        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlanForDashBoard(request.getRespForAppr(), userInfo.getBusinessUnit(), businessUnitList));
         return response;
     }
 
@@ -3852,13 +3905,13 @@ public class ManufacturingPlanService {
         if(!isNull(routeCode)){
             gRouteOpSteps = gRouteCodeDAO.getRouteOperationDetail(
                     routeCode.getRouteCode(),
-                    routeCode.getRouteRev(),
+                    routeCode.getAuditTrailRevision(),
                     routeCode.getRoutingSequenceId(),
                     businessUnitList,
                     routeCode.getRouteNumber(),
                     routeCode.getPlanNumber(),
                     routeCode.getPlanRevision(),
-                    routeCode.getMrpRouteRev(),
+                    routeCode.getRoutingRevision(),
                     routeCode.getAlternate());
         }
         return gRouteOpSteps;
@@ -4328,13 +4381,13 @@ public class ManufacturingPlanService {
                 List<Object> objectsToSaveOrUpdate = new ArrayList();
                 List<GRouteOperationSteps> priorRouteSteps = gRouteCodeDAO.getRouteOperationDetail(
                         priorPlanRouteCode.getRouteCode(),
-                        priorPlanRouteCode.getRouteRev(),
+                        priorPlanRouteCode.getAuditTrailRevision(),  // TFS-2506384: Changed from getRouteRev()
                         priorPlanRouteCode.getRoutingSequenceId(),
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
                         priorPlanRouteCode.getPlanRevision(),
-                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                         priorPlanRouteCode.getAlternate());
 
                 for(GWorkOrders workOrder : workOrders) {
@@ -4343,14 +4396,14 @@ public class ManufacturingPlanService {
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
-                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getRouteRev());
+                    workOrder.setTemplateRouteRevUsed(priorPlanRouteCode.getAuditTrailRevision());  // TFS-2506384: Changed from getRouteRev()
                     workOrder.setTemplateRouteNumberUsed(priorPlanRouteCode.getRouteNumber());
 
                     workOrder.setHostLastImportDate(priorPlanRouteCode.getHostLastImportDate());
                     workOrder.setHostMrpType(priorPlanRouteCode.getHostMrpType());
                     workOrder.setHostOrganization(priorPlanRouteCode.getHostOrganization());
 
-                    workOrder.setMrpRouteRev(priorPlanRouteCode.getMrpRouteRev());
+                    workOrder.setRoutingRevision(priorPlanRouteCode.getRoutingRevision());  // TFS-2506375  // TFS-2506384: Changed from getMrpRouteRev()
                     workOrder.setRouteReleased(priorPlanRouteCode.getRouteReleased());
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                     workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
@@ -4376,7 +4429,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRStatus("A");
                         workOrderOperationSteps.setGWorkOrderOperStepsPk(0);
                         workOrderOperationSteps.setStepOrderMtsn(0);
-                        workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                        workOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         if("Y".equals(workOrderOperationSteps.getAltOperation())) {
                             workOrderOperationSteps.setOperationStatus("A");
@@ -4430,14 +4483,14 @@ public class ManufacturingPlanService {
         List<String> businessUnitListForReport = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ReportResponseDTO response = new ReportResponseDTO();
         Map parameters = new HashMap();
-        
-        StringBuilder planComments = new StringBuilder();
-        StringBuilder changeComments = new StringBuilder();
-        
+
+        List<MemoTextForReportDTO> planCommentsContent = new ArrayList<>();
+        List<MemoTextForReportDTO> changeCommentsContent = new ArrayList<>();
+
         ManufacturingPlanReportApprovalDTO planApproval = new ManufacturingPlanReportApprovalDTO();
         PageHeaderInfoMfgPlanReportDTO mfgPlanPageHeaderInfo = new PageHeaderInfoMfgPlanReportDTO();
 
-        parameters.put("planData", fillManufacturingPlanPlanHeaderData(request, planComments, changeComments, planApproval,
+        parameters.put("planData", fillManufacturingPlanPlanHeaderData(request, planCommentsContent, changeCommentsContent, planApproval,
                 businessUnits, attachmentList, mfgPlanPageHeaderInfo));
         parameters.put("summaryChangeData", fillManufacturingPlanSummaryChangeData(request, businessUnits));
         if(request.getPrintPlanApprovals() && !planApproval.getApprovalList().isEmpty()) {
@@ -4449,8 +4502,8 @@ public class ManufacturingPlanService {
         parameters.put("routingListData", fillManufacturingPlanRouteData(request, attachmentList, true));
         parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
         parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnitListForReport, attachMgr));
-        parameters.put("planComments", planComments.toString());
-        parameters.put("changeComments", changeComments.toString());
+        parameters.put("planCommentsContent", planCommentsContent);
+        parameters.put("changeCommentsContent", changeCommentsContent);
 
         parameters.put("isWasReport", request.getIsWasReport());
         parameters.put("printOpCodeDetail",request.getPrintOpCodeDetail());
@@ -4498,14 +4551,14 @@ public class ManufacturingPlanService {
     
     private List<GRouteOperationStepsDetailsDTO> getRouteOperationStepsDetailsForRoute(GRouteCode routeCode) {
         return gRouteCodeDAO.getRouteOperationStepList(routeCode.getRouteCode(),
-                            routeCode.getRouteRev(),
+                            routeCode.getAuditTrailRevision(),
                             routeCode.getRouteNumber(),
                             routeCode.getRoutingSequenceId(),
                             routeCode.getBusinessUnit(),
                             businessUnitService.getBusinessUnitList(routeCode.getBusinessUnit()),
                             routeCode.getPlanNumber(),
                             routeCode.getPlanRevision(),
-                            routeCode.getMrpRouteRev(),
+                            routeCode.getRoutingRevision(),
                             routeCode.getAlternate());
     }
 
@@ -4800,20 +4853,20 @@ public class ManufacturingPlanService {
         return operationCodeData;
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanPlanHeaderData(GetManufacturingPlanReportRequestDTO request, StringBuilder planComments,
-                                                                           StringBuilder changeComments, ManufacturingPlanReportApprovalDTO planApproval,
+    private JRBeanCollectionDataSource fillManufacturingPlanPlanHeaderData(GetManufacturingPlanReportRequestDTO request, List<MemoTextForReportDTO> planCommentsContent,
+                                                                           List<MemoTextForReportDTO> changeCommentsContent, ManufacturingPlanReportApprovalDTO planApproval,
                                                                            List<String> businessUnits, List <AttachmentRequestDTO> attachmentList,
                                                                            PageHeaderInfoMfgPlanReportDTO mfgPlanPageHeaderInfo) {
         JRBeanCollectionDataSource manufacturingPlanDataSource = null;
         ManufacturingPlanDTO manufacturingPlan = manufacturingPlanDAO.getManufacturingPlanForReport(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), businessUnits);
         if (!isNull(manufacturingPlan)) {
-            String planComment = getMemoHtmlForModule(manufacturingPlan.getPlanCommentsMtsn(), manufacturingPlan.getBusinessUnit());
-            String changeComment = getMemoHtmlForModule(manufacturingPlan.getChangeCommentsMtsn(), manufacturingPlan.getBusinessUnit());
-            if (!isNullorEmpty(planComment)) {
-                planComments.append(planComment);
+            List<MemoTextForReportDTO> planComments = reportService.getPrintableMemoTextDtoFromMtsn("G", manufacturingPlan.getBusinessUnit(), manufacturingPlan.getPlanCommentsMtsn());
+            List<MemoTextForReportDTO> changeComments = reportService.getPrintableMemoTextDtoFromMtsn("G", manufacturingPlan.getBusinessUnit(), manufacturingPlan.getChangeCommentsMtsn());
+            if (!planComments.isEmpty()) {
+                planCommentsContent.addAll(planComments);
             }
-            if (!isNullorEmpty(changeComment)) {
-                changeComments.append(changeComment);
+            if (!changeComments.isEmpty()) {
+                changeCommentsContent.addAll(changeComments);
             }
             manufacturingPlanDataSource = reportService.convertSingleObjectToJRBeanCollection(manufacturingPlan);
             fillManufacturingPlanGenericApprovalData(planApproval, request, manufacturingPlan, attachmentList);
@@ -5090,7 +5143,7 @@ public class ManufacturingPlanService {
                 ":"+ snSpecInstructions.getOperationCode() +
                 ":" + snSpecInstructions.getRouteCode() +
                 ":" + snSpecInstructions.getRouteNumber()  +
-                ":" + snSpecInstructions.getMrpRouteRev() +
+                ":" + snSpecInstructions.getRoutingRevision() +  // TFS-2506375
                 ":" + snSpecInstructions.getAttachmentGrp() +
                 ":"+ snSpecInstructions.getAttachmentGrpViewable() +
                 ":" + snSpecInstructions.getSpecInstMtsn() +
@@ -5117,8 +5170,7 @@ public class ManufacturingPlanService {
         for(SnSpecInstructions specInstructions : specificInstructionList){
             SnSpecInstructionsReportDTO specInstructionsReportDTO = new SnSpecInstructionsReportDTO();
             copyProperties(specInstructions, specInstructionsReportDTO);
-            String specInstComment = getTextForMfgReport(specInstructionsReportDTO.getSpecInstMtsn(), specInstructionsReportDTO.getBusinessUnit());
-            List<MemoTextForReportDTO> memoTextForReportDTOList = utilService.getMemoTextForReportDTO(specInstComment);
+            List<MemoTextForReportDTO> memoTextForReportDTOList = reportService.getPrintableMemoTextDtoFromMtsn("SN", specInstructionsReportDTO.getBusinessUnit(), specInstructionsReportDTO.getSpecInstMtsn());
             CustomElementGetRequestDTO customElementGetRequest = new CustomElementGetRequestDTO(specInstructions.getSnSpecInstructionsPk(),
                     specInstructions.getSpecInstRev(), specInstructions.getBusinessUnit(), "SNS", "specificInstructions");
             CustomElementGetResponseDTO customElementResponse = customDataCaptureService.getElementsByCustomRecord(customElementGetRequest);
@@ -5195,11 +5247,13 @@ public class ManufacturingPlanService {
         List<GWorkOrderOperationSteps> oldWoSteps = workOrderDAO.getGWorkOrderOperationStepsWithoutAlternateCheck(
                 workOrder.getWorkOrder(),
                 workOrder.getBusinessUnit(),
-                workOrder.getRouteRev());
+                workOrder.getAuditTrailRevision());
+        List<GWorkOrderOperationSteps> allOldWoOpSteps = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(),
+                businessUnitList, workOrder.getAuditTrailRevision(), false);
 
         Date now = dateUtils.getCurrentUTCDate();
 
-        workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+        workOrder.setAuditTrailRevision(workOrder.getAuditTrailRevision() + 1);
         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
         workOrder.setDateModifiedRouting(now);
         workOrder.setWhoModifiedRouting(userInfo.getLoginId());
@@ -5265,7 +5319,7 @@ public class ManufacturingPlanService {
 
             newStep.setWhoModifiedStep(userInfo.getLoginId());
             newStep.setDateModifiedStep(now);
-            newStep.setRouteRev(workOrder.getRouteRev());
+            newStep.setAuditTrailRevision(workOrder.getAuditTrailRevision());
             newStep.setChangeEventNum(workOrder.getChangeEventNum());
             newStep.setStepSn(0L);
 
@@ -5354,6 +5408,9 @@ public class ManufacturingPlanService {
             }
 
             newStep.setMfgPercentageCmplt(0L);
+            allOldWoOpSteps.stream().filter(step ->
+                            step.getStepOrder() == newStep.getStepOrder() && step.getStepOrderSub() == newStep.getStepOrderSub())
+                    .findAny().ifPresent(oldOpStep -> newStep.setGroupId(oldOpStep.getGroupId()));
             workOrderDAO.saveGWorkOrderOperationSteps(newStep, true);
         }
 
@@ -5367,7 +5424,7 @@ public class ManufacturingPlanService {
         }
 
         List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(),
-                workOrder.getBusinessUnit(), businessUnitList, workOrder.getRouteRev());
+                workOrder.getBusinessUnit(), businessUnitList, workOrder.getAuditTrailRevision());
         response.setWorkOrder(workOrder);
         response.setWoOperationStepsList(workOrderSerive.getWoOpStepRelText(WoOpStepRelList));
         return response;
@@ -5493,7 +5550,7 @@ public class ManufacturingPlanService {
             instruction.setDateModified(currentDBDate);
             instruction.setPartNumber(toPlan.getPartNumber());
             instruction.setPartRevision(toPlan.getPartRevision());
-            instruction.setMrpRouteRev(toPlan.getMrpRouteRev());
+            instruction.setRoutingRevision(toPlan.getRoutingRevision());  // TFS-2506375
             instruction.setAlternate(toPlan.getAlternate());
             instruction.setStepOrder(step.getStepOrder());
             instruction.setStepOrderSub(step.getStepOrderSub());
@@ -5587,7 +5644,7 @@ public class ManufacturingPlanService {
         List<GWorkOrderOperationSteps> oldWoSteps = workOrderDAO.getGWorkOrderOperationStepsWithoutAlternateCheck(
                 workOrder.getWorkOrder(),
                 workOrder.getBusinessUnit(),
-                workOrder.getRouteRev());
+                workOrder.getAuditTrailRevision());
         for(GWorkOrderOperationSteps oldStep : oldWoSteps) {
             String opStepKey = oldStep.getOperationCode() + oldStep.getStepOrder() + oldStep.getStepOrderSub();
             opStepToGroupIdMap.put(opStepKey, oldStep.getGroupId());
@@ -5687,7 +5744,7 @@ public class ManufacturingPlanService {
             childWO.setPlanApprovalStatus("APPROVED");
             childWO.setDateModifiedRouting(now);
             childWO.setChangeEventParentWorkOrder(null);
-            childWO.setRouteRev(childWO.getRouteRev() + 1);
+            childWO.setAuditTrailRevision(childWO.getAuditTrailRevision() + 1);
             childWO.setWorkOrderRevision(childWO.getWorkOrderRevision() + 1);
             childWO.setWhoModifiedRouting(workOrder.getWhoModifiedRouting());
             childWO.setHoldStepOrder(null);
@@ -5716,7 +5773,7 @@ public class ManufacturingPlanService {
                 copyProperties(parentOpStep, updatedChildOpStep);
                 updatedChildOpStep.setWorkOrder(childWO.getWorkOrder());
                 updatedChildOpStep.setBusinessUnit(childWO.getBusinessUnit());
-                updatedChildOpStep.setRouteRev(childWO.getRouteRev());
+                updatedChildOpStep.setAuditTrailRevision(childWO.getAuditTrailRevision());
                 updatedChildOpStep.setChangeEventNum(childWO.getChangeEventNum());
                 updatedChildOpStep.setWhoModifiedStep(userInfo.getLoginId());
                 updatedChildOpStep.setDateModifiedStep(now);
@@ -5798,7 +5855,7 @@ public class ManufacturingPlanService {
         mfgPlanPageHeaderInfo.setPlanRev(manufacturingPlan.getPlanRevision());
         mfgPlanPageHeaderInfo.setPartNum(manufacturingPlan.getPartNumber());
         mfgPlanPageHeaderInfo.setPartRev(manufacturingPlan.getPartRevision());
-        mfgPlanPageHeaderInfo.setMrpRouteRev(manufacturingPlan.getMrpRouteRev());
+        mfgPlanPageHeaderInfo.setRoutingRevision(manufacturingPlan.getRoutingRevision());  // TFS-2506375
         mfgPlanPageHeaderInfo.setAlternate(manufacturingPlan.getAlternate() != null ? manufacturingPlan.getAlternate() : "");
         mfgPlanPageHeaderInfo.setRouteCode(manufacturingPlan.getRouteCode());
         mfgPlanPageHeaderInfo.setRouteNumber(manufacturingPlan.getRouteNumber()); // it is the route number of mfg plan not route code
@@ -5810,7 +5867,7 @@ public class ManufacturingPlanService {
                 "Rev: " + mfgPlanPageHeaderInfo.getPlanRev() + spaceAfterAttribute +
                 "PN: " + mfgPlanPageHeaderInfo.getPartNum() + spaceAfterAttribute +
                 "Rev: " + mfgPlanPageHeaderInfo.getPartRev() + spaceAfterAttribute +
-                "Routing Rev: " + mfgPlanPageHeaderInfo.getMrpRouteRev() + spaceAfterAttribute +
+                "Routing Rev: " + mfgPlanPageHeaderInfo.getRoutingRevision() + spaceAfterAttribute +  // TFS-2506375
                 "Alternate: " + mfgPlanPageHeaderInfo.getAlternate() + spaceAfterAttribute +
                 "Route Code: " + mfgPlanPageHeaderInfo.getRouteCode() + spaceAfterAttribute +
                 "Route Number: " + mfgPlanPageHeaderInfo.getRouteNumber();
@@ -5890,8 +5947,18 @@ public class ManufacturingPlanService {
                 routeCode.getPlanRevision(), businessUnitList, null);
         SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
         plan.setAlternate(routeCode.getAlternate());
-        if(!isNullorEmpty(routeCode.getMrpRouteRev()) && "NEW".equals(plan.getMrpRouteRev())) {
-            plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+
+        // TFS-2506384: Changed to use getRoutingRevision/setRoutingRevision instead of getMrpRouteRev/setMrpRouteRev
+        //Manufacturing plan header's routing revision should be updated regardless of the value
+        if(!isNullorEmpty(routeCode.getRoutingRevision())) {
+            plan.setRoutingRevision(routeCode.getRoutingRevision());
+
+            // TFS-2506384: For DELTEK interface, also update Part Revision to match Routing Revision
+            if (hasDeltekInterfaceProfile(plan.getBusinessUnit())) {
+                logger.info("DELTEK interface detected for business unit " + plan.getBusinessUnit() +
+                    " - updating Part Revision to match Routing Revision: " + routeCode.getRoutingRevision());
+                plan.setPartRevision(routeCode.getRoutingRevision());
+            }
         }
         if(newRoute) {
             plan.setRouteNumber(routeCode.getRouteNumber());
@@ -5905,6 +5972,20 @@ public class ManufacturingPlanService {
             );
         }
         return savePlanResp;
+    }
+
+    // TFS-2506384: Check if business unit has DELTEK interface profile
+    private boolean hasDeltekInterfaceProfile(String businessUnit) {
+        try {
+            List<InterfaceProfileToBuDTO> interfaceProfiles = interfaceDAO.getInterfaceProfiles(businessUnit);
+            if (interfaceProfiles != null) {
+                return interfaceProfiles.stream()
+                    .anyMatch(profile -> EnumTypes.MRP_TYPE.DELTEK.getValue().equals(profile.getMrpType()));
+            }
+        } catch (Exception e) {
+            logger.error("Error checking DELTEK interface profile for business unit: " + businessUnit, e);
+        }
+        return false;
     }
 
     private void inactivateExistingSpecificInstructions(List<SnSpecInstructions> specificInstructionsList) {
@@ -5987,7 +6068,7 @@ public class ManufacturingPlanService {
                                     plan.getPartRevision(),
                                     step.getPlanNumber(),
                                     step.getPlanRevision(),
-                                    step.getMrpRouteRev(),
+                                    step.getRoutingRevision(),  // TFS-2506384: Changed from getMrpRouteRev()
                                     step.getAlternate(),
                                     step.getBusinessUnit(),
                                     instructionList,
@@ -6070,9 +6151,14 @@ public class ManufacturingPlanService {
             hasLockedRecords |= appendLockedRecords(lockMessage, "Specific Instruction", snList, "SN", businessUnitList);
         }
         if (hasLockedRecords) {
+            String message = "";
+            if(request.getActionItem().equals("CANCEL_PLAN_REVISION")) {
+                message = PropertyUtil.getString("MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_REVISION_UPDATE");
+            } else if(request.getActionItem().equals("READY_FOR_APPROVAL")){
+                message = PropertyUtil.getString("MFGPLAN_ASSOCIATED_LOCK_STATUS_CHECK_FOR_APPPROVAL_STATUS_UPDATE");
+            }
             responseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            responseDTO.setMessage("One or more Plan Associated Records are in a locked state by another user so the Revision cannot be cancelled.\n\n"
-                    + lockMessage);
+            responseDTO.setMessage( message + lockMessage);
         }
         return responseDTO;
     }
@@ -6112,7 +6198,7 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(gWorkOrders.getBusinessUnit());
         List<WoOpStepResultDTO> opStepsOfLastApprovedWorkOrder = getOpStepsOfLastApprovedWorkOrder(gWorkOrders, businessUnitList);
         List<WoOpStepResultDTO> opStepsOfCurrentWorkOrder = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit(),
-                businessUnitList, gWorkOrders.getRouteRev());
+                businessUnitList, gWorkOrders.getAuditTrailRevision());
         checkAndIncreaseWorkOrderCallBoardCount(opStepsOfLastApprovedWorkOrder, opStepsOfCurrentWorkOrder);
         checkAndDecreaseWordOrderCallBoardCount(opStepsOfLastApprovedWorkOrder, opStepsOfCurrentWorkOrder);
     }
@@ -6140,7 +6226,7 @@ public class ManufacturingPlanService {
         if (approvedWorkOrderAudits.isEmpty() || approvedWorkOrderAudits.size() < 2) {
             return new ArrayList<>();
         }
-        long routeRevOfLastApprovedWorkOrder = approvedWorkOrderAudits.get(1).getRouteRev();
+        long routeRevOfLastApprovedWorkOrder = approvedWorkOrderAudits.get(1).getAuditTrailRevision();
         return workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(gWorkOrders.getWorkOrder(), gWorkOrders.getBusinessUnit(), businessUnitList, routeRevOfLastApprovedWorkOrder);
     }
 
@@ -6244,6 +6330,17 @@ public class ManufacturingPlanService {
             }
         }
         return new ArrayList<>(followingInspectionSteps);
+    }
+
+    public RecordLockStatusDTO getRecordLockStatusForPlanUpdate(long planNumber, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        ManufacturingPlanDTO manufacturingPlanDTO = manufacturingPlanDAO.getLatestManufacturingPlan(planNumber, businessUnit, businessUnitList);
+        RecordLockStatusDTO recordLockStatus = new RecordLockStatusDTO();
+        recordLockStatus.setLockedBy(this.userInfo.getLoginId());
+        recordLockStatus.setLockSn(planNumber);
+        recordLockStatus.setModuleCode("PLAN-UPDATE");
+        recordLockStatus.setAdditionalInfo(manufacturingPlanDTO);
+        return recordLockStatus;
     }
 }
 

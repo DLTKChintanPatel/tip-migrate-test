@@ -138,6 +138,9 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                             }
                             this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmPersonnelDTO;
                         }
+                        if (this.domain.isNewRecord()) {
+                            this.domain.isGridUninitializedAfterRecordCreation = true;
+                        }
                         this.domain.saveCancel();
                         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
                         this.domain.loginIdModified = false;
@@ -260,5 +263,11 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             this.userAcceptedAllWarnings = true;
             this.saveData(record);
         }
+    }
+
+    setRecord(record: TmPersonnelDTO) {
+        this.domain.currentSelectedRecord = record;
+		this.domain.currentRecord = record;
+        this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex
     }
 }

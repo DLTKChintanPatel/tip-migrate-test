@@ -1,14 +1,14 @@
-import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { Router } from '@angular/router';import lodash from "lodash";
+import $log from 'hlog'
+import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { NotificationService } from "../../common/notification/notification.service";
+import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
+import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
+import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { AdvProductQualityDomain, ApqData, ApqDateTypeKeys, APQDomainEvents, ExtendedApqRecord } from "./advProductQuality.domain";
 import { AdvProductQualityService } from "./advProductQuality.svc";
 import { AdvProductQualityRequestDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityRequestDTO.model";
@@ -59,6 +59,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
+        this.activate();
         this.recordLockIsProcessing = false;
         this.subscribeForRecordLockNotification();
     }
@@ -107,7 +108,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(stateParams = {}, alternateBroadcastMessage: APQDomainEvents = null) {
-        if (objectIsEmpty(stateParams) && this.navigationService.getCurrentState().name.includes('app.advproductquality.apqidentification')) {
+        if (objectIsEmpty(stateParams) && this.navigationService.getCurrentState().name.includes('/app/advproductquality/apqidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
@@ -464,30 +465,53 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb: ApqCustomData[]) {
+    assignCustomDataToElement(dataFromDb: ApqCustomData[], isFlowing?: boolean, isfromOtherModule?: boolean) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let key of this.lookUpUIElementById.keys()) {
-                    const element = this.lookUpUIElementById.get(key);
+                for (let element of this.lookUpUIElementById.values()) {
                     if (dataFromDb[i].elementId == element.elementId) {
                         switch (element.elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
+                                // For flowable custom elements (from item master), use textValue; for saved data, use textValue
+                                let valueToSet = dataFromDb[i].textValue;
+                                this.customElementData[dataFromDb[i].elementId] = valueToSet;
+                                break;
                             case 'radiogroup':
-                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
-                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
-                                        element.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
-                                    });
+                                    if(!isFlowing) {
+                                        this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                            this.customElementData[dataFromDb[i].elementId] = data.text;
+                                            element.memoTextOriginal = "";
+                                        });
+
+                                    } else {
+                                        this.getItemMasterMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                            this.customElementData[dataFromDb[i].elementId] = data.text;
+                                            element.memoTextOriginal = "";
+                                        });
+                                    }
                                 } else {
-                                    this.customElementData[dataFromDb[i].elementId] = "";
+                                    this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue || "";
+                                    if (element.memoTextOriginal !== undefined) {
+                                        element.memoTextOriginal = "";
+                                    }
                                 }
-                                if (dataFromDb[i].attachmentGrp) {
+                                if (dataFromDb[i].attachmentGrp && element.attachmentSettings) {
+                                    if (isfromOtherModule) {
+                                        this.copyAttachmentFromSourceModuleToDestModule("G" as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                            "APQ", this.userData.businessUnit).then(data => {
+                                            element.attachmentSettings.attachmentGrp = data;
+                                        });
+                                    } else {
+                                        element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    }
+                                } else if(element.attachmentSettings) {
                                     element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
@@ -496,15 +520,35 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[dataFromDb[i].elementId] = dateToFrmtDateDetailedWithoutAmPm(dataFromDb[i].dateValue);
+                            case 'datetimepicker':
+                            case 'datetimewithstamp':
+                                let dateValue = dataFromDb[i].dateValue;
+                                if (dateValue) {
+                                    this.customElementData[dataFromDb[i].elementId] = typeof dateValue === 'string' ? new Date(dateValue) : dateValue;
+                                } else {
+                                    this.customElementData[dataFromDb[i].elementId] = null;
+                                }
                                 break;
                             case 'timeControlled':
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
-                                this.customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
+                                if (dataFromDb[i].startTime) {
+                                    this.customElementData[dataFromDb[i].elementId + 'ev2'] = typeof dataFromDb[i].startTime === 'string' ? new Date(dataFromDb[i].startTime) : dataFromDb[i].startTime;
+                                }
+                                if (dataFromDb[i].endTime) {
+                                    this.customElementData[dataFromDb[i].elementId + 'ev3'] = typeof dataFromDb[i].endTime === 'string' ? new Date(dataFromDb[i].endTime) : dataFromDb[i].endTime;
+                                }
                                 break;
                             default:
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
+                        }
+                    } else if(typeof element.elementId == "number" && this.customElementData[element.elementId] && !dataFromDb.find(item => item.elementId === element.elementId)) {
+                        this.customElementData[element.elementId] = null;
+                        if(element.attachmentSettings) {
+                            element.attachmentSettings.attachmentGrp = 0;
+                        }
+                        if(element.elementType == "radiogroup") {
+                            this.customElementData[ element.elementId ] = this.lookUpUIElementById.get(element.elementId).defaultSelectedOption;
                         }
                     }
                 }
@@ -516,6 +560,20 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "moduleType": 'APQ',
+            "rStatus": 'A',
+            "mtsn": mtsn
+        };
+        return firstValueFrom(this.advProductQualityService.getMemoText(params)).then(data => {
+            if (data) {
+                return data;
+            }
+        });
+    }
+
+    getItemMasterMemoTextByMtsn(mtsn: number) {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": 'G',
             "rStatus": 'A',
             "mtsn": mtsn
         };
@@ -727,7 +785,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
+                            data.memoText = this.customElementData[+key];
                             if (data.memoText != element.memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -1001,7 +1059,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
             this.domain.subscribedRecords.push({
-                topicSn: this.getCurrentRecordSn(), 
+                topicSn: this.getCurrentRecordSn(),
                 scope: this
             });
         }
@@ -1118,6 +1176,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
+        $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -1167,7 +1226,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -1193,5 +1252,24 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 }
                 this.domain.dispatchEvent("RECORD_REFRESHED");
             });
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("APQ hasUnsavedChanges called - isApqCreating:", this.domain.isApqCreating, "isApqUpdating:", this.domain.isApqUpdating);
+        // Check if user is currently creating or updating a record
+        if (this.domain.isApqCreating || this.domain.isApqUpdating) {
+            $log.info("APQ has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking APQ records on confirmed exit");
+        // Unlock the current record if it exists and is locked in current session
+        if (this.getRecordLockedInCurrentSession() && this.getRecordLockedInCurrentSession() !== 0) {
+            this.unlockApq(this.getRecordLockedInCurrentSession(), true);
+        }
     }
 }

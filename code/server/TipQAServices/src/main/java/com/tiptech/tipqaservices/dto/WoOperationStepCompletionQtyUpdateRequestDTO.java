@@ -23,7 +23,7 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private boolean serializedWorkOrder;
     private List<String> serialNumbers;
     private List<SnCustomData> customElementsData;
-    private long routeRev;
+    private long auditTrailRevision;
     private long planNumber;
     private long planRevision;
     private String batchNumber;
@@ -109,12 +109,12 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
         this.batchNumber = batchNumber;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public List<ImMaterialAllocation> getAllocationToCure() {
@@ -166,7 +166,7 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
                 ", serializedWorkOrder=" + serializedWorkOrder +
                 ", serialNumbers=" + serialNumbers +
                 ", customElementsData=" + customElementsData +
-                ", routeRev=" + routeRev +
+                ", auditTrailRevision=" + auditTrailRevision +
                 ", planNumber=" + planNumber +
                 ", planRevision=" + planRevision +
                 ", batchNumber='" + batchNumber + '\'' +

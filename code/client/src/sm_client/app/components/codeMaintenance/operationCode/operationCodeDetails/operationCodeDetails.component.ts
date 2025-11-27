@@ -192,11 +192,18 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         });
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.screenIsViewOnly = true;
+            this.domain.deleteDisable = true;
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
+        this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
+            this.domain.clearDomain();
+            this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
+            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+        });
+
         this.nmpOptions = [ {
             "id":   '',
             "name": ''
@@ -438,8 +445,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? "NEW" : "APPROVED";
 
-        this.operationRecord.commonOperation = "F";
-        this.operationRecord.cloneAssociatedSpecInst = "T";
+        this.operationRecord.commonOperation = "T";
+        this.operationRecord.cloneAssociatedSpecInst = "F";
         this.operationRecord.allowEditPieceLevelData = "F";
 
         this.operationRecord.planNumber = this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")
@@ -726,6 +733,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     dataModified () {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.cancelChanges();
+            this.screenIsViewOnly = true;
+            return;
+        }
         this.isDataModified = true;
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
@@ -989,6 +1001,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.dataModified();
         if (value == 'F') {
             this.operationRecord.allowGroupOpCompletion = 'F';
+            this.operationRecord.cloneAssociatedSpecInst= 'F';
         }
     }
 

@@ -1,36 +1,38 @@
 'use strict';
-import * as lodash from 'lodash';
-import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import $log from 'hlog';
+import lodash from 'lodash';
+import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
+import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { firstValueFrom } from "../../utils/observableUtils";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain, FmeData } from "./failureModeEffects.domain";
 import { FailureModeEffectsService } from "./failureModeEffects.service";
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { FailureModeEffectsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/failureModeEffectsRequestDTO.model';
 import { frmtDateDetailedToDate, frmtDateToDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
-import { FmeCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCustomDataGetRequestDTO.model';
-import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
-import { FmeCustomDataSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCustomDataSaveRequestDTO.model';
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
+import { SupplierDefaultContactRequestDTO } from '../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
+import { FmeCustomDataGetRequestDTO } from '../../common/dataservice/dto/fmeCustomDataGetRequestDTO.model';
+import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
+import { MemoResponseDTO } from '../../common/dataservice/dto/memoResponseDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from '../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
+import { FmeCustomDataSaveRequestDTO } from '../../common/dataservice/dto/fmeCustomDataSaveRequestDTO.model';
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
+import { FmeListResultDTO } from '../../common/dataservice/dto/fmeListResultDTO.model';
+import { RecordLockStatusDTO } from '../../common/dataservice/dto/recordLockStatusDTO.model';
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
 import { Router } from '@angular/router';
-import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
-import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { FmeProcessStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessStatusRequestDTO.model';
-import { CustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDataDTO.model';
-import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
-import { FmeCustomData } from 'src/sm_client/app/common/dataservice/domain/fmeCustomData.model';
-import { ElementSpecificDataDTO } from 'src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model';
+import { FmeProcessStatusRequestDTO } from '../../common/dataservice/dto/fmeProcessStatusRequestDTO.model';
+import { CustomElementDataDTO } from '../../common/dataservice/dto/customElementDataDTO.model';
+import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
+import { FmeCustomData } from '../../common/dataservice/domain/fmeCustomData.model';
+import { ElementSpecificDataDTO } from '../../common/dataservice/dto/elementSpecificDataDTO.model';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { prepareSingularMessage } from '../../utils/tipUtils';
 
@@ -38,6 +40,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     BROADCAST_MESSAGES: any;
     messageDialogBoxService: MessageDialogBoxService;
     customElementData: any;
+    customElementMemoUpdating: boolean;
     adminDrawerView: TipQaUiElement[];
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
@@ -79,6 +82,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     onInit(): void {
         super.onInit();
+        this.activate();
         this.subscribeForRecordLockNotification();
     }
 
@@ -627,8 +631,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return errorMessage;
     }
 
-    showErrorMessageForInvalidFields(errorMessage: string): Promise<any> {
-        return this.showWarningMessage(errorMessage)
+    showErrorMessageForInvalidFields(errorMessage: string) {
+        this.showWarningMessage(errorMessage)
             .then(() => this.doFocus());
     }
 
@@ -670,7 +674,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return errorAndWarningMessageObj;
     }
 
-    prepareErrorMessage(invalidFields: string[]): string {
+    prepareErrorMessage(invalidFields: string[]) {
         let errorMessage = '';
         this.focusId = invalidFields[0];
         invalidFields.forEach(key => {
@@ -701,7 +705,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
         return warningMessage;
     }
-    
+
     getDisplayLabel(key: string): string {
         let displayLabelOfAllValidationRequiredField = this.getAllValidationRequiredFieldWithDisplayLabel();
         return displayLabelOfAllValidationRequiredField[key];
@@ -747,7 +751,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.zoomMemoForm.openZoomMemoForm(element)
     }
 
-    updateCustomElementsValidations(): void {
+    updateCustomElementsValidations() {
         if (this.lookUpUIElementById) {
             for (let key of this.lookUpUIElementById.keys()) {
                 const element = this.lookUpUIElementById.get(key);
@@ -793,7 +797,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Load custom element in screen */
-    loadCustomElements(): Promise<any[]> {
+    loadCustomElements() {
         let moduleFk = this.domain.getFmeType() ? this.domain.getFmeType().fmeTypePk : 0;
         let moduleRev = this.domain.getFmeType() ? this.domain.getFmeType().typeRev : 0;
         let moduleSn = 0;
@@ -811,7 +815,6 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 let message = data.message;
                 if (message) {
                     this.showWarningMessage(message);
-                    return [];
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
@@ -821,9 +824,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
-                        return data.elements;
                     }
-                    return [];
                 }
             });
         } else {
@@ -885,7 +886,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    attachmentModifiedCustomElement(elementToView: any, attachmentGrp: any): void {
+    attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
         this.dataModified();
     }
@@ -938,7 +939,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement(dataFromDb: FmeCustomData[]): void {
+    assignCustomDataToElement(dataFromDb: FmeCustomData[], validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
+        let customElementData = this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
             for ( let i = 0; i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
@@ -948,45 +950,82 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                break;
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        element.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
-                                    });
+                                    if (validationOnly) {
+                                        customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
+                                    } else {
+                                        this.customElementMemoUpdating = true;
+                                        if (isfromOtherModule) {
+                                            this.getMemoTextByMtsnFromOtheModule(dataFromDb[i].textMtsn, moduleName).then(data => {
+                                                element.memoTextOriginal = "";
+                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        } else {
+                                            this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
+                                                customElementData[ dataFromDb[i].elementId ] = data.text;
+                                                element.memoTextOriginal = "";
+                                                this.customElementMemoUpdating = false;
+                                            });
+                                        }
+                                        element.textMtsn = dataFromDb[i].textMtsn;
+                                    }
                                 } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    customElementData[ dataFromDb[i].elementId ] = "";
+                                    element.memoTextOriginal = "";
                                 }
-                                if ( dataFromDb[i].attachmentGrp ) {
+                                if (dataFromDb[i].attachmentGrp && element.attachmentSettings) {
+                                    if ( !validationOnly ) {
+                                        if (isfromOtherModule) {
+                                            this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
+                                                "FME", this.userData.businessUnit).then(data => {
+                                                element.attachmentSettings.attachmentGrp = data;
+                                            });
+                                        } else {
+                                            element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                        }
+                                    }
+                                } else if(element.attachmentSettings) {
                                     element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+                            case 'datetimewithstamp':
+                                customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
                             case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+                                customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
+                                customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
                             default:
                                 break;
+                        }
+                    } else if(typeof element.elementId == "number" && customElementData[element.elementId] && !dataFromDb.find(item => item.elementId === element.elementId)) {
+                        customElementData[element.elementId] = null;
+                        if(element.attachmentSettings) {
+                            element.attachmentSettings.attachmentGrp = 0;
                         }
                     }
                 }
             }
         }
+
+        return customElementData;
     }
 
-    getMemoTextByMtsn(mtsn: number): Promise<any> {
+    getMemoTextByMtsn( mtsn: number ) {
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'FME',
@@ -1000,7 +1039,24 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } );
     }
 
-    updateRecordsToElementsRelation(): void {
+    // Return memotext for mtsn from other modules
+    getMemoTextByMtsnFromOtheModule(mtsn: number, moduleName: string): Promise<MemoResponseDTO> {
+        let params: MemoRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   moduleName,
+            "rStatus":      'A',
+            "mtsn":         mtsn
+        };
+        return firstValueFrom(this.failureModeEffectsService.getMemoText( params )).then( data => {
+            if ( data ) {
+                return data;
+            }
+        } );
+    }
+
+
+
+    updateRecordsToElementsRelation() {
         let elementSpecData: ElementSpecificDataDTO[] = [];
         for (let element of this.lookUpUIElementById.keys()) {
             if (this.lookUpUIElementById.get(element).isCustomElement) {
@@ -1035,7 +1091,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData(fmeRecord: ExtendedFmeRecord): Promise<any[]> | Promise<any> {
+    saveCustomElementsData (fmeRecord: ExtendedFmeRecord) {
         let dataToSave = this.createCustomElemenetDataDto();
         if (fmeRecord && fmeRecord.fmesn) {
             let params: FmeCustomDataSaveRequestDTO = {
@@ -1054,11 +1110,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } else {
             return Promise.resolve([]);
         }
-        
+
     }
 
     /**Creat custom element data dto for save request*/
-    createCustomElemenetDataDto(): CustomElementDataDTO[] {
+    createCustomElemenetDataDto (): CustomElementDataDTO[] {
         let customElementDataDTO: CustomElementDataDTO[] = [];
         if ( this.customElementData ) {
             for ( let key in this.customElementData ) {
@@ -1112,7 +1168,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         return customElementDataDTO;
     }
 
-    viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string): void {
+    viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
         this.domain.infoDrillDown.loadComponent()
             .then(component => {
                 component.showInfoDrilldown(caption, {
@@ -1165,7 +1221,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     }
                 }
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
+                $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( ( this.name == 'fmeTaskPlan' || !transitionInfo.goingToState.includes( "/app/failuremodeeffects" ) || transitionInfo.goingToState.includes( "/app/failuremodeeffects/fmelist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockFme( this.getRecordLockedInCurrentSession() );
@@ -1192,7 +1248,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -1210,5 +1266,24 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
             });
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("FME hasUnsavedChanges called - isFmeCreating:", this.domain.isFmeCreating, "isFmeUpdating:", this.domain.isFmeUpdating);
+
+        // Check if user is currently creating or updating a record
+        if (this.domain.isFmeCreating || this.domain.isFmeUpdating) {
+            $log.info("FME has unsaved changes - creating/updating flag is true");
+            return true;
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking FME records on confirmed exit");
+        if (this.domain.getFmeRecord()?.fmesn && this.domain.lockedSnInCurrentSession !== 0) {
+            this.unlockFme(this.domain.getFmeRecord().fmesn, true);
+        }
     }
 }

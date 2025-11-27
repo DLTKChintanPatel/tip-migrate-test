@@ -8,7 +8,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import Query from "devextreme/data/query"
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/filter_builder";
-import * as lodash from 'lodash';
+import lodash from "lodash";
+import $log from 'hlog';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { GSubscriptionIdent } from "src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model";
@@ -34,15 +35,14 @@ import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { ChSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionDeleteRequestDTO.model";
-import { ChSubscriptionSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionSaveRequestDTO.model";
-import { ChSubscriptionUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionUpdateRequestDTO.model";
-import { ChSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionListRequestDTO.model";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
-import { ChProductComplaintListDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintListDTO.model";
-import { BusinessUnitOnlyRequestDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model";
+import { ChSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/chSubscriptionDeleteRequestDTO.model";
+import { ChSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/chSubscriptionSaveRequestDTO.model";
+import { ChSubscriptionUpdateRequestDTO } from "../../common/dataservice/dto/chSubscriptionUpdateRequestDTO.model";
+import { ChSubscriptionListRequestDTO } from "../../common/dataservice/dto/chSubscriptionListRequestDTO.model";
+import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { FindFormLoginIdDTO } from "../../common/dataservice/dto/findFormLoginIdDTO.model";
+import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
@@ -80,7 +80,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         LoginIdFindFormComponent,
         TipLinkedCaCreationPromptComponent,
         TipLinkedNcCreationPromptComponent
-    ],    
+    ],
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -122,10 +122,10 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
 
-    caIdentificationStateRedirectionParams: { 
-        casn?: number; 
+    caIdentificationStateRedirectionParams: {
+        casn?: number;
         caReturnState?: string
-    } = {}; 
+    } = {};
 
     warningMessage: string;
     clockStatePromise: Promise<any>;
@@ -234,11 +234,11 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     initializeGridHelpers(): void {
-        this.chTypeListGridHelper = new GridHelper(this.angularDataService, this.chTypeListGridContainer, this.chTypeListGenericName, 
+        this.chTypeListGridHelper = new GridHelper(this.angularDataService, this.chTypeListGridContainer, this.chTypeListGenericName,
             this.chTypeDataGrid.getGridInstance());
-        this.chSubscriptionGridHelper = new GridHelper(this.angularDataService, this.chSubscriptionGridContainer, this.chSubscriptionGridGenericName, 
+        this.chSubscriptionGridHelper = new GridHelper(this.angularDataService, this.chSubscriptionGridContainer, this.chSubscriptionGridGenericName,
             this.chSubscriptionDataGrid.getGridInstance());
-        this.chKeyDataGridHelper = new GridHelper(this.angularDataService, this.keyDataGridContainer, this.keyDataGridGenericName, 
+        this.chKeyDataGridHelper = new GridHelper(this.angularDataService, this.keyDataGridContainer, this.keyDataGridGenericName,
             this.chKeyDataGrid.getGridInstance());
     }
 
@@ -275,7 +275,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.keyDataModifiedRow = null;
         this.keyDataSavedRow = null;
     }
- 
+
     onChSubscriptionLoginIdValueChanged(e: ValueChangedEvent, options) {
         options.setValue(e.value);
         options.data.isEdited = "T";
@@ -359,7 +359,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     async printProcessReport(): Promise<void> {
         if (await this.isReportRequestValid()) {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ch/getProcessReport', fields: this.processParams});
+            const listContainer = (this.processParams.reportOption != "listOfAllCh") ? "chList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ch/getProcessReport', fields: this.processParams, listContainer: listContainer});
             hideModal("#processReport");
         }
     }
@@ -391,7 +392,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             this.processParams.chList = [...new Set(chList.map(ch => ch.chsn))];
             return true;
         } else if (isPrintSelectedRecords) {
-            chList = this.domain.getAllSelectedListRows().filter(row => 
+            chList = this.domain.getAllSelectedListRows().filter(row =>
                 chList.some(ch => ch[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
             if (!chList?.length) {
                 this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -405,9 +406,9 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
         return false;
     }
-    
+
     async loadListForReportDownload(): Promise<ChListDTO[]> {
-        const params = {...this.domain.query, exportingData: true};
+        const params = {...this.domain.lastQuery, exportingData: true};
         const data = await firstValueFrom(this.complainthandlingservice.queryChList(params as QueryRequestDTO));
         if (data.message) {
             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -505,7 +506,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
             this.complainthandlingservice.getChTypeList()
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('Received: ', data);
+                    $log.info('Received: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -621,7 +622,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.chTypeDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -634,7 +635,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -644,7 +645,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             }
         };
         gridConfig.onKeyDown = (e) => {
-            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
+            $log.info('onKeyDown', e.event.key);
             switch (e.event.key) {
                 case "Enter":
                     e.handled = true;
@@ -661,7 +662,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     chTypeSelectOkClick(): void {
-        // TODO: Fix hlog usage - $log.info('Submit CH type');
+        $log.info('Submit CH type');
         let dataGrid = this.chTypeDataGrid.getGridInstance();
         let selectedRows: ChType[] = dataGrid.getSelectedRowsData();
         let pass: boolean = true;
@@ -788,7 +789,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
         this.complainthandlingservice.getChTypeList()
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
+                $log.info('Received: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -802,7 +803,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     checkClockOn(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T") {
             this.domain.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
-                // TODO: Fix hlog usage - $log.info("checkClockOn: ", result.clockedOn);
+                $log.info("checkClockOn: ", result.clockedOn);
                 if (result.clockedOn) {
                     this.getClockState();
                 }
@@ -815,7 +816,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     getClockState(): void {
         this.clockStatePromise = firstValueFrom(this.angularDataService.getSfeClockState()).then(data => {
-            // TODO: Fix hlog usage - $log.info('getClockState: ', data);
+            $log.info('getClockState: ', data);
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -882,7 +883,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig.onRowUpdating = (e) => {
@@ -898,7 +899,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
+            $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if (this.chSubscriptionModified && (e.row.data.chsn != this.chSubscriptionModifiedRow.chsn ||
                     e.row.data.loginId != this.chSubscriptionModifiedRow.loginId ||
@@ -923,20 +924,20 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
             if (!this.chSubscriptionModified && e.selectedRowsData.length > 0) {
                 this.currentChSubIndex = this.chSubscriptionGridData.findIndex(row => row.chSubscriptionRelationPk === e.selectedRowsData[0].chSubscriptionRelationPk);
             }
         };
         gridConfig.onCellClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onCellClick', e);
+            $log.info('onCellClick', e);
             let idx = this.chSubscriptionGridData.findIndex(row => row.chSubscriptionRelationPk === e.data.chSubscriptionRelationPk);
             if (!this.chSubscriptionModified) {
                 this.currentChSubIndex = idx;
             }
         };
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
+            $log.info('onEditingStart', e);
             let idx = this.chSubscriptionGridData.findIndex(row => row.chSubscriptionRelationPk === e.data.chSubscriptionRelationPk);
             if (this.chSubscriptionModified && idx != this.currentChSubIndex) {
                 e.cancel = true;
@@ -947,7 +948,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     columnValueChanged(e, fieldName: string) {
         e.editorOptions.onValueChanged = (args) => {
-            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+            $log.info('onValueChanged', args);
             this.keepOrigSubscriptionRowBeforeModify(e.row.data);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
             this.chSubscriptionModified = true;
@@ -1364,7 +1365,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig.onRowUpdating = (e) => {
@@ -1379,7 +1380,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
+            $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if (this.keyDataModified && e.row.data.index != this.keyDataModifiedRow.index) {
                     e.editorOptions.disabled = true;
@@ -1389,7 +1390,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
         };
         return gridConfig;
     }
@@ -1562,7 +1563,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     // }
 
     drilldownAssignedTo(): void {
-        // TODO: Fix hlog usage - $log.info("drilldownAssignedTo: ", this.domain.headerInfo.chWhoResp);
+        $log.info("drilldownAssignedTo: ", this.domain.headerInfo.chWhoResp);
         if (this.domain.headerInfo.chWhoResp) {
             this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
                 drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
@@ -1618,34 +1619,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 }
             });
         }
-    }
-
-    createLinkedCaCallback(caRecord: any , selectedLetters: any): Promise<void> {
-        for (let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
-                if (this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
-                    this.domain.chData.chProductComplaint[j].product.casn = caRecord.casn;
-                }
-            }
-        }
-        let params_C: ChProductComplaintListDTO = {
-            "chProductComplaint": this.domain.chData.chProductComplaint,
-            "chsn":               this.domain.chData.chRecord.chsn,
-            "businessUnit":       this.userData.businessUnit,
-            "loginId":            this.userData.loginId
-        };
-        return firstValueFrom(this.complainthandlingservice.saveChProductComplaint(params_C)) 
-            .then(data2 => {
-                if (data2.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.caIdentificationStateRedirectionParams = {
-                        "casn": caRecord.casn, 
-                        "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()
-                    }
-                    this.navigate(['/app/correctiveaction/caidentification'], this.caIdentificationStateRedirectionParams);
-                }
-            });
     }
 
     caCreateClick(): void {
@@ -1811,7 +1784,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             .then(element => {
                 element.showAuditTrail("CH", this.domain.chData.chRecord.chsn, this.domain.chData.chRecord.businessUnit)
             })
-        
+
     }
-    
+
 }

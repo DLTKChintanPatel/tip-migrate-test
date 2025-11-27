@@ -1,16 +1,14 @@
 import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-
 import BaseComponentController from "../../baseComponent.controller";
 import { SpecificInstructionDomain } from "./specificInstruction.domain";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { MdManufacturingPlanDomain } from "../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import * as lodash from 'lodash';
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { isNullOrEmpty, isNullOrUndefined} from "src/sm_client/app/utils/objectUtils";
+import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import lodash from "lodash";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty} from "../../../utils/objectUtils";
 import { map } from "rxjs/operators";
 import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
 import DataSource from "devextreme/data/data_source";
@@ -44,7 +42,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
         if(this.isFromMfgPlan) {
-            this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
+            this.operationStepsGridConfig = this.getOperationStepsGridConfig();
         }
 
         this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
@@ -122,7 +120,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.setValuesOfSpecificInstruction(fromTabName, self, data.specificInstructionList);              
+                this.setValuesOfSpecificInstruction(fromTabName, self, data.specificInstructionList);
                 if(fromTabName === "List") {
                     this.mapSource = new DataSource({
                         "store":    this.domain.specificInstructionGridData.slice(),
@@ -146,12 +144,12 @@ export class SpecificInstructionCommonController extends BaseComponentController
                     this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
                 }, 300);
             }
-        }, 300);   
+        }, 300);
     }
-    
+
     setDataFieldsofDetailstab(self: any) {
         self.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
-        self.dateModified = self.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( self.specificInstructionRecord.dateModified ) : null; 
+        self.dateModified = self.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( self.specificInstructionRecord.dateModified ) : null;
         if(!isNullOrUndefined(self.specificInstructionAttachmentSettings)) {
             self.specificInstructionAttachmentSettings.attachmentGrp  = self.specificInstructionRecord.attachmentGrp? self.specificInstructionRecord.attachmentGrp : 0;
         }
@@ -229,7 +227,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             "mode": 'standard',
             "showScrollbar": 'always'
         }
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -308,10 +306,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
             this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
         }
         this.domain.currentSelectedSpecificInstructionRecord = record;
-        this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
-        if (this.domain.syncOperationStepSelection) {
-            this.selectOperationStepBasedOnSelectedInstructionRecord();
-        }
+        this.refreshInstructionRecord(true);
     }
 
     selectOperationStepBasedOnSelectedInstructionRecord() {
@@ -360,9 +355,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
         return true;
     }
 
-    refreshInstructionRecord() {
+    refreshInstructionRecord(isInstructionChanged: boolean = false) {
         let params = {
-            "rStatus":       "A",
+            "rStatus":       this.domain.currentSelectedSpecificInstructionRecord.RStatus,
             "businessUnit":  this.userData.businessUnit,
             "queryLbu":      this.domain.usingChildren,
             "specInstSn":    this.domain.currentSelectedSpecificInstructionRecord.specInstSn
@@ -383,9 +378,63 @@ export class SpecificInstructionCommonController extends BaseComponentController
                     if ( rowIndex > -1 ) {
                         this.domain.currentSpecificInstructionGridResults[rowIndex] = this.domain.currentSelectedSpecificInstructionRecord;
                     }
+                }
+                if (isInstructionChanged) {
+                    if (this.domain.syncOperationStepSelection) {
+                        this.selectOperationStepBasedOnSelectedInstructionRecord();
+                    }
+                    this.domain.dispatchEvent("SPECIFIC_INSTRUCTION_RECORD_CHANGED");
+                } else {
                     this.domain.dispatchEvent('RECORD_REFRESHED');
                 }
             }
         });
     }
-}   
+
+    hasPlanRevisionOrApprovalStatusChanged(): boolean {
+        if (!this.isFromMfgPlan ||  !this.mdManufacturingPlanDomain.isMfgPlanUpdated()) {
+            return false;
+        }
+        const latestPlan = this.mdManufacturingPlanDomain.latestManufacturingPlan;
+        const currentRecord = this.mdManufacturingPlanDomain.currentSelectedRecord;
+
+        if (isObjectNullOrEmpty(latestPlan)) {
+            return false;
+        }
+        let higherOreLower = 'higher';
+        if (latestPlan.planRevision !== currentRecord.planRevision) {
+            higherOreLower = latestPlan.planRevision > currentRecord.planRevision? 'higher': 'lower';
+            this.showMismatchWarning(
+                "MFG_PLAN_SAVED_PLAN_REVISION_MISMATCH_MESSAGE",
+                latestPlan.planRevision.toString(),
+                higherOreLower
+            );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
+            return true;
+        }
+
+        if (latestPlan.planApprovalStatus !== currentRecord.planApprovalStatus) {
+            this.showMismatchWarning(
+                "MFG_PLAN_SAVED_PLAN_APPROVAL_STATUS_MISMATCH_MESSAGE",
+                latestPlan.planApprovalStatus
+            );
+            this.mdManufacturingPlanDomain.setDisableUpdatedPlanStatus(true);
+            return true;
+        }
+
+        return false;
+    }
+
+
+
+    private showMismatchWarning(messageKey: string, planRevisionOrStatus: string, higherOreLower: string = 'higher'): void {
+        const rawMessage = this.getVariMessage(messageKey);
+        this.warningMessage = rawMessage.replace("%1%", planRevisionOrStatus);
+        this.warningMessage = this.warningMessage.replace("%2%", higherOreLower);
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    viewOnlyCheckForMfgPlan(): boolean {
+        return this.isFromMfgPlan && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
+    }
+}

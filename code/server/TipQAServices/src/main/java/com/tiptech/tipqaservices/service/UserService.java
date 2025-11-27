@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSupplierRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GAudit;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GSetup;
@@ -78,6 +79,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.io.File;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -99,6 +101,7 @@ import static com.tiptech.tipqaservices.service.LicenseService.TARGET_TIPQA_VERS
 import static java.util.Objects.isNull;
 import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.util.AESUtil;
+
 
 @Service(value = "UserService")
 @Scope("singleton")
@@ -178,13 +181,17 @@ public class UserService {
     @Autowired
     private HttpSession httpSession;
 
+    @Autowired
+    private LoggedInUsersService loggedInUsersService;
+
+
     private final AtomicLong loginSession = new AtomicLong(0);
 
     final static Logger logger = LogManager.getLogger(UserService.class);
 
     private long getAndIncrementSession() {
         long l = loginSession.getAndIncrement();
-        if(l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0. 
+        if(l < 0) {  //long increment will wrap around to MIN_VALUE which is less than 0.
             l = 0L;
             loginSession.set(l);
         }
@@ -254,13 +261,25 @@ public class UserService {
 //            }
 //        }
 
+        String installDir = System.getenv("TIPWEB_INSTALL_DIR");
+        File uninstall = new File(installDir + File.separator + "uninstall.exe"); // this condition will be checked on production mode.
+        if(uninstall.isFile() && uninstall.exists() && userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
+            GAudit gAudit = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId());
+            if(!isNull(gAudit) && !gAudit.getSessionName().equals(sessionId)) {
+                userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("You are already Logged in. If you proceed and login again your existing session will be closed and any unsaved changes will be lost. Are you sure you want to continue and login again?");
+                return userLoginResponseDTO;
+            }
+        }
+
         if(StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
         }
         defaultBU = acIds.getDfltBusinessUnit();
         //AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, businessUnitName);
         AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, businessUnitName);
-        if(isNull(acIdsBum)) {
+        if(isNull(acIdsBum) || "F".equals(acIdsBum.getAllowBuAccess())) {
             userLoginResponseDTO.setLoginId(loginId);
             userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
             logger.debug("User does not have access to business unit : " + businessUnitName);
@@ -350,7 +369,15 @@ public class UserService {
             }
             businessUnitDAO.setLoginSuccess(loginId, true); // need to updateRelation table on successful login
         } else if (userLoginRequestDTO.isSamlUser()) { // need to add saml auth to login otherwise login date never gets updated.
-            businessUnitDAO.setLoginSuccess(loginId, true);
+            if(!"A".equals(acIds.getRStatus())) {
+                userLoginResponseDTO.setLoginId(loginId);
+                userLoginResponseDTO.setMessage("Invalid login id or Password or Access");
+                logger.debug("Invalid login id or Password");
+                businessUnitDAO.setLoginSuccess(loginId, false);
+                return userLoginResponseDTO;
+            } else {
+                businessUnitDAO.setLoginSuccess(loginId, true);
+            }
         }else {
             if(!(applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)) //will be called only when SFS Tip Authentication used
                     && (applicationId.equals(EnumTypes.APPLICATION_ID.SFE) || applicationId.equals(EnumTypes.APPLICATION_ID.SQM))) {               //will not evaluate password during iframe login
@@ -377,6 +404,7 @@ public class UserService {
         userLoginResponseDTO.setFirstName(acIds.getFirstname());
         userLoginResponseDTO.setPersonnelId(acIds.getPersonnelId());
         userLoginResponseDTO.setForcePasswordChange(acIds.getChgPwNextLogin());
+        userLoginResponseDTO.setSessionId(sessionId);
         // only check if we don't already have to change pw
         if(!"T".equals(userLoginResponseDTO.getForcePasswordChange())
                 && gSetup.getFrcPasswordChg() != null

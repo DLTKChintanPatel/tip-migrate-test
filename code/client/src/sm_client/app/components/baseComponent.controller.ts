@@ -2,11 +2,9 @@
  * Base controller class
  */
 'use strict';
-// MIGRATION: Replaced hlog with custom logger service
-// MIGRATION: Fixed lodash import for esModuleInterop compatibility
-import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
-import { TipSharedService } from '../sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router replaced with NavigationService
+import $log from 'hlog';
+import lodash from 'lodash';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../services/navigation.service';
 import { Router } from '@angular/router';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
@@ -112,7 +110,7 @@ class BaseComponentController {
 
         this.messageHandler = (event) => {
             if (event.data === 'iframe_close') {
-                // TODO: Fix hlog usage - $log.info("CAPTURED iframe_close.");
+                $log.info("CAPTURED iframe_close.");
                 if (this.cleanup("unloadHandler")) {
                     if(environment.production) {
                         this.logout(true);
@@ -127,7 +125,13 @@ class BaseComponentController {
 
         //JPC 8/11/16 ID#33210 We need to listen to beforeunload and unload events for Proficy.
         this.unloadHandler = () => {
-            // TODO: Fix hlog usage - $log.info("CAPTURED unload via unload event.");
+            $log.info("CAPTURED unload via unload event.");
+
+            // Unlock records when page is actually unloading (user confirmed exit)
+            // This runs AFTER user confirms in the beforeunload dialog
+            $log.info("Unlocking records on confirmed page unload");
+            this.unlockRecordsOnExit();
+
             if (this.cleanup("unloadHandler")) { //JPC 5/27/16 ID#32765 Don't logout in some cases of this event. Let decendent decide.
                 if(environment.production) {
                     //this.logout(true); //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -135,11 +139,36 @@ class BaseComponentController {
             }
         };
 
-        this.beforeunloadHandler = () => {
-            // TODO: Fix hlog usage - $log.info("CAPTURED beforeUnload event.");
+        this.beforeunloadHandler = (event?: BeforeUnloadEvent) => {
+            $log.info("CAPTURED beforeUnload event.");
             if (this.angularDataService.deleteOnUnload) {
                 this.angularDataService.deleteFilesFromDirectory();
             }
+
+            // Check if there are unsaved changes
+            const hasUnsavedChanges = this.hasUnsavedChanges();
+            $log.info("hasUnsavedChanges check result:", hasUnsavedChanges);
+
+            if (hasUnsavedChanges) {
+                $log.info("Unsaved changes detected - showing confirmation dialog");
+
+                // NOTE: We do NOT unlock here because user might cancel the dialog
+                // Unlock will happen in unloadHandler when page actually unloads
+
+                // Show browser confirmation dialog
+                const confirmationMessage = this.vari && this.vari[0] && this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
+                    ? this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
+                    : "You have unsaved changes. Are you sure you want to exit?";
+
+                // Modern browsers ignore custom messages, but we set it anyway for older browsers
+                if (event) {
+                    event.preventDefault();
+                    event.returnValue = confirmationMessage;
+                }
+
+                return confirmationMessage;
+            }
+
             this.cleanup("tip:download");
         };
 
@@ -164,22 +193,27 @@ class BaseComponentController {
     }
 
     registerDefaultTransitionStart() {
-        // MIGRATION: Replace UI-Router transition handling with Angular Router equivalent
-        // TODO: Implement Angular Router navigation guards when needed
         // this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
         //     return this.beforeTransitionStart(transition)
         // });
-            }
-
-    // MIGRATION: Modified for Angular Router compatibility
-    beforeTransitionStart(stateTransitionInfo?: StateTransitionInfo) {
-        // For Angular Router, state transition info will be passed directly
-        if (stateTransitionInfo) {
-            return this.cleanup("stateChange", stateTransitionInfo);
-        }
-        // Default cleanup when called without transition info
-        return this.cleanup("stateChange", null);
     }
+
+    // beforeTransitionStart(transition: Transition) {
+    //     // Update StateInfoService before cleanup to ensure component constructors see correct state
+    //     let stateInfo = {
+    //         currentState: transition.to().name,
+    //         previousState: transition.from().name,
+    //         currentStateParams: transition.targetState().params()
+    //     };
+    //     this.tipSharedService.stateInfoService.setTransitionInfo(stateInfo);
+
+    //     let stateTransitionInfo: StateTransitionInfo = {
+    //         goingToState: transition.to().name,
+    //         leavingState: transition.from().name,
+    //         goingToStateParams: transition.targetState().params(),
+    //     }
+    //     return this.cleanup("stateChange", stateTransitionInfo);
+    // }
 
     deregisterAllEvents() {
         const deregisterFunctions = [this.deregisterTransitionOnStart]
@@ -218,8 +252,8 @@ class BaseComponentController {
                 let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
                 let loginIdObj = { "loginId": loginId, "authenticated": !!this.angularDataService.getUser() };
                 return firstValueFrom(this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
-                    .pipe(map(response => (response as any).body)))
-                    .then((result: any) => {
+                    .pipe(map(response => response.body)))
+                    .then(result => {
                         let tempLData = null;
                         let availablelanguages = result.langList;
                         let selectedLanguage = null;
@@ -237,8 +271,8 @@ class BaseComponentController {
                         this.locale = selectedLanguage;
                         tempLData = { "workorder": [], "language": selectedLanguage };
                         return firstValueFrom(this.angularDataService.getLanguage(langObj)
-                            .pipe(map(response => (response as any).body)))
-                            .then((resultLang: any) => {
+                            .pipe(map(response => response.body)))
+                            .then(resultLang => {
                                 this.language = resultLang;
                                 this.angularDataService.setLanguage(this.language); //alert("usersvc",this.language);
                                 if (this.angularDataService.getUser()) {
@@ -259,7 +293,7 @@ class BaseComponentController {
     }
 
     waitForLanguage(loop) {
-        // TODO: Fix hlog usage - $log.info("waitForLanguage", loop);
+        $log.info("waitForLanguage", loop);
         if (!this.angularDataService.returnLanguage() && loop < 20) {
             setTimeout(() => {
                 this.waitForLanguage(++loop);
@@ -403,38 +437,59 @@ class BaseComponentController {
         }
     }
 
-    springlogout() {
-        this.angularDataService.springLogout().subscribe(() => {
-            let link = window.location.href;
-            if (link.includes("/sfe/")) {
-                window.location.replace("./../sfe/login.html");
-            } else if (link.includes("/views/")) {
-                window.location.replace("login.html");
-            } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
-                window.location.replace("./../sfe/login.html");
-            } else {
-                window.location.replace("login.html");
+    springlogout(samlUser?: boolean) {
+        return firstValueFrom(this.angularDataService.springLogout()).then(() => {
+            if(!samlUser) {
+                let link = window.location.href;
+                if (link.includes("/sfe/")) {
+                    window.location.replace("./../sfe/login.html");
+                } else if (link.includes("/views/")) {
+                    window.location.replace("login.html");
+                } else if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
+                    window.location.replace("./../sfe/login.html");
+                } else {
+                    window.location.replace("login.html");
+                }
             }
+            return Promise.resolve();
         });
     }
 
     logout(dologout) {
-        // TODO: Fix hlog usage - $log.info("Component Logout");
+        $log.info("Component Logout");
         let user = this.getUser();
+        let isSamlUser = false;
         if (dologout) {
             this.angularDataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit(), true);
             this.angularDataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
             if (this && this.userData && this.userData.samlUser) {
-                this.samlUserLogout();
+                isSamlUser = true;
+                this.springlogout(isSamlUser).then(() => {
+                    this.samlUserLogout();
+                })
             }
         }
-        this.springlogout();
+        if(!isSamlUser) {
+            this.springlogout();
+        }
+
     }
 
     samlUserLogout() {
-        // TODO: Fix hlog usage - $log.info("Saml Logout");
+        $log.info("Saml Logout");
         window.localStorage.clear();
         window.location.replace("../saml/logout");
+    }
+
+    hasUnsavedChanges(): boolean {
+        // Base implementation returns false
+        // Child controllers should override this to check for unsaved changes
+        return false;
+    }
+
+    unlockRecordsOnExit(): void {
+        // Base implementation does nothing
+        // Child controllers should override this to unlock records
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
@@ -455,11 +510,11 @@ class BaseComponentController {
     }
 
     loadUILayout(params: LoadLayoutRequestDTO) {
-        return firstValueFrom(this.tipSharedService.angularDataService.loadUILayout(params)).then(result => (result as any).body);
+        return firstValueFrom(this.tipSharedService.angularDataService.loadUILayout(params)).then(result => result.body);
     }
 
     saveUILayout(params: SaveLayoutRequestDTO) {
-        return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => (result as any).body);
+        return firstValueFrom(this.tipSharedService.angularDataService.saveUILayout(params)).then(result => result.body);
     }
 
     //Grid stuff
@@ -473,7 +528,7 @@ class BaseComponentController {
             return;
         }
         if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
-            // TODO: Fix hlog usage - $log.warn('You can not delete this public config.');
+            $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             showModal('#' + gridContainer + 'Warn');
             return;
@@ -783,7 +838,7 @@ class BaseComponentController {
      * @param {*} e - value changed event
      */
     checkBoxToggled(e: any) { //ValueChangedEvent
-        // TODO: Fix hlog usage - $log.info(e);
+        $log.info(e);
         if (e.value == undefined || !e.event) {
             /**
              * Return - in this case, else we get into a loop
@@ -1011,7 +1066,7 @@ class BaseComponentController {
                 "rStatus":      'A',
                 "mtsn":         mtsn
             };
-            const result = await firstValueFrom(this.angularDataService.getMemoText( params ).pipe(map(response => (response as any).body)));
+            const result = await firstValueFrom(this.angularDataService.getMemoText( params ).pipe(map(response => response.body)));
             if(result) {
                 return result
             }
@@ -1057,7 +1112,7 @@ class BaseComponentController {
     }
 
     commonLogoutEventListener() {
-        // TODO: Fix hlog usage - $log.info("tip:logout");
+        $log.info("tip:logout");
         this.removeOrAddListeners(false);
         let doLogout = this.cleanup("tip:logout");
         if (isNullOrUndefined(doLogout)) {
@@ -1175,7 +1230,7 @@ class BaseComponentController {
      * Instead use setFocusOnAParticularCellOfGrid api of GridComponent.
      */
     setFocusOnAParticularCellOfGrid() {
-        throw Error("The method should not be used. Instead use setFocusOnAParticularCellOfGrid api of GridComponent.");
+        throw Error("The method should not be used. Instead use setFocusOnAParticularCellOfGrid api of GridComponent.")
     }
 
     getCollapsiblePanelState(collapsibleDivId: string, genericName: string) {
@@ -1249,12 +1304,12 @@ class BaseComponentController {
     removeHeadAndBodyTagsFromHTML(memoText: string) {
         if (memoText) {
             let htmlText = memoText;
-            // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
+            $log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
             wrapped.find( "meta" ).remove();
             wrapped.find( "title" ).remove();
             memoText = wrapped.html();
-            // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
+            $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
         } else {
             return memoText;
@@ -1338,7 +1393,7 @@ class BaseComponentController {
             "businessUnit": this.userData.businessUnit
         };
         return  this.tipSharedService.angularDataService.getInterFaceProfile(params).pipe(
-            map(response => (response as any).body)
+            map(response => response.body)
         );
     }
 
@@ -1588,7 +1643,7 @@ class BaseComponentController {
                 }
             }
         } else {
-            // TODO: Fix hlog usage - $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
+            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }
     }
 
@@ -1597,7 +1652,7 @@ class BaseComponentController {
         if (attachmentSettings) {
             element.attachmentSettings = attachmentSettings;
         } else {
-            // TODO: Fix hlog usage - $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
+            $log.info('assignUILayoutAttachmentBarSettings has missing attachmentSettings. ', element);
         }
     }
 
@@ -1609,7 +1664,7 @@ class BaseComponentController {
                 obj = obj[name];
             });
         } else {
-            // TODO: Fix hlog usage - $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
+            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
         }
         return obj;
     }
@@ -1619,8 +1674,8 @@ class BaseComponentController {
             return Promise.resolve(this.tipSharedService.angularDataService.getServerIpAddress());
         } else {
             return firstValueFrom( this.tipSharedService.angularDataService.getServerIpInfo().pipe(
-                map(response => (response as any).body)
-              )).then((data: any) => {
+                map(response => response.body)
+              )).then(data => {
                 let protocol = window.location.href.startsWith("https://") ? "https://" : "http://";
                 let address = protocol + data.name + ":" + data.port;
                 this.tipSharedService.angularDataService.setServerIpAddress(address);
@@ -1644,7 +1699,7 @@ class BaseComponentController {
             "moduleCode":   moduleCode
         };
 
-        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params).pipe(map(response => (response as any).body))).then((data: any) => {
+        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params).pipe(map(response => response.body))).then(data => {
             if (data) {
                 if (data.message && messageDialogBoxService) {
                     messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1985,7 +2040,7 @@ class BaseComponentController {
                 "moduleCode":   domain.recordLockModuleCode
             };
 
-            return firstValueFrom(this.angularDataService.lockRecord(params).pipe(map(result => (result as any).body))).then( (data: any) => {
+            return firstValueFrom(this.angularDataService.lockRecord(params).pipe(map(result => result.body))).then( data => {
                 if (data && data.lockStatus) {
                     if (data.lockStatus.lockedBy == this.userData.loginId) {
                         domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
@@ -2023,7 +2078,7 @@ class BaseComponentController {
             "moduleCode":   domain.recordLockModuleCode
         };
 
-        return firstValueFrom(this.angularDataService.updateRecordLockWithNewSession(params).pipe(map(result => (result as any).body))).then((data: any) => {
+        return firstValueFrom(this.angularDataService.updateRecordLockWithNewSession(params).pipe(map(result => result.body))).then(data => {
             if (data) {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -2044,7 +2099,7 @@ class BaseComponentController {
                 "moduleCode":   domain.recordLockModuleCode
             };
 
-            this.angularDataService.unLockRecord(params, cleanup).pipe(map(result => (result as any).body)).subscribe();
+            this.angularDataService.unLockRecord(params, cleanup).pipe(map(result => result.body)).subscribe();
             domain.lockedSn = 0;
         }
     }
@@ -2083,7 +2138,7 @@ class BaseComponentController {
         messageDialogBoxService: null,
     }, hideLoadPanel?: boolean) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
-            .then((data: any) => {
+            .then(data => {
                 if (data.message) {
                     if (messageDialogBoxService) {
                         messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2113,7 +2168,7 @@ class BaseComponentController {
             "lockSN":       sn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.angularDataService.recordLockStatus(params, hideLoadPanel).pipe(map(response => (response as any).body)));
+        return firstValueFrom(this.angularDataService.recordLockStatus(params, hideLoadPanel).pipe(map(response => response.body)));
     }
 
     isLockedByLoggedInUserButInDifferentSession({ isLocked, lockedBy, lockedInOtherSession } = {isLocked: false, lockedBy: null, lockedInOtherSession: null}) {
@@ -2137,8 +2192,8 @@ class BaseComponentController {
         });
     }
 
-    subscribeRecord(sn: number, notificationService: NotificationService, domain: any): void {
-        this.manageSubscription(domain.recordLockModuleCode + sn + this.userData.businessUnit, this, domain.topicSubscribers, notificationService);
+    subscribeRecordToCustomTopic(topic: string, notificationService: NotificationService, self: any): void {
+        this.manageSubscription(topic, self, self.topicSubscribers, notificationService);
     }
 
     unsubscribeRecord(sn: number, notificationService: NotificationService, domain: any): void {
@@ -2163,7 +2218,7 @@ class BaseComponentController {
             "lockSN":       sn,
             "moduleCode":   domain.recordLockModuleCode
         };
-        return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(result => (result as any).body))).then( (data: any) => {
+        return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(result => result.body))).then( data => {
             if (data) {
                 if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                     domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
@@ -2195,6 +2250,24 @@ class BaseComponentController {
 
             return null;
         });
+    }
+
+    getRecordLockStatusbyDomain(sn: number, recordLockModuleCode: string): Promise<boolean> {
+        const params: RecordLockingRequestDTO = {
+            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId,
+            lockSN: sn,
+            moduleCode: recordLockModuleCode
+        };
+
+        return firstValueFrom(
+            this.angularDataService.recordLockStatus(params).pipe(
+                map(result => {
+                    const data = result.body;
+                    return !!(data?.isLocked && data.lockedBy != this.userData.loginId);
+                })
+            )
+        );
     }
 
     updateLockStatus(lockSn: number, lockByOther: boolean, domain: any) {

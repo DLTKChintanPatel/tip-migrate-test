@@ -15,7 +15,7 @@ import { IpPwadmin } from 'src/sm_client/app/common/dataservice/domain/ipPwadmin
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
-export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
+export type SpecificCriteriaDomainEventTypes = DomainEventTypes | "COPY_HEADER";
 
 @Injectable({
   providedIn: 'root',

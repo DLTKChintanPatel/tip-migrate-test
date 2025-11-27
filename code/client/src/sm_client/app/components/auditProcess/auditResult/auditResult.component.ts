@@ -253,7 +253,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         // TODO: Fix hlog usage - $log.info("auditResult fromState:", this.fromState);
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
-        this.params = this.domain.getAuditIdentificationParams();
+        this.params = this.domain.getAuditIdentificationParams() ?? {};
         if (!this.domain.isAuditReadOnly) {
             this.domain.isAuditReadOnly = ((this.params && this.params.isAuditViewOnly) ? true : false);
         } else if (this.params) {
@@ -297,7 +297,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
 
         this.subscribeToEventQueueService(this.domain, 'AM_RECORD_CHANGED', () => {
-            this.params = this.domain.getAuditIdentificationParams();
+            this.params = this.domain.getAuditIdentificationParams() ?? {};
             delete this.selRowKey;
             delete this.selRowData;
             this.loadCriteria(this.params);
@@ -369,7 +369,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
         if (this.isFromAmUIConfig) {
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("parentId", false);
+            this.adminUiDrawer?.handleAdminUIPaneOpenClose("parentId", false);
         }
 
     }
@@ -1807,7 +1807,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "amAuditToPnList":         amAuditToPartNumTabDTO,
             "amAuditToPartGrp":        amAuditToPgrpTabDTO,
             "amAuditToProcessCode":    amAuditToProcTabDTO,
-            "userAcceptedAllWarnings": true
+            "userAcceptedAllWarnings": true,
+            "isCreatingScheduleAudit": true
         };
         this.auditResultService.createOrUpdateAudit(params).subscribe(data => {
             if (data.message) {
@@ -2235,7 +2236,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let element: CriteriaDetailsResponseDTOModified[] = [];
         for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
             if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
-                if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
+                if (this.auditCriteriaGridData[i].amResult.caNumber == null || this.auditCriteriaGridData[i].amResult.caNumber == "") {
                     element.push(this.auditCriteriaGridData[i]);
                 }
             }
@@ -2434,7 +2435,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     processPromiseList.push(promise);
                 }
             }
-            Promise.all(processPromiseList).then(()=>{
+            return Promise.all(processPromiseList).then(()=>{
                 return Promise.resolve([]);
             });
         } else {
@@ -3309,6 +3310,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     setAuditInEditModeWhenUnapproved(){
+        // Check if audit is completed and user doesn't have permission to edit completed audits
+        if (this.domain.amRecord && this.domain.amRecord.auditStatus == "C" &&
+            (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F')) {
+            this.setAuditReadOnlyWhenApproved();
+            return;
+        }
         this.gridCanEdit = true;
         this.domain.isAuditReadOnly = false;
         this.auditorsRemarksAttachSettings.isViewOnly = false;

@@ -6,12 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -58,7 +60,6 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private Date dateModified;
     private String actionCode;
     private String findingCode;
-    
     private String critDesc;
     private BigDecimal specMin;
     private BigDecimal specMax;
@@ -76,23 +77,23 @@ public class gtToolCriteriaDTO extends BaseDTO{
     private BigDecimal positiveTolerance;
     private String gdtPrimary;
     private String gdtDescription;
-    
     private Long blankInstMtsn;
     private Long instructionMtsn;
     private String instructionText;
     private String resultText;
-    
     private byte[] attachment;
     private long attachmentGrpViewable;
-    
     private String preloadQtyType;
     private long sampleSize;
     private Long numberRowsPerPiece;
-
     private long attachmentGrpTemplate;
-
     private String toleranceType;
-        
+
+    @JsonIgnore
+    private List<MemoTextForReportDTO> instructionContent;
+    @JsonIgnore
+    private List<MemoTextForReportDTO>resultContent;
+
     public gtToolCriteriaDTO(Object[] element) {
         this.gtsn = ((BigDecimal) element[0]).longValue();
         this.critSn = ((BigDecimal) element[1]).longValue();
@@ -641,4 +642,20 @@ public class gtToolCriteriaDTO extends BaseDTO{
     public String getToleranceType() { return toleranceType; }
 
     public void setToleranceType(String toleranceType) { this.toleranceType = toleranceType; }
+
+    public List<MemoTextForReportDTO> getInstructionContent() {
+        return instructionContent;
+    }
+
+    public void setInstructionContent(List<MemoTextForReportDTO> instructionContent) {
+        this.instructionContent = instructionContent;
+    }
+
+    public List<MemoTextForReportDTO> getResultContent() {
+        return resultContent;
+    }
+
+    public void setResultContent(List<MemoTextForReportDTO> resultContent) {
+        this.resultContent = resultContent;
+    }
 }

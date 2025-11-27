@@ -12,7 +12,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, M
 import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import { TipQaUiElement, TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, RecordLockInfo } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -208,6 +208,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     domain: ShopFloorExecutionDomain;
     customDataLoadStatus: Map<string, boolean> = new Map();
     sendWoMaterialTransactToOracle: boolean;
+    pendingShopDataGroupInfo: OperationStepBatchDTO;
+    isShopDataFlow: boolean = false;
     completionsVisible: boolean = false;
     viewTimeGridContainer: string = "viewTimeGridContainer";
     viewTimeGridGenericName: string ="viewTimeGridGenericName";
@@ -325,10 +327,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     partRevision: string;
     dateInSystem: string;
     dateReleased: string;
-    mrpRevision: string;
+    // TFS-2434522 / TFS-2506384: Renamed from mrpRevision to routingRevision to match backend field
+    routingRevision: string;
     alternate: string;
     dateCompletionScheduled: string;
-    routeRevision: number;
+    auditTrailRevision: number;
     isSerialized: boolean;
     skillLevelInfoGridHelper: GridHelper;
     serialNumberGridHelper: GridHelper;
@@ -520,7 +523,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     softwareTypes: { ID: string; Name: string; SOFTREQ: TipBooleanType; }[];
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
-    
+
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
     @ViewChild('sfHeaderTextId') sfeHeaderTextContainerComponet: DxHtmlEditorComponent;
@@ -614,7 +617,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.sfeTimeLapseDataGridsOnShopData = elements;
         }
     };
-     
+
     tipRiTraceSelectComponent = new LazyLoadedChildHelper<TipRiTraceSelectComponent>();
     @ViewChild(TipRiTraceSelectComponent) set tipRiTraceSelectComponentInit(element: TipRiTraceSelectComponent) {
         this.tipRiTraceSelectComponent.componentSetter(element);
@@ -923,7 +926,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.shopDataModalOnScroll();
             }
         });
-    
+
         setTimeout(() => {
             super.doFocus("qeInput");
         })
@@ -996,7 +999,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.planNumber = 0;
         this.planRevision = 0;
         this.initSfeComments();
-        this.clearSfeCommentsAttachGrp();     
+        this.clearSfeCommentsAttachGrp();
         this.manufacturingPlan = {};
         this.sfHeaderAttachImage = TRANSPARENT_IMAGE;
         this.sfHeaderText = '';
@@ -1054,16 +1057,16 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (data.changeEventNum) {
                 this.domain.selectedWorkOrderData.changeEventNum = data.changeEventNum;
             }
-            if (data.routingRev && this.domain.selectedWorkOrderData.routeRev < data.routingRev) {
-                this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+            if (data.routingRev && this.domain.selectedWorkOrderData.auditTrailRevision < data.routingRev) {
+                this.domain.selectedWorkOrderData.auditTrailRevision = data.routingRev;
             }
         }
         if (this.domain.current.gridResults) {
             this.domain.current.gridResults.forEach(workOrderObj => {
                 if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit && !this.isNotificationOlderThanWorkOrder(data, workOrderObj)) {
                     this.setApprovalStatusAndHoldStepInfo(data, workOrderObj);
-                    if (data.routingRev && workOrderObj.routeRev < data.routingRev) {
-                        workOrderObj.routeRev = data.routingRev;
+                    if (data.routingRev && workOrderObj.auditTrailRevision < data.routingRev) {
+                        workOrderObj.auditTrailRevision = data.routingRev;
                     }
                     if (!this.isNullOrUndefined(data.changeEventNum)) {
                         workOrderObj.changeEventNum = data.changeEventNum;
@@ -1207,7 +1210,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     isNotificationOlderThanWorkOrder(notificationData: any, workOrderObj: any): boolean {
-        return notificationData.routingRev && workOrderObj.routeRev > notificationData.routingRev;
+        return notificationData.routingRev && workOrderObj.auditTrailRevision > notificationData.routingRev;
     }
 
     setCurrentWorkOrderReadOnly(data: any): void {
@@ -1220,9 +1223,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 const goingToState = transitionInfo.goingToState;
                 const goingToStateParams = transitionInfo.goingToStateParams;
                 if (!goingToState.startsWith('/app/shopfloorexecution')) {
-                    this.domain.isFromDashboard = false;
                     this.domain.clockMode = null;
-                    this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
                         && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "/app/testinspect/testinspectcreate")
                         && !this.isSfeViewOnlyInMenuItemAccess()) {
@@ -2151,15 +2152,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
             && !this.domain.sfeViewOnly) {
-            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !objectIsEmpty(groupManagementInfo)).then(result => {
-                if (result.lessSerialValidationFailed) {
-                    return;
-                }
-                if (result.clockedOn) {
-                    this.getClockState();
-                }
-                this.initiateShopData(groupManagementInfo);
-            });
+            // Store groupManagementInfo for later use in modal callbacks and set flag
+            this.pendingShopDataGroupInfo = groupManagementInfo;
+            this.isShopDataFlow = true;
+            this.openMultiOpClockModalForShopData();
         } else {
             this.initiateShopData(groupManagementInfo);
         }
@@ -2237,7 +2233,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(this.domain.selectedGroupManagementWoTabListingRow);
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(this.domain.selectedGroupManagementWoTabListingRow);
-        
+
         for(let i=0; i<this.customDataCaptureView.length; i++)
         {
             if (sfeViewOnly || ((this.recordIsViewOnly || this.priorStepIncomplete()) && !isStepAlreadyReversedFromComplete)) {
@@ -2300,7 +2296,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (choice != MESSAGE_DIALOG_BOX.YES) {
             return;
         }
-        
+
         if (this.traceableItemSelected == 'inventoryItemNumber') {
             this.applyValueforInvItemNumber();
             return;
@@ -2968,6 +2964,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         $(e.rowElement).addClass('tip-light-red-background');
                     }
                 }
+                // For newly added operation steps with transferred NCs, only color the operation status cell, not the whole row
+                if (e.data.ncFlagCount > 0 && !this.isInStepsToColorGroups(e.data.stepOrder, e.data.stepOrderSub)) {
+                    // Only color the operation status cell for newly added steps with NCs
+                    $(e.rowElement).find('[aria-describedby*="operationStatus"]').addClass('tip-light-red-background');
+                }
                 if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
                     && this.domain.selectedWorkOrderData.holdStepOrder == e.data.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub == e.data.stepOrderSub) {
                     $(e.rowElement).addClass('tip-yellow-background');
@@ -3632,7 +3633,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "stepOrder":       currentOp.woOperationStepRecord.stepOrder,
             "stepOrderSub":    currentOp.woOperationStepRecord.stepOrderSub,
             "operationStatus": currentOp.woOperationStepRecord.operationStatus,
-            "routeRev":        currentOp.woOperationStepRecord.routeRev,
+            "auditTrailRevision": currentOp.woOperationStepRecord.auditTrailRevision,
             "serialNums":      this.witnessSerialNumbers ? this.witnessSerialNumbers : null,
             "quantity":        this.witnessQuantity,
             "witnessId":       this.witnessLoginId,
@@ -4771,14 +4772,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     handleUpdatedTcLowerLevelList(): void {
         this.updateTotalIssuedQuantities();
-        
+
         this.tcGridLoaded = true;
         this.sortTraceableGrid();
         let dataGrid = this.tcLowerLevelGrid.getGridInstance();
-        
+
         dataGrid.beginUpdate();
         dataGrid.refresh();
-        // TWJ-11061: After datasource update grid selection reference is not updating regardless of how much time we wait 
+        // TWJ-11061: After datasource update grid selection reference is not updating regardless of how much time we wait
         // hence forcefully selecting the first row after updating lower level
         dataGrid.deselectAll();
         dataGrid.selectRowsByIndexes([0]);
@@ -4799,8 +4800,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     checkIfTraceableInformationIsSame(lowerRecordA: TcLowerLevel, lowerRecordB: TcLowerLevel): boolean {
         let proipertiesToCheck = [ "lotCode",
             //"llSerialNumber",
-            "inventoryItemNumber"
-    ];
+            "inventoryItemNumber", ];
         let equal = true;
         proipertiesToCheck.forEach(key => equal = equal && this.areTwoStringEqualAfterDenull(lowerRecordA[key], lowerRecordB[key]));
         return equal;
@@ -4887,7 +4887,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
             if (this.tcGridLoaded) {
                 // TWJ-8497 - By default the "Traceable/Bulk Items Only" switch default to the 'On' position and until the user chooses to turn it off, the switch shall not change
-                //this.tiOnly = true;                
+                //this.tiOnly = true;
                 if(row && this.isTcLowerGridFirstLoad) {
                     this.isTcLowerGridFirstLoad = false;
                     this.filterChange();
@@ -5232,7 +5232,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 upperLevel.gLotTransactionsPk = this.currentSelectedTransactionModalRecord.gLotTransactionsPk;
                 upperLevel.gSnTransactionsPk = this.currentSelectedTransactionModalRecord.gSnTransactionsPk;
             }
-            
+
             if ( this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType == "N") {
                 upperLevel.issuedQuantity = -1 * this.transactMaterialPartQuantity;
             } else {
@@ -5337,8 +5337,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (this.domain.currentOperationInfo.woOperationStepRecord) {
                 let currentOp = this.domain.currentOperationInfo.woOperationStepRecord;
                 opFilter = [
-                    [ "stepOrder", "=", currentOp.stepOrder ]
-    ];
+                    [ "stepOrder", "=", currentOp.stepOrder ],
+                ];
                 comboFilter.push(opFilter);
             }
         }
@@ -5530,7 +5530,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         params.workCenter = this.domain.selectedWorkOrderData.workCenter ? this.domain.selectedWorkOrderData.workCenter : "";
         params.serialNmber = this.domain.selectedWorkOrderData.serialNmber ? this.domain.selectedWorkOrderData.serialNmber : "";
         params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
-        params.woRoutingTemplate = this.domain.selectedWorkOrderData.woRoutingTemplate ? this.domain.selectedWorkOrderData.woRoutingTemplate : "";
+        params.workOrderTemplateUsed = this.domain.selectedWorkOrderData.workOrderTemplateUsed ? this.domain.selectedWorkOrderData.workOrderTemplateUsed : "";  // TFS-2506375: Renamed from woRoutingTemplate
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
         params.selectedWorkOrderStepsSnList = this.getSelectedWorkOrderStepsSnList();
         params.includeBatchData = this.includeBatchData;
@@ -6387,6 +6387,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         options.setValue(e.value?.toUpperCase());
     }
 
+
     openItemNumberFindForm(idx: number): void {
         this.selectedTab = 'mtffrtraceability';
         this.itemRowIdx = idx;
@@ -7008,15 +7009,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                     return row.allocStatus === this.lowerLevelTransactionType;
                 });
-                if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' && 
+                if (this.currentLowerRecord.traceByInventoryItemNumber == 'T' &&
                     !this.isValidInventoryStatusForPositiveTransactionType()) {
                     return;
                 }
                 let remainingContainerQty = (this.tempInventoryGridData as TCMInventoryListFindFormRecordDTO).remainingContainerQty;
                 if (!isNullOrEmptyZeroAsNotNull(remainingContainerQty)
-                    && this.currentLowerLevelTransactionType.transactionType === "P" 
+                    && this.currentLowerLevelTransactionType.transactionType === "P"
                     && (this.transactMaterialModalTransactionQuantity > remainingContainerQty)) {
-                        this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"), 
+                        this.messageDialogBoxService.show(this.getVariMessage("QTY_TO_ALLOCATE_IS_GREATER_THAN_REMAINING_QTY_CONTINUE"),
                             MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.continueTransactMaterialModalClickTransact();
@@ -7027,7 +7028,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 }, 200);
                             }
                         });
-                        
+
                 } else {
                     this.continueTransactMaterialModalClickTransact();
                 }
@@ -7455,7 +7456,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         let rowdata = this.currentLowerRecord;
         rowdata.validateSerialNumber = !rowdata.llSerialNumber || this.selectedSerialNumber != rowdata.llSerialNumber;
-        rowdata.validateLotCode = !this.selectedLotCodeDisabled && 
+        rowdata.validateLotCode = !this.selectedLotCodeDisabled &&
             (!rowdata.lotCode || this.selectedLotCode != rowdata.lotCode);
         let shouldContinue = true;
         if (rowdata.validateSerialNumber || rowdata.validateLotCode) {
@@ -8088,7 +8089,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             this.getTcLowerLevelListForMassDataEntry();
         }
-        
+
         this.isTcLowerGridFirstLoad = true;
         showModal("#recordTraceabilityModal");
         this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
@@ -8670,8 +8671,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                     "workOrder":            record.workOrder,
                                     "stepOrder":            record.stepOrder,
                                     "subStepOrder":         record.stepOrderSub,
-                                    "routeCode":            record.templateRouterCodeUsed,
-                                    "routeNumber":          record.templateRouteNumberUsed,
+                                    "routeCode":            record.templateRouteCodeUsed,
+                                    "routeNumber":          record.routingNumber,
                                     "businessUnit":         this.userData.businessUnit,
                                     'planNumber':           record.planNumber ? record.planNumber : null,
                                     'planRevision':         record.planRevision ? record.planRevision : null,
@@ -10121,7 +10122,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (fieldName != 'workOrder') {
             return false;
         }
-        const alreadyFetched = this.domain.groupCreationStepsCandidateDetailInfo.some(detailInfo => 
+        const alreadyFetched = this.domain.groupCreationStepsCandidateDetailInfo.some(detailInfo =>
             detailInfo.workOrder?.workOrder == fieldValue);
         return !alreadyFetched;
     }
@@ -10160,8 +10161,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     validateSerialNumberOnStepSubStepPopulation(): void {
-        if (isNullOrEmpty(this.groupManagementGridInfo.selectedRow.stepOrder) || 
-            isNullOrEmpty(this.groupManagementGridInfo.selectedRow.stepOrderSub) || 
+        if (isNullOrEmpty(this.groupManagementGridInfo.selectedRow.stepOrder) ||
+            isNullOrEmpty(this.groupManagementGridInfo.selectedRow.stepOrderSub) ||
             isNullOrEmpty(this.groupManagementGridInfo.selectedRow.serialNumber)) {
             this.groupManagementGridInfo.component.getGridInstance().selectRows([this.groupManagementGridInfo.selectedRow], false);
         } else {
@@ -10374,7 +10375,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "stepOrder":            operationStepData.stepOrder,
             "subStepOrder":         operationStepData.stepOrderSub,
             "routeCode":            workOrderData.templateRouteCodeUsed,
-            "routeNumber":          workOrderData.templateRouteNumberUsed,
+            "routeNumber":          workOrderData.routeNumber,
             "businessUnit":         this.userData.businessUnit,
             'planNumber':           operationStepData.planNumber,
             'planRevision':         operationStepData.planRevision,
@@ -10873,7 +10874,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let indexNext = this.domain.originalOperationGridData.indexOf(this.multiSelectedStepsForOperations[this.multiSelectedStepsForOperations.length - 1]) + 1;
         let dataGrid = this.domain.sfeOperationsDataGrid.getGridInstance();
         dataGrid.deselectAll();
-        if(indexNext >= 0 && indexNext < this.domain.originalOperationGridData.length - 1) { 
+        if(indexNext >= 0 && indexNext < this.domain.originalOperationGridData.length - 1) {
             dataGrid.selectRowsByIndexes([indexNext]);
         }
         this.multiSelectedStepsForOperations = [];
@@ -11440,12 +11441,23 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     multiOpClockModalClickYes(clockedOffRecords: any): void {
-        this.sfeClockMultiOpCheckOverMethod(true, clockedOffRecords);
+        this.domain.tipSfeMultiOpClockComponent.unloadComponent();
+        if (this.isShopDataFlow) {
+            this.handleShopDataAfterMultiOpModal();
+        } else {
+            this.sfeClockMultiOpCheckOverMethod(true, clockedOffRecords);
+        }
     }
 
     multiOpClockModalClickNo(): void {
-        if (isNullOrEmpty(this.domain.clockMode) || this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
-            this.sfeClockMultiOpCheckOverMethod(true);
+        this.domain.tipSfeMultiOpClockComponent.unloadComponent();
+
+        if (this.isShopDataFlow) {
+            this.handleShopDataAfterMultiOpModal();
+        } else {
+            if (isNullOrEmpty(this.domain.clockMode) || this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
+                this.sfeClockMultiOpCheckOverMethod(true);
+            }
         }
     }
 
@@ -11944,18 +11956,18 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     canCreateActionItem(): boolean {
-        let isRecordViewOnly = this.domain.currentOperationInfo?.isActionItemsReadOnly || 
-        this.domain.currentOperationInfo?.woOperationStepRecord?.operationStatus === "C" 
+        let isRecordViewOnly = this.domain.currentOperationInfo?.isActionItemsReadOnly ||
+        this.domain.currentOperationInfo?.woOperationStepRecord?.operationStatus === "C"
         this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || !this.isNcWorkFlowResolved;
         return !isNullOrUndefined(this.domain.selectedWorkOrderData) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
             && !this.domain.sfeViewOnly && !this.recordEditedActionItem && !isRecordViewOnly;
     }
 
     canEditActionItem(): boolean {
-        let isRecordViewOnly =  this.domain.currentOperationInfo?.isActionItemsReadOnly ||this.domain.readonlyOpSteps || 
+        let isRecordViewOnly =  this.domain.currentOperationInfo?.isActionItemsReadOnly ||this.domain.readonlyOpSteps ||
         this.domain.readonlyGroupOpStep || !this.isNcWorkFlowResolved;
         return !isNullOrUndefined(this.selectedActionItem) && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData) && !this.domain.sfeViewOnly &&
-                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther) 
+                (this.selectedActionItem.actionItemNumber !== this.actionItemLockedNum || !this.actionItemlockedByOther)
                 && !isRecordViewOnly && this.selectedActionItem?.status !== 'CLS';
     }
 
@@ -12688,6 +12700,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return opStep.operationCode + " " + opStep.stepOrder + " " + opStep.stepOrderSub;
     }
 
+    /**
+     * Checks if a step is in the stepsToColorGroups (original NC steps).
+     * Used to determine if newly added steps with transferred NCs should get light red background.
+     */
+    isInStepsToColorGroups(stepOrder: number, stepOrderSub: number): boolean {
+        if (isNullOrEmpty(this.domain.stepsToColorGroups)) {
+            return false;
+        }
+        return this.domain.stepsToColorGroups.findIndex(row =>
+            row.stepOrder === stepOrder && row.stepOrderSub === stepOrderSub
+        ) > -1;
+    }
+
     isOrderCloseVerificationButtonHidden(): boolean {
         return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
     }
@@ -12702,6 +12727,40 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isReportDownloadButtonDisabled(): boolean {
         return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
+    }
+
+    disableAssetUsageButton(): boolean {
+        return this.domain.disableWOButtons || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.shopDataDisabled
+        || this.domain.currentOperationInfo?.operation?.launchExternalType !== 'N' || this.domain.isMultipleOperationStepSelected
+        || this.getIsStepAlreadyReversedFromComplete(null) || this.domain.currentOperationInfo?.woOperationStepRecord?.operationStatus == 'C';
+    }
+
+    openMultiOpClockModalForShopData(): void {
+        this.fetchMultipleOperationClockOnWarningData().then(() => {
+            if (!isObjectNullOrEmpty(this.domain.multipleOperationClockOnWarningGridData)) {
+                this.domain.tipSfeMultiOpClockComponent.loadComponent().then(element => {
+                    element.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
+                });
+            } else {
+                this.handleShopDataAfterMultiOpModal();
+            }
+        });
+    }
+
+    handleShopDataAfterMultiOpModal(): void {
+        const groupManagementInfo = this.pendingShopDataGroupInfo;
+        this.pendingShopDataGroupInfo = null;
+        this.isShopDataFlow = false;
+
+        this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData, !objectIsEmpty(groupManagementInfo)).then(result => {
+            if (result.lessSerialValidationFailed) {
+                return;
+            }
+            if (result.clockedOn) {
+                this.getClockState();
+            }
+            this.initiateShopData(groupManagementInfo);
+        });
     }
 
     navigateToSfeTcListWithState() {

@@ -11,6 +11,9 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CaCategory } from 'src/sm_client/app/common/dataservice/domain/caCategory.model';
+import { map } from 'rxjs/operators';
+import { GtCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryRequestDTO.model';
+import { GtCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model';
 
 @Component({
   selector: 'tip-asset-category-find-form',
@@ -34,10 +37,10 @@ export class AssetCategoryFindFormComponent implements OnInit {
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: FindFormGridInfo<CaCategory> = {};
+    gridInfo: FindFormGridInfo<GtCategoryResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
            this.angularDataService = angularDataService;
@@ -54,22 +57,22 @@ export class AssetCategoryFindFormComponent implements OnInit {
 		let gridContainer = "asstCatFindFormGridContainer";
         this.gridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getCaCategoryListGridColumns(), 
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGtCategoryListGridColumns(),
                                             this.multiSelect, this.assetCategoryGridClickOK.bind(this)),
             "gridData":         []
         }
     }
 
-    getCaCategoryListGridColumns() {
+    getGtCategoryListGridColumns() {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
-                "dataField": 'caCategory',
+                "dataField": 'category',
                 "caption":   this.lang.CATEGORY
             },
             {
                 "alignment": 'center',
-                "dataField": 'caCategoryDesc',
+                "dataField": 'categoryDesc',
                 "caption":   this.lang.DESCRIPTION
             },
             {
@@ -89,27 +92,27 @@ export class AssetCategoryFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
 
-        let params = {
-            "caCategory":     this.findFormData.assetCategory || null,
-            "caCategoryDesc": this.findFormData.assetCategoryDesc || null,
+        let params: GtCategoryRequestDTO = {
+            "category":     this.findFormData.assetCategory || null,
+            "categoryDesc": this.findFormData.assetCategoryDesc || null,
             "businessUnit":   this.userData.businessUnit,
-            "RStatus":        'A'
+            "status":        'A'
         };
 
-        this.angularDataService.getCaCategoryListByQuery(params).subscribe(data => {
+        this.angularDataService.listAssetCategory(params).pipe(map(response => response.body)).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.gridInfo.gridData = data.caCategoryList;
+                this.gridInfo.gridData = data.gtCategoryList;
                 this.findFormComponent.navigateToListTab();
             }
         });
     }
 
     assetCategoryGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
     }
 
     assetCategoryGridClickCancel() {
@@ -122,7 +125,7 @@ export class AssetCategoryFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 }
@@ -132,4 +135,4 @@ type AssetCategoryFindFormType = {
     assetCategoryDesc?: string;
 }
 
-export type AssetCategoryFindFormEvent = CaCategory[];// Missing CommonModule export
+export type AssetCategoryFindFormEvent = GtCategoryResponseDTO[];

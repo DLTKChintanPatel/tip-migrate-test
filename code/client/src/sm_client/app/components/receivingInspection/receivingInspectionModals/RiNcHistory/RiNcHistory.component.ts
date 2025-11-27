@@ -137,7 +137,8 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         return this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    openRiNcHistoryModal() {
+    openRiNcHistoryModal(isInitiatingRI: boolean = false) {
+        this.isInitiatingRI = isInitiatingRI;
        ($(this.riNcHistoryModal.nativeElement) as any).modal('show');
         if (this.domain.riSetup.dispRiNcBthHst != 'N') {
             this.loadRiNcHistory(true);

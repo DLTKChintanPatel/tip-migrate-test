@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.LoginIdSupplierAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryRespObj;
 import com.tiptech.tipqadatamodel.dto.MassDocReassignQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessBusinessUnitDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeAccessLoginIdDTO;
@@ -336,12 +337,13 @@ public class AccessControlDAO extends BaseDAO {
         return response;
     }
 //new enhance code
-public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(LoginIdQueryRequestDTO request) {
+public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(LoginIdQueryRequestDTO request, Boolean showBusinessUnit) {
     Map<Long, List<LoginIdDTO>> result = new HashMap<>();
     List<LoginIdDTO> loginIdDTOs = new ArrayList<>();
     Long totalCount = 0L;
 
     try {
+        String compositeKeyExpression = getCompositeKeyExpression(showBusinessUnit);
         StringBuilder sql = new StringBuilder(2048);
         ObjectMapper objectMapper = new ObjectMapper();
         String lockString = "";
@@ -370,7 +372,8 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         sql.append(" SELECT AC_IDS.AC_IDS_PK, AC_IDS.LOGINID, AC_IDS_BUM.BUSINESS_UNIT, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS.DFLT_BUSINESS_UNIT, AC_IDS_BUM.DEPT_NUM,")
                         .append(" AC_IDS_BUM.SUPERVISOR, AC_IDS.INSP_STAMP_ID, AC_IDS_BUM.RESTRICT_CUSTOMER, G_CUSTOMER.CUSTOMER_NAME, AC_IDS.LAST_LOGGED_IN_DATE, AC_IDS.FAILED_LOGINS,")
                                         .append(" AC_IDS.CHG_PW_NEXT_LOGIN, AC_IDS.PART_BUYER, AC_IDS.PART_PLANNER, AC_IDS.LOGINID_ALIAS, AC_IDS.PERSONNEL_ID, AC_IDS_BUM.WORK_SHIFT, ")
-                                                        .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST, AC_IDS.R_STATUS ")
+                                                        .append(" AC_IDS_BUM.SHOW_PART_COST, AC_IDS_BUM.PRINT_PART_COST, AC_IDS.R_STATUS, ")
+                                                        .append(compositeKeyExpression).append(" AS compositeKey ")
                                                         .append(" FROM AC_IDS ").append(lockString)
                                                         .append(" LEFT OUTER JOIN AC_IDS_BUM ").append(lockString).append(" ON AC_IDS.LOGINID = AC_IDS_BUM.LOGINID ")
                                                         .append(" LEFT OUTER JOIN G_CUSTOMER ").append(lockString).append(" ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
@@ -485,11 +488,15 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         }
 
         // Add filter from loadOptions if present
+        Map<String, Object> filterParams = new HashMap<>();
         if (loadOptions.containsKey("filter")) {
             try {
                 String filterOptions = loadOptions.get("filter");
                 Map<String, Map<String, String>> columnMapping = LoginIdListColumns.toMap();
-                filterString = paginationUtilDAO.getFilterString(filterOptions, columnMapping);
+                ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, columnMapping);
+                filterString = filterCriteria.getFilterString();
+                filterParams = filterCriteria.getParameters();
+                filterString = filterString.replace("#compositeKey", compositeKeyExpression);
                 if (!isNullorEmpty(filterString)) {
                     sql.append(" AND (").append(filterString).append(")");
                 }
@@ -519,7 +526,20 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
                 String selectoString = columnInfo != null ? 
                     columnInfo.get("dbName") + "." + columnInfo.get("columnName1") :
                     "AC_IDS." + sortSelector.toUpperCase();
+                // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+                if (columnInfo != null && "string".equals(columnInfo.get("dataType"))) {
+                    selectoString = "UPPER(COALESCE(" + selectoString + ", ''))";
+                }
                 sql.append(selectoString).append(" ").append(sortOrder);
+                
+                // Add Oracle-specific NULL handling to match SQL Server behavior
+                if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                    if ("ASC".equalsIgnoreCase(sortOrder)) {
+                        sql.append(" NULLS FIRST");  // Blanks first in ascending
+                    } else {
+                        sql.append(" NULLS LAST");   // Blanks last in descending  
+                    }
+                }
             }
         } else {
             sql.append(" ORDER BY AC_IDS.AC_IDS_PK DESC");
@@ -533,7 +553,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
             NativeQuery countQuery = session.createNativeQuery(countSql);
 
             // Set all the parameters for the count query
-            setQueryParameters(countQuery, request);
+            setQueryParameters(countQuery, request, filterParams);
             totalCount = ((Number) countQuery.uniqueResult()).longValue();
         }
 
@@ -552,7 +572,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         }
         // Create and execute the final query
         NativeQuery query = session.createNativeQuery(sql.toString());
-        setQueryParameters(query, request);
+        setQueryParameters(query, request, filterParams);
 
         List<Object[]> queryResult = query.list();
         for (Object[] element : queryResult) {
@@ -641,7 +661,7 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
     }
 
     // Helper method to set all query parameters
-    private void setQueryParameters(NativeQuery query, LoginIdQueryRequestDTO request) {
+    private void setQueryParameters(NativeQuery query, LoginIdQueryRequestDTO request, Map<String, Object> filterParams) {
         if (!isNullorEmpty(request.getrStatus())) {
             query.setParameter("rStatus", request.getrStatus());
         }
@@ -660,6 +680,10 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
 
         if (!isNullorEmpty(request.getProject())) {
             query.setParameter("project", request.getProject());
+        }
+
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
         }
 
         if (!isNullorEmpty(request.getSupplier())) {
@@ -3221,8 +3245,11 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
     public List<GMotd> getMotdQueryResult(String businessUnit, Date expireDate) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.GE,"expireDate", expireDate));
         List<GMotd> response =  queryList(GMotd.class, conditions);
+        // Filter to include records where expireDate is null OR expireDate >= current date
+        // Also exclude records without valid memo text (motdMtsn is null or 0)
+        response.removeIf(motd -> (motd.getExpireDate() != null && motd.getExpireDate().before(expireDate))
+                || motd.getMotdMtsn() == null || motd.getMotdMtsn() == 0);
         return response;
     }
 
@@ -3835,4 +3862,14 @@ public Map<Long, List<LoginIdDTO>> getLoginIdListQueryResultWithPagination(Login
         return result;
     }
 
+    private String getCompositeKeyExpression(Boolean showBusinessUnit) {
+        List<String> pkList = new ArrayList<>();
+        pkList.add("AC_IDS.LOGINID");  // Always include loginid
+        
+        if (showBusinessUnit != null && showBusinessUnit) {
+            pkList.add("AC_IDS_BUM.BUSINESS_UNIT");  // Add business unit when showing details
+        }
+        
+        return getNestedConcatString(pkList, "'|'").toString();
+    }
 }

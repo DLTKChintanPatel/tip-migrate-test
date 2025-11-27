@@ -147,6 +147,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.domain.gridRefreshClicked = false;
         this.domain.initGridStateInfo();
 		this.domain.gridStateInfo.listQueryInitiated = true;
+        console.log('LOGIN ID: Query initialized with composite key');
         if (this.domain.gridRefreshClicked) {
             this.router.navigate([this.convertStateToRoute('app.accesscontrol.loginid.loginidlist')], { queryParams: {} });
         } else {

@@ -1264,6 +1264,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let selectedRowIndex = this.ncTaskPlanGridData.indexOf(selectedRows[dataIndex]);
             this.ncTaskPlanGridData.splice(selectedRowIndex, 1);
         }
+        this.resequenceAllTasks();
         this.saveTaskPlans(true);
     }
 
@@ -1273,11 +1274,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         let dataGrid = this.ncTaskCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
-        let row = this.getSelectedRow();
-        if (row) {
-            lastSequence = row.taskSequence;
-        }
+        let lastSequence = this.findLastSequenceNumber();
         let selectedRowsCopy = lodash.cloneDeep(selectedRows);
         this.updateAttachmentAndMemoText(selectedRowsCopy, lastSequence);
     }
@@ -1299,9 +1296,28 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
 		this.isRowUpdated = true;
 
+        // Determine insertion position - same pattern as deleteTasks()
+        let selectedRow = this.getSelectedRow();
+        let insertionIndex = this.ncTaskPlanGridData.length; // Default: append at end
+        
+        if (selectedRow) {
+            let selectedIndex = this.ncTaskPlanGridData.indexOf(selectedRow);
+            if (selectedIndex >= 0) {
+                insertionIndex = selectedIndex + 1; // Insert after selected row
+            }
+        }
+
         for (var i = 0; i < selectedRows.length; i++) {
-            // Use the task sequence from the task plan template when lastSequence is 0
-            let taskSequence = lastSequence == 0 ? selectedRows[i].taskSequence : lastSequence;
+            // Calculate the task sequence - temporary value, will be renumbered after insertion
+            let taskSequence;
+            if (lastSequence == 0) {
+                // For templates, use the template's sequence; for task codes, start from 1
+                taskSequence = selectedRows[i].taskSequence || (i + 1);
+            } else {
+                // Temporary sequence - will be renumbered to maintain proper order
+                taskSequence = lastSequence + i + 1;
+            }
+            
             let taskObject = {
                 "index":                   0,
                 "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
@@ -1352,6 +1368,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             };
             this.ncTaskPlanGridData.push(taskObject);
         }
+        this.resequenceAllTasks();
         this.saveTaskPlans(false, false, false, false, false);
     }
 
@@ -1470,6 +1487,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         } else {
             return 0;
         }
+    }
+
+    resequenceAllTasks(): void {
+        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
+            this.ncTaskPlanGridData[i].taskSequence = i + 1;
+        }
+        this.isRowUpdated = true;
     }
 
     openTaskPlanTemplatesGrid(): void {

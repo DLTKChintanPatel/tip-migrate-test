@@ -55,13 +55,14 @@ public class SFEFindWorkOrderRequestDTO extends PaginationRequestDTO {
     private String warehouse;
     private String hostOrganization;
     private List<String> parametersNeedToBeChecked;
-    private String mrpRouteRev;
+    private String routingRev;
     private boolean checkMrpRouteRev;
     private Long planNumber;
     private Long planRevision;
     private String fromScreen;
     private Long routeNumber;
     private Map<String, Set<String>> supplierSiteCodeMap;
+    private boolean requiresSerial;
 
 
 
@@ -356,12 +357,12 @@ public class SFEFindWorkOrderRequestDTO extends PaginationRequestDTO {
         this.hostOrganization = hostOrganization;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRev;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRev) {
+        this.routingRev = routingRev;
     }
 
     public boolean isCheckMrpRouteRev() {
@@ -410,6 +411,14 @@ public class SFEFindWorkOrderRequestDTO extends PaginationRequestDTO {
 
     public void setSupplierSiteCodeMap(Map<String, Set<String>> supplierSiteCodeMap) {
         this.supplierSiteCodeMap = supplierSiteCodeMap;
+    }
+
+    public boolean isRequiresSerial() {
+        return requiresSerial;
+    }
+
+    public void setRequiresSerial(boolean requiresSerial) {
+        this.requiresSerial = requiresSerial;
     }
 
 }

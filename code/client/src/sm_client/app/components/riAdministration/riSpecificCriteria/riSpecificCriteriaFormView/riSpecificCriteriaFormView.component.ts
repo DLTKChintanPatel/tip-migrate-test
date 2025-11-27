@@ -247,6 +247,9 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                     this.domain.customDataEdited = false;
                 });
         });
+        this.subscribeToEventQueueService(this.domain, "COPY_HEADER", () => {
+            this.setMemoAndAttachment()
+        });
     }
 
     ngOnDestroy(): void {
@@ -563,15 +566,16 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         }
     }
 
-    measurementReqToggle() {
+    measurementTypeChanged(): void {
         this.dataChanged();
         this.enableDisableMeasurmentReq();
+        this.defaultPreloadDataCaptureInfo();
+        this.domain.record.numberRowsPerPiece = null;
     }
 
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.domain.record.measurementType == 'A';
         this.domain.record.measurementReq = this.domain.record.measurementType == 'A' ? "F" : this.domain.record.measurementReq;
-        this.defaultPreloadDataCaptureInfo();
     }
 
     measurementRequiredToggle() {
@@ -709,7 +713,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
+                tarr = this.levelList.filter( item => item.planCode == pcode || !this.isPlanCodeSpecial());
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }
@@ -746,12 +750,10 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     defaultPreloadDataCaptureInfo () {
-        if (!this.dataLoading) {
-            if ( this.domain.record.measurementType == "A" ) {
-                this.domain.record.preloadQtyType = "1";
-            } else if ( this.domain.record.measurementType == "V" ) {
-                this.domain.record.preloadQtyType = "M";
-            }
+        if ( this.domain.record.measurementType == "A" ) {
+            this.domain.record.preloadQtyType = "1";
+        } else if ( this.domain.record.measurementType == "V" ) {
+            this.domain.record.preloadQtyType = "M";
         }
     }
 
@@ -1637,6 +1639,13 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 this.externalScope.critRecordEdited = true;
             }
         }
+    }
+
+    preloadQtyTypeChanged(): void {
+        if (this.domain.record.preloadQtyType != "S") {
+            this.domain.record.numberRowsPerPiece = null;
+        }
+        this.dataChanged();
     }
 
     saveRecord(): void {

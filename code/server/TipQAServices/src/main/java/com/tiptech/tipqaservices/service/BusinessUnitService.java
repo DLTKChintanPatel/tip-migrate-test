@@ -1247,4 +1247,32 @@ public class BusinessUnitService {
         }
         return businessUList;
     }
+
+    @Transactional
+    public List<String> getSiblingBusinessUnits(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getSiblingBusinessUnits(session, businessUnit);
+    }
+
+    public List<String> getSiblingBusinessUnits(Session session, String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
+        List<String> siblingBusinessUnits = new ArrayList<>();
+
+        if (gBusinessUnit != null) {
+            if (gBusinessUnit.getParentBu() == null || gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                siblingBusinessUnits.add(gBusinessUnit.getBusinessUnit());
+            } else {
+                // This is a Child Business Unit, get all child business units within the associated Master Business Unit
+                List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                for (GBusinessUnit childBu : childBusinessUnits) {
+                    // Include all child business units but exclude the Master Business Unit
+                    if (!childBu.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                        siblingBusinessUnits.add(childBu.getBusinessUnit());
+                    }
+                }
+            }
+        }
+
+        return siblingBusinessUnits;
+    }
 }

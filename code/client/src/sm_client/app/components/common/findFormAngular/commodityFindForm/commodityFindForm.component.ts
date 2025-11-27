@@ -28,6 +28,7 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode
 
 export class CommodityFindFormComponent implements OnInit {
 	@Input() lang: any;
+    @Input() includeInactive: boolean;
     @Output() onOkClicked= new EventEmitter<CommodityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -99,6 +100,7 @@ export class CommodityFindFormComponent implements OnInit {
         let params : GetCommodityCodesRequestDTO = {
             description:   this.findFormData.description,
             commodityCode: this.findFormData.commodity ? this.findFormData.commodity.toUpperCase() : this.findFormData.commodity,
+            includeInactive: this.includeInactive
         };
         this.angularDataService.getCommodityList( params ).subscribe( data =>{
             if ( data?.message ) {
@@ -115,8 +117,8 @@ export class CommodityFindFormComponent implements OnInit {
     }
 
     clickCommodityOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     commodityGridClickCancel() {
@@ -131,7 +133,7 @@ export class CommodityFindFormComponent implements OnInit {
 
     showFindForm(multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

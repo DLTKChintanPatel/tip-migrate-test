@@ -134,8 +134,8 @@ export class MfgPlanFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel() {
@@ -150,7 +150,7 @@ export class MfgPlanFindFormComponent implements OnInit {
     showFindForm(params?: any, multiSelect?: boolean) {
 	    this.findFormData.planApprovalStatus = params?.planApprovalStatus ? params.planApprovalStatus : null;
 	    this.findFormData.useCase = params?.useCase ? params.useCase : null;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

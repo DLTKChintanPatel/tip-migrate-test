@@ -85,7 +85,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                 this.woListGridConfig = this.listGetGridConfig();
             })
         }
-        if (!isNullOrEmpty(this.domain.query.businessUnit) || !isNullOrUndefined(this.domain.query.businessUnit)) {
+        if (!isNullOrEmpty(this.domain.query.businessUnit) || !isNullOrUndefined(this.domain.query.businessUnit) || this.domain.isGridUninitializedAfterRecordCreation) {
             this.setupGrid(); 
         }
     }
@@ -96,7 +96,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     loadData() {
     let params: WorkOrderQueryRequestDTO = {};
 	if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-			params = { RStatus: 'A', businessUnit: this.userData.businessUnit };
+			params = { RStatus: 'A', businessUnit: this.userData.businessUnit, workOrderStatus:[ "REL", "WIP"] };
 			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.woListGridComponent);
     }
     else {
@@ -202,10 +202,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                   "data": [],
                   "totalCount": 0
               });
-          } else {
-                const datagrid = this.woListGridComponent.getGridInstance();
-                this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.workOrderQueryResult ? data.workOrderQueryResult : []);
-                this.woListGridComponent.updateSelectedRowIndex(datagrid.pageIndex());
+          } else if (!params.exportingData) {
                 data.workOrderQueryResult.forEach( (elem) => {
                 this.convertDates(elem);
                 } ); 
@@ -214,7 +211,6 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
                 this.woListGridData = this.domain.getCurrentGridResults();
                 this.domain.setIsWoUpdating(false);
                 this.domain.setIsWoCreating(false);
-                this.domain.active = true;            
                 this.domain.currentWorkOrderData = {};
           }
             return Promise.resolve({

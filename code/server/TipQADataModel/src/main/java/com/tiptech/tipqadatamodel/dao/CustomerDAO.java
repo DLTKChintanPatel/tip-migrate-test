@@ -74,51 +74,51 @@ public class CustomerDAO extends BaseDAO {
 
         if (!StringHelper.isNullorEmpty(req.getCustomer())) {
             if (req.getCustomer().contains("%")) {
-                sql.append("  AND (G_CUSTOMER.CUSTOMER_NUMBER like :customer) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER.CUSTOMER_NUMBER) like UPPER(:customer)) \n");
             } else {
-                sql.append("  AND (G_CUSTOMER.CUSTOMER_NUMBER = :customer) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER.CUSTOMER_NUMBER) = UPPER(:customer)) \n");
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
             if (req.getCustomerName().contains("%")) {
-                sql.append("  AND (G_CUSTOMER.CUSTOMER_NAME like :customerName) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER.CUSTOMER_NAME) like UPPER(:customerName)) \n");
             } else {
-                sql.append("  AND (G_CUSTOMER.CUSTOMER_NAME = :customerName) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER.CUSTOMER_NAME) = UPPER(:customerName)) \n");
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCustomerName2())) {
             if (req.getCustomerName2().contains("%")) {
-                sql.append("  AND (G_CUSTOMER_SITES.CUSTOMER_NAME_2 like :customerName2) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.CUSTOMER_NAME_2) like UPPER(:customerName2)) \n");
             } else {
-                sql.append("  AND (G_CUSTOMER_SITES.CUSTOMER_NAME_2 = :customerName2) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.CUSTOMER_NAME_2) = UPPER(:customerName2)) \n");
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCity())) {
             if (req.getCity().contains("%")) {
-                sql.append("  AND (G_CUSTOMER_SITES.CITY like :city) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.CITY) like UPPER(:city)) \n");
             } else {
-                sql.append("  AND (G_CUSTOMER_SITES.CITY = :city) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.CITY) = UPPER(:city)) \n");
             }
         }
         if (!StringHelper.isNullorEmpty(req.getState())) {
             if (req.getState().contains("%")) {
-                sql.append("  AND (G_CUSTOMER_SITES.STATE like :state) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.STATE) like UPPER(:state)) \n");
             } else {
-                sql.append("  AND (G_CUSTOMER_SITES.STATE = :state) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.STATE) = UPPER(:state)) \n");
             }
         }
         if (!StringHelper.isNullorEmpty(req.getCountry())) {
             if (req.getCountry().contains("%")) {
-                sql.append("  AND (G_CUSTOMER_SITES.COUNTRY like :country) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.COUNTRY) like UPPER(:country)) \n");
             } else {
-                sql.append("  AND (G_CUSTOMER_SITES.COUNTRY = :country) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.COUNTRY) = UPPER(:country)) \n");
             }
         }
         if (!StringHelper.isNullorEmpty(req.getHostAddressId())) {
             if (req.getHostAddressId().contains("%")) {
-                sql.append("  AND (G_CUSTOMER_SITES.HOST_ADDRESS_ID like :hostAddressId) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.HOST_ADDRESS_ID) like UPPER(:hostAddressId)) \n");
             } else {
-                sql.append("  AND (G_CUSTOMER_SITES.HOST_ADDRESS_ID = :hostAddressId) \n");
+                sql.append("  AND (UPPER(G_CUSTOMER_SITES.HOST_ADDRESS_ID) = UPPER(:hostAddressId)) \n");
             }
         }
         if (!StringHelper.isNullorEmpty(req.getAppliesToFracas())) {

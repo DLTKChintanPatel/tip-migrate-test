@@ -63,10 +63,10 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <button id='menuItemAccessButton5' class="btn" title="Report" *ngIf="tipSharedService?.stateInfoService?.stateInfo?.currentState?.includes('menuitemaccessdetails')" (click)="downloadReportClicked()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-            <button id='menuItemAccessButton6' class="btn" title="Beginning" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button id='menuItemAccessButton7' class="btn" title="Back" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button id='menuItemAccessButton8' class="btn" title="Forward" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button id='menuItemAccessButton9' class="btn" title="End" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id='menuItemAccessButton6' class="btn" title="Beginning" (click)="firstRecord()" [disabled]="isFirstRecordDisabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='menuItemAccessButton7' class="btn" title="Back" (click)="prevRecord()" [disabled]="isFirstRecordDisabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='menuItemAccessButton8' class="btn" title="Forward" (click)="nextRecord()" [disabled]="isLastRecordDisabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='menuItemAccessButton9' class="btn" title="End" (click)="lastRecord()" [disabled]="isLastRecordDisabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <p></p>
             <div class="row">
                 <div class="col-md-2">

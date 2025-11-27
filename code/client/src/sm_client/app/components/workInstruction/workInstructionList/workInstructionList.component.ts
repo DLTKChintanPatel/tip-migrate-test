@@ -369,8 +369,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'routeRev',
-                "caption":   lang.ROUTING_REVISION
+                "dataField": 'auditTrailRevision',
+                "caption":   lang.AUDIT_TRAIL_REVISION
             },
             {
                 "alignment": 'center',
@@ -379,8 +379,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang.MRP_REVISION
+                "dataField": 'routingRevision',
+                "caption":   lang.ROUTING_REVISION
             },
             {
                 "alignment": 'center',
@@ -575,7 +575,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.ROUTING_TEMPLATE_USED
+                "caption":   lang.TEMPLATE_ROUTE_CODE_USED
             },
             {
                 "alignment": 'center',
@@ -599,17 +599,18 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplate',
+                "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
                 "caption":   lang.WORK_ORDER_TEMPLATE_USED
             },
+            // TFS-2506375: Removed WO_TEMPLATE_REV column from grid per requirements. Field still exists in backend data but should not be displayed to users.
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'woRoutingTemplateRev',
+            //     "caption":   lang.WO_TEMPLATE_REV
+            // },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplateRev',
-                "caption":   lang.WO_TEMPLATE_REV
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeRev', // FInd value
+                "dataField": 'auditTrailRevision', // FInd value
                 "caption":   lang.ROUTING_HEADER_REVISED
             },
             {
@@ -625,8 +626,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang.MRP_REVISION
+                "dataField": 'routingRevision',
+                "caption":   lang.ROUTING_REVISION
             },
             {
                 "alignment": 'center',

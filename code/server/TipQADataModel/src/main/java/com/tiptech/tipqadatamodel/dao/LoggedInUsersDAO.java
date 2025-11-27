@@ -15,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.net.InetAddress;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -38,8 +37,8 @@ public class LoggedInUsersDAO extends BaseDAO {
         }
         List<GLoggedInUsers> toDelete = new ArrayList<>();
 
-        Calendar date = Calendar.getInstance();
-        long t = date.getTimeInMillis();
+        Date date = dateUtils.getCurrentUTCDate();
+        long t = date.getTime();
         Date cutoff = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
 
         List<QueryCondition> conditions = new ArrayList<>();
@@ -76,6 +75,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         return response;
     }
 
+    @Transactional
     public void saveOrUpdateLoggedInUsers(GLoggedInUsers request, boolean isLoginApi, String client) {
         Session session = sessionFactory.openSession();
         try {
@@ -140,6 +140,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public void saveOrUpdateGAudit(GAudit request, String client) {
         Session session = sessionFactory.openSession();
         try {
@@ -348,5 +349,21 @@ public class LoggedInUsersDAO extends BaseDAO {
         Object[] queryResponse = (Object[]) query.uniqueResult();
         session.close();
         return queryResponse;
+    }
+
+    public List<GAudit> getGAuditRecordsByLoginId(String loginId) {
+        Session session = sessionFactory.openSession();
+        List<GAudit> gAuditList = new ArrayList<>();
+        try {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
+            gAuditList = queryList(GAudit.class, conditions, session);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+           session.close();
+        }
+        return gAuditList;
     }
 }

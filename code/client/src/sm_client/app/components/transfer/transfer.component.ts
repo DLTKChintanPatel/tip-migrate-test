@@ -1,5 +1,6 @@
 'use strict';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
+import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -90,7 +91,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 			this.vari = [];
 		}
     }
-    
+
     ngOnInit(): void {
         super.onInit();
         const lang = this.angularDataService.returnLanguage();
@@ -108,7 +109,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
         const storedParams = sessionStorage.getItem("overageCountExceededParams");
         sessionStorage.removeItem("overageCountExceededParams");
-        const params = JSON.parse(storedParams); 
+        const params = JSON.parse(storedParams);
         let overageCountExceededMessage: String = params && params.overageCountExceeded ? params.overageCountExceeded : "";
         let overageDelayInSeconds: number =  params && params.overageDelayInSeconds ? params.overageDelayInSeconds : 0;
 
@@ -124,6 +125,20 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     this.shouldPreventGeneralWarnOk = false;
                 },overageDelayInSeconds*1000);
             }
+        }
+
+        //mob: A delayed Warning and continue
+        // - "License is expired with an Expiration date". Still within 30 days grace period without overageDelay (3 seconds hardcoded, overageDelayInSeconds = 0)
+        // - "Overage Count Exceeded" with an overage delay of 3 or more seconds (overageDelayInSeconds >= 3 seconds )
+        if ((this.userData && this.userData.message && this.userData.messageType === "INFO") || (this.userData.overageDelayInSeconds > 0)){
+                showModal('#licenseVerificationMessage');
+                $('#licenseVerificationMessage').find('#body').html(this.userData.message);
+                this.shouldPreventGeneralWarnOk = true;
+                setTimeout(() => {
+                    hideModal('#licenseVerificationMessage');
+                    this.shouldPreventGeneralWarnOk =false;
+                    this.forceChangePasswordOrDoTransfer();
+                }, (this.userData.overageDelayInSeconds > 0 ? this.userData.overageDelayInSeconds * 1000 : 3000));
         }
 
 		let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
@@ -166,7 +181,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 		} else {
 			this.setLanguage();
 		}
-		
+
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG',  () => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -203,10 +218,10 @@ export class TransferComponent extends BaseComponentController implements OnInit
     }
 
 	doTransfer() {
-        // TODO: Fix hlog usage - $log.info("doTransfer");
+        $log.info("doTransfer");
 		hideModal('#successForce');
         if (window.localStorage.getItem('moduleName')) {
-            // TODO: Fix hlog usage - $log.info("doTransferSSO");
+            $log.info("doTransferSSO");
             if (window.localStorage.getItem('groupId')) {
                 let params: any = {
                     "loginid":            localStorage.getItem('loginId'),
@@ -227,7 +242,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         } else {
                             if ( data.isValid === true ) {
                                 console.log("inside callback before state.go of validate approved group");
-                                // TODO: Fix hlog usage - $log.info('validategroup return values', data);
+                                $log.info('validategroup return values', data);
                                 console.log("inside callback after state.go of validate approved group");
                                 //alert('Admin as approver');
                                 if (window.localStorage.getItem("approvalStatus") == "ACC") {
@@ -326,7 +341,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         }
                     });
                     return;
-                } else if (window.localStorage.getItem("moduleName") && 
+                } else if (window.localStorage.getItem("moduleName") &&
                     window.localStorage.getItem("moduleName") == "SFE_MAT_ALLOC_SUPERVISOR_OVERRIDE") {
                     console.log("Module = " + window.localStorage.getItem("moduleName"));
                     this.expirationWarningFromMaterialAllocationLoad = true;
@@ -363,7 +378,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.nonconformance")) {
+                if (state && state.includes("/app/nonconformance")) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
@@ -392,7 +407,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
             if (this.userData.menuAccessMap.RIfrmRIInspect2 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.receivinginspection")) {
+                if (state && state.includes("/app/receivinginspection")) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
@@ -408,7 +423,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
             if (this.userData.menuAccessMap.IPfrmIpInspect4 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.ipinspect")) {
+                if (state && state.includes("/app/ipinspect")) {
                     let module = this.stateParams.module;
                     if (module == "TC") {
                         let query = this.stateParams.query ? JSON.parse(this.stateParams.query) : null;
@@ -418,7 +433,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             this.router.navigate(['/app/ip-inspection/identification'], { queryParams: paramsToIP, skipLocationChange: false });
                             return;
                         }
-                    } else if (state.includes("app.ipinspect.ipinspectlist")) {
+                    } else if (state.includes("/app/ipinspect/ipinspectlist")) {
                         this.router.navigate(['/app/ip-inspection/list'], { queryParams: {}, skipLocationChange: false });
                         return;
                     }
@@ -433,7 +448,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CA identification from other app
             if (this.userData.menuAccessMap.CAfrmCaProcess1 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.correctiveaction")) {
+                if (state && state.includes("/app/correctiveaction")) {
                     let params = {
                         "casn": this.stateParams.casn
                     };
@@ -446,7 +461,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CH identification from other app
             if (this.userData.menuAccessMap.CHfrmChProcess502 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.complainthandling")) {
+                if (state && state.includes("/app/complainthandling")) {
                     let params = {
                         "chsn": this.stateParams.chsn
                     };
@@ -459,7 +474,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to DM identification from other app
             if (this.stateParams) {
                 let state = this.stateParams.state;
-                if (state?.includes("/app/documentmanagement/dmprocess")) {
+                if (state && state.includes("/app/documentmanagement.dmprocess")) {
                     if (this.userData.menuAccessMap.DMfrmDmProcess646) {
                         let params = {
                             "dmsn": this.stateParams.dmsn
@@ -479,8 +494,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to AM identification from other app
             if (this.userData.menuAccessMap.AMfrmAMAudit384 && this.stateParams) {
                 let state = this.stateParams.state;
-                console.log("Transfer audit process - state:", state, "stateParams:", this.stateParams);
-                if (state?.includes("/app/auditprocess")) {
+                console.log("Line 466 transfer audit process=======>"+state);
+                if (state && state.includes("/app/auditprocess")) {
                     console.log("Line 468 transfer audit process=======>"+state);
                     let params = {
                         "amsn": this.stateParams.amsn
@@ -501,6 +516,34 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     };
                     if (state !== "" && params.apqsn !== "") {
                         this.router.navigate(['/app/advanced-product-quality/identification'], { queryParams: params, skipLocationChange: false });
+                        return;
+                    }
+                }
+            }
+
+            //This is for redirecting to CM identification from other app
+            if (this.userData.menuAccessMap.CMfrmCmProcess1130 && this.stateParams) {
+                let state = this.stateParams.state;
+                if (state && state.includes("app.changemanagement")) {
+                    let params = {
+                        "cmsn": this.stateParams.cmsn
+                    };
+                    if (state !== "" && params.cmsn !== "") {
+                        this.uiRouter.stateService.go(state, params, { "inherit": false });
+                        return;
+                    }
+                }
+            }
+
+            //This is for redirecting to RSK identification from other app
+            if (this.userData.menuAccessMap.RSKfrmRskProcess1114 && this.stateParams) {
+                let state = this.stateParams.state;
+                if (state && state.includes("app.riskmanagement")) {
+                    let params = {
+                        "rsksn": this.stateParams.rsksn
+                    };
+                    if (state !== "" && params.rsksn !== "") {
+                        this.uiRouter.stateService.go(state, params, { "inherit": false });
                         return;
                     }
                 }
@@ -562,6 +605,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
         }
         if (this.stateParams.state && this.stateParams.state.includes("app.advproductquality")) {
             this.stateParams.apqsn = url.searchParams.get("apqsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.changemanagement")) {
+            this.stateParams.cmsn = url.searchParams.get("cmsn");
+        }
+        if (this.stateParams.state && this.stateParams.state.includes("app.riskmanagement")) {
+            this.stateParams.rsksn = url.searchParams.get("rsksn");
         }
     }
 
@@ -673,7 +722,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         } else {
             window.localStorage.clear();
         }
-        
+
 		setTimeout(() => {
             window.close();
         }, 2000);
@@ -764,7 +813,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             };
             this.angularDataService.getNCApprovals( param ).pipe(map(response => response.body))
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
+                    $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     } else {
@@ -921,7 +970,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             };
             this.angularDataService.documentProcessToNextStatus(params).pipe(map(response => response.body))
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
+                    $log.info( 'Received: ', data );
                     if ( data.message ) {
                         this.navigate(['error'], { queryParams: { "data": data.message }  });
                     } else {
@@ -958,7 +1007,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         }
         this.angularDataService.createOrUpdateCaApproval( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
+                $log.info( 'Received: ', data );
                 if ( data.message ) {
                     if (this.vari[0][data.message]) {
                         this.warningMessage = this.vari[0][data.message];
@@ -994,7 +1043,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             };
             this.angularDataService.getCAApprovals( param ).pipe(map(response => response.body))
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
+                    $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     } else {
@@ -1044,7 +1093,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         };
 		this.angularDataService.processCa(params).pipe(map(response => response.body))
 			.subscribe(data => {
-				// TODO: Fix hlog usage - $log.info('Received: ', data);
+				$log.info('Received: ', data);
 				if (data.message) {
 					if (this.vari[0][data.message]) {
 						this.warningMessage = this.vari[0][data.message];
@@ -1074,7 +1123,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         }
         this.angularDataService.createOrUpdateChApproval( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
+                $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
 					showModal('#warningMessAppr');
@@ -1309,7 +1358,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
     viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
         let params: InfoDrilldownRequestDTO = {
-    drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
+            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
             drilldownValue: value,
             businessUnit: this.userData.businessUnit
         }
@@ -1349,4 +1398,4 @@ export class TransferComponent extends BaseComponentController implements OnInit
             }
         }
     }
-}// Missing CommonModule export
+}

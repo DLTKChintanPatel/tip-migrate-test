@@ -336,7 +336,7 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
 
     assetCategoryFindFormGridClickOK(row: AssetCategoryFindFormEvent) {
         if (row && !this.screenIsViewOnly) {
-            this.record.category = row[0].caCategory;
+            this.record.category = row[0].category;
         }
     }
 

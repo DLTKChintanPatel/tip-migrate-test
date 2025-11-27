@@ -20,4 +20,5 @@ export interface FindPartNumberRequestDTO extends PaginatedGridQueryType {
     intervalControlledItem?: string;
     availableForMtbf?: string;
     supplierSiteCodeMap?: { [key: string]: string[] };
+    customerNumber?: string; // Added for customer-based part number filtering
 }

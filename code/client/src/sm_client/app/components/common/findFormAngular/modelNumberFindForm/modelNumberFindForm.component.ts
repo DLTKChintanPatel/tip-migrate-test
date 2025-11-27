@@ -27,6 +27,7 @@ import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModel
 
 export class ModelNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
+    @Input() includeInactive: boolean;
     @Output() onOkClicked= new EventEmitter<ModelNumberFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: ModelNumberFindFormType;
@@ -91,7 +92,8 @@ export class ModelNumberFindFormComponent implements OnInit {
             "modelNumber":         this.findFormData.modelNumber,
             "modelDesc":           this.findFormData.modelDesc,
             "businessUnit":        this.userData.businessUnit,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "includeInactive":     this.includeInactive
         };
 
         this.angularDataService.findModelNumberList(params)
@@ -107,8 +109,8 @@ export class ModelNumberFindFormComponent implements OnInit {
     }
 
     modelNumberGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     modelNumberGridClickCancel() {
@@ -125,7 +127,7 @@ export class ModelNumberFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

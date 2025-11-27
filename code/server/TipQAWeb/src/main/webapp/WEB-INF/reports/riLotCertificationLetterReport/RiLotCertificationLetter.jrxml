@@ -656,7 +656,7 @@
 					<textElement verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{lotQty}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement positionType="Float" mode="Opaque" x="10" y="149" width="168" height="15" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="26e052b5-e18b-48c2-aa92-396c32ff9ef1">

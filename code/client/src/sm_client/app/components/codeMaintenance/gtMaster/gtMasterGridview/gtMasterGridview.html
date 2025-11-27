@@ -2,11 +2,12 @@
 <div class="white-bk">
     <div>
         <div id="QueryParentId">
-            <tip-query-builder 
-                [queryBuilderConfig]="domain.queryArg" 
-                [lang]="vari[0]" 
+            <tip-query-builder
+                [queryBuilderConfig]="domain.queryArg"
+                [lang]="vari[0]"
                 [quickFindQuery]="domain.qfQuery"
-                (query)="queryData($event)">
+                (query)="queryData($event)"
+                (assetTypeChanged)="onAssetTypeChanged($event)">
             </tip-query-builder>
         </div>
         <div style="clear: both;"></div>
@@ -19,12 +20,13 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tip-grid
+            <tip-grid #gtMasterListGrid
                 [gridContainer]="gridListContainer" 
                 [gridConfig]="gridListConfig" 
-                [results]="domain.originalGridData"
+                [results]="gtMasterListGridCustomStore" 
                 [stateGenericName]="gridListGenericName"
                 [gridHelper]="gtMasterListGridHelper"
+                [currentGridState]="domain.gridStateInfo"
                 [lang]="vari[0]">
             </tip-grid>
         </div>

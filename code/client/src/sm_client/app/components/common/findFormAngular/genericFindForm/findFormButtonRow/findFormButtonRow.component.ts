@@ -16,30 +16,19 @@ export class FindFormButtonRowComponent {
     @Input() lang: any;
     @Input() forTab: string;
     @Input() isOkDisable: boolean;
+    @Input() isTipTreeList: boolean = false;
 
     @Output() onCancelClicked = new EventEmitter();
     @Output() onClearClicked= new EventEmitter();
     @Output() onQueryClicked= new EventEmitter();
     @Output() onOkClicked= new EventEmitter();
-    
-    findFormService: FindFormService;
-    
-    constructor(findFormService: FindFormService) {
-      this.findFormService = findFormService;
+
+    constructor() {
+
     }
 
     okClicked() {
-      const gridInstance = this.findFormService.getGridInstance();
-      if (gridInstance) {
-        const selectedRows = gridInstance.getGridInstance().getSelectedRowsData();
-        if (selectedRows && selectedRows.length > 0) {
-          this.onOkClicked.emit();
-        } else {
-          this.onCancelClicked.emit();
-        }
-      } else {
-        this.onCancelClicked.emit();
-      }
+      this.onOkClicked.emit();
     }
 
     queryClicked() {
@@ -53,4 +42,4 @@ export class FindFormButtonRowComponent {
     cancelClicked() {
     	this.onCancelClicked.emit();
     }
-}// Missing CommonModule export
+}

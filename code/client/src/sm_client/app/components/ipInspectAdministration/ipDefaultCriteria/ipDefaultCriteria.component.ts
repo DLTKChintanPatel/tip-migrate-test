@@ -350,6 +350,13 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         }
     }
 
+    preloadQtyTypeChanged(): void {
+        if (this.critRecord.preloadQtyType != "S") {
+            this.critRecord.numberRowsPerPiece = null;
+        }
+        this.dataChanged();
+    }
+
     loadInstructionMemoText() {
         // crit instruction
         let memoTextReqDto = {
@@ -657,8 +664,13 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     enableDisableMeasurmentReq() {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
         this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
-        this.defaultPreloadDataCaptureInfo();
+    }
+
+    measurementTypeChanged(): void {
         this.dataChanged();
+        this.enableDisableMeasurmentReq();
+        this.defaultPreloadDataCaptureInfo();
+        this.critRecord.numberRowsPerPiece = null;
     }
 
     emptyCharecteristicFields() {
@@ -673,12 +685,10 @@ export default class IpDefaultCriteria extends BaseComponentController implement
     }
 
     defaultPreloadDataCaptureInfo() {
-        if (!this.dataLoading) {
-            if (this.critRecord.measurementType == "A") {
-                this.critRecord.preloadQtyType = "1";
-            } else if (this.critRecord.measurementType == "V") {
-                this.critRecord.preloadQtyType = "M";
-            }
+        if (this.critRecord.measurementType == "A") {
+            this.critRecord.preloadQtyType = "1";
+        } else if (this.critRecord.measurementType == "V") {
+            this.critRecord.preloadQtyType = "M";
         }
     }
 

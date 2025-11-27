@@ -2,6 +2,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NcCustInterfacePopup;
+import com.tiptech.tipqadatamodel.domain.NcGenericPop1;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop13;
 import com.tiptech.tipqadatamodel.domain.NcGenericPop6;
 
@@ -11,8 +12,8 @@ import java.util.List;
 
 public class NcCauseCaPrintDTO {
     private String letter;
-    private String descriptionText1;
-    private String descriptionText2;
+    private List<MemoTextForReportDTO> causeDescriptionContent;
+    private List<MemoTextForReportDTO> correctiveActionDescriptionContent;
     private List<String> attachmentNames1;
     private List<String> attachmentNames2;
     private String loginid;
@@ -35,6 +36,7 @@ public class NcCauseCaPrintDTO {
     private List<NcGenericPop13> ncGenericPop13List;
     private List<NcCustInterfacePopup> ncCustInterfacePopupList;
     private List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List;
+    private List<NcGenericPop4DTO> ncGenericPop4List;
 
     public String getLetter() {
         return letter;
@@ -44,20 +46,20 @@ public class NcCauseCaPrintDTO {
         this.letter = letter;
     }
 
-    public String getDescriptionText1() {
-        return descriptionText1;
+    public List<MemoTextForReportDTO> getCauseDescriptionContent() {
+        return causeDescriptionContent;
     }
 
-    public void setDescriptionText1(String descriptionText1) {
-        this.descriptionText1 = descriptionText1;
+    public void setCauseDescriptionContent(List<MemoTextForReportDTO> causeDescriptionContent) {
+        this.causeDescriptionContent = causeDescriptionContent;
     }
 
-    public String getDescriptionText2() {
-        return descriptionText2;
+    public List<MemoTextForReportDTO> getCorrectiveActionDescriptionContent() {
+        return correctiveActionDescriptionContent;
     }
 
-    public void setDescriptionText2(String descriptionText2) {
-        this.descriptionText2 = descriptionText2;
+    public void setCorrectiveActionDescriptionContent(List<MemoTextForReportDTO> correctiveActionDescriptionContent) {
+        this.correctiveActionDescriptionContent = correctiveActionDescriptionContent;
     }
 
     public List<String> getAttachmentNames1() {
@@ -235,5 +237,13 @@ public class NcCauseCaPrintDTO {
 
     public void setNcCustInterfacePopup2List(List<NcCustInterfacePopup2ReportDTO> ncCustInterfacePopup2List) {
         this.ncCustInterfacePopup2List = ncCustInterfacePopup2List;
+    }
+
+    public List<NcGenericPop4DTO> getNcGenericPop4List() {
+        return ncGenericPop4List;
+    }
+
+    public void setNcGenericPop4List(List<NcGenericPop4DTO> ncGenericPop4List) {
+        this.ncGenericPop4List = ncGenericPop4List;
     }
 }

@@ -49,13 +49,14 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
         this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
 
-        if ( this.userData.menuAccessMap.MDfrmRouting953?.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+        // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
+        if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
         }
-        if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
+        if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I';
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
         } else {
             this.domain.routeScreenReadOnly = true;
         }

@@ -1049,9 +1049,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (lodash.isEqual("T", this.domain.currentOperationInfo.operation.preventIfPriorIncomplete) ) {
             let openParams = {
                 "workOrder":    this.domain.selectedWorkOrderData,
-                "routeRev":     this.domain.selectedWorkOrderDatarouteRev,
+                "auditTrailRevision": this.domain.selectedWorkOrderDatarouteRev,
                 "businessUnit": this.userData.businessUnit,
-
                 "serialNumList": this.domain.assigned,
                 "operationCode": this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "stepOrder":     this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
@@ -1864,36 +1863,36 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 }
             }
             for ( let key in this.customElementData ) {
-                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(key)) {
+                if (!key.includes('ev2') && !key.includes('ev3') && this.lookUpUIElementById.get(+key)) {
                     let data: NcCustomElementDataDTO = {};
-                    data.elementId = parseInt(key);
-                    data.guiElementsFk = this.lookUpUIElementById.get(key).guiElementsPk;
-                    switch ( this.lookUpUIElementById.get(key).elementType ) {
+                    data.elementId = +key;
+                    data.guiElementsFk = this.lookUpUIElementById.get(+key).guiElementsPk;
+                    switch ( this.lookUpUIElementById.get(+key).elementType ) {
                         case 'input':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = this.customElementData[+key];
                             break;
                         case 'checkbox':
-                            data.textValue = (this.customElementData[key] == "T") ? "T" : "F";
+                            data.textValue = (this.customElementData[+key] == "T") ? "T" : "F";
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
-                            if (data.memoText != this.lookUpUIElementById.get(key).memoTextOriginal) {
+                            data.memoText = this.customElementData[+key];
+                            if (data.memoText != this.lookUpUIElementById.get(+key).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById.get(key).attachmentSettings && this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp ) {
-                                data.attachmentGrp = this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp;
+                            if ( this.lookUpUIElementById.get(+key).attachmentSettings && this.lookUpUIElementById.get(+key).attachmentSettings.attachmentGrp ) {
+                                data.attachmentGrp = this.lookUpUIElementById.get(+key).attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[key] );
+                            data.numberValue = Number( this.customElementData[+key] );
                             break;
                         case 'date':
                         case 'datetime':
                         case 'datetimewithstamp':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailed( frmtDateToDate(this.customElementData[key], true )) : null;
+                            data.dateValue = this.customElementData[+key] ? dateToFrmtDateDetailed( frmtDateToDate(this.customElementData[+key], true )) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
@@ -2023,7 +2022,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     getDefaultRepoprtLayoutOption(): string {
-        let typeCode = this.getIPType(this.domain.ipSelectRow.typeCode);
+        let typeCode = this.getIPType(this.domain?.ipSelectRow?.typeCode);
         return typeCode?.defaultReportLayout === "A" ? "abbreviatedSummeryReport" : "standardInspectionReport";
     }
 
@@ -2049,15 +2048,38 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     async downloadReport(type): Promise<void> {
-        if (type == 'Report') {
-            let params = await this.prepParamsForReport();
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params});
+        if (type == 'Report' && this.isReportRequestValid()) {
+            const params = await this.prepParamsForReport();
+            const listContainer = (params.reportOption != "listOfAllIp") ? "ipsnList" : null;
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'ip/generateReport', fields: params, listContainer: listContainer});
         }
     }
 
+    isReportRequestValid(): boolean {
+        const reportOption = this.processReport.reportOption;
+        const isPrintCurrentRecord = reportOption == "selectedCurIp";
+        const isPrintSelectedRecords = reportOption == "selectedIp";
+        const isPrintAllRecords =
+            reportOption == "allIpInCq" ||
+            reportOption == "listOfAllIp";
+        const noCurrentRecord = !this.domain?.ipSelectRow?.ipsn;
+        const noSelectedRows = !this.domain?.gridStateInfo?.allSelectedRows?.length;
+        const noGridData = !this.domain.gridStateInfo?.totalCount;
+
+        if ((noCurrentRecord && isPrintCurrentRecord) || (noSelectedRows && isPrintSelectedRecords)) {
+            this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        } else if (noGridData && isPrintAllRecords) {
+            this.showMessageBox('NO_DATA_TO_PRINT', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
+    }
+
     async emailReport() {
-        let emailParams = await this.prepParamsForReport();
-        this.tipEmailReportComponent.openEmailReport({emailClass: "IpReportRequestDTO", emailParams: emailParams});
+        const emailParams = await this.prepParamsForReport();
+        const listContainer = (emailParams.reportOption != "listOfAllIp") ? "ipsnList" : null;
+        this.tipEmailReportComponent.openEmailReport({emailClass: "IpReportRequestDTO", emailParams: emailParams, listContainer: listContainer});
     }
 
     async prepParamsForReport(): Promise<IpReportRequestDTO> {
@@ -2579,5 +2601,14 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.domain.dispatchEvent("IP_RECORD_CHANGED");
             }
         }
+    }
+
+    getStatus() {
+        let state = this.stateInfoService.getCurrentState();
+        if(!state.includes("ipinspectlist")) {
+          return this.domain.inspectDetails?.ipRec?.inspStatus ?  this.domain.ipStatus.get(this.domain.inspectDetails.ipRec.inspStatus)
+                 : this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus)
+        } 
+        return this.domain.ipStatus.get(this.domain.ipSelectRow?.inspStatus);
     }
 }

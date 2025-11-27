@@ -1,6 +1,7 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
-import * as lodash from 'lodash';
+import { Router, RouterModule } from '@angular/router';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,7 +23,11 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
-import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
+import { TipEmailReportComponent } from '../../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -48,6 +53,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     processReport: ProcessReportOption = {};
     watchValue: string;
     isCopyWizardToolNumEditable: boolean;
+    gtListForReport: GtMasterResponseDTO[];
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
@@ -88,8 +94,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     ngDoCheck(): void {
-        if (!lodash.isEqual(this.watchValue, this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom)) {
-            this.watchValue = this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+        // Watch both codes AND descriptions to ensure footer updates when dropdown changes
+        const currentValue = this.userData.gtData.gtype + '#' +
+                            this.userData.gtData.stockRoom + '#' +
+                            (this.userData.gtData.gtTypeDesc || '') + '#' +
+                            (this.userData.gtData.stockRoomDesc || '');
+
+        if (!lodash.isEqual(this.watchValue, currentValue)) {
+            this.watchValue = currentValue;
             this.domain.initialize();
             if (this.domain.addCol && this.domain.addCol.gtTypeStockroom) {
                 this.domain.addCol.gtTypeStockroom.gtType = this.userData.gtData.gtype;
@@ -208,7 +220,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     deleteSegment() {
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/gtmaster/gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
             toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
                 return gtMasterRecord.toolNum;
             });
@@ -221,7 +233,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
         this.deleteReactiveGtMaster(params)
             .then(data => {
-                // TODO: Fix hlog usage - $log.info('deleteReactiveGtMaster: ', data);
+                $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage += ' (' + data.toolNums.join(',') + ')';
@@ -229,35 +241,20 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                 } else if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return;
-                }
-                this.domain.multipleSelectedRecords = null;
-                this.domain.originalGridData = this.domain.originalGridData.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
-                this.domain.currentGridResults = this.domain.currentGridResults.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
-                if (this.domain.currentGridResults.length > 0) {
-                    if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                    } else if (this.domain.currentRecordIndex >= this.domain.currentGridResults.length) {
-                        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                    } else {
-                        this.domain.currentRecordIndex--;
-                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                    }
-                    this.domain.saveCancel();
-                    this.domain.dispatchEvent('DELETE_DATA');
                 } else {
-                    this.domain.currentSelectedRecord = {};
-                    this.domain.saveCancel();
-                    this.navToQueryTab();
+                    this.reloadScreenAfterDeleteOrReactivate();
                 }
-                this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             });
+    }
+
+    reloadScreenAfterDeleteOrReactivate() {
+        this.domain.setDeletionPerformed(true, this.domain.headerToolNum);
+        this.navigateWithReload('/app/gtmaster/gtmastergridview', {});
     }
 
     reactivateSegment() {
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/gtmaster/gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
             toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
                 return gtMasterRecord.toolNum;
             });
@@ -269,65 +266,17 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         };
         this.deleteReactiveGtMaster(params)
             .then(data => {
-                // TODO: Fix hlog usage - $log.info('deleteReactiveGtMaster: ', data);
+                $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage += ' (' + data.toolNums.join(',') + ')';
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return;
-                }
-                this.domain.multipleSelectedRecords = null;
-                this.domain.originalGridData = this.domain.originalGridData.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
-                this.domain.currentGridResults = this.domain.currentGridResults.filter(gtMasterRecord => !toolNums.includes(gtMasterRecord.toolNum));
-                if (this.domain.currentGridResults.length > 0) {
-                    if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                    } else if (this.domain.currentRecordIndex >= this.domain.currentGridResults.length) {
-                        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                    } else {
-                        this.domain.currentRecordIndex--;
-                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                    }
-                    this.domain.saveCancel();
-                    this.domain.dispatchEvent('DELETE_DATA');
                 } else {
-                    this.domain.currentSelectedRecord = {};
-                    this.domain.saveCancel();
-                    this.navToQueryTab();
+                    this.reloadScreenAfterDeleteOrReactivate();
                 }
-                this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
             });
-    }
-
-    prevRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
-            this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    nextRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
-            this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    firstRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-        }
-    }
-
-    lastRecord() {
-        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
-        }
     }
 
     setRecord(record: ExtendedGtMaster) {
@@ -337,13 +286,18 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
-    allowPrev() {
-        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0) ? true : false;
+    navigateGtRecord(data: TipNavigationEvent): void {
+        const newGtMaster = this.domain.getListGridHeaderPageResults()[data.index];
+        this.setRecord(newGtMaster);
     }
 
-    allowNext() {
-        return (this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+    isPrevOrNextNavigationAllowed() {
+        return this.domain.saveDataDisable;
     }
+
+    areNavigationButtonsHidden(): boolean {
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/gtmaster/gtmastergridview";
+	}
 
     navToListTab() {
         this.navigate(['/app/gtmaster/gtmastergridview'], {});
@@ -372,10 +326,10 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     checkEnableLock () {
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.gtmaster.gtmastergridview") ||
-            this.tipSharedService.stateInfoService.getCurrentState().includes('app.gtmaster.gtmastertoolusage') ||
-            this.tipSharedService.stateInfoService.getCurrentState().includes('app.gtmaster.gtmasterviewtransaction') ||
-            this.tipSharedService.stateInfoService.getCurrentState().includes("app.gtmaster.gtmasterrevisionhistory")) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/gtmaster/gtmastergridview") ||
+            this.tipSharedService.stateInfoService.getCurrentState().includes('/app/gtmaster/gtmastertoolusage') ||
+            this.tipSharedService.stateInfoService.getCurrentState().includes('/app/gtmaster/gtmasterviewtransaction') ||
+            this.tipSharedService.stateInfoService.getCurrentState().includes("/app/gtmaster/gtmasterrevisionhistory")) {
             return false;
         } else {
             return true;
@@ -407,7 +361,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             warningMessage = this.vari[0].EMPTY_ASSET_NUMBER_WARNING_MESSAGE;
         }
         if(this.domain.copyWizardNewRecordAssetNumber !== this.getDefaultToolNum()) {
-            this.domain.originalGridData.forEach(element => {
+            this.domain.getListGridCurrentPageResults().forEach(element => {
                 if (element.toolNum === this.domain.copyWizardNewRecordAssetNumber.toUpperCase()) {
                     warningMessage = this.vari[0].DUPLICATE;
                 }
@@ -438,10 +392,30 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             newGtMasterRecord.catalogMtsn = 0;
             newGtMasterRecord.toolLimitationMtsn = 0;
             newGtMasterRecord.toolLimitationAttachGrp = 0;
+            //Clear description field that should not be copied
+            newGtMasterRecord.toolNumDesc = null;
+            // Clear all calibration/inspection tab fields to prevent carryover
+            newGtMasterRecord.commRefNum = null; //Procedure code
+            newGtMasterRecord.calIntOrExt = null;
+            newGtMasterRecord.frequency = null;
+            newGtMasterRecord.origFrequency = null;
+            newGtMasterRecord.frequencyType = null;
+            newGtMasterRecord.lastCalDate = null;
+            newGtMasterRecord.calDueDate = null;
+            newGtMasterRecord.calUses = null;
+            newGtMasterRecord.totalNumUses = null;
+            newGtMasterRecord.certificateNum = null;
+            newGtMasterRecord.freqChangeDate = null;
+            newGtMasterRecord.vnumber = null; //Calibration Supplier
+            newGtMasterRecord.siteCode = null;
+            newGtMasterRecord.calibrationCost = null;
+            newGtMasterRecord.toolFamily = null;
+            newGtMasterRecord.passFail = null;
+            newGtMasterRecord.useAsFreqAdj = null;
             this.changeDateFormatForSaving(newGtMasterRecord);
 
             this.gtMasterService.validateGtMaster(newGtMasterRecord).subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
+                $log.info('Received: ', data);
                 let message = data.message;
                 if (message) {
                     if (message == "DUPLICATE_GTMASTER") {
@@ -519,15 +493,15 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         showModal('#GtMasterReportModal');
     }
 
-    emailReport(): void {
-        this.tipEmailReportComponent.openEmailReport({emailClass: "GtMasterReportRequestDTO", emailParams: this.prepParamsForReport()});
+    emailReport() {
+        this.tipEmailReportComponent.openEmailReport({emailClass: "GtMasterReportRequestDTO", emailParams: this.prepParamsForReport(), listContainer: "toolNumList"});
     }
 
     downloadReport(): void {
         if (this.validateRequestData()) {
             let params = this.prepParamsForReport();
             if (params && params.toolNumList && params.toolNumList.length) {
-                this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/getGtMasterReport', fields: this.prepParamsForReport()});
+                this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'gt/getGtMasterReport', fields: params, listContainer: "toolNumList"});
             }
         }
     }
@@ -539,19 +513,28 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             })
     }
 
-    validateRequestData(): boolean {
+    async loadListForReportDownload(): Promise<GtMasterResponseDTO[]> {
+        const params = {...this.domain.lastQuery, exportingData: true};
+        const data = await firstValueFrom(this.getGtMasterListData(params as QueryRequestDTO));
+        if (data.message) {
+            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return data.gtMasterResponseList ?? [];
+    }
+
+    async validateRequestData(): Promise<boolean> {
         let isValid = true;
         if (!this.userData.businessUnit) {
             isValid = false;
         }
-        if (this.processReport.reportOption == "currentRecord"
-            && (this.objectIsEmpty(this.domain.currentSelectedRecord)
-                || !this.domain.currentSelectedRecord.toolNum)) {
-            isValid = false;
+
+        if (this.processReport.reportOption == "currentRecord") {
+            isValid = !(objectIsEmpty(this.domain.currentSelectedRecord) || !this.domain.currentSelectedRecord.toolNum);
+        } else {
+            this.gtListForReport = await this.loadListForReportDownload();
+            isValid = !objectIsEmpty(this.gtListForReport);
         }
-        if (this.processReport.reportOption != "currentRecord" && this.objectIsEmpty(this.domain.originalGridData)) {
-            isValid = false;
-        }
+
         return isValid;
     }
 
@@ -565,7 +548,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             params.toolNumList = [];
             params.toolNumList.push(this.domain.currentSelectedRecord.toolNum);
         } else {
-            params.toolNumList = this.domain.originalGridData.map(item => item.toolNum);
+            params.toolNumList = this.gtListForReport?.map(item => item.toolNum);
         }
         return params;
     }

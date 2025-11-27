@@ -3,11 +3,12 @@ import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
-import { FmeListResultDTO } from "src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model";
-import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
-import { FmePwadmin } from "src/sm_client/app/common/dataservice/domain/fmePwadmin.model";
-import { FailureModeEffectsResponseDTO } from "src/sm_client/app/common/dataservice/dto/failureModeEffectsResponseDTO.model";
+import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
+import { FmeListResultDTO } from "../../common/dataservice/dto/fmeListResultDTO.model";
+import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
+import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
+import { FmePwadmin } from "../../common/dataservice/domain/fmePwadmin.model";
+import { FailureModeEffectsResponseDTO } from "../../common/dataservice/dto/failureModeEffectsResponseDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
 import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
@@ -74,6 +75,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     allSelectedFmeListRows: FmeListResultDTO[];
     currentFmeRecordIndex: number;
     query: QueryRequestDTO;
+    qfQuery: QueryBuilderQueryType;
     isFmeCreating: boolean;
     isFmeUpdating: boolean;
     headerInfo: FmeHeaderProcessInfo;
@@ -134,7 +136,7 @@ export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffec
     setUserData(userData: any) {
         this.userData = userData;
     }
-        
+
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }

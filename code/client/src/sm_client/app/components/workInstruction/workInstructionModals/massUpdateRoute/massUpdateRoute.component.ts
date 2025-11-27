@@ -226,7 +226,7 @@ export class MassUpdateRouteController implements AfterViewInit {
         } else {
             let params = {
                 "routeCode":         this.currentRouteCode.routeCode,
-                "routeRev":          this.currentRouteCode.routeRev,
+                "auditTrailRevision":this.currentRouteCode.auditTrailRevision,
                 "routeNumber":       this.currentRouteCode.routeNumber,
                 "routingSequenceId": this.currentRouteCode.routingSequenceId,
                 "planNumber":        this.currentRouteCode.planNumber,
@@ -309,8 +309,8 @@ export class MassUpdateRouteController implements AfterViewInit {
         }, {
             "alignment":    'center',
             "allowEditing": false,
-            "dataField":    'routeRev',
-            "caption":      lang.ROUTING_REVISION
+            "dataField":    'auditTrailRevision',
+            "caption":      lang.AUDIT_TRAIL_REVISION
         }, {
             "alignment":    'center',
             "allowEditing": false,
@@ -319,8 +319,8 @@ export class MassUpdateRouteController implements AfterViewInit {
         }, {
             "alignment":    'center',
             "allowEditing": false,
-            "dataField":    'mrpRouteRev',
-            "caption":      lang.MPR_REVISION
+            "dataField":    'routingRevision',
+            "caption":      lang.ROUTING_REVISION
         }, {
             "alignment":    'center',
             "allowEditing": false,
@@ -541,7 +541,7 @@ type upperDataObject = {
     originalRouteCode?: string;
     routingNumber?: number;
     description?: string;
-    mrpRevision?: string;
+   // mrpRevision?: string;
     alternate?: string;
     hostOrganization?: string;
     orgRouteCode?: string;
@@ -553,10 +553,10 @@ type upperDataObject = {
     planRevision?: number;
     partNumber?: string;
     partRevision?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     routeNumber?: number;
     routingSequenceId?: number;
-    mrpRouteRev?: string;
+    routingRevision?: string;
     updated?: boolean;
     selected?: boolean;
 }

@@ -231,6 +231,13 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdDataChenged() {
         this.domain.loginIdDataModified = true;
         this.dataModified();
+        // Sync header data when login ID or personnel ID changes during creation/editing
+        if (this.domain.currentSelectedLoginIdDetail) {
+            this.updateHeaderInfo({
+                loginid: this.domain.currentSelectedLoginIdDetail.loginid,
+                personnelId: this.domain.currentSelectedLoginIdDetail.personnelId
+            });
+        }
     }
 
     countryCodeDataChanged() {

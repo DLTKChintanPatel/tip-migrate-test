@@ -135,8 +135,8 @@ export class StandardDispositionFindFormComponent implements OnInit {
 
         let rowdata = this.findFormGridComponent.getSelectedRows();
         rowdata['memoText'] = this.memoText;
-        this.onOkClicked.emit(rowdata);
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(rowdata);
     }
 
     clickCancel() {
@@ -150,7 +150,7 @@ export class StandardDispositionFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

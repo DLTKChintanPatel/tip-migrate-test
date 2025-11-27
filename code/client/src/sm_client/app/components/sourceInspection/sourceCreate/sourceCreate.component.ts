@@ -27,7 +27,7 @@ import BaseComponentController from "../../baseComponent.controller";
 import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
 import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
 import { frmtDateToDate } from "../../../utils/dateUtils";
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
@@ -117,6 +117,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.supplierFindForm.componentSetter(element);
     }
 
+
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     @ViewChild(ManufacturerFindFormComponent) set manufactuerFindFormInit(element: ManufacturerFindFormComponent) {
         this.manufacturerFindForm.componentSetter(element);
@@ -151,15 +152,15 @@ export class SourceCreateComponent extends BaseComponentController implements On
     }
 
     onConstructor(): void {
-       
+
         this.vari = this.angularDataService.returnLanguage();
         this.initPromises = [ this.getPwadmin(), this.riSetupData() ];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-       
+
         this.clear();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
- 
+
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -188,12 +189,12 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.cancelHide = false;
     }
 
-    riSetupData(): Promise<void> {
+    riSetupData() {
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.sourceCreateService.getSIConfig(params)).then(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
+            $log.info('Received: ', data);
             if (data.message) {
                 this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
             } else {
@@ -203,14 +204,14 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    getPwadmin(): Promise<void> {
+    getPwadmin() {
         let params = {
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
         return firstValueFrom(this.sourceCreateService.getSiPwAdmin(params)).then(data => {
-            // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
+            $log.info('get pwadmin: ', data);
             if (data.message) {
                 this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
             } else {
@@ -220,7 +221,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    createSI(): void {
+    createSI() {
         this.clear();
         this.supplierLength = this.userData.suppliers.length;
         if (this.supplierLength == 1) {
@@ -249,7 +250,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         } else {
             this.reqPoLineSI = false;
         }
-       
+
         this.siPoLineLock = false;
         // }
         if (this.siConfigData.appliesToSiPoNumber == 'T') {
@@ -257,18 +258,18 @@ export class SourceCreateComponent extends BaseComponentController implements On
         } else {
             this.appliesToSiPoNumber = false;
         }
-      
+
         if (this.supplier && this.siConfigData.autofillManWSup == "T") {
             this.siPomfgPartNumber = this.supplier;
         } else {
             this.siPomfgPartNumber = "";
         }
-       
+
         this.disManDropDown = false;
         // }
         this.internalContact = this.userData.loginId;
 
-        // TODO: Fix hlog usage - $log.info('RESULTS: ', this.siConfigData);
+        $log.info('RESULTS: ', this.siConfigData);
         showModal('#siCreate');
     }
 
@@ -284,29 +285,29 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siPartRecord = itemMasterRecord;
     }
 
-    openNcSupplierFindForm(): void {
-      
+    openNcSupplierFindForm() {
+
         this.supplierFindForm.loadComponent().then(element => {
             element.showFindForm(this, this.supplier);
         });
     }
 
-    queryManufacturer(): void {
+    queryManufacturer() {
         this.manufacturerFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
     }
 
-    manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent): void {
+    manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent) {
         this.siPomfgPartNumber = this.singleValueFromArray(rows, 'manufacturer');
-      
+
     }
 
-    singleValueFromArray(array: ManufacturerFindFormEvent, field: string): string {
+    singleValueFromArray(array: ManufacturerFindFormEvent, field: string) {
         return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
     }
 
-    getDefaultContacts(): void {
+    getDefaultContacts() {
         this.invalidSiteCode = false;
         if ( this.supplier ) {
             let params = {
@@ -330,13 +331,13 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    populateFields(): void {
+    populateFields() {
         if (this.poNumber != null && this.poLineNumber != null && this.poLineNumber != 0 && this.releaseNum != null) {
             this.populateData();
         }
     }
 
-    populateData(): void {
+    populateData() {
         this.poLineReq = this.siConfigData.reqPoLineNumSi;
         let requestData = {
             "poNumber":       this.poNumber.toUpperCase(),
@@ -346,7 +347,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         };
         this.getSIRecordData(requestData)
             .then(data => {
-                // TODO: Fix hlog usage - $log.info('Received: ', data);
+                $log.info('Received: ', data);
                 this.disableSupplierField = false;
                 if (data.message) {
                     this.invalidPO = true;
@@ -383,7 +384,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                         this.disableSupplierField = true;
                     }
                 }
-                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord);
+                $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord);
             });
     }
 
@@ -391,7 +392,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSupplierName(params));
     }
 
-    getSIRecordData(requestData: any): Promise<any> {
+    getSIRecordData(requestData) {
         let userData = this.userData;
         let request = {
             "supplier":           requestData.supplier,
@@ -408,7 +409,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     }
 
     /** Convert all string date into javascript object to display in UI*/
-    formatDate(): void {
+    formatDate() {
         this.siScheduleDate = this.siScheduleDate ? frmtDateToDate(this.siScheduleDate) : null;
     }
 
@@ -427,7 +428,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     //     }
     // }
 
-    countAvailableQty(): void {
+    countAvailableQty() {
         this.countPOQty();
         this.InspQtyError = false;
         this.minusQty = false;
@@ -440,7 +441,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    validateInspQty(inspQty?: number): void {
+    validateInspQty(inspQty?) {
         this.invalidInput = false;
         // this.countAvailableQty();
         if (this.availableQty <= 0) {
@@ -456,7 +457,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    countPOQty(): void {
+    countPOQty() {
         let poQty = [];
         if ( this.shipmentList ) {
             for (let i = 0; i < this.shipmentList.length; i++) {
@@ -470,11 +471,11 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.shipmentQty = shipmentQty;
     }
 
-    populateInternalContact(): void {
+    populateInternalContact() {
         this.internalContact = this.newWhoResp;
     }
 
-    getInternalContact(): void {
+    getInternalContact() {
         this.infoMessage = "";
         if (!this.supplier) {
             this.invalidSupplier = true;
@@ -501,11 +502,11 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    siCreate(): void {
+    siCreate() {
         this.siValidate().then(() => this.siDbCreate()).catch(() => {});
     }
 
-    siDbCreate(): void {
+    siDbCreate() {
         if (this.siPoPartNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.siPoPartNumber);
         }
@@ -529,7 +530,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             "overrideWarn":    false
         };
          this.setSICreateData(params).then(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
+            $log.info('Received: ', data);
             let promise;
             if (data.message) {
                 if (data.message != 'SUPPLIER_STATUS_WARN') {
@@ -561,7 +562,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                     hideModal('#siCreate');
                     this.clearModelFields();
                     // this.siRecord = data;
-                    this.parentScope.siCreateCallback(data1); 
+                    this.parentScope.siCreateCallback(data1);
                     // this.identificationOnCreate();
                 }
             });
@@ -569,7 +570,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    setSICreateData(params: any): Promise<any> {
+    setSICreateData(params) {
         let userData = this.userData;
         let request = {
             "supplier":        params.supplier,
@@ -594,7 +595,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.setSICreate(request));
     }
 
-    siValidate(): Promise<boolean> {
+    siValidate() {
         return new Promise((resolve, reject) => {
             let isValid = true;
             if (!this.siPoPartNumber) {
@@ -634,7 +635,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             } else {
                 this.requiredInspQty = false;
             }
-            this.validateInspQty(); 
+            this.validateInspQty();
             if ( this.invalidInput ) {
                 isValid = false;
                 this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
@@ -654,7 +655,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    validatePO(params: any): Promise<any> {
+    validatePO ( params ) {
         return firstValueFrom(this.sourceCreateService.validatePO( params ));
     }
 
@@ -682,11 +683,16 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.isLotControlled = null;
     }
 
-    cancelSI(): void {
+    cancelSI() {
+        hideModal('#siCreate');
         this.clearModelFields();
+        // Notify parent component to cleanup modal state
+        if (this.parentScope && this.parentScope.closeSourceCreateModal) {
+            this.parentScope.closeSourceCreateModal();
+        }
     }
 
-    updateSiteCode(): void {
+    updateSiteCode() {
         if (this.userData.restrictSupplier) {
             this.siteCodeList = [];
             this.defaultContacts = [];
@@ -709,7 +715,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    validateSupplierAndGetSiteCodes(): void {
+    validateSupplierAndGetSiteCodes() {
         if (this.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -747,7 +753,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     //     defer.then(data => {
     //         $log.info('Received Selected Row Data: ', data);
     //         if (data.message) {
-    //             this.router.navigate(['error'], { queryParams: { "data": data.message } });
+    //             this.$state.go('error', { "data": data.message });
     //         } else {
     //             if (data) {
     //                 parentScope.siCreateCallback(data);
@@ -756,14 +762,14 @@ export class SourceCreateComponent extends BaseComponentController implements On
     //     });
     // }
 
-    getSiIdentification(rowData: any, lockRecord: boolean): Promise<any> {
+    getSiIdentification(rowData, lockRecord) {
         if (rowData) {
             return firstValueFrom(this.sourceCreateService.getSiIdentiData(rowData));
         }
     }
 
-    validatePartTraceBySerialNum(): void {
-        let message = "";
+    validatePartTraceBySerialNum() {
+        let message = ""
         if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord?.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "P":
@@ -782,20 +788,20 @@ export class SourceCreateComponent extends BaseComponentController implements On
                             this.siPartTraceBySerialNumber = "T";
                         }
                     });
-                    break; 
+                    break;
             }
         }
     }
 
-    validatePartTraceByLot(): void {
-        let message = "";
+    validatePartTraceByLot() {
+        let message = ""
         if (this.isLotControlled == "F" && (this.siPartRecord?.traceByHeatCode == 'T' || this.siPartRecord?.traceByLotCode == 'T'
             || this.siPartRecord?.traceByDateCode == 'T')) {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "P":
                     message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
                     message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.isLotControlled = "T";
                     });
                     break;
@@ -808,7 +814,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                             this.isLotControlled = "T";
                         }
                     });
-                    break; 
+                    break;
             }
         }
     }
@@ -817,28 +823,28 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
     }
 
-    insertPoNumber(): void {
-      
+    insertPoNumber() {
+
         this.poNumberFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
     }
 
-    supplierFindFormGridClickOK(supplier: SupplierFindFormEvent): void {
+    supplierFindFormGridClickOK(supplier: SupplierFindFormEvent) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         this.disableSupplierField = false;
         this.supplier = supplier[0].supplierNumber;
         this.updateSiteCode();
     }
 
-    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent): void {
+    poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
         this.poNumber = selectedRow[0].poNumber;
         this.poLineNumber = selectedRow[0].poLine;
         this.releaseNum = selectedRow[0].releaseNum;
         this.populateFields();
     }
 
-    poNumberBlur(): void {
+    poNumberBlur () {
         if (!this.poNumber) {
             return;
         }
@@ -865,7 +871,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-    insertPartNumber(): void {
+    insertPartNumber() {
         this.partNumberFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -918,11 +924,11 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    focusInspQty(): void {
+    focusInspQty () {
        this.doFocus('#inspQty');
     }
 
-    populatePartRelatedFields(): void {
+    populatePartRelatedFields() {
         const params = {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   this.siPoPartNumber

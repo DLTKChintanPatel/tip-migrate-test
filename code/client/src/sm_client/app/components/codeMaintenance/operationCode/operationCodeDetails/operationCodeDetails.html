@@ -254,7 +254,7 @@
                         </div>
                         <div class="col-md-12">
                             <div >
-                                <input id='operationCodeDetails21' type="checkbox" [(ngModel)]="operationRecord.cloneAssociatedSpecInst" [disabled]="disableCommonOperation() || !operationRecord.commonOperation" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
+                                <input id='operationCodeDetails21' type="checkbox" [(ngModel)]="operationRecord.cloneAssociatedSpecInst" [disabled]="disableCommonOperation() || operationRecord.commonOperation !== 'T'" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataModified()"
                                 (focus)="helpModalListener(vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS, 'Instructions', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:25')" />
                                 <label attr.title="{{vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}" >{{vari[0].CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>
                             </div>

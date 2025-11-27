@@ -38,6 +38,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     params: any = {};
+    customerNumberOverride: string = null; // Stores customer number from complaint/context
     partNumberMRUValues: string[] = [];
     commodityCodeMRUValues: string[] = [];
     disableTraceBySerialNumber: boolean;
@@ -306,6 +307,10 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     }
 
     getFindPartNumberQueryParams (): FindPartNumberRequestDTO {
+        // Priority: 1) Context override (complaint customer), 2) null
+        // DO NOT use user restriction - only use customer from CH record
+        let customerNumber = this.customerNumberOverride || null;
+
         const params: FindPartNumberRequestDTO = {
             "partNumber":             this.findFormData.partNumber,
             "partGroup":              this.findFormData.partGroup,
@@ -324,6 +329,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
             "itemType":               this.findFormData.itemType,
             "businessUnit":           this.userData.businessUnit,
             "supplierSiteCodeMap":    this.userData.supplierSiteCodeMap,
+            "customerNumber":         customerNumber, // Uses CH record customer only (no user restriction)
 			"exportingData":		  this.isExporting
         };
 
@@ -358,13 +364,13 @@ export class PartNumberFindFormComponent implements AfterViewInit {
 	}
 
     clickPartNumberOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     partNumberGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {
@@ -377,7 +383,15 @@ export class PartNumberFindFormComponent implements AfterViewInit {
         this.loadAuxillaryData();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.params = params? params : {};
-        this.findFormComponent.showFindForm();
+
+        // Store customerNumber from params if provided (for complaint-level filtering)
+        if (params?.customerNumber) {
+            this.customerNumberOverride = params.customerNumber;
+        } else {
+            this.customerNumberOverride = null;
+        }
+
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.handleParameterConditions(this.params);
     }
 

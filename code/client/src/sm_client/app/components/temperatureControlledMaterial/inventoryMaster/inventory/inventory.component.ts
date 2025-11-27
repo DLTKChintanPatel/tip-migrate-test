@@ -1,5 +1,5 @@
 'use strict';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -52,6 +52,7 @@ import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dat
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { PartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model';
 
 interface TcmInventoryExtenedType extends TcmInventory {
     siteCode?: string;
@@ -202,7 +203,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 this.findStorageLocationOnBlur();
             }
         });
-        
+
         this.subscribeToEventQueueService(this.domain, 'SAVE_CHANGES', () => {
             this.saveData();
         });
@@ -406,7 +407,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 this.record.coolerLifeMinutes = data.coolerLifeMinutes;
                 this.record.coolerLifeWarningMinutes = data.coolerLifeWarningMinutes;
                 this.record.itemMasterUom = data.itemMasterUom;
-                this.record.shelfLifeCalcDateType = data.shelfLifeCalcDateType;                
+                this.record.shelfLifeCalcDateType = data.shelfLifeCalcDateType;
                 this.updateShelfLifeCalcDateType(true);
                 this.formatForUi(this.record);
 
@@ -562,10 +563,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     disableFldForStorageLocationAssetNumber(){
-        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' 
-            || this.domain.isScreenReadOnly 
-            || !this.domain.currentSelectedIM 
-            || this.domain.copyRecordWIP  
+        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T'
+            || this.domain.isScreenReadOnly
+            || !this.domain.currentSelectedIM
+            || this.domain.copyRecordWIP
             || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord)
             || (this.record && this.record.statusType && this.record.statusType == 'OUT') );
     }
@@ -586,7 +587,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     // get appropriate Initial Container Quantity or Remaining Quantity when saving or updating an Inventory
     getInventoryParamsContainerQty(fieldName: string) {
-        let currentContainerQty = (fieldName == "initialContainerQty") 
+        let currentContainerQty = (fieldName == "initialContainerQty")
             ? this.record.initialContainerQty
             : this.record.remainingContainerQty;
 
@@ -1155,29 +1156,29 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         if (!this.record.poNumber || this.record.receiverNumber || this.record.workOrder) {
             return;
         }
-        let params: FindFormPoListRequestDTO = {
+        let params: PartNumberRequestDTO = {
             "poNumber":      this.record.poNumber.toUpperCase(),
-            "releaseNumber": this.record.poReleaseNum as number,
-            "poLineNumber":  this.record.poLine,
+            "releaseNum":    this.record.poReleaseNum as number,
+            "poLine":        this.record.poLine,
             "businessUnit":  this.userData.businessUnit,
         };
-        this.tipSharedService.angularDataService
-            .getPoNumberList(params)
+        if (params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)) {
+            this.inventoryService
+            .validatePO(params)
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.poLineItemList && data.poLineItemList.length) {
-                    this.record.poNumber = data.poLineItemList[0].poNumber;
-                    this.record.partNumber = data.poLineItemList[0].partNumber;
-                    this.record.siteCode = data.poLineItemList[0].siteCode;
-                    this.record.supplier = data.poLineItemList[0].supplier;
-                    this.record.poLine = data.poLineItemList[0].poLine;
-                    this.record.poReleaseNum = data.poLineItemList[0].releaseNum;
+                    this.clearSupplierAndSitecode();
+                } else if (!isNullOrEmptyZeroAsNotNull(data.supplier)) {
+                    this.record.partNumber = data.partNumber;
+                    this.record.siteCode = data.siteCode;
+                    this.record.supplier = data.supplier;
                     this.getAdditionalPartDataAndSuplierName();
                 } else {
                     this.clearPoRelatedData();
                 }
             });
+        }
     }
 
     clearFlags() {
@@ -1396,7 +1397,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.findAssetNumberList(params).subscribe(data => {
-                if (data.message) {                    
+                if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.gtLocationList = [];
                     return;
@@ -1729,7 +1730,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     adjustmentModalClickOk() {
         console.log("closeModal");
         if (isNullOrEmptyZeroAsNotNull(this.reasonForAdjustmentText)) {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_REASON_FOR_ADJUSTMENT'), 
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_REASON_FOR_ADJUSTMENT'),
                 this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("reasonForAdjustmentTextId");
                 });
@@ -1752,7 +1753,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     refreshAdjustmentQty() {
-        let currentRemaininContainerQty 
+        let currentRemaininContainerQty
             = isNullOrEmptyZeroAsNotNull(this.record.remainingContainerQty)? 0: this.record.remainingContainerQty;
         this.newRemainingContainerQty = currentRemaininContainerQty + this.adjustmentQty;
     }
@@ -1798,5 +1799,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         } else {
             this.getSupplierName(this.record.supplier);
         }
+    }
+
+    clearSupplierAndSitecode() {
+        this.record.siteCode = "";
+        this.record.supplier = "";
     }
 }

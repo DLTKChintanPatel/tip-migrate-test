@@ -105,14 +105,15 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         var self = this;
         this.domain.routeScreenReadOnly = false;
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
-        
-        if ( this.userData.menuAccessMap.MDfrmRouting953?.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+
+        // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
+        if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
         }
-        if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
+        if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I';
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
         } else {
             this.domain.routeScreenReadOnly = true;
         }
@@ -197,8 +198,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             "fromHost":               'F',
             "reworkStep":             'F',
             "businessUnit":           this.userData.businessUnit,
-            "addedAt":                new Date().getTime() // this is a unique id for the step without pk
-
+            "addedAt":                new Date().getTime(), // this is a unique id for the step without pk,
+            "auditTrailRevision":     self.domain.routingData.gRouteCode?.auditTrailRevision
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -1258,6 +1259,12 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     dataEdited(): void {
+        if (this.hasPlanRevisionOrApprovalStatusChanged()) {
+            this.rowCancelChanges();
+            this.domain.routeScreenReadOnly = true;
+            this.domain.isPlanUpdated = true;
+            return;
+        }
         this.opRecordedEdited = true;
         if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
             this.lockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);

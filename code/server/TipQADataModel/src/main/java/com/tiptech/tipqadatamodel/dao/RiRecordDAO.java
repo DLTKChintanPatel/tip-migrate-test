@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormReceiverRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ParameterizedFilter;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionNonconformanceInformationReportDTO;
@@ -566,6 +567,7 @@ public class RiRecordDAO extends BaseDAO{
         }
         Long totalCount = 0L;
         String filterString = "";
+        Map<String, Object> filterParams = new HashMap<>();
         ArrayList<Pair<String, String>> sortOptions = new ArrayList<>();
         if (loadOptions.containsKey("sort")) {
             sortOptions = paginationUtilDAO.getSortOptions(loadOptions.get("sort"));
@@ -573,7 +575,9 @@ public class RiRecordDAO extends BaseDAO{
         if (loadOptions.containsKey("filter")) {
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = ReceiverNumberFindFromColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
+            filterParams = filterCriteria.getParameters();
         }
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT \n");
@@ -778,6 +782,9 @@ public class RiRecordDAO extends BaseDAO{
         if (!isNullorEmpty(req.getBusinessUnit() )) {
             query.setParameter("businessUnit", req.getBusinessUnit());
         }
+        for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
         List<Object[]> resultList = query.list();
         List<RiRecord> riRecordList = new ArrayList<>();
         for(Object item[]:resultList) {
@@ -937,7 +944,7 @@ public class RiRecordDAO extends BaseDAO{
                 + "p.CONTRACT_HEADER, p.CONTRACT_LINE_ITEM, p.PRIORITY_RATING, A1.FIRSTNAME\n"
                 + "AS INSPECT_FIRST, A1.LASTNAME AS INSPECT_LAST, A2.FIRSTNAME AS\n"
                 + "STARTED_FIRST, A2.LASTNAME AS STARTED_LAST, A3.FIRSTNAME AS\n"
-                + "MODIFIED_FIRST, A3.LASTNAME AS MODIFIED_LAST,PC.PART_CRITICALITY_DESC, GIM.MODEL_NUMBER, RIR.RECEIPT_NUM \n"
+                + "MODIFIED_FIRST, A3.LASTNAME AS MODIFIED_LAST,PC.PART_CRITICALITY_DESC, GIM.MODEL_NUMBER, RIR.RECEIPT_NUM, P.PURCH_NOTES_MTSN \n"
                 + "FROM  RI_RECORD RIR LEFT JOIN G_ITEM_MASTER GIM ON \n"
                 + "(RIR.PART_NUMBER=GIM.PART_NUMBER)\n"
                 + "AND (GIM.BUSINESS_UNIT IN (:businessUnitLis))\n"
@@ -1299,7 +1306,6 @@ public class RiRecordDAO extends BaseDAO{
                 + nameSpacewithDot + "USE_INVT_ABBRV, "
                 + nameSpacewithDot + "IS_LOT_SERIAL, "
                 + nameSpacewithDot + "PURCH_DETAIL_VIEWED, "
-                + nameSpacewithDot + "PURCH_NOTES_MTSN, "
                 + nameSpacewithDot + "PURCH_ATTACHMENT_GRP, "
                 + nameSpacewithDot + "QTY_DESTROYED, "
                 + nameSpacewithDot + "ARD_NUMBER, "

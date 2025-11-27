@@ -1,4 +1,6 @@
+// LINT_TAG AB9B3C5BD6E7AAD2D8F31180C7400DE2A289F07CF6ABE5B7E79509BCD659DACF
 'use strict';
+import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -6,8 +8,8 @@ import { MdManufacturingPlanListService } from './mdManufacturingPlanList.servic
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import * as lodash from 'lodash';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from 'src/sm_client/app/components/common/enums-angular';
+import lodash from 'lodash';
+import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -21,6 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { MfgPlanforDashboardRequestDTO } from 'src/sm_client/app/common/dataservice/dto/MfgPlanforDashboardRequestDTO.model';
 @Component({
 	selector: 'md-manufacturing-plan-list',
     templateUrl: './mdManufacturingPlanList.html',
@@ -61,7 +64,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         let self = this;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME;
-        
+
         this.mdManufacturingPlanComponent = mdManufacturingPlanComponent;
         //marker
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('/mdmanufacturingplan')) {
@@ -72,7 +75,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         if (this.activatedRoute.snapshot.queryParams['data']) {
             this.qeueryFromDashboard();
         }
-        
+
         if (!this.domain.addCol) {
             this.domain.addCol = {};
         }
@@ -88,8 +91,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             "queryType":           'MANUFAC_PLAN',
             "accessName":          '',
             "useDefault":          true,
-            "loadFunction":        this.userData,
-            "autoLoad":            false,
+            "loadFunction":        this.queryData,
+            "autoLoad":            true,
             "ctx":                 this,
             "addCol":              this.domain.addCol,
             "hideQueryBuilder":    true,
@@ -104,7 +107,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             self.updateGridRow();
         });
-        
+        this.domain.lockedSn = 0;
+        this.domain.lockedByOther = false;
     }
 
     ngOnDestroy(): void {
@@ -134,8 +138,9 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     }
 
     qeueryFromDashboard() {
-        let params = {
-            "businessUnit": this.userData.businessUnit
+        let params: MfgPlanforDashboardRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "respForAppr": this.stateParams.data.params.respForAppr
         };
         this.mdManufacturingPlanListService.getManufacturingPlanForDashboard(params).subscribe(res => {
             if (res.message) {
@@ -162,10 +167,10 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
         params.businessUnit = this.userData.businessUnit;
         params.rStatus = this.domain.addCol.showLine.val ? 'A' : 'I';
-        // TODO: Fix hlog usage - $log.info('queryData: ', params);
+        $log.info('queryData: ', params);
         this.domain.lastQuery = lodash.cloneDeep(params);
         this.mdManufacturingPlanListService.getManufacturingPlanQueryList(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('getManufacturingPlanQueryList: ', data);
+            $log.info('getManufacturingPlanQueryList: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -193,7 +198,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     updateGridRow() {
         let dataGrid = this.mfgPlanListGrid.getGridInstance();
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-        GridHelper.scrollToSelectedListRowAndPage(this.mfgPlanListGrid.getGridInstance(), this.domain.currentRecordIndex, this.domain.currentSelectedRecord);  
+        GridHelper.scrollToSelectedListRowAndPage(this.mfgPlanListGrid.getGridInstance(), this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
     }
 
     getListGridConfigs (self) {
@@ -207,14 +212,14 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
+            $log.info( 'onContentReady', e );
             superOnContentReady(e);
             if (self.domain.manufacturingPlanListGridData.length > 0) {
                 let dataGrid = this.mfgPlanListGrid.getGridInstance();
                 let newFilter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', dataGrid);
+                $log.info('filter', dataGrid);
                 let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-                
+
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && lodash.isEqual(self.domain.currentSelectedRecord, {})) {
                     e.component.selectRowsByIndexes([0]);
@@ -228,7 +233,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                     self.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(self.domain.currentSelectedRecord);
                     dataGrid.selectRows(this.domain.currentSelectedRecord, false);
                 }
-
+                this.domain.setDisableUpdatedPlanStatus(false);
                 this.mapSource.filter(newFilter ? newFilter : null);
                 this.mapSource.sort(newSortOptions ? newSortOptions : null);
 
@@ -239,7 +244,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                     this.sortOptions = newSortOptions;
                     this.mapSource.load()
                         .then((items) => {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
+                            $log.info('My filtered datasource', items);
                             this.domain.manufacturingPlanListGridDataResult = items;
                             const newCurrentRecordIndex = this.domain.manufacturingPlanListGridDataResult.
                                                           findIndex(data => data.gManufacturingPlanPk === this.domain.currentSelectedRecord.gManufacturingPlanPk);
@@ -254,6 +259,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                this.domain.setDisableUpdatedPlanStatus(false);
                 if (gridDoubleClick(e)) {
                     //this.clearDomainFlags();
                     this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview'], {});
@@ -268,7 +274,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
         gridConfig.stateStoring = this.mfgPlanGridListHelper.initGridStateStoring();
         gridConfig.toolbar = this.mfgPlanGridListHelper.getToolBarConfig(gridConfig.columns);
-        
+
         return gridConfig;
     }
 
@@ -358,8 +364,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"]
+                "dataField": 'routingRevision',  // TFS-2506384: Changed from mrpRouteRev
+                "caption":   lang["ROUTING_REVISION"]  // TFS-2506384: Changed from MRP_REVISION
             },
             {
                 "alignment": 'center',

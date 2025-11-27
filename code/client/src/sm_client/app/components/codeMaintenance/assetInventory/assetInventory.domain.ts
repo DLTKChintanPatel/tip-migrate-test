@@ -1,7 +1,9 @@
+// LINT_TAG E430E4B426973E380E4C57F1ED6D8D08DF469BD9FA25E323B43E41E13A3122F2
 'use strict';
 import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { Injectable } from '@angular/core';
+import { AssetInventoryDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryDTO.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AssetInventoryEventType = "TOOL_ENTERED" | "CREATE_DATA"
@@ -21,16 +23,17 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     active: Boolean;
     viewOnly: Boolean;
     toolNum: string;
-    assetListGridData: any[]; //add a type to this if possible
-    originalGridData: any[]; //add a type to this if possible
-    currentGridResults: any[]; //add a type to this if possible
-    currentSelectedRecord: any; //add a type to this if possible
+    assetListGridData: AssetInventoryDTO[];
+    originalGridData: AssetInventoryDTO[];
+    currentGridResults: AssetInventoryDTO[];
+    currentSelectedRecord: AssetInventoryDTO;
     currentRecordIndex: number;
     defaultAll: string;
     businessUnit: string;
-    queryData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string; businessUnit: string};
+    userData: any;
+    queryData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string};
     mapSource: DataSource;
-    
+
     constructor () {
         super();
         this.active = true;
@@ -46,7 +49,6 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
             "dateOfInventory": null,
             "dateOfInventoryTo": null,
             "toolOptions": "E",
-            "businessUnit": null
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -60,7 +62,7 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     }
 
     shouldClear(userData: any): boolean {
-        return this.queryData && userData && this.queryData.businessUnit != userData.businessUnit;
+        return this.userData && userData && this.userData.businessUnit != userData.businessUnit;
     }
 
     clear () {
@@ -74,8 +76,7 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
             "itemNumber": null,
             "dateOfInventory": null,
             "dateOfInventoryTo": null,
-            "toolOptions": "E",
-            "businessUnit": null
+            "toolOptions": "E"
         };
         this.recordEdited = false;
         this.newRecord = false;

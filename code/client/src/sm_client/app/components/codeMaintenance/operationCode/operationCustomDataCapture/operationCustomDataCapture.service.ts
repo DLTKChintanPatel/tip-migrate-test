@@ -316,8 +316,8 @@ export class OperationCustomDataCaptureService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'routeRev',
-                "caption":      lang["ROUTE_REVISION"],
+                "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
+                "caption":      lang["AUDIT_TRAIL_REVISION"],  // TFS-2506375: Updated caption from ROUTE_REVISION
                 "allowEditing": false
             },
             {
@@ -437,8 +437,8 @@ export class OperationCustomDataCaptureService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'routeRev',
-                "caption":      lang["ROUTE_REVISION"],
+                "dataField":    'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
+                "caption":      lang["AUDIT_TRAIL_REVISION"],  // TFS-2506375: Updated caption from ROUTE_REVISION
                 "allowEditing": false
             },
             {

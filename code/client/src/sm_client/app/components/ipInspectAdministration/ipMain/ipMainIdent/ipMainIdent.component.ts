@@ -727,7 +727,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.operationCode = rowData[0].operationCode;
+            this.domain.inspectDetails.ipRec.stepOrder = null;
+            this.domain.inspectDetails.ipRec.stepOrderSub = null;
+            this.operationCodeModified = true;
             this.autoFillProcessCodes();
+            this.populateStepSubStep();
             this.valChanged();
         }
     }
@@ -735,6 +739,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     getOperationCodeData() {
         if (this.operationCodeModified && this.domain.inspectDetails.ipRec.operationCode) {
             this.domain.inspectDetails.processCodeRel = [];
+            this.domain.inspectDetails.ipRec.stepOrder = null;
+            this.domain.inspectDetails.ipRec.stepOrderSub = null;
             let oparm = {
                 "operation":    this.domain.inspectDetails.ipRec.operationCode,
                 "businessUnit": this.userData.businessUnit
@@ -966,14 +972,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             if (data.message) {
                 if (data.message == "DUPLICATE_WARNING") {
                     let ipInspectMessage = "";
-                    if (data.duplicateWarning.DuplicateWarning == "NO_REMAINING_QTY_TO_INSPECT") {
+                    if (data.duplicateWarning.duplicateWarning == "NO_REMAINING_QTY_TO_INSPECT") {
                         ipInspectMessage = this.vari[0].NO_REMAINING_QTY_TO_INSPECT.replace("%1%", this.domain.inspectDetails.ipRec.operationCode);
-                    } else if (data.duplicateWarning.DuplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION") {
+                    } else if (data.duplicateWarning.duplicateWarning == "SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION") {
                         ipInspectMessage = this.vari[0].SINGLE_INSPECT_CAN_NOT_HAVE_ORIG_AND_REINSPECTION.replace("%1%", data.duplicateWarning.reinspectionWarnData);
-                    } else if (data.duplicateWarning.DuplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
+                    } else if (data.duplicateWarning.duplicateWarning == "IP_DUPLICATE_NON_REINSPECT") {
                         ipInspectMessage = this.vari[0].IP_DUPLICATE_NON_REINSPECT.replace("%1%", data.duplicateWarning.reinspectionWarnData);
                     } else {
-                        ipInspectMessage = this.getVariMessage(data.duplicateWarning.DuplicateWarning); // to do
+                        ipInspectMessage = this.getVariMessage(data.duplicateWarning.duplicateWarning);
                     }
                     this.tipSharedService.messageDialogBoxService.show(ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "TRACEABLE_WARNING") {
@@ -2154,9 +2160,15 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         };
         this.ipMainIdentService.getWorkOrderOperationStepsListFindForm(params).subscribe(data => {
             if (data) {
-                this.domain.inspectDetails.ipRec.operationCode = data.operationCode;
-                this.domain.inspectDetails.ipRec.stepOrder = data.stepOrder;
-                this.domain.inspectDetails.ipRec.stepOrderSub = data.stepOrderSub;
+                if (data.operationCode != null && data.operationCode !== "") {
+                    this.domain.inspectDetails.ipRec.operationCode = data.operationCode;
+                }
+                if (data.stepOrder != null && data.stepOrder != 0) {
+                    this.domain.inspectDetails.ipRec.stepOrder = data.stepOrder;
+                }
+                if (data.stepOrderSub != null && data.stepOrderSub != 0) {
+                    this.domain.inspectDetails.ipRec.stepOrderSub = data.stepOrderSub;
+                }
                 this.domain.inspectDetails.ipRec.lotQty = data.stepQty ? data.stepQty : this.domain.inspectDetails.ipRec.lotQty;
                 this.setStepQty(data.stepQty);
             }

@@ -53,8 +53,14 @@ public class GInspSkillLevelDAO extends BaseDAO{
     
     @Autowired
     private SessionFactory sessionFactory;
+
+
     
     public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String module ,String appliesToValue, List<String> businessUnits){
+        return getInspSkillLevelList(skillLevel, skillDesc, trainingTypeCode, trainingType, skillClass, module, appliesToValue, businessUnits, true);
+    }
+
+    public List<GInspSkillLevel> getInspSkillLevelList(String skillLevel, String skillDesc, String trainingTypeCode, String trainingType, String skillClass, String module ,String appliesToValue, List<String> businessUnits, boolean queryActiveRecOnly){
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         List<GroupQueryCondition> groupQueryConditions = new ArrayList<>();
@@ -110,13 +116,14 @@ public class GInspSkillLevelDAO extends BaseDAO{
             }
             else if("GT".equals(module)){
                 conditions.add(new QueryCondition(ConditionType.EQ, "appliesToGt", appliesToValue));
-            } 
+            }
         }
         List<OrderCondition> orders = new ArrayList<>();
 		orders.add(new OrderCondition(OrderType.ORDER_BY_ASC, "skillLevel"));
-       
-                                
-        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+
+        if(queryActiveRecOnly) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        }
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
         List<GInspSkillLevel> skillLevelList = queryList(GInspSkillLevel.class, conditions, session, orders, groupQueryConditions);
         return skillLevelList;
@@ -776,16 +783,19 @@ public class GInspSkillLevelDAO extends BaseDAO{
         long maxRevision = getMaxRevisionOfSkillstoEmpRel(session, pisn, skillLevel, loginid, businessUnit);
 
         List<QueryCondition> conditions = new ArrayList<>();
+        List<GroupQueryCondition> groupQueryConditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
         conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
         if(!isNullorEmpty(loginid)) {
             conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
         } else {
-            conditions.add(new QueryCondition(ConditionType.NULL, "loginid", loginid));
+            groupQueryConditions.add(new GroupQueryCondition(GroupCondtionOperationType.OR,
+                    List.of(new QueryCondition(ConditionType.NULL, "loginid", loginid),
+                            new QueryCondition(ConditionType.EQ, "loginid", ""))));
         }
         conditions.add(new QueryCondition(ConditionType.EQ, "revision", maxRevision));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return querySingle(GSkillsToEmp.class, conditions);
+        return querySingle(GSkillsToEmp.class, conditions, groupQueryConditions);
     }
 
     public long getMaxRevisionOfSkillstoEmpRel(Session session, long pisn, String skillLevel, String loginid, String businessUnit) {
@@ -794,7 +804,7 @@ public class GInspSkillLevelDAO extends BaseDAO{
         if(!isNullorEmpty(loginid)) {
             sql.append("AND LOGINID = :loginid \n");
         } else {
-            sql.append("AND LOGINID IS NULL \n");
+            sql.append("AND (LOGINID IS NULL OR LOGINID = '') \n");
         }
         sql.append("AND BUSINESS_UNIT = :businessUnit \n");
 

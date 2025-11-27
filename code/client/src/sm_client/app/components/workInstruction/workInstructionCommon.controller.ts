@@ -80,7 +80,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 return false;
             }
         } else {
-            if (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.planNumber || this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW")) {
+            if (this.domain.workInstructions.selectedWo) {
                 return true;
             } else {
                 return false;
@@ -238,7 +238,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     updateWorkOrderData(targetWorkOrderObj, sourceWorkOrderObj) {
         if (targetWorkOrderObj && sourceWorkOrderObj) {
-            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "routeRev", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
+            let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "auditTrailRevision", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
             let nullAllowed = new Set([ "holdStepOrder", "holdStepOrderSub", "changeEventParentWorkOrder" ]);
             keysToUpdate
                 .filter(key => sourceWorkOrderObj[key] != null || nullAllowed.has(key))
@@ -270,7 +270,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         return new Promise<boolean>((resolve, reject) => {
             let params = {
                 "workOrder":    req.workOrder,
-                "routeRev":     req.routeRev,
+                "auditTrailRevision":     req.auditTrailRevision,
                 "businessUnit": this.userData.businessUnit
             };
     
@@ -315,12 +315,13 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "routeCode":         req.routeCode,
-                // "routeRev":             req.routeRev,
+                // "auditTrailRevision": req.auditTrailRevision,
                 "routeNumber":       req.routeNumber,
                 "routingSequenceId": req.routingSequenceId,
                 "planNumber":        req.planNumber,
                 "planRevision":      req.planRevision,
-                "mrpRouteRev":       req.mrpRouteRev
+                // TFS-2434522 / TFS-2506384: Changed from mrpRouteRev to routingRevision to match RoutingDataRequestDTO
+                "routingRevision":   req.routingRevision
             };
             this.angularDataService.getRoutingStepRelation(params)
                 .subscribe( data => {

@@ -37,6 +37,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 @Service(value = "DynamicReportService")
 public class DynamicReportService {
 
@@ -57,18 +59,31 @@ public class DynamicReportService {
                 return null;
             }
 
+
             Element table = tables.get(0);
             //Get all rows
             Elements rows = table.select("tr");
             ArrayList<String> columnName = new ArrayList<>();
-            int numberOfColumn = rows.get(0).select("th, td").size();
+
+            // Calculate the actual number of columns by considering colspan attributes
+            int numberOfColumn = calculateActualColumnCount(rows);
+
+            Elements colGroup = table.select("colGroup");
+            Elements columns = null;
+            if (colGroup != null && !colGroup.isEmpty()) {
+                columns = table.select("col");
+                // If col tags exist, use the maximum of col count and calculated column count
+                // to ensure we handle both the defined widths and actual colspan usage
+                numberOfColumn = Math.max(columns.size(), numberOfColumn);
+            }
 
             // Adding dummy column names. These will be only used for dynamic column creation. These will not be printed in the report.
             for (int i = 0; i < numberOfColumn; i++) {
                 columnName.add("Column" + i);
             }
+            columns = (columns != null && !columns.isEmpty()) ? columns : rows.get(0).select("td");
 
-            Pair<List<Double>, Style> columnWidthsAndStyle = getColumnWidthsAndStyle(rows,numberOfColumn);
+            Pair<List<Double>, Style> columnWidthsAndStyle = getColumnWidthsAndStyle(columns,numberOfColumn);
             List<Double> columnWidths = columnWidthsAndStyle.getLeft();
             Style columnStyles = columnWidthsAndStyle.getRight();
             double tableWidth = columnWidths.stream().mapToInt(Double::intValue).sum();
@@ -91,10 +106,10 @@ public class DynamicReportService {
             List<Map<String, String>> rowDataList = new ArrayList<>();
 
             for (Element row : rows) {
-                Elements columns = row.select("th, td");
+                Elements columnList = row.select("th, td");
                 Map<String, String> colDataForEachRow = new HashMap<>();
-                for (int colId = 0; colId < columns.size(); colId++) {
-                    String cellText = columns.get(colId).html();
+                for (int colId = 0; colId < columnList.size(); colId++) {
+                    String cellText = columnList.get(colId).html();
                     colDataForEachRow.put(columnName.get(colId), cellText);
                 }
                 rowDataList.add(colDataForEachRow);
@@ -110,41 +125,70 @@ public class DynamicReportService {
         }
     }
 
-    public Pair<List<Double>, Style> getColumnWidthsAndStyle(Elements rows, int numberOfColumns) {
+    /**
+     * Calculate the actual number of columns in the table by considering colspan attributes.
+     * Returns the maximum effective column count across all rows.
+     */
+    private int calculateActualColumnCount(Elements rows) {
+        int maxColumns = 0;
+
+        for (Element row : rows) {
+            Elements cells = row.select("th, td");
+            int rowColumnCount = 0;
+
+            for (Element cell : cells) {
+                int colspan = 1;
+                if (cell.hasAttr("colspan") && !isNullorEmpty(cell.attr("colspan"))) {
+                    try {
+                        colspan = Integer.parseInt(cell.attr("colspan"));
+                    } catch (NumberFormatException e) {
+                        colspan = 1;
+                    }
+                }
+                rowColumnCount += colspan;
+            }
+
+            maxColumns = Math.max(maxColumns, rowColumnCount);
+        }
+
+        return maxColumns;
+    }
+
+    public Pair<List<Double>, Style> getColumnWidthsAndStyle(Elements columns, int numberOfColumns) {
 
         List<Double> columnWidths = new ArrayList<>();
         Style columnStyles = new Style();
         for (int i = 0; i < numberOfColumns; i++) {
-            columnWidths.add((double) 0);
+            columnWidths.add((double) 100);
         }
 
-        for (Element row : rows) {
-            Elements columns = row.select("td");
-            for (int i = 0; i < columns.size(); i++) {
-                Element column = columns.get(i);
-                // Extract the style attribute to get width
-                String style = column.attr("style");
-                String width = "0";
-                // Use regex or string operations to extract width value
-                if (style.contains("width")) {
-                    String[] styleParts = style.split(";");
-                    for (String part : styleParts) {
-                        if (part.contains("width")) {
-                            width =  part.split(":")[1].trim().replace("pt", "");
-                            break;
-                        }
+        for (int i = 0; i < columns.size(); i++) {
+            Element column = columns.get(i);
+            // Extract the style attribute to get width
+            String style = column.attr("style");
+            String width = "0";
+            // Use regex or string operations to extract width value
+            if (style.contains("width")) {
+                String[] styleParts = style.split(";");
+                for (String part : styleParts) {
+                    if (part.contains("width")) {
+                        width =  part.split(":")[1].trim().replace("pt", "").replace("px", "");
+                        break;
                     }
                 }
-                // Convert width string to numeric value
-                double convertedWidth;
-                try {
-                    convertedWidth = Double.parseDouble(width) * 1.33; // pt to pixel conversion
-                } catch (NumberFormatException e) {
-                    convertedWidth = 0;
-                }
-                columnWidths.set(i, Math.max(convertedWidth, columnWidths.get(i)));
             }
+            // Convert width string to numeric value
+            double convertedWidth;
+            try {
+                convertedWidth = Double.parseDouble(width) * 1.33; // pt to pixel conversion
+            } catch (NumberFormatException e) {
+                convertedWidth = 100;
+            }
+            if (convertedWidth > 0) {
+                columnWidths.set(i, convertedWidth);
+             }
         }
+
 
         columnStyles.setBorderTop(Border.THIN());
         columnStyles.setBorderBottom(Border.THIN());

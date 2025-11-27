@@ -588,8 +588,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             obj.id = obj.name = "";
             this.ncLineItem.subtierSupplierList.push(obj);
             for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
-                obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
-                this.ncLineItem.subtierSupplierList.push(obj);
+                let newObj : ExtendedStringCodes = {};
+                newObj.id = newObj.name = this.ncDomainData.subtierSuppliers[i];
+                this.ncLineItem.subtierSupplierList.push(newObj);
             }
             this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
@@ -1691,6 +1692,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             } else if(popupVal == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2){
                 this.populateDropdownDataForNcCustInterfacePopup2(additionalParams);
                 lineNumber = 1;
+            }  else if (popupVal == TIP_POPUP_IDS.NC_GENERIC_POPUP_4) {
+                additionalParams.modalWidth = "1600px";
             }
             this.openNcPopup(popupVal, !this.canEditPopup(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter, lineNumber, additionalParams);
         }
@@ -1701,7 +1704,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_ESCP_TYPE && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
             "departmentResponsibleList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE && code.rstatus == 'A').map((code) => {
-                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}).sort((a, b) => a.codeDesc.localeCompare(b.codeDesc)),
         };
     }
 

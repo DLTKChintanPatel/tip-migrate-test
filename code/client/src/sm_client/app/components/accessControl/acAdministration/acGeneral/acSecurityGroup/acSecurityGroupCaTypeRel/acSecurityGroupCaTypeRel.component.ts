@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
+import $log from 'hlog';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SecGrpToCaTypeRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToCaTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -26,7 +27,7 @@ import { Router } from '@angular/router';
         CommonModule,
         FormsModule,
         GridComponent
-    ],    
+    ],
 })
 export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
@@ -75,7 +76,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         });
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        this.disableDeleteButton = false; 
+        this.disableDeleteButton = false;
         this.multiSelectFindForm = false;
         this.newRec = 0;
         this.continueModel = [];
@@ -102,7 +103,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-       
+
     }
 
     ngOnDestroy(): void {
@@ -113,6 +114,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         super.onInit();
     }
 
+
     loadSecGrpToCaTypeRelationGridData() {
         let params = {
             "businessUnit":  this.userData.businessUnit,
@@ -120,7 +122,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         };
         this.angularDataService.getSecGrpToCaTypeRelList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('secGrpToCaTypeRelationGridData: ', data);
+                $log.info('secGrpToCaTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -253,7 +255,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e );
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes([0]);
@@ -265,7 +267,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.secGrpToCaTypeRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToCaTypeRelationGridData[self.selectedRelationIndex];
@@ -280,7 +282,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
             this.secGrpToCaTypeGridComponent.getGridInstance().repaint();
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
+            $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -294,12 +296,12 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
             if (self.relationDataEdited == false) {
                 self.newRec = self.secGrpToCaTypeRelationGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([self.newRec]);
-            } 
+            }
             self.selectedRelationCopy = lodash.cloneDeep(self.selectedRelation);
         };
 
         gridConfig.onEditingStart = (e) => {
-            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
+            $log.info('onEditingStart', e);
             var index = self.secGrpToCaTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
                 if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose') {
@@ -315,7 +317,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
+            $log.info( 'onEditorPreparing', e );
             // if (!e.row) {
             //     return;
             // }
@@ -325,53 +327,69 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
 
             if ( e.dataField == "caType" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
+                    $log.info( 'onValueChanged', args );
                     e.row.data.caType = args.value;
                     self.dataModified(true, true);
                     self.updateDesc(e.row.data);
                 };
             }
 
-            if ( e.parentType == 'dataRow' && e.dataField == "allowCreate" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
-                    e.row.data.allowCreate = args.value == true ? 'T' : 'F';
-                    self.selectedRelation.allowCreate = e.row.data.allowCreate;
-                    if (self.selectedRelation.allowCreate == 'T') {
-                        e.row.data.allowEdit = 'T';
-                        self.selectedRelation.allowEdit = 'T';
-                    }
-                    self.dataModified(true, false);
-                };
+            if (e.parentType == 'dataRow' && e.dataField == "allowCreate") {
+                if (lodash.get(self, 'domain.currentSelectedRecord.allowDenyCaType') === 'D') {
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.allowCreate = args.value == true ? 'T' : 'F';
+                        self.selectedRelation.allowCreate = e.row.data.allowCreate;
+                        if (self.selectedRelation.allowCreate == 'T') {
+                            e.row.data.allowEdit = 'T';
+                            self.selectedRelation.allowEdit = 'T';
+                        }
+                        self.dataModified(true, false);
+                    };
+                }
             }
 
-            if ( e.dataField == "allowEdit" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
-                    e.row.data.allowEdit = args.value == true ? 'T' : 'F';
-                    self.selectedRelation.allowEdit = e.row.data.allowEdit;
-                    if (self.selectedRelation.allowCreate == 'T') {
-                        e.row.data.allowEdit = 'T';
-                        self.selectedRelation.allowEdit = 'T';
-                    }
-                    self.dataModified(true, false);
-                };
+            if (e.dataField == "allowEdit") {
+                if (lodash.get(self, 'domain.currentSelectedRecord.allowDenyCaType') === 'D') {
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.allowEdit = args.value == true ? 'T' : 'F';
+                        self.selectedRelation.allowEdit = e.row.data.allowEdit;
+                        if (self.selectedRelation.allowCreate == 'T') {
+                            e.row.data.allowEdit = 'T';
+                            self.selectedRelation.allowEdit = 'T';
+                        }
+                        self.dataModified(true, false);
+                    };
+                }
             }
-            if ( e.dataField == "allowView" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
-                    e.row.data.allowView = args.value == true ? 'T' : 'F';
-                    self.selectedRelation.allowView = e.row.data.allowView;
-                    self.dataModified(true, false);
-                };
+            if (e.dataField == "allowView") {
+                if (lodash.get(self, 'domain.currentSelectedRecord.allowDenyCaType') === 'D') {
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.allowView = args.value == true ? 'T' : 'F';
+                        self.selectedRelation.allowView = e.row.data.allowView;
+                        self.dataModified(true, false);
+                    };
+                }
             }
-            if ( e.dataField == "allowClose" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
-                    e.row.data.allowClose = args.value == true ? 'T' : 'F';
-                    self.selectedRelation.allowClose = e.row.data.allowClose;
-                    self.dataModified(true, false);
-                };
+            if (e.dataField == "allowClose") {
+                if (lodash.get(self, 'domain.currentSelectedRecord.allowDenyCaType') === 'D') {
+                    e.editorOptions.readOnly = true;
+                } else {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        e.row.data.allowClose = args.value == true ? 'T' : 'F';
+                        self.selectedRelation.allowClose = e.row.data.allowClose;
+                        self.dataModified(true, false);
+                    };
+                }
             }
         };
 
@@ -495,7 +513,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         };
         return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
             .then( result => {
-                // TODO: Fix hlog usage - $log.info( 'Received: ', result );
+                $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -517,8 +535,35 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         return currentDate;
     }
 
+    changeAccessType() {
+        if (this.domain.currentSelectedRecord.allowDenyCaType == 'D') {
+            this.secGrpToCaTypeRelationGridData.forEach(row => {
+                row.allowCreate = 'F';
+                row.allowClose = 'F';
+                row.allowView = 'F';
+                row.allowEdit = 'F';
+            });
+
+            let params: SecGrpToCaTypeRelSaveRequestDTO = {
+                "secGrpToCaTypeRelList": this.secGrpToCaTypeRelationGridData,
+                "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            this.angularDataService.updateSecGrpToCaTypeRel(params).pipe(map(response => response.body)).subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.secGrpToCaTypeRelationGridData = data.securityGrpToCaTypeRelList;
+                    this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.secGrpToCaTypeRelationGridData);
+                    this.secGrpToCaTypeGridComponent.getGridInstance().refresh();
+                }
+            });
+        }
+    }
+
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

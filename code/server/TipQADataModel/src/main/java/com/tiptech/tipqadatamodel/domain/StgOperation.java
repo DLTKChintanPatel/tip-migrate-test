@@ -14,7 +14,7 @@ public class StgOperation extends StgMasterBase {
     private String operationCode;
     private String departmentCode;
     private String operationDesc;
-    private long departmentId;
+    private Long departmentId;
     private long standardOperationId;
     private String opControlInspection;
     private String opControlManufacturing;
@@ -55,11 +55,11 @@ public class StgOperation extends StgMasterBase {
         this.operationDesc = operationDesc;
     }
 
-    public long getDepartmentId() {
+    public Long getDepartmentId() {
         return departmentId;
     }
 
-    public void setDepartmentId(long departmentId) {
+    public void setDepartmentId(Long departmentId) {
         this.departmentId = departmentId;
     }
 

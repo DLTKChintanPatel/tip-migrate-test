@@ -1,4 +1,5 @@
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -29,6 +30,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import dxTreeList, { Row } from 'devextreme/ui/tree_list';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
@@ -90,7 +93,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     @ViewChild(GridComponent) assetStatusDataGrid: GridComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
-    
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -129,7 +132,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.selectedRows = [];
         this.getMRUItems();
     }
-    
+
     ngAfterViewInit() {
         this.clearFields();
         this.statusCodeList = [];
@@ -137,7 +140,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.getAssetStatusList();
         this.assetNumberTreeListConfig = this.getAssetNumberTreeListConfig();
     }
-    
+
     getMRUItems() {
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
@@ -454,8 +457,8 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             "selectedRows": this.selectedRows,
             "multiSelect": this.multiSelect
         }
-        this.onOkClicked.emit(findFormResponse);
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(findFormResponse);
     }
 
     clickCancel() {
@@ -473,8 +476,35 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.selectAllOpenStatus();
     }
 
+    onListTabOpen() {
+        /*
+        * This method will be called when the List tab is opened and will clear the previous selection
+        * then will select the first record if data exists.
+        */
+        // Clear previous selections and select first record
+        if (this.treeListComponent && this.treeListComponent.getTreeListInstance) {
+            const treeInstance: dxTreeList<any, any> = this.treeListComponent.getTreeListInstance();
+            if (treeInstance) {
+                // Clear all previous selections
+                treeInstance.clearSelection();
+
+                // Select the first record if data exists
+                const visibleRows: Row<any, any>[] = treeInstance.getVisibleRows();
+                if (visibleRows && visibleRows.length > 0) {
+                    // Get the key of the first row
+                    const firstRowKey = visibleRows[0].key;
+                    if (!isNullOrUndefined(firstRowKey)) {
+                        treeInstance.selectRows([firstRowKey], false);
+                        // Update the selectedRows property for consistency
+                        this.selectedRows = [visibleRows[0].data];
+                    }
+                }
+            }
+        }
+    }
+
     showFindForm(multiSelect?: boolean, gtData?: any, statusObj?: any, toolRecording?: any) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.renderFindForm(false);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.gtDataReadOnly = false;
 
@@ -530,6 +560,17 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         treeListConfig.keyExpr = 'keyId';
         treeListConfig.columns = this.getAssetNumberListGridColumns();
         treeListConfig.parentIdExpr = 'parentIdExpr';
+        treeListConfig.scrolling = {
+            "mode": "virtual",
+            "showScrollbar":   "always",
+            "useNative":       false,
+            "scrollByContent": true,
+            "scrollByThumb":   true
+        };
+        treeListConfig.filterRow = {
+            "visible": true,
+            "applyFilter": "auto"
+        };
         let onContentReadySuper = treeListConfig.onContentReady;
         treeListConfig.onContentReady = (e) => {
             onContentReadySuper(e);
@@ -543,7 +584,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             if(this.isQueryClicked && !listNullOrEmpty(this.assetNumberListGridData)) {
                 let keys = treeList.getSelectedRowKeys();
                 if (keys.length == 0) {
-                    treeList.selectRowsByIndexes([0]);        
+                    treeList.selectRowsByIndexes([0]);
                     this.selectedRows = treeList.getSelectedRowsData();
                     if (this.multiSelect) {
                         this.processSelection();
@@ -551,7 +592,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 }
                 this.isQueryClicked = false;
             }
-            
+
         };
         treeListConfig.onSelectionChanged = (event) => {
             this.selectedRows = event.selectedRowsData;
@@ -560,7 +601,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             }
         };
         treeListConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
+            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     setTimeout(() => {
@@ -579,7 +620,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         allTools = this.selectedRows.map((row: GtMaster) => row.toolNum);
         while (parentList.length) {
             let assetNumberListTmp = this.assetNumberListGridData as GtMaster[];
-            let newList  = assetNumberListTmp.filter((row: GtMaster) => (!allTools.includes(row.toolNum)) 
+            let newList  = assetNumberListTmp.filter((row: GtMaster) => (!allTools.includes(row.toolNum))
                 && (parentList.includes(row.testStationNum)));
             parentList = [];
             newList.forEach(row=>{
@@ -789,7 +830,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     }
 
     assetCategoryFindFormGridClickOK(rows) {
-        this.findFormData.category = rows[0].caCategory;
+        this.findFormData.category = rows[0].category;
     }
 
     openSupplierFindForm () {
@@ -828,7 +869,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     openLocationFindForm() {
         this.locationFindFormComponent.showFindForm({moduleType: 'GT'});
     }
-     
+
     locationFindFormGridClickOK(rows: LocationFindFormEvent) {
         if (rows && rows.length > 0) {
             this.findFormData.locationCode = rows[0].locateCode;
@@ -839,7 +880,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         this.findFormLoaded.stockRoomLocFindForm = true;
         setTimeout(() => {
             this.stockRoomLocFindFormComponent.showFindForm();
-        }); 
+        });
     }
 
     stockRoomLocFindFormGridClickOK(rows) {
@@ -862,7 +903,7 @@ type FindFormDataType = {
     toolFamily?: string;
     owningOrganization?: string;
     isForTransfer?: boolean;
-    
+
 }
 
 type ClearObjectDataType = {

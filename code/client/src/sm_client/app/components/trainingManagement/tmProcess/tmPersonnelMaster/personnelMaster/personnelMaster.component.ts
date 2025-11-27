@@ -84,7 +84,6 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
-            this.domain.currentRecord = this.getNewRecord();
             this.domain.recordEdited = true;
         });
 

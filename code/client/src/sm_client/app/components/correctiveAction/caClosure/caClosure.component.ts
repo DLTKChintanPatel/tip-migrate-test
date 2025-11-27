@@ -112,6 +112,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.currentLetterScope.letterHighest = 'A';
 		this.thisContext = this;
 		this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+		this.domain.updateCaType = this.updateCaType.bind(this);
 	}
 
 	ngOnInit(): void {
@@ -126,7 +127,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
 		if (this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
 			this.isFromCaUIConfig = true;
-			this.domain.clear();
+			this.domain.clearDomainData();
 			this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
 			this.caType = this.domain.getCaType();
 			// this.caTypeOrig = angular.copy(this.caType);
@@ -331,10 +332,12 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						// TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
 					}
 				}
+				this.applyMenuItemAccess();
 				this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
 				// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView);
 				let combinedArrayOfAllSection = [this.generalView, this.teamRecognitionView, this.adminDrawerView, this.d7EffectivenessView];
 				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+				let readOnlyForSupplierRestrictedUser: boolean = false;
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
@@ -346,15 +349,26 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
 							this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
 								if (!data) {
+									readOnlyForSupplierRestrictedUser = true;
 									this.setScreenViewOnly();
 								}
 							});
 					}
-
 					if (!this.canEditThisRecord(this.caRecord)) {
 						this.setScreenViewOnly();
 					}
 				}
+
+				if (this.isFromCaUIConfig != true) {
+					if (this.caRecord) {
+						if (this.domain.getCaPwadmin()?.allowProcWcl == 'T' && this.caRecord.caStatus == 'WCL' && !readOnlyForSupplierRestrictedUser && this.canEditThisRecord(this.caRecord)) {
+							this.domain.setProcessEnabled(true);
+						} else {
+							this.domain.setProcessEnabled(false);
+						}
+					}
+				}
+
 				this.showHideFieldsBasedOnCaType();
 				if (this.caRecord && this.caRecord.casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
@@ -391,7 +405,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				}
 				this.drawAsterisks();
 				this.updateViews();
-				this.applyMenuItemAccess();
+				
 			});
 		});
 	}
@@ -893,12 +907,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 
 	setIsStatusViewOnly(disabled?: boolean) {
-		disabled = disabled || !this.domain.relatedCaTypeAllowsEdit;
-		this.isCaViewOnly = disabled;
+		if (disabled || !this.domain.relatedCaTypeAllowsEdit) {
+			this.isCaViewOnly = disabled;
+		}
+		disabled = disabled || !this.isRelatedCATypeAllowsToProcess();
 		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin()?.allowProcWcl != "T") {
 			disabled = true;
 		}
-		this.domain.setProcessEnabled(!disabled);
+		this.domain.setProcessEnabled(!disabled);	
 	}
 
 	applyMenuItemAccess() {
@@ -1208,8 +1224,6 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                     this.unlockCa(this.domain.getCaRecord().casn);
                 }
-                this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
-                this.domain.setSelectedListRow(this.caData.caResults);
                 this.domain.setHeaderInfo( this.caData.caResults);
             }
         } );

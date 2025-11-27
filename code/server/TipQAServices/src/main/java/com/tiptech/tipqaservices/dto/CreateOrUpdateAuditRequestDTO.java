@@ -28,6 +28,7 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
     private List<AmAuditToPgrp> amAuditToPartGrp;
     private List<AmAuditToProc> amAuditToProcessCode;
     private boolean userAcceptedAllWarnings;
+    private boolean isCreatingScheduleAudit;
     
     // For Preview response
     private List<CriteriaDetailsResponseDTO> criteriaDetailsResponseListDTO;
@@ -110,6 +111,14 @@ public class CreateOrUpdateAuditRequestDTO extends BaseDTO{
 
     public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public boolean isIsCreatingScheduleAudit() {
+        return isCreatingScheduleAudit;
+    }
+
+    public void setCreatingScheduleAudit(boolean creatingScheduleAudit) {
+        isCreatingScheduleAudit = creatingScheduleAudit;
     }
 
     @Override

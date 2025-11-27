@@ -180,17 +180,17 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     }
 
     async assetTypeStockRoomSelectGridClickOK() {
+        this.findFormComponent.hideFindForm();
         if (this.gridInfo.gridData) {
             let dataGrid = this.findFormGridComponent.getGridInstance();
             let selectedRow = await dataGrid.getSelectedRowsData() ? dataGrid.getSelectedRowsData()[0] : null;
             this.onOkClicked.emit({ gtStockRoom: selectedRow, gtStockRoomList: this.gridInfo.gridData, noSelect: false });
         }
-        this.findFormComponent.hideFindForm();
     }
 
     openAssetTypeStockRoomSelect(noSelect?: boolean) {
         if (!noSelect) {
-            this.findFormComponent.showFindForm();
+            this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         }
         this.loadAssetTypeStockRooms(noSelect);
     }

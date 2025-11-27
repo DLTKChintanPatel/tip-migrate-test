@@ -1,17 +1,21 @@
-import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges } from '@angular/core';
+import lodash from 'lodash';
+import { TipQaUiElement } from '../tip-qa-ui.types';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import * as lodash from 'lodash';
-import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-label',
   templateUrl: './tip-qa-ui-label.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
+
+
 
 export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
@@ -23,14 +27,15 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() fontClass: string;
 
     @ViewChild('editableLabelElement', { static: false }) editableLabelElement: ElementRef;
-    
+
     name: string;
     editable: boolean;
     sortableParent: any;
     displayLabelId: string;
     watchValue: string;
 
-    constructor() {
+
+    constructor(private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUiLabel';
         this.editable = false;
         this.sortableParent = null;
@@ -41,10 +46,11 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
         this.initialize();
     }
 
-    ngOnChanges(): void {
+    ngOnChanges(changes: SimpleChanges): void {
         if (!lodash.isEqual(this.watchValue, this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID))) {
             this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID)
             this.setDisplayLabelId();
+            this.cdr.markForCheck();
         }
     }
 
@@ -70,6 +76,8 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
                 }
                 $event.stopImmediatePropagation();
                 this.editable = true;
+                // Trigger change detection for OnPush strategy
+                this.cdr.markForCheck();
             }
         }
     }
@@ -87,10 +95,14 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
             this.element.localizationService.labelModificationCompleted(this.displayLabelId, text);
         }
         this.editable = false;
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
-    
+
     textValueChanged(newLabel: string): void {
         this.element.localizationService.modifiedLang[this.displayLabelId] = newLabel;
         this.element.localizationService.modifyingLabel(this.displayLabelId);
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 }

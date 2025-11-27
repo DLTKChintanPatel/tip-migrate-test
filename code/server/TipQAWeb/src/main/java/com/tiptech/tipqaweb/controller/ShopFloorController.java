@@ -1087,7 +1087,7 @@ public class ShopFloorController {
     public RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO getRouteCodeAndOpenWOWithWaitingRoutingRecords(@RequestBody OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO req) {
         RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO resp = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
-        String[] menuAccessMapValues = {"SFEfrmGOperation828","SFEfrmManufacturingPlan822", "SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828"};
+        String[] menuAccessMapValues = {"SFEfrmGOperation828","SFEfrmManufacturingPlan822", "SNfrmSnSpecInstruct218","SFEfrmSnSpecInstruct828", "MDfrmOperation953"};
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 resp = shopFloorService.getRouteCodeAndOpenWOWithWaitingRoutingRecords(req);
@@ -1478,7 +1478,7 @@ public class ShopFloorController {
                     } else if ("NEW".equals(r.getPlanApprovalStatus())) {
                         payload.setForApprStatus(false);
                         payload.setFromChangeEvent(true);
-                        payload.setRoutingRev(r.getRouteRev());
+                        payload.setRoutingRev(r.getAuditTrailRevision());
                         payload.setWorkOrderRevision(r.getWorkOrderRevision());
                         payload.setChangeEventNum(r.getChangeEventNum());
                         payload.setHoldStepOrder(r.getHoldStepOrder());
@@ -1486,7 +1486,7 @@ public class ShopFloorController {
                     } else if ("APPROVED".equals(r.getPlanApprovalStatus())) {
                         payload.setForApprStatus(true);
                         payload.setFromChangeEvent(false);
-                        payload.setRoutingRev(r.getRouteRev());
+                        payload.setRoutingRev(r.getAuditTrailRevision());
                         payload.setWorkOrderRevision(r.getWorkOrderRevision());
                         payload.setHoldStepOrder(r.getHoldStepOrder());
                         payload.setHoldStepOrderSub(r.getHoldStepOrderSub());
@@ -1534,7 +1534,7 @@ public class ShopFloorController {
                         WorkOrderUpdateNotificationDTO payload =
                                 new WorkOrderUpdateNotificationDTO();
                         payload.setWorkOrder(step.getWorkOrder());
-                        payload.setRoutingRev(step.getRouteRev());
+                        payload.setRoutingRev(step.getAuditTrailRevision());
                         payload.setBusinessUnit(businessUnit);
                         payload.setForWOInst(false);
                         payload.setAuthorInfo(userInfo);

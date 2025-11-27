@@ -14,9 +14,10 @@ import org.springframework.stereotype.Service;
 @Service(value = "VersionInfoService")
 @Scope("singleton")
 public class VersionInfoService {
-    
     @Autowired
     VersionInfo versionInfo;
+
+    private static String cachedVersion = null;
     
     public VersionInfoResponse getVersionInfo(String warPath) throws Exception{
         VersionInfoResponse response = new VersionInfoResponse();
@@ -35,5 +36,22 @@ public class VersionInfoService {
         response.setCostpointViewVersion(info.get("Costpoint-View-Version"));
         response.setOracleViewVersion(info.get("Oracle-View-Version"));
         return response;
+    }
+
+    /**
+     * Returns the application version for use in User-Agent strings and other version identifiers.
+     * Cached statically since version doesn't change during runtime.
+     */
+    public static String getApplicationVersion() {
+        if (cachedVersion == null) {
+            try {
+                VersionInfo versionInfo = new VersionInfo();
+                Map<String, String> info = versionInfo.getVersionInfo("");
+                cachedVersion = info.get("Build-Number") != null ? info.get("Build-Number") : "1.0";
+            } catch (Exception e) {
+                cachedVersion = "1.0";
+            }
+        }
+        return cachedVersion;
     }
 }

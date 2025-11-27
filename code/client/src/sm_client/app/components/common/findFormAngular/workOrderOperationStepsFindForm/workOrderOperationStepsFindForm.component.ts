@@ -112,8 +112,8 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
     }
 
     workOrderOperationStepsGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     workOrderOperationStepsGridClickCancel() {
@@ -131,7 +131,7 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
     }
 
     showFindForm(lookUpParams: any, multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
         this.lookUpParams = lookUpParams;

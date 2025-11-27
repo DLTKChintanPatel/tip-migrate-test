@@ -23,16 +23,16 @@ import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from '../shopFloorExecution/shopFloorExecution.types';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
-import { popupOkClickType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
-import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
-import { SupplierContactDTO } from 'src/sm_client/app/common/dataservice/dto/supplierContactDTO.model';
-import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManufacturer.model';
-import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
-import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
+import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { PopupSetupResponseDTO } from '../../common/dataservice/dto/popupSetupResponseDTO.model';
+import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContactDTO.model';
+import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
+import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
+import { NcTypeListModal } from '../common/ncTypeListModal/ncTypeListModal.component';
 
-export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
+export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED" | "POP_UP_DATA_CANCEL_CLICKED";
 
 export type CreateTcModalRecord = {
@@ -45,25 +45,26 @@ export type CreateTcModalRecord = {
     providedIn: "root"
 })
 export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
-    ncResults: NcSQMListDTO[]; 
+    private readonly KEY_NAME = 'compositeKey';
+    ncResults: NcSQMListDTO[];
     ncData: ExtendedNonconformanceDTO;
     siState: string;
-    ncType: NcTypeExtDTO; 
+    ncType: NcTypeExtDTO;
     isNcNonTraceble: boolean;
     isNcLotControlled: boolean;
     isNcSerialized: boolean;
-    highestLetter: string; 
+    highestLetter: string;
     isStateFromNcUIConfig: boolean;
     currentNcRecordIndex: number;
-    currentGridResults: NcSQMListDTO[]; 
+    currentGridResults: NcSQMListDTO[];
     selectedListRow: NcSQMListDTO;
     pwAdmin: NcPwadmin = {};
     processEnabled: boolean;
     reassignEnabled: boolean;
     lockedNcsn: number;
     modLinkList: string[];
-    currentSelectedLetter: string; 
-    currentSelectedLine: number; 
+    currentSelectedLetter: string;
+    currentSelectedLine: number;
     ncTypeObject: NcTypeExtDTO;
     hasCaNumber: boolean;
     ncRecord: Nonconform;
@@ -91,7 +92,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     isNcCreateInit: boolean;
     ncTypeModified: boolean;
     recordLockStatusMessage: string;
-    externalDomain: ShopFloorExecutionDomain; 
+    externalDomain: ShopFloorExecutionDomain;
     dispositionManagerDispositionChanged: boolean;
     sfeWorkOrder: ShopFloorWorkOrderItem;
     sfeOperation: ShopFloorOperationInfo;
@@ -131,11 +132,13 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     stepOrderFindForm = new LazyLoadedChildHelper<StepOrderFindFormComponent>();
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
+    ncTypeListModal = new LazyLoadedChildHelper<NcTypeListModal>();
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
 	firstLetterAdded: boolean;
 	addedNewLine: boolean;
     stepOrderOkClick: Function;
+    ncTypeListModalOkClick: Function;
     topicSubscribers: any[] = [];
     displayLabelID: {
         "supplier":     string;
@@ -149,7 +152,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         "poNumber":     string;
         "partFamily":   string;
         "partRevision": string;
-        "lotResult":    string 
+        "lotResult":    string
     };
     headerInfo: {
         revision?: number;
@@ -184,7 +187,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     popupOkClickedData: popupOkClickType;
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
-    
+
     ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
     isFromChildNc: boolean;
@@ -211,14 +214,14 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         };
         this.clear();
     }
-    
+
     onBusinessUnitUpdated(userData: any): void {
         this.setUserData(userData)
     }
 
     setUserData(userData: any): void {
         this.userData = userData;
-    }   
+    }
 
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
@@ -265,7 +268,11 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
 
 	initGridStateInfo() {
-		this.resetGridStateInfo("ncsn");
+		this.resetGridStateInfo(this.getKeyName());
+    }
+
+    getKeyName(): string {
+        return this.KEY_NAME;
     }
 
     setPwAdmin (pwadmin: NcPwadmin): void {

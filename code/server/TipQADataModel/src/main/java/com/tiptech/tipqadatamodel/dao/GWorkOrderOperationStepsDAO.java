@@ -5,6 +5,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.FindFormGWorkOrderOperationStepsDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -35,7 +36,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         }
         sb.append("B.BUSINESS_UNIT ").append(businessUnitCondition).append("\n");
         if (!isNullorEmpty(routeRevAlias)) {
-            sb.append("AND B.ROUTE_REV <= ").append(routeRevAlias).append("\n");
+            sb.append("AND B.AUDIT_TRAIL_REVISION <= ").append(routeRevAlias).append("\n");
         }
         if (!isNullorEmpty(changeEventAlias)) {
             sb.append("AND B.CHANGE_EVENT_NUM <= ").append(changeEventAlias).append("\n");
@@ -52,7 +53,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
         sql.append(" G_OPERATION.OPERATION_DESC, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, ");
-        sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV ) AS ROUTE_REV, ");
+        sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION ) AS AUDIT_TRAIL_REVISION, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.G_OPERATION_HIST_PK, ");
@@ -147,7 +148,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, ");
-        sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV ) AS ROUTE_REV, ");
+        sql.append(" MAX( G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION ) AS AUDIT_TRAIL_REVISION, ");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_QTY ");
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString());
         sql.append(" LEFT JOIN G_WORK_ORDERS ");
@@ -222,11 +223,11 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         return response;
     }
 
-    public void updateWorkOrderRouteRev(String workOrder, String businessUnit, Long routeRev) {
+    public void updateWorkOrderRouteRev(String workOrder, String businessUnit, Long auditTrailRevision) {
         //Updates work order route revision
         StringBuilder sql = new StringBuilder(1024);
         sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS ");
-        sql.append("SET ROUTE_REV = :routeRev ");
+        sql.append("SET AUDIT_TRAIL_REVISION = :auditTrailRevision ");
         sql.append("WHERE WORK_ORDER = :workOrder ");
         sql.append("AND BUSINESS_UNIT = :businessUnit ");
         sql.append("AND R_STATUS = 'A' ");
@@ -235,28 +236,31 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append("    FROM G_WORK_ORDER_OPERATION_STEPS " + getNolockString());
         sql.append("    WHERE WORK_ORDER = :workOrder ");
         sql.append("    AND BUSINESS_UNIT = :businessUnit ");
-        sql.append("    AND ROUTE_REV <= :routeRev ");
+        sql.append("    AND AUDIT_TRAIL_REVISION <= :auditTrailRevision ");
         sql.append("    GROUP BY GROUP_ID ) ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("routeRev", routeRev);
+        query.setParameter("auditTrailRevision", auditTrailRevision);
         query.executeUpdate();
 
     }
 
     public void updateTotalRunHoursForWoOpSteps(List<String> woList, String businessUnit) {
-        StringBuilder sql = getRunHoursUpdateSQL();
+        List<String> woListWithQuote = new ArrayList<>();
+        for (String workOrder : woList) {
+            woListWithQuote.add(StringHelper.stringToSQLString(workOrder));
+        }
+        StringBuilder sql = getRunHoursUpdateSQL(woListWithQuote);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameterList("woList", woList);
         query.setParameter("businessUnit", businessUnit);
         query.executeUpdate();
 
     }
 
-    public StringBuilder getRunHoursUpdateSQL() {
+    public StringBuilder getRunHoursUpdateSQL(List<String> woListWithQuote) {
         StringBuilder sql = new StringBuilder(1024);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
             sql.append(" UPDATE G_WORK_ORDER_OPERATION_STEPS ");
@@ -267,13 +271,15 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT ");
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS > 0 \n");
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('A', 'W') \n");
-            sql.append(" AND G_WORK_ORDERS.WORK_ORDER in (:woList) AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit");
+            sql.append(" AND " + getInClause("G_WORK_ORDERS.WORK_ORDER", woListWithQuote));
+            sql.append(" AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit");
         } else {
             sql.append(" UPDATE (SELECT G_WORK_ORDER_OPERATION_STEPS.*, G_WORK_ORDERS.* FROM G_WORK_ORDER_OPERATION_STEPS JOIN G_WORK_ORDERS \n");
             sql.append(" ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND \n");
             sql.append(" G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS > 0 \n");
             sql.append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('A', 'W') \n");
-            sql.append(" AND G_WORK_ORDERS.WORK_ORDER in (:woList) AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit ) ");
+            sql.append(" AND " + getInClause("G_WORK_ORDERS.WORK_ORDER", woListWithQuote));
+            sql.append(" AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit ) ");
             sql.append(" SET TOTAL_RUN_HOURS = (ORDER_QTY * OPERATION_HOURS)");
         }
         return sql;

@@ -1,7 +1,7 @@
 
 import dxDataGrid, { Column, ExportingEvent, ToolbarItem } from 'devextreme/ui/data_grid';
 import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
-import * as lodash from 'lodash';
+import lodash from "lodash";
 import { TipGridColumn } from "./grid.types";
 import { GridComponent } from "./grid.component";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
@@ -10,13 +10,15 @@ import { Workbook } from 'exceljs';
 import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 export class GridHelper extends TipDxListHelper{
 
     constructor(angularDataService: AngularDataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
         super(angularDataService, gridContainer, genericConfigName, gridInstance)
-       
+
     }
     static scrollToSelectedListRowAndPage (dataGrid: dxDataGrid, rowIndex: number, rowKey?: any) {
         if ( rowIndex >= 0 ) {
@@ -54,7 +56,7 @@ export class GridHelper extends TipDxListHelper{
         let isSortChanged = !lodash.isEqual(previousSortOption, newSortOption);
         return isFilterChanged || isSortChanged;
     }
-    
+
     static getAdditionalGridColumns(lang: Map<string, string>, dataGrid: dxDataGrid, gridDataList: any[], gridColumns: TipGridColumn[], fieldsToIgnore: string[]) {
         if (!fieldsToIgnore) {
             fieldsToIgnore = [];
@@ -64,7 +66,7 @@ export class GridHelper extends TipDxListHelper{
         if (gridDataList && gridDataList[0] && gridDataList[0].additionalFields) {
             addon = gridDataList[0].additionalFields;
         }
-        if (!addon) {
+        if (listNullOrEmpty(addon)) {
             return gridColumns;
         }
 
@@ -80,7 +82,7 @@ export class GridHelper extends TipDxListHelper{
             let type: Column["dataType"] = "string";
             if (addon[i].name.includes("DATE_TIME_VALUE") && addon[i].displayName !== "DATE_CODE") {
                 type = "datetime";
-            } else if (addon[i].name.includes("DATE_VALUE") && addon[i].displayName !== "DATE_CODE") { 
+            } else if (addon[i].name.includes("DATE_VALUE") && addon[i].displayName !== "DATE_CODE") {
                 type = "date";
             } else if (addon[i].name.includes("NUMBER")) {
                 type = "number";
@@ -93,7 +95,7 @@ export class GridHelper extends TipDxListHelper{
                 "caption":   display
             };
             gridColumns.push(column);
-            ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});             
+            ColumnMappingUtil.setMapping(field, {name: addon[i].displayName, type: type});
         }
 
         dataGrid.option("columns", gridColumns as Column[]);
@@ -194,7 +196,7 @@ export class GridHelper extends TipDxListHelper{
                     openQueryPopup();
                 },
             },
-           
+
         };
     }
 
@@ -287,7 +289,7 @@ export class GridHelper extends TipDxListHelper{
 		optionValue.map((sortOption) => {
 			if (sortOption.selector.startsWith('additionalFields')) {
 				const newSelector = ColumnMappingUtil.getMapping(sortOption.selector);
-				if (newSelector && newSelector.name && typeof newSelector.name === 'string') { 
+				if (newSelector && newSelector.name && typeof newSelector.name === 'string') {
 					sortOption.selector = newSelector.name;
 				}
 			}
@@ -303,7 +305,7 @@ export class GridHelper extends TipDxListHelper{
 				if (newSelector?.name && typeof newSelector.name === 'string') {
 					filterArray[0] = newSelector.name;
 					if (newSelector.type === 'datetime') {
-						const unixTimestamp = filterArray[2]; 
+						const unixTimestamp = filterArray[2];
 						const dateTime = new Date(unixTimestamp).toISOString().slice(0, 19).replace("T", " ");
 						filterArray[2] = dateTime;
 					}
@@ -349,7 +351,7 @@ export class GridHelper extends TipDxListHelper{
         }
         return filter;
     }
-    
+
     static addMissingAndOperator(filter: any[]): any[] {
         // Base case: single condition like ["field", "=", value]
         if (filter.length === 3 && typeof filter[0] === "string" && typeof filter[1] === "string") {
@@ -393,8 +395,8 @@ export class GridHelper extends TipDxListHelper{
     }
 
     static handleMutualExclusiveSelection<T>(
-        e: any, 
-        typeChecker: (item: T) => boolean, 
+        e: any,
+        typeChecker: (item: T) => boolean,
         islastSelectedTypeA: boolean
     ): boolean {
         if (e.selectedRowsData.length > 1) {
@@ -460,7 +462,7 @@ export class GridHelper extends TipDxListHelper{
         this.getNestedEditableColumns(columns, result);
         return result;
     }
-  
+
     private static getNestedEditableColumns(columns: any[], result: string[]): void {
         for (let col of columns) {
             if (col.columns) {
@@ -481,5 +483,23 @@ export class GridHelper extends TipDxListHelper{
             return selectedRows || [];
         }
         return [];
+    }
+
+    static processDateObjectsInFilter(filterArray: any[]): any[] {
+        if (!Array.isArray(filterArray)) {
+            return filterArray;
+        }
+
+        for (let i = 0; i < filterArray.length; i++) {
+            if (Array.isArray(filterArray[i])) {
+                // Recursively process nested filter arrays
+                filterArray[i] = this.processDateObjectsInFilter(filterArray[i]);
+            } else if (filterArray[i] instanceof Date) {
+                // Convert Date object to date-only string without timezone using existing utility
+                filterArray[i] = dateToFrmtDateDetailedWithoutAmPm(filterArray[i]);
+            }
+        }
+
+        return filterArray;
     }
 }

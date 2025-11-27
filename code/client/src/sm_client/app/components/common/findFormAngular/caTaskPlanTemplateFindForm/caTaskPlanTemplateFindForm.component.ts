@@ -174,8 +174,8 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     }
 
     caTaskPlanTemplateGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     caTaskPlanTemplateGridClickCancel() {
@@ -194,7 +194,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, null);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
     }

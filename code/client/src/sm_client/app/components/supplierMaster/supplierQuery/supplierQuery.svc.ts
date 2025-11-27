@@ -66,13 +66,13 @@ export class SupplierQueryService {
                 "alignment": 'center',
                 "dataField": 'qualityRating',
                 "dataType":  'string',
-                "caption":   lang['QUALITY_RATING']
+                "caption":   lang['RI_QUALITY_RATING']
             },
             {
                 "alignment": 'center',
                 "dataField": 'deliveryRating',
                 "dataType":  'string',
-                "caption":   lang['DELIVERY_RATING']
+                "caption":   lang['RI_DELIVERY_RATING']
             },
             {
                 "alignment": 'center',

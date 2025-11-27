@@ -527,8 +527,9 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     downloadReport() {
         hideModal('#processReport');
-        this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "PUT", name: 'apq/apqProcessReport', fields: this.prepParamsForReport()});
+        const reportParams = this.prepParamsForReport();
+        const listContainer = (reportParams.reportOption != "listOfAllApq") ? "apqsnList" : null;
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'apq/apqProcessReport', fields: reportParams, listContainer: listContainer});
     }
 
     prepParamsForReport() {
@@ -919,6 +920,13 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     updateTaskPlanData() {
+        // Don't update task plan data if no valid APQ record is selected or if it's from a different business unit
+        if (!this.domain.headerInfo.apqsn || 
+            !this.domain.getApqRecord() || 
+            this.domain.getApqRecord().businessUnit !== this.userData.businessUnit) {
+            return;
+        }
+        
         let params: ApqTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "apqsn": this.domain.headerInfo.apqsn
@@ -964,6 +972,13 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     getApqTaskPlanGridAndValidate(approvalOrLoginId?:string){
+        // Don't get task plan data if no valid APQ record is selected or if it's from a different business unit
+        if (!this.domain.apqData.apqRecord || 
+            !this.domain.apqData.apqRecord.apqsn || 
+            this.domain.apqData.apqRecord.businessUnit !== this.userData.businessUnit) {
+            return;
+        }
+        
         let params = {
             "businessUnit": this.userData.businessUnit,
             "apqsn":        this.domain.apqData.apqRecord.apqsn

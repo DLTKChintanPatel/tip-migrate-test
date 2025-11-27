@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"
@@ -301,7 +301,7 @@ export class ApqListService {
                 "dataField":    'scheduleStatus',
                 "dataType":     'string',
                 "caption":      lang.SCHEDULE_STATUS,
-                "cellTemplate": function ( container, options ) {
+                "cellTemplate":  ( container, options ) => {
                     let cellElement = $(container);
                     cellElement[0].innerText = options.data.scheduleStatus;
                     if (options.data.scheduleStatus == 'Yellow') {
@@ -467,15 +467,13 @@ export class ApqListService {
                 "alignment":    "center",
                 "dataField":    'taskPlanScheduleStatus',
                 "caption":      lang.TASK + " - " + lang.SCHEDULE_STATUS,
-                "cellTemplate": function ( container, options ) {
-                    if (container && container[0]) {
-                        container[0].innerText = options.data.taskPlanScheduleStatus;
-                    }
+                "cellTemplate": ( container, options ) => {
+                    $(container)[0].innerText = options.data.taskPlanScheduleStatus;
                     if (options.data.taskPlanScheduleStatus == 'Pending') {
-                        container.addClass('tip-yellow-background');
+                        $(container).addClass('tip-yellow-background');
                     } else if (isNullOrEmpty(options.data.dateCompleted)
                         && options.data.taskPlanScheduleStatus == 'Late') {
-                        container.addClass('tip-red-background');
+                        $(container).addClass('tip-red-background');
                     }
                 }
             }

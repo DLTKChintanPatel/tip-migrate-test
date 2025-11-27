@@ -1,6 +1,6 @@
 import { Router, RouterModule } from '@angular/router';
 'use strict';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcManageIndentureService } from './tcManageIndenture.service';
@@ -39,6 +39,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 
 export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     segmentName?: string;
@@ -90,7 +91,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
 
-    constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain,
+        tipSharedService: TipSharedService, public sfeDomain: ShopFloorExecutionDomain, protected router: Router) {
         super('tcManageIndenture', domain, tipSharedService, router);
         this.tcManageIndentureTabUrlMap =  new Map();
         this.updateTcManageIndentureTabUrls();
@@ -124,7 +126,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.generateMap(this.tcIndenturedNodeList);
         this.getSnSetup();
 
-        this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
+        this.subscribeToEventQueueService(this.sfeDomain, 'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTc) {
                 this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']);
             }
@@ -158,6 +160,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 this.snSetup = data.snSetup;
             }
         });
+    }
+
+    hasNonconformanceRows(): boolean {
+        return this.tcIndenturedGridList && this.tcIndenturedGridList.some(row => !isNullOrEmpty(row.ncnumber));
     }
 
     getIndenturedList(): void {
@@ -245,7 +251,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     getTreeListGridConfig(): TipTreeListConfig<TcIndentureGridDTO> {
         let gridConfig: TipTreeListConfig<TcIndentureGridDTO> = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments);
+        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments, this.hasNonconformanceRows());
         gridConfig.height = 550;
         gridConfig.columnChooser = {
             "enabled":        true,
@@ -460,13 +466,13 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                     });
                 }
             });
-            let columns: TipTreeListColumn[] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true);
+            let columns: TipTreeListColumn[] = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], true, this.hasNonconformanceRows());
             this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...newTcIndenturedGridList);
             gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
             columns = columns.filter(column => column);
             treeList.option('columns', columns as Column[]);
         } else {
-            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false) as Column[]);
+            treeList.option('columns', this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], false, this.hasNonconformanceRows()) as Column[]);
         }
         treeList.refresh();
         treeList.endUpdate();
@@ -636,7 +642,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             "lowerLevelCustomElementIds":         this.domain.lowerLevelCustomElementIds,
             "upperLevelCustomElementIds":         this.domain.upperLevelCustomElementIds,
             "includeWoTravelerReport":            this.doesUserHaveSfeLicense(),
-            "printRelatedAttachments":            this.printRelatedAttachments,   
+            "printRelatedAttachments":            this.printRelatedAttachments,
             "printRelatedAttachmentsAndLinkedDm": this.printRelatedAttachmentsAndLinkedDm
         };
         this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'tc/traceableConfigurationPrintFunction', fields: params}, null, true);

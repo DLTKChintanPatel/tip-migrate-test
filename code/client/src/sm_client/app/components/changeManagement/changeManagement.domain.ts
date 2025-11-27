@@ -50,6 +50,7 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
     allSelectedCmListRows: CmListResultDTO[];
     currentCmRecordIndex: number;
     query: CmProcessQueryParams;
+    qfQuery: CmProcessQueryParams;
     isCmCreating: boolean;
     isCmUpdating: boolean;
     headerInfo: CmListResultDTO;

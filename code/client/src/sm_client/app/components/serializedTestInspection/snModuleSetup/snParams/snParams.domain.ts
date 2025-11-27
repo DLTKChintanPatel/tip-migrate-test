@@ -239,7 +239,8 @@ export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, 
             "enableLowerTraceConfEmail":    "F",
             "notifyTemplate":               null,
             "businessUnit":                 this.userData.businessUnit,
-            "includeWoTravelerInGenealogy": "F"
+            "includeWoTravelerInGenealogy": "F",
+            "evalWoCompFailAsExcept":       "F"
         };
     }
 }

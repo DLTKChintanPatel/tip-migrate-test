@@ -121,12 +121,19 @@
                         </tip-ui-sortable>
                     </div>
                     <div>
+                        
                         <tip-ui-sortable
                             connectWith="#SNParamsTcDetailParentId .tipitem" 
                             className="row tipitem margin-betn-divs"
                             [(list)]="lowerLevelView"
                             [options]="sortableOptionsLowerLevelView"
                             *ngIf="isFromUIConfig">
+                            <div>
+                                <h4 class="panel-title">
+                                    <a>{{vari[0].LOWER_LEVEL_DATA_SEGMENTS}}</a>
+                                </h4>
+                                <hr style="margin-top: 0;">
+                            </div>
                             <div *ngFor="let element of lowerLevelView"
                                 class="tip-ui-sortable-item {{element.width}}"
                                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null,
@@ -311,8 +318,8 @@
             </div>
             <div style="display: flex; justify-content: center;" *ngIf="massDataEntry">
                 <div>
-                    <button id='tcDetailButton41' class="btn" title="{{vari[0].EXPAND}}" (click)="shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
-                    <button id='tcDetailButton42' class="btn" title="{{vari[0].SHOW_ALL}}" (click)="expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
+                    <button id='tcDetailButton41' class="btn" title="{{vari[0].SHRINK}}" (click)="shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                    <button id='tcDetailButton42' class="btn" title="{{vari[0].EXPAND}}" (click)="expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
                 </div>
             </div>
         </div>

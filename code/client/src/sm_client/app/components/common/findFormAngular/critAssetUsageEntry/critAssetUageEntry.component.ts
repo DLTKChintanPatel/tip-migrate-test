@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { of } from 'rxjs';
+import $log from 'hlog';
+import { of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
@@ -17,7 +19,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../enums-angular';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { CritAssetUsageEntryService } from './critAssetUsageEntry.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -93,7 +95,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService,
-        tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService, router: Router) { 
+        tipSharedService: TipSharedService, critAssetUsageEntryService: CritAssetUsageEntryService, router: Router) {
         super('assetUsageEntry', angularDataService, navigationService, null, tipSharedService, router);
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
@@ -157,10 +159,15 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.setAssetRecordedAndListingData();
     }
 
-    getAllRequiredAssets() { 
+    getAllRequiredAssets() {
         let params: RiCriteriaMultiReqToolListRequestDTO = {
-            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ ['critSn']: crit.critSn, ['critCode']: crit.critCode, ['critRev']: crit.critRev })),
-            "businessUnit": this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
+            "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({
+                ['critSn']: crit.critSn,
+                ['critCode']: crit.critCode,
+                ['critRev']: crit.critRev,
+                ['critType']: crit.critType
+            })),
+            "businessUnit":             this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
         };
         return this.critAssetUsageEntryService.getRiMultiCriteriaReqToolList(params).pipe(map(data => {
             if (data.message) {
@@ -265,7 +272,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.validateAndSaveToolNumberEntry().then(() => {
                 this.reqToolSatisfied();
             });
-            
+
         }
     }
 
@@ -499,7 +506,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (e.component.getSelectedRowKeys().length == 0 || this.inspectionCriteriaGridFirstLoad) {
                 e.component.selectRows(this.selectedCriteriaList, false);
@@ -526,7 +533,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             if (e.component.getSelectedRowKeys().length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -534,7 +541,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             }
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
+            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.selectedAssetRecordedIndex = -1;
                 this.selectedIndexInAssetRecorded(e.data);

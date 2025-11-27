@@ -1,21 +1,23 @@
+// LINT_TAG 7107D80B3466CB12321C31DAD2625209F31220ADCB7B78ED3EC0479A67B4A4E6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { DepartmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { MdRoutingComponent } from '../mdRouting.component';
 import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingOpStepService } from './mdRoutingOpStep.service';
@@ -141,34 +143,37 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             self.domain.isRouteReadOnly = (self.domain.routingData.routeCode &&
                 self.domain.routingData.routeCode.planNumber &&
                 self.domain.routingData.routeCode.planNumber > 0) || false;
-                if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
+            if (this.domain.accessType == "V" || (self.domain.routingData && self.domain.routingData.routeCode && self.domain.routingData.routeCode.businessUnit != self.userData.businessUnit)) {
                 self.domain.screenIsViewOnly = true;
-                } else {
+            } else {
                 self.domain.screenIsViewOnly = false;
-                }
-                self.opStepListGridData = self.domain.routingData.operationSteps;
-                self.fillOpCodeDesc();
-                let dataGrid = this.opStepGridListComponent.getGridInstance();
-                self.updateColumnEditOption(self, dataGrid);
-                if (self.opStepListGridData.length > 0) {
-                    self.selectedStepIndex = 0;
-                    self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                    self.opRecordedEdited = false;
-                    dataGrid.selectRows(self.selectedStep, false );
-                }
+            }
+            self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.fillOpCodeDesc();
+            let dataGrid = this.opStepGridListComponent.getGridInstance();
+            self.updateColumnEditOption(self, dataGrid);
+            if (self.opStepListGridData.length > 0) {
+                self.selectedStepIndex = 0;
+                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.opRecordedEdited = false;
-                self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
+                dataGrid.selectRows(self.selectedStep, false);
+            }
+            self.opRecordedEdited = false;
+            self.lockStatusCheck(self.domain.routingData.routeCode.grouteCodePk, self.notificationService, self.domain);
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.domain.screenIsViewOnly = true;
+            this.domain.isRouteReadOnly = true;
+            let dataGrid = this.opStepGridListComponent.getGridInstance();
+            this.updateColumnEditOption(this, dataGrid);
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
-            //this.router.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState()]);
+            //this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
     }
@@ -389,7 +394,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.applyStepRelation();
-            } 
+            }
         });
     }
 
@@ -422,20 +427,11 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             let routingPrevSn = this.domain.routingData.routeCode.grouteCodePk;
             this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('routingList: ', data);
+                    $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal("#generalRoutingOpWarningModal");
                     } else {
-                        if (this.domain.newRecord == true) {
-                            this.domain.routingList.push(data.routeCode);
-                            this.domain.selectedRouting = data.routeCode;
-                            this.domain.selectedRoutingIndex = (this.domain.routingList.length - 1);
-                        } else {
-                            this.domain.routingList[this.domain.selectedRoutingIndex] = data.routeCode;
-                            this.domain.selectedRouting = data.routeCode;
-                        }
-
                         this.domain.routingData = data;
                         this.opStepListGridData = data.operationSteps;
                         this.domain.newRecord = false;
@@ -468,7 +464,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
                     this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
                 }
-            } 
+            }
         });
     }
 
@@ -490,7 +486,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
+            $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
@@ -506,7 +502,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
+            $log.info( 'onSelectionChanged', e );
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
@@ -515,7 +511,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
+            $log.info( 'onRowClick', e );
         };
 
         gridConfig.onInitNewRow = ( e ) => {
@@ -549,7 +545,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
+            $log.info( 'onEditingStart', e );
 
             //var keys = e.component.getSelectedRowKeys();
 
@@ -589,17 +585,17 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     col.lookup = {
                         "dataSource": [
                             { "key": 'Y', "value": 'Y' },
-                            { "key": 'N', "value": 'N' }
-    ],
+                            { "key": 'N', "value": 'N' },
+                        ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
                 }
                 if ( col.dataField === 'deptCode' ) {
-                    
+
                 }
                 if ( col.dataField === 'workCenter' ) {
-                   
+
                 }
             });
         };
@@ -642,7 +638,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
+            $log.info( 'onEditorPreparing', e );
 
             if ( e.parentType == 'dataRow' ) {
                 let canEditStep = self.canEditOpStep(e.row.data);
@@ -836,7 +832,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         };
         gridConfig.stateStoring = this.opStepGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.opStepGridHelper.getToolBarConfig(gridConfig.columns);
-    
+
         return gridConfig;
     }
 
@@ -855,7 +851,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
         this.angularDataService.getRoutingOpCodes(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('routingList: ', data);
+                $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal("#generalRoutingOpWarningModal");
@@ -1105,13 +1101,19 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "dataField":    'origBusinessUnit',
                 "allowEditing": false,
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"]
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'auditTrailRevision',
+                "allowEditing": false,
+                "caption":      lang["AUDIT_TRAIL_REVISION"]
             }
         ];
         return columns;
     }
 
     openMassUpdate() {
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.auditTrailRevision, true);
     }
 
     openOperationFindForm(index) {
@@ -1141,7 +1143,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             }
             let self = this;
             this.operationFindFormComponent.loadComponent().then(element => element.showFindForm(false));
-          
+
         }
     }
 
@@ -1237,7 +1239,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             this.selectedStep = this.gridKey;
             datagrid.selectRows(this.selectedStep, false);
             this.departmentFindFormComponent.loadComponent().then(element => element.showFindForm());
-           
+
         }
     }
 
@@ -1252,12 +1254,12 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
+                $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ((this.opRecordedEdited || this.domain.applyOrCancelShow) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -1274,7 +1276,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 break;
             }
             case "tip:logout":
-                // TODO: Fix hlog usage - $log.info("unloadHandler");
+                $log.info("unloadHandler");
                 doLogout = false;
                 if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
                     if (this.domain.lockedSn > 0) {

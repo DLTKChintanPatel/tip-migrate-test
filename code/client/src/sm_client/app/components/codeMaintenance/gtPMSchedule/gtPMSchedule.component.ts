@@ -311,7 +311,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 
     assetCategoryFindFormGridClickOK(rows: AssetCategoryFindFormEvent) {
         if (rows && rows.length > 0) {
-            this.record.category = rows[0].caCategory;
+            this.record.category = rows[0].category;
         }
     }
 

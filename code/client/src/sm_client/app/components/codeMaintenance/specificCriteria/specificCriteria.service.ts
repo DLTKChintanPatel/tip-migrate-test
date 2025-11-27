@@ -83,7 +83,7 @@ export class SpecificCriteriaService {
         .pipe(map(response => response.body));
     }
 
-    getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean) {
+    getListGridColumns(lang:  Map<string, string>, errorVisible?: boolean, showEditableCritCode?: boolean) {
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'specificCriteriaGrid1',
@@ -191,7 +191,8 @@ export class SpecificCriteriaService {
                 "alignment": 'center',
                 "dataField": 'critCode',
                 "caption":   lang['CRITERIA_CODE'],
-                "visible":   false,
+                "visible":   showEditableCritCode || false,
+                "allowEditing": showEditableCritCode || false,
             },
             {
 				"id":	'specificCriteriaGrid18',

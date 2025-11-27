@@ -81,11 +81,17 @@ public class StgSerialNumDAO extends BaseDAO{
     }
 
     public List<StgSerialNum> getSerialNumList(String receiverNum ,String businessUnit) {
+        return getSerialNumList(receiverNum , businessUnit, Boolean.TRUE);
+    }
+
+    public List<StgSerialNum> getSerialNumList(String receiverNum ,String businessUnit, Boolean includeRStatus) {
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "receiverNum", receiverNum));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        if(Boolean.TRUE.equals(includeRStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        }
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
         return queryList(StgSerialNum.class, conditions, session);

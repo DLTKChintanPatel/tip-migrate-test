@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
@@ -9,32 +9,34 @@ import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { Router } from '@angular/router';import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
-import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
+import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import {  RskIdentificationService1 } from "./rskIdentification.svc";
+import $log from 'hlog';
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
@@ -94,6 +96,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     originalPONumber: string;
     originalPOLineNumber: number;
     originalReleaseNumber: number;
+    oldPartNumber: string;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -152,10 +155,21 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             element.handleAdminUIPaneOpenClose('RSKIdentificationParentId', false);
         }
     }
+    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskIdentificationService: RskIdentificationService1,
         public notificationService: NotificationService, router: Router, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
         super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService, router);
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("rsksn"))  {
+            let rsksn = url.searchParams.get("rsksn");
+            if (rsksn) {
+                this.rsksn = Number.parseInt(rsksn);
+            }
+        } else {
+            this.rsksn = this.uiRouter.globals.params.rsksn;
+        }
+
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }
@@ -173,6 +187,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
+            this.oldPartNumber = "";
             this.domain.setRskType(this.rskTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
@@ -189,7 +204,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.saveData(false);
         });
 
-        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {          
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.initializeRskIdentificationFields();
         });
 
@@ -242,6 +257,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.enableDisableField();
             if (this.isFromUIConfig) {
                 this.rskRecord = {};
+                this.oldPartNumber = "";
                 this.uiConfigSetup();
             } else {
                 this.loadCustomElementsData(this.rskRecord);
@@ -332,7 +348,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     assignTypeCodeChangeEvent(): void {
         uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType.bind(this));
-    } 
+    }
 
     updateRskType(): void {
         if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
@@ -484,7 +500,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
             this.disableSortableOptions();
         }
-    } 
+    }
 
     /* Set all fields of the scrren in view only mode */
     setScreenViewOnly(): void {
@@ -501,16 +517,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else if ( data.rskRecord ) {
-                    this.domain.setRskRecord(data.rskRecord);
                     this.domain.setRskType(data.rskType);
-                    this.domain.getRskRecordAdditionalInfo();
-                    this.setRskDataInScreen(data);
+                    this.setRskAndRelatedData(data);
                     this.getPotentialAreasOfImpactList();
                     this.getRskRecordForIdentification();
                     this.initializeUILayout();
                 }
             });
-        } 
+        }
         else {
             this.getRskRecordForIdentification();
             this.getPotentialAreasOfImpactList();
@@ -523,6 +537,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     getRskRecordForIdentification(): void {
         this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord() ? this.domain.getRskRecord() : {});
+        this.oldPartNumber = this.rskRecord.rskPn;
     }
 
     setDefaultValues(): void {
@@ -573,7 +588,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         this.formatDatesToString(rskRecordParams.rskRecord);
 
         this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info('Received: ', data);
+            $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -586,8 +601,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
+                this.oldPartNumber = this.rskRecord.rskPn;
                 if (this.dmWhereUsedDataChanged) {
-                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn,
                         this.rskRecord.rsksn, this.rskRecord.rskPn);
                 }
                 this.saveCustomElementsData(this.domain.getRskRecord())
@@ -714,7 +730,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.rskPn = selectedRows[0].partNumber;
             this.rskRecord.rskSupplier = selectedRows[0].supplier;
             this.rskRecord.siteCode = selectedRows[0].siteCode;
-            this.updateSiteCode(false);      
+            this.updateSiteCode(false);
             this.setSupplierAndSiteCodeReadOnly();
             this.loadPartNumberDetails(this.rskRecord.rskPn);
             this.partNumberChanged();
@@ -765,7 +781,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
-            this.partInfoFromItemMaster(selectedRow[0]);
+            this.loadPartNumberDetails(selectedRow[0].partNumber);
         }
         this.partNumberChanged();
         this.focusId = "rskPn";
@@ -789,7 +805,22 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.rskDrawNum = rec.drawingNumber;
             this.rskRecord.planner = rec.partPlanner;
             this.rskRecord.rskBuyer = rec.partBuyer;
+
         }
+    }
+
+    flowItemMasterCustomDataToRskRec(flowableCustomElementsData) {
+        let customElementIdArray = [];
+        if (this.lookUpUIElementById) {
+            for (let key of this.lookUpUIElementById.keys()) {
+                if (this.lookUpUIElementById.get(key) && this.lookUpUIElementById.get(key).isCustomElement) {
+                    customElementIdArray.push(this.lookUpUIElementById.get(key).elementId);
+                }
+            }
+        }
+
+        flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
+        this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
     openProductGroupFindForm(): void {
@@ -823,7 +854,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.doFocus();
         }
     }
-    
+
     openContractFindForm(): void {
         this.contractFindForm.loadComponent()
             .then(element => {
@@ -947,15 +978,21 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     loadPartNumberDetails(partNumber: string) {
-        if (partNumber) {
+        if (partNumber && partNumber != this.oldPartNumber) {
+            this.oldPartNumber = partNumber;
             let params: ItemMasterRequestDTO = {
                 "partNumber":   partNumber,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "fetchFlowableCustomElements": true
             };
             return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
-                if (data.body.itemMaster) {
+                if (data.body?.itemMaster) {
                     this.partInfoFromItemMaster(data.body.itemMaster);
+                    if (data.body.flowableCustomElements && data.body.flowableCustomElements.length > 0) {
+                        this.flowItemMasterCustomDataToRskRec(data.body.flowableCustomElements);
+                    }
                 }
+
             });
         }
         return Promise.resolve();
@@ -986,6 +1023,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 .then(() => this.dataModified());
         } else {
             this.partInfoFromItemMaster({});
+            this.oldPartNumber = isNullOrEmptyZeroAsNotNull(this.rskRecord?.rskPn) ?  "" : this.rskRecord.rskPn;
         }
     }
 
@@ -1747,8 +1785,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (this.isFromUIConfig && this.rskTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
-                ...this.standardView
-    ]
+                ...this.standardView,
+            ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
@@ -1787,10 +1825,6 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (this.isPoValuesUpdated()) {
             if (this.validatePoValues()) {
                 this.loadPOAndAssociatedDetails(["V", "N", "L"].includes(this.domain.getRskType()?.poNumberValidate));
-            } else {
-                this.rskRecord.rskSupplier = "";
-                this.rskRecord.siteCode = "";
-                this.updateSupplierAndSiteCodeStatus();
             }
         }
     }
@@ -1803,11 +1837,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode") || this.isIdentificationViewOnly();
         }
     }
-    
+
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
         let params: PartNumberRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber": (this.rskRecord.rskPo).toUpperCase(),
+            "poNumber": isNullOrEmptyString(this.rskRecord.rskPo) ? this.rskRecord.rskPo : (this.rskRecord.rskPo).toUpperCase(),
             "poLine": this.rskRecord.rskLn,
             "releaseNum": this.rskRecord.releaseNum
         };
@@ -1816,7 +1850,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             .subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    if (shouldDisplayValidation) {  
+                    if (shouldDisplayValidation) {
                         if (message.indexOf("exception") >= 0) {
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();

@@ -137,15 +137,21 @@ public class StgBomDAO extends BaseDAO {
         bomUpper.validateAllStringColumns(validationDto);
     }
 
+    public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId) {
+        return getBomLowers(businessUnit, bomUpperId, Boolean.TRUE);
+    }
+
     @Transactional(isolation = Isolation.READ_UNCOMMITTED)
-    public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId){
+    public List<StgBomLower> getBomLowers(String businessUnit, long bomUpperId, Boolean includeRStatus){
 
         Session session = sessionFactory.getCurrentSession();
         List<QueryCondition> conditions = new ArrayList<>();
 
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "bomUpperId", bomUpperId));
-        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        if(Boolean.TRUE.equals(includeRStatus)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+        }
         String transType[] = {"A", "U", "D"};
         conditions.add(new QueryCondition(ConditionType.IN, "transType",  Arrays.asList(transType)));
 
@@ -526,5 +532,18 @@ public class StgBomDAO extends BaseDAO {
             snBomLowerExt.setTraceByInventoryItemNumber("F");
         }
         return snBomLowerExt;
+    }
+
+    public List<StgBomUpper> getBomUppers(String businessUnit, String workOrder){
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList<>();
+
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        String transType[] = {"A", "U", "D"};
+        conditions.add(new QueryCondition(ConditionType.IN, "transType", Arrays.asList(transType)));
+
+        List<StgBomUpper> response = queryList(StgBomUpper.class, conditions, session);
+        return response;
     }
 }

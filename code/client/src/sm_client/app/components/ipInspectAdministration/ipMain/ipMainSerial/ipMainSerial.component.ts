@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import * as lodash from 'lodash';
+import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { Router } from '@angular/router';import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -9,7 +9,8 @@ import { IpMainDomain, SerialListType } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainSerialService } from "./ipMainSerial.service";
-import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import $log from 'hlog';
+import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
@@ -57,6 +58,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     traceBySerialGridSelectedData: SerialDTO;
     invalidSerialRange: boolean;
     disOkRemoveSerialBtn: boolean;
+    skipNextSelectionChanged: boolean;
 
     @ViewChild(GridComponent) serialGridComponent: GridComponent;
     @ViewChild(GridComponent) traceBySerialGridComponent: GridComponent;
@@ -82,20 +84,20 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     }
 
     onConstructor(): void {
-       
+
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_MAIN_SERIAL_GRID_CONTAINER;
         this.ipSerialGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_MAIN_SERIAL_GRID_GENERIC_NAME;
-    
+
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.activate();
-     
+
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_CANCEL', () => {
             this.cancelChanges();
         });
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_SAVE', () => {
             this.saveSerials();
         });
-       
+
     }
 
     activate(): void {
@@ -119,7 +121,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            $log.info('onContentReady', e);
             superOnContentReady(e);
             var dataGrid = this.serialGridComponent.getGridInstance();
             var keys = dataGrid.getSelectedRowKeys();
@@ -133,10 +135,10 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
+            $log.info('onRowClick', e);
             if (e.key) {
                 //self.domain.ipSelectRow = e.key;
             }
@@ -227,7 +229,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             "mode": 'cell'
         };
         gridConfig.height = 350;
-      
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -244,14 +246,46 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = (e) => {
+            // Skip if we're handling selection manually (from keyboard or click)
+            if (this.skipNextSelectionChanged) {
+                this.skipNextSelectionChanged = false;
+                return;
+            }
             if (e.selectedRowsData.length > 0) {
                 e.component.saveEditData();
-                this.selectedRowIndex =  e.component.getRowIndexByKey(e.selectedRowsData[0]);
+                this.selectedRowIndex =  e.component.getRowIndexByKey(e.selectedRowKeys[0]);
                 this.traceBySerialGridSelectedData = e.selectedRowsData[0].serialNum;
             }
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
+            $log.info('onRowClick', e);
+            if (e.rowIndex >= 0 && e.data) {
+                // Set flag to skip onSelectionChanged event
+                this.skipNextSelectionChanged = true;
+                e.component.selectRowsByIndexes([e.rowIndex]);
+                // Directly update selection state to ensure consistency
+                this.selectedRowIndex = e.rowIndex;
+                this.traceBySerialGridSelectedData = e.data.serialNum as SerialDTO;
+            }
+        };
+        gridConfig.onKeyDown = (e) => {
+            if (e.event.key === 'ArrowDown' || e.event.key === 'ArrowUp') {
+                setTimeout(() => {
+                    const focusedRowIndex = e.component.option('focusedRowIndex');
+                    if (focusedRowIndex !== undefined && focusedRowIndex >= 0) {
+                        // Set flag to skip onSelectionChanged event
+                        this.skipNextSelectionChanged = true;
+                        e.component.selectRowsByIndexes([focusedRowIndex]);
+                        // Directly update selection state using the actual grid data
+                        this.selectedRowIndex = focusedRowIndex;
+                        // Get data directly from the grid's data source
+                        const rowData = this.traceBySerialGridData[focusedRowIndex];
+                        if (rowData) {
+                            this.traceBySerialGridSelectedData = rowData.serialNum as SerialDTO;
+                        }
+                    }
+                }, 0);
+            }
         };
         return gridConfig;
     }
@@ -319,7 +353,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             this.numberOfSn = this.traceBySerialGridData.length;
             this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.traceBySerialGridComponent.getGridInstance().refresh();
-        
+
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_THE_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -440,15 +474,15 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     }
 
     isReadOnly(): boolean {
-        return this.domain.inspectDetails.ipRec.rStatus == 'I'; 
+        return this.domain.inspectDetails.ipRec.rStatus == 'I';
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
+        $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -463,6 +497,5 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         return true;
     }
 
-}
 
 export { IpMainSerialComponent as IpMainSerial };

@@ -1,3 +1,4 @@
+import $log from 'hlog';
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
@@ -13,11 +14,11 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import * as lodash from 'lodash';
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import lodash from "lodash";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataGetRequestDTO.model";
@@ -49,7 +50,7 @@ export type AttachmentUploadDTO = {
     "documentStoredAs"?: DocumentStoredAsType,
     "businessUnit"?: string,
     "document"?: string,
-    "docAuthor"?: string, 
+    "docAuthor"?: string,
     "owner"?: string,
     "autoFillTitle"?: boolean,
     "autoSaveDoc"?: boolean,
@@ -86,14 +87,14 @@ export class DmProcessCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, public dmProcessService: DmProcessService, public notificationService: NotificationService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;      
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.returnLanguage();
 	    if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
-        }    
+        }
         this.notificationService = notificationService;
-    } 
+    }
 
     showWarningMessage(msg: string): Promise<string> {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), MESSAGE_DIALOG_BOX.OK);
@@ -636,12 +637,12 @@ export class DmProcessCommonController extends BaseComponentController {
         }
     }
 
-    listGridSelect(rowData: DmDocument, nav: boolean = false, override: boolean = false, ignoreRowDataUse = false): void {
+    listGridSelect(rowData: DmDocument, nav: boolean = false, override: boolean = false, ignoreRowDataUse = false): Promise<void> {
         if(this.domain.isFetchingDmRecord) {
             return;
         }
-        // TODO: Fix hlog usage - $log.info('listGridSelect', rowData);
-        if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmDocumentPk != this.domain.dmData.dmRecord.dmDocumentPk || override)) {
+        $log.info('listGridSelect', rowData);
+        if (rowData && (isObjectNullOrEmpty(this.domain.dmData.dmRecord) || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
             let self = this;
             if (!ignoreRowDataUse) {
@@ -660,8 +661,8 @@ export class DmProcessCommonController extends BaseComponentController {
                 "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
             };
             this.domain.isFetchingDmRecord = true;
-            this.dmProcessService.getDmRecord(request)
-                .subscribe(data => {
+            return firstValueFrom(this.dmProcessService.getDmRecord(request))
+                .then(data => {
                     this.domain.isFetchingDmRecord = false;
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
@@ -691,11 +692,12 @@ export class DmProcessCommonController extends BaseComponentController {
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
             this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument']);
         }
+        return Promise.resolve();
     }
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
@@ -747,7 +749,8 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     hasTypeEditAccess(): boolean {
-        return this.domain.dmData.dmType && this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode);
+        const isNewDocument = !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmRecordPk;
+        return this.domain.dmData.dmType && (this.userData.allowDenyMap.DMTypesEdit.includes(this.domain.dmData.dmType.dmTypeCode) || isNewDocument);
     }
 
     loginIdFindFormClickOK(rows: LoginIdFindFormEvent): void {
@@ -801,7 +804,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "loginId":      this.userData.loginId,
                 "dmsn":         this.domain.dmData.dmRecord.dmsn
             };
-            // TODO: Fix hlog usage - $log.info('params: ' + params);
+            $log.info('params: ' + params);
             this.dmProcessService.unlockDocument(params, cleanup).subscribe(() => {});
             this.updateLockStatus(0, false);
         }
@@ -876,7 +879,7 @@ export class DmProcessCommonController extends BaseComponentController {
                         str = this.vari[0].ENTER_VALID_VARIABLE;
                         errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
                     }
-                    
+
                     this.focusId = errors[i].fieldName;
                     // if (this.focusId == "") {
                     //     this.focusId = errors[i].fieldName;
@@ -1038,7 +1041,7 @@ export class DmProcessCommonController extends BaseComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             if (this.domain.loginIdGridData.length > 0) {
-                // TODO: Fix hlog usage - $log.info('onContentReady', e);
+                $log.info('onContentReady', e);
                 superOnContentReady(e);
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
@@ -1053,13 +1056,13 @@ export class DmProcessCommonController extends BaseComponentController {
             "pageSize": 10
         };
         gridConfig.onRowClick = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick getLoginIdGridConfig', e);
+            $log.info('onRowClick getLoginIdGridConfig', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
+            $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
             "enabled": false
@@ -1080,7 +1083,7 @@ export class DmProcessCommonController extends BaseComponentController {
             if (this.domain.viewOnlyMethod) {
                 this.domain.viewOnlyMethod();
             }
-           
+            this.setScreenReadOnly();
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
@@ -1096,6 +1099,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     if (this.domain.viewOnlyMethod) {
                         this.domain.viewOnlyMethod();
                     }
+                    this.setScreenReadOnly();
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
@@ -1106,7 +1110,7 @@ export class DmProcessCommonController extends BaseComponentController {
     resetEditFlags() {
         this.domain.saveDataDisable = true;
     }
-    
+
     getLoginIdGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -1170,8 +1174,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.isLocked && this.domain.lockedByOther ) {
-                    this.domain.setScreenViewOnly(true);
+                    this.domain.setScreenViewOnly(false);
                     if (data.lockedBy != this.userData.loginId) {
+                        this.domain.setScreenViewOnly(true);
                         let warningMessage = generateRecordLockInfoMessage(this.vari, data);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -1195,6 +1200,39 @@ export class DmProcessCommonController extends BaseComponentController {
             })
         } else {
             return Promise.resolve(null);
+        }
+    }
+
+    setScreenReadOnly() {
+        this.domain.dispatchEvent('SET_SCREEN_VIEW_ONLY');
+    }
+
+    override hasUnsavedChanges(): boolean {
+        $log.info("DM hasUnsavedChanges called - saveDataDisable:", this.domain.saveDataDisable);
+
+        // If save button is enabled, it means there are unsaved changes
+        if (!this.domain.saveDataDisable) {
+            $log.info("DM has unsaved changes - save button is enabled");
+            return true;
+        }
+
+        // Check if data has been modified by comparing with copy
+        if (this.domain.dmData && this.domain.copyDmData) {
+            const hasDataChanges = !lodash.isEqual(this.domain.dmData, this.domain.copyDmData);
+            $log.info("DM data comparison - hasDataChanges:", hasDataChanges);
+            if (hasDataChanges) {
+                $log.info("DM form has unsaved changes detected via data comparison");
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    override unlockRecordsOnExit(): void {
+        $log.info("Unlocking DM records on confirmed exit");
+        if (this.domain.dmData?.dmRecord?.dmsn && this.domain.lockedDmsn !== 0) {
+            this.unlockDocument(true);
         }
     }
 }

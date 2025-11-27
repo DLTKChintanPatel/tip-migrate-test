@@ -1,6 +1,8 @@
 // LINT_TAG A24E02DB786D588D3FB80F409ACA2FF5DC4A0CE525BA2ADF053965F7F39DFC7A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { UIRouter } from '@uirouter/core';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,15 +12,13 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
-import { showModal } from '../../../../utils/htmlComponentUtils';
-import BaseComponentController from '../../../baseComponent.controller';
-import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { DepartmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
-import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
-import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
-import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { NonconformanceFindFormComponent } from '../../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
+import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { ProcessFindFormComponent } from '../../../common/findFormAngular/processFindForm/processFindForm.component';
+import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { MdRoutingComponent } from '../mdRouting.component';
 import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingQueryService } from './mdRoutingQuery.service';
@@ -95,7 +95,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
 
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.isBUOracleERPIntegrated = data;
-        }); 
+        });
         var self = this;
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
@@ -135,7 +135,6 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     queryRouting() {
-        this.domain.selectedRouting = null;
         if (this.queryData.workCenter) {
             this.angularDataService.addMRUEntry('workCenterMRU', this.queryData.workCenter);
         }
@@ -145,8 +144,8 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
             "description":      this.queryData.description,
             "routingNumber":    this.queryData.routingNumber,
             "routingReleased":  this.queryData.routingReleased,
-            "routeRev":         this.queryData.routeRev,
-            "mrpRevision":      this.queryData.mrpRevision,
+            "auditTrailRevision": this.queryData.auditTrailRevision,
+            "routingRevision":  this.queryData.routingRevision,
             "alternate":        this.queryData.alternate,
             "hostOrganization": this.queryData.hostOrganization,
             "orgRouteCode":     this.queryData.orgRouteCode ?  this.queryData.orgRouteCode.toUpperCase() : "",
@@ -167,25 +166,25 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
             "queryLbu":         this.domain.usingChildren,
             "planRevision":     this.queryData.planRevision,
             "partNumber":       this.queryData.partNumber,
-            "partRevision":     this.queryData.partRevision
+            "partRevision":     this.queryData.partRevision,
+           // "allowMaxRecordsLimit": true  // ✅ ADD: Enable max records limit check
         };
-        this.angularDataService.getRoutingList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('routingList: ', data);
-                if (data.message) {
-                    this.warningMessage = data.message;
-                    showModal("#generalRoutingWarningModal");
-                } else {
-                    this.domain.routingList = data.routeList;
-                    this.domain.active = this.active;
-                    this.domain.selectedRoutingIndex = -1;
-                    this.domain.selectedRouting = null;
-                    this.domain.gridSettings = {};
-                    this.domain.routingData = {};
-                    this.domain.emptyHeader();
-                    this.mdRoutingComponent.navigateToListTab();
-                }
-            });
+
+        // ✅ CRITICAL FIX: Store query params in domain for pagination use
+        this.domain.queryData = { ...params };
+        console.log("🎯 mdRoutingQuery: Stored queryData for pagination:", this.domain.queryData);
+
+        // ✅ FIX: Don't call the API here - let the list component handle it
+        // The query component should only set up the parameters and navigate to list
+        this.domain.active = this.active;
+        this.domain.routingData = {};
+        this.domain.emptyHeader();
+
+        // ✅ ADD: Reset grid state for fresh query (like itemMaster)
+        this.domain.resetGridStateForFreshQuery();
+        console.log("🎯 mdRoutingQuery: Fresh query executed - will auto-select first row");
+        this.domain.gridStateInfo.listQueryInitiated = true;
+        this.mdRoutingComponent.navigateToListTab();
     }
 
     clearRouting() {

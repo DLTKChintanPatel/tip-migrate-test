@@ -165,8 +165,8 @@ export class SerialAssignFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     clickCancel() {
@@ -185,7 +185,7 @@ export class SerialAssignFindFormComponent implements OnInit {
         this.findForm.workOrder = this.woValue;
         this.isWoDisabled = this.woValue ? true : false;
 
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

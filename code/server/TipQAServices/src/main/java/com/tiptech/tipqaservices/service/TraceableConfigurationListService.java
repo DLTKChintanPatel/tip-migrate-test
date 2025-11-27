@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.dao.SnEventDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
+import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.TCMAllocationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
@@ -304,8 +305,17 @@ public class TraceableConfigurationListService {
     @Autowired
     private MemosDAO memosDAO;
 
+    // BUG FIX: Maps to track component-specific serial assignment from pick lists
+    // This ensures each component gets its correct pre-assigned serial number
+    // Key: component identifier, Value: list of assigned serials for that component
+    private Map<String, List<String>> componentSerialAssignments = new HashMap<>();
+    private Map<String, Integer> componentSerialIndexTracker = new HashMap<>();
+
     @Autowired
     private MemoService memoService;
+
+    @Autowired
+    private StgWoPickListDAO stgWoPickListDAO;
 
     @Autowired
     private NonconformanceDAO nonconformanceDAO;
@@ -1233,6 +1243,12 @@ public class TraceableConfigurationListService {
 
     public void saveOrUpdateSnUpperAndLowerLevel(Session session, TcCreateRequestDTO requestDTO, SnUpperLevel snUpperLevel, List<SnUpperLevel> snUpperLevelList,
                                                  List<SnBomLower> bomLowerList, String workOrder, List<String> buList, boolean isFromInterface, AgentInfoDTO agentInfo) throws Exception {
+
+        // BUG FIX: Reset component-specific serial assignment tracking for each TC creation
+        // This ensures proper component-to-serial mapping from pick list
+        componentSerialAssignments.clear();
+        componentSerialIndexTracker.clear();
+
         boolean success = snUpperLevelDAO.saveOrUpdateSnUpperLevel(session, snUpperLevel);
         DmWhereUsedDTO dmWhereUsedDTO = new DmWhereUsedDTO(snUpperLevel.getAttachmentGrp(), "SN",
                 snUpperLevel.getBusinessUnit(), snUpperLevel.getUlPartNumber(), "Upper Level Comments");
@@ -1267,14 +1283,89 @@ public class TraceableConfigurationListService {
                     snLowerLevel.setWorkOrder(null);
 
                     //TCS-1470 OR TWJ-6751
+                    // BUG FIX: Component-specific serial number assignment from pick list
                     if ("T".equals(requestDTO.getUsePickList())) {
                         List<GWorkOrdersPickList> pickList = itemDAO.getPickListValues(session, workOrder, bomLower.getLlPartNumber(), bomLower.getLlComponentBomConfigId(), buList);
                         if (pickList != null && pickList.size() > 0) {
-                            snLowerLevel.setHeatCode(pickList.get(0).getHeatCode());
-                            snLowerLevel.setDateCode(pickList.get(0).getDateCode());
-                            snLowerLevel.setLotCode(pickList.get(0).getBatchLotCode());
-                            snLowerLevel.setReceiverNumber(pickList.get(0).getReceiverNumber());
-                            snLowerLevel.setLlSerialNumber(pickList.get(0).getSerialNumber());
+
+                            // BUG FIX: Quantity validation - mirror interface agent's exact database approach
+                            // Only auto-assign serials if issued quantity matches required quantity
+                            // This prevents duplication when insufficient serials are available
+                            String componentKey = getKeyForPickListComponent(bomLower);
+
+                            // Use the same database query approach as interface agent
+                            // Get first pickList item to extract required parameters for database query
+                            GWorkOrdersPickList firstPickItem = pickList.get(0);
+
+                            // Interface agent's exact approach: database query for total issued quantity
+                            // Pass null for serialNumber to get SUM of all issued quantities for this component
+                            BigDecimal totalQtyIssued = stgWoPickListDAO.getTotalQty(
+                                null, // null serialNumber to get SUM(QTY_ISSUED) for component
+                                firstPickItem.getWorkOrder(),
+                                firstPickItem.getComponent(),
+                                firstPickItem.getRStatus(),
+                                firstPickItem.getBusinessUnit(),
+                                false // isDeltekInterface = false for manual creation
+                            );
+
+                            BigDecimal totalQtyRequired = firstPickItem.getQtyRequired();
+
+                            logger.info("BUG FIX: Quantity check for component '{}' - issued: {}, required: {}, workOrder: {}, component: {}, rStatus: {}",
+                                       componentKey, totalQtyIssued, totalQtyRequired, firstPickItem.getWorkOrder(), firstPickItem.getComponent(), firstPickItem.getRStatus());
+
+                            // Interface agent check: Only assign if issued equals required
+                            if (totalQtyIssued != null && totalQtyRequired != null &&
+                                totalQtyIssued.compareTo(totalQtyRequired) == 0) {
+                                // FIXED: Match component to its specific pre-assigned serial number
+                                // This mirrors the interface agent's component-specific matching approach
+                                GWorkOrdersPickList selectedPickItem = null;
+
+                                // Get the next available serial for this component
+                                Integer currentIndex = componentSerialIndexTracker.getOrDefault(componentKey, 0);
+
+                                // Find pickList item that matches this component
+                                for (int i = 0; i < pickList.size(); i++) {
+                                    GWorkOrdersPickList pickItem = pickList.get(i);
+                                    String pickListKey = isNullorEmpty(pickItem.getLlComponentBomConfigId()) ?
+                                                        pickItem.getComponent() : pickItem.getLlComponentBomConfigId();
+
+                                    if (componentKey.equals(pickListKey)) {
+                                        // Found a matching component - check if it's the right instance
+                                        List<String> assignedSerials = componentSerialAssignments.getOrDefault(componentKey, new ArrayList<>());
+
+                                        if (assignedSerials.size() <= currentIndex && !assignedSerials.contains(pickItem.getSerialNumber())) {
+                                            selectedPickItem = pickItem;
+                                            assignedSerials.add(pickItem.getSerialNumber());
+                                            componentSerialAssignments.put(componentKey, assignedSerials);
+                                            componentSerialIndexTracker.put(componentKey, currentIndex + 1);
+                                            break;
+                                        }
+                                    }
+                                }
+
+                                // Fallback: if no specific match found, use first available (original logic)
+                                if (selectedPickItem == null) {
+                                    selectedPickItem = pickList.get(currentIndex % pickList.size());
+                                    componentSerialIndexTracker.put(componentKey, currentIndex + 1);
+                                    logger.warn("BUG FIX: No specific component match found, using fallback for component key: {}", componentKey);
+                                }
+
+                                // Assign values from the correct pick list item
+                                snLowerLevel.setHeatCode(selectedPickItem.getHeatCode());
+                                snLowerLevel.setDateCode(selectedPickItem.getDateCode());
+                                snLowerLevel.setLotCode(selectedPickItem.getBatchLotCode());
+                                snLowerLevel.setReceiverNumber(selectedPickItem.getReceiverNumber());
+                                snLowerLevel.setLlSerialNumber(selectedPickItem.getSerialNumber());
+
+                                logger.info("BUG FIX: Assigned serial '{}' to component '{}' (part: {}, configId: {})",
+                                           selectedPickItem.getSerialNumber(), componentKey, bomLower.getLlPartNumber(), bomLower.getLlComponentBomConfigId());
+                            } else {
+                                // BUG FIX: Quantity mismatch - don't assign any serials (like interface agent)
+                                // This prevents duplication when insufficient serials are picked
+                                logger.info("BUG FIX: Quantity mismatch for component '{}' - issued: {}, required: {}. No serial assigned (matching interface agent behavior)",
+                                           componentKey, totalQtyIssued, totalQtyRequired);
+                                // Leave snLowerLevel serial fields empty for manual selection
+                            }
                         }
                     }
 
@@ -1391,6 +1482,14 @@ public class TraceableConfigurationListService {
         }
 
         return lowerConfigurationDTOList;
+    }
+
+    // BUG FIX: Helper method to get component key for pick list matching
+    // This mirrors the interface agent's approach for consistent component identification
+    private String getKeyForPickListComponent(SnBomLower bomLower) {
+        return isNullorEmpty(bomLower.getLlComponentBomConfigId()) ?
+               bomLower.getLlPartNumber() :
+               bomLower.getLlComponentBomConfigId();
     }
 
     public TraceableConfigurationPickListResponseDTO getPickListValues(TraceableConfigurationPickListRequestDTO requestDTO) {
@@ -2321,6 +2420,8 @@ public class TraceableConfigurationListService {
                             ncTreeListItem.setNcStatus(nc.getNcStatus());
                             ncTreeListItem.setNcDateCls(nc.getNcDateCls());
                             ncTreeListItem.setResp(nc.getNcWhoResp());
+                            ncTreeListItem.setNcDrawNum(nc.getNcDrawNum());
+                            ncTreeListItem.setNcDrawRev(nc.getNcDrawRev());
                             ncTreeListItem.setParentId(lowerList1.getLlsn() * -1);
                             //Issue was occurring when tc had same part number with different serial numbers in tree view. Both part/sn combos were in
                             //same nonconformance so using ULSN/NCSN combo for key id was causing dev extreme to only display it once
@@ -2338,6 +2439,8 @@ public class TraceableConfigurationListService {
                             ncChildChart.setNcsn(nc.getNcsn());
                             ncChildChart.setNcStatus(nc.getNcStatus());
                             ncChildChart.setNcWhoResp(nc.getNcWhoResp());
+                            ncChildChart.setNcDrawNum(nc.getNcDrawNum());
+                            ncChildChart.setNcDrawRev(nc.getNcDrawRev());
                             ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false, null));
                             lastChildren.add(ncChildChart);
                         }
@@ -2421,6 +2524,8 @@ public class TraceableConfigurationListService {
                         ncTreeListItem.setNcStatus(nc.getNcStatus());
                         ncTreeListItem.setNcsn(nc.getNcsn());
                         ncTreeListItem.setNcDateCls(nc.getNcDateCls());
+                        ncTreeListItem.setNcDrawNum(nc.getNcDrawNum());
+                        ncTreeListItem.setNcDrawRev(nc.getNcDrawRev());
                         ncTreeListItem.setParentId(req.getUlsn());
                         ncTreeListItem.setKeyId(Long.valueOf(req.getUlsn()+""+nc.getNcsn()));
                         responseTree.add(0, ncTreeListItem);
@@ -2434,6 +2539,8 @@ public class TraceableConfigurationListService {
                         ncChildChart.setNcsn(nc.getNcsn());
                         ncChildChart.setNcStatus(nc.getNcStatus());
                         ncChildChart.setNcWhoResp(nc.getNcWhoResp());
+                        ncChildChart.setNcDrawNum(nc.getNcDrawNum());
+                        ncChildChart.setNcDrawRev(nc.getNcDrawRev());
                         ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false, null));
                         chartChildren.add(ncChildChart);
                     }
@@ -2638,7 +2745,7 @@ public class TraceableConfigurationListService {
             }
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit());
             if(workOrder != null) {
-                response.setRouterList(workOrderDAO.getWorkOrderOperationsList(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit(), businessUnits, ((workOrder.getRouteRev() != null) ? workOrder.getRouteRev() : 0L), true));
+                response.setRouterList(workOrderDAO.getWorkOrderOperationsList(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit(), businessUnits, ((workOrder.getAuditTrailRevision() != null) ? workOrder.getAuditTrailRevision() : 0L), true));
             }
             response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecord(upperLevel.getUlSerialNumber(), upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit()));
         }
@@ -4274,7 +4381,7 @@ public class TraceableConfigurationListService {
     public ReportResponseDTO traceableConfigurationCsvGenerate(String topLevelFolderPath, TraceableConfigurationReportRequestDTO request,
             List<Pair <TraceableIndenturedTreeView, String>> printableList) throws IOException {
         ReportResponseDTO reportResponse = new ReportResponseDTO();
-        List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request);
+        List<CSVField> header = getAllHeadersForTraceableConfigurationCSV(request, printableList);
         if(!ListUtils.isListNullOrEmpty(request.getTraceableIndenturedTreeView())) {
             List<Map<String, String>> entries = populateTraceableConfigurationCSVfields(topLevelFolderPath, request, printableList);
             String fileName = request.getUpperLevelRecord().getUlPartNumber();
@@ -4292,7 +4399,7 @@ public class TraceableConfigurationListService {
     }
 
 
-    public List<CSVField> getAllHeadersForTraceableConfigurationCSV(TraceableConfigurationReportRequestDTO  request) throws IOException {
+    public List<CSVField> getAllHeadersForTraceableConfigurationCSV(TraceableConfigurationReportRequestDTO  request, List<Pair <TraceableIndenturedTreeView, String>> printableList) throws IOException {
         List<CSVField> headers = new ArrayList();
         //set csv based on snsetup
         headers = getSnSetupHeadersForTraceableConfigurationCSV(request.getBusinessUnit());
@@ -4311,6 +4418,26 @@ public class TraceableConfigurationListService {
                 headers.add(new CSVField(String.valueOf(customElement.getElementId()), customElement.getLabel()));
             }
         }
+
+        // Check if there are any nonconformance rows in the printableList - if not, remove NC drawing columns
+        boolean hasNonconformanceRows = false;
+        if (!ListUtils.isListNullOrEmpty(printableList)) {
+            for (Pair<TraceableIndenturedTreeView, String> printableItem : printableList) {
+                if (printableItem.getLeft() != null && !isNullorEmpty(printableItem.getLeft().getNcnumber())) {
+                    hasNonconformanceRows = true;
+                    break;
+                }
+            }
+        }
+
+        // Remove NC drawing columns if there are no nonconformance rows
+        if (!hasNonconformanceRows) {
+            headers.removeIf(header ->
+                "ncDrawNum".equals(header.getFieldName()) ||
+                "ncDrawRev".equals(header.getFieldName())
+            );
+        }
+
         return headers;
     }
 
@@ -4346,6 +4473,8 @@ public class TraceableConfigurationListService {
         entries.put( "ncnumber", "NCNUMBER");
         entries.put( "ncStatus", "NC_STATUS");
         entries.put( "dateNcClosed", "DATE_NC_CLOSED");
+        entries.put( "ncDrawNum", "NC_DRAWING_NUMBER");
+        entries.put( "ncDrawRev", "NC_DRAWING_REVISION");
         entries.put( "externallyManaged", "EXTERNALLY_MANAGED");
         entries.put( "partCriticality", "PART_CRITICALITY_CODE");
         entries.put( "systemVersion", "SYSTEM_VERSION");
@@ -4454,6 +4583,12 @@ public class TraceableConfigurationListService {
             }
             if(!isNull(printableItem.getLeft().getNcDateCls())) {
                 entry.put("dateNcClosed", df.format(dateUtils.convertTimezoneUTCToUser(printableItem.getLeft().getNcDateCls())));
+            }
+            if(printableItem.getLeft().getNcDrawNum()!= null) {
+                entry.put("ncDrawNum", printableItem.getLeft().getNcDrawNum());
+            }
+            if(printableItem.getLeft().getNcDrawRev()!= null) {
+                entry.put("ncDrawRev", printableItem.getLeft().getNcDrawRev());
             }
             if(printableItem.getLeft().getExternallyManaged()!= null) {
                 entry.put("externallyManaged", printableItem.getLeft().getExternallyManaged());
@@ -5342,7 +5477,11 @@ public class TraceableConfigurationListService {
         GBusinessUnit gbu = businessUnitDAO.getGBusinessUnit(busUnit);
         SnUpperLevelDTO snUpperLevelDto = null;
 
-        if (requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
+        // CRITICAL FIX (Phase 7): Check for workOrder + partNumber + serialNumber FIRST (Test/Inspection scenario)
+        // This ensures unique config identification when all three parameters are available
+        if (requestDTO.getWorkOrder() != null && requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
+            snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByTraceability(requestDTO, businessUnits);
+        } else if (requestDTO.getPartNumber() != null && requestDTO.getSerialNumber() != null) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationBySerialNumberAndPartNumber(requestDTO.getSerialNumber(), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());
         } else if (requestDTO.getInventoryItemNumber() != null && requestDTO.getWorkOrder() != null && requestDTO.getLotCode() != null) {
             snUpperLevelDto = traceableConfigurationListDAO.getTraceableConfigurationByInventoryItemNumberWorkOrderANDLotCode(requestDTO.getWorkOrder(), requestDTO.getInventoryItemNumber(), requestDTO.getLotCode(), requestDTO.getBusinessUnit(), businessUnits, requestDTO.getrStatus());

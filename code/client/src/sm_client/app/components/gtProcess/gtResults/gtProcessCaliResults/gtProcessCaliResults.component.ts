@@ -36,7 +36,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { Subscription } from 'rxjs';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
@@ -97,6 +97,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     skipPassFailValidation: boolean;
     toolValidWarningAccepted: boolean;
     calibResultDataModified: boolean;
+    isLoadingMemoData: boolean = false; // Flag to prevent false change detection during data loading
     completeLabel: string;
     inspectorsRemarksSettings: TipAttachmentSettings;
     orignalCalibRec: GtUpdateCaliResultsRequestObj;
@@ -356,10 +357,16 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     loadResultRemarks(): void {
         let self = this;
         this.currentCalibRec.isRemarkRevised = 'F';
+        this.isLoadingMemoData = true; // Disable change detection during memo loading
         this.getMemoText(this.currentCalibRec.calRecMtsn).then(data => {
             self.currentCalibRec.remarkText = data;
             self.orignalCalibRec.remarkText = data;
+            // Use setTimeout to ensure Quill has time to process the content before re-enabling change detection
+            setTimeout(() => {
+                self.isLoadingMemoData = false;
+            }, 100);
         }).catch(err => {
+            this.isLoadingMemoData = false; // Re-enable change detection even on error
             this.warningMessage = this.getVariMessage(err);
             showModal('#gtCalibResultsWarningModal');
         });
@@ -920,6 +927,20 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 this.domain.recordEdited = false;
                 if (isComplete) {
                     this.domain.gtSelectRow.inspStatus = "C";
+                    
+                    // Update gridStateInfo.pageData to keep it synchronized with the updated record
+                    if (this.domain.gridStateInfo?.pageData && !isNullOrUndefined(this.domain.gridStateInfo.currentPageIndex)) {
+                        const currentPageData = this.domain.gridStateInfo.pageData.get(this.domain.gridStateInfo.currentPageIndex);
+                        if (currentPageData && this.domain.currentGtRecordIndex !== undefined && this.domain.currentGtRecordIndex < currentPageData.length) {
+                            currentPageData[this.domain.currentGtRecordIndex] = this.domain.gtSelectRow;
+                        }
+                    }
+                    
+                    // Update allSelectedRows to keep cross-page selection data synchronized
+                    // Use server-provided compositeKey which reflects the query context (before status change)
+                    const identifierKey = this.domain.gtSelectRow.compositeKey;
+                    console.log('DEBUG_INITIATION_FIX: Completion - Using query context key:', identifierKey);
+                    this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
                 }
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     this.unlockRecord(this.domain.gtSelectRow.gtsn);
@@ -1404,6 +1425,10 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     remarkChanged(): void {
+        // Skip change detection if we're currently loading memo data (prevents RTF->HTML conversion from triggering edit mode)
+        if (this.isLoadingMemoData) {
+            return;
+        }
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
@@ -1653,7 +1678,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     //     });
     // }
 
-    prepParamsForReport(): GtCalResultRequestDTO {
+    prepParamsForReportLable(): GtCalResultRequestDTO {
         return {
             "gtsn": this.domain.gtSelectRow.gtsn,
             "businessUnit": this.userData.businessUnit,
@@ -1728,7 +1753,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/downloadGtCalCSV',
             method: 'POST',
-            fields: JSON.stringify(this.prepParamsForCsv())
+            fields: { data: JSON.stringify(this.prepParamsForCsv()) }
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }
@@ -1737,7 +1762,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/getLabel',
             method: 'POST',
-            fields: this.prepParamsForReport()
+            fields: this.prepParamsForReportLable()
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }

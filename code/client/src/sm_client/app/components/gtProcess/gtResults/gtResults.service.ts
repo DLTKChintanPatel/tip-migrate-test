@@ -161,16 +161,14 @@ export class GtResultsService {
             "dataField":          'lastPmDate',
             "caption":            lang['DATE_LAST_MAINTAINED'],
             "allowEditing":       false,
-            "dataType":           'date',
-            "calculateCellValue": data => dateToFrmtDate(data.lastPmDate),
+            "dataType":           'date'
         },
         {
             "alignment":          'center',
             "dataField":          'pmDueDate',
             "caption":            lang['NEXT_DUE_DATE'],
             "allowEditing":       false,
-            "dataType":           'date',
-            "calculateCellValue": data => dateToFrmtDate(data.pmDueDate),
+            "dataType":           'date'
         },
         {
             "alignment":    'center',

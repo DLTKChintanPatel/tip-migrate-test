@@ -1,20 +1,33 @@
-import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";import { Properties } from "devextreme/ui/html_editor";
-// TODO: Replace with proper logging service
-// TODO: Fix hlog declaration removed
-import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
+import { DxHtmlEditorComponent } from "devextreme-angular";
+import { Properties } from "devextreme/ui/html_editor";
+import $log from 'hlog';
+import lodash from 'lodash';
+
 
 export function getDefaultHtmlEditorConfig() {
     let editorConfig: Properties = {
         "height":        500,
         // Bug #2372777: Enable URL input fields in image dialog
         "imageUpload": {
-            "fileUploadMode": "both",
-            "uploadUrl": "/api/upload-image", // Placeholder URL to enable server mode
-            "uploadDirectory": "/uploads/"
+            "fileUploadMode": "base64" // Changed from "both" to "base64" to avoid server upload
         },
         "mediaResizing": {
             "allowedTargets": [ 'images' ],
             "enabled":        true
+        },
+        // Bug #2474647: Setup clipboard image paste handler
+        "onContentReady": (e) => {
+            try {
+                const editorInstance = e.component;
+                const editorElement = editorInstance.element();
+                const quillInstance = editorInstance.getQuillInstance();
+
+                if (editorElement && quillInstance) {
+                    setupImagePasteHandler(editorElement, quillInstance);
+                }
+            } catch (error) {
+                $log.warn('Failed to setup image paste handler:', error);
+            }
         },
         "toolbar": {
             "multiline": false,
@@ -66,63 +79,82 @@ export function getDefaultHtmlEditorConfig() {
     if (!(window as any).tipDevExtremeDialogObserverInstalled) {
         (window as any).tipDevExtremeDialogObserverInstalled = true;
 
-        //, Helper: Apply image dimensions and alt text
-        const applyImageDimensions = (urlValue: string, widthValue: string, heightValue: string, altValue?: string) => {
-            const images = document.querySelectorAll('img[src="' + urlValue + '"]');
-
+        // Helper: Apply image dimensions and alt text
+        function applyImageDimensions(urlValue: string, widthValue: string, heightValue: string, altValue?: string) {
+            setTimeout(() => {
+                let images = document.querySelectorAll('img[src="' + urlValue + '"]');
+                if (images.length === 0) {
+                    const editorContent = document.querySelector('.dx-htmleditor-content');
+                    if (editorContent) images = editorContent.querySelectorAll('img[src="' + urlValue + '"]');
+                }
+                if (images.length > 0) processImagesInEditor(images, widthValue, heightValue, altValue);
+            }, 500);
+        }
+        // Process images and apply dimensions/alt text
+        function processImagesInEditor(images: NodeListOf<Element>, widthValue: string, heightValue: string, altValue?: string) {
             images.forEach((img: any) => {
                 img.style.pointerEvents = 'auto';
                 img.style.display = 'inline-block';
 
-                if (widthValue && widthValue.trim()) {
+                if (widthValue?.trim()) {
                     const widthPx = widthValue.includes('px') ? widthValue : widthValue + 'px';
                     img.style.width = widthPx;
                     img.setAttribute('width', widthValue.replace('px', ''));
                 }
-
-                if (heightValue && heightValue.trim()) {
+                if (heightValue?.trim()) {
                     const heightPx = heightValue.includes('px') ? heightValue : heightValue + 'px';
                     img.style.height = heightPx;
                     img.setAttribute('height', heightValue.replace('px', ''));
                 }
 
                 // Apply alt text if provided
-                if (altValue && altValue.trim()) {
-                    const currentAlt = img.getAttribute('alt');
+                if (altValue?.trim()) {
                     const newAltValue = altValue.trim();
-
-                    // Only update alt text display if the alt text has actually changed
-                    if (currentAlt !== newAltValue) {
+                    if (img.getAttribute('alt') !== newAltValue) {
                         img.setAttribute('alt', newAltValue);
-                        img.setAttribute('title', newAltValue); // Also set title for tooltip
-
-                        // Bug #2372777: Create visible alt text display (from working log solution)
-                        // Remove any existing alt text displays to prevent duplicates
-                        const existingAltDisplays = img.parentNode?.querySelectorAll('.tip-alt-display');
-                        existingAltDisplays?.forEach((span: any) => span.remove());
-
-                        // Create new alt text display
-                        const altDisplaySpan = document.createElement('span');
-                        altDisplaySpan.className = 'tip-alt-display';
-                        altDisplaySpan.textContent = newAltValue;
-                        altDisplaySpan.style.cssText = 'display: inline-block !important; font-style: italic !important; color: #666 !important; font-size: 12px !important; margin-left: 8px !important; pointer-events: none !important;, position: absolute !important; white-space: nowrap !important;';
-
-                        if (img.parentNode) {
-                            img.parentNode.insertBefore(altDisplaySpan, img.nextSibling);
-                        }
+                        img.setAttribute('title', newAltValue);
+                        img.setAttribute('data-alt-display', newAltValue);
+                        document.querySelector(`[data-tip-image-id="${img.src.substring(0, 50)}"]`)?.remove();
+                        let overlayContainer = document.getElementById('tip-alt-overlay-container') || (() => {
+                            const container = document.createElement('div');
+                            container.id = 'tip-alt-overlay-container';
+                            container.style.cssText = 'position:fixed!important;top:0!important;left:0!important;pointer-events:none!important;z-index:999999!important;width:100%!important;height:100%!important';
+                            document.body.appendChild(container);
+                            return container;
+                        })();
+                        const altOverlay = document.createElement('div');
+                        altOverlay.className = 'tip-alt-overlay';
+                        altOverlay.setAttribute('data-tip-image-id', img.src.substring(0, 50));
+                        altOverlay.textContent = newAltValue;
+                        altOverlay.style.cssText = 'position:absolute!important;font-style:italic!important;color:#666!important;font-size:12px!important;font-family:Arial,sans-serif!important;white-space:nowrap!important;pointer-events:none!important';
+                        const updatePos = () => {
+                            if (document.body.contains(img) && document.body.contains(altOverlay)) {
+                                const rect = img.getBoundingClientRect();
+                                altOverlay.style.top = (rect.bottom + 2) + 'px';
+                                altOverlay.style.left = rect.left + 'px';
+                            }
+                        };
+                        overlayContainer.appendChild(altOverlay);
+                        updatePos();
+                        let timeout: any;
+                        const handleUpdate = () => {
+                            if (timeout) clearTimeout(timeout);
+                            timeout = setTimeout(updatePos, 16);
+                        };
+                        window.addEventListener('scroll', handleUpdate, true);
+                        window.addEventListener('resize', handleUpdate);
                     }
                 } else {
-                    // If no alt text provided, remove any existing alt text displays
-                    const existingAltDisplays = img.parentNode?.querySelectorAll('.tip-alt-display');
-                    existingAltDisplays?.forEach((span: any) => span.remove());
+                    img.removeAttribute('data-alt-display');
                     img.removeAttribute('alt');
                     img.removeAttribute('title');
+                    document.querySelector(`[data-tip-image-id="${img.src.substring(0, 50)}"]`)?.remove();
                 }
             });
         }
 
         // Helper: Create post-dialog observer
-        const createPostDialogObserver = (dialogNode: any, callback: () => void) => {
+        function createPostDialogObserver(dialogNode: any, callback: () => void) {
             const observer = new MutationObserver((mutations) => {
                 mutations.forEach((mutation) => {
                     mutation.removedNodes.forEach((node) => {
@@ -137,15 +169,15 @@ export function getDefaultHtmlEditorConfig() {
         }
 
         // Function to fix DevExtreme image dialog behavior
-        const setupImageDialogFix = (dialogNode: any, urlInput: HTMLInputElement) => {
-            // Use positional approach based on screenshot, structure: URL, Width, Height, Alt Text
+        function setupImageDialogFix(dialogNode: any, urlInput: HTMLInputElement) {
+            // Use positional approach based on screenshot structure: URL, Width, Height, Alt Text
             const allInputs = Array.from(dialogNode.querySelectorAll('input, textarea, .dx-texteditor-input'));
 
             let widthInput: HTMLInputElement | null = null;
             let heightInput: HTMLInputElement | null = null;
             let altInput: HTMLInputElement | null = null;
 
-            // Based on, screenshot: Position 0=URL, 1=Width, 2=Height, 3=Alt Text
+            // Based on screenshot: Position 0=URL, 1=Width, 2=Height, 3=Alt Text
             if (allInputs.length >= 4) {
                 widthInput = allInputs[1] as HTMLInputElement;   // Second input = width
                 heightInput = allInputs[2] as HTMLInputElement; // Third input = height
@@ -188,13 +220,12 @@ export function getDefaultHtmlEditorConfig() {
         }
 
         // Helper: Apply link fixes - simplified to work with persistent monitor
-        const applyLinkFixes = (urlValue: string, textValue: string, openInNewWindow?: boolean) => {
+        function applyLinkFixes(urlValue: string, textValue: string, openInNewWindow?: boolean) {
             const links = document.querySelectorAll('a[href="' + urlValue + '"]');
             links.forEach((link: any) => {
                 if (textValue && textValue.trim() && textValue !== urlValue) {
                     link.textContent = textValue.trim();
                 }
-                
                 // Set target based on user preference
                 if (openInNewWindow !== undefined) {
                     if (openInNewWindow) {
@@ -209,7 +240,7 @@ export function getDefaultHtmlEditorConfig() {
         }
 
         // Function to fix DevExtreme link dialog behavior
-        const setupLinkDialogFix = (dialogNode: any, urlInput: HTMLInputElement) => {
+        function setupLinkDialogFix(dialogNode: any, urlInput: HTMLInputElement) {
             const textInput = dialogNode.querySelector('input[name="text"], input[placeholder*="text" i], textarea[name="text"], .dx-texteditor-input[aria-label*="text" i]');
             const targetCheckbox = dialogNode.querySelector('input[type="checkbox"], .dx-checkbox input, [role="checkbox"]');
             const okButton = dialogNode.querySelector('.dx-button, button');
@@ -218,13 +249,12 @@ export function getDefaultHtmlEditorConfig() {
                 const clickHandler = function() {
                     const urlValue = urlInput.value;
                     const textValue = textInput ? (textInput as HTMLInputElement).value : '';
-                    
                     // Check if "Open in new window" is selected
                     let openInNewWindow = false;
                     if (targetCheckbox) {
                         if (targetCheckbox.type === 'checkbox') {
                             openInNewWindow = (targetCheckbox as HTMLInputElement).checked;
-                        } else if (targetCheckbox.classList.contains('dx-checkbox-checked') || 
+                        } else if (targetCheckbox.classList.contains('dx-checkbox-checked') ||
                                    targetCheckbox.getAttribute('aria-checked') === 'true') {
                             openInNewWindow = true;
                         }
@@ -298,7 +328,7 @@ export function getDefaultHtmlEditorConfig() {
         });
 
         // Add persistent link monitor that re-applies handlers when editor state changes
-        const ensureLinksAreClickable = () => {
+        function ensureLinksAreClickable() {
             const allLinks = document.querySelectorAll('.dx-htmleditor-content a');
             allLinks.forEach((link: any) => {
                 if (!link.tipLinkHandlerApplied) {
@@ -350,27 +380,144 @@ export function getDefaultHtmlEditorConfig() {
             });
         }, 1000);
     }
+    // Bug #2474647: Function to handle clipboard image paste
+    function setupImagePasteHandler(editorElement: any, quillInstance: any) {
+        if (editorElement.tipImagePasteHandlerInstalled) {
+            return; // Already installed
+        }
+        editorElement.tipImagePasteHandlerInstalled = true;
+
+        const handlePaste = (e: ClipboardEvent) => {
+            try {
+                if (!e.clipboardData || !e.clipboardData.items) {
+                    return;
+                }
+
+                const items = Array.from(e.clipboardData.items);
+                const imageItem = items.find(item => item.type.startsWith('image/'));
+
+                if (imageItem) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const file = imageItem.getAsFile();
+                    if (!file) {
+                        return;
+                    }
+
+                    // Validate file size (512KB limit for memo fields to avoid server bad requests)
+                    if (file.size > 524288) {
+                        $log.warn('Image too large for paste operation (512KB limit):', file.size);
+                        alert('Image is too large. Please use images smaller than 512KB for memo fields.');
+                        return;
+                    }
+
+                    // Validate file type
+                    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                    if (!allowedTypes.includes(file.type)) {
+                        $log.warn('Unsupported image type for paste operation:', file.type);
+                        return;
+                    }
+
+                    // Convert to base64 and insert as image (same as Add Image button)
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const base64Data = e.target.result as string;
+
+                            // Insert the image as base64 data URL (same format as Add Image button)
+                            const selection = quillInstance.getSelection();
+                            const index = selection ? selection.index : quillInstance.getLength();
+
+                            // Insert image using Quill's built-in image format
+                            quillInstance.insertEmbed(index, 'image', base64Data, 'user');
+
+                            // Move cursor after the image
+                            quillInstance.setSelection(index + 1);
+
+                            $log.info('Image pasted as base64 data URL (same format as Add Image button)');
+
+                            // Show success message briefly
+                            setTimeout(() => {
+                                const successMsg = document.createElement('div');
+                                successMsg.textContent = 'Image pasted successfully';
+                                successMsg.style.cssText = 'position:fixed;top:20px;right:20px;background:#4CAF50;color:white;padding:10px;border-radius:4px;z-index:10000';
+                                document.body.appendChild(successMsg);
+                                setTimeout(() => successMsg.remove(), 2000);
+                            }, 100);
+                        } catch (error) {
+                            $log.error('Error inserting pasted image:', error);
+                            alert('Failed to paste image. Please try using the Add Image button instead.');
+                        }
+                    };
+
+                    reader.onerror = () => {
+                        $log.error('Error reading pasted image file');
+                        alert('Failed to read pasted image. Please try again.');
+                    };
+
+                    // Read file as data URL (base64)
+                    reader.readAsDataURL(file);
+                }
+            } catch (error) {
+                $log.error('Error in paste handler:', error);
+            }
+        };
+
+        // Add paste event listener
+        editorElement.addEventListener('paste', handlePaste, true);
+
+        // Also add to the editor content area specifically
+        setTimeout(() => {
+            const editorContent = editorElement.querySelector('.dx-htmleditor-content');
+            if (editorContent && !editorContent.tipImagePasteHandlerInstalled) {
+                editorContent.tipImagePasteHandlerInstalled = true;
+                editorContent.addEventListener('paste', handlePaste, true);
+            }
+        }, 100);
+    }
 
     return editorConfig;
 }
 
 export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, editorConfig: Properties) {
+    // Apply options using the original method
     for(let key in editorConfig) {
         if(key !== 'onInitialized') {
             component.instance.option(key, editorConfig[key]);
         }
     }
+
+    // Apply Quill-specific optimizations when the editor is ready
+    component.instance.on('contentReady', () => {
+        if (component.instance) {
+            const quillInstance = component.instance.getQuillInstance();
+            if (quillInstance) {
+                // Optimize Quill's update cycle for faster typing
+                if (quillInstance.options && quillInstance.options.modules && quillInstance.options.modules.keyboard) {
+                    quillInstance.options.modules.keyboard.delay = 0;
+                }
+
+                // Reduce history overhead during typing
+                if (quillInstance.history) {
+                    quillInstance.history.delay = 1000;
+                    quillInstance.history.maxStack = 50;
+                }
+            }
+        }
+    });
+
     component.instance.repaint();
 }
 
 export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
     let htmlText = memoText;
-    // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
+    $log.info( 'Original text :' + htmlText );
     let wrapped = $( "<div>" + htmlText + "</div>" );
     wrapped.find( "meta" ).remove();
     wrapped.find( "title" ).remove();
     memoText = wrapped.html();
-    //, TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
+    $log.info( 'Modified text with Head and Body removed :' + memoText );
     return memoText;
 }
 
@@ -380,21 +527,26 @@ This function converts font of pasted html to Open Sans.
 Basically, it overrides the font attribute of pasted html.
 */
 export function removeFontOnPasteFromHtml(quillInstane: any){
+    // Instead of using a costly deep clone on every operation,
+    // make a more efficient copy only of the attributes object
     quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => {
         delta.ops = delta.ops.map(op => {
-            let updated_op = lodash.cloneDeep(op);
-            if (updated_op.attributes !== undefined && updated_op.attributes !== null) {
-                updated_op.attributes.font = 'Open Sans';
+            // Don't deep clone the entire operation, which is expensive
+            if (op.attributes) {
+                // Create a shallow copy of the attributes only
+                op.attributes = { ...op.attributes, font: 'Open Sans' };
             }
-            return updated_op;
-        })
+            return op;
+        });
         return delta;
-    })
+    });
 }
+
+
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
     let editorConfig = {
-    license_key: 'gpl',
+        license_key: 'gpl',
         branding: false,
         elementpath: false,
         base_url: 'assets/tinymce', // Root for resources
@@ -437,7 +589,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                         cb(reader.result as string, { title: file.name });
                     };
                     reader.onerror = () => {
-                        // TODO: Fix hlog usage - $log.error('Image uploading or loading failed');
+                        $log.error('Image uploading or loading failed');
                     };
                     reader.readAsDataURL(file);
                 }
@@ -451,7 +603,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                 const base64str = `data:${blobInfo.blob().type};base64,${blobInfo.base64()}`;
                 resolve(base64str); // Resolve the promise with the base64 data URI
             } catch (e) {
-                reject({ message: "Image to base64 conversion, failed: " + e.message, remove: true });
+                reject({ message: "Image to base64 conversion failed: " + e.message, remove: true });
             }
         }),
         setup: (editor) => {
@@ -483,7 +635,9 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                     setTimeout(() => {
                         const dialog = document.querySelector('.tox-dialog');
                         if (dialog) {
-                                                        // Find the Update/OK button and hook into its click
+                            console.log('TIP Debug: TinyMCE image dialog detected');
+
+                            // Find the Update/OK button and hook into its click
                             let updateButton = dialog.querySelector('.tox-button--primary') as HTMLButtonElement;
 
                             // Fallback: find button by text content (OK, Update, etc.)
@@ -499,11 +653,15 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                 }
                             }
                             if (updateButton) {
-                                                                // Store original click handler
+                                console.log('TIP Debug: Found Update button');
+
+                                // Store original click handler
                                 const originalClick = updateButton.onclick;
 
                                 updateButton.onclick = (event) => {
-                                                                        // Get current dialog values
+                                    console.log('TIP Debug: Update button clicked');
+
+                                    // Get current dialog values
                                     const urlInput = dialog.querySelector('input[type="url"]') as HTMLInputElement;
                                     const widthInput = dialog.querySelector('input[placeholder*="Width" i], input[aria-label*="Width" i]') as HTMLInputElement;
                                     const heightInput = dialog.querySelector('input[placeholder*="Height" i], input[aria-label*="Height" i]') as HTMLInputElement;
@@ -518,23 +676,30 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                     setTimeout(() => {
                                         if (urlInput?.value) {
                                             const images = editor.dom.select(`img[src="${urlInput.value}"]`);
-                                                                                        images.forEach((img) => {
-                                                                                                // Apply alt text if provided
+                                            console.log('TIP Debug: Found images to update:', images.length);
+
+                                            images.forEach((img) => {
+                                                console.log('TIP Debug: Updating image attributes');
+
+                                                // Apply alt text if provided
                                                 if (altInput?.value) {
                                                     img.setAttribute('alt', altInput.value);
                                                     img.setAttribute('title', altInput.value);
-                                                                                                    }
+                                                    console.log('TIP Debug: Applied alt text:', altInput.value);
+                                                }
 
                                                 // Apply dimensions if provided
                                                 if (widthInput?.value) {
                                                     img.setAttribute('width', widthInput.value);
                                                     img.style.width = widthInput.value + 'px';
-                                                                                                    }
+                                                    console.log('TIP Debug: Applied width:', widthInput.value);
+                                                }
 
                                                 if (heightInput?.value) {
                                                     img.setAttribute('height', heightInput.value);
                                                     img.style.height = heightInput.value + 'px';
-                                                                                                    }
+                                                    console.log('TIP Debug: Applied height:', heightInput.value);
+                                                }
                                             });
                                         }
                                     }, 100);
@@ -564,7 +729,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         },
         content_style: `
             body {
-    padding: 10px;
+                padding: 10px;
                 font-family: "Open Sans", sans-serif;
                 overflow-x: auto;
             }

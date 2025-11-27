@@ -329,7 +329,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "workOrder":                this.currentWorkOrder.workOrder,
                 "stepOrder":                this.specificInstruction.stepOrder,
                 "stepOrderSub":             this.specificInstruction.stepOrderSub,
-                "routeRev":                 this.currentWorkOrder.routeRev,
+                "auditTrailRevision":       this.currentWorkOrder.auditTrailRevision,
                 "operationCode":            this.specificInstruction.operationCode,
                 "businessUnit":             this.userData.businessUnit,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
@@ -512,12 +512,15 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "dataField":    'templateRouteRevUsed',
             "caption":      lang.ROUTE_TEMPLATE_REV,
             "allowEditing": false
-        }, {
-            "alignment":    'center',
-            "dataField":    'woRoutingTemplateRev',
-            "caption":      lang.WO_TEMPLATE_REV,
-            "allowEditing": false
-        }, {
+        },
+        // TFS-2506375: Removed WO_TEMPLATE_REV column from mass update grid per requirements. Field still exists in backend data but should not be displayed to users.
+        // {
+        //     "alignment":    'center',
+        //     "dataField":    'woRoutingTemplateRev',
+        //     "caption":      lang.WO_TEMPLATE_REV,
+        //     "allowEditing": false
+        // },
+        {
             "alignment":    'center',
             "dataField":    'productGroup',
             "caption":      lang.PRODUCT_GROUP,

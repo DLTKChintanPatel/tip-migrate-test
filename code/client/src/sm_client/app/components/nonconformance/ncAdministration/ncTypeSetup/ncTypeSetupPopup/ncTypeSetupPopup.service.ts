@@ -1,3 +1,4 @@
+// LINT_TAG FD4E992A19B797076C28ABCA4B0E45BF4AD91DAAA6F4A5F8C973AB58A79DA00
 'use strict';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -49,7 +50,10 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_PREDISP_POPUP_13,
         TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP,
         TIP_POPUP_IDS.NC_WORK_CENTER_POPUP,
-        TIP_POPUP_IDS.NC_DISP_POPUP_7]
+        TIP_POPUP_IDS.NC_DISP_POPUP_7,
+        TIP_POPUP_IDS.NC_DEVICE_HISTORY_POPUP,
+        TIP_POPUP_IDS.NC_GENERIC_POPUP_4
+      ]
     }
 
     getPopup75SerialNumGridColumns(lang: Map<string, string>): TipGridColumn[] {

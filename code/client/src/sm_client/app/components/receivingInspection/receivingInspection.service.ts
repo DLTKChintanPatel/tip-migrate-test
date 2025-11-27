@@ -1,3 +1,4 @@
+// LINT_TAG FCD26CB87D6AB5F6A69422C04D475CC979740B722262B29B6625B0AD847583D
 'use strict';
 
 import { Injectable } from "@angular/core";
@@ -37,9 +38,11 @@ import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice
 import { GetTotalNcQtyForLinkedNCRequestDTO } from "src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model";
 import { AllCombineAttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model";
 import { Observable } from "rxjs";
-import { RiCustomDataGetResponseDTO } from "src/sm_client/app/common/dataservice/dto/riCustomDataGetResponseDTO.model";
-import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
-import { CombineAttachmentResponseDTO } from "src/sm_client/app/common/dataservice/dto/combineAttachmentResponseDTO.model";
+import { RiCustomDataGetResponseDTO } from "../../common/dataservice/dto/riCustomDataGetResponseDTO.model";
+import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
+import { CombineAttachmentResponseDTO } from "../../common/dataservice/dto/combineAttachmentResponseDTO.model";
+import { SiPwAdminResponseDTO } from "../../common/dataservice/dto/siPwAdminResponseDTO.model";
+import { RiPwadminResponseDTO } from "../../common/dataservice/dto/riPwadminResponseDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -48,17 +51,17 @@ export class ReceivingInspectionService {
     constructor(public angularDataService: AngularDataService) {}
 
     updateRiIdentificationRecord(params: RIIdentificationRecordDTO) {
-      
+
        return this.angularDataService.updateRiIdentificationRecord(params).pipe(map(response => response.body));
     }
 
     saveRITransactList(params: RITransactListRequestDTO) {
-       
+
         return this.angularDataService.saveRITransactList(params).pipe(map(response => response.body));
     }
 
     getRiCriteriaList(params: RICriteriaRequestDTO) {
-      
+
        return this.angularDataService.getRiCriteriaList(params).pipe(map(response => response.body));
     }
 
@@ -67,22 +70,21 @@ export class ReceivingInspectionService {
     }
 
     getRiInstructionMemoText(params: InspectionMemoRequestDTO ) {
-       
+
         return this.angularDataService.getRiInstructionMemoText(params).pipe(map(response => response.body));
     }
 
-    getRIIdent(params: RIIdentificationRequestDTO) {
-        
+    getRIIdent(params: RIIdentificationRequestDTO): Observable<RIIdentificationRecordDTO> {
         return this.angularDataService.getRIIdent(params).pipe(map(response => response.body));
     }
 
     riGetRiFirstArticle(params: RICriteriaAuxRequestDTO) {
-      
+
         return this.angularDataService.riGetRiFirstArticle(params).pipe(map(response => response.body));
     }
 
     riSaveRiFirstArticle(params: RIFirstArticleResponseDTO) {
-      
+
         return this.angularDataService.riSaveRiFirstArticle(params).pipe(map(response => response.body));
     }
 
@@ -91,27 +93,27 @@ export class ReceivingInspectionService {
     }
 
     saveRiMaster(params: RiMasterSaveRequestDTO) {
-       
+
         return this.angularDataService.saveRiMaster(params).pipe(map(response => response.body));
     }
 
     riGetPurchasingDetail(params: RICriteriaAuxRequestDTO) {
-       
+
         return this.angularDataService.riGetPurchasingDetail(params).pipe(map(response => response.body));
     }
 
     riReverseRiRecord(params: RIIdentificationRequestDTO) {
-      
+
        return this.angularDataService.riReverseRiRecord(params).pipe(map(response => response.body));
     }
 
     saveOrUpdateSpcSession(request: SpcSessionUpdateRequestDTO) {
-      
+
         return this.angularDataService.saveOrUpdateSpcSession(request).pipe(map(response => response.body));
     }
 
     registerSpcNumResults(request: SpcNumResultsRegisterRequestDTO) {
-       
+
         return this.angularDataService.registerSpcNumResults(request).pipe(map(response => response.body));
     }
 
@@ -120,17 +122,17 @@ export class ReceivingInspectionService {
     }
 
     listSpcCriteria(request: SpcCriteriaListRequestDTO) {
-      
+
         return this.angularDataService.listSpcCriteria(request).pipe(map(response => response.body));
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-      
+
        return this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body));
     }
 
     updateRecordsToElementsRelation ( params: EnableCustomDataCaptureRequestDTO ) {
-       
+
         return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(response => response.body));
     }
 
@@ -139,22 +141,21 @@ export class ReceivingInspectionService {
     }
 
     saveCustomElementDataForRi (params: RiCustomDataSaveRequestDTO) {
-       
+
         return this.angularDataService.saveCustomElementDataForRi(params).pipe(map(response => response.body));
     }
 
     validateInspectionCompleteForInventoryList (params) {
-      
+
        return this.angularDataService.validateInspectionCompleteForInventoryList(params).pipe(map(response => response.body));
     }
 
-    getRiPwAdmin (params: pwAdminRequestDTO) {
-      
-       return this.angularDataService.getRiPwAdmin(params).pipe(map(response => response.body));
+    getRiPwAdmin (params: pwAdminRequestDTO): Observable<RiPwadminResponseDTO> {
+        return this.angularDataService.getRiPwAdmin(params).pipe(map(response => response.body));
     }
 
     getItemMaster(params: ItemMasterRequestDTO) {
-      
+
         return this.angularDataService.getItemMaster(params).pipe(map(response => response.body));
     }
 
@@ -182,7 +183,7 @@ export class ReceivingInspectionService {
         return this.angularDataService.getSIConfig(params).pipe(map(response => response.body));
     }
 
-    getSiPwAdmin(params: pwAdminRequestDTO) {
+    getSiPwAdmin(params: pwAdminRequestDTO): Observable<SiPwAdminResponseDTO> {
         return this.angularDataService.getSiPwAdmin(params).pipe(map(response => response.body));
     }
 
@@ -243,7 +244,8 @@ export class ReceivingInspectionService {
             "alignment": 'center',
             "dataField": 'clauseDesc',
             "caption":   lang['DESCRIPTION']
-        }];
+        },
+        ];
         return columns;
     }
 

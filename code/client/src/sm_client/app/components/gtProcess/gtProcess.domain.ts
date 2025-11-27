@@ -1,29 +1,33 @@
+// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { GtProcessResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessResponseDTO.model';
-import { DomainEventTypes} from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
-import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/gtResultToolUsage.model';
-import { GtCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/gtCritRequiredTools.model';
-import { GtProcessItemDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessItemDTO.model';
-import { QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
-import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
-import { GtCalRecord } from 'src/sm_client/app/common/dataservice/domain/gtCalRecord.model';
-import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
-import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
-import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
-import { GtCalResult } from 'src/sm_client/app/common/dataservice/domain/gtCalResult.model';
-import { GtProcCalibResultsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
-import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
+import { GtProcessResponseDTO } from '../../common/dataservice/dto/gtProcessResponseDTO.model';
+import { DomainEventTypes} from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { gtToolCriteriaDTO } from '../../common/dataservice/dto/gtToolCriteriaDTO.model';
+import { GtResultToolUsage } from '../../common/dataservice/domain/gtResultToolUsage.model';
+import { GtCritRequiredTools } from '../../common/dataservice/domain/gtCritRequiredTools.model';
+import { GtProcessItemDTO } from '../../common/dataservice/dto/gtProcessItemDTO.model';
+import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GtStatus } from '../../common/dataservice/domain/gtStatus.model';
+import { GOperationStatus } from '../../common/dataservice/domain/gOperationStatus.model';
+import { GtCalRecord } from '../../common/dataservice/domain/gtCalRecord.model';
+import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
+import { GtType } from '../../common/dataservice/domain/gtType.model';
+import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { GtCalResult } from '../../common/dataservice/domain/gtCalResult.model';
+import { GtProcCalibResultsResponseDTO } from '../../common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
+import { GtUpdateCaliResultsRequestObj } from '../../common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
+import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
-export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
+const KEY_NAME = 'compositeKey';
+
+export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED' | 'GT_ROW_SELECTED'
 | 'RECORD_CHANGED'
 | 'SEND_QB_PREP'
 | 'PREP_QUERYBUILDER'
@@ -39,7 +43,7 @@ export type GtCalResultExt = GtCalResult & {
 @Injectable({
   providedIn: 'root',
 })
-export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes, any>{
+export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtProcessDomainEventTypes>{
     memoMap: Map<any, any>;
     isStateFromGtUIConfig: boolean;
     gtSelectRow: any;
@@ -76,7 +80,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     lockedByOther: boolean;
     currentProcessChoice: string;
     ncPwadmin: NcPwadmin;
-    tipDownloadFileComponent: TipDownloadFileComponent; 
+    tipDownloadFileComponent: TipDownloadFileComponent;
     locus: string;
     gtPreviewCriteria: any;
     gtProcessOrig: any;
@@ -93,6 +97,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     gtProcessListGridState: any;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
+    gtListForReportDownload: any[];
     allAttachmentBar: TipAttachmentBarComponent[];
     gtData: any;
     topicSubscribers: any[] = [];
@@ -100,6 +105,8 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     isRecordRefreshing?: boolean = false;
     wasRecordLockbyOther?: boolean = false;
     previousQueryScheduleAssetOnly: boolean = true;
+    isPivotGridUpdated: boolean = false;
+    listGridLoadModule: string;
 
     constructor () {
         super();
@@ -129,6 +136,12 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
         this.allAttachmentBarSettings = [];
         this.validationMap = new Map();
         this.accessType = null;
+        this.gtListForReportDownload = [];
+        this.initGridStateInfo();
+    }
+
+    initGridStateInfo() {
+       this.resetGridStateInfo(KEY_NAME);
     }
 
     createRecord() {
@@ -182,6 +195,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
 
     setGtSelectRow(selectRow: any): void {
         this.gtSelectRow = selectRow;
+        this.setSelectedHeaderRowIndex(this.currentGtRecordIndex);
     }
 
     getCurrentGtIndex(): number {
@@ -198,6 +212,10 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
 
     setGtProcessListGridState(state: any): void {
         this.gtProcessListGridState = state;
+    }
+
+     getKeyName(): string {
+        return KEY_NAME;
     }
 
 }

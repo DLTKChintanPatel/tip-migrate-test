@@ -177,8 +177,8 @@ export class PersonnelIdFindFormComponent implements OnInit {
     }
 
     personnelIdGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     personnelIdGridClickCancel() {
@@ -191,7 +191,7 @@ export class PersonnelIdFindFormComponent implements OnInit {
     }
 
     showFindForm(multiSelect?: boolean, isInstructor?: boolean, moduleInfo?: ModuleInfo) {
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.isInstructor = isInstructor ? isInstructor: false;
         if(moduleInfo && moduleInfo.allowOnlyDepartment) {

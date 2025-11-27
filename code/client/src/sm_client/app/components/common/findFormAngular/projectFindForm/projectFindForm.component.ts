@@ -16,6 +16,7 @@ import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.m
 import {FindFormProjectListRequestDTO} from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
   selector: 'tip-project-find-form',
@@ -189,23 +190,26 @@ export class ProjectFindFormComponent implements AfterViewInit {
       }
 
     clickProjectOkFunction() {
-          this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
-          this.findFormComponent.hideFindForm();
+        this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
       }
 
     projectGridClickCancel() {
-          this.onCancelClicked.emit();
-          this.findFormComponent.hideFindForm();
+        this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
       }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
         this.findFormComponent.hideFindForm();
+        if(!listNullOrEmpty(selectedRows)) {
+            this.onOkClicked.emit(selectedRows);
+        }
     }
 
     clickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {
@@ -216,7 +220,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
     showFindForm(params?: any, multiSelect?: boolean) {
         this.clearFields();
 	    this.additionalParams = params ? params : null;
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

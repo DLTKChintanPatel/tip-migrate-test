@@ -801,8 +801,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
  
     downloadReport(): void {
         hideModal('#processReport');
-        this.tipDownloadFileComponent
-            .downloadFileFromServer({method: "PUT", name: 'cm/cmProcessReport', fields: this.prepParamsForReport()});
+        const reportParams = this.prepParamsForReport();
+        const listContainer = (reportParams.reportOption != "listOfAllCm") ? "cmsnList" : null;
+        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'cm/cmProcessReport', fields: reportParams, listContainer: listContainer});
     }
 
     prepParamsForReport() : CmReportRequestDTO {
@@ -1007,7 +1008,6 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     canCreateCa (): boolean {
         return !(this.isScreenReadOnly() ||
-                lodash.get(this.domain.getCmType(), "cmStyle", "" ) == "engineeringChangeRequest" ||
                 lodash.get(this.domain.getCmRecord(), "caNum", null) != null ||
                 lodash.get(this.domain.getCmType(), "usingCaTrace", "F" ) != "T" ||
                 lodash.get(this.domain, "cmPwadmin.allowCaDocumentCreation", "F") != "T" ||
