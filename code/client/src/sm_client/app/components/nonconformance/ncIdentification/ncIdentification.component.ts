@@ -717,9 +717,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.setPartExtendedCost();
                 this.locationFactoryWorkCenterChanged();
                 this.getWorkOrder();
-                if (this.isSfeLinkedSerializedNc() && this.stateParams && this.stateParams.stateToReturn !== "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate") {
-                    this.handleLinkedSerializedAssignment(true);
-                }
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDataFromOtherModToNc();
             } else if (this.domain.isNcCreating && this.ncType.activateDispositionManager === 'T') {
@@ -782,16 +779,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.workOrder = null;
                 }
             });
-        }
-    }
-
-    isSfeLinkedSerializedNc(): boolean {
-        return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
-    }
-
-    handleLinkedSerializedAssignment(forceUseWoSerial: boolean): void {    //Always use work order serials if NC is created from SFE
-        if (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial) {
-            this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
         }
     }
 
@@ -866,18 +853,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (this.domain.isNcCreating && (!this.serialsAlreadyAssigned && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
                     if (pprom) {
                         pprom.then(() => {
-                            if (this.isSfeLinkedSerializedNc()) {
-                                this.handleLinkedSerializedAssignment(true);
-                            } else {
-                                this.popUpTracebilityModal();
-                            }
+                            this.popUpTracebilityModal();
                         });
                     } else {
-                        if (this.isSfeLinkedSerializedNc()) {
-                            this.handleLinkedSerializedAssignment(true);
-                        } else {
-                            this.popUpTracebilityModal();
-                        }
+                        this.popUpTracebilityModal();
                     }
                 } else {
                     this.saveNcDataToDb();
@@ -6965,16 +6944,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
 
-        if (this.domain.isNcCreating && this.isSfeLinkedSerializedNc()) {
-            this.addLinkedSerials(serialNumbers);
-        } else {
-            this.woQtyToAdd = this.assignGridData.length;
-            if ( this.assocWo ) {
-                this.assocWo.addedWoQty = this.woQtyToAdd;
-                this.appendAssocWO(this.assocWo);
-            }
-            this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+        this.woQtyToAdd = this.assignGridData.length;
+        if ( this.assocWo ) {
+            this.assocWo.addedWoQty = this.woQtyToAdd;
+            this.appendAssocWO(this.assocWo);
         }
+        this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
     }
 
     autoAllocateWorkOrderTracebility(workOrder: string): void {
@@ -6996,16 +6971,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 for (let i = 0; i < serials.length; i++) {
                     serialNumbers.push(serials[i].serialnum);
                 }
-                if (this.isSfeLinkedSerializedNc()) {
-                    this.addLinkedSerials(serialNumbers);
-                } else {
-                    let selectedNcLetterLines = [];
-                    if (!listNullOrEmpty(this.ncData.nclines)) {
-                        selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
-                    }
-                    this.appendAssocWO(this.assocWo);
-                    this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+                let selectedNcLetterLines = [];
+                if (!listNullOrEmpty(this.ncData.nclines)) {
+                    selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
                 }
+                this.appendAssocWO(this.assocWo);
+                this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
             }
         });
     }
