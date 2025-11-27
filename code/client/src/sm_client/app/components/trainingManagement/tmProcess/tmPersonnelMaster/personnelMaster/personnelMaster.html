@@ -30,7 +30,7 @@
                         maxlength="50" 
                         [(ngModel)]="domain.currentRecord.personnelId" 
                         (ngModelChange)="domain.recordIsEdited()" 
-                        [disabled]="isScreenReadOnly() || (domain.currentRecord?.tmPersonnelPk > 0 && domain.currentRecord?.personnelId && !domain.recordEdited)" 
+                        [disabled]="isScreenReadOnly() || (domain.currentRecord?.tmPersonnelPk > 0 && domain.currentRecord?.personnelId)" 
                         capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PERSONNEL_ID, 'Personnel_ID', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:3')">
                     </div>
                 </div>
