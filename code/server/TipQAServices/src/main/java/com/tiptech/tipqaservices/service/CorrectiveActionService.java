@@ -1184,17 +1184,19 @@ public class CorrectiveActionService extends BaseDAO {
             Date indexDate = caTaskPlanDTO.getDateExtended() != null ? caTaskPlanDTO.getDateExtended() : caTaskPlanDTO.getDateActionDue();
             caTaskPlanDTO.setNextEscDate(nextDateInRange.calculateNextDate(indexDate, request.getEscNotifyWfl(), caTaskPlanDTO.getBusinessUnit()));
         }
-        //Send email on assignedTo field change
-        if((("WFL".equals(caRecord.getCaStatus()) && "W".equals(caTypeHistObj.getStatusForTaskEmail())) || ("WCA".equals(caRecord.getCaStatus()) && "P".equals(caTypeHistObj.getStatusForTaskEmail())))
-                && (((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null)
-                && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()))
-                || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))
-                && "T".equals(caTypeHistObj.getSendTaskEmailAssigned())){
-            CaTaskPlan caTaskPlanCpy = new CaTaskPlan();
-            copyProperties(caTaskPlanDTO,caTaskPlanCpy);
-            notificationTemplateService.writeEmailRecordForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), "", false, caTaskPlanDTO.getAssignTo(), "", true,
-                    caTaskPlanDTO.getAssignTo(), false, caTaskPlanCpy, false, false);
-        }
+        //Send email on assignedTo field change - DISABLED to prevent duplicate emails
+        // Email sending is now handled by the bulk email API (TaskPlanService.sendTaskPlanAssigneeEmailForCa)
+        // Called from client after save completes via /sendTaskPlanAssignEmails endpoint
+//        if((("WFL".equals(caRecord.getCaStatus()) && "W".equals(caTypeHistObj.getStatusForTaskEmail())) || ("WCA".equals(caRecord.getCaStatus()) && "P".equals(caTypeHistObj.getStatusForTaskEmail())))
+//                && (((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null)
+//                && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo()))
+//                || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo())))
+//                && "T".equals(caTypeHistObj.getSendTaskEmailAssigned())){
+//            CaTaskPlan caTaskPlanCpy = new CaTaskPlan();
+//            copyProperties(caTaskPlanDTO,caTaskPlanCpy);
+//            notificationTemplateService.writeEmailRecordForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), "", false, caTaskPlanDTO.getAssignTo(), "", true,
+//                    caTaskPlanDTO.getAssignTo(), false, caTaskPlanCpy, false, false);
+//        }
         //Clear escalation fields on clear of assigned to field
         if (isNullorEmpty(caTaskPlanDTO.getAssignTo()) && !isNullorEmpty(caTaskPlanOrig.getAssignTo())) {
             caTaskPlanDTO.setLastEscLoginid(null);
