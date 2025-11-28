@@ -243,12 +243,13 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 "groupPaging": true
             };
         }
-        gridConfig.scrolling.mode = 'standard';
+        gridConfig.scrolling.mode = 'virtual';
         gridConfig.paging = {
             "enabled":  true,
             "pageSize": 50
         };
         gridConfig.pager = {
+            "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 50, 100, 200 ],
             "showInfo":             true
