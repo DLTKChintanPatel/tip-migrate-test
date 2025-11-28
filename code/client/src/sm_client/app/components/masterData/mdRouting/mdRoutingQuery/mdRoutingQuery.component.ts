@@ -116,6 +116,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
             "routingRevision":  this.queryData.routingRevision,
             "alternate":        this.queryData.alternate,
             "hostOrganization": this.queryData.hostOrganization,
+            "hostManaged":      this.queryData.hostManaged === true ? "T" : this.queryData.hostManaged === false ? "F" : "",
             "orgRouteCode":     this.queryData.orgRouteCode ?  this.queryData.orgRouteCode.toUpperCase() : "",
             "ncNumber":         this.queryData.ncNumber ? this.queryData.ncNumber.toUpperCase() : "",
             "dateRevisedFrom":  this.queryData.dateRevisedFrom ? dateToFrmtDate(this.queryData.dateRevisedFrom) : null,

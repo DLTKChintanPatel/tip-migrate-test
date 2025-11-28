@@ -22,21 +22,13 @@
                 system.</comment>
       </column>
     </property>
-<!--    <property name="alwAddRequirement" type="string">
-      <column name="ALW_ADD_REQUIREMENT" not-null="true" length="1">
-        <comment>Allow to add requirement</comment>
+    <property name="alwManageHostRouting" type="string">
+      <column name="ALLOW_MANAGE_HOST_ROUTING" not-null="true" length="1" default="'F'">
+        <comment>
+          This parameter combined with GBusinessUnit.createOutboundHostRoutingRecords, indicates if Outbound Routing records should be created from Routing > Operation Step Relations.
+        </comment>
       </column>
     </property>
-    <property name="allowApprovalOverride" type="string">
-      <column name="ALLOW_APPROVAL_OVERRIDE" not-null="true" length="1">
-        <comment>Allow to override approval</comment>
-      </column>
-    </property>
-    <property name="alwEditWorkOrder" type="string">
-      <column name="ALW_EDIT_WORK_ORDER" not-null="true" length="1">
-        <comment>Allow user to modify Work Order Operations from the Work Instruction Menu Screen</comment>
-      </column>
-    </property>-->
   </class>
 
   <database-object>

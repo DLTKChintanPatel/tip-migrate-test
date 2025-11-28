@@ -80,6 +80,7 @@ import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import jakarta.validation.constraints.Null;
 import org.apache.commons.collections4.map.HashedMap;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -3907,7 +3908,18 @@ public class InterfaceToTipQaDataService {
                         routeCode.getRoutingRevision(), routeCode.getAlternate()));
                 logger.debug("MFGDEBUG =>Done associating WO Operation Steps " + gOperationSteps);
             }
+            int totalSteps = gOperationSteps.size();
+            int includedSteps = 0;
+
             for (GRouteOperationSteps opSp : gOperationSteps) {
+                // TFS-2093935-JMW-0017: Skip future-dated or expired routing steps
+                if(opSp.getStartDate() != null && opSp.getStartDate().after(now)) {
+                    continue;
+                }
+                if(opSp.getEndDate() != null && opSp.getEndDate().before(now)) {
+                    continue;
+                }
+                includedSteps++;
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 String[] skipProperties = {"auditTrailRevision"};
                 copyProperties(workOrder, gWorkOrderOperationSteps, skipProperties);
@@ -3942,6 +3954,10 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+            }
+            if(includedSteps < totalSteps) {
+                logger.debug("TFS-2093935: WO {} date filtering: included {}/{} routing steps",
+                        workOrder.getWorkOrder(), includedSteps, totalSteps);
             }
         } else if (!isNullorEmpty(workOrder.getWorkOrderTemplateUsed())) {
             logger.debug("MFGDEBUG =>The WO did not have Template Route Code SET ");
@@ -6109,6 +6125,8 @@ public class InterfaceToTipQaDataService {
                                 // will only come here if route code is new, since we are searching route code by routeNumber 1
                                 gRouting.setRouteNumber(1);
                             }
+                            // TFS-2093935-JMW-0016.01: Mark routing as Host Managed for all interface imports (agnostic)
+                            gRouting.setHostManaged("T");
                             gRouting.setDateModified(currentDate);
                             gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             Boolean saveResult = true;
@@ -6182,7 +6200,11 @@ public class InterfaceToTipQaDataService {
                             op.setAlternate(stgRouting.getAlternate());
                             op.setWorkCenter(stgRouting.getWorkCenter());
                             op.setOperationHours(stgRouting.getOperationHours());
-
+                            // TFS-2093935-JMW-0015.01: Transfer date effectiveness fields (agnostic for all interfaces
+                            if(stgRouting.getStartDate() != null) op.setStartDate(stgRouting.getStartDate());
+                            else {
+                                logger.warn("START_DATE is NULL in staging for route: {}", stgRouting.getRouteCode());
+                            }op.setEndDate(stgRouting.getEndDate()); // NULL is valid for END_DATE
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
                             } catch (Exception ex) {

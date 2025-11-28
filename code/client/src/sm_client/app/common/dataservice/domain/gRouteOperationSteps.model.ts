@@ -45,4 +45,7 @@ export interface GRouteOperationSteps extends DomainBase {
     origBusinessUnit?: string;
     preventIfPriorIncomplete?: string;
     stepQty?: number;
+    // TFS-2093935-JMW-0013.01, 0013.08: Date effectiveness
+    startDate?: Date;
+    endDate?: Date;
 }

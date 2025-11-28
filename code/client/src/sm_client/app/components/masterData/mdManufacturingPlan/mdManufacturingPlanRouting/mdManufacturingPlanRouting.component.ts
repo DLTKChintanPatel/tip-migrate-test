@@ -155,7 +155,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 });
             }
             if (this.domain.fromRemoveRouting) {
-                this.domain.routingData = {};
+                this.domain.routingData = {
+                    gRouteCode: {},
+                    operationSteps: []
+                };
                 this.domain.fromRemoveRouting = false;
             }
         }); 
@@ -592,7 +595,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
                         // Skip warning if current Routing Revision is 'NEW' or matches selected route
                         if (currentRoutingRevision !== selectedRoutingRevision && currentRoutingRevision !== 'NEW') {
-                            let message = this.getVariMessage('SOFT-UM-0001')
+                            let message = this.getVariMessage('ROUTING_REV_MISMATCH_WITH_MFG_PLAN_HEADER')
                                 .replace('%1%', selectedRoutingRevision)
                                 .replace('%2%', currentRoutingRevision);
 
@@ -624,8 +627,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                         const isNew = currentRoutingRevision === 'NEW';
 
                         if (!bothMatch && !isNew) {
-                            // TFS-2506384 JMW-0009.03: Show SOFT-UM-0002 warning
-                            let message = this.getVariMessage('SOFT-UM-0002')
+                            // TFS-2506384 JMW-0009.03: Show PART_REV_MISMATCH_WITH_ROUTING_REV warning
+                            let message = this.getVariMessage('PART_REV_MISMATCH_WITH_ROUTING_REV')
                                 .replace('%1%', currentPartRevision)
                                 .replace('%2%', routingRevision);
 
@@ -879,7 +882,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.unsubscribeRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService , this.mfgRoutingDomain);
                     this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                     this.domain.routingData = {
-                        "gRouteCode": data.routeCode
+                        "gRouteCode": data.routeCode || {},
+                        "operationSteps": []
                     };
 
                     // TFS-2506384: Update plan header fields after removing routing
