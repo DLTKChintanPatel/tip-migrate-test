@@ -900,7 +900,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
        onDoneClick() {
            if (this.domain.stateToReturn) {
-               this.tipSharedService.uiRouter.stateService.go(this.domain.stateToReturn);
+               this.navigate([this.domain.stateToReturn]);
                this.domain.stateToReturn = null;
            }
        }

@@ -28,6 +28,7 @@ import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupRe
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 import { UserData } from "../../common/user/user";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_PROCESS" | "CA_REASSIGNED" | "CA_RECORD_CHANGED"
                         | "CANCEL_DATA_ACTION_HISTORY"| "CUSTOM_DATE_TIME_MODIFIED" | "TIP_POPUP_OK_CLICKED" | "RECORD_REFRESHED"

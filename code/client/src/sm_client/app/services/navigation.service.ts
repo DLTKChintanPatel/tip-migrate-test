@@ -1976,8 +1976,8 @@ export class NavigationService {
     
     // Unauthorizeddocumentviewer module
     'app.unauthorizeddocumentviewer': '/app/unauthorizeddocumentviewer',
-    'app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist': '/app/unauthorized-document-viewer/unauthorizeddocumentviewerlist',
-    'app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery': '/app/unauthorized-document-viewer/query',
+    'app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist': '/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerlist',
+    'app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery': '/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerquery',
     
     // Viewallocations module
     'app.viewallocations': '/app/viewallocations',
@@ -2183,32 +2183,40 @@ export class NavigationService {
    * Navigate to URL and reload specific component
    * Integrates with ComponentReloadService for targeted reloading
    */
-  navigateWithReload(url: string, stateData?: any): Promise<boolean> {
+  navigateWithReload(url: string, stateData?: any, inherit: boolean = true): Promise<boolean> {
     const [basePath] = url.split('?');
     // Schedule reload logic if needed
     this.scheduleComponentReload(basePath);
-    // Navigate using state only (not in URL)
-    return this.router.navigate([basePath], { state: stateData });
+    const finalStateData = this.getStateData(basePath, stateData, inherit);
+    return this.router.navigate([basePath], { state: finalStateData });
   }
 
-  navigate(url: any[], queryParams?: any): Promise<boolean> {
-    return this.router.navigate(url, { state: queryParams });
+  navigate( url: any[], queryParams?: any, inherit: boolean = true): Promise<boolean> {
+    inherit!!;
+    const targetUrl = Array.isArray(url) ? url.join('/') : url;
+    const stateData = this.getStateData(targetUrl, queryParams, inherit);
+    return this.router.navigate(url, { state: stateData });
   }
 
-  getStateData(url: string, queryParams?: any): any {
+  getStateData( url: string, queryParams?: any, inherit: boolean = true): any {
     const currentUrl = this.router.url;
     const targetUrl = url;
-    // Determine final state
+    const storedParams = this.stateInfoService.getCurrentStateParams() || {};
+
+    const newParams = queryParams || {};
+
+    // Check if navigating between sibling routes
+    const areSiblings = this.hasSameParent(currentUrl, targetUrl);
+
     let finalState: any;
-    if (queryParams && Object.keys(queryParams).length > 0) {
-      // Explicit params provided - use them
-      finalState = { ...queryParams };
-    } else if (this.hasSameParent(currentUrl, targetUrl)) {
-      // Sibling navigation - inherit params automatically (like UI-Router)
-      finalState = { ...this.stateInfoService.getCurrentStateParams() };
+
+    if (areSiblings || inherit) {
+      finalState = {
+        ...storedParams,  // Base: stored params
+        ...newParams      // Override: new params
+      };
     } else {
-      // Different parent - fresh navigation, no params
-      finalState = {};
+      finalState = { ...newParams };
     }
     return finalState;
   }

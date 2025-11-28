@@ -1551,7 +1551,11 @@ export const routes: Routes = [
       },
       {
         path: 'documentviewer',
-        loadComponent: () => import('./components/documentViewer/documentViewer.component').then(m => m.DocumentViewer)
+        loadChildren: () => import('./components/documentViewer/documentViewer.route').then(m => m.documentViewerRoute)
+      },
+      {
+        path: 'unauthorizeddocumentviewer',
+        loadChildren: () => import('./components/unAuthorized/dmViewer/unauthorizeddocumentviewer.route').then(m => m.unauthorizedDocumentViewerRoute)
       },
       {
         path: 'fai',

@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { of } from 'rxjs';
+import { FormsModule } from '@angular/forms';
 import $log from 'hlog';
 import { of } from 'rxjs';
 import { map } from 'rxjs/operators';

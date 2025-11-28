@@ -189,7 +189,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAuditTrailSelectedRecord = {};
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.navigationService.getCurrentParams();
         this.tinyMceLoaded = false;
         this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinymceFirstLoad = true;

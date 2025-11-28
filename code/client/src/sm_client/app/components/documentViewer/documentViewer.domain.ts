@@ -26,8 +26,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     currentSelectedRecord: DmDocumentResultDTO;
     originalGridData: (DmDocumentResultDTO) [];
     newRecord: boolean;
-    queryData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData
-    userData: DocumentViewerQueryType;
+    queryData: DocumentViewerQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -69,7 +68,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
         this.currentGridResults = [];
         this.currentSelectedRecord = null;
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList(
-            unAuthorized ? "app.unauthorizeddocumentviewer" : "app.documentviewer", "DOCUMENT_VIEWER");
+            unAuthorized ? "/app/unauthorizeddocumentviewer" : "/app/documentviewer", "DOCUMENT_VIEWER");
         this.tabInfoList.pop();
     }
     

@@ -14,7 +14,8 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import config from 'devextreme/core/config';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DmApprRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmApprRequestDTO.model';
-import * as lodash from 'lodash';
+import $log from 'hlog';
+import lodash from 'lodash';
 import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';

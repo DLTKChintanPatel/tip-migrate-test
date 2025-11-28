@@ -8,7 +8,7 @@ import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
 import { SfeListService } from "./sfeList.service";
-importlodash from 'lodash';
+import lodash from 'lodash';
 import { ConditionFormatEvent, ConditionalFormatItem } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
 import { SfeQueryBuilderComponent } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.component";

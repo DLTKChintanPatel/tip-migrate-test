@@ -295,6 +295,10 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         }
     }
 
+    navToIdentificationTab() {
+        this.navigate(['/app/gtmaster/gtmasteridentification'], {});
+    }
+
     getgtMasterRevisiomHistory(req: GtMasterHistRequestDTO) {
         return firstValueFrom(this.gtMasterGridViewService.getgtMasterRevisiomHistory(req)).then(result => result);
     }

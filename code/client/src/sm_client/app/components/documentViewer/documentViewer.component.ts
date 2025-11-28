@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from '../../services/navigation.service';
@@ -15,7 +16,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'document-viewer',
     templateUrl: './documentViewer.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
+    imports: [CommonModule, GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
     
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{

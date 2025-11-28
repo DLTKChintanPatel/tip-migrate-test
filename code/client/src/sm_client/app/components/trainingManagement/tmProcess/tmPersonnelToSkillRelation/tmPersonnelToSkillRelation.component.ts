@@ -7,7 +7,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 

@@ -2151,7 +2151,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.chData.chRecord = data.chRecord;
                     this.chRecord = data.chRecord;
                     super.setHeaderInfo( this.chRecord);
-                    this.tipSharedService.uiRouter.stateService.go( 'app.complainthandling.chapprovals', {}, { "reload": 'app.complainthandling.chapprovals' } );
+                    this.navigateWithReload( '/app/complainthandling/chapprovals', {} );
                 }
             } );
         }

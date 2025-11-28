@@ -103,7 +103,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, nonconformanceService?: NonconformanceService, router: Router) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, nonconformanceService: NonconformanceService, router: Router) {
         super("ncTaskPlanTemplateFormView", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService, router);
 
         this.ncTaskPlanTemplateFormViewService = ncTaskPlanTemplateFormViewService;

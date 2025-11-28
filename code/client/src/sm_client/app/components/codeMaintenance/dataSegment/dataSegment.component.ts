@@ -198,6 +198,6 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
 
     deleteOrReactivatePerformed() {
         this.domain.dispatchEvent('DELETE_OR_REACTIVATE_SEGMENT');
-        this.uiRouter.stateService.go("app.datasegment.datasegmentlist", {}, {"reload": true});
+        this.navigateWithReload("/app/datasegment/datasegmentlist");
     }
 }

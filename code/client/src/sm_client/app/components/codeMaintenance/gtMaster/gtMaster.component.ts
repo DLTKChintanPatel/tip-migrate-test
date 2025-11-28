@@ -28,6 +28,8 @@ import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipNavigationBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -46,7 +48,8 @@ type ProcessReportOption = {
         TipDownloadFileComponent,
         TipAttachmentBarComponent,
         TipEmailReportComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        TipNavigationBarComponent
     ]
 })
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {

@@ -23,6 +23,7 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
 import { GtMasterHistResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterHistResponseDTO.model";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type GtMasterDomainEventType = "SAVE_DATA" | "CANCEL_DATA" | "DELETE_DATA" | "RECORD_CHANGED" | "GT_MASTER_PRINT_LABELS" | "SET_WARNING_MESS" | "DATA_MODIFIED" | "RECORD_REFRESHED";
 

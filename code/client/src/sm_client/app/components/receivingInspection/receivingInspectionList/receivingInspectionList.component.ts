@@ -104,7 +104,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         super.onInit();
 
         if (this.tipSharedService.navigationService.getCurrentParams().data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
         }
 
         this.receivingInspectionGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RECEIVING_INSPECTION_LIST_GRID_CONTAINER;
@@ -486,7 +486,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     }
 
     navigateToIdentification(): void {
-        this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
+        this.navigate(['app.receivinginspection.receivinginspectionidentification']);
     }
 
     getListGridConfig(self) {

@@ -385,7 +385,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
                             let paramsToNC = { "data": { "params": query } } ;
-                            this.router.navigate(['/app/nonconformance/identification'], { queryParams: paramsToNC, skipLocationChange: false });
+                            this.navigate(['/app/nonconformance/ncidentification'], paramsToNC, false);
                             return;
                         }
                     } else {
@@ -398,7 +398,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
                             //Clear the url-params by setting inherit to false
                             document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
-                            this.router.navigate(['/app/nonconformance/identification'], { queryParams: params, skipLocationChange: false });
+                            this.navigate(['/app/nonconformance/ncidentification'], params, false);
                             return;
                         }
                     }
@@ -414,7 +414,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
                             let paramsToRI = { "data": { "params": query } } ;
-                            this.router.navigate(['/app/receivinginspection/receivinginspectionidentification'], { queryParams: paramsToRI, skipLocationChange: false });
+                            this.navigate(['/app/receivinginspection/receivinginspectionidentification'], paramsToRI, false);
                             return;
                         }
                     }
@@ -430,18 +430,18 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].IN_PROCESS_INSPECTION;
                             let paramsToIP = { "data": { "params": query } } ;
-                            this.router.navigate(['/app/ip-inspection/identification'], { queryParams: paramsToIP, skipLocationChange: false });
+                            this.navigate(['/app/ipinspect/ipinspectident'], paramsToIP, false);
                             return;
                         }
                     } else if (state.includes("/app/ipinspect/ipinspectlist")) {
-                        this.router.navigate(['/app/ip-inspection/list'], { queryParams: {}, skipLocationChange: false });
+                        this.navigate(['/app/ipinspect/ipinspectlist'], {}, false);
                         return;
                     }
                 }
             }
 
             if (this.userData.menuAccessMap.IPfrmIpInspect4 && !objectIsEmpty(this.userData.userParameters) && !this.userData.userParameters.urlParams) {
-                this.router.navigate(['/app/ip-inspection/list'], { queryParams: {} });
+                this.navigate(['/app/ipinspect/ipinspectlist'], {}, false);
                 return;
             }
 
@@ -453,7 +453,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "casn": this.stateParams.casn
                     };
                     if (state !== "" && params.casn !== "") {
-                        this.router.navigate(['/app/corrective-action/identification'], { queryParams: params, skipLocationChange: false });
+                        this.navigate(['/app/correctiveaction/caidentification'], params, false);
                         return;
                     }
                 }
@@ -466,7 +466,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "chsn": this.stateParams.chsn
                     };
                     if (state !== "" && params.chsn !== "") {
-                        this.router.navigate(['/app/complainthandling/chidentification'], { queryParams: params, skipLocationChange: false });
+                        this.navigate(['/app/complainthandling/chidentification'], params, false);
                         return;
                     }
                 }
@@ -474,7 +474,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to DM identification from other app
             if (this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("/app/documentmanagement.dmprocess")) {
+                if (state && state.includes("/app/documentmanagement/dmprocess")) {
                     if (this.userData.menuAccessMap.DMfrmDmProcess646) {
                         let params = {
                             "dmsn": this.stateParams.dmsn
@@ -510,12 +510,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to APQ identification from other app
             if (this.userData.menuAccessMap.APQfrmApqProcess1075 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.advproductquality")) {
+                if (state && state.includes("/app/advproductquality")) {
                     let params = {
                         "apqsn": this.stateParams.apqsn
                     };
                     if (state !== "" && params.apqsn !== "") {
-                        this.router.navigate(['/app/advanced-product-quality/identification'], { queryParams: params, skipLocationChange: false });
+                        this.navigate(['/app/advproductquality/apqidentification'], params, false);
                         return;
                     }
                 }
@@ -524,12 +524,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to CM identification from other app
             if (this.userData.menuAccessMap.CMfrmCmProcess1130 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.changemanagement")) {
+                if (state && state.includes("/app/changemanagement")) {
                     let params = {
                         "cmsn": this.stateParams.cmsn
                     };
                     if (state !== "" && params.cmsn !== "") {
-                        this.uiRouter.stateService.go(state, params, { "inherit": false });
+                        this.navigate([state], params, false);
                         return;
                     }
                 }
@@ -538,19 +538,19 @@ export class TransferComponent extends BaseComponentController implements OnInit
             //This is for redirecting to RSK identification from other app
             if (this.userData.menuAccessMap.RSKfrmRskProcess1114 && this.stateParams) {
                 let state = this.stateParams.state;
-                if (state && state.includes("app.riskmanagement")) {
+                if (state && state.includes("/app/riskmanagement")) {
                     let params = {
                         "rsksn": this.stateParams.rsksn
                     };
                     if (state !== "" && params.rsksn !== "") {
-                        this.uiRouter.stateService.go(state, params, { "inherit": false });
+                        this.navigate([state], params, false);
                         return;
                     }
                 }
             }
         }
         if (this.userData.dmViewerOnly) {
-            this.router.navigate(['/app/document-viewer/query']);
+            this.navigate(['/app/documentviewer/documentviewerquery']);
             return;
         }
         // new tab will not allow params so session storage will be used
@@ -582,34 +582,34 @@ export class TransferComponent extends BaseComponentController implements OnInit
         let url = new URL(originalUrl);
         this.stateParams.state = url.searchParams.get("state");
         this.stateParams.module = url.searchParams.get("module");
-        if (this.stateParams.state && this.stateParams.state.includes("app.nonconformance")) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/nonconformance")) {
             this.stateParams.ncsn = url.searchParams.get("ncsn");
         }
-        if(this.stateParams.state && this.stateParams.state.includes("app.receivinginspection")){
+        if(this.stateParams.state && this.stateParams.state.includes("/app/receivinginspection")){
             this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.ipinspect")) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/ipinspect")) {
             this.stateParams.query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.correctiveaction")) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/correctiveaction")) {
             this.stateParams.casn = url.searchParams.get("casn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.complainthandling")) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/complainthandling")) {
             this.stateParams.chsn = url.searchParams.get("chsn");
         }
         if (this.stateParams.state?.includes("/app/documentmanagement/dmprocess")) {
             this.stateParams.dmsn = url.searchParams.get("dmsn");
         }
-        if (this.stateParams.state?.state.includes("/app/auditprocess")) {
+        if (this.stateParams.state?.includes("/app/auditprocess")) {
             this.stateParams.amsn = url.searchParams.get("amsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.advproductquality")) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/advproductquality")) {
             this.stateParams.apqsn = url.searchParams.get("apqsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.changemanagement")) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/changemanagement")) {
             this.stateParams.cmsn = url.searchParams.get("cmsn");
         }
-        if (this.stateParams.state && this.stateParams.state.includes("app.riskmanagement")) {
+        if (this.stateParams.state && this.stateParams.state.includes("/app/riskmanagement")) {
             this.stateParams.rsksn = url.searchParams.get("rsksn");
         }
     }
@@ -815,7 +815,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 .subscribe( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+						this.navigate(['error'], { "data": data.message });
                     } else {
                         this.ncApprovalsDataCount = data.approvalsResponseDTO;
                         this.getCurruntRevision( this.ncApprovalsDataCount );
@@ -839,7 +839,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                                 "ncsn":          localStorage.getItem('moduleSn'),
                                 "goToApprovals": true
                             };
-							this.router.navigate(['/app/nonconformance/identification'], { queryParams: params, skipLocationChange: false });
+							this.navigate(['/app/nonconformance/ncidentification'], params, false);
 							hideModal('#approvalSuccessfulModal');
                         }
                     }
@@ -972,14 +972,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 .subscribe( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.navigate(['error'], { queryParams: { "data": data.message }  });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         let sParams = {
                             "dmsn":          params.dmsn,
                             "goToApprovals": true
                         };
 						hideModal('#approvalSuccessfulModal');
-                        this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument'], { queryParams: sParams, skipLocationChange: false });
+                        this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument'], sParams, false);
 
                         //$log.info('documentprocess return values', data);
                         //this.$timeout(() => {
@@ -1045,7 +1045,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                 .subscribe( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+						this.navigate(['error'], { "data": data.message });
                     } else {
                         this.caApprovalsDataCount = data.approvalsResponseDTO;
                         this.getCurruntRevision( this.caApprovalsDataCount );
@@ -1070,7 +1070,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                                 "goToApprovals": true
                             };
 							hideModal('#approvalSuccessfulModal');
-                            this.router.navigate(['/app/corrective-action/identification'], { queryParams: params, skipLocationChange: false });
+                            this.navigate(['/app/correctiveaction/caidentification'], params, false);
                         }
                     }
                 } );
@@ -1166,7 +1166,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     "goToApprovals": true
                 };
 				hideModal('#approvalSuccessfulModal');
-                this.router.navigate(['/app/complainthandling/chidentification'], { queryParams: params, skipLocationChange: false });
+                this.navigate(['/app/complainthandling/chidentification'], params, false);
             }
         }
     }

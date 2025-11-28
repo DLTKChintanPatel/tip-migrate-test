@@ -1,7 +1,6 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { Router, RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -68,7 +67,6 @@ import { NonconformanceTaskLoadRequestDTO } from 'src/sm_client/app/common/datas
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
 import { copyLinkToClipboard } from '../../utils/clipboardUtils';
-import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
@@ -2051,7 +2049,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.domain.externalDomain.dispatchEvent("UPDATE_OP_STATUS");
             }
 
-            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+            this.navigate([stateToGo], params);
             this.domain.stateToReturn = null;
             this.domain.previousStateToReturn = null;
             this.domain.previousState = null;

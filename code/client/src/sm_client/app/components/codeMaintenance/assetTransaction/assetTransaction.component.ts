@@ -37,7 +37,7 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
         super("assetTransaction", angularDataService, navigationService, assetTransactionDomain,  tipSharedService, router);
 
         this.domain = assetTransactionDomain;
-           this.angularDataService = angularDataService;
+        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetTransactionService = assetTransactionService;
         this.vari = this.angularDataService.returnLanguage();
@@ -313,7 +313,7 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
     }
 
     isNavigationButtonHidden(): boolean {
-        return this.tipSharedService.stateInfoService.getCurrentState() == "app.assettransaction.assettransactiongridview";
+        return this.tipSharedService.stateInfoService.getCurrentState() == "/app/assettransaction/assettransactiongridview";
     }
 
     setDataOnNavigation(data: TipNavigationEvent): void {
