@@ -19,26 +19,69 @@
   SELECT @filename = 'm251124a';
 
   EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
+
+    IF @res = 1
+    BEGIN
+        PRINT 'skipped ' + @filename;
+        RETURN;
+    END;
+    ELSE
+    BEGIN
+        PRINT 'execute ' + @filename;
+
     -- =====================================================================
     -- PART 1: Add FME_STYLE and OPERATION, STEP column to database tables
     -- =====================================================================
-   BEGIN 
+     BEGIN
 
-        ALTER TABLE FME_TYPE ADD FME_STYLE VARCHAR(50);
+        -- Add FME_STYLE column to FME_TYPE if it doesn't exist
+        IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_TYPE') AND name = 'FME_STYLE')
+        BEGIN
+            ALTER TABLE FME_TYPE ADD FME_STYLE VARCHAR(50);
+            PRINT 'Added FME_STYLE column to FME_TYPE';
+        END
 
-        ALTER TABLE FME_RECORD ADD FME_STYLE VARCHAR(50);
+        -- Add FME_STYLE column to FME_RECORD if it doesn't exist
+        IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_RECORD') AND name = 'FME_STYLE')
+        BEGIN
+            ALTER TABLE FME_RECORD ADD FME_STYLE VARCHAR(50);
+            PRINT 'Added FME_STYLE column to FME_RECORD';
+        END
 
-        ALTER TABLE FME_TYPE_HIST ADD FME_STYLE VARCHAR(50);
+        -- Add FME_STYLE column to FME_TYPE_HIST if it doesn't exist
+        IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_TYPE_HIST') AND name = 'FME_STYLE')
+        BEGIN
+            ALTER TABLE FME_TYPE_HIST ADD FME_STYLE VARCHAR(50);
+            PRINT 'Added FME_STYLE column to FME_TYPE_HIST';
+        END
 
+        -- Add OPERATION column to FME_TASK_PLAN if it doesn't exist
+        IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_TASK_PLAN') AND name = 'OPERATION')
+        BEGIN
+            ALTER TABLE FME_TASK_PLAN ADD OPERATION VARCHAR(255);
+            PRINT 'Added OPERATION column to FME_TASK_PLAN';
+        END
 
+        -- Add STEP column to FME_TASK_PLAN if it doesn't exist
+        IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_TASK_PLAN') AND name = 'STEP')
+        BEGIN
+            ALTER TABLE FME_TASK_PLAN ADD STEP VARCHAR(255);
+            PRINT 'Added STEP column to FME_TASK_PLAN';
+        END
 
-        ALTER TABLE FME_TASK_PLAN ADD OPERATION VARCHAR(255);
+        -- Add OPERATION column to FME_TASK_PLAN_HIST if it doesn't exist
+        IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_TASK_PLAN_HIST') AND name = 'OPERATION')
+        BEGIN
+            ALTER TABLE FME_TASK_PLAN_HIST ADD OPERATION VARCHAR(255);
+            PRINT 'Added OPERATION column to FME_TASK_PLAN_HIST';
+        END
 
-        ALTER TABLE FME_TASK_PLAN ADD STEP VARCHAR(255);
-
-        ALTER TABLE FME_TASK_PLAN_HIST ADD OPERATION VARCHAR(255);
-
-        ALTER TABLE FME_TASK_PLAN_HIST ADD STEP VARCHAR(255);
+        -- Add STEP column to FME_TASK_PLAN_HIST if it doesn't exist
+        IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('FME_TASK_PLAN_HIST') AND name = 'STEP')
+        BEGIN
+            ALTER TABLE FME_TASK_PLAN_HIST ADD STEP VARCHAR(255);
+            PRINT 'Added STEP column to FME_TASK_PLAN_HIST';
+        END
 
 
         -- Populate FME_STYLE in FME_TYPE with default value 
@@ -55,16 +98,7 @@
             AND FME_TYPE.BUSINESS_UNIT = FME_TYPE_HIST.BUSINESS_UNIT
         )
         WHERE FME_STYLE IS NULL;
-   END
-
-    IF @res = 1
-    BEGIN
-        PRINT 'skipped ' + @filename;
-        RETURN;
-    END;
-    ELSE
-    BEGIN
-        PRINT 'execute ' + @filename;
+     END
 
     -- =====================================================================
     -- PART 2: Configure Query Builder
@@ -183,5 +217,6 @@
       -- This EXECUTE MUST be here to prevent this batch from running again
       -- ----------------------------------------------------------------------
       EXECUTE update_end_step @p_update_filename = @filename;
+      PRINT 'Complete ' + @filename
   END;
   GO

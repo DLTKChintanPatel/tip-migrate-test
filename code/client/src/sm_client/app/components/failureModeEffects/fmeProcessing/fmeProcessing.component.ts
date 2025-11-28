@@ -565,6 +565,26 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.adminDrawerView = [];
         this.standardView = [
             {
+                "id":                      "processingComment",
+                "elementType":             "attachmentbarWithTextarea",
+                "displayLabelID":          "COMMENTS",
+                "isVisible":               true,
+                "isReadOnly":              this.isProcessingViewOnly(),
+                "attachmentSettings":      this.processingCommentAttachSettings,
+                "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
+                "dataSource":              this.fmeRecord,
+                "bindValue":               "processingComment",
+                "ngChangeEvent":           this.updateProcessingCommentText.bind(this),
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
+                "disableResize":           this.isProcessingViewOnly(),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "helpdoc_key":             "COMMENTS_GLOBAL"
+            },
+            {
                 "id":                      "dueDate",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_DUE",
@@ -574,6 +594,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "drawRedBorder":           true,
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "dueDate",
+                "width":                   "col-md-2 col-sm-6",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -591,6 +612,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSource":              this.fmeRecord,
+                "width":                   "col-md-2 col-sm-6",
                 "bindValue":               "fmeExtension",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -609,6 +631,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "isReadOnly":              false,
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "scheduleStatus",
+                "width":                   "col-md-2 col-sm-6",
                 "dropdownselection":       "scheduleStatusList",
                 "ngChangeEvent":           this.scheduleStatusChanged.bind(this),
                 "cssClass":                "fme-schedule-status",
@@ -630,7 +653,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "category",
                 "dropdownselection":       "categoryList",
-                // "width":                   "col-md-2 col-sm-6",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -685,7 +707,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "drawRedBorder":           false,
                 "dataSource":              this.fmeRecord,
                 "bindValue":               "owner",
-                // "width":                   "col-md-3",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngBlurEvent":             this.validateOwner.bind(this),
                 "ngClickEvent":            this.openPersonApprovalGroupModal.bind(this),
@@ -696,26 +717,6 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "helpdoc_key":             "OWNER"
-            },
-            {
-                "id":                      "processingComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isProcessingViewOnly(),
-                "attachmentSettings":      this.processingCommentAttachSettings,
-                "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
-                "dataSource":              this.fmeRecord,
-                "bindValue":               "processingComment",
-                "ngChangeEvent":           this.updateProcessingCommentText.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isProcessingViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
             }
         ];
 
