@@ -1,8 +1,8 @@
 import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { Subscription } from 'rxjs';
-import $log from 'hlog';
+import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import $log from 'hlog';
 import { AuditTrailMemoAttachDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailMemoAttachDTO.model';
 import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailRecordDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';

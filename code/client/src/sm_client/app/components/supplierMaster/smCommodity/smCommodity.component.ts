@@ -93,7 +93,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {skipLocationChange: false});
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {});
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -104,7 +104,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {skipLocationChange: false});
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {});
                 }
             }
             this.loadSMCommodityGrid();
@@ -115,7 +115,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {skipLocationChange: false});
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {});
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -126,7 +126,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {skipLocationChange: false});
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName), {});
                 }
             }
             this.loadSMCommodityGrid();

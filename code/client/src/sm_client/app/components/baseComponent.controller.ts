@@ -1825,12 +1825,12 @@ class BaseComponentController {
         navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
             if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
                 document.title = "TIPQA";
-                this.navigate(['/app/dashboard'], { queryParams: {}, skipLocationChange: false });
+                this.navigate(['/app/dashboard'], {});
                 return;
             }
             if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
                 document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-                this.navigate(['/app/shopfloorexecution/sfelist'], { queryParams: {}, skipLocationChange: false });
+                this.navigate(['/app/shopfloorexecution/sfelist'], {});
                 return;
             }
             if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
@@ -2302,17 +2302,17 @@ class BaseComponentController {
      * Uses NavigationService for enterprise-level component reload management
      * @param url Current URL for component path extraction
      */
-    protected navigateWithReload(urlOrState?: string | { name: string; url: string; params?: any }, queryParams?: any): Promise<boolean> {
+    protected navigateWithReload(urlOrState?: string | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = true): Promise<boolean> {
         let currentUrl = this.getURLFromState(urlOrState);
-        return this.navigationService.navigateWithReload(currentUrl, queryParams);
+        return this.navigationService.navigateWithReload(currentUrl, queryParams, inherit);
     }
 
-    protected navigate(urlOrState?: any[] | { name: string; url: string; params?: any }, queryParams?: any): Promise<boolean> {
+    protected navigate(urlOrState?: any[] | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = true): Promise<boolean> {
         if (Array.isArray(urlOrState) && urlOrState.length > 0) {
-            return this.navigationService.navigate(urlOrState, queryParams);
+            return this.navigationService.navigate(urlOrState, queryParams, inherit);
         } else if (urlOrState && typeof urlOrState === 'object' && !Array.isArray(urlOrState)) {
             const url = urlOrState.url;
-            return this.navigationService.navigate([url], queryParams);
+            return this.navigationService.navigate([url], queryParams, inherit);
         }
     }
 

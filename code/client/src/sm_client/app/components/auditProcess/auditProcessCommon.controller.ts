@@ -1,4 +1,5 @@
-import * as lodash from 'lodash';
+import lodash from 'lodash';
+import $log from 'hlog';
 import { Router } from '@angular/router';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";

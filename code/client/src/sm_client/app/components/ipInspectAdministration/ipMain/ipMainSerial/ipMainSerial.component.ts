@@ -496,6 +496,4 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         }
         return true;
     }
-
-
-export { IpMainSerialComponent as IpMainSerial };
+}

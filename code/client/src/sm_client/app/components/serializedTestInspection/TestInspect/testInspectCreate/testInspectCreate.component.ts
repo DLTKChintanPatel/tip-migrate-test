@@ -299,8 +299,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     failedSerialList: string[];
     onlyCreateSNUpper: boolean;
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
-        public notificationService: NotificationService, public tcDetailService: TcDetailService, private cdr: ChangeDetectorRef, private ngZone: NgZone, router: Router) {
-        super('testInspectCreate', domain, tipSharedService, notificationService, router);
+        public notificationService: NotificationService, public tcDetailService: TcDetailService, private cdr: ChangeDetectorRef, private ngZone: NgZone, navigationService: NavigationService, router: Router) {
+        super('testInspectCreate', domain, tipSharedService, notificationService, navigationService, router);
         this.domain.setUserData(this.userData);
     }
 
@@ -1600,10 +1600,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             snSetup: this.domain.snSetup,
             snPwadmin: this.snPwadmin,
             accessType: 'E',
-            stateToReturn: 'app.testinspect.testinspectcreate'
+            stateToReturn: '/app/testinspect/testinspectcreate'
         };
 
-        this.tipSharedService.uiRouter.stateService.go('app.traceableconfiguration.tcdetail', params);
+        this.navigate(['/app/traceableconfiguration/tcdetail'], params);
     }
 
     createTc(): void {

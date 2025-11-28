@@ -20,6 +20,7 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
 import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 import { firstValueFrom } from 'rxjs';
 import CustomStore from 'devextreme/data/custom_store';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 
 @Component({
   selector: 'tip-login-id-find-form',

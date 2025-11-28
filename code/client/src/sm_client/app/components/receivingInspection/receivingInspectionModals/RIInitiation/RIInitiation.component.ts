@@ -2,7 +2,7 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';

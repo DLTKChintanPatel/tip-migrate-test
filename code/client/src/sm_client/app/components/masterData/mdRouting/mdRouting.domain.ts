@@ -12,6 +12,7 @@ export type MdRoutingDomainEventType = "ROUTING_CHANGED" |
     'RECORD_REFRESHED'| 'ROUTING_REFRESH';
 import { RoutingListDTO } from 'src/sm_client/app/common/dataservice/dto/routingListDTO.model';
 import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
+import { DomainInterface } from 'src/sm_client/app/interfaces/domain.interface';
 
 
 @Injectable({

@@ -148,7 +148,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection as TipQaDropDownSelectOptions[];
     }
 
     getElementTypesWithTextArea(): string[] {

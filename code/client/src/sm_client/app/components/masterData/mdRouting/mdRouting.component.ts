@@ -360,7 +360,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                     this.domain.recordEdited = false;
                     hideModal("#copyRouteCodeModal");
                     const currentState = this.tipSharedService.stateInfoService.getCurrentState();
-                    this.uiRouter.stateService.go(currentState, {}, {"reload": currentState});
+                    this.navigateWithReload(currentState, {});
                 }
             } );
     }

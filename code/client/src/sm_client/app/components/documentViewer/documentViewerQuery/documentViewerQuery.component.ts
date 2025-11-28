@@ -48,6 +48,8 @@ import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
 	selector: 'document-viewer-query',
@@ -76,7 +78,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     KeywordFindFormComponent,
     LanguageOptionsComponent,
     GenericCodeMaintenanceQueryButtonRowComponent,
-    GenericCodeMaintenanceQueryComponent
+    GenericCodeMaintenanceQueryComponent,
+    CapitalizeDirective,
+    ValidateNumber
   ],
     
   })
@@ -183,7 +187,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     initMiscProperties(): void {
-        this.domain.userData = {};
+        this.domain.queryData = {};
         this.userData = {};
     }
 
@@ -237,7 +241,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.resultList;
-                this.router.navigate([this.convertStateToRoute(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist")]);
+                this.navigate([this.userData ? "/app/documentviewer/documentviewerlist" : "/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerlist"]);
             }
         });
     }
@@ -521,7 +525,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                     this.domain.businessUnitList = data.businessUnitList;
                     if (data.businessUnitList.length == 1) {
                         this.domain.originalGridData = data.resultList;
-                        this.router.navigate([this.convertStateToRoute(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist")]);
+                        this.navigate([this.userData ? "/app/documentviewer/documentviewerlist" : "/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerlist"]);
                     } else {
                         showModal('#dmViewerBusinessUnitModal');
                     }

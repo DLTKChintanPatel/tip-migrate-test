@@ -3,7 +3,7 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import lodash from 'lodash';

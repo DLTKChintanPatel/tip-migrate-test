@@ -654,9 +654,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params))
             .then(data => {
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', {
-                        "data": this.getVariMessage(data.message)
-                    });
+                    this.navigate(['error'], { "data": this.getVariMessage(data.message) });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
                     this.canCreateSiModule = (data.riPwAdmin && data.riPwAdmin.recordSourceInsp == 'T');

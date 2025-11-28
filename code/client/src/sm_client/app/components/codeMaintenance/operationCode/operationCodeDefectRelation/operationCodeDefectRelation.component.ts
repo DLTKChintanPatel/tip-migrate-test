@@ -102,7 +102,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.domain.clearDomain();
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
-            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+            this.navigate(["/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist"]);
         });
     }
 

@@ -31,10 +31,3 @@ export class DmViewerListComponent extends BaseComponentController implements On
         super.onDestroy();
     }
 }
-
-// Export the component as a module for legacy compatibility
-@NgModule({
-    imports: [CommonModule, DmViewerListComponent],
-    exports: [DmViewerListComponent]
-})
-export class TipTreeListModule {}// Missing CommonModule export

@@ -21,6 +21,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { PaginatedGridQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface FindFormReceiverReqDTOForPagination extends FindFormReceiverRequestDTO , PaginatedGridQueryType {}
 
@@ -36,7 +37,8 @@ export interface FindFormReceiverReqDTOForPagination extends FindFormReceiverReq
         TipDateFieldModule,
         DxCheckBoxModule,
         FormsModule,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule
     ]
 })
 

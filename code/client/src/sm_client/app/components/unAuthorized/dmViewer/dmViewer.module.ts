@@ -11,7 +11,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 // 
 //, MIGRATION: State import disabled
 import { UnauthorizedDocumentViewerListModule } from "./dmViewerList/dmViewerList.module";
-import { UnauthorizedDocumentViewerQueryModule } from './dmViewer.component';
+import { UnauthorizedDocumentViewerQueryModule } from "./dmViewerQuery/dmViewerQuery.module";
 
 @NgModule({
   imports: [

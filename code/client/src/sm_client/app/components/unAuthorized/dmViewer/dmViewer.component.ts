@@ -25,14 +25,3 @@ export class DmViewerComponent extends BaseComponentController implements OnInit
         super.onDestroy();
     }
 }
-
-// Export the component as a module for legacy compatibility
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-
-@NgModule({
-    imports: [CommonModule, RouterModule, DmViewerComponent],
-    exports: [DmViewerComponent]
-})
-export class UnauthorizedDocumentViewerQueryModule {}// Missing CommonModule export

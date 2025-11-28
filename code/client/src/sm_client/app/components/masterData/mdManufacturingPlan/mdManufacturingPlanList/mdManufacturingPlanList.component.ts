@@ -51,6 +51,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
     mapSource: DataSource;
     filter: any = null;
     sortOptions: any = null;
+    stateParams: any;
 
     constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, protected router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
         super("mdManufacturingPlanList", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, router);
@@ -71,8 +72,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
             this.domain.displayDetail = false;
         }
 
-        const routeParams = this.activatedRoute.snapshot.params;
-        if (this.activatedRoute.snapshot.queryParams['data']) {
+        this.stateParams = this.navigationService.getCurrentParams();
+        if (this.stateParams.data) {
             this.qeueryFromDashboard();
         }
 

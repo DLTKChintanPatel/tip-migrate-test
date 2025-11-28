@@ -15,6 +15,7 @@ import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservi
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 @Component({
   selector: 'tip-data-segment-find-form',
   templateUrl: './dataSegmentFindForm.html',

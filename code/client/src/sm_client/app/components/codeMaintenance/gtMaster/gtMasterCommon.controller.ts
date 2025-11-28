@@ -1,4 +1,5 @@
-import * as lodash from 'lodash';
+import lodash from 'lodash';
+import $log from 'hlog';
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { AttachmentModuleName, StateTransitionInfo } from "../../baseComponent.controller";
