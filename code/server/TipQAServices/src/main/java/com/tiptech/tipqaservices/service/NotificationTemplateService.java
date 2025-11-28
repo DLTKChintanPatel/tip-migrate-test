@@ -941,27 +941,35 @@ public class NotificationTemplateService {
 
     public void sendSingleTaskPlanEmailForCm(CmRecord cmRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
         try {
-            System.out.println("📝 sendSingleTaskPlanEmailForCm - CM Number: " + cmRecord.getCmnumber());
-            System.out.println("📝 sendSingleTaskPlanEmailForCm - CM Type: " + cmRecord.getCmType());
-            System.out.println("📝 sendSingleTaskPlanEmailForCm - Template: " + notifiTemplate);
-            System.out.println("📝 sendSingleTaskPlanEmailForCm - Assign To: " + assignTo);
-            System.out.println("📝 sendSingleTaskPlanEmailForCm - Task Codes: " + String.join(",", taskCodeList));
-
             // Create a minimal CmTaskPlan with just the task codes for template population
             CmTaskPlan cmTaskPlan = new CmTaskPlan();
             cmTaskPlan.setTaskCode(String.join(",", taskCodeList));
             cmTaskPlan.setAssignTo(assignTo);
             cmTaskPlan.setWhoModified(cmRecord.getWhoModified());
 
-            System.out.println("📝 Calling writeEmailRecordForCm with cmRecord.cmsn=" + cmRecord.getCmsn());
-
             writeEmailRecordForCm(cmRecord, notifiTemplate, null,
                     assignTo, null, false, true, cmTaskPlan, false);
         } catch (Exception ex) {
-            System.out.println("❌ EXCEPTION in sendSingleTaskPlanEmailForCm: " + ex.getMessage());
             ex.printStackTrace();
             java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
                     String.format("Email not sent: CM record (%s) , Task Codes (%s)", cmRecord.getCmsn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
+    public void sendSingleTaskPlanEmailForRsk(RskRecord rskRecord, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create a minimal RskTaskPlanDTO with just the task codes for template population
+            RskTaskPlanDTO rskTaskPlanDTO = new RskTaskPlanDTO();
+            rskTaskPlanDTO.setRisk(String.join(",", taskCodeList));
+            rskTaskPlanDTO.setAssignTo(assignTo);
+            rskTaskPlanDTO.setWhoModified(rskRecord.getWhoModified());
+
+            writeEmailRecordForRsk(rskRecord, notifiTemplate, null,
+                    assignTo, null, false, true, rskTaskPlanDTO, false);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: RSK record (%s) , Task Codes (%s)", rskRecord.getRsksn(), String.join(",", taskCodeList)), ex);
         }
     }
 
@@ -5750,7 +5758,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields(forSubject, "Task Last Escalation ID"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getLastEscLoginid() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Date Completed"), getDateString(taskPlanRecord != null ? taskPlanRecord.getDateCompleted() : null));
         text = text.replace(generateKeyForFields(forSubject, "Task Completed By"), getLoginIdDetailsString(taskPlanRecord != null ? taskPlanRecord.getCompletedBy() : null));
-        text = text.replace(generateKeyForFields(forSubject, "Task Item"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getTaskSequence().toString() : null));
+        text = text.replace(generateKeyForFields(forSubject, "Task Item"), sanitizeString(taskPlanRecord != null && taskPlanRecord.getTaskSequence() != null ? taskPlanRecord.getTaskSequence().toString() : null));
         text = text.replace(generateKeyForFields(forSubject, "Business Unit"), sanitizeString(rskRecord.getBusinessUnit()));
         text = text.replace(generateKeyForFields(forSubject, "RSK Summary"), sanitizeString(rskRecord.getRskSummary()));
         text = text.replace(generateKeyForFields(forSubject, "Task_Description"), sanitizeString(taskPlanRecord != null ? taskPlanRecord.getRisk() : null));

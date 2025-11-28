@@ -1729,14 +1729,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.apqTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.apqTaskPlanGridData);
 
         if(!isNullOrEmpty(changedTaskPlans)) {
-            this.assignToChangedTaskPlanList.apqTaskPlans = changedTaskPlans.map(data => ({
-                tpsn: data.tpsn || 0,
-                apqsn: data.apqsn || 0,
-                businessUnit: data.businessUnit,
-                taskCode: data.taskCode,
-                assignTo: data.assignTo,
-                taskSequence: data.taskSequence
-            }));
+            // Send complete task plan objects so the email template has all the data
+            this.assignToChangedTaskPlanList.apqTaskPlans = changedTaskPlans;
 
             this.apqTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
                 if (data.message) {

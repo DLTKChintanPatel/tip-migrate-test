@@ -1341,14 +1341,8 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.cmTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.cmTaskPlanGridData);
 
         if(!isNullOrEmpty(changedTaskPlans)) {
-            this.assignToChangedTaskPlanList.cmTaskPlans = changedTaskPlans.map(data => ({
-                tpsn: data.tpsn || 0,
-                cmsn: data.cmsn || 0,
-                businessUnit: data.businessUnit,
-                taskCode: data.taskCode,
-                assignTo: data.assignTo,
-                taskSequence: data.taskSequence
-            }));
+            // Send complete task plan objects so the email template has all the data
+            this.assignToChangedTaskPlanList.cmTaskPlans = changedTaskPlans;
 
             this.cmTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
                 if (data.message) {

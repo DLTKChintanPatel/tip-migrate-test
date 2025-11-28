@@ -1526,21 +1526,15 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	sendCaTaskPlanAssigneeEmail(): void {
 		const changedTaskPlans = this.caTaskPlanGridData.filter(item1 => {
-			const sameTaskCodes = this.caTaskPlanListBeforeSendingEmail.find(item2 => item1.tpsn === item2.tpsn);
+			const sameTaskCodes = this.caTaskPlanListBeforeSendingEmail.find(item2 => item1.caTaskPlanPk === item2.caTaskPlanPk);
 			return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
 		});
 
 		this.caTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.caTaskPlanGridData);
 
 		if(!isNullOrEmpty(changedTaskPlans)) {
-			this.assignToChangedTaskPlanList.caTaskPlans = changedTaskPlans.map(data => ({
-				tpsn: data.tpsn || 0,
-				casn: data.casn || 0,
-				businessUnit: data.businessUnit,
-				correctCode: data.correctCode,
-				assignTo: data.assignTo,
-				taskSequence: data.taskSequence
-			}));
+			// Send complete task plan objects so the email template has all the data
+			this.assignToChangedTaskPlanList.caTaskPlans = changedTaskPlans;
 
 			this.caTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
 				if (data.message) {

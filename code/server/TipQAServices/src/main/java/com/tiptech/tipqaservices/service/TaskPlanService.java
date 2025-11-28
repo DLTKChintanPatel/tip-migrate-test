@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
+import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
+import com.tiptech.tipqadatamodel.dao.RskTypeDAO;
 import com.tiptech.tipqadatamodel.domain.ApqRecord;
 import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ApqTypeHist;
@@ -18,6 +20,9 @@ import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.domain.RskRecord;
+import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
+import com.tiptech.tipqadatamodel.domain.RskTypeHist;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
@@ -65,6 +70,12 @@ public class TaskPlanService {
     private CmTypeDAO cmTypeDAO;
 
     @Autowired
+    private RiskManagementDAO riskManagementDAO;
+
+    @Autowired
+    private RskTypeDAO rskTypeDAO;
+
+    @Autowired
     private BusinessUnitService businessUnitService;
 
     public BaseDTO sendEmailsForTaskPlans(TaskPlanEmailRequestDTO request) {
@@ -85,6 +96,10 @@ public class TaskPlanService {
 
         if (!ListUtils.isListNullOrEmpty(request.getCmTaskPlans())) {
             sendTaskPlanAssigneeEmailForCm(request);
+        }
+
+        if (!ListUtils.isListNullOrEmpty(request.getRskTaskPlans())) {
+            sendTaskPlanAssigneeEmailForRsk(request);
         }
 
         return response;
@@ -166,27 +181,18 @@ public class TaskPlanService {
     }
 
     public void sendTaskPlanAssigneeEmailForCm(TaskPlanEmailRequestDTO request) {
-        System.out.println("🔔 sendTaskPlanAssigneeEmailForCm CALLED at " + new java.util.Date());
-        System.out.println("📊 Number of task plans in request: " + request.getCmTaskPlans().size());
-
         List<CmTaskPlan> selectedTaskPlansForAssignedEmail = request.getCmTaskPlans();
         long cmsn = request.getCmTaskPlans().get(0).getCmsn();
         String businessUnit = request.getCmTaskPlans().get(0).getBusinessUnit();
 
-        System.out.println("🔍 Fetching CM record: cmsn=" + cmsn + ", businessUnit=" + businessUnit);
         CmRecord cmRecord = changeManagementDAO.getCmRecordByCmsn(cmsn, businessUnit);
 
         if (cmRecord == null) {
-            System.out.println("❌ ERROR: CM Record is NULL! Cannot send email.");
             return;
         }
 
-        System.out.println("✅ CM Record found: cmNumber=" + cmRecord.getCmnumber() + ", cmType=" + cmRecord.getCmType());
-
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(cmRecord.getBusinessUnit());
         CmTypeHist cmTypeHistObj = cmTypeDAO.getCmTypeHistByRevision(cmRecord.getCmType(), cmRecord.getTypeRev(), businessUnitList);
-
-        System.out.println("📋 CM Type: " + (cmTypeHistObj != null ? "Found" : "NULL"));
 
         if (cmTypeHistObj != null && "T".equals(cmTypeHistObj.getSendTaskEmailAssigned())) {
 
@@ -196,9 +202,45 @@ public class TaskPlanService {
                 for (CmTaskPlan cmTaskPlan : cmTaskPlanGroup) {
                     taskCodeList.add(cmTaskPlan.getTaskCode());
                 }
-                System.out.println("✉️ SENDING EMAIL to: " + assignTo + " for tasks: " + taskCodeList);
-                System.out.println("📧 Template: " + cmTypeHistObj.getNotiTempltAssigned());
                 notificationTemplateService.sendSingleTaskPlanEmailForCm(cmRecord, cmTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
+            });
+        }
+    }
+
+    public void sendTaskPlanAssigneeEmailForRsk(TaskPlanEmailRequestDTO request) {
+        System.out.println("🔔 sendTaskPlanAssigneeEmailForRsk CALLED at " + new java.util.Date());
+        System.out.println("📊 Number of task plans in request: " + request.getRskTaskPlans().size());
+
+        List<RskTaskPlan> selectedTaskPlansForAssignedEmail = request.getRskTaskPlans();
+        long rsksn = request.getRskTaskPlans().get(0).getRsksn();
+        String businessUnit = request.getRskTaskPlans().get(0).getBusinessUnit();
+
+        System.out.println("🔍 Fetching RSK record: rsksn=" + rsksn + ", businessUnit=" + businessUnit);
+        RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(rsksn, businessUnit);
+
+        if (rskRecord == null) {
+            System.out.println("❌ ERROR: RSK Record is NULL! Cannot send email.");
+            return;
+        }
+
+        System.out.println("✅ RSK Record found: rskNumber=" + rskRecord.getRsknumber() + ", rskType=" + rskRecord.getRskType());
+
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(rskRecord.getBusinessUnit());
+        RskTypeHist rskTypeHistObj = rskTypeDAO.getRskTypeHistByRevision(rskRecord.getRskType(), rskRecord.getTypeRev(), businessUnitList);
+
+        System.out.println("📋 RSK Type: " + (rskTypeHistObj != null ? "Found" : "NULL"));
+
+        if (rskTypeHistObj != null && "T".equals(rskTypeHistObj.getSendTaskEmailAssigned())) {
+
+            selectedTaskPlansForAssignedEmail.sort(Comparator.comparing(RskTaskPlan::getTaskSequence, Comparator.nullsLast(Comparator.naturalOrder())).thenComparing(RskTaskPlan::getRisk));
+            selectedTaskPlansForAssignedEmail.stream().collect(groupingBy(RskTaskPlan::getAssignTo)).forEach((assignTo, rskTaskPlanGroup) -> {
+                List<String> taskCodeList = new ArrayList<>();
+                for (RskTaskPlan rskTaskPlan : rskTaskPlanGroup) {
+                    taskCodeList.add(rskTaskPlan.getRisk() != null ? rskTaskPlan.getRisk() : String.valueOf(rskTaskPlan.getTaskSequence()));
+                }
+                System.out.println("✉️ SENDING EMAIL to: " + assignTo + " for tasks: " + taskCodeList);
+                System.out.println("📧 Template: " + rskTypeHistObj.getNotiTempltAssigned());
+                notificationTemplateService.sendSingleTaskPlanEmailForRsk(rskRecord, rskTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
                 System.out.println("✅ Email sent successfully");
             });
         }
