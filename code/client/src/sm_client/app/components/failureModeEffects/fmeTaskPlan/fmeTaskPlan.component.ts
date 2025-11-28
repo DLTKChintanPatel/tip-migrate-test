@@ -299,6 +299,80 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "failureMode",
                 headerName: "Potential Failure Mode",
                 width: 150,
+                singleClickEdit: true,
+                valueGetter: (params: any) => {
+                    // Create spanning value: item + failure mode
+                    if (params.data) {
+                        const failureMode = params.data.failureMode ?? '';
+                        return `${params.data.item}__SPAN__${failureMode}`;
+                    }
+                    return '';
+                },
+                filter: 'agSetColumnFilter',
+                filterParams: {
+                    keyCreator: (params: any) => {
+                        if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                            const parts = params.value.split('__SPAN__');
+                            return parts.length > 1 ? parts[1] : '';
+                        }
+                        return params.value ? params.value.toString() : '';
+                    },
+                    valueFormatter: (params: any) => {
+                        if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                            const parts = params.value.split('__SPAN__');
+                            return parts.length > 1 ? parts[1] : params.value;
+                        }
+                        return params.value ? params.value.toString() : '';
+                    }
+                },
+                valueFormatter: (params: any) => {
+                    if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
+                        const parts = params.value.split('__SPAN__');
+                        return parts.length > 1 ? parts[1] : '';
+                    }
+                    return params.value || '';
+                },
+                cellRenderer: (params: any) => {
+                    if (!params.data) return '';
+
+                    let actualValue = params.value || '';
+                    if (typeof actualValue === 'string' && actualValue.includes('__SPAN__')) {
+                        actualValue = actualValue.split('__SPAN__')[1] || '';
+                    }
+
+                    const rowData = params.data;
+
+                    // Create container with find form icon
+                    const container = document.createElement('div');
+                    container.className = 'cell-findform-editbox';
+                    container.style.cssText = 'position: relative; min-height: 15px; width: 100%; display: flex; align-items: center;';
+
+                    // Text span (takes remaining space)
+                    const textSpan = document.createElement('span');
+                    textSpan.textContent = actualValue;
+                    textSpan.style.cssText = 'flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 30px;';
+                    container.appendChild(textSpan);
+
+                    // Find form icon button (3 vertical dots) - positioned absolutely on the right
+                    const icon = document.createElement('span');
+                    icon.className = 'cell-findform glyphicon glyphicon-option-vertical';
+                    icon.title = 'Find Failure Mode';
+                    icon.style.cssText = 'position: absolute; right: 5px; top: 85%; transform: translateY(-50%); cursor: pointer; color: #3a3b3bff; font-size: 12px;';
+
+                    icon.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        // Find the row index dynamically from the data array
+                        const rowIndex = this.fmeTaskPlanGridData.findIndex(row => row === rowData);
+                        this.openFailureModeFindForm(rowIndex);
+                    });
+
+                    container.appendChild(icon);
+                    return container;
+                },
+                cellEditor: 'agTextCellEditor',
+                cellEditorParams: {
+                    useFormatter: true,
+                },
                 valueSetter: (params: any) => {
                     return true;
                 },
@@ -364,13 +438,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 },
             },
             {
-                //classification
                 field: "klass",
                 headerName: "Class",
                 headerClass: "vertical-header",
-                cellEditor: 'agTextCellEditor',
-                cellEditorParams: {
-                    maxLength: 1
+                width: 80,
+                cellClass: "text-center",
+                spanRows: true,
+                cellEditor: 'agSelectCellEditor',
+                cellEditorParams: (params: any) => {
+                    return {
+                        values: ['', 'A', 'B', 'C', 'D'],
+                        value: params.data.klass
+                    };
                 },
                 valueSetter: (params: any) => {
                     return true;
@@ -688,7 +767,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         field: "action",
                         headerName: "Action",
                         width: 150,
-                        spanRows: false,
+                        spanRows: true,
                         columnGroupShow: "open",
                         valueSetter: (params: any) => {
                             return true;
@@ -698,7 +777,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         field: "assignTo",
                         headerName: "Assign To",
                         width: 120,
-                        spanRows: false,
+                        spanRows: true,
                         columnGroupShow: "open",
                         cellRenderer: (params: any) => {
                             if (!params.data) return '';
@@ -2616,6 +2695,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
 
         this.rowIndexForFindForm = rowIndex;
+
+        // Capture selected row indices (same logic as onCellEditingStarted)
+        const gridApi = this.fmeTaskPlanGridComponent?.getGridInstance()?.api;
+        if (gridApi) {
+            const selectedNodes = gridApi.getSelectedNodes();
+            this.selectedRowIndicesBeforeEdit = new Set(
+                selectedNodes
+                    .map((node) => node.rowIndex)
+                    .filter((idx): idx is number => idx !== null && idx !== undefined)
+            );
+        }
+
         this.preventionControlFindForm.loadComponent().then(component => {
             component.showFindForm()
         });
@@ -2626,16 +2717,34 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             const newValue = data[0].preventionControl;
             const editedRow = this.fmeTaskPlanGridData[this.rowIndexForFindForm];
             const oldValue = editedRow.preventionControl;
-            // Apply cell spanning logic: update all rows with same causes and same old preventionControl value
+
+            // Apply selection-aware spanning logic
             const updatedIndices: number[] = [];
             this.fmeTaskPlanGridData = this.fmeTaskPlanGridData.map((row, index) => {
-                // Prevention Control spans by causes - update all rows with same causes and same old value
-                if (row.causes === editedRow.causes && row.preventionControl === oldValue) {
-                    updatedIndices.push(index);
-                    return { ...row, preventionControl: newValue };
+                // Check if there are selected rows
+                if (this.selectedRowIndicesBeforeEdit && this.selectedRowIndicesBeforeEdit.size > 0) {
+                    // If selected rows exist, ONLY update selected rows that match causes and old value
+                    if (
+                        row.causes === editedRow.causes &&
+                        row.preventionControl === oldValue &&
+                        this.selectedRowIndicesBeforeEdit.has(index)
+                    ) {
+                        updatedIndices.push(index);
+                        return { ...row, preventionControl: newValue };
+                    }
+                } else {
+                    // No selection: update ONLY the clicked row
+                    if (index === this.rowIndexForFindForm) {
+                        updatedIndices.push(index);
+                        return { ...row, preventionControl: newValue };
+                    }
                 }
                 return row;
             });
+
+            // Clear the selection state after use
+            this.selectedRowIndicesBeforeEdit = new Set();
+
             // Create NEW array reference to trigger Angular change detection
             this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
             this.isModified = true;
@@ -2651,6 +2760,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
 
         this.rowIndexForFindForm = rowIndex;
+
+        // Capture selected row indices (same logic as onCellEditingStarted)
+        const gridApi = this.fmeTaskPlanGridComponent?.getGridInstance()?.api;
+        if (gridApi) {
+            const selectedNodes = gridApi.getSelectedNodes();
+            this.selectedRowIndicesBeforeEdit = new Set(
+                selectedNodes
+                    .map((node) => node.rowIndex)
+                    .filter((idx): idx is number => idx !== null && idx !== undefined)
+            );
+        }
+
         this.failureModeFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
@@ -2662,16 +2783,32 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             const editedRow = this.fmeTaskPlanGridData[this.rowIndexForFindForm];
             const oldValue = editedRow.failureMode;
 
-            // Apply cell spanning logic: update all rows with same item and same old failureMode value
+            // Apply selection-aware spanning logic
             const updatedIndices: number[] = [];
             this.fmeTaskPlanGridData = this.fmeTaskPlanGridData.map((row, index) => {
-                // Failure Mode spans by item - update all rows with same item and same old value
-                if (row.item === editedRow.item && row.failureMode === oldValue) {
-                    updatedIndices.push(index);
-                    return { ...row, failureMode: newValue };
+                // Check if there are selected rows
+                if (this.selectedRowIndicesBeforeEdit && this.selectedRowIndicesBeforeEdit.size > 0) {
+                    // If selected rows exist, ONLY update selected rows that match item and old value
+                    if (
+                        row.item === editedRow.item &&
+                        row.failureMode === oldValue &&
+                        this.selectedRowIndicesBeforeEdit.has(index)
+                    ) {
+                        updatedIndices.push(index);
+                        return { ...row, failureMode: newValue };
+                    }
+                } else {
+                    // No selection: update ONLY the clicked row
+                    if (index === this.rowIndexForFindForm) {
+                        updatedIndices.push(index);
+                        return { ...row, failureMode: newValue };
+                    }
                 }
                 return row;
             });
+
+            // Clear the selection state after use
+            this.selectedRowIndicesBeforeEdit = new Set();
 
             // Create NEW array reference to trigger Angular change detection
             this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
@@ -2786,14 +2923,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         return true;
     }
 
-    /**
-     * Event handler called when cell editing starts
-     * Captures the selected rows and old value BEFORE editing begins
-     * This is critical for selection-aware editing behavior
-     */
     onCellEditingStarted(event: any) {
         // Get the grid API to access selected nodes
-        // Use event.api directly for more reliable access
         const gridApi = event.api || this.fmeTaskPlanGridComponent?.getGridInstance()?._gridApi;
         if (!gridApi) {
             console.error('Grid API not available in onCellEditingStarted');
@@ -2803,10 +2934,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         // Capture the field being edited
         this.editedField = event.colDef.field;
-
-        // Determine which row is actually being edited
-        // For spanned cells with selection, use the first selected row
-        // Otherwise, use the event's node
         const actualEditedRowIndex = selectedNodes.length > 0
             ? selectedNodes[0].rowIndex ?? event.node.rowIndex
             : event.node.rowIndex;
@@ -2816,33 +2943,21 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.oldValueBeforeEdit = (this.fmeTaskPlanGridData[actualEditedRowIndex] as any)[this.editedField];
         }
 
-        // Save the selected row INDICES (not objects) BEFORE the edit
-        // We use indices because multiple rows can have the same data values
         this.selectedRowIndicesBeforeEdit = new Set(
             selectedNodes
                 .map((node) => node.rowIndex)
                 .filter((idx): idx is number => idx !== null && idx !== undefined)
         );
 
-        // Store which row is being edited
         if (selectedNodes.length > 0) {
-            // Use the first selected row as the edit target
             this.lastEditedRowIndex = selectedNodes[0].rowIndex ?? -1;
         } else {
-            // Fallback to event node if no selection
             this.lastEditedRowIndex = event.node.rowIndex ?? -1;
         }
-
-        // Trigger dirty state and record locking when user starts editing
-        // This enables save/cancel buttons immediately when editing begins
         this.dataModified();
         this.isModified = true;
     }
 
-    /**
-     * Event handler called when cell value changes after editing completes
-     * Applies propagation logic based on selection state and field type
-     */
     onCellValueChanged(event: any) {
         const changedField = event.colDef.field;
         const newValue = event.newValue;
@@ -2876,32 +2991,25 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         // Define propagation rules for different field types
         const propagationRules: { [key: string]: (row: any) => boolean } = {
-            // PFMEA columns (span independently)
             operation: this.createStepGroupPropagationRule('operation', event, actualOldValue),
             step: this.createStepGroupPropagationRule('step', event, actualOldValue),
             preventionControl: this.createCauseBasedPropagationRule('preventionControl', event, actualOldValue),
-
-            // Step-based columns that span based on item/step
             item: this.createStepGroupPropagationRule('item', event, actualOldValue),
             functions: this.createStepGroupPropagationRule('functions', event, actualOldValue),
             requirements: this.createStepGroupPropagationRule('requirements', event, actualOldValue),
             failureMode: this.createStepGroupPropagationRule('failureMode', event, actualOldValue),
             effects: this.createStepGroupPropagationRule('effects', event, actualOldValue),
-            klass: this.createStepGroupPropagationRule('klass', event, actualOldValue),  // Classification propagates same as effects
+            klass: this.createStepGroupPropagationRule('klass', event, actualOldValue),
             causes: this.createStepGroupPropagationRule('causes', event, actualOldValue),
-
-            // Severity and Occurrence (simpler rules from POC)
+            action: this.createStepGroupPropagationRule('action', event, actualOldValue),
+            assignTo: this.createStepGroupPropagationRule('assignTo', event, actualOldValue),
             severity: (row) => row.effects === event.data.effects,
             occurrence: (row) => row.causes === event.data.causes,
-
-            // Re-Evaluation columns (same propagation logic as original columns)
             reEvalSeverity: (row) => row.effects === event.data.effects,
             reEvalOccurrence: (row) => row.causes === event.data.causes,
         };
 
-        // Handle special cases for fields that don't propagate
         if (changedField === 'detection' || changedField === 'reEvalDetection') {
-            // Detection and reEvalDetection have no propagation - just refresh RPN columns
             this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
                 columns: ['rpn', 'detection', 'reEvalRpn', 'reEvalDetection'],
                 force: true,
@@ -2912,7 +3020,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             const scrollTop = viewport?.scrollTop || 0;
 
 
-            // Apply propagation using the defined rule
             const updatedIndices: number[] = [];
             this.fmeTaskPlanGridData = this.fmeTaskPlanGridData.map((row, index) => {
                 if (propagationRules[changedField](row)) {
@@ -2922,10 +3029,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 return row;
             });
 
-            // Create NEW array reference to trigger Angular change detection
             this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
 
-            // Restore scroll position after a short delay to allow grid to render
             setTimeout(() => {
                 if (viewport) {
                     viewport.scrollTop = scrollTop;
@@ -2934,7 +3039,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         }
 
-        // Mark as modified for save tracking
         this.isModified = true;
         this.lockFmeRecord(this.fmeRecord.fmesn);
     }
@@ -2945,8 +3049,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
      */
     private createStepGroupPropagationRule(field: string, event: any, actualOldValue: any) {
         return (row: any) => {
-            // Use the captured edit row index (the row that was actually clicked/selected)
-            // instead of event.data which points to the first row in the span
+
             const actualEditedRow = this.lastEditedRowIndex >= 0
                 ? this.fmeTaskPlanGridData[this.lastEditedRowIndex]
                 : event.data;
@@ -3001,14 +3104,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 ? this.fmeTaskPlanGridData[this.lastEditedRowIndex]
                 : event.data;
 
-            // Check for selected rows (captured BEFORE edit started in onCellEditingStarted)
             if (this.selectedRowIndicesBeforeEdit && this.selectedRowIndicesBeforeEdit.size > 0) {
                 // Get the current row's index in fmeTaskPlanGridData
                 const currentRowIndex = this.fmeTaskPlanGridData.indexOf(row);
-
-                // If there are selected rows, ONLY update those selected rows
-                // that match the cause, field, and old value
-                // Normalize null/undefined to empty string for comparison
                 const rowValue = (row as any)[field] ?? '';
                 const oldValue = actualOldValue ?? '';
                 const matches = (
@@ -3019,8 +3117,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 return matches;
             }
 
-            // No selection: propagate to all rows with same cause and same old field value
-            // Normalize null/undefined to empty string for comparison
             const rowValue = (row as any)[field] ?? '';
             const oldValue = actualOldValue ?? '';
             const currentRowIndex = this.fmeTaskPlanGridData.indexOf(row);
