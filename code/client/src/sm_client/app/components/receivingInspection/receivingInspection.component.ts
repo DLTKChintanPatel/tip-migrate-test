@@ -419,7 +419,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.findFormLoaded.rinchistorymodal = true;
         setTimeout(() => {
             this.domain.riNcHistoryModal.loadComponent().then(element => {
-                element.openRiNcHistoryModal(true);
+                element.openRiNcHistoryModal();
             })
         }, 0);      
     }

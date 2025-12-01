@@ -1226,7 +1226,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     openRiNcHistoryModal() {
         this.riNcHistoryModal.loadComponent().then(element=>{
-                element.openRiNcHistoryModal();
+                element.openRiNcHistoryModal(true);
         });
     }
 

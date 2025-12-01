@@ -79,7 +79,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
     printOnlyCriteriaDisable: boolean = false;
-    isInitiatingRI: boolean;
+    preventRIInitiating: boolean;
     perFormNextStepOnSkipLotCancel: (isFromSkipLot: boolean) => void;
 
     constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
@@ -1871,8 +1871,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         this.domain.dispatchEvent("LOAD_CRITERIA_BEFORE_INITIATE");
     }
 
-    openInitiationModal() {
-        if(!this.isInitiatingRI) {
+    openInitiationModal(preventRIInitiating: boolean = false) {
+        if(preventRIInitiating) {
             return;
         }
         this.lockRiRecord(this.domain.currentSelectedRI.risn).then(lockRecordResult => {
