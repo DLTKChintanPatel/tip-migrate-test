@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,7 +10,6 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
@@ -20,12 +19,11 @@ import { Router } from '@angular/router';
     templateUrl: './detectionControlFormView.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    CapitalizeDirective
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        CapitalizeDirective
+    ]
 })
 export class DetectionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
     detectionControlFormViewService: DetectionControlFormViewService;

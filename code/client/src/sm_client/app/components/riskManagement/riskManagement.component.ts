@@ -34,7 +34,7 @@ import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskType
 import { ReassignRskRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignRskRequestDTO.model";
 import { RskSubscriptionComponent } from "./rskSubscription/rsk-subscription.component";
 import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
-import { getCustomerName, populateCustomerName } from "../../utils/customerUtils";
+import { getCustomerName } from "../../utils/customerUtils";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -55,7 +55,6 @@ type ProcessReportOption = {
         FormsModule,
         TipDownloadFileComponent,
         TipAuditTrailComponent,
-        TipAttachmentBarComponent,
         GridComponent,
         TipInfoDrilldownComponent,
         ReassigneeFindFormComponent

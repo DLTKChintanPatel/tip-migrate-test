@@ -5,7 +5,6 @@ import { CaEscalationDomain } from '../caEscalation.domain';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
@@ -21,9 +20,6 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -37,21 +33,18 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     templateUrl: './caEscalationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    GenericCodeMaintenanceListComponent,
-    TipDateFieldComponent,
-    FormsModule,
-    CommonModule,
-    DxTextBoxModule,
-    GridComponent,
-    LoginIdFindFormComponent,
-    TipInfoDrilldownComponent,
-    TipTrimSpaceModule,
-    DevExtremeModule,
-    TipAttributeDirectivesModule
-  ],
-
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldComponent,
+        FormsModule,
+        CommonModule,
+        DxTextBoxModule,
+        GridComponent,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipTrimSpaceModule,
+        DevExtremeModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class CaEscalationFormView extends BaseComponentController implements AfterViewInit {
     domain: CaEscalationDomain;

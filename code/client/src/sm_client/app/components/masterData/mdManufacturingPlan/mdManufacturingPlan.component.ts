@@ -1,7 +1,6 @@
-import { RouterModule } from '@angular/router';
 'use strict';
 
-import BaseComponentController from '../../baseComponent.controller';
+import { RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -10,7 +9,6 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
-
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
@@ -19,14 +17,12 @@ import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { ApplyPriorManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyPriorManufacturingPlanRequestDTO.model';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { RoutingDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataResponseDTO.model';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SaveUpdateManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
 import { FindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.component';
-// import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
 import { RoutingStepRelationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routingStepRelationResponseDTO.model';
 import { MdManufacturingPlanCommonController } from './mdManufacturingPlanCommon.controller';
@@ -42,10 +38,9 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
-        WorkOrderFindFormComponent,
-        FindFormComponent
-    ],  })
+        WorkOrderFindFormComponent
+    ]
+})
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;

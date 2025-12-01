@@ -12,7 +12,6 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 import { SnTransactionsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snTransactionsRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
@@ -22,10 +21,9 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
     ]
-  })
+})
 export class TraceableElementTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsListService: TraceableElementTransactionsListService;
     domain: TraceableElementTransactionsDomain;

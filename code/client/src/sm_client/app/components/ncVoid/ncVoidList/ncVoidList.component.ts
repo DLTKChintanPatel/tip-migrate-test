@@ -13,19 +13,16 @@ import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMainte
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../baseComponent.controller';
 import { NcVoidDTO } from 'src/sm_client/app/common/dataservice/dto/ncVoidDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'nc-void-list',
 	templateUrl: './ncVoidList.html',
     standalone: true,
     imports: [
-    CommonModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceListComponent
-  ],
-    
-  })
+        CommonModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class NcVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidListService: NcVoidListService;
     domain: NcVoidDomain;

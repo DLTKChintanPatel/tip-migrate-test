@@ -47,9 +47,7 @@ import { LoadResultObject } from 'devextreme/common/data';
     QueryBuilderComponent,
     CommonModule,
     DxCheckBoxModule,
-    GridComponent,
-    ItemMasterControlFindFormComponent,
-    TipSfeClockComponent
+    GridComponent
   ],
     selector: 'ip-inspect-list'
 })

@@ -10,7 +10,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gtaskCode.model';
+import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';

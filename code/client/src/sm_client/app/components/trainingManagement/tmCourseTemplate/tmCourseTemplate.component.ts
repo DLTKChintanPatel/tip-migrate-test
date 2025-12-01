@@ -23,8 +23,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
-        TipAttachmentBarComponent
+        FormsModule
     ],    
 })
 

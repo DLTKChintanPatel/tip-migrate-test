@@ -9,7 +9,7 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 //, MIGRATION: State import disabled
-import { TmBusinessUnitModule } from "./tmBusinessUnit/tmbusinessunit.module";
+import { TmBusinessUnitModule } from "./tmBusinessUnit/tmBusinessUnit.module";
 import { TmPersonnelMasterListModule } from "./tmPersonnelMasterList/tmPersonnelMasterList.module";
 import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
 import { PersonnelToSkillRelPromptModule } from "src/sm_client/app/components/common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.module";

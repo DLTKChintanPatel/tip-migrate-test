@@ -11,7 +11,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DmCategoryDomain } from '../dmCategory.domain';
 import { DmCategoryFormViewService } from './dmCategoryFormView.service';
-import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
+import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCategory.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -23,7 +23,6 @@ import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/d
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DmCatToApprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCatToApprovalsRequestDTO.model';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -34,7 +33,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     templateUrl: './dmCategoryFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,

@@ -48,12 +48,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipAdminUiDrawerComponent,
-        DataSegmentFindFormComponent,
-        TipInfoDrilldownComponent
-    ],    
+        DataSegmentFindFormComponent
+    ]
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     chPwAdmin: ChPwadmin;

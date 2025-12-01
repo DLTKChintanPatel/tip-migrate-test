@@ -25,7 +25,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
 import { RiCommCritHist } from 'src/sm_client/app/common/dataservice/domain/riCommCritHist.model';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';

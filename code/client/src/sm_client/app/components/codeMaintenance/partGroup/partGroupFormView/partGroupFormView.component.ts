@@ -14,7 +14,7 @@ import * as lodash from 'lodash';
 import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
 import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -24,7 +24,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
     templateUrl: './partGroupFormView.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         FormsModule,
         CommonModule,

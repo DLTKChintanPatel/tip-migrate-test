@@ -17,7 +17,6 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -26,7 +25,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     templateUrl: './caVoidFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     FormsModule,

@@ -1,20 +1,18 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';import { ConsumableInventoryQueryService } from './consumableInventoryQuery.service';
 import {ConsumableInventoryDomain} from '../consumableInventory.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ConsumableItemFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
 import { StockRoomLocFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
 import { GtInventoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryListRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -26,18 +24,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 	templateUrl: './consumableInventoryQuery.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    GenericCodeMaintenanceQueryComponent,
-    ConsumableItemFindFormComponent,
-    StockRoomLocFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    TipAttributeDirectivesModule
-  ],
-    
-  })
+        CommonModule,
+        FormsModule,
+        TipDateFieldModule,
+        GenericCodeMaintenanceQueryComponent,
+        ConsumableItemFindFormComponent,
+        StockRoomLocFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableInventoryQueryService: ConsumableInventoryQueryService;
     angularDataService: AngularDataService;

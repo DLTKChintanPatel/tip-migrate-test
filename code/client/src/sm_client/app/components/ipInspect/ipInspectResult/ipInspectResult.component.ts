@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridComponent, gridDoubleClick, gridGetSelectedRowKeys } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -60,9 +60,6 @@ import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataser
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
-import { ValidationSetupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component';
-import { TipQaUiDropDownComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { SpcNumResultsRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultsRegisterRequestDTO.model';
@@ -117,16 +114,12 @@ export interface NonconformanceListDto  {
         TipDownloadFileComponent,
         TipAttachmentBarComponent,
         TipInfoDrilldownComponent,
-        TipSfeClockComponent,
         MemoTextFindFormComponent,
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
         TipUidFormComponent,
         SpcPastResultsDetailsStandaloneComponent,
         TipQaUiComponent,
-        TipQaUiLabelComponent,
-        ValidationSetupComponent,
-        TipQaUiDropDownComponent,
         TipAttributeDirectivesModule,
         TipDateFieldModule
     ]

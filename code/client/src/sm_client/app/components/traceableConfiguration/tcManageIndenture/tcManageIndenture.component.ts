@@ -1,6 +1,7 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
-import lodash from 'lodash';
+
+import { Router, RouterModule } from '@angular/router';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcManageIndentureService } from './tcManageIndenture.service';

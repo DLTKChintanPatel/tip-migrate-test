@@ -44,8 +44,8 @@ import { CalineCaCo } from "src/sm_client/app/common/dataservice/domain/calineCa
 import { CalineCls } from "src/sm_client/app/common/dataservice/domain/calineCls.model";
 import { GProcessCodes } from "src/sm_client/app/common/dataservice/domain/gProcessCodes.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
-import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/gCategory.model";
+import { AcIds } from "src/sm_client/app/common/dataservice/domain/acIds.model";
 import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent, SupplierRestrictOptions } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { GCauseCodes } from "src/sm_client/app/common/dataservice/domain/gCauseCodes.model";
 import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";

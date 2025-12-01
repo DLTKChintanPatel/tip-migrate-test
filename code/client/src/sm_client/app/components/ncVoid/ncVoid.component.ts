@@ -1,8 +1,7 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 import { NavigationService } from '../../services/navigation.service';
 import { Router } from '@angular/router';import {NcVoidService} from './ncVoid.service';
 import {NcVoidDomain} from './ncVoid.domain';
@@ -18,13 +17,11 @@ import { CommonModule } from '@angular/common';
     templateUrl: './ncVoid.html',
     standalone: true,
     imports: [
-    CommonModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent
-  ],
-    
-  })
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class NcVoid extends BaseComponentController implements OnInit, OnDestroy{
     ncVoidService: NcVoidService;
     angularDataService: AngularDataService;

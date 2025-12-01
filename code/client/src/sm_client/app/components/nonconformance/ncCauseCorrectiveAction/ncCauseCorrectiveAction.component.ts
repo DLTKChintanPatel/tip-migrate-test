@@ -14,9 +14,6 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipQaUiLabelComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component";
-import { ValidationSetupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component";
-import { TipQaUiDropDownComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
@@ -43,7 +40,6 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
@@ -56,15 +52,11 @@ import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasic
         CommonModule,
         FormsModule,
         TipQaUiComponent,
-        TipQaUiLabelComponent,
-        ValidationSetupComponent,
-        TipQaUiDropDownComponent,
         TipAdminUiDrawerComponent,
         ReassigneeFindFormComponent,
         TipUiSortableComponent,
         DataSegmentFindFormComponent,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent,
         GridComponent
     ]
 })

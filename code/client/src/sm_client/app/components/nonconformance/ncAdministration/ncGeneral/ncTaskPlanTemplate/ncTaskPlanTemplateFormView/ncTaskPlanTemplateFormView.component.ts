@@ -31,7 +31,6 @@ import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/d
 import { NcTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateUpper.model';
 import { NcTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameRequestDTO.model';
 import { SaveNcTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/saveNcTaskPlanTemplateUpperDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -45,7 +44,6 @@ import NonconformanceService from '../../../../nonconformance.service';
     templateUrl: './ncTaskPlanTemplateFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,

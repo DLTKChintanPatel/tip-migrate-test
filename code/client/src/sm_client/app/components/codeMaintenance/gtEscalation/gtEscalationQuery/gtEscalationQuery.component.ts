@@ -13,7 +13,6 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/com
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -23,7 +22,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 	templateUrl: './gtEscalationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,

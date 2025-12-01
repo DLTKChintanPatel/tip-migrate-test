@@ -38,7 +38,6 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,

@@ -1,6 +1,6 @@
 'use strict';
-import * as lodash from 'lodash';
 
+import * as lodash from 'lodash';
 import { Router } from '@angular/router';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -19,10 +19,6 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
     selector: 'ri-traceable-element-select-modal',
@@ -32,10 +28,6 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
         CommonModule,
         FormsModule,
         GridComponent,
-        TipQaUiComponent,
-        TipUiSortableComponent,
-        TipAttachmentBarComponent,
-        TipInfoDrilldownComponent,
         RISerialNumber
     ]
 })

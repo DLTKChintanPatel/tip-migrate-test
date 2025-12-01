@@ -5,7 +5,6 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { OperationCustomDataCaptureService } from './operationCustomDataCapture.service';
@@ -43,7 +42,6 @@ import { Column } from 'devextreme/ui/data_grid';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -60,11 +58,11 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
         TipOperationUpdateFormComponent,
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
         TipQaUiComponent,
         TipUiSortableComponent,
         DxTextBoxModule
-    ],  })
+    ]
+})
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     enableCustomDataCapture: boolean;
     dateModified: any;

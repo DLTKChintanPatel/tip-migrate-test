@@ -3,7 +3,6 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StandardClosureListService } from './standardClosureList.service';
 import {StandardClosureDomain, StandardClosureDomainEventTypes} from '../standardClosure.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -12,13 +11,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'standard-closure-list',
 	templateUrl: './standardClosureList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class StandardClosureList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardClosureListService: StandardClosureListService;
     domain: StandardClosureDomain;

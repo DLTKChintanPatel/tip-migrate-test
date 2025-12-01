@@ -2,7 +2,6 @@
   "compilerOptions": {
     "allowJs": true,
     "target": "ES2022",
-    "rootDir": "./src",
     "outDir": "./dist",
     "noImplicitAny": false,
     "declaration": true,
@@ -10,6 +9,9 @@
     "sourceMap": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
+    "incremental": false,
+    "tsBuildInfoFile": null,
+    "composite": false,
     "strict": false,
     "strictNullChecks": false,
     "strictFunctionTypes": false,
@@ -47,7 +49,7 @@
     ],
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": false,
+    "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "useDefineForClassFields": false
   },
@@ -61,7 +63,7 @@
     "compilationMode": "full"
   },
   "include": [
-    "./src/**/*.ts",
+    "src/**/*.ts",
     "./node_modules/devextreme/**/*.ts"
   ],
   "exclude": [

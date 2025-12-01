@@ -32,7 +32,6 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { CmProcessReport } from "src/sm_client/app/common/dataservice/domain/cmProcessReport.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { CmTypeRptTypeRel } from "src/sm_client/app/common/dataservice/domain/cmTypeRptTypeRel.model";
-import { ReassignCmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignCmRequestDTO.model";
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
@@ -70,7 +69,6 @@ type ProcessReportOption = {
         GridComponent,
         FormsModule,
         TipAuditTrailComponent,
-        TipAttachmentBarComponent,
         TipDownloadFileComponent,
         CmSubscriptionComponent,
         DmDocumentFindFormComponent,

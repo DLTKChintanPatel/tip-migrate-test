@@ -27,12 +27,11 @@ import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/
 import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm/tipUidForm.component";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 
 @Component({
 	selector: 'serial-num-assignments-form-view',
@@ -45,15 +44,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        TipZoomMemoFormComponent,
         TipUidFormComponent,
         LocationFindFormComponent,
         ProjectFindFormComponent,
         ContractFindFormComponent,
         CustomerFindFormComponent,
-        TipAttributeDirectivesModule,
-        WorkOrderFindFormComponent,
-        PartNumberFindFormComponent
+        TipAttributeDirectivesModule
     ]})
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

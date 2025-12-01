@@ -95,7 +95,6 @@ type keyValueType = {
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,

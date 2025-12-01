@@ -1,11 +1,10 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "./failureModeEffectsCommon.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -36,13 +35,6 @@ import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getCustomerName } from '../../utils/customerUtils';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
-import { FmeListComponent } from './fmeList/fmeList.component';
-import { FmeIdentificationComponent } from './fmeIdentification/fmeIdentification.component';
-import { FmeClosureComponent } from './fmeClosure/fmeClosure.component';
-import { FmeApprovalsComponent } from './fmeApprovals/fmeApprovals.component';
-import { FmeProcessingComponent } from './fmeProcessing/fmeProcessing.component';
-import { FmeActionHistoryComponent } from './fmeActionHistory/fmeActionHistory.component';
-import { FmeTaskPlanComponent } from './fmeTaskPlan/fmeTaskPlan.component';
 
 type ProcessReportOption = {
     reportType?: any;
@@ -67,9 +59,8 @@ type ProcessReportOption = {
         TipDownloadFileComponent,
         ReassigneeFindFormComponent,
         TipInfoDrilldownComponent,
-        TipAttachmentBarComponent,
         FmeSubscriptionComponent
-    ],
+    ]
 })
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTypeListGridContainer: string;

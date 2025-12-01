@@ -56,7 +56,6 @@ import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/
         GridComponent,
         FormsModule,
         SpecInstComponent,
-        TipQaUiComponent,
         TipZoomZoomImageComponent
     ]
 })

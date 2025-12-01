@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ConsumableInventoryFormViewService } from './consumableInventoryFormView.service';
@@ -20,29 +20,27 @@ import { GtConsumables } from 'src/sm_client/app/common/dataservice/domain/gtCon
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { Router } from '@angular/router';import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'consumable-inventory-form-view',
     templateUrl: './consumableInventoryFormView.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    TipAttachmentBarComponent,
-    ConsumableItemFindFormComponent,
-    DxHtmlEditorModule,
-    TipAttributeDirectivesModule
-  ]
-    
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        TipAttachmentBarComponent,
+        ConsumableItemFindFormComponent,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class ConsumableInventoryFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableInventoryFormViewService: ConsumableInventoryFormViewService;

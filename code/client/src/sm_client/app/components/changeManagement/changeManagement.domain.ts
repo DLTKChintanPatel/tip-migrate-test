@@ -7,7 +7,7 @@ import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { CmTaskPlan } from "src/sm_client/app/common/dataservice/domain/cmTaskPlan.model";
 import { CmTypeHist } from "src/sm_client/app/common/dataservice/domain/cmTypeHist.model";
-import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/gCategory.model";
 import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { ChangeManagementResponseDTO } from "src/sm_client/app/common/dataservice/dto/changeManagementResponseDTO.model";
 import { CmAdditionalInfoDTO } from "src/sm_client/app/common/dataservice/dto/cmAdditionalInfoDTO.model";

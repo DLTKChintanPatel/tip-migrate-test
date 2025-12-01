@@ -1,8 +1,8 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -10,10 +10,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { SkillPersonnelDataDTO } from 'src/sm_client/app/common/dataservice/dto/skillPersonnelDataDTO.model';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import moment from 'moment';
-import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
-import { TipTwoPaneFormComponent } from 'src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component';
 
 @Component({
   selector: 'tip-skill-personnel-find-form',
@@ -23,12 +20,9 @@ import { TipTwoPaneFormComponent } from 'src/sm_client/app/components/common/tip
         CommonModule,
         FindFormButtonRowComponent,        
         FormsModule,
-        FindFormTextAttachmentComponent,
-        TipTwoPaneFormComponent,
         FindFormGridComponent
     ]
 })
-
 export class SkillPersonnelFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() skillLevel: string;

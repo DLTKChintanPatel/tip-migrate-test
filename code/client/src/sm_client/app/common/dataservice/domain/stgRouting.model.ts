@@ -1,4 +1,4 @@
-import { StgMasterBase } from '../domain/stgMasterBase.model';
+import { StgMasterBase } from '../domain/StgMasterBase.model';
 export interface StgRouting extends StgMasterBase {
     routeCodeId?: number;
     routeCode?: string;

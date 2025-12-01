@@ -26,9 +26,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
-        FindFormComponent,
-        FindFormGridComponent
+        FormsModule
     ]
 })
 export class NotificationTemplateFindFormComponent implements OnInit {

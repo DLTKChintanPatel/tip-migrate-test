@@ -12,14 +12,15 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/GCommCode.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 @Component({
 	selector: 'commodity-code-list',
 	templateUrl: './commodityCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CommodityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     commodityCodeListService: CommodityCodeListService;
     domain: CommodityCodeDomain;

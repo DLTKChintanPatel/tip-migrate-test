@@ -9,7 +9,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 // 
 // MIGRATION: State import disabled
 import { InspectionlevellistModule } from "./inspectionLevelList/inspectionLevelList.module";
-import { InspectionlevellotqtyrelModule } from "./inspectionlevellotqtyrel/inspectionlevellotqtyrel.module";
+import { InspectionlevellotqtyrelModule } from "./inspectionLevelLotQtyRel/inspectionlevellotqtyrel.module";
 import { FormsModule } from '@angular/forms';
 
 @NgModule({

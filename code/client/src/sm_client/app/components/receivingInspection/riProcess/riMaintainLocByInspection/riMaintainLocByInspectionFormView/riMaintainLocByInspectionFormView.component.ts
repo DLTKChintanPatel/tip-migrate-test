@@ -13,7 +13,6 @@ import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/fi
 import {RiRecordLocationUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/riRecordLocationUpdateRequestDTO.model";
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
@@ -23,7 +22,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     templateUrl: './riMaintainLocByInspectionFormView.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         FormsModule,
         CommonModule,

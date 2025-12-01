@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/TmJobCode.model';
+import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
 import {EventQueueService} from '../../../../../appEvent/event.queue.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";

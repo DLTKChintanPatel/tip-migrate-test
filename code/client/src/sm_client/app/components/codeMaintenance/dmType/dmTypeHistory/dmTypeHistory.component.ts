@@ -15,7 +15,6 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DmTypeHist } from 'src/sm_client/app/common/dataservice/domain/dmTypeHist.model';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DmTypeService } from '../dmType.service';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'dm-type-history',
@@ -26,8 +25,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
-        LanguageOptionsComponent
+        TipAttachmentBarComponent
     ]
 })
 export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
