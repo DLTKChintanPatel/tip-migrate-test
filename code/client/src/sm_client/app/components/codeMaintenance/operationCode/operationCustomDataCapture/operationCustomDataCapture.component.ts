@@ -20,7 +20,7 @@ import { OperationTimeLapseData } from '../../../../common/dataservice/domain/op
 import { map } from 'rxjs/operators';
 import { GOperation } from '../../../../common/dataservice/domain/gOperation.model';
 import { CustomElementDTO } from '../../../../common/dataservice/dto/customElementDTO.model';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
@@ -30,13 +30,15 @@ import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
 import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
-    AssetNumberFindFormComponent
+    AssetNumberFindFormComponent,
+    AssetNumberFindFormResponseType
 } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {
-    AssetFamilyFindFormComponent
+    AssetFamilyFindFormComponent,
+    AssetFamilyFindFormEvent
 } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
-import { Column } from 'devextreme/ui/data_grid';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Column, ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
@@ -730,7 +732,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         }
 
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            if (this.objectIsNullOrEmpty(lodash.get(elementToView, "attachmentSettings", null))) {
+            if (isObjectNullOrEmpty(lodash.get(elementToView, "attachmentSettings", null))) {
                 elementToView.attachmentSettings = this.getAttachmentSettings();
             }
             elementToView.attachmentSettings.isViewOnly = this.screenIsViewOnly;
@@ -903,9 +905,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
     }
 
-    assetFamilyFindFormGridClickOK(rows) {
+    assetFamilyFindFormGridClickOK(selectedRows: AssetFamilyFindFormEvent): void {
         hideModal("#assetFamilyQuery");
-        let selectedRows = rows.selectedRows;
         if (selectedRows && selectedRows.length > 0) {
             this.updateAssetValueInGrid(selectedRows[0].toolFamily);
         }
@@ -918,7 +919,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         });
     }
 
-    assetNumberFindFormGridClickOK(rows) {
+    assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType): void {
         hideModal("#assetNumberQuery");
         let selectedRows = rows.selectedRows;
         if (selectedRows && selectedRows.length > 0) {
@@ -947,7 +948,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     assetPromptClickOk() {
-        if (this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue))) {
+        if (this.domain.recordAssetGroupsGridData.some(item => isNullOrEmpty(item.assetValue))) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ADD_MISSING_ASSET_INFO"), this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -961,67 +962,83 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.dataModified();
     }
 
-    dataSegmentFindFormGridClickOK (selectedRows) {
-        let selectedElements = selectedRows.length > 0 ? selectedRows : null;
-        if ( selectedElements ) {
-            for (const element of selectedElements) {
-                let duplicateElement = this.isDuplicateDataSegment(element);
-                let isTimeDurationElementAlreadyExist = this.customDataCaptureView.find(x => x.elementType === 'timeControlled');
-                let isTimeLapseEventElementAlreadyExist = this.customDataCaptureView.find(x => x.elementType === 'timeLapseEvent');
-                if ( duplicateElement ) {
-                    this.warningMessage = this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_OPERATION");
-                    showModal("#operationCustomDataCaptureWarningModal");
-                } else if ( element.elementType === 'timeControlled' && isTimeDurationElementAlreadyExist ) {
-                    this.warningMessage = this.getVariMessage("CAN_NOT_ADD_MORE_THAN_ONE_TIME_ELEMENT");
-                    showModal("#operationCustomDataCaptureWarningModal");
-                } else if ( element.elementType === 'timeLapseEvent' && isTimeLapseEventElementAlreadyExist ) {
-                    this.warningMessage = this.getVariMessage("CAN_NOT_ADD_MORE_THAN_ONE_TIME_LAPSE_EVENT_ELEMENT");
-                    showModal("#operationCustomDataCaptureWarningModal");
-                } else {
-                    let newElementToAdd: TipQaUiElement = lodash.cloneDeep( element );
-                    newElementToAdd.isPrintIconVisible = true;
-                    newElementToAdd.isValidationIconDisabled = this.printLabel != "T";
-                    if (newElementToAdd.elementType === 'sectionHeader') {
-                        newElementToAdd.isRequired = 'F';
-                    } else {
-                        newElementToAdd.isRequired = 'T';
-                    }
-                    if (newElementToAdd.elementType === 'recordAsset') {
-                        this.processRecordAssetGroupInfo(newElementToAdd);
-                        if (this.segmentRecord.assetInputType != "undefined") {
-                            let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
-                            if (showAssetTypeDataSegmentModal) {
-                                this.setAssetSegmentPromptInputLabel();
-                                showModal("#opCodeAssetTypeDataSegmentModal");
-                                continue;
-                            }
-                        }
-                    }
-
-                    if (newElementToAdd.elementType === 'timeLapseEvent') {
-                        this.prepareTimeLapseEvent(newElementToAdd, true);
-                    } else {
-                        this.prepareElementToDisplay( newElementToAdd );
-                        this.customDataCaptureView.push( newElementToAdd );
-
-                        if (newElementToAdd.elementType === 'customDataCalculation') {
-                            if (newElementToAdd.customGrid) {
-                                this.customDataCalcGridData[newElementToAdd.elementId] = newElementToAdd.customGrid;
-                            } else {
-                                this.customDataCalcGridData[newElementToAdd.elementId] = [];
-                            }
-                        }
-                        //Update the Piece Level grid
-                        if (newElementToAdd.dataCaptureLevel == 'P') {
-                            this.disableEditPieceLevelData = false;
-                        }
-                        this.loadUILayoutOerationCustomDataCapture();
-                        this.loadPieceLevelDataCaptureGrid();
-                       
-                        this.dataModified();
+    dataSegmentFindFormGridClickOK(selectedElements: DataSegmentFindFormEvent): void {
+        if (!selectedElements?.length) {
+            return;
+        }
+        let timeLapseEventElementCnt = this.customDataCaptureView.filter(e => e.elementType == 'timeLapseEvent').length;
+        let timeDurationElementCnt = this.customDataCaptureView.filter(e => e.elementType == 'timeControlled').length;
+        let hasDuplicateElement = false;
+        for (const element of selectedElements) {
+            if (this.isDuplicateDataSegment(element)) {
+                hasDuplicateElement = true;
+                continue;
+            } else if (element.elementType === 'timeControlled' && timeDurationElementCnt > 0) {
+                timeDurationElementCnt++;
+                continue;
+            } else if (element.elementType == 'timeLapseEvent' && timeLapseEventElementCnt > 0) {
+                timeLapseEventElementCnt++;
+                continue;
+            }
+            let newElementToAdd: TipQaUiElement = lodash.cloneDeep( element );
+            newElementToAdd.isPrintIconVisible = true;
+            newElementToAdd.isValidationIconDisabled = this.printLabel != "T";
+            if (newElementToAdd.elementType === 'sectionHeader') {
+                newElementToAdd.isRequired = 'F';
+            } else {
+                newElementToAdd.isRequired = 'T';
+            }
+            if (newElementToAdd.elementType === 'recordAsset') {
+                this.processRecordAssetGroupInfo(newElementToAdd);
+                if (this.segmentRecord.assetInputType != "undefined") {
+                    let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => isNullOrEmpty(item.assetValue));
+                    if (showAssetTypeDataSegmentModal) {
+                        this.setAssetSegmentPromptInputLabel();
+                        showModal("#opCodeAssetTypeDataSegmentModal");
+                        continue;
                     }
                 }
             }
+
+            if (newElementToAdd.elementType === 'timeLapseEvent') {
+                timeLapseEventElementCnt++;
+                this.prepareTimeLapseEvent(newElementToAdd, true);
+            } else {
+                if (newElementToAdd.elementType === 'timeControlled') {
+                    timeDurationElementCnt++;
+                }
+                this.prepareElementToDisplay( newElementToAdd );
+                this.customDataCaptureView.push( newElementToAdd );
+
+                if (newElementToAdd.elementType === 'customDataCalculation') {
+                    if (newElementToAdd.customGrid) {
+                        this.customDataCalcGridData[newElementToAdd.elementId] = newElementToAdd.customGrid;
+                    } else {
+                        this.customDataCalcGridData[newElementToAdd.elementId] = [];
+                    }
+                }
+                //Update the Piece Level grid
+                if (newElementToAdd.dataCaptureLevel == 'P') {
+                    this.disableEditPieceLevelData = false;
+                }
+                this.loadUILayoutOerationCustomDataCapture();
+                this.loadPieceLevelDataCaptureGrid();
+                
+                this.dataModified();
+            }
+        }
+        let message = '';
+        if (hasDuplicateElement) {
+            message += this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_OPERATION") + '\n\n';
+        }
+        if (timeDurationElementCnt > 1) {
+            message += this.getVariMessage("CAN_NOT_ADD_MORE_THAN_ONE_TIME_ELEMENT") + '\n\n';
+        }
+        if (timeLapseEventElementCnt > 1) {
+            message += this.getVariMessage("CAN_NOT_ADD_MORE_THAN_ONE_TIME_LAPSE_EVENT_ELEMENT") + '\n\n';
+        }
+        if (message) {
+            this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -1751,12 +1768,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         return gridConfig;
     }
 
-    setAssetRecordSpecData(elementToView) {
-        if (elementToView.elementType === 'recordAsset') {
-            let elementAttributes = JSON.parse(elementToView.attributes);
-        }
-    }
-
     isDuplicateDataSegment(selectedElement) {
         return this.customDataCaptureView.find(x => {
             if (x.elementId === selectedElement.elementId) {
@@ -1920,10 +1931,8 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         return obj.value;
     }
     
-    onAssetValueChange(e : ValueChangedEvent){
-        if(e.value){
-            this.gridKey.assetValue = e.value;
-        }
+    onAssetValueChange(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+        options.data.assetValue = e.value?.toUpperCase();
     }
 
     warningModalClickOk() {

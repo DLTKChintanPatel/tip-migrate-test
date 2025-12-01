@@ -3941,7 +3941,7 @@ public class InterfaceToTipQaDataService {
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                workOrderService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
+                shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
             }
         } else if (!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
             logger.debug("MFGDEBUG =>The WO did not have Template Route Code SET ");
@@ -3977,7 +3977,7 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                workOrderService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
+                shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
             }
         }
     }

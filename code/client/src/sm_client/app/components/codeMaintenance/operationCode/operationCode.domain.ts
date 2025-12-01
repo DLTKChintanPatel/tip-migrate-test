@@ -11,6 +11,7 @@ import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadm
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
 import { MODULE_NAME } from '../../common/enums-angular';
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
+import { GUiAssetSpecData } from 'src/sm_client/app/common/dataservice/domain/gUiAssetSpecData.model';
 
 export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |
     'APQ_VOID_CHANGED' |
@@ -51,7 +52,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     commonOperationCheckbox : boolean;
     createNewDisable: boolean;
     gridSettings: any;
-    recordAssetGroupsGridData: any;
+    recordAssetGroupsGridData: GUiAssetSpecData[];
     riskAssessmentLevelList: any
     dmTemplateAttachmentBarComponent: TipAttachmentBarComponent;
     lockedSn: number;

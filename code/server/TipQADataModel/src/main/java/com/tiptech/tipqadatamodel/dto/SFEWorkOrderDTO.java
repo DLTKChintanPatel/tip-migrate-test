@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.RowReader;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -121,120 +121,89 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         super();
     }
 
-    /**
-     * Constructor for pagination query with work order columns.
-     * Maps both operation step data (via super) and work order specific fields.
-     * WO columns are at fixed positions 73-145 in the query result.
-     * Column order matches ShopFloorDAO.getCommonWorkOrderSelection() exactly.
-     *
-     * @param element Query result array
-     */
     public SFEWorkOrderDTO(Object[] element) {
         super(element, true);
-        int pos = 73;
-        // Positions 73-109: Standard work order columns
-        this.partNumber = (String) element[pos++];  // 73
-        this.partRevision = (String) element[pos++];  // 74
-        this.workOrderStatus = (String) element[pos++];  // 75
-        this.priority = (String) element[pos++];  // 76
-        this.snPattern = (String) element[pos++];  // 77
-        this.adddate = (Date) element[pos++];  // 78
-        this.jobdate = (Date) element[pos++];  // 79
-        this.project = (String) element[pos++];  // 80
-        this.contract = (String) element[pos++];  // 81
-        this.schCompleteDate = (Date) element[pos++];  // 82
-        this.planner = (String) element[pos++];  // 83
-        this.subjobNum = (String) element[pos++];  // 84
-        this.customerId = (String) element[pos++];  // 85
-        this.woOffset = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO;  // 86
-        pos++;
-        this.partStdCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO;  // 87
-        pos++;
-        this.actualCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO;  // 88
-        pos++;
-        this.totalIncurredCost = element[pos] != null ? (BigDecimal) element[pos] : BigDecimal.ZERO;  // 89
-        pos++;
-        this.workOrderType = (String) element[pos++];  // 90
-        this.acctClassCode = (String) element[pos++];  // 91
-        this.configEffDate = (Date) element[pos++];  // 92
-        this.bomConfigId = (String) element[pos++];  // 93
-        this.productGroup = (String) element[pos++];  // 94
-        this.productSubgroup = (String) element[pos++];  // 95
-        this.fracasIdentifier = (String) element[pos++];  // 96
-        this.workSupervisor = (String) element[pos++];  // 97
-        this.templateRouterCodeUsed = (String) element[pos++];  // 98
-        this.templateRouteRevUsed = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 99
-        pos++;
-        this.templateRouteNumberUsed = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 100
-        pos++;
-        this.woRoutingTemplate = (String) element[pos++];  // 101
-        this.woRoutingTemplateRev = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 102
-        pos++;
-        this.whoModifiedRouting = (String) element[pos++];  // 103
-        this.dateModifiedRouting = (Date) element[pos++];  // 104
-        this.routingFromHost = (String) element[pos++];  // 105
-        this.mrpRouteRev = (String) element[pos++];  // 106
-        this.repairNumber = (String) element[pos++];  // 107
-        this.routeType = (String) element[pos++];  // 108
-        this.routeReleased = (String) element[pos++];  // 109
 
-        // Positions 110-145: Extended work order and item master columns
-        this.partIsOnHold = (String) element[pos++];  // 110
-        this.partDesc = (String) element[pos++];  // 111
-        this.workOrderNoteMtsn = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 112
-        pos++;
-        this.traceBySerialNumber = (String) element[pos++];  // 113
-        this.woSerialCount = element[pos] != null ? ((Number) element[pos]).longValue() : null;  // 114
-        pos++;
-        this.warehouse = (String) element[pos++];  // 115
-        this.factoryCode = (String) element[pos++];  // 116
-        this.attachmentGrp = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : 0L;  // 117
-        pos++;
-        this.partFamily = (String) element[pos++];  // 118
-        this.commodityCode = (String) element[pos++];  // 119 - COMM_REF_NUM from query
-        this.partCriticalityCode = (String) element[pos++];  // 120
-        this.moistureSensitivityLevel = (String) element[pos++];  // 121
-        this.unitOfMeasure = (String) element[pos++];  // 122
-        this.manufacturingPlanRequired = (String) element[pos++];  // 123
-        this.projectId = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 124
-        pos++;
-        this.taskId = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 125
-        pos++;
-        this.planningGroup = (String) element[pos++];  // 126
-        this.task = (String) element[pos++];  // 127 - TASK_NAME from query
-        this.alternate = (String) element[pos++];  // 128
-        this.lotCode = (String) element[pos++];  // 129
-        this.projectPriorityRating = (String) element[pos++];  // 130 - PRIORITY_RATING from query
-        this.prioritySequence = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 131
-        pos++;
-        this.hostWorkOrderPriority = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 132
-        pos++;
-        this.holdStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 133
-        pos++;
-        this.holdStepOrderSub = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 134
-        pos++;
-        this.shopFloorHeaderMtsn = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 135
-        pos++;
-        this.shopFloorHeaderAttachGrp = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : 0L;  // 136
-        pos++;
-        this.shopFloorHeaderEnable = (String) element[pos++];  // 137
-        this.routeNumber = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : 0L;  // 138
-        pos++;
-        this.projectDesc = (String) element[pos++];  // 139
-        this.nextOperation = (String) element[pos++];  // 140
-        this.lastOperation = (String) element[pos++];  // 141
-        this.nextStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 142 - NEXT_OPERATION_STEP_ORDER
-        pos++;
-        this.nextSubStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 143 - NEXT_OPERATION_STEP_ORDER_SUB
-        pos++;
-        this.changeCommentsMtsn = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 144
-        pos++;
-        this.attachGrpChangeComments = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 145
-        pos++;
-        this.lastStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 146
-        pos++;
-        this.lastSubStepOrder = element[pos] != null ? ((BigDecimal) element[pos]).longValue() : null;  // 147
-        this.totalCount = ((Number) element[element.length - 1]).longValue();
+        RowReader r = RowReader.of(element, 73);
+
+        this.partNumber = r.nextString();
+        this.partRevision = r.nextString();
+        this.workOrderStatus = r.nextString();
+        this.priority = r.nextString();
+        this.snPattern = r.nextString();
+        this.adddate = r.nextDate();
+        this.jobdate = r.nextDate();
+        this.project = r.nextString();
+        this.contract = r.nextString();
+        this.schCompleteDate = r.nextDate();
+        this.planner = r.nextString();
+        this.subjobNum = r.nextString();
+        this.customerId = r.nextString();
+        this.woOffset = r.nextBigDecimalOrZero();
+        this.partStdCost = r.nextBigDecimalOrZero();
+        this.actualCost = r.nextBigDecimalOrZero();
+        this.totalIncurredCost = r.nextBigDecimalOrZero();
+        this.workOrderType = r.nextString();
+        this.acctClassCode = r.nextString();
+        this.configEffDate = r.nextDate();
+        this.bomConfigId = r.nextString();
+        this.productGroup = r.nextString();
+        this.productSubgroup = r.nextString();
+        this.fracasIdentifier = r.nextString();
+        this.workSupervisor = r.nextString();
+        this.templateRouterCodeUsed = r.nextString();
+        this.templateRouteRevUsed = r.nextLongOrNull();
+        this.templateRouteNumberUsed = r.nextLongOrNull();
+        this.woRoutingTemplate = r.nextString();
+        this.woRoutingTemplateRev = r.nextLongOrNull();
+        this.whoModifiedRouting = r.nextString();
+        this.dateModifiedRouting = r.nextDate();
+        this.routingFromHost = r.nextString();
+        this.mrpRouteRev = r.nextString();
+        this.repairNumber = r.nextString();
+        this.routeType = r.nextString();
+        this.routeReleased = r.nextString();
+        this.partIsOnHold = r.nextString();
+        this.partDesc = r.nextString();
+        this.workOrderNoteMtsn = r.nextLongOrNull();
+        this.rStatus = r.nextString();
+        this.traceBySerialNumber = r.nextString();
+        this.woSerialCount = r.nextLongOrNull();
+        this.warehouse = r.nextString();
+        this.factoryCode = r.nextString();
+        this.attachmentGrp = r.nextLongOrZero();
+        this.partFamily = r.nextString();
+        this.commodityCode = r.nextString();
+        this.partCriticalityCode = r.nextString();
+        this.moistureSensitivityLevel = r.nextString();
+        this.unitOfMeasure = r.nextString();
+        this.manufacturingPlanRequired = r.nextString();
+        this.projectId = r.nextLongOrNull();
+        this.taskId = r.nextLongOrNull();
+        this.planningGroup = r.nextString();
+        this.task = r.nextString();
+        this.alternate = r.nextString();
+        this.lotCode = r.nextString();
+        this.projectPriorityRating = r.nextString();
+        this.prioritySequence = r.nextLongOrNull();
+        this.hostWorkOrderPriority = r.nextLongOrNull();
+        this.holdStepOrder = r.nextLongOrNull();
+        this.holdStepOrderSub = r.nextLongOrNull();
+        this.shopFloorHeaderMtsn = r.nextLongOrNull();
+        this.shopFloorHeaderAttachGrp = r.nextLongOrZero();
+        this.shopFloorHeaderEnable = r.nextString();
+        this.routeNumber = r.nextLongOrZero();
+        this.projectDesc = r.nextString();
+        this.nextOperation = r.nextString();
+        this.lastOperation = r.nextString();
+        this.nextStepOrder = r.nextLongOrNull();
+        this.nextSubStepOrder = r.nextLongOrNull();
+        this.changeCommentsMtsn = r.nextLongOrNull();
+        this.attachGrpChangeComments = r.nextLongOrNull();
+        this.lastStepOrder = r.nextLongOrNull();
+        this.lastSubStepOrder = r.nextLongOrNull();
+        r.setIndex(element.length - 1);
+        this.totalCount = r.nextLong();
     }
 
     public String getPartNumber () {

@@ -49,7 +49,7 @@ import { TCMInventoryListFindFormRecordDTO } from '../../common/dataservice/dto/
 import { CustomElementGetSaveDataRequestDTO } from '../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
 import { SfeBatchRecords } from '../../common/dataservice/domain/sfeBatchRecords.model';
 import { SnCustomData } from '../../common/dataservice/domain/snCustomData.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from '../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate, dateToFrmtDateDetailedWithoutAmPm } from '../../utils/dateUtils';
 import { DataSegmentOverrideRequestDTO } from '../../common/dataservice/dto/dataSegmentOverrideRequestDTO.model';
 import { MaterialExpirSupOverrideRequestDTO } from '../../common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { DataSegmentSupOverride } from '../../common/dataservice/domain/dataSegmentSupOverride.model';
@@ -58,7 +58,6 @@ import DataSource from 'devextreme/data/data_source';
 import { DeletePieceDataRequestDTO } from '../../common/dataservice/dto/deletePieceDataRequestDTO.model';
 import { SnCustomElementDataDTO } from '../../common/dataservice/dto/snCustomElementDataDTO.model';
 import { CustomElementSaveResponseDTO } from '../../common/dataservice/dto/customElementSaveResponseDTO.model';
-import { dateToFrmtDateDetailedWithoutAmPm } from '../../utils/dateUtils';
 import { CureMaterialAllocationRecordRequestDTO } from '../../common/dataservice/dto/cureMaterialAllocationRecordRequestDTO.model';
 import { CustomElementDataDTO } from '../../common/dataservice/dto/customElementDataDTO.model';
 import { OperationStepBatchDTO } from '../../common/dataservice/dto/operationStepBatchDTO.model';
@@ -5349,9 +5348,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     printTraveler(): void {
-        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
-        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
-        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "true" ? true : false;
+        this.includeBatchData = window.localStorage.getItem('includeBatchData') != "false";
+        this.includeInstructions = window.localStorage.getItem('includeInstructions') != "false";
+        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "true";
         this.domain.opGridContainer = 'sfeOperationsGridContainer';
         this.domain.sfeOperationsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.loadOperationsList();

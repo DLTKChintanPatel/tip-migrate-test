@@ -3,6 +3,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.test.BaseDAOTest;
 import com.tiptech.tipqadatamodel.util.CodeMaintenanceUtilDAO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -14,6 +15,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Spy;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
@@ -24,7 +26,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 /**
- * Unit tests for {@link WorkOrderDAO#getWorkOrderOperationsForSfePagination}.
+ * Unit tests for {@link ShopFloorDAO#getPaginatedSfeWorkOrderOperations}.
  *
  * Tests cover the SFE pagination feature (TFS #2375775) for Shop Floor Execution - Shop Floor List:
  * - Pagination parameter processing (skip, take)
@@ -37,9 +39,9 @@ import static org.mockito.Mockito.*;
  *
  * This method builds complex SQL queries with CTEs for pagination with custom data support.
  */
-@DisplayName("WorkOrderDAO SFE Pagination Tests")
+@DisplayName("ShopFloorDAO SFE Pagination Tests")
 @SuppressWarnings({"unchecked", "rawtypes"})
-class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
+class ShopFloorDAOSFEPaginationTest extends BaseDAOTest {
 
     @Mock
     private PaginationUtilDAO paginationUtilDAO;
@@ -53,6 +55,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
     @Mock
     private com.tiptech.tipqadatamodel.util.ProjectAccess projectAccess;
 
+    @Spy
     @InjectMocks
     private ShopFloorDAO shopFloorDAO;
 
@@ -99,7 +102,6 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
 
         // Setup PaginationUtilDAO mock behaviors for the new implementation using executePaginationQuery
         lenient().when(paginationUtilDAO.extractAllColumnsFromLoadOptions(any())).thenReturn(new HashSet<>());
-        lenient().when(paginationUtilDAO.identifyCustomDataColumns(any(), any())).thenReturn(new HashSet<>());
 
         // Mock executePaginationQuery to return empty list by default (tests will override as needed)
         lenient().when(paginationUtilDAO.executePaginationQuery(any(PaginationQueryParams.class)))
@@ -143,7 +145,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
                     .thenReturn(mockResults);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, exportingData, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -159,7 +161,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // executePaginationQuery will be called with default pagination values
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -176,7 +178,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("take", "20");
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, true, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -191,7 +193,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange - executePaginationQuery handles null loadOptions
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", null, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -213,7 +215,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("filter", filterJson);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -232,7 +234,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("filter", filterJson);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -250,7 +252,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("filter", "");
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -274,7 +276,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("sort", sortJson);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -291,7 +293,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange - No sort in loadOptions
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -310,7 +312,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("sort", sortJson);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -329,7 +331,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("sort", sortJson);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -356,13 +358,11 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("sort", sortJson);
 
             Set<String> allColumns = new HashSet<>(Arrays.asList("WORK_ORDER", "CUSTOM_FIELD_1", "CUSTOM_FIELD_2"));
-            Set<String> customDataColumns = new HashSet<>(Arrays.asList("CUSTOM_FIELD_1", "CUSTOM_FIELD_2"));
 
             when(paginationUtilDAO.extractAllColumnsFromLoadOptions(loadOptions)).thenReturn(allColumns);
-            when(paginationUtilDAO.identifyCustomDataColumns(eq(allColumns), any())).thenReturn(customDataColumns);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -384,7 +384,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             when(paginationUtilDAO.extractAllColumnsFromLoadOptions(loadOptions)).thenReturn(allColumns);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -406,7 +406,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             when(paginationUtilDAO.extractAllColumnsFromLoadOptions(loadOptions)).thenReturn(allColumns);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -428,7 +428,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, "A"),
                     qOptions, businessUnitList, "admin", "CUST001");
 
@@ -445,7 +445,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -462,7 +462,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -479,7 +479,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -504,7 +504,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             qOptions.setDates(dates);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -521,7 +521,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act - customer, rStatus, changeEventNumber are null/empty
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, ""),
                     null, businessUnitList, "admin", "");
 
@@ -549,7 +549,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
                     .thenReturn(mockResults);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -566,7 +566,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
                     .thenReturn(new ArrayList<>());
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -583,7 +583,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
                     .thenReturn(null);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -604,7 +604,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.MSSQL;
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -623,7 +623,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             ConnectionStats.USED_DATABASE = ConnectionStats.SUPPORTED_DATABASES.ORACLE;
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -647,7 +647,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("take", "1000");
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -666,7 +666,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             loadOptions.put("filter", complexFilter);
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -683,7 +683,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             // Arrange
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -701,7 +701,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             String showBatchOp = "T";
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest(showBatchOp, loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -719,7 +719,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             Set<Long> emptyStepSnSet = new HashSet<>();
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -737,7 +737,7 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
             Set<Long> stepSnSet = new HashSet<>(Arrays.asList(1001L, 1002L, 1003L));
 
             // Act
-            List<Object[]> result = shopFloorDAO.getWorkOrderOperationsForSfePagination(
+            List<SFEWorkOrderDTO> result = shopFloorDAO.getPaginatedSfeWorkOrderOperations(
                     createQueryRequest("F", loadOptions, false, null),
                     qOptions, businessUnitList, "admin", null);
 
@@ -751,16 +751,52 @@ class WorkOrderDAOSFEPaginationTest extends BaseDAOTest {
 
     // Helper methods
     private Object[] createMockWorkOrderOperationRow() {
-        Object[] row = new Object[71]; // Match the number of columns in actual query
-        row[0] = "WO12345";           // WORK_ORDER
-        row[1] = BigDecimal.valueOf(1001);  // STEP_SN
-        row[2] = "GROUP_001";         // GROUP_ID
-        row[3] = BigDecimal.valueOf(1);     // ROUTE_REV
-        row[4] = "OP001";             // OPERATION_CODE
-        row[5] = BigDecimal.valueOf(10);    // STEP_ORDER
-        // ... fill other columns as needed
-        row[68] = BigDecimal.valueOf(999);  // G_WORK_ORDERS_PK
-        row[70] = null;               // BATCH_NUMBER
+        // SFEWorkOrderDTO expects array with positions 0-147 + totalCount at the end
+        // Parent class (WorkOrderOperationsResponseDTO) uses positions 0-72
+        // SFEWorkOrderDTO uses positions 73-147
+        // totalCount is read from element[element.length - 1]
+        Object[] row = new Object[149]; // 148 data positions + 1 for totalCount
+
+        // Initialize all positions with appropriate default values to avoid NullPointerException
+        for (int i = 0; i < row.length; i++) {
+            row[i] = null; // Start with nulls, will be handled by null checks in constructors
+        }
+
+        // Parent class fields (positions 0-72) - only set required fields
+        row[0] = "WO12345";                          // workOrder (String)
+        row[1] = BigDecimal.valueOf(1001);           // stepSn
+        row[2] = BigDecimal.valueOf(1);              // groupId
+        row[3] = BigDecimal.valueOf(1);              // routeRev
+        row[4] = "OP001";                            // operationCode (String)
+        row[5] = BigDecimal.valueOf(10);             // stepOrder
+        row[7] = BigDecimal.ZERO;                    // operationHours
+        row[8] = "BU001";                            // businessUnit (String)
+        row[34] = BigDecimal.ZERO;                   // qtyAccepted
+        row[35] = BigDecimal.ZERO;                   // qtyScrap
+        row[36] = BigDecimal.ZERO;                   // qtyNcr
+        row[37] = BigDecimal.ZERO;                   // qtyMfg
+        row[38] = BigDecimal.valueOf(1);             // GWorkOrderOperStepsPk
+        row[44] = BigDecimal.ZERO;                   // workOrderQty
+        row[45] = BigDecimal.ZERO;                   // ipCompletedQty
+        row[51] = BigDecimal.valueOf(1);             // GOperationPk
+        row[56] = BigDecimal.valueOf(1);             // minStepSn
+        row[68] = BigDecimal.ZERO;                   // availableQuantity
+        row[72] = BigDecimal.valueOf(999);           // GWorkOrderPk
+
+        // SFEWorkOrderDTO fields (positions 73-147)
+        row[73] = "PART001";                         // partNumber (String)
+        row[74] = "A";                               // partRevision (String)
+        row[75] = "ACTIVE";                          // workOrderStatus (String)
+        row[86] = BigDecimal.ZERO;                   // woOffset (BigDecimal)
+        row[87] = BigDecimal.ZERO;                   // partStdCost (BigDecimal)
+        row[88] = BigDecimal.ZERO;                   // actualCost (BigDecimal)
+        row[89] = BigDecimal.ZERO;                   // totalIncurredCost (BigDecimal)
+        row[117] = BigDecimal.valueOf(0);            // attachmentGrp
+        row[138] = BigDecimal.valueOf(1);            // routeNumber
+
+        // totalCount at last position
+        row[148] = Long.valueOf(1);                  // totalCount
+
         return row;
     }
 }

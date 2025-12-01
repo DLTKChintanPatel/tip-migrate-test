@@ -221,9 +221,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
         gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
         if ( this.domain.getQueryType() != "SFE_TI") {
-            gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
-                this.getTcmImSetup(e);
-            }));
+            gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], 
+                this.openConditionalFormattingModal.bind(this), e => this.getTcmImSetup(e)
+            ));
             gridConfig.toolbar.items.unshift(GridHelper.getSfeShowRouteOperationCheckboxConfig(this.vari[0], 
                 this.domain.current.showRouteOperations ? this.domain.current.showRouteOperations : false,
                 (data) => {
@@ -507,12 +507,18 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         for (const [key, fieldData] of Object.entries(this.customDataFields)) {
             const dataField = 'customDataSegments.' + fieldData.elementId + '.elementValue';
             const newColumn: TipGridColumn = {
-                "alignment": 'center',
-                "dataField": dataField,
-                "caption":   fieldData.displayName,
-                "name":      key,
-                "dataType":  fieldData.dataType as DataType,
+                alignment: 'center',
+                dataField: dataField,
+                caption:   fieldData.displayName,
+                name:      key,
+                dataType:  fieldData.dataType as DataType,
             };
+
+            if (fieldData.dataType == 'boolean') {
+                newColumn.calculateCellValue = (data) => {
+                    return data.dataField == 'T' || data.dataField === true;
+                }
+            }
 
             if (key == 'timeDuration') {
                 columns.push(this.sfeListService.getTimeDurationControlColumn(this));
@@ -681,7 +687,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 // Execute the last query
                 this.setupCustomStoreForQuery(this.domain.current.lastQuery);
             } else if (this.domain.sfeClockState?.transactType === "I") {
-                // Run query to get work order info and operation info and nav to instructions
+                // Run query to get cloked operation step and nav to instructions
                 this.gotoClockedInTask();
             } else {
                 runDefault = 'T';

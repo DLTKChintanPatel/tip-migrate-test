@@ -2593,7 +2593,7 @@ public class ManufacturingPlanService {
                 // Populate custom data summary for all saved operation steps
                 for (Object obj : objectsToSaveOrUpdate) {
                     if (obj instanceof GWorkOrderOperationSteps) {
-                        workOrderSerive.populateCustomDataForSavedStep((GWorkOrderOperationSteps) obj, true);
+                        shopFloorService.populateCustomDataSummaryForOperationStep((GWorkOrderOperationSteps) obj);
                     }
                 }
             }
@@ -3126,7 +3126,7 @@ public class ManufacturingPlanService {
             // Populate custom data summary for all saved operation steps
             for (Object obj : objectsToSaveOrUpdate) {
                 if (obj instanceof GWorkOrderOperationSteps) {
-                    workOrderSerive.populateCustomDataForSavedStep((GWorkOrderOperationSteps) obj, true);
+                    shopFloorService.populateCustomDataSummaryForOperationStep((GWorkOrderOperationSteps) obj);
                 }
             }
         } else {
@@ -4423,7 +4423,7 @@ public class ManufacturingPlanService {
                 // Populate custom data summary for all saved operation steps
                 for (Object obj : objectsToSaveOrUpdate) {
                     if (obj instanceof GWorkOrderOperationSteps) {
-                        workOrderSerive.populateCustomDataForSavedStep((GWorkOrderOperationSteps) obj, true);
+                        shopFloorService.populateCustomDataSummaryForOperationStep((GWorkOrderOperationSteps) obj);
                     }
                 }
             }
@@ -5392,7 +5392,7 @@ public class ManufacturingPlanService {
             allOldWoOpSteps.stream().filter(step ->
                             step.getStepOrder() == newStep.getStepOrder() && step.getStepOrderSub() == newStep.getStepOrderSub())
                     .findAny().ifPresent(oldOpStep -> newStep.setGroupId(oldOpStep.getGroupId()));
-            workOrderSerive.saveOperationStepWithCustomData(newStep, true);
+            shopFloorService.saveOperationStepWithCustomData(newStep, true);
         }
 
         if (req.getgSerialAssignPkList() != null && !req.getgSerialAssignPkList().isEmpty()) {

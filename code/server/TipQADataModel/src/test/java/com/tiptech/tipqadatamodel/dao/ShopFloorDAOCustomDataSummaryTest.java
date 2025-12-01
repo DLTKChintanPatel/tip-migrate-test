@@ -23,7 +23,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 /**
- * Unit tests for {@link WorkOrderDAO} custom data summary methods.
+ * Unit tests for {@link ShopFloorDAO} custom data summary methods.
  *
  * Tests cover the pagination feature (TFS #2375775) for SFE - Shop Floor List:
  * - saveOrUpdateCustomDataSummaryRecord: Tests insert and update logic
@@ -32,9 +32,9 @@ import static org.mockito.Mockito.*;
  * These methods populate the SN_CUSTOM_DATA_SUMMARY table which enables efficient
  * pagination queries with custom data filtering and sorting in shop floor execution.
  */
-@DisplayName("WorkOrderDAO Custom Data Summary Tests")
+@DisplayName("ShopFloorDAO Custom Data Summary Tests")
 @SuppressWarnings({"unchecked", "rawtypes"})
-class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
+class ShopFloorDAOCustomDataSummaryTest extends BaseDAOTest {
 
     @Mock
     private Query<SnCustomDataSummary> findQuery;
@@ -43,7 +43,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
     private Query deleteQuery;
 
     @InjectMocks
-    private WorkOrderDAO workOrderDAO;
+    private ShopFloorDAO shopFloorDAO;
 
     @BeforeEach
     void setUp() {
@@ -73,7 +73,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, newRecord);
+            shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, newRecord);
 
             // Assert
             ArgumentCaptor<String> hqlCaptor = ArgumentCaptor.forClass(String.class);
@@ -108,7 +108,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(existingRecord);
 
             // Act
-            workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, updatedRecord);
+            shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, updatedRecord);
 
             // Assert
             verify(findQuery).uniqueResult();
@@ -128,7 +128,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, recordWithBatch);
+            shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, recordWithBatch);
 
             // Assert
             ArgumentCaptor<String> batchCaptor = ArgumentCaptor.forClass(String.class);
@@ -147,7 +147,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, recordWithoutBatch);
+            shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, recordWithoutBatch);
 
             // Assert
             verify(findQuery, atLeastOnce()).setParameter("batchNumber", null);
@@ -166,7 +166,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
+            shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
 
             // Assert
             verify(session).merge(record);
@@ -205,7 +205,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
+            shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
                     elementId, displayName, elementValue, dataType);
 
             // Assert
@@ -239,7 +239,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
+            shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
                     elementId, displayName, elementValue, dataType);
 
             // Assert
@@ -290,7 +290,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(deleteQuery.executeUpdate()).thenReturn(0); // No NULL batch rows to delete
 
             // Act
-            workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
+            shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
                     elementId, displayName, elementValue, dataType);
 
             // Assert
@@ -318,7 +318,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             lenient().when(deleteQuery.executeUpdate()).thenReturn(1);
 
             // Act
-            workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
+            shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, snsn, batchNumber,
                     elementId, "Test", "value", "string");
 
             // Assert
@@ -357,7 +357,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
                     .thenReturn(existingRecord); // After merge, record exists
 
             // Act
-            workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, null,
+            shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, snsn, null,
                     elementId, "Test", "value", "string");
 
             // Assert
@@ -382,7 +382,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
+            shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
 
             // Assert
             ArgumentCaptor<SnCustomDataSummary> captor = ArgumentCaptor.forClass(SnCustomDataSummary.class);
@@ -395,7 +395,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
         void should_HandleSpecialCharacters_When_BatchContainsSpecialChars() {
             // Arrange
             String specialBatch = "BATCH-A_123#@";
-            workOrderDAO.upsertCustomDataSummaryValue("BU001", 12345L, specialBatch,
+            shopFloorDAO.upsertCustomDataSummaryValue("BU001", 12345L, specialBatch,
                     "ELEM_001", "Test", "value", "string");
 
             // Assert
@@ -415,7 +415,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act
-            workOrderDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
+            shopFloorDAO.saveOrUpdateCustomDataSummaryRecord(session, record);
 
             // Assert
             verify(findQuery).setParameter("elementId", specialElementId);
@@ -427,7 +427,7 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
         void should_HandleZeroValue_When_SnsnIsZero() {
             // Arrange
             long zeroSnsn = 0L;
-            workOrderDAO.upsertCustomDataSummaryValue("BU001", zeroSnsn, null,
+            shopFloorDAO.upsertCustomDataSummaryValue("BU001", zeroSnsn, null,
                     "ELEM_001", "Test", "value", "string");
 
             // Assert
@@ -446,11 +446,11 @@ class WorkOrderDAOCustomDataSummaryTest extends BaseDAOTest {
             when(findQuery.uniqueResult()).thenReturn(null);
 
             // Act - Insert multiple elements for same operation step
-            workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, null,
+            shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, snsn, null,
                     "ELEM_001", "Element 1", "value1", "string");
-            workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, null,
+            shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, snsn, null,
                     "ELEM_002", "Element 2", "value2", "number");
-            workOrderDAO.upsertCustomDataSummaryValue(businessUnit, snsn, null,
+            shopFloorDAO.upsertCustomDataSummaryValue(businessUnit, snsn, null,
                     "ELEM_003", "Element 3", "value3", "date");
 
             // Assert
