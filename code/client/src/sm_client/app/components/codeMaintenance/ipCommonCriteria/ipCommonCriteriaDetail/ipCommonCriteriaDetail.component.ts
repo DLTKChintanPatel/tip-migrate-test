@@ -28,7 +28,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
+import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/gSamplePlans.model";
 import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
 import { IpCommCritHist } from "src/sm_client/app/common/dataservice/domain/ipCommCritHist.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";

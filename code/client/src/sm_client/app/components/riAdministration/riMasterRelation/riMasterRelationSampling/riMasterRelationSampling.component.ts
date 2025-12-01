@@ -24,7 +24,6 @@ import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtil
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
@@ -35,7 +34,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
         GridComponent,
         ValidateNumber

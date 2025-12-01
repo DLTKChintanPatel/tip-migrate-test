@@ -4,7 +4,7 @@ import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadm
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
 import { ApqTypeHist } from "src/sm_client/app/common/dataservice/domain/apqTypeHist.model";
-import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/gCategory.model";
 import { AdvProductQualityResponseDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityResponseDTO.model";
 import { ApqAdditionalInfoDTO } from "src/sm_client/app/common/dataservice/dto/apqAdditionalInfoDTO.model";
 import { ApqListResultDTO } from "src/sm_client/app/common/dataservice/dto/apqListResultDTO.model";

@@ -1,17 +1,16 @@
 'use strict';
 import { Component, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { RiClauseQueryService } from './riClauseQuery.service';
+import { Router } from '@angular/router';
+import { RiClauseQueryService } from './riClauseQuery.service';
 import {RiClauseDomain} from '../riClause.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import {ClauseCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {GenericCodeMaintenanceQueryComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -23,7 +22,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         CapitalizeDirective
@@ -80,8 +78,5 @@ export class RiClauseQuery extends BaseComponentController {
                 }
             } );
     }
-
-
-
 
 }

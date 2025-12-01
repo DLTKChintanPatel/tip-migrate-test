@@ -1,11 +1,10 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StockRoomLocationListService } from './stockRoomLocationList.service';
 import {StockRoomLocationDomain, StockRoomLocationDomainEventTypes} from '../stockRoomLocation.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -14,13 +13,14 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'stock-room-location-list',
 	templateUrl: './stockRoomLocationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class StockRoomLocationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     stockRoomLocationListService: StockRoomLocationListService;
     domain: StockRoomLocationDomain;

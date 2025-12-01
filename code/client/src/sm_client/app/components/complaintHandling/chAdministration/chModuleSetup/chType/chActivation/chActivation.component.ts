@@ -13,14 +13,12 @@ import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import * as lodash from 'lodash';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ChTypeExt } from 'src/sm_client/app/common/dataservice/domain/chTypeExt.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 interface ReassigneeFindFormSettings  {
     fromModuleScreen?: string;
@@ -39,12 +37,10 @@ interface ReassigneeFindFormSettings  {
         ReassigneeFindFormComponent,
         DxCheckBoxModule,
         FormsModule,
-        GridComponent,
         NotificationTemplateFindFormComponent,
         LoginIdFindFormComponent
-    ],    
+    ]
 })
-
 export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{
 
     messageDialogBoxService: MessageDialogBoxService;

@@ -3,9 +3,9 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { AssetcriticalitycodequeryModule } from './assetCriticalityCodeQuery/assetCriticalityCodeQuery.module';
-import { AssetcriticalitycodelistModule } from './assetCriticalityCodeList/assetCriticalityCodeList.module';
-import { AssetCriticalityCodeFormViewModule } from './assetCriticalityCodeFormView/assetCriticalityCodeFormView.module';
+import { AssetcriticalitycodequeryModule } from './assetCriticalitycodeQuery/assetCriticalityCodeQuery.module';
+import { AssetcriticalitycodelistModule } from './assetCriticalitycodeList/assetCriticalityCodeList.module';
+import { AssetCriticalityCodeFormViewModule } from './assetCriticalitycodeFormView/assetCriticalityCodeFormView.module';
 import { AssetCriticalityCode }  from './assetCriticalityCode.component';
 import { GenericCodeMaintenanceModule } from "../genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";

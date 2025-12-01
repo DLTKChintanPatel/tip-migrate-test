@@ -1,7 +1,6 @@
 'use strict';
 import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { ChangePriorityQueryService } from './changePriorityQuery.service';
@@ -12,10 +11,8 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import {ChangePriorityListRequestDTO} from "src/sm_client/app/common/dataservice/dto/changePriorityListRequestDTO.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
-import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -24,11 +21,9 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
         CommonModule,
-        GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
-        GenericCodeMaintenanceQueryButtonRowComponent, 
-        LoginIdFindFormComponent
+        GenericCodeMaintenanceQueryButtonRowComponent
     ]
 })
 export class ChangePriorityQuery extends BaseComponentController {

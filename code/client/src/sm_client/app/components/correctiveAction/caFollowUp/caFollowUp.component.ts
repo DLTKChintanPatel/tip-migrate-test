@@ -50,8 +50,8 @@ import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfo
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
-        TipAdminUiDrawerComponent,     // For drawer functionality
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,

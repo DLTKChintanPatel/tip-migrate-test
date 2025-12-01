@@ -1,11 +1,9 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmEscalationQueryService } from './cmEscalationQuery.service';
 import {CmEscalationDomain} from '../cmEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -14,7 +12,6 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/com
 import * as lodash from 'lodash';
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -28,13 +25,11 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         TipDateFieldComponent
-    ],
-    
-  })
+    ]
+})
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

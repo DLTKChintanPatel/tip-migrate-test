@@ -16,7 +16,6 @@ import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataser
 import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
 import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
@@ -26,7 +25,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 	templateUrl: './defectLocationToDefectRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,

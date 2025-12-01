@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GAppClass } from 'src/sm_client/app/common/dataservice/domain/GAppClass.model';
+import { GAppClass } from 'src/sm_client/app/common/dataservice/domain/gAppClass.model';
 @Component({
 	selector: 'survey-approval-list',
 	templateUrl: './surveyApprovalList.html',

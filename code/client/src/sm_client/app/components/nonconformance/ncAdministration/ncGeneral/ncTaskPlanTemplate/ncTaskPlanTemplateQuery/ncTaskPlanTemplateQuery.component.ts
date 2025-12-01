@@ -13,7 +13,6 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/templateNameListRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -23,11 +22,10 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
-  })
+})
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;

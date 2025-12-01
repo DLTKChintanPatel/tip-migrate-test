@@ -2,7 +2,8 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiClauseIdListService } from './riClauseIdList.service';
 import {ClauseToCommonCritDomain, ClauseToCommonCritDomainEventTypes} from '../clauseToCommonCrit.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -11,13 +12,14 @@ import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMainte
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'ri-clause-id-list',
 	templateUrl: './riClauseIdList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RiClauseIdList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseIdListService: RiClauseIdListService;
     domain: ClauseToCommonCritDomain;

@@ -3,7 +3,6 @@ import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicCom
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
@@ -46,15 +45,6 @@ import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { CustomerFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
-import { CommodityFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import { DefectCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component";
-import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { LocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
-import { ProgramFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
-import { ProductSubGroupFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { ProjectFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
-import { SourceCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/sourceCodeFindForm/sourceCodeFindForm.component";
-import { SupplierFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { FindFormCustomerResponseDTO } from "src/sm_client/app/common/dataservice/dto/FindFormCustomerResponseDTO.model";
 import { CustomerRequestDTO } from "src/sm_client/app/common/dataservice/dto/customerRequestDTO.model";
 import { GCustomer } from "src/sm_client/app/common/dataservice/domain/gCustomer.model";
@@ -79,22 +69,11 @@ interface TraceSerialGridRecod extends ChSerialMaster {
         CommonModule,
         GridComponent,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
-        TipInfoDrilldownComponent,     // For info drilldown functionality
+        TipQaUiComponent,
         TipZoomMemoFormComponent,
         TipUiSortableComponent,
-        TipAttachmentBarComponent,
         TipTwoPaneFormComponent,
-        CommodityFindFormComponent,
         CustomerFindFormComponent,
-        DefectCodeFindFormComponent,
-        PartNumberFindFormComponent,
-        LocationFindFormComponent,
-        ProgramFindFormComponent,
-        ProductSubGroupFindFormComponent,
-        ProjectFindFormComponent,
-        SourceCodeFindFormComponent,
-        SupplierFindFormComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent
     ]

@@ -1,5 +1,5 @@
-import { RouterModule, Router } from '@angular/router';
 'use strict';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,11 +29,10 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         CommonModule,
         RouterModule,
         FormsModule,
-        TipAttachmentBarComponent,
         AssetNumberFindFormComponent,
         CapitalizeDirective
-    ],})
-
+    ]
+})
 export class SpecificCalibrationComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
     warningYesNoMessage: string;

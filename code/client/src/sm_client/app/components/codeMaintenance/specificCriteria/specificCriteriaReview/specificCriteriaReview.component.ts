@@ -24,8 +24,7 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceFormViewComponent,
-        DxHtmlEditorModule,
-        GridComponent
+        DxHtmlEditorModule
     ]
 })
 export class SpecificCriteriaReview extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {

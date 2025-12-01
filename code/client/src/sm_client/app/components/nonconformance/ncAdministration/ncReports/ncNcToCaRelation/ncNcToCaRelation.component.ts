@@ -1,7 +1,6 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,7 +14,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcToCaReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncToCaReportRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 
@@ -25,13 +24,12 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     standalone: true,
     imports: [
         CommonModule,
-        TipDownloadFileComponent,
         FormsModule,
         PartNumberFindFormComponent,
         LocationFindFormComponent,
         ProcessFindFormComponent
-    ],    
-  })
+    ]
+})
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToCaRelationService: NcNcToCaRelationService;
     angularDataService: AngularDataService;

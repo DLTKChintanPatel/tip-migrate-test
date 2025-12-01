@@ -21,8 +21,7 @@ import { CommonModule } from '@angular/common';
     imports: [
     CommonModule,
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceTabsComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent
+    GenericCodeMaintenanceTabsComponent
   ],
     
   })

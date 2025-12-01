@@ -17,13 +17,11 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
 import { TmSkillLevelService } from '../tmSkillLevel.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'tm-skill-level-list',
 	templateUrl: './tmSkillLevelList.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
     ],
     

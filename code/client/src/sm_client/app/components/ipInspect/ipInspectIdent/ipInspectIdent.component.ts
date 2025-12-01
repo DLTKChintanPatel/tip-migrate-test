@@ -22,7 +22,7 @@ import {DataSegmentFindFormComponent} from "src/sm_client/app/components/common/
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {IpRecordToProcDTO} from "src/sm_client/app/common/dataservice/dto/ipRecordToProcDTO.model";
-import {SerialDTO} from "src/sm_client/app/common/dataservice/dto/SerialDTO.model";
+import {SerialDTO} from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
 import {TipQaUiElement} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
@@ -54,7 +54,6 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         CommonModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
         TipAdminUiDrawerComponent,
@@ -74,7 +73,8 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         FactoryFindFormComponent,
         LocationFindFormComponent,
         TipQaUiLabelComponent
-    ],})
+    ]
+})
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     adminDrawerView: TipQaUiElement[] = [];
     criticalView: TipQaUiElement[] = [];

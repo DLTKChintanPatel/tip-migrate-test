@@ -17,27 +17,27 @@ import { TipQaUiElement, TipQaUiEvent } from 'src/sm_client/app/components/tipBa
 import { TipUiSortableOptions, TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { AlternatePartFindFormComponent } from '../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
-import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ContractFindFormComponent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { ProjectFindFormComponent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ProgramFindFormComponent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
-import { CustomerFindFormComponent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { LoginIdFindFormComponent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { FactoryFindFormComponent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { ManufacturerFindFormComponent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { CommodityFindFormComponent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { PartCriticalityFindFormComponent } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
-import { PartFamilyFindFormComponent } from '../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
-import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { AlternatePartFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { PartCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
+import { PartFamilyFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
@@ -88,7 +88,8 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         RiAuditTrail,
         LanguageOptionsComponent,
         TipUiSortableComponent
-    ],  })
+    ]
+})
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
     isFromRiUIConfig:boolean;

@@ -16,7 +16,6 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/ap
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programListRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -25,7 +24,6 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 	templateUrl: './programToNcrApprovalRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryButtonRowComponent,

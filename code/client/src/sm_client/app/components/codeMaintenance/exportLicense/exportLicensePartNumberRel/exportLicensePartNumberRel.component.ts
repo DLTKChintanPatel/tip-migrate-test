@@ -22,7 +22,6 @@ import { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -33,8 +32,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
+        GenericCodeMaintenanceFormViewComponent,
         DxTextBoxModule,
         GridComponent,
         PartNumberFindFormComponent

@@ -21,9 +21,9 @@ import { NctypesetupvoidrevreassignModule } from './ncTypeSetupVoidRevReassign/n
 import { NcTypeSetupNotificationsModule } from './ncTypeSetupNotifications/ncTypeSetupNotifications.module';
 import { NctypesetupcommentsModule } from './ncTypeSetupComments/ncTypeSetupComments.module';
 import { NcTypeSetupHistoryModule } from './ncTypeSetupHistory/ncTypeSetupHistory.module';
-import { NcTypeSetupApprovalGroupModule } from './nctypeSetupApprovalGroup/nctypeSetupApprovalGroup.module';
+import { NcTypeSetupApprovalGroupModule } from './ncTypeSetupApprovalGroup/ncTypeSetupApprovalGroup.module';
 import { NctypesetuptaskplantemplateModule } from "./ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate.module"; 
-import { NctypesetupcatyperelationModule } from "./ncTypeSetupCaTypeRelation/ncTypeSetupCaTypeRelation.module"; 
+import { NctypesetupcatyperelationModule } from "./ncTypeSetupCATypeRelation/ncTypeSetupCaTypeRelation.module"; 
 import { NctypesetupprocessreporttyperelationModule } from "./ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation.module"; 
 import { NctypesetupcausecoderelationModule } from "./ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation.module";
 import { NctypesetupdefectcoderelationModule } from "./ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.module";

@@ -23,7 +23,7 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'code-usage',
@@ -36,8 +36,7 @@ import { Router } from '@angular/router';import { TipDownloadFileComponent } fro
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        ProcessFindFormComponent,
-        TipDownloadFileComponent
+        ProcessFindFormComponent
     ],    
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {

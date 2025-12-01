@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/gCategory.model";
 import { RskPotAreaOfImpact } from "src/sm_client/app/common/dataservice/domain/rskPotAreaOfImpact.model";
 import { RskPwadmin } from "src/sm_client/app/common/dataservice/domain/rskPwadmin.model";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";

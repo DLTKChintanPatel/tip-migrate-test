@@ -5,7 +5,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { FmeTaskPlanService } from "./fmeTaskPlan.service";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
@@ -16,7 +15,7 @@ import { FmeTypeDomain } from "../fmeAdministration/moduleSetup/fmeType/fmeType.
 import { GridComponent, gridSaveEditData } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { DetectionControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/detectionControlFindForm/detectionControlFindForm.component';
@@ -46,8 +45,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { LoginIdFindFormComponent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { DxTextBoxComponent, DxTextBoxModule } from 'devextreme-angular';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'fme-task-plan',
@@ -58,14 +56,13 @@ import { DxTextBoxComponent, DxTextBoxModule } from 'devextreme-angular';
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        LoginIdFindFormComponent,
         TipLinkedCaCreationPromptComponent,
         DetectionControlFindFormComponent,
         PreventionControlFindFormComponent,
         FailureModeFindFormComponent,
         ReassigneeFindFormComponent,
         DxTextBoxModule,
-        TipTaskPlanCommonComponent,
+        TipTaskPlanCommonComponent
     ]
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

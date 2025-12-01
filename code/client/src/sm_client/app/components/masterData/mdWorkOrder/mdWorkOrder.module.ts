@@ -12,7 +12,7 @@ import { MdWorkOrderComponent } from "./mdWorkOrder.component";
 // 
 // MIGRATION: State import disabled
 import { MdWorkOrderApprovalsModule } from "./mdWorkOrderApproval/mdWorkOrderApprovals.module";
-import { WOBomModule } from "./woBom/woBom.module";
+import { WOBomModule } from "./woBOM/woBom.module";
 import { WOListModule } from "./woList/woList.module";
 import { WONotesModule } from "./woNotes/woNotes.module";
 import { WOOpStepRelModule } from "./woOpStepRel/woOpStepRelmodule";

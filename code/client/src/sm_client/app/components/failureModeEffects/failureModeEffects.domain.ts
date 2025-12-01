@@ -10,7 +10,7 @@ import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query
 import { FmePwadmin } from "../../common/dataservice/domain/fmePwadmin.model";
 import { FailureModeEffectsResponseDTO } from "../../common/dataservice/dto/failureModeEffectsResponseDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
-import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/gCategory.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { FmeTypeRptTypeRel } from "src/sm_client/app/common/dataservice/domain/fmeTypeRptTypeRel.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";

@@ -2,7 +2,6 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { Router } from '@angular/router';
-// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -11,14 +10,11 @@ import { GenericCodeMaintenanceQueryComponent } from "src/sm_client/app/componen
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsQueryService } from "./logEventsQuery.service";
 import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
 import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
-import * as lodash from 'lodash';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
@@ -28,17 +24,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     templateUrl: './logEventsQuery.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    PartNumberFindFormComponent,
-    WorkOrderFindFormComponent,
-    DataSegmentFindFormComponent,
-    LoginIdFindFormComponent
-  ]
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        DataSegmentFindFormComponent
+    ]
 })
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {

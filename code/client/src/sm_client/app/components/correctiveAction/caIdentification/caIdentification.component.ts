@@ -106,8 +106,8 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
-        TipAdminUiDrawerComponent,     // For drawer functionality
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
         TipUiSortableComponent,
         GridComponent,
         TipZoomMemoFormComponent,
@@ -139,8 +139,8 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 		ComplaintFindFormComponent,
 		AuditFindFormComponent,
 		ChangeManagementFindFormComponent,
-		DxTextBoxModule,
-    ],
+		DxTextBoxModule
+    ]
 })
 export class CaIdentificationComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

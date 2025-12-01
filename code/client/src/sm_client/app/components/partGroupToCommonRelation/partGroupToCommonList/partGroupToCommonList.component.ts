@@ -1,34 +1,30 @@
 'use strict';
-import {PartGroupToCommonRelation} from '../partGroupToCommonRelation.component';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { PartGroupToCommonListService } from './partGroupToCommonList.service';
 import {PartGroupToCommonRelationDomain, PartGroupToCommonRelDomainEventTypes} from '../partGroupToCommonRelation.domain';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { Router } from '@angular/router';
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
-
-import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import BaseComponentController from './../../baseComponent.controller';
-import * as lodash from 'lodash';
 import {GPartGroup} from "src/sm_client/app/common/dataservice/domain/gPartGroup.model";
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'part-group-to-common-list',
 	templateUrl: './partGroupToCommonList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, GridComponent],
-    
-  })
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class PartGroupToCommonList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
    
     partGroupToCommonListService : PartGroupToCommonListService;

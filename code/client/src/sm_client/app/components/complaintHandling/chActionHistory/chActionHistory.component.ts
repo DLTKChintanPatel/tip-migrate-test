@@ -29,7 +29,6 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'ch-action-history',
@@ -38,11 +37,9 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsComponent,
         GenericHistory,
-        GridComponent,
         DxHtmlEditorModule
-    ],    
+    ]
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -61,8 +61,8 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
     TipDateFieldComponent,
     FormsModule,
     CommonModule,
-        TipDateFieldModule,
-        DxCheckBoxModule,
+    TipDateFieldModule,
+    DxCheckBoxModule,
     GridComponent,
     PartNumberFindFormComponent,
     CustomerFindFormComponent,
@@ -82,7 +82,7 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
     CapitalizeDirective,
     ValidateNumber
   ],
-    
+
   })
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
     documentViewerQueryService: DocumentViewerQueryService;
@@ -100,7 +100,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     dmViewerBusinessUnitListGridConfig: TipGridConfig<BusinessUnitDTO>;
     idSwitch: string;
     dmType: DmType;
-    
+
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
@@ -156,9 +156,9 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     constructor(documentViewerQueryService: DocumentViewerQueryService, documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService, router: Router) {
         super("documentViewerQuery", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService, router);
-        
+
         this.documentViewerQueryService = documentViewerQueryService;
-        this.angularDataService = tipSharedService.angularDataService;7
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = documentViewerDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
@@ -618,7 +618,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 }else{
                     if(data.departmentList){
                         this.domain.departmentNumbers = data.departmentList.filter(row => row.appliesToDmViewer === "T");
-                    }  
+                    }
                     if(this.domain.departmentNumbers){
                         this.domain.departmentNumbersBu = lodash.map(this.domain.departmentNumbers, (row) => {
                             return {

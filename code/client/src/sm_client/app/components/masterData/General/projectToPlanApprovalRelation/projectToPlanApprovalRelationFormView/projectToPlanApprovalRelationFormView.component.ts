@@ -21,7 +21,6 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
@@ -33,7 +32,6 @@ import { DxTextBoxModule } from 'devextreme-angular';
         FormsModule,
         GridComponent,
         DxTextBoxModule,
-        GenericCodeMaintenanceQueryButtonRowComponent,
         LoginIdFindFormComponent
     ]
 })

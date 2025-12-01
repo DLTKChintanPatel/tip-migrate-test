@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { CodeusageService } from './codeusage.service';
+import { CodeusageService } from './codeUsage.service';
 import {RiParametersDomain} from '../riParameters.domain';
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
@@ -17,7 +17,7 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
 
 @Component({
 	selector: 'ri-parameters-code-usage',
-	templateUrl: './codeusage.html',
+	templateUrl: './codeUsage.html',
     standalone: true,
     imports: [
         CommonModule,

@@ -7,7 +7,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { CmTypeRelApprovalGroupService } from './cmTypeRelApprovalGroup.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { CmTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/CmTypeApprGroupRelDTO.model';
+import { CmTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeApprGroupRelDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';

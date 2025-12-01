@@ -24,8 +24,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         CommonModule,
         RouterModule,
         FormsModule,
-        DownloadModuleTypeSettingsComponent,
-        TipAttachmentBarComponent
+        DownloadModuleTypeSettingsComponent
     ]
 })
 export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {

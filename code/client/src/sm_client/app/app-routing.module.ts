@@ -1697,7 +1697,7 @@ export const routes: Routes = [
       },
       {
         path: 'defaultcalibration',
-        loadComponent: () => import('./components/codeMaintenance/defaultcalibration/defaultcalibration.component').then(m => m.DefaultCalibration),
+        loadComponent: () => import('./components/codeMaintenance/defaultCalibration/defaultCalibration.component').then(m => m.DefaultCalibration),
         children: [
           {
             path: '',
@@ -1706,7 +1706,7 @@ export const routes: Routes = [
           },
           {
             path: 'defaultcalibrationdetail',
-            loadComponent: () => import('./components/codeMaintenance/defaultcalibration/defaultcalibrationDetail/defaultcalibrationDetail.component').then(m => m.DefaultCalibrationDetail)
+            loadComponent: () => import('./components/codeMaintenance/defaultCalibration/defaultCalibrationDetail/defaultCalibrationDetail.component').then(m => m.DefaultCalibrationDetail)
           }
         ]
       },
@@ -2642,11 +2642,11 @@ export const routes: Routes = [
             children: [
               {
                 path: '',
-                redirectTo: 'list',
+                redirectTo: 'businessunitlist',
                 pathMatch: 'full'
               },
               {
-                path: 'list',
+                path: 'businessunitlist',
                 loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitList/businessUnitList.component').then(m => m.BusinessUnitListComponent)
               },
               {

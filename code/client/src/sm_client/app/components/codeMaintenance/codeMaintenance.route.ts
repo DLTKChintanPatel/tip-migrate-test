@@ -213,7 +213,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'cahumanfactorycategory',
-            loadChildren: () => import('./cahumanfactorycategory/cahumanfactorycategory.route').then(m => m.cahumanfactorycategoryRoute)
+            loadChildren: () => import('./caHumanFactoryCategory/caHumanFactoryCategory.route').then(m => m.cahumanfactorycategoryRoute)
         },
         {
             path: 'causecode',
@@ -352,7 +352,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'productsubgroup',
-            loadChildren: () => import('./productSubGroup/productSubgroup.routes').then(m => m.ProductSubgroupRoutes)
+            loadChildren: () => import('./productSubgroup/productSubgroup.routes').then(m => m.ProductSubgroupRoutes)
         },
         {
             path: 'project',
@@ -368,7 +368,7 @@ export const CodeMaintenanceRoute: Routes = [{
         },
         {
             path: 'recordlock',
-            loadComponent: () => import('./recordlock/recordLock.component').then(m => m.RecordLock),
+            loadComponent: () => import('./recordLock/recordLock.component').then(m => m.RecordLock),
             children: [
                 {
                     path: '',
@@ -377,15 +377,15 @@ export const CodeMaintenanceRoute: Routes = [{
                 },
                 {
                     path: 'recordlockquery',
-                    loadComponent: () => import('./recordlock/recordLockQuery/recordLockQuery.component').then(m => m.RecordLockQuery)
+                    loadComponent: () => import('./recordLock/recordLockQuery/recordLockQuery.component').then(m => m.RecordLockQuery)
                 },
                 {
                     path: 'recordlocklist',
-                    loadComponent: () => import('./recordlock/recordLockList/recordLockList.component').then(m => m.RecordLockList)
+                    loadComponent: () => import('./recordLock/recordLockList/recordLockList.component').then(m => m.RecordLockList)
                 },
                 {
                     path: 'recordlockformview',
-                    loadComponent: () => import('./recordlock/recordLockFormView/recordLockFormView.component').then(m => m.RecordLockFormView)
+                    loadComponent: () => import('./recordLock/recordLockFormView/recordLockFormView.component').then(m => m.RecordLockFormView)
                 }
             ]
         },

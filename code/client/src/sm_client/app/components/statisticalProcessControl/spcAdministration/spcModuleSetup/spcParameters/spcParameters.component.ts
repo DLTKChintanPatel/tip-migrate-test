@@ -9,7 +9,6 @@ import * as lodash from 'lodash';
 import {SpcSetupSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/spcSetupSaveRequestDTO.model";
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -17,10 +16,10 @@ import { CommonModule } from '@angular/common';
     templateUrl: './spcParameters.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule, DownloadModuleTypeSettingsComponent,
-        TipAttachmentBarComponent
-    ],
-    
+        GenericCodeMaintenanceTabsComponent,
+        CommonModule,
+        DownloadModuleTypeSettingsComponent
+    ]
 })
 export class SpcParameters extends SpcParametersCommonController implements OnInit, OnDestroy {
     spcParametersService: SpcParametersService;

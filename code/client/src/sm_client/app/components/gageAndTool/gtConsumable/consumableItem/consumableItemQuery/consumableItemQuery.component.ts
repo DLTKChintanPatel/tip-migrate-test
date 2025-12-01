@@ -1,9 +1,8 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { Router } from '@angular/router';import { ConsumableItemQueryService } from './consumableItemQuery.service';
 import {ConsumableItemDomain} from '../consumableItem.domain';
@@ -14,7 +13,6 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { AssetCategoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetCategoryFindForm/assetCategoryFindForm.component';
 import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -24,17 +22,15 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 	templateUrl: './consumableItemQuery.html',
     standalone: true,
     imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceQueryComponent,
-    AssetCategoryFindFormComponent,
-    ManufacturerFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
-    TipAttributeDirectivesModule
-  ],
-
-  })
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        AssetCategoryFindFormComponent,
+        ManufacturerFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class ConsumableItemQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableItemQueryService: ConsumableItemQueryService;
     angularDataService: AngularDataService;

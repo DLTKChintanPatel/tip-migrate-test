@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/SrValidStatus.model';
+import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srValidStatus.model';
 
 @Component({
 	selector: 'supplier-status-list',

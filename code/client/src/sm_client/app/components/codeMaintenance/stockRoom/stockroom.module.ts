@@ -4,9 +4,9 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { StockroomQueryModule } from './stockroomQuery/stockroomQuery.module';
-import { StockroomListModule } from './stockroomList/stockroomList.module';
-import { StockroomFormViewModule } from './stockroomFormView/stockroomFormView.module';
+import { StockroomQueryModule } from './stockRoomQuery/stockroomQuery.module';
+import { StockroomListModule } from './stockRoomList/stockroomList.module';
+import { StockroomFormViewModule } from './stockRoomFormView/stockroomFormView.module';
 import { Stockroom }  from './stockroom.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 

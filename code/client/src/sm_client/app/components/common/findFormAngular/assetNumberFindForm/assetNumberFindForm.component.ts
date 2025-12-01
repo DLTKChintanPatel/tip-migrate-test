@@ -38,23 +38,21 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
   templateUrl: './assetNumberFindForm.html',
     standalone: true,
     imports: [
-    TipTreeListComponent,
-    FormsModule,
-    CommonModule,
-    FindFormButtonRowComponent,
-    DxCheckBoxModule,
-    GridComponent,
-    FindFormComponent,
-    FindFormGridComponent,
-    AssetCategoryFindFormComponent,
-    SupplierFindFormComponent,
-    CustomerFindFormComponent,
-    PartNumberFindFormComponent,
-    AssetFamilyFindFormComponent,
-    StockRoomLocFindFormComponent
-  ]
+        TipTreeListComponent,
+        FormsModule,
+        CommonModule,
+        FindFormButtonRowComponent,
+        DxCheckBoxModule,
+        GridComponent,
+        FindFormComponent,
+        AssetCategoryFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        PartNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        StockRoomLocFindFormComponent
+    ]
 })
-
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();

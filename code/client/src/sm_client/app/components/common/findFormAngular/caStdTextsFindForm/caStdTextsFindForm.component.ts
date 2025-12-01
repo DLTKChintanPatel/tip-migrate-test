@@ -23,12 +23,10 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
     imports: [
         CommonModule,
         FormsModule,
-        FindFormGridComponent,
-        GridComponent,
-        FindFormTextAttachmentComponent
+        FindFormTextAttachmentComponent,
+        FindFormGridComponent
     ]
 })
-
 export class CaStdTextsFindFormComponent implements OnInit{
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GStandardText[]>();

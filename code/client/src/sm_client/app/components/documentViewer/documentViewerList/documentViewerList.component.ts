@@ -1,7 +1,7 @@
-import { Router, RouterModule } from '@angular/router';
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DocumentViewerListService } from './documentViewerList.service';
@@ -26,9 +26,7 @@ import { TipChartNode, TipNodeViewComponent } from 'src/sm_client/app/components
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
-import { RouterOutlet } from '@angular/router';
 type DmDocumentDownloadRequestDTO = {
     dmsn: number,
     docRev: string,
@@ -41,17 +39,14 @@ type DmDocumentDownloadRequestDTO = {
     standalone: true,
     imports: [
         CommonModule,
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent,
         TipTreeListComponent,
         FormsModule,
         RouterModule,
-        RouterOutlet,
         TipNodeViewComponent,
         TipDownloadFileComponent
-    ],
-    
-  })
+    ]
+})
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     documentViewerListService: DocumentViewerListService;
     domain: DocumentViewerDomain;

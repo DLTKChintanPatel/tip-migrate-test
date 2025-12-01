@@ -1,6 +1,6 @@
+'use strict';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
-'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +8,6 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { RskTypeDomain } from "../rskType.domain";
 import { RskTypeService } from "../rskType.svc";
 import { RskTypeCommonController } from "../rskTypeCommon.controller";
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
@@ -19,7 +18,6 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         RouterModule,
         FormsModule,
-        TipZoomMemoFormComponent,
         LanguageOptionsComponent
     ],    
 })
@@ -36,4 +34,4 @@ export class RskTypeUiConfigComponent extends RskTypeCommonController implements
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}// Missing CommonModule export
+}

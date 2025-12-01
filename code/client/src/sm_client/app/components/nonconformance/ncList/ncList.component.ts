@@ -52,6 +52,7 @@ import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
+    selector: 'nc-list',
     templateUrl: './ncList.html',
     standalone: true,
     imports: [
@@ -69,8 +70,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     LoginIdFindFormComponent,
     MassReassCommForNcCaComponent,
     CopyMultiNcFormComponent
-  ],
-    selector: 'nc-list',
+  ]
 
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {

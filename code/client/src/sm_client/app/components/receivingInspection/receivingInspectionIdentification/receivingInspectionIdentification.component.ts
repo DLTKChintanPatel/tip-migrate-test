@@ -1,6 +1,6 @@
 'use strict';
+import * as lodash from 'lodash';
 import $log from 'hlog';
-import lodash from 'lodash';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
