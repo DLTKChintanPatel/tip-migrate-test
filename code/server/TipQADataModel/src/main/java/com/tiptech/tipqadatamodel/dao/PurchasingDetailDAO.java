@@ -954,8 +954,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             } else {
                 sql.append(" AND (RIC.PART_NUMBER IS NULL) \n");
             }
-            request.setPartRev(request.getPartRev().trim());
-            if (isNullorEmpty(request.getPartRev())) {
+            if (isNull(request.getPartRev()) || request.getPartRev().trim().isEmpty()) {
                 sql.append(" AND (RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
             } else {
                 sql.append(" AND (RIC.PART_REVISION = :partRevision");
@@ -1054,7 +1053,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
-            if (!isNullorEmpty(request.getPartRev())) {
+            if (!isNull(request.getPartRev()) && !request.getPartRev().trim().isEmpty()) {
                 query.setParameter("partRevision", request.getPartRev());
             }
             if (!isNullorEmpty(substPartRev)) {
