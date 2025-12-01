@@ -24,6 +24,13 @@ ELSE
 BEGIN
     PRINT 'execute ' + @filename
 
+    -- Check if prerequisite script m251008a.sql has completed successfully
+    EXECUTE @res = update_begin_step @p_update_filename = 'm251008a', @p_version = '10.20';
+    IF @res = 0
+    BEGIN
+        THROW 50002, 'Prerequisite script m251008a.sql has not been executed successfully.', 1;
+    END
+
     DECLARE @current_batch INT = 1
     DECLARE @max_batch INT
     DECLARE @batch_start_time DATETIME2
@@ -56,15 +63,14 @@ BEGIN
 
             SET @batch_start_time = SYSDATETIME();
 
-            -- Truncate temporary tables
-            TRUNCATE TABLE TEMP_MAX_STEP_RECORDS;
-            TRUNCATE TABLE TEMP_FILTERED_DATA;
+            -- Truncate processing tables
+            TRUNCATE TABLE LATEST_OP_STEPS;
+            TRUNCATE TABLE STG_SN_CUSTOM_DATA_SUMMARY;
 
-            -- Populate TEMP_MAX_STEP_RECORDS
-            INSERT INTO TEMP_MAX_STEP_RECORDS (BUSINESS_UNIT, WORK_ORDER, STEP_ORDER, STEP_ORDER_SUB, G_OPERATION_HIST_PK, minStepSn)
+            -- Populate LATEST_OP_STEPS
+            INSERT INTO LATEST_OP_STEPS (BUSINESS_UNIT, STEP_ORDER, STEP_ORDER_SUB, G_OPERATION_HIST_PK, minStepSn)
             SELECT
                 t.BUSINESS_UNIT,
-                t.WORK_ORDER,
                 t.STEP_ORDER,
                 t.STEP_ORDER_SUB,
                 t.G_OPERATION_HIST_PK,
@@ -72,7 +78,6 @@ BEGIN
             FROM (
                 SELECT
                     gws.BUSINESS_UNIT,
-                    gws.WORK_ORDER,
                     gws.STEP_ORDER,
                     gws.STEP_ORDER_SUB,
                     gws.G_OPERATION_HIST_PK,
@@ -97,18 +102,17 @@ BEGIN
             ) t
             WHERE t.rn = 1;
 
-            UPDATE STATISTICS TEMP_MAX_STEP_RECORDS WITH FULLSCAN;
+            UPDATE STATISTICS LATEST_OP_STEPS WITH FULLSCAN;
 
-            -- Populate TEMP_FILTERED_DATA with latest revision data
-            INSERT INTO TEMP_FILTERED_DATA (BUSINESS_UNIT, SNSN, WORK_ORDER, STEP_ORDER, STEP_ORDER_SUB, BATCH_NUMBER,
+            -- Populate STG_SN_CUSTOM_DATA_SUMMARY with latest revision data
+            INSERT INTO STG_SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, STEP_ORDER, STEP_ORDER_SUB, BATCH_NUMBER,
                                             G_OPERATION_PK, ELEMENT_ID, G_UI_ELEMENTS_PK, LABEL, ELEMENT_TYPE, ATTRIBUTES,
                                             SN_CUSTOM_DATA_PK, START_TIME, END_TIME, FormattedValue, DataType)
             SELECT
-                msr.BUSINESS_UNIT,
-                msr.minStepSn AS SNSN,
-                msr.WORK_ORDER,
-                msr.STEP_ORDER,
-                msr.STEP_ORDER_SUB,
+                los.BUSINESS_UNIT,
+                los.minStepSn AS SNSN,
+                los.STEP_ORDER,
+                los.STEP_ORDER_SUB,
                 sbr.BATCH_NUMBER,
                 oh.G_OPERATION_PK,
                 ue.ELEMENT_ID,
@@ -135,10 +139,11 @@ BEGIN
                     WHEN ue.ELEMENT_TYPE = 'datetime' THEN 'datetime'
                     WHEN ue.ELEMENT_TYPE = 'number' THEN 'number'
                     WHEN ue.ELEMENT_TYPE = 'customDataCalculation' THEN 'number'
+                    WHEN ue.ELEMENT_TYPE = 'checkbox' THEN 'boolean'
                     ELSE 'string'
                 END AS DataType
-            FROM TEMP_MAX_STEP_RECORDS msr
-            INNER JOIN G_OPERATION_HIST oh WITH (NOLOCK) ON oh.G_OPERATION_HIST_PK = msr.G_OPERATION_HIST_PK
+            FROM LATEST_OP_STEPS los
+            INNER JOIN G_OPERATION_HIST oh WITH (NOLOCK) ON oh.G_OPERATION_HIST_PK = los.G_OPERATION_HIST_PK
             -- CROSS APPLY to find latest G_UI_CUSTOM_RECORDS revision (only process ops with custom records)
             CROSS APPLY (
                 SELECT TOP 1 ucr.G_UI_CUSTOM_RECORDS_PK
@@ -153,83 +158,83 @@ BEGIN
                 AND ue.REVISION = rte.G_UI_ELEMENTS_REVISION
                 AND ue.DATA_CAPTURE_LEVEL = 'O'
                 AND ue.ELEMENT_TYPE NOT IN ('sectionHeader', 'textarea', 'attachmentbarWithTextarea', 'spcDataEntry')
-            LEFT JOIN SFE_BATCH_RECORDS sbr WITH (NOLOCK) ON sbr.SNSN = msr.minStepSn
-                AND sbr.BUSINESS_UNIT = msr.BUSINESS_UNIT
+            LEFT JOIN SFE_BATCH_RECORDS sbr WITH (NOLOCK) ON sbr.SNSN = los.minStepSn
+                AND sbr.BUSINESS_UNIT = los.BUSINESS_UNIT
             -- OUTER APPLY to find latest SN_CUSTOM_DATA revision (may not have data values yet)
             OUTER APPLY (
                 SELECT TOP 1 scd.SN_CUSTOM_DATA_PK, scd.START_TIME, scd.END_TIME,
                        scd.TEXT_VALUE, scd.NUMBER_VALUE, scd.DATE_VALUE
                 FROM SN_CUSTOM_DATA scd WITH (NOLOCK)
-                WHERE scd.BUSINESS_UNIT = msr.BUSINESS_UNIT
-                  AND scd.SNSN = msr.minStepSn
+                WHERE scd.BUSINESS_UNIT = los.BUSINESS_UNIT
+                  AND scd.SNSN = los.minStepSn
                   AND scd.BATCH_NUMBER = sbr.BATCH_NUMBER
                   AND scd.ELEMENT_ID = ue.ELEMENT_ID
                   AND scd.SCREEN_NAME = 'shopData'
                 ORDER BY scd.REVISION DESC
             ) scd;
 
-            UPDATE STATISTICS TEMP_FILTERED_DATA WITH FULLSCAN;
+            UPDATE STATISTICS STG_SN_CUSTOM_DATA_SUMMARY WITH FULLSCAN;
 
             -- Delete existing records for this batch's work orders
             DELETE FROM SN_CUSTOM_DATA_SUMMARY
             WHERE EXISTS (
-                SELECT 1 FROM TEMP_MAX_STEP_RECORDS tmsr
-                WHERE tmsr.BUSINESS_UNIT = SN_CUSTOM_DATA_SUMMARY.BUSINESS_UNIT
-                    AND tmsr.minStepSn = SN_CUSTOM_DATA_SUMMARY.SNSN
+                SELECT 1 FROM LATEST_OP_STEPS los
+                WHERE los.BUSINESS_UNIT = SN_CUSTOM_DATA_SUMMARY.BUSINESS_UNIT
+                    AND los.minStepSn = SN_CUSTOM_DATA_SUMMARY.SNSN
             );
 
             -- Insert regular elements (non-recordAsset, non-timeControlled, non-timeLapseEvent)
             INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
-            SELECT DISTINCT
-                fd.BUSINESS_UNIT,
-                fd.SNSN,
-                fd.BATCH_NUMBER,
-                CAST(fd.ELEMENT_ID AS NVARCHAR(50)) AS ELEMENT_ID,
-                fd.LABEL AS DISPLAY_NAME,
-                fd.FormattedValue AS ELEMENT_VALUE,
-                fd.DataType AS DATA_TYPE
-            FROM TEMP_FILTERED_DATA fd
-            WHERE fd.ELEMENT_TYPE NOT IN ('recordAsset', 'timeControlled', 'timeLapseEvent');
+            SELECT 
+                stg_cds.BUSINESS_UNIT,
+                stg_cds.SNSN,
+                stg_cds.BATCH_NUMBER,
+                CAST(stg_cds.ELEMENT_ID AS NVARCHAR(50)) AS ELEMENT_ID,
+                stg_cds.LABEL AS DISPLAY_NAME,
+                stg_cds.FormattedValue AS ELEMENT_VALUE,
+                stg_cds.DataType AS DATA_TYPE
+            FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+            WHERE stg_cds.ELEMENT_TYPE NOT IN ('recordAsset', 'timeControlled', 'timeLapseEvent');
 
             -- Insert recordAsset elements (undefined type only - simplified)
             INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
-            SELECT DISTINCT
-                fd.BUSINESS_UNIT,
-                fd.SNSN,
-                fd.BATCH_NUMBER,
-                CAST(fd.ELEMENT_ID AS NVARCHAR(50)) AS ELEMENT_ID,
-                fd.LABEL AS DISPLAY_NAME,
-                fd.FormattedValue AS ELEMENT_VALUE,
+            SELECT 
+                stg_cds.BUSINESS_UNIT,
+                stg_cds.SNSN,
+                stg_cds.BATCH_NUMBER,
+                CAST(stg_cds.ELEMENT_ID AS NVARCHAR(50)) AS ELEMENT_ID,
+                stg_cds.LABEL AS DISPLAY_NAME,
+                stg_cds.FormattedValue AS ELEMENT_VALUE,
                 'string' AS DATA_TYPE
-            FROM TEMP_FILTERED_DATA fd
-            WHERE fd.ELEMENT_TYPE = 'recordAsset'
-                AND ISNULL(JSON_VALUE(fd.ATTRIBUTES, '$.assetInputType'), 'undefined') = 'undefined';
+            FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+            WHERE stg_cds.ELEMENT_TYPE = 'recordAsset'
+                AND ISNULL(JSON_VALUE(stg_cds.ATTRIBUTES, '$.assetInputType'), 'undefined') = 'undefined';
 
             -- Insert recordAsset grouped elements (assetNumber/assetFamily)
             WITH recordAssetGroupsRaw AS (
                 SELECT
-                    fd.BUSINESS_UNIT,
-                    fd.SNSN,
-                    fd.BATCH_NUMBER,
-                    fd.ELEMENT_ID,
+                    stg_cds.BUSINESS_UNIT,
+                    stg_cds.SNSN,
+                    stg_cds.BATCH_NUMBER,
+                    stg_cds.ELEMENT_ID,
                     jt.groupName,
                     ISNULL(sacd.ASSET_VALUE, '') AS ASSET_VALUE,
-                    JSON_VALUE(fd.ATTRIBUTES, '$.assetInputType') AS ASSET_INPUT_TYPE,
+                    JSON_VALUE(stg_cds.ATTRIBUTES, '$.assetInputType') AS ASSET_INPUT_TYPE,
                     ROW_NUMBER() OVER (
-                        PARTITION BY fd.BUSINESS_UNIT, fd.SNSN, fd.BATCH_NUMBER, fd.ELEMENT_ID, jt.groupName
+                        PARTITION BY stg_cds.BUSINESS_UNIT, stg_cds.SNSN, stg_cds.BATCH_NUMBER, stg_cds.ELEMENT_ID, jt.groupName
                         ORDER BY CASE WHEN sacd.ASSET_VALUE IS NOT NULL THEN 0 ELSE 1 END
                     ) AS rn
-                FROM TEMP_FILTERED_DATA fd
-                CROSS APPLY OPENJSON(fd.ATTRIBUTES, '$.recordAssetGroupsGrid') WITH (
+                FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+                CROSS APPLY OPENJSON(stg_cds.ATTRIBUTES, '$.recordAssetGroupsGrid') WITH (
                     groupNo INT '$.groupNo',
                     groupName NVARCHAR(45) '$.groupName'
                 ) jt
                 LEFT JOIN SN_ASSET_CUSTOM_DATA sacd WITH (NOLOCK)
-                    ON sacd.SN_CUSTOM_DATA_PK = fd.SN_CUSTOM_DATA_PK
+                    ON sacd.SN_CUSTOM_DATA_PK = stg_cds.SN_CUSTOM_DATA_PK
                     AND sacd.GROUP_NO = jt.groupNo
-                WHERE fd.ELEMENT_TYPE = 'recordAsset'
-                    AND JSON_VALUE(fd.ATTRIBUTES, '$.assetInputType') IN ('assetNumber', 'assetFamily')
-                    AND ISJSON(fd.ATTRIBUTES) = 1
+                WHERE stg_cds.ELEMENT_TYPE = 'recordAsset'
+                    AND JSON_VALUE(stg_cds.ATTRIBUTES, '$.assetInputType') IN ('assetNumber', 'assetFamily')
+                    AND ISJSON(stg_cds.ATTRIBUTES) = 1
             )
             INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
             SELECT
@@ -252,99 +257,105 @@ BEGIN
             INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
             SELECT * FROM (
                 -- timeDuration
-                SELECT DISTINCT
-                    fd.BUSINESS_UNIT,
-                    fd.SNSN,
-                    fd.BATCH_NUMBER,
+                SELECT 
+                    stg_cds.BUSINESS_UNIT,
+                    stg_cds.SNSN,
+                    stg_cds.BATCH_NUMBER,
                     'timeDuration' AS ELEMENT_ID,
                     'Time Duration' AS DISPLAY_NAME,
-                    fd.LABEL AS ELEMENT_VALUE,
+                    stg_cds.LABEL AS ELEMENT_VALUE,
                     'string' AS DATA_TYPE
-                FROM TEMP_FILTERED_DATA fd
-                WHERE fd.ELEMENT_TYPE = 'timeControlled'
+                FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+                WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
 
                 UNION ALL
 
                 -- startTime
-                SELECT DISTINCT
-                    fd.BUSINESS_UNIT,
-                    fd.SNSN,
-                    fd.BATCH_NUMBER,
+                SELECT 
+                    stg_cds.BUSINESS_UNIT,
+                    stg_cds.SNSN,
+                    stg_cds.BATCH_NUMBER,
                     'startTime' AS ELEMENT_ID,
                     'Start Time' AS DISPLAY_NAME,
                     CASE
-                        WHEN fd.START_TIME IS NOT NULL THEN CONVERT(NVARCHAR(50), fd.START_TIME, 120)
+                        WHEN stg_cds.START_TIME IS NOT NULL THEN CONVERT(NVARCHAR(50), stg_cds.START_TIME, 120)
                         ELSE ''
                     END AS ELEMENT_VALUE,
                     'datetime' AS DATA_TYPE
-                FROM TEMP_FILTERED_DATA fd
-                WHERE fd.ELEMENT_TYPE = 'timeControlled'
+                FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+                WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
 
                 UNION ALL
 
                 -- endTime
-                SELECT DISTINCT
-                    fd.BUSINESS_UNIT,
-                    fd.SNSN,
-                    fd.BATCH_NUMBER,
+                SELECT 
+                    stg_cds.BUSINESS_UNIT,
+                    stg_cds.SNSN,
+                    stg_cds.BATCH_NUMBER,
                     'endTime' AS ELEMENT_ID,
                     'End Time' AS DISPLAY_NAME,
                     CASE
-                        WHEN fd.END_TIME IS NOT NULL THEN CONVERT(NVARCHAR(50), fd.END_TIME, 120)
+                        WHEN stg_cds.END_TIME IS NOT NULL THEN CONVERT(NVARCHAR(50), stg_cds.END_TIME, 120)
                         ELSE ''
                     END AS ELEMENT_VALUE,
                     'datetime' AS DATA_TYPE
-                FROM TEMP_FILTERED_DATA fd
-                WHERE fd.ELEMENT_TYPE = 'timeControlled'
+                FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+                WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
 
                 UNION ALL
 
                 -- duration
-                SELECT DISTINCT
-                    fd.BUSINESS_UNIT,
-                    fd.SNSN,
-                    fd.BATCH_NUMBER,
+                SELECT 
+                    stg_cds.BUSINESS_UNIT,
+                    stg_cds.SNSN,
+                    stg_cds.BATCH_NUMBER,
                     'duration' AS ELEMENT_ID,
                     'Duration' AS DISPLAY_NAME,
-                    ISNULL(JSON_VALUE(fd.ATTRIBUTES, '$.duration'), '') AS ELEMENT_VALUE,
+                    ISNULL(JSON_VALUE(stg_cds.ATTRIBUTES, '$.duration'), '') AS ELEMENT_VALUE,
                     'number' AS DATA_TYPE
-                FROM TEMP_FILTERED_DATA fd
-                WHERE fd.ELEMENT_TYPE = 'timeControlled'
-                    AND ISJSON(fd.ATTRIBUTES) = 1
+                FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
+                WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
+                    AND ISJSON(stg_cds.ATTRIBUTES) = 1
             ) timeControlledData;
 
             -- Insert timeLapseEvent elements (2 rows per element: timeLapseWarning, timeLapseExpirationDate)
-            WITH timeLapseCompletionDates AS (
-                SELECT DISTINCT
-                    fd.BUSINESS_UNIT,
+            WITH timeLapseCompletionDatesRaw AS (
+                SELECT
+                    stg_cds.BUSINESS_UNIT,
                     ue.ELEMENT_ID,
                     otlbr.SNSN,
                     otlbr.BATCH_NUMBER,
-                    fd.FormattedValue AS COMPLETION_DATE
-                FROM TEMP_FILTERED_DATA fd
+                    stg_cds.FormattedValue AS COMPLETION_DATE,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY stg_cds.BUSINESS_UNIT, otlbr.SNSN, otlbr.BATCH_NUMBER, ue.ELEMENT_ID
+                        ORDER BY stg_cds.SN_CUSTOM_DATA_PK DESC
+                    ) AS rn
+                FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
                 INNER JOIN OPERATION_TIME_LAPSE_DATA otld WITH (NOLOCK)
-                    ON otld.OPERATION_CODE_COLLECTION_PK = fd.G_OPERATION_PK
-                    AND otld.DATA_SEGMENT_PK = fd.G_UI_ELEMENTS_PK
-                    AND otld.STEP_ORDER = fd.STEP_ORDER
-                    AND otld.SUB_STEP_ORDER = fd.STEP_ORDER_SUB
+                    ON otld.OPERATION_CODE_COLLECTION_PK = stg_cds.G_OPERATION_PK
+                    AND otld.DATA_SEGMENT_PK = stg_cds.G_UI_ELEMENTS_PK
+                    AND otld.STEP_ORDER = stg_cds.STEP_ORDER
+                    AND otld.SUB_STEP_ORDER = stg_cds.STEP_ORDER_SUB
                 INNER JOIN OP_TIME_LAPSE_BATCH_REL otlbr WITH (NOLOCK)
                     ON otlbr.OPERATION_TIME_LAPSE_DATA_PK = otld.OPERATION_TIME_LAPSE_DATA_PK
-                    AND otlbr.OP_COLLECTION_BATCH_NUMBER = fd.BATCH_NUMBER
-                INNER JOIN G_WORK_ORDER_OPERATION_STEPS gwoos WITH (NOLOCK)
-                    ON gwoos.STEP_SN = otlbr.SNSN
-                    AND gwoos.BUSINESS_UNIT = fd.BUSINESS_UNIT
-                    AND gwoos.WORK_ORDER = fd.WORK_ORDER
+                    AND otlbr.SNSN = stg_cds.SNSN
+                    AND otlbr.OP_COLLECTION_BATCH_NUMBER = stg_cds.BATCH_NUMBER
                 INNER JOIN G_UI_ELEMENTS ue WITH (NOLOCK)
                     ON ue.G_UI_ELEMENTS_PK = otld.G_UI_ELEMENT_PK
-                WHERE fd.ELEMENT_TYPE = 'datetime'
+                WHERE stg_cds.ELEMENT_TYPE = 'datetime'
+            ),
+            timeLapseCompletionDates AS (
+                SELECT BUSINESS_UNIT, ELEMENT_ID, SNSN, BATCH_NUMBER, COMPLETION_DATE
+                FROM timeLapseCompletionDatesRaw
+                WHERE rn = 1
             )
             INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
             SELECT * FROM (
                 -- timeLapseWarning
-                SELECT DISTINCT
-                    fd.BUSINESS_UNIT,
-                    fd.SNSN,
-                    fd.BATCH_NUMBER,
+                SELECT 
+                    stg_cds.BUSINESS_UNIT,
+                    stg_cds.SNSN,
+                    stg_cds.BATCH_NUMBER,
                     'timeLapseWarning' AS ELEMENT_ID,
                     'Time Lapse Warning' AS DISPLAY_NAME,
                     CASE
@@ -354,30 +365,30 @@ BEGIN
                         ELSE ''
                     END AS ELEMENT_VALUE,
                     'datetime' AS DATA_TYPE
-                FROM TEMP_FILTERED_DATA fd
+                FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
                 LEFT JOIN timeLapseCompletionDates tlcd
-                    ON tlcd.BUSINESS_UNIT = fd.BUSINESS_UNIT
-                    AND tlcd.SNSN = fd.SNSN
-                    AND tlcd.BATCH_NUMBER = fd.BATCH_NUMBER
-                    AND tlcd.ELEMENT_ID = fd.ELEMENT_ID
+                    ON tlcd.BUSINESS_UNIT = stg_cds.BUSINESS_UNIT
+                    AND tlcd.SNSN = stg_cds.SNSN
+                    AND tlcd.BATCH_NUMBER = stg_cds.BATCH_NUMBER
+                    AND tlcd.ELEMENT_ID = stg_cds.ELEMENT_ID
                 OUTER APPLY (
-                    SELECT warnMinutes
-                    FROM OPENJSON(fd.ATTRIBUTES) WITH (
+                    SELECT TOP 1 warnMinutes
+                    FROM OPENJSON(stg_cds.ATTRIBUTES) WITH (
                         elementId NUMERIC(10,0) '$.elementId',
                         warnMinutes NVARCHAR(50) '$.warnMinutes'
                     ) jt_inner
-                    WHERE jt_inner.elementId = fd.ELEMENT_ID
+                    WHERE jt_inner.elementId = stg_cds.ELEMENT_ID
                 ) jt
-                WHERE fd.ELEMENT_TYPE = 'timeLapseEvent'
-                    AND ISJSON(fd.ATTRIBUTES) = 1
+                WHERE stg_cds.ELEMENT_TYPE = 'timeLapseEvent'
+                    AND ISJSON(stg_cds.ATTRIBUTES) = 1
 
                 UNION ALL
 
                 -- timeLapseExpirationDate
-                SELECT DISTINCT
-                    fd.BUSINESS_UNIT,
-                    fd.SNSN,
-                    fd.BATCH_NUMBER,
+                SELECT 
+                    stg_cds.BUSINESS_UNIT,
+                    stg_cds.SNSN,
+                    stg_cds.BATCH_NUMBER,
                     'timeLapseExpirationDate' AS ELEMENT_ID,
                     'Time Lapse Expiration Date' AS DISPLAY_NAME,
                     CASE
@@ -387,22 +398,22 @@ BEGIN
                         ELSE ''
                     END AS ELEMENT_VALUE,
                     'datetime' AS DATA_TYPE
-                FROM TEMP_FILTERED_DATA fd
+                FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
                 LEFT JOIN timeLapseCompletionDates tlcd
-                    ON tlcd.BUSINESS_UNIT = fd.BUSINESS_UNIT
-                    AND tlcd.SNSN = fd.SNSN
-                    AND tlcd.BATCH_NUMBER = fd.BATCH_NUMBER
-                    AND tlcd.ELEMENT_ID = fd.ELEMENT_ID
+                    ON tlcd.BUSINESS_UNIT = stg_cds.BUSINESS_UNIT
+                    AND tlcd.SNSN = stg_cds.SNSN
+                    AND tlcd.BATCH_NUMBER = stg_cds.BATCH_NUMBER
+                    AND tlcd.ELEMENT_ID = stg_cds.ELEMENT_ID
                 OUTER APPLY (
-                    SELECT maxDuration
-                    FROM OPENJSON(fd.ATTRIBUTES) WITH (
+                    SELECT TOP 1 maxDuration
+                    FROM OPENJSON(stg_cds.ATTRIBUTES) WITH (
                         elementId NUMERIC(10,0) '$.elementId',
                         maxDuration NVARCHAR(50) '$.maxDuration'
                     ) jt_inner
-                    WHERE jt_inner.elementId = fd.ELEMENT_ID
+                    WHERE jt_inner.elementId = stg_cds.ELEMENT_ID
                 ) jt
-                WHERE fd.ELEMENT_TYPE = 'timeLapseEvent'
-                    AND ISJSON(fd.ATTRIBUTES) = 1
+                WHERE stg_cds.ELEMENT_TYPE = 'timeLapseEvent'
+                    AND ISJSON(stg_cds.ATTRIBUTES) = 1
             ) timeLapseData;
 
             SET @batch_end_time = SYSDATETIME();
@@ -449,7 +460,6 @@ BEGIN
         PRINT 'Check SN_CUSTOM_DATA_BATCH_CTRL for failed batches';
         DECLARE @error_msg NVARCHAR(200) = 'Batch processing incomplete: ' + CAST(@total_batches_failed AS NVARCHAR(10)) + ' batches failed';
         THROW 50001, @error_msg, 1;
-        RETURN;
     END
     ELSE
     BEGIN
@@ -461,17 +471,17 @@ BEGIN
         END CATCH
 
         BEGIN TRY
-            DROP TABLE TEMP_MAX_STEP_RECORDS;
+            DROP TABLE LATEST_OP_STEPS;
         END TRY
         BEGIN CATCH
-            PRINT '  Warning: Could not drop TEMP_MAX_STEP_RECORDS table - ' + ERROR_MESSAGE();
+            PRINT '  Warning: Could not drop LATEST_OP_STEPS table - ' + ERROR_MESSAGE();
         END CATCH
 
         BEGIN TRY
-            DROP TABLE TEMP_FILTERED_DATA;
+            DROP TABLE STG_SN_CUSTOM_DATA_SUMMARY;
         END TRY
         BEGIN CATCH
-            PRINT '  Warning: Could not drop TEMP_FILTERED_DATA table - ' + ERROR_MESSAGE();
+            PRINT '  Warning: Could not drop STG_SN_CUSTOM_DATA_SUMMARY table - ' + ERROR_MESSAGE();
         END CATCH
     END
     -- ----------------------------------------------------------------------

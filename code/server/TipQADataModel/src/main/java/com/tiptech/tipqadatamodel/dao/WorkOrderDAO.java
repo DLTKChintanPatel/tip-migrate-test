@@ -4,7 +4,6 @@ package com.tiptech.tipqadatamodel.dao;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.*;
-import com.tiptech.tipqadatamodel.enums.SfeWorkOrderRouteColumns;
 import com.tiptech.tipqadatamodel.util.*;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -28,8 +27,6 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
-import java.util.function.BinaryOperator;
-import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -40,6 +37,7 @@ import static java.util.Objects.isNull;
 @Transactional
 public class WorkOrderDAO extends BaseDAO {
 
+//    TODO: Move to a separate file under com.tiptech.tipqadatamodel.enums
     private static enum WorkOrderListColumns {
         workOrder(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WORK_ORDER", "dataType", "string")),
         partNumber(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PART_NUMBER", "dataType", "string")),
@@ -802,85 +800,6 @@ public class WorkOrderDAO extends BaseDAO {
             session.close();
             throw e;
         }
-    }
-
-    /**
-     * Saves or updates a custom data summary record using proper upsert logic.
-     * This method queries for an existing record first, then merges with the PK if it exists.
-     * This ensures no constraint violations occur when records already exist.
-     *
-     * @param session The Hibernate session to use
-     * @param record The SnCustomDataSummary record to save or update
-     */
-    public void saveOrUpdateCustomDataSummaryRecord(Session session, SnCustomDataSummary record) {
-        // Query for existing record with same unique key (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID)
-        String findHql = "FROM SnCustomDataSummary " +
-                         "WHERE businessUnit = :businessUnit " +
-                         "AND snsn = :snsn " +
-                         "AND elementId = :elementId " +
-                         "AND (batchNumber = :batchNumber OR (batchNumber IS NULL AND :batchNumber IS NULL))";
-
-        org.hibernate.query.Query<SnCustomDataSummary> findQuery = session.createQuery(findHql, SnCustomDataSummary.class);
-        findQuery.setParameter("businessUnit", record.getBusinessUnit());
-        findQuery.setParameter("snsn", record.getSnsn());
-        findQuery.setParameter("elementId", record.getElementId());
-        findQuery.setParameter("batchNumber", record.getBatchNumber());
-
-        SnCustomDataSummary existing = findQuery.uniqueResult();
-
-        // If exists, set PK for merge to update; otherwise merge will insert
-        if (existing != null) {
-            record.setSnCustomDataSummaryPk(existing.getSnCustomDataSummaryPk());
-        }
-
-        // Use merge for both insert and update
-        session.merge(record);
-    }
-
-    /**
-     * Upserts (inserts or updates) a custom data summary entry with batch-aware logic:
-     * - If batchNumber is not null, removes NULL batch entries for this snsn and elementId
-     * - Delegates to saveOrUpdateCustomDataSummaryRecord for the actual upsert logic
-     *
-     * @param businessUnit The business unit
-     * @param snsn The serial number system number
-     * @param batchNumber The batch number (can be null)
-     * @param elementId The element ID
-     * @param displayName The display name for the element
-     * @param elementValue The element value
-     * @param dataType The data type of the element
-     */
-    public void upsertCustomDataSummaryValue(String businessUnit, long snsn, String batchNumber,
-                                               String elementId, String displayName, String elementValue, String dataType) {
-        Session session = sessionFactory.getCurrentSession();
-
-        // If saving a non-NULL batch, first remove NULL batch entries for this element
-        if (batchNumber != null) {
-            String deleteNullBatchHql = "DELETE FROM SnCustomDataSummary " +
-                                         "WHERE businessUnit = :businessUnit " +
-                                         "AND snsn = :snsn " +
-                                         "AND elementId = :elementId " +
-                                         "AND batchNumber IS NULL";
-
-            session.createQuery(deleteNullBatchHql)
-                    .setParameter("businessUnit", businessUnit)
-                    .setParameter("snsn", snsn)
-                    .setParameter("elementId", elementId)
-                    .executeUpdate();
-        }
-
-        // Create the record with all fields set
-        SnCustomDataSummary record = new SnCustomDataSummary();
-        record.setBusinessUnit(businessUnit);
-        record.setSnsn(snsn);
-        record.setBatchNumber(batchNumber);
-        record.setElementId(elementId);
-        record.setDisplayName(displayName);
-        record.setElementValue(elementValue);
-        record.setDataType(dataType);
-
-        // Delegate to core upsert method (which queries and merges)
-        saveOrUpdateCustomDataSummaryRecord(session, record);
     }
 
     public List<GWorkOrderOperationSteps> getAllWorkOrderOperationSteps(String workOrder, String businessUnit) {

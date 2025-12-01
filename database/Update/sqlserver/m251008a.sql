@@ -86,31 +86,29 @@ BEGIN
         PRINT 'SN_CUSTOM_DATA_BATCH_CTRL001 index already exists';
     END
 
-    -- Create TEMP_MAX_STEP_RECORDS table (permanent table used as temp for performance)
-    IF dbo.tableExists('TEMP_MAX_STEP_RECORDS') = 0
+    -- Create LATEST_OP_STEPS table (stores the latest operation steps for improved performance)
+    IF dbo.tableExists('LATEST_OP_STEPS') = 0
     BEGIN
-        CREATE TABLE TEMP_MAX_STEP_RECORDS (
+        CREATE TABLE LATEST_OP_STEPS (
             BUSINESS_UNIT NVARCHAR(3),
-            WORK_ORDER NVARCHAR(50),
             STEP_ORDER NUMERIC(10,0),
             STEP_ORDER_SUB NUMERIC(10,0),
             G_OPERATION_HIST_PK NUMERIC(10,0),
             minStepSn NUMERIC(10,0)
         );
-        PRINT 'Created TEMP_MAX_STEP_RECORDS table';
+        PRINT 'Created LATEST_OP_STEPS table';
     END
     ELSE
     BEGIN
-        PRINT 'TEMP_MAX_STEP_RECORDS table already exists';
+        PRINT 'LATEST_OP_STEPS table already exists';
     END
 
-    -- Create TEMP_FILTERED_DATA table (permanent table used as temp for performance)
-    IF dbo.tableExists('TEMP_FILTERED_DATA') = 0
+    -- Create STG_SN_CUSTOM_DATA_SUMMARY table (staging table for improved performance)
+    IF dbo.tableExists('STG_SN_CUSTOM_DATA_SUMMARY') = 0
     BEGIN
-        CREATE TABLE TEMP_FILTERED_DATA (
+        CREATE TABLE STG_SN_CUSTOM_DATA_SUMMARY (
             BUSINESS_UNIT NVARCHAR(3),
             SNSN NUMERIC(10,0),
-            WORK_ORDER NVARCHAR(50),
             STEP_ORDER NUMERIC(10,0),
             STEP_ORDER_SUB NUMERIC(10,0),
             BATCH_NUMBER NVARCHAR(3),
@@ -126,11 +124,11 @@ BEGIN
             FormattedValue NVARCHAR(255),
             DataType NVARCHAR(10)
         );
-        PRINT 'Created TEMP_FILTERED_DATA table';
+        PRINT 'Created STG_SN_CUSTOM_DATA_SUMMARY table';
     END
     ELSE
     BEGIN
-        PRINT 'TEMP_FILTERED_DATA table already exists';
+        PRINT 'STG_SN_CUSTOM_DATA_SUMMARY table already exists';
     END
 
     -- Create performance optimization indexes on existing tables
@@ -168,9 +166,10 @@ BEGIN
         PRINT 'OPERATION_TIME_LAPSE_DATA002 index already exists';
     END
 
-    -- Populate SN_CUSTOM_DATA_BATCH_CTRL with all work orders grouped into batches of 1000
-    PRINT 'Populating SN_CUSTOM_DATA_BATCH_CTRL...';
+    -- Clear any existing data from SN_CUSTOM_DATA_BATCH_CTRL to ensure clean state
+    TRUNCATE TABLE SN_CUSTOM_DATA_BATCH_CTRL;
 
+    -- Populate SN_CUSTOM_DATA_BATCH_CTRL with all work orders grouped into batches of 1000
     INSERT INTO SN_CUSTOM_DATA_BATCH_CTRL (BUSINESS_UNIT, WORK_ORDER, BATCH_NUMBER)
     SELECT
         BUSINESS_UNIT,

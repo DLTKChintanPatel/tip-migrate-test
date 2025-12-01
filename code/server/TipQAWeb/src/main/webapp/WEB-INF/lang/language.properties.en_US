@@ -12414,6 +12414,6 @@ NC_DRAWING_REVISION=Nc Drawing Revision
 NEW_LIFE_LIMIT_EXPIRATION_DATE=New Life Limit Expiration Date
 RECALCULATE_NEW_VALUES_BASED_ON_UPDATED=Do you wish to recalculate new values on the form based on updated values provided?DATE_EXTENDED_MUST_BE_GREATER_THAN_DATE_SKILL_EXPIRES=Date Extended must be greater than Date Skill Expires.
 PRIMARY_SECONDARY=Primary/Secondary
-CAN_NOT_ADD_MORE_THAN_ONE_TIME_LAPSE_EVENT_ELEMENT=This Operation Code already contains a Time Lapse Event Data Segment. Please remove the existing Time Lapse Event Data Segment before adding another.
+CAN_NOT_ADD_MORE_THAN_ONE_TIME_LAPSE_EVENT_ELEMENT = An Operation Code cannot contain more than one Time Lapse Event Data Segment.
 QUALITATIVE_ANALYSIS=Qualitative Analysis
 UNSAVED_CHANGES_EXIT_WARNING=You have unsaved changes. Are you sure you want to exit?

@@ -405,8 +405,9 @@
 
 <ng-template #assetNumberEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
-            (onValueChanged)="onAssetValueChange($event)">
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="32" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="onAssetValueChange($event, options)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v pull-right cell-findform"
             (click)="openAssetNumberFindForm(options.rowIndex)"></i>
@@ -423,8 +424,9 @@
 
 <ng-template #assetFamilyEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
-            (onValueChanged)="onAssetValueChange($event)">
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="80" 
+            [inputAttr]="{'style': 'text-transform: uppercase'}"
+            (onValueChanged)="onAssetValueChange($event, options)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v pull-right cell-findform"
             (click)="openAssetFamilyFindForm(options.rowIndex)"></i>

@@ -110,28 +110,25 @@ BEGIN
           dbms_output.put_line('SN_CUSTOM_DATA_BATCH_CTRL001 index already exists');
       END;
 
-      -- Create TEMP_MAX_STEP_RECORDS table (permanent table used as temp for performance)
-      BEGIN
-        EXECUTE IMMEDIATE 'CREATE TABLE TEMP_MAX_STEP_RECORDS (
+      -- Create LATEST_OP_STEPS table (stores the latest operation steps for improved performance)
+        EXECUTE IMMEDIATE 'CREATE TABLE LATEST_OP_STEPS (
           BUSINESS_UNIT VARCHAR2(3 CHAR),
-          WORK_ORDER VARCHAR2(50 CHAR),
           STEP_ORDER NUMBER(10,0),
           STEP_ORDER_SUB NUMBER(10,0),
           G_OPERATION_HIST_PK NUMBER(10,0),
           minStepSn NUMBER(10,0)
         )';
-        dbms_output.put_line('Created TEMP_MAX_STEP_RECORDS table');
+        dbms_output.put_line('Created LATEST_OP_STEPS table');
       EXCEPTION
         WHEN object_exists THEN
-          dbms_output.put_line('TEMP_MAX_STEP_RECORDS table already exists');
+          dbms_output.put_line('LATEST_OP_STEPS table already exists');
       END;
 
-      -- Create TEMP_FILTERED_DATA table (permanent table used as temp for performance)
+      -- Create STG_SN_CUSTOM_DATA_SUMMARY table (staging table for improved performance)
       BEGIN
-        EXECUTE IMMEDIATE 'CREATE TABLE TEMP_FILTERED_DATA (
+        EXECUTE IMMEDIATE 'CREATE TABLE STG_SN_CUSTOM_DATA_SUMMARY (
           BUSINESS_UNIT VARCHAR2(3 CHAR),
           SNSN NUMBER(10,0),
-          WORK_ORDER VARCHAR2(50 CHAR),
           STEP_ORDER NUMBER(10,0),
           STEP_ORDER_SUB NUMBER(10,0),
           BATCH_NUMBER VARCHAR2(3 CHAR),
@@ -147,10 +144,10 @@ BEGIN
           FormattedValue VARCHAR2(255 CHAR),
           DataType VARCHAR2(10 CHAR)
         )';
-        dbms_output.put_line('Created TEMP_FILTERED_DATA table');
+        dbms_output.put_line('Created STG_SN_CUSTOM_DATA_SUMMARY table');
       EXCEPTION
         WHEN object_exists THEN
-          dbms_output.put_line('TEMP_FILTERED_DATA table already exists');
+          dbms_output.put_line('STG_SN_CUSTOM_DATA_SUMMARY table already exists');
       END;
 
       -- Create performance optimization indexes on existing tables
@@ -185,9 +182,10 @@ BEGIN
           dbms_output.put_line('OPERATION_TIME_LAPSE_DATA002 index already exists');
       END;
 
-      -- Populate SN_CUSTOM_DATA_BATCH_CTRL with all work orders grouped into batches of 1000
-      dbms_output.put_line('Populating SN_CUSTOM_DATA_BATCH_CTRL...');
+      -- Clear any existing data from SN_CUSTOM_DATA_BATCH_CTRL to ensure clean state
+      EXECUTE IMMEDIATE 'TRUNCATE TABLE SN_CUSTOM_DATA_BATCH_CTRL';
 
+      -- Populate SN_CUSTOM_DATA_BATCH_CTRL with all work orders grouped into batches of 1000
       EXECUTE IMMEDIATE '
         INSERT INTO SN_CUSTOM_DATA_BATCH_CTRL
           (BUSINESS_UNIT, WORK_ORDER, BATCH_NUMBER)

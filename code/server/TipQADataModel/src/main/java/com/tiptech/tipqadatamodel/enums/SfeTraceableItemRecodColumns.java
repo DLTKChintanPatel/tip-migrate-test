@@ -8,10 +8,10 @@ public enum SfeTraceableItemRecodColumns {
     workOrder(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "WORK_ORDER", "dataType", "string")),
     priority(Map.of("dbName", "SFE_PRIORITY", "columnName1", "PRIORITY", "dataType", "string")),
     prioritySequence(Map.of("dbName", "SFE_WORK_ORDER_PRIORITY", "columnName1", "PRIORITY_SEQUENCE", "dataType", "number")),
-    schCompleteDate(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "SCH_COMPLETE_DATE", "dataType", "date")),
+    schCompleteDate(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "SCH_COMPLETE_DATE", "dataType", "date", "skipDateConversion", "true")),
     serialnum(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "SERIALNUM", "dataType", "string")),
     operator(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "OPERATOR", "dataType", "string")),
-    opdatetime(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "OPDATETIME", "dataType", "date")),
+    opdatetime(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "OPDATETIME", "dataType", "datetime")),
     partNumber(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "PART_NUMBER", "dataType", "string")),
     partRevision(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "PART_REVISION", "dataType", "string")),
     lastOperation(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "LAST_OPERATION", "dataType", "string")),
@@ -27,7 +27,7 @@ public enum SfeTraceableItemRecodColumns {
     ncsn(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "NCSN", "dataType", "number")),
     revision(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "REVISION", "dataType", "number")),
     whoModified(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "WHO_MODIFIED", "dataType", "string")),
-    dateModified(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "DATE_MODIFIED", "dataType", "date")),
+    dateModified(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "DATE_MODIFIED", "dataType", "datetime")),
     storedUid(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "STORED_UID", "dataType", "string")),
     concatenatedUid(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "CONCATENATED_UID", "dataType", "string")),
     itemType(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "ITEM_TYPE", "dataType", "string")),
@@ -36,7 +36,7 @@ public enum SfeTraceableItemRecodColumns {
     templateRouterCodeUsed(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "TEMPLATE_ROUTE_CODE_USED", "dataType", "string")),
     templateRouteRevUsed(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "TEMPLATE_ROUTE_REV_USED", "dataType", "number")),
     planner(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "PLANNER", "dataType", "string")),
-    jobdate(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "JOBDATE", "dataType", "date")),
+    jobdate(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "JOBDATE", "dataType", "date", "skipDateConversion", "true")),
     workOrderStatus(Map.of("dbName", "G_WORK_ORDERS", "columnName1", "WORK_ORDER_STATUS", "dataType", "string")),
     lineQty(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "LINE_QTY", "dataType", "number")),
     heatCode(Map.of("dbName", "SN_TRANS_CURR", "columnName1", "HEAT_CODE", "dataType", "string")),
@@ -51,7 +51,7 @@ public enum SfeTraceableItemRecodColumns {
 
     private Map<String, String> traceableItemRecordListColumnIndicator;
 
-    private SfeTraceableItemRecodColumns(Map<String, String> traceableItemRecordListColumnIndicator) {
+    SfeTraceableItemRecodColumns(Map<String, String> traceableItemRecordListColumnIndicator) {
         this.traceableItemRecordListColumnIndicator = traceableItemRecordListColumnIndicator;
     }
 

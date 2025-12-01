@@ -777,7 +777,12 @@ public class PaginationUtilDAO extends BaseDAO {
 
     public void appendSortClause(StringBuilder sql, PaginationQueryParams params, List<Pair<String, String>> sortOptions, String queryAlias) {
         if (isListNullOrEmpty(sortOptions)) {
-            sql.append("ORDER BY ").append(queryAlias).append(".").append(params.getDefaultOrderByColumn()).append(" DESC");
+            sql.append("ORDER BY ").append(queryAlias).append(".").append(params.getDefaultOrderByColumn());
+            if (params.isOrderAscendingByDefault()) {
+                sql.append(" ASC");
+            } else {
+                sql.append(" DESC");
+            }
             return;
         }
         StringBuilder sortQueryString = new StringBuilder();
@@ -906,6 +911,31 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     /**
+     * Extract all unique column names from loadOptions (both filter and sort)
+     * @param loadOptions Map containing filter and sort options from client
+     * @return Set of all unique column names used in filtering and sorting
+     */
+    public Set<String> extractAllColumnsFromLoadOptions(Map<String, String> loadOptions) {
+        Set<String> allColumns = new HashSet<>();
+
+        if (loadOptions != null) {
+            // Extract from filter
+            if (loadOptions.containsKey("filter")) {
+                Set<String> filterColumns = extractColumnsFromFilter(loadOptions.get("filter"));
+                allColumns.addAll(filterColumns);
+            }
+
+            // Extract from sort
+            if (loadOptions.containsKey("sort")) {
+                Set<String> sortColumns = extractColumnsFromSort(loadOptions.get("sort"));
+                allColumns.addAll(sortColumns);
+            }
+        }
+
+        return allColumns;
+    }
+
+    /**
      * Extract column names from filter JSON recursively
      * @param filterOption JSON filter string from DevExtreme
      * @return Set of column names used in filtering
@@ -974,54 +1004,5 @@ public class PaginationUtilDAO extends BaseDAO {
             logger.error("Error parsing sort JSON for column extraction: " + e.getMessage(), e);
         }
         return columns;
-    }
-
-    /**
-     * Extract all unique column names from loadOptions (both filter and sort)
-     * @param loadOptions Map containing filter and sort options from client
-     * @return Set of all unique column names used in filtering and sorting
-     */
-    public Set<String> extractAllColumnsFromLoadOptions(Map<String, String> loadOptions) {
-        Set<String> allColumns = new HashSet<>();
-
-        if (loadOptions != null) {
-            // Extract from filter
-            if (loadOptions.containsKey("filter")) {
-                Set<String> filterColumns = extractColumnsFromFilter(loadOptions.get("filter"));
-                allColumns.addAll(filterColumns);
-            }
-
-            // Extract from sort
-            if (loadOptions.containsKey("sort")) {
-                Set<String> sortColumns = extractColumnsFromSort(loadOptions.get("sort"));
-                allColumns.addAll(sortColumns);
-            }
-        }
-
-        return allColumns;
-    }
-
-    /**
-     * Identify which columns from the extracted list are custom data columns
-     * @param columns Set of all column names
-     * @param columnMapping Map of known static columns
-     * @return Set of column names that are custom data columns (not in static mapping)
-     */
-    public Set<String> identifyCustomDataColumns(Set<String> columns, Map<String, Map<String, String>> columnMapping) {
-        Set<String> customColumns = new HashSet<>();
-
-        for (String columnName : columns) {
-            // Check if column exists in static mapping
-            if (columnMapping != null && columnMapping.containsKey(columnName)) {
-                continue; // This is a static column, skip it
-            }
-
-            // Check if column exists in DynamicColumnManager (registered custom columns)
-            if (DynamicColumnManager.getDynamicColumnProperties(columnName) != null) {
-                customColumns.add(columnName);
-            }
-        }
-
-        return customColumns;
     }
 }
