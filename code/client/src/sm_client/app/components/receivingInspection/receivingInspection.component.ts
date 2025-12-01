@@ -194,7 +194,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.resolveInventoryPromise;
         this.invalidInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVALID_INVENTORY_LIST_GRID_CONTAINER;
         this.riSubTierAssociationsToSave = [];
-        this.riSelectSIModalHasClosed = false;
         this.isModifyKeyDataOkClicked = false;
         this.validMatchingSiWithReceiver = true;
         this.state = this.tipShardService.stateInfoService.getCurrentState();
@@ -384,28 +383,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.unlockRecord(this.domain.currentSelectedRI.risn);
     }
 
-    updateSiSerialList(data) {
-        this.transactList = lodash.cloneDeep(data);
-        this.saveRITransactList(true, true).then((res: any) => {
-            if (res.yes) {
-                this.reinspectRecord();
-            }
-            this.domain.modifiedRiIdentRec.transactList = res.transactList;
-            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
-            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-            //angular.element('#riserialnumber').modal('hide');
-            this.saveRiRecord().then( () => {
-                this.RIInitiationClickOK();
-            });
-        }).catch(err => {
-            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                //angular.element('#riserialnumber').modal('hide');
-            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                this.reinspectRecord();
-            }
-        });
-    }
-
     openRiNcHistoryModal() {
         this.domain.findFormLoaded.rinchistorymodal = true;
         setTimeout(() => {
@@ -415,20 +392,32 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }, 0);      
     }
 
-    integrateInventory() {
+    integrateInventory(): Promise<void> {
+        // Case 1: No prompt needed → resolve immediately
+        if (this.domain.riSetup.promptToAssociateInventory !== 'T' || this.domain.integrationPromptShown) {
+            return Promise.resolve();
+        }
+
+        // Case 2: Need to show modal → return a promise that resolves later
         return new Promise((resolve, reject) => {
-            if (this.domain.riSetup.promptToAssociateInventory != 'T' || this.domain.integrationPromptShown) {
-                resolve("");
-            } else {
-                //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
-                this.domain.riInventoryMasterModal.loadComponent().then(element => {
-                    setTimeout(() => {element.openRIInventoryMasterModal()});
+            this.domain.riInventoryMasterModal.loadComponent()
+                .then(element => {
+
+                    // Store resolver so modal can resolve this promise later
+                    this.resolveInventoryPromise = resolve;
+
+                    // Open modal asynchronously
+                    setTimeout(() => element.openRIInventoryMasterModal());
+
+                    // Mark the prompt as shown
                     this.domain.integrationPromptShown = true;
                 })
-                this.resolveInventoryPromise = resolve;
-            }
+                .catch(error => {
+                    reject(error);  // Prevent never-ending promise
+                });
         });
     }
+
 
     validateAndGroupInventories(selectedRows) {
         const self = this;
@@ -561,37 +550,28 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }
         
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
-            if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
-                this.selectSI().then(() => {
-                    this.processAfterSelectingSI();
-                });
-            } else {
-                // Add delay to ensure all prompts are handled before navigation
-                setTimeout(() => {
-                    this.doInitiation();
-                }, 300);
-            }
+            setTimeout(() => {
+                this.doInitiation();
+            }, 300);
         });
     }
 
     selectSI(): Promise<void> {
-        return new Promise((resolve, reject) => {
-            this.selectSIDeferResolve = resolve;
-            if (!this.riSelectSIModalHasClosed) {
-                if (this.domain.riSetup.activateSrcInsp == 'T') {
-                    this.domain.riSelectSIModal.loadComponent().then(element => {
-                        element.openRiSelectSIModal();
-                    })
-                } else {
-                    this.selectedSIRecord = null;
-                    this.autoFillWithSelectedSI = false;
-                    resolve();
-                }
-            } else {
-                resolve();
-            }
+        if (this.domain.riSetup.activateSrcInsp !== 'T') {
+            this.selectedSIRecord = null;
+            this.autoFillWithSelectedSI = false;
+            return Promise.resolve();
+        }
+
+        // Modal case
+        return this.domain.riSelectSIModal.loadComponent().then(element => {
+            return new Promise(resolve => {
+                this.selectSIDeferResolve = resolve;
+                element.openRiSelectSIModal();
+            });
         });
     }
+
 
     resetSelectedSIRecord() {
         this.selectedSIRecord = null;
@@ -736,7 +716,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 let criteria = data.riCriteriaRecords;
                 let siCriteria = new Map();
                 for (let row of data1.riCriteriaRecords) {
-                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute, 'measure': row.measure, 'defectCode': row.defectCode });
+                    siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute, 'measure': row.measure, 'defectCode': row.defectCode, 'serialNum': row.serialNum });
                 }
                 for (let row of criteria) {
                     let key = `${row.critCode}:${row.critRev}`;
@@ -749,6 +729,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         // 2482386 - Added Measure and Defect Code Any other additions will require detailed requirments 
                         row.measure = qtys.measure;
                         row.defectCode = qtys.defectCode;
+                        row.serialNum = qtys.serialNum
                     }
                 }
                 return this.saveRiCriteria(criteria);
@@ -923,10 +904,16 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (this.previewCriteriaFields.partNumber) {
             this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', this.previewCriteriaFields.partNumber);
         }
-
+        let promise = Promise.resolve();
         params = lodash.cloneDeep(this.previewCriteriaFields);
         // Set initialize=true when it's not just a preview but actual initiation
         if (this.domain.isInitiationStarted) {
+            if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
+                promise = this.selectSI().then(() => {
+                    return this.processAfterSelectingSI();
+                });
+            }
+        
             params.initialize = true;
             // Always enable auto status change (since riSetup doesn't have this flag yet)
             params.autoChangeStatusToStarted = true;
@@ -945,69 +932,71 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     }
                 });
             }
+        
         } else {
             params.preview = true;
         }
         
         params.overwriteRiData = true;
     
-
-        this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-                    if(res.OK){
-                        this.warningClickOk();
-                    }
-                });
-            } else {
-                // Update the record status if returned from server (when auto-changed to "S")
-                if (data.riRecord && this.domain.isInitiationStarted) {
-                    // Update status in both records
-                    if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
-                        this.domain.modifiedRiIdentRec.riRecord.inspStatus = data.riRecord.inspStatus;
-                    }
-                    if (this.domain.currentSelectedRI) {
-                        this.domain.currentSelectedRI.inspStatus = data.riRecord.inspStatus;
-                    }
-                    
-                    // If status is now "S", update UI for editing
-                }
-                
-                if (data.riRecord?.inspStatus === "S" && this.domain.isInitiationStarted) {
-                    this.domain.isScreenReadOnly = false;
-                    this.domain.setFlagChange(true); // Show save/cancel buttons
-                    this.domain.isPendingInitialization = true; // Track initialization state across tab navigation
-                    
-                    // Immediately notify identification component to update field readonly status
-                    this.domain.dispatchEvent('REFRESH_UI_FIELD_STATES');
-                    
-                    // Also force change detection to update button states immediately
-                    setTimeout(() => {
-                        // This ensures that the UI updates are reflected immediately
-                        this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
-                    }, 0);
-                }
-                
-                if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
-                    this.domain.previewCriteria = !this.domain.isInitiationStarted ? true: this.domain.previewCriteria;
-                    this.domain.previewCriteriaLoaded = this.domain.previewCriteria;
-                    this.domain.originalCriteriaGridData = data.riCriteriaRecords;
-                    this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
-                    if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
-                        this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
-                    } else if(!this.domain.isInitiationStarted) { 
-                        this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
-                    }
-                } else {
-                    this.warningMessage = this.vari[0].NO_CRIT_FOUND;
+        promise.then(()=> {
+            this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
                     this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
-                    if(res.OK){
-                        this.warningClickOk();
+                        if(res.OK){
+                            this.warningClickOk();
+                        }
+                    });
+                } else {
+                    // Update the record status if returned from server (when auto-changed to "S")
+                    if (data.riRecord && this.domain.isInitiationStarted) {
+                        // Update status in both records
+                        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+                            this.domain.modifiedRiIdentRec.riRecord.inspStatus = data.riRecord.inspStatus;
+                        }
+                        if (this.domain.currentSelectedRI) {
+                            this.domain.currentSelectedRI.inspStatus = data.riRecord.inspStatus;
+                        }
+                        
+                        // If status is now "S", update UI for editing
                     }
-                });
+                    
+                    if (data.riRecord?.inspStatus === "S" && this.domain.isInitiationStarted) {
+                        this.domain.isScreenReadOnly = false;
+                        this.domain.setFlagChange(true); // Show save/cancel buttons
+                        this.domain.isPendingInitialization = true; // Track initialization state across tab navigation
+                        
+                        // Immediately notify identification component to update field readonly status
+                        this.domain.dispatchEvent('REFRESH_UI_FIELD_STATES');
+                        
+                        // Also force change detection to update button states immediately
+                        setTimeout(() => {
+                            // This ensures that the UI updates are reflected immediately
+                            this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
+                        }, 0);
+                    }
+                    
+                    if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
+                        this.domain.previewCriteria = !this.domain.isInitiationStarted ? true: this.domain.previewCriteria;
+                        this.domain.previewCriteriaLoaded = this.domain.previewCriteria;
+                        this.domain.originalCriteriaGridData = data.riCriteriaRecords;
+                        this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
+                        if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
+                            this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
+                        } else if(!this.domain.isInitiationStarted) { 
+                            this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
+                        }
+                    } else {
+                        this.warningMessage = this.vari[0].NO_CRIT_FOUND;
+                        this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                        if(res.OK){
+                            this.warningClickOk();
+                        }
+                    });
+                    }
                 }
-            }
+            });
         });
     }
 
@@ -1946,7 +1935,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     riSelectSIClickOk(siRecord) {
-        this.riSelectSIModalHasClosed = true;
         this.selectedSIRecord = siRecord;
         if (siRecord) {
             if (this.domain.riSetup.autofillRcvrCrit == 'M') {
@@ -2060,7 +2048,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
 
         if (siSerials.length == 0 || receiverSerials.length == 0) {
-            return "";
+            return "SI_CANNOT_BE_LINKED_WITH_RI_WITHOUT_SERIALS";
         }
 
         return receiverSerials.every( serial => {
@@ -2089,22 +2077,19 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     riSelectSIClickCancel() {
-        this.riSelectSIModalHasClosed = true;
         this.selectedSIRecord = null;
         this.autoFillWithSelectedSI = false;
         this.selectSIDeferResolve();
     }
 
-    processAfterSelectingSI() {
+    processAfterSelectingSI(): Promise<void> {
         if (this.validMatchingSiWithReceiver) {
-            this.integrateInventory().then(() => {
-                this.doInitiation();
-            });
-        } else {
-            this.riSelectSIModalHasClosed = false;
-            this.validMatchingSiWithReceiver = true;
+            return this.integrateInventory();
         }
+        this.validMatchingSiWithReceiver = true;
+        return Promise.reject();
     }
+
 
     startInitiation(): void {
         this.domain.isInitiationCompleting = this.domain.isInitiationStarted;

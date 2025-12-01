@@ -12426,3 +12426,4 @@ SQL_SECURITY_URL_INVALID_PROTOCOL_CHAR=Connection URL contains invalid character
 SQL_SECURITY_URL_DANGEROUS_CHAR_FOUND=Connection URL contains dangerous character '%1%' at position %2%. This character (%3%) can enable command injection attacks and must not be used in JDBC URLs.
 SQL_SECURITY_URL_PATH_TRAVERSAL_AT=Connection URL contains path traversal sequence '%1%' at position %2%. Path traversal (../ or ..\) can enable directory traversal attacks.
 SQL_SECURITY_URL_DANGEROUS_PARAM_AT=Connection URL contains dangerous parameter '%1%' starting at position %2%. This parameter (%3%) and must be removed for security.
+SI_CANNOT_BE_LINKED_WITH_RI_WITHOUT_SERIALS=A Serialized Source Inspection with Serialized Variable Actuals recorded cannot be linked to a Receiving Inspection with no matching Serial Numbers
