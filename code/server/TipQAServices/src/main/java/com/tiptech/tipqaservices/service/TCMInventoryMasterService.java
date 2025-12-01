@@ -2494,6 +2494,10 @@ public class TCMInventoryMasterService {
             newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
             inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
         }
+
+        if(!isNull(req.getNewStagingLifeMinutes())) {
+            inventory.setStagingLifeMinutes(req.getNewStagingLifeMinutes());
+        }
     }
 
     private void calculateExpirationDates(Date manufactureDateForShelfExpCalc, TcmInventory inventory, TCMInventoryPartResponseDTO partData) {

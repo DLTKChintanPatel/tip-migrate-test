@@ -389,7 +389,7 @@ public class InterfaceService {
     
     public static Connection getDbConnection(String dbType, String dbConnUrl, String schemaName, String schemaPassword) throws Exception {
         // Validate and sanitize the connection URL to prevent Connection String Injection
-        SqlValidationResult validationResult = SqlSecurityUtil.validateConnectionUrl(dbConnUrl, dbType);
+        SqlValidationResult validationResult = SqlSecurityUtil.validateConnectionUrl(dbConnUrl);
         if (!validationResult.isValid()) {
             logger.error("Invalid database connection URL: {}", validationResult.getMessage());
             throw new SecurityException("Connection URL validation failed: " + validationResult.getMessage());

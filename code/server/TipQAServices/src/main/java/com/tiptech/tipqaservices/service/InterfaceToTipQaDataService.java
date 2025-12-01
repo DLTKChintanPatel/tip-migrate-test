@@ -124,6 +124,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -7479,7 +7480,7 @@ public class InterfaceToTipQaDataService {
             if (!isNullorEmpty(stgReceiver.getWarehouse())) {
                 warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
             }
-            if(warehouseList != null && !isNullorEmpty(warehouseList.get(0).getCountry())) {
+            if(!isListNullOrEmpty(warehouseList) && !isNullorEmpty(warehouseList.get(0).getCountry())) {
                 riRecord.setCountry(warehouseList.get(0).getCountry());
             } else {
                 RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
