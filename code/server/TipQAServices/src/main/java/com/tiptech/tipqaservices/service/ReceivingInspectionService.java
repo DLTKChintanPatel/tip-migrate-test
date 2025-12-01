@@ -7451,7 +7451,7 @@ public class ReceivingInspectionService {
                 if(fkey.length() > 0 && !req.isSkipUsingCertifiedSupPart() && !req.isSkipUsingSourceInspection()) {
                     ResultAndMessage resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
-                    Map<String, String[]> fails = new LinkedHashMap<>();
+                    fails = new LinkedHashMap<>();
                     if("M".equals(riSetup.getInvokeTraceControl())) {
                         resultPair.setMessage("TRACE_MISSING_WARN");
                         addThisFailure(fails, resultPair, ValidationType.Lookup, fkey, warningsAccepted);
