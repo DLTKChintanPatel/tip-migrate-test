@@ -7476,7 +7476,7 @@ public class ReceivingInspectionService {
         }
 
         // Now validate RI result after SI data has been populated
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false, true);
+        fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false, true);
         if(fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             response.setMessage(tempMessage.trim());
