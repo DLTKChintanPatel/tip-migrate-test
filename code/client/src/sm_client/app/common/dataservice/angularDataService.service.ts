@@ -1035,6 +1035,8 @@ import { NcSerialCreateListDTO } from './dto/ncSerialCreateListDTO.model';
 import { NcSerialClsListDTO } from './dto/ncSerialClsListDTO.model';
 import { ValidatePartNumberRequestDTO } from './dto/validatePartNumberRequestDTO.model';
 import { ValidatePartNumberResponseDTO } from './dto/validatePartNumberResponseDTO.model';
+import { ValidateCustomerPartRelationRequestDTO } from './dto/validateCustomerPartRelationRequestDTO.model';
+import { ValidateCustomerPartRelationResponseDTO } from './dto/validateCustomerPartRelationResponseDTO.model';
 import { ValidateSerialAllotmentResponseDTO } from './dto/validateSerialAllotmentResponseDTO.model';
 import { NcCaCoLetterResponseDTO } from './dto/ncCaCoLetterResponseDTO.model';
 import { NcCaCoLetterRequestDTO } from './dto/ncCaCoLetterRequestDTO.model';
@@ -6845,6 +6847,11 @@ export class AngularDataService {
 
     validatePartNum(params: ValidatePartNumberRequestDTO) {
         return this.doPut<ValidatePartNumberResponseDTO>('validatePn', params);
+    }
+
+    validateCustomerPartRelation(params: ValidateCustomerPartRelationRequestDTO) {
+        debugger
+        return this.doPut<ValidateCustomerPartRelationResponseDTO>('validateCustomerPartRelation', params);
     }
 
     validateSerialAllotment(params: NcBaseDTO) {
