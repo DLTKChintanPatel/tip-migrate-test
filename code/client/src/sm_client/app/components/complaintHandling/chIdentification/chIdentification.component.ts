@@ -5,6 +5,7 @@ import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChIdentificationService } from "./chIdentification.service";
+import { ChProductComplaintService } from "../chProductComplaint/chProductComplaint.service";
 import $log from 'hlog';
 import lodash from 'lodash';
 import { StateParams } from "@uirouter/core";
@@ -52,6 +53,8 @@ import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfo
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { stringifyWithCircularReference } from "src/sm_client/app/utils/stringUtils";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
+import { ValidateCustomerPartRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationRequestDTO.model";
+import { ValidateCustomerPartRelationResponseDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationResponseDTO.model";
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -146,8 +149,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     
-    constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
-        public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
+    constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,
+        public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, public chProductComplaintService: ChProductComplaintService) {
             super("chIdentification", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
             
             // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
@@ -582,6 +585,24 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     saveChDataToDb(cleanup?: boolean): void {
+        // NEW: Validate customer-part relationship before save if parameter is enabled
+        let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
+        if (chTypeObj.useCustomerToPartRel === 'T') {
+            // Perform validation and block save if invalid
+            this.validateCustomerPartRelationBeforeSave().then(isValid => {
+                if (isValid) {
+                    // Validation passed, proceed with save
+                    this.proceedWithSave(cleanup);
+                }
+                // If validation failed, save is blocked (user already saw popup)
+            });
+        } else {
+            // Parameter OFF, proceed with save directly
+            this.proceedWithSave(cleanup);
+        }
+    }
+
+    private proceedWithSave(cleanup?: boolean): void {
         if (this.domain.isChCreating || this.domain.isChUpdating || cleanup) {
             if (this.chRecord.chPo) {
                 this.chRecord.chPo = (this.chRecord.chPo).toUpperCase();
@@ -2856,6 +2877,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     loadCustomerDetails(): void {
         this.dataModified();
+
         if (this.chRecord.customerNumber) {
             let params1: CustomerRequestDTO = {
                 "customerNumber": this.chRecord.customerNumber,
@@ -2875,6 +2897,137 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             let customerSite: GCustomerSites = {};
             this.updateCustomerInfo(customer, customerSite);
         }
+    }
+
+    /**
+     * Validates all part numbers in CH Product Complaint section before save.
+     * If parameter is enabled and any part number is invalid for the selected customer:
+     * - Shows popup warning
+     * - Blocks save operation
+     * - Resets the invalid part number(s) after user clicks OK
+     * Returns Promise<boolean> - true if valid, false if invalid
+     */
+    validateCustomerPartRelationBeforeSave(): Promise<boolean> {
+        return new Promise<boolean>((mainResolve) => {
+        let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
+
+        // Check if parameter is enabled
+        if (chTypeObj.useCustomerToPartRel !== 'T') {
+            mainResolve(true); // Parameter OFF - no validation needed
+            return;
+        }
+
+        // Check if customer is selected
+        if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
+            mainResolve(true); // No customer selected - skip validation
+            return;
+        }
+
+        // Check if there are any product complaints with part numbers
+        if (!this.chData?.chProductComplaint || this.chData.chProductComplaint.length === 0) {
+            mainResolve(true); // No product complaints to validate
+            return;
+        }
+
+        // Collect all part numbers and their indices for validation
+        let invalidPartNumbers: { index: number, partNumber: string, letter: string }[] = [];
+        let validationPromises: Promise<boolean>[] = [];
+
+        this.chData.chProductComplaint.forEach((complaint, index) => {
+            if (complaint.product?.partNumber && complaint.product.partNumber.trim() !== '') {
+                let params: ValidateCustomerPartRelationRequestDTO = {
+                    "partNumber": complaint.product.partNumber,
+                    "customerNumber": this.chRecord.customerNumber,
+                    "businessUnit": this.userData.businessUnit
+                };
+
+                let validationPromise = new Promise<boolean>((resolve) => {
+                    this.chProductComplaintService.validateCustomerPartRelation(params)
+                        .subscribe({
+                            next: (data: ValidateCustomerPartRelationResponseDTO) => {
+                                if (!data.isValid) {
+                                    invalidPartNumbers.push({
+                                        index: index,
+                                        partNumber: complaint.product.partNumber,
+                                        letter: complaint.product.chLetter || `Letter ${index + 1}`
+                                    });
+                                }
+                                resolve(data.isValid);
+                            },
+                            error: (error) => {
+                                $log.error("Error validating customer-part relation on customer change:", error);
+                                resolve(false);
+                            }
+                        });
+                });
+
+                validationPromises.push(validationPromise);
+            }
+        });
+
+        // Wait for all validations to complete
+        if (validationPromises.length > 0) {
+            Promise.all(validationPromises).then(() => {
+                if (invalidPartNumbers.length > 0) {
+                    // Build warning message listing all invalid part numbers
+                    let warningMessage = "The following Part Number(s) do not exist in the Customer Master Part Number Relationship for the selected customer:\n\n";
+                    invalidPartNumbers.forEach(item => {
+                        warningMessage += `• ${item.letter}: ${item.partNumber}\n`;
+                    });
+                    warningMessage += "\nThese Part Numbers and the Customer information will be cleared. Please review and re-enter valid data.";
+
+                    // Show popup warning
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                        // After user clicks OK, reset ALL part numbers in ALL CH Product Complaint letters
+                        if (this.chData?.chProductComplaint && this.chData.chProductComplaint.length > 0) {
+                            this.chData.chProductComplaint.forEach((complaint) => {
+                                if (complaint?.product) {
+                                    complaint.product.partNumber = "";
+                                    complaint.product.partDescription = "";
+                                }
+                            });
+                        }
+
+                        // Also reset customer fields since the customer change caused validation to fail
+                        this.chRecord.customerNumber = "";
+                        this.chRecord.customerName = "";
+                        this.chRecord.customerAddr1 = "";
+                        this.chRecord.customerAddr2 = "";
+                        this.chRecord.customerAddr3 = "";
+                        this.chRecord.customerAddr4 = "";
+                        this.chRecord.customerCity = "";
+                        this.chRecord.customerState = "";
+                        this.chRecord.customerZip = "";
+                        this.chRecord.customerPhone = "";
+                        this.chRecord.customerFax = "";
+                        this.chRecord.customerEmail = "";
+                        this.chRecord.customerCountry = "";
+                        this.chRecord.customerContact = "";
+                        this.chRecord.customerHostAddressId = "";
+                        this.chRecord.customerType = "";
+
+                        // Mark data as modified since all part numbers and customer were cleared
+                        this.dataModified();
+
+                        // Use setTimeout to ensure UI updates on next tick
+                        setTimeout(() => {
+                            // Notify other components (especially CH Product Complaint) to refresh their views
+                            this.domain.dispatchEvent("RECORD_REFRESHED");
+
+                            // Resolve with false to block save
+                            mainResolve(false);
+                        }, 100);
+                    });
+                } else {
+                    // All validations passed
+                    mainResolve(true);
+                }
+            });
+        } else {
+            // No part numbers to validate
+            mainResolve(true);
+        }
+        });
     }
 
     updateCustomerInfo( customer: GCustomer, customerSite: GCustomerSites ): void {
