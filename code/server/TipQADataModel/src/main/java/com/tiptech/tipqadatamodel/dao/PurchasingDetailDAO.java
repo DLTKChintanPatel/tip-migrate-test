@@ -954,7 +954,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             } else {
                 sql.append(" AND (RIC.PART_NUMBER IS NULL) \n");
             }
-
+            request.setPartRev(request.getPartRev().trim());
             if (isNullorEmpty(request.getPartRev())) {
                 sql.append(" AND (RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
             } else {
