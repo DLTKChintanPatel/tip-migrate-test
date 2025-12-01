@@ -30,8 +30,9 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],    
+        FormsModule,
+        ProgramFindFormComponent
+    ],
 })
 export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

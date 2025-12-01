@@ -22,7 +22,6 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     queryData: { active: boolean; usingChildren: boolean;};
     businessUnit: string;
     dataGrid: GridComponent;
@@ -38,7 +37,7 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmGWorkDays332';
         this.customTabSettings = this.setTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.accesscontrol.acworkday", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/accesscontrol/acworkday", this.customTabSettings);
         this.clear();
     }
 
@@ -66,10 +65,6 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     }
 
     clear () {
-        this.userData = {
-            active: true,
-            usingChildren: false
-        };
         this.queryData = {
             active: true,
             usingChildren: false
@@ -177,10 +172,6 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     }
 
     clearQueryData(){
-        this.userData = {
-            active: true,
-            usingChildren : false
-        };
         this.queryData = {
             active: true,
             usingChildren : false

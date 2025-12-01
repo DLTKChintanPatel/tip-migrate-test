@@ -33,7 +33,6 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
         super();
         AP.set( this, {} );
         this.active = true;
-        this.userData = {};
         this.queryData = {};
         this.securityGroupList = [];
         this.recordEdited = false;
@@ -63,7 +62,6 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
 
     clear () {
         this.active = true;
-        this.userData = {};
         this.queryData = {};
         this.securityGroupList = [];
         this.recordEdited = false;

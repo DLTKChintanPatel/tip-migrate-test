@@ -1,28 +1,36 @@
 import { Routes } from '@angular/router';
 import { AuthGuard, AuthChildGuard } from './services/auth.guard';
 import { ModuleAccessGuard } from './services/module-access.guard';
+import { LoginIdRoute } from './components/accessControl/loginId/loginId.route';
+import { BusinessUnitSetupRoute } from './components/accessControl/businessUnitSetup/businessUnitSetup.route';
+import { AcSecurityGroupRoute } from './components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.route';
+import { GlobalProductParametersRoute } from './components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParameters.route';
+import { TransactionLogRoute } from './components/accessControl/acAdministration/acGeneral/transactionLog/transactionLog.route';
+import { ServerLogMaintenanceRoute } from './components/accessControl/acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.route';
+import { LoggedInUsersRoute } from './components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.route';
+import { AcWorkDayRoute } from './components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.route';
 
 /**
  * Main Angular Router configuration - Angular 20 Optimized
  * Migrated from NgModule to standalone configuration with Component Input Binding
- * 
+ *
  * Migration Status: Phase 2 - Angular 20 Optimization
  * Features: withComponentInputBinding(), functional guards, loadComponent for standalone components
  */
 export const routes: Routes = [
   // Start with basic route structure
-  { 
-    path: '', 
-    redirectTo: '/app', 
+  {
+    path: '',
+    redirectTo: '/app',
     pathMatch: 'full'
   },
-  
+
   // Error route at root level (optimized for standalone component)
   {
     path: 'error',
     loadComponent: () => import('./components/error/error.component').then(m => m.ErrorComponent)
   },
-  
+
   // Main app route will be the container for all feature routes (optimized for standalone component)
   {
     path: 'app',
@@ -1200,83 +1208,6 @@ export const routes: Routes = [
         path: 'codemaintenance',
         loadChildren: () => import("./components/codeMaintenance/codeMaintenance.route").then(m => m.CodeMaintenanceRoute)
       },
-      
-      // Approval Group - Standalone route accessed via /app/approvalgroup/
-      {
-        path: 'approvalgroup',
-        loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroup.component').then(m => m.ApprovalGroupComponent),
-        children: [
-          {
-            path: '',
-            redirectTo: 'approvalgroupquery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'approvalgroupquery',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupQuery/approvalGroupQuery.component').then(m => m.ApprovalGroupQueryComponent)
-          },
-          {
-            path: 'approvalgrouplist',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupList/approvalGroupList.component').then(m => m.ApprovalGroupListComponent)
-          },
-          {
-            path: 'approvalgroupformview',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupFromView/approvalGroupFormView.component').then(m => m.ApprovalGroupFormViewComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'amloginidrelation',
-                pathMatch: 'full'
-              },
-              {
-                path: 'amloginidrelation',
-                loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupFromView/amLoginIdRelation/amLoginIdRelation.component').then(m => m.AmLoginIdRelationComponent)
-              }
-            ]
-          },
-          {
-            path: 'approvalgroupsupplieraccess',
-            loadComponent: () => import('./components/codeMaintenance/approvalGroup/approvalGroupSupplierAccess/approvalGroupSupplierAccess.component').then(m => m.ApprovalGroupSupplierAccessComponent)
-          }
-        ]
-      },
-      
-      // Export License - Standalone route accessed via /app/exportlicense/
-      {
-        path: 'exportlicense',
-        loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicense.component').then(m => m.ExportLicense),
-        children: [
-          {
-            path: '',
-            redirectTo: 'exportlicensequery',
-            pathMatch: 'full'
-          },
-          {
-            path: 'exportlicensequery',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseQuery/exportLicenseQuery.component').then(m => m.ExportLicenseQuery)
-          },
-          {
-            path: 'exportlicenselist',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseList)
-          },
-          {
-            path: 'exportlicenseformview',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseFormView/exportLicenseFormView.component').then(m => m.ExportLicenseFormView)
-          },
-          {
-            path: 'exportlicensepartnumberrel',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component').then(m => m.ExportLicensePartNumberRel)
-          },
-          {
-            path: 'exportlicenseloginidrel',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseLoginIdRel/exportLicenseLoginIdRel.component').then(m => m.ExportLicenseLoginIdRel)
-          },
-          {
-            path: 'exportlicensecountrycoderel',
-            loadComponent: () => import('./components/codeMaintenance/exportLicense/exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.component').then(m => m.ExportLicenseCountryCodeRel)
-          }
-        ]
-      },
       {
         path: 'dmtaskplantemplate',
         loadChildren: () => import("./components/codeMaintenance/dmTaskPlanTemplate/dmTaskPlanTemplate.route").then(m => m.DmTaskPlanTemplateRoute)
@@ -1532,7 +1463,7 @@ export const routes: Routes = [
       },
       {
         path: 'configurationinterface',
-        loadComponent: () => import('./components/configurationInterface/configurationInterface.component').then(m => m.ConfigurationInterfaceComponent)
+        loadChildren: () => import('./components/configurationInterface/configurationInterface.route').then(m => m.configurationInterfaceRoute)
       },
       {
         path: 'datasegmentexport',
@@ -2572,9 +2503,9 @@ export const routes: Routes = [
         path: 'workordertraveller',
         loadComponent: () => import('./components/workOrderTraveller/workOrderTraveller.component').then(m => m.WorkOrderTraveller)
       },
-      
+
       // Additional Critical Business Workflow Modules - removed (components not found)
-      
+
       // Additional Enterprise-Scale Modules - removed (components not found)
       {
         path: 'accesscontrol',
@@ -2585,600 +2516,51 @@ export const routes: Routes = [
             redirectTo: 'login-id',
             pathMatch: 'full'
           },
-          
-          // Login ID Module - Expanded Implementation
-          {
-            path: 'loginid',
-            loadComponent: () => import('./components/accessControl/loginId/loginId.component').then(m => m.LoginIdComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'loginidquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'loginidquery',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdQuery/loginIdQuery.component').then(m => m.LoginIdQueryComponent)
-              },
-              {
-                path: 'loginidlist',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdList/loginIdList.component').then(m => m.LoginIdListComponent)
-              },
-              {
-                path: 'loginiddetails',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdDetails/loginIdDetails.component').then(m => m.LoginIdDetailsComponent)
-              },
-              {
-                path: 'currentbusinessunit',
-                loadComponent: () => import('./components/accessControl/loginId/currenBusinessUnit/currentBusinessUnit.component').then(m => m.CurrentBusinessUnitComponent)
-              },
-              {
-                path: 'exportlicenselist',
-                loadComponent: () => import('./components/accessControl/loginId/exportLicenseList/exportLicenseList.component').then(m => m.ExportLicenseListComponent)
-              },
-              {
-                path: 'loginidprogramcodeaccess',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdProgramCodeAccess/loginIdProgramCodeAccess.component').then(m => m.LoginIdProgramCodeAccessComponent)
-              },
-              {
-                path: 'loginidprojectaccess',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdProjectAccess/loginIdProjectAccess.component').then(m => m.LoginIdProjectAccessComponent)
-              },
-              {
-                path: 'loginidsupplieraccess',
-                loadComponent: () => import('./components/accessControl/loginId/loginIdSupplierAccess/loginIdSupplierAccess.component').then(m => m.loginIdSupplierAccessComponent)
-              },
-              {
-                path: 'loginidsecuritygrouplist',
-                loadComponent: () => import('./components/accessControl/loginId/securityGroupList/securityGroupList.component').then(m => m.SecurityGroupListComponent)
-              }
-            ]
-          },
 
-          // Business Unit Setup - Critical Enterprise Module (Planned Implementation)
-          {
-            path: 'businessunitsetup',
-            loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitSetup.component').then(m => m.BusinessUnitSetupComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'businessunitlist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'businessunitlist',
-                loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitList/businessUnitList.component').then(m => m.BusinessUnitListComponent)
-              },
-              {
-                path: 'businessunitactivation',
-                loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitActivation/businessUnitActivation.component').then(m => m.BusinessUnitActivationComponent)
-              },
-              {
-                path: 'businessunitsetupdetails',
-                loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitSetupDetails/businessUnitSetupDetails.component').then(m => m.BusinessUnitSetupDetailsComponent)
-              },
-              {
-                path: 'businessunitintegration',
-                loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitIntegration/businessUnitIntegration.component').then(m => m.BusinessUnitIntegrationComponent)
-              },
-              // Business Unit Cron Scheduler - 6-level deep nesting
-              {
-                path: 'businessunitcronscheduler',
-                loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitCronSchedular.component').then(m => m.BusinessUnitCronSchedularComponent),
-                children: [
-                  {
-                    path: '',
-                    redirectTo: 'businessunitautosampling',
-                    pathMatch: 'full'
-                  },
-                  {
-                    path: 'businessunitautosampling',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitAutoSampling/businessUnitAutoSampling.component').then(m => m.BusinessUnitAutoSamplingComponent),
-                    children: [
-                      {
-                        path: '',
-                        redirectTo: 'schedule',
-                        pathMatch: 'full'
-                      },
-                      {
-                        path: 'schedule',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitAutoSampling/schedule/schedule.component').then(m => m.ScheduleComponent)
-                      },
-                      {
-                        path: 'agentlog',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitAutoSampling/agentLog/agentLog.component').then(m => m.AgentLogComponent)
-                      }
-                    ]
-                  },
-                  {
-                    path: 'businessunitdpmresults',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/BusinessUnitDpmResults/businessUnitDpmResults.component').then(m => m.BusinessUnitDpmResultsComponent),
-                    children: [
-                      {
-                        path: '',
-                        redirectTo: 'schedule',
-                        pathMatch: 'full'
-                      },
-                      {
-                        path: 'schedule',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/BusinessUnitDpmResults/schedule/schedule.component').then(m => m.ScheduleComponent)
-                      },
-                      {
-                        path: 'agentlog',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/BusinessUnitDpmResults/agentLog/agentLog.component').then(m => m.AgentLogComponent)
-                      }
-                    ]
-                  },
-                  {
-                    path: 'businessunitemailintegration',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/businessUnitEmailIntegration.component').then(m => m.BusinessUnitEmailIntegrationComponent),
-                    children: [
-                      {
-                        path: '',
-                        redirectTo: 'emailintegrationsmtpconfig',
-                        pathMatch: 'full'
-                      },
-                      {
-                        path: 'emailintegrationsmtpconfig',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationSmtpConfiguration/emailIntegrationSmtpConfiguration.component').then(m => m.EmailIntegrationSmtpConfigurationComponent)
-                      },
-                      {
-                        path: 'emailintegrationeventviewer',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationEventViewer/emailIntegrationEventViewer.component').then(m => m.EmailIntegrationEventViewerComponent)
-                      },
-                      {
-                        path: 'emailintegrationescalation',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationEscalation/emailIntegrationEscalation.component').then(m => m.EmailIntegrationEscalationComponent),
-                        children: [
-                          {
-                            path: '',
-                            redirectTo: 'schedule',
-                            pathMatch: 'full'
-                          },
-                          {
-                            path: 'schedule',
-                            loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationEscalation/schedule/schedule.component').then(m => m.ScheduleComponent)
-                          },
-                          {
-                            path: 'agentlog',
-                            loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationEscalation/agentLog/agentLog.component').then(m => m.AgentLogComponent)
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    path: 'businessunitlabordatasync',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitLaborDataSync/businessUnitLaborDataSync.component').then(m => m.BusinessUnitLaborDataSyncComponent),
-                    children: [
-                      {
-                        path: '',
-                        redirectTo: 'schedule',
-                        pathMatch: 'full'
-                      },
-                      {
-                        path: 'schedule',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitLaborDataSync/schedule/schedule.component').then(m => m.ScheduleComponent)
-                      },
-                      {
-                        path: 'agentlog',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitLaborDataSync/agentLog/agentLog.component').then(m => m.AgentLogComponent)
-                      },
-                      {
-                        path: 'maintainence',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitLaborDataSync/maintainence/maintainence.component').then(m => m.MaintainenceComponent)
-                      },
-                      {
-                        path: 'options',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitLaborDataSync/options/options.component').then(m => m.OptionsComponent)
-                      }
-                    ]
-                  },
-                  {
-                    path: 'businessunitletterdistribution',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/BusinessUnitLetterDistribution/businessUnitLetterDistribution.component').then(m => m.BusinessUnitLetterDistributionComponent),
-                    children: [
-                      {
-                        path: '',
-                        redirectTo: 'schedule',
-                        pathMatch: 'full'
-                      },
-                      {
-                        path: 'schedule',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/BusinessUnitLetterDistribution/schedule/schedule.component').then(m => m.ScheduleComponent)
-                      },
-                      {
-                        path: 'agentlog',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/BusinessUnitLetterDistribution/agentLog/agentLog.component').then(m => m.AgentLogComponent)
-                      }
-                    ]
-                  },
-                  {
-                    path: 'businessunitpodetail',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitPoDetail/businessUnitPoDetail.component').then(m => m.BusinessUnitPoDetailComponent),
-                    children: [
-                      {
-                        path: '',
-                        redirectTo: 'schedule',
-                        pathMatch: 'full'
-                      },
-                      {
-                        path: 'schedule',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitPoDetail/schedule/schedule.component').then(m => m.ScheduleComponent)
-                      },
-                      {
-                        path: 'agentlog',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitPoDetail/agentLog/agentLog.component').then(m => m.AgentLogComponent)
-                      },
-                      {
-                        path: 'options',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitPoDetail/options/options.component').then(m => m.OptionsComponent)
-                      }
-                    ]
-                  },
-                  {
-                    path: 'businessunitriroutings',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitRiRoutings/businessUnitRiRoutings.component').then(m => m.BusinessUnitRiRoutingsComponent),
-                    children: [
-                      {
-                        path: '',
-                        redirectTo: 'schedule',
-                        pathMatch: 'full'
-                      },
-                      {
-                        path: 'schedule',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitRiRoutings/schedule/schedule.component').then(m => m.ScheduleComponent)
-                      },
-                      {
-                        path: 'agentlog',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitRiRoutings/agentLog/agentLog.component').then(m => m.AgentLogComponent)
-                      },
-                      {
-                        path: 'options',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitRiRoutings/options/options.component').then(m => m.OptionsComponent)
-                      }
-                    ]
-                  },
-                  {
-                    path: 'businessunitsrmonthlyresult',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitSrMonthlyResult/businessUnitSrMonthlyResult.component').then(m => m.BusinessUnitSrMonthlyResultComponent),
-                    children: [
-                      {
-                        path: '',
-                        redirectTo: 'schedule',
-                        pathMatch: 'full'
-                      },
-                      {
-                        path: 'schedule',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitSrMonthlyResult/schedule/schedule.component').then(m => m.ScheduleComponent)
-                      },
-                      {
-                        path: 'agentlog',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitSrMonthlyResult/agentLog/agentLog.component').then(m => m.AgentLogComponent)
-                      },
-                      {
-                        path: 'calculatesr',
-                        loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitSrMonthlyResult/calculateSr/calculateSr.component').then(m => m.CalculateSrComponent)
-                      }
-                    ]
-                  }
-                ]
-              },
-              // Business Unit Interface Module
-              {
-                path: 'businessunitinterface',
-                loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitInterface/businessUnitInterface.component').then(m => m.BusinessUnitInterfaceComponent),
-                children: [
-                  {
-                    path: '',
-                    redirectTo: 'businessunitgeneralinterface',
-                    pathMatch: 'full'
-                  },
-                  {
-                    path: 'businessunitgeneralinterface',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitInterface/businessUnitGeneralInterface/businessUnitGeneralInterface.component').then(m => m.BusinessUnitGeneralInterfaceComponent)
-                  },
-                  {
-                    path: 'businessunitautomationinterface',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitInterface/businessUnitAutomationInterface/businessUnitAutomationInterface.component').then(m => m.BusinessUnitAutomationInterfaceComponent)
-                  },
-                  {
-                    path: 'businessunitdeltekinterface',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitInterface/businessUnitDeltekInterface/businessUnitDeltekInterface.component').then(m => m.BusinessUnitDeltekInterfaceComponent)
-                  },
-                  {
-                    path: 'businessunitoracleinterface',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitInterface/businessUnitOracleInterface/businessUnitOracleInterface.component').then(m => m.BusinessUnitOracleInterfaceComponent)
-                  },
-                  {
-                    path: 'businessunitoutboundinterface',
-                    loadComponent: () => import('./components/accessControl/businessUnitSetup/businessUnitInterface/businessUnitOutboundInterface/businessUnitOutboundInterface.component').then(m => m.BusinessUnitOutboundInterfaceComponent)
-                  }
-                ]
-              }
-            ]
-          },
+          // Login ID Module - Expanded Implementation
+          ...LoginIdRoute,
+
+          // Business Unit Setup - Critical Enterprise Module
+          ...BusinessUnitSetupRoute,
 
           // AC Security Group - Critical Security Module
-          {
-            path: 'acsecuritygroup',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.component').then(m => m.AcSecurityGroupComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'acsecuritygroupquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'acsecuritygroupquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupQuery/acSecurityGroupQuery.component').then(m => m.AcSecurityGroupQueryComponent)
-              },
-              {
-                path: 'acsecuritygrouplist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupList/acSecurityGroupList.component').then(m => m.AcSecurityGroupListComponent)
-              },
-              {
-                path: 'acsecuritygrouploginid',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupLoginId/acSecurityGroupLoginId.component').then(m => m.AcSecurityGroupLoginIdComponent)
-              },
-              {
-                path: 'acsecuritygroupsecurityview',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupSecurityView/acSecurityGroupSecurityView.component').then(m => m.AcSecurityGroupSecurityViewComponent)
-              },
-              {
-                path: 'acsecuritygroupapprovalrel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupApprovalRel/acSecurityGroupApprovalRel.component').then(m => m.AcSecurityGroupApprovalRelComponent)
-              },
-              {
-                path: 'acsecuritygroupcmtyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupCmTypeRel/acSecurityGroupCmTypeRel.component').then(m => m.AcSecurityGroupCmTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupdispcdrel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupDispCdRel/acSecurityGroupDispCdRel.component').then(m => m.AcSecurityGroupDispCdRelComponent)
-              },
-              {
-                path: 'acsecuritygroupdmtyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupDmTypeRel/acSecurityGroupDmTypeRel.component').then(m => m.AcSecurityGroupDmTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupfmetyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupFmETypeRel/acSecurityGroupFmETypeRel.component').then(m => m.AcSecurityGroupFmeTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupgttyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupGtTypeRel/acSecurityGroupGtTypeRel.component').then(m => m.AcSecurityGroupGtTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupnctyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupNcTypeRel/acSecurityGroupNcTypeRel.component').then(m => m.AcSecurityGroupNcTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygrouprsktyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupRskTypeRel/acSecurityGroupRskTypeRel.component').then(m => m.AcSecurityGroupRskTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupsprtyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupSprTypeRel/acSecurityGroupSprTypeRel.component').then(m => m.AcSecurityGroupSprTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupcatyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupCaTypeRel/acSecurityGroupCaTypeRel.component').then(m => m.AcSecurityGroupCaTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupamtyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupAmTypeRel/acSecurityGroupAmTypeRel.component').then(m => m.AcSecurityGroupAmTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupchtyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupChTypeRel/acSecurityGroupChTypeRel.component').then(m => m.AcSecurityGroupChTypeRelComponent)
-              },
-              {
-                path: 'acsecuritygroupapqtyperel',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroupApqTypeRel/acSecurityGroupApqTypeRel.component').then(m => m.AcSecurityGroupApqTypeRelComponent)
-              },
-              {
-                path: 'itemmasteruiconfig',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.component').then(m => m.ItemMasterUiConfigComponent)
-              }
-            ]
-          },
+          ...AcSecurityGroupRoute,
 
           // AC Work Day Module
-          {
-            path: 'acworkday',
-            loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDay.component').then(m => m.AcWorkDay),
-            children: [
-              {
-                path: '',
-                redirectTo: 'acworkdaylist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'acworkdaylist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDayList/acWorkDayList.component').then(m => m.AcWorkDayList)
-              },
-              {
-                path: 'acworkdayformview',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/acWorkDay/acWorkDayFormView/acWorkDayFormView.component').then(m => m.AcWorkDayFormView)
-              }
-            ]
-          },
+          ...AcWorkDayRoute,
 
           // Global Product Parameters Module
-          {
-            path: 'globalproductparameters',
-            loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParameters.component').then(m => m.GlobalProductParametersComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'globalproductparametersactivation',
-                pathMatch: 'full'
-              },
-              {
-                path: 'globalproductparametersactivation',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersActivation/globalProductParametersActivation.component').then(m => m.GlobalProductParametersActivationComponent)
-              },
-              {
-                path: 'globalproductparameterscomment',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersComment/globalProductParametersComment.component').then(m => m.GlobalProductParametersCommentComponent)
-              },
-              {
-                path: 'globalproductparameterscompanysetup',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersCompanySetup/globalProductParametersCompanySetup.component').then(m => m.GlobalProductParametersCompanySetupComponent)
-              },
-              {
-                path: 'globalproductparametersdmviewerlist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersDmViewerList/globalProductParametersDmViewerList.component').then(m => m.GlobalProductParametersDmViewerListComponent)
-              },
-              {
-                path: 'globalproductparametershistory',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersHistory/globalProductParametersHistory.component').then(m => m.GlobalProductParametersHistoryComponent)
-              },
-              {
-                path: 'globalproductparameterspasswordrequirements',
-                loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/globalProductParameters/globalProductParametersPasswordRequirements/globalProductParametersPasswordRequirements.component').then(m => m.GlobalProductParametersPasswordRequirementsComponent)
-              }
-            ]
-          },
+          ...GlobalProductParametersRoute,
 
           // Menu Item Access - Security Critical
           {
             path: 'menuitemaccess',
-            loadComponent: () => import('./components/accessControl/menuItemAccess/menuItemAccess.component').then(m => m.MenuItemAccess),
-            children: [
-              {
-                path: '',
-                redirectTo: 'securitygrouplist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'menuitemaccessdetails',
-                loadComponent: () => import('./components/accessControl/menuItemAccess/menuItemAccessDetails/menuItemAccessDetails.component').then(m => m.MenuItemAccessDetails)
-              },
-              {
-                path: 'securitygrouplist',
-                loadComponent: () => import('./components/accessControl/menuItemAccess/securityGroupList/securityGroupList.component').then(m => m.SecurityGroupList)
-              }
-            ]
+            loadChildren: () => import('./components/accessControl/menuItemAccess/menuItemAccess.route').then(m => m.MenuItemAccessRoute)
           },
 
           // List route for Access Control - removed (component not found)
 
           // Transaction Log - Audit Critical
-          {
-            path: 'transactionlog',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLog.component').then(m => m.TransactionLog),
-            children: [
-              {
-                path: '',
-                redirectTo: 'transactionlogquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'transactionlogquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLogQuery/transactionLogQuery.component').then(m => m.TransactionLogQuery)
-              },
-              {
-                path: 'transactionloglist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/transactionLog/transactionLogList/transactionLogList.component').then(m => m.TransactionLogList)
-              }
-            ]
-          },
+          ...TransactionLogRoute,
 
           // Logged In Users - System Monitoring
-          {
-            path: 'loggedinusers',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsers.component').then(m => m.LoggedInUsersComponent),
-            children: [
-              {
-                path: '',
-                redirectTo: 'loggedinuserslist',
-                pathMatch: 'full'
-              },
-              {
-                path: 'loggedinuserslist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsersList/loggedInUsersList.component').then(m => m.LoggedInUsersListComponent)
-              },
-              {
-                path: 'loggedinuserschart',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/loggedInUsers/loggedInUsersChart/loggedInUsersChart.component').then(m => m.LoggedInUsersChartComponent)
-              }
-            ]
-          },
-          
-          // Mass Document Reassignment - Critical Business Process
-          {
-            path: 'massdocreassignment',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.component').then(m => m.MassDocReassignment),
-            children: [
-              {
-                path: '',
-                redirectTo: 'massdocreassignmentquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'massdocreassignmentquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignmentQuery/massDocReassignmentQuery.component').then(m => m.MassDocReassignmentQuery)
-              },
-              {
-                path: 'massdocreassignmentlist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignmentList/massDocReassignmentList.component').then(m => m.MassDocReassignmentList)
-              },
-              {
-                path: 'massdocreassignmentformview',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignmentFormView/massDocReassignmentFormView.component').then(m => m.MassDocReassignmentFormView)
-              }
-            ]
-          },
-          
-          // Message of the Day - System Communication
-          {
-            path: 'motd',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motd.component').then(m => m.Motd),
-            children: [
-              {
-                path: '',
-                redirectTo: 'motdquery',
-                pathMatch: 'full'
-              },
-              {
-                path: 'motdquery',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdQuery/motdQuery.component').then(m => m.MotdQuery)
-              },
-              {
-                path: 'motdlist',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdList/motdList.component').then(m => m.MotdList)
-              },
-              {
-                path: 'motddetail',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motddetail/motdDetail.component').then(m => m.MotdDetail)
-              },
-              {
-                path: 'motdpopup',
-                loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.component').then(m => m.MotdPopUp)
-              }
-            ]
-          },
+          ...LoggedInUsersRoute,
 
-          // Additional Critical Routes
-          {
-            path: 'serverlogmaintenance',
-            loadComponent: () => import('./components/accessControl/acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.component').then(m => m.ServerLogMaintenance)
-          },
+          // Server Log Maintenance - System Monitoring
+          ...ServerLogMaintenanceRoute,
           {
             path: 'importexportbusettings',
             loadComponent: () => import('./components/accessControl/acAdministration/acProductSetup/importExportBuSettings/importExportBuSettings.component').then(m => m.ImportExportBuSettingsComponent)
           }
         ]
       },
-      
+
       // CM Reports - Change Management Reports
       {
         path: 'cmreports/cmtrackingreport',
         loadComponent: () => import('./components/changeManagement/cmReports/cmTrackingReport/cmTrackingReport.component').then(m => m.CmTrackingReport)
       },
-      
+
       // Code Maintenance - Change Classification
       {
         path: 'codemaintenance/changeclassification',
@@ -3203,8 +2585,8 @@ export const routes: Routes = [
           }
         ]
       },
-      
-      // Code Maintenance - Change Disposition  
+
+      // Code Maintenance - Change Disposition
       {
         path: 'codemaintenance/changedisposition',
         loadComponent: () => import('./components/codeMaintenance/changeDisposition/changeDisposition.component').then(m => m.ChangeDisposition),
@@ -3228,10 +2610,10 @@ export const routes: Routes = [
           }
         ]
       },
-      
+
       // Code Maintenance - Change Priority
       {
-        path: 'codemaintenance/changepriority', 
+        path: 'codemaintenance/changepriority',
         loadComponent: () => import('./components/codeMaintenance/changePriority/changePriority.component').then(m => m.ChangePriority),
         children: [
           {
@@ -3253,7 +2635,7 @@ export const routes: Routes = [
           }
         ]
       },
-      
+
       // CM Escalation
       {
         path: 'cmescalation',
@@ -3278,7 +2660,7 @@ export const routes: Routes = [
           }
         ]
       },
-      
+
       // CM Void
       {
         path: 'cmvoid',
@@ -3303,13 +2685,13 @@ export const routes: Routes = [
           }
         ]
       },
-      
+
       // Code Maintenance - General (TEST)
       {
         path: 'codemaintenance/general',
         loadComponent: () => import('../../test-component').then(m => m.TestComponent)
       },
-      
+
       // CM Process Report Type
       {
         path: 'cmprocessreporttype',
@@ -3338,7 +2720,7 @@ export const routes: Routes = [
           }
         ]
       },
-      
+
       // Code Maintenance - SFE Work Order Priority
       {
         path: 'codemaintenance/sfeworkorderpriority',
@@ -3444,7 +2826,7 @@ export const routes: Routes = [
             loadComponent: () => import('./components/codeMaintenance/assetTransaction/assetTransactionFormView/assetTransactionFormView.component').then(m => m.AssetTransactionFormViewComponent)
           }
         ]
-      }, 
+      },
       // RSK Escalation routes
       {
         path: 'rskescalation',
@@ -3473,15 +2855,26 @@ export const routes: Routes = [
         path: 'rskvoid',
         loadChildren: () => import('./components/codeMaintenance/rskVoid/rskVoid.route').then(m => m.RskVoidRoute)
       },
+      // Mass Document Reassignment - Critical Business Process
+      {
+        path: 'massdocreassignment',
+        loadChildren: () => import('./components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.route').then(m => m.MassDocReassignmentRoute)
+      },
+
+      // Message of the Day
+      {
+        path: 'motd',
+        loadChildren: () => import('./components/accessControl/acAdministration/acGeneral/motd/motd.route').then(m => m.MotdRoute)
+      },
     ]
   },
-  
+
   // Not Found route for unimplemented features
   {
     path: 'notfound',
     loadComponent: () => import('./components/not-found/not-found.component').then(m => m.NotFoundComponent)
   },
-  
+
   // Fallback route for unmigrated UI-Router routes
   // This will be removed once migration is complete
   {

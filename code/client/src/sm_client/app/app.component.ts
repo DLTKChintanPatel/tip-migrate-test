@@ -5815,8 +5815,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     {
                                         "isVisible":  this.userCanViewPage('ACfrmGApprGroups330'),
                                         "name":       lang.APPROVAL_GROUP,
-                                        "url":        "app.approvalgroup.approvalgroupquery",
-                                        "parentName": "app.approvalgroup",
+                                        "url":        "app.codemaintenance.approvalgroup.approvalgroupquery",
+                                        "parentName": "app.codemaintenance.approvalgroup",
                                         "accessType": this.userData && this.userData.menuAccessMap.ACfrmGApprGroups330 ? this.userData.menuAccessMap.ACfrmGApprGroups330.accessType : "N"
                                     },
                                     {
@@ -5842,9 +5842,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     },
                                     {
                                         "name":       lang.EXPORT_LICENSE,
-                                        "url":        "app.exportlicense.exportlicensequery",
+                                        "url":        "app.codemaintenance.exportlicense.exportlicensequery",
                                         "isVisible":  this.userCanViewPage('ACfrmExportLicense330'),
-                                        "parentName": "app.exportlicense",
+                                        "parentName": "app.codemaintenance.exportlicense",
                                         "accessType": this.userData && this.userData.menuAccessMap.ACfrmExportLicense330 ? this.userData.menuAccessMap.ACfrmExportLicense330.accessType : "N"
                                     },
                                     {

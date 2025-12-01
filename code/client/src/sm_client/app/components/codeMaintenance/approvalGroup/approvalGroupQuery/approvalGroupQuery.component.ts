@@ -13,6 +13,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
     selector: 'approval-group-query',
@@ -21,7 +22,9 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        SupplierFindFormComponent,
+        TipTrimSpaceModule
     ]
 })
 export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
@@ -54,7 +57,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.approvalgroup")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/approvalgroup")) {
             this.domain.clearQueryData();
         }
     }
@@ -72,15 +75,15 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
 
     performQuery() {
         let params: ApprGroupsRequestDTOMod = {
-            "approvalGroup":     this.domain.userData.approvalGroup,
-            "groupName":         this.domain.userData.groupName ? this.domain.userData.groupName : "",
+            "approvalGroup":     this.domain.queryData.approvalGroup,
+            "groupName":         this.domain.queryData.groupName ? this.domain.queryData.groupName : "",
             "businessUnit":      this.userData.businessUnit,
-            "forceLoginidUse":   this.domain.userData.forceLoginidUse == true ? "T" : (this.domain.userData.forceLoginidUse == false ? 'F' : this.domain.userData.forceLoginidUse),
-            "sendReminderEmail": this.domain.userData.sendReminderEmail == true ? "T" : (this.domain.userData.sendReminderEmail == false ? 'F' : this.domain.userData.sendReminderEmail),
+            "forceLoginidUse":   this.domain.queryData.forceLoginidUse == true ? "T" : (this.domain.queryData.forceLoginidUse == false ? 'F' : this.domain.queryData.forceLoginidUse),
+            "sendReminderEmail": this.domain.queryData.sendReminderEmail == true ? "T" : (this.domain.queryData.sendReminderEmail == false ? 'F' : this.domain.queryData.sendReminderEmail),
             "rstatus":           this.domain.active == true ? "A" : "I",
             "queryLbu":          this.domain.usingChildren,
-            "supplierNumber":    this.domain.userData.supplierNumber,
-            "siteCode":          this.domain.userData.siteCode
+            "supplierNumber":    this.domain.queryData.supplierNumber,
+            "siteCode":          this.domain.queryData.siteCode
         };
         this.approvalGroupQueryService.findApprovalGroup(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info("findApprovalGroup: ", data);
@@ -95,7 +98,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
-                this.router.navigate([this.convertStateToRoute('app.approvalgroup.approvalgrouplist')]);
+                this.navigate(['/app/codemaintenance/approvalgroup/approvalgrouplist']);
             }
         });
     }
@@ -111,9 +114,9 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
         this.clearSupplierAndSiteCode();
         let data = rows[0];
         if (data && data.supplierNumber) {
-            this.domain.userData.supplierNumber = data.supplierNumber;
+            this.domain.queryData.supplierNumber = data.supplierNumber;
             if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
-                this.domain.userData.siteCode = data.siteCode;
+                this.domain.queryData.siteCode = data.siteCode;
             }
         }
     }
@@ -125,8 +128,8 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
     }
 
     clearSupplierAndSiteCode() {
-        this.domain.userData.supplierNumber = null;
-        this.domain.userData.siteCode = null;
+        this.domain.queryData.supplierNumber = null;
+        this.domain.queryData.siteCode = null;
     }
 
     checkBoxToggled(event: any): void {

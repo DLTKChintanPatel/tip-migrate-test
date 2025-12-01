@@ -17,6 +17,7 @@ import { RecordLockQueryRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'record-lock-query',
@@ -25,7 +26,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 
@@ -61,7 +64,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.userData = {
+        this.domain.queryData = {
             recordLocked: true,
             includeChild: false,
             lockDateTo: null,
@@ -77,8 +80,8 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
 
-        let lockDateTo = lodash.cloneDeep(this.domain.userData.lockDateTo);
-        let lockDateFrom = lodash.cloneDeep(this.domain.userData.lockDateFrom);
+        let lockDateTo = lodash.cloneDeep(this.domain.queryData.lockDateTo);
+        let lockDateFrom = lodash.cloneDeep(this.domain.queryData.lockDateFrom);
 
         if (lockDateFrom && !lockDateTo) {
             lockDateTo = lockDateFrom;
@@ -89,21 +92,21 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        
+
         lockDateFrom = lockDateFrom ? new Date(lockDateFrom) : null;
         lockDateTo = lockDateTo ? (moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate()) : null;
 
         let params : RecordLockQueryRequestDTO  = {
-            lockSn:           this.domain.userData.lockSn,
-            lockValue:        this.domain.userData.lockValue,
-            lockBy:           this.domain.userData.lockBy,
+            lockSn:           this.domain.queryData.lockSn,
+            lockValue:        this.domain.queryData.lockValue,
+            lockBy:           this.domain.queryData.lockBy,
             lockDateFrom:     lockDateFrom ? dateToFrmtDate(lockDateFrom) : null,
             lockDateTo:       lockDateTo ? dateToFrmtDate(lockDateTo) : null,
-            moduleCode:       this.domain.userData.moduleCode,
-            recordLocked:     this.domain.userData.recordLocked == undefined ? undefined : (this.domain.userData.recordLocked ? 'T' : 'F'),
-            lockedForOffline: this.domain.userData.lockedForOffline == undefined ? undefined : (this.domain.userData.lockedForOffline ? 'T' : 'F'),
+            moduleCode:       this.domain.queryData.moduleCode,
+            recordLocked:     this.domain.queryData.recordLocked == undefined ? undefined : (this.domain.queryData.recordLocked ? 'T' : 'F'),
+            lockedForOffline: this.domain.queryData.lockedForOffline == undefined ? undefined : (this.domain.queryData.lockedForOffline ? 'T' : 'F'),
             businessUnit:     this.userData.businessUnit,
-            includeChildBU:   this.domain.userData.includeChild
+            includeChildBU:   this.domain.queryData.includeChild
         };
 
         this.recordLockQueryService.getRecordLockQueryResult( params ).subscribe( data => {
@@ -120,14 +123,14 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
                 this.domain.originalGridData = modifiedData;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
-                this.router.navigate([this.convertStateToRoute('app.codemaintenance.recordlock.recordlocklist')]);
+                this.navigate(['/app/codemaintenance/recordlock/recordlocklist']);
             }
         } );
     }
 
     dateChanged(dateField) {
-        if (this.domain.userData.lockDateFrom  && this.domain.userData.lockDateTo && this.domain.userData.lockDateFrom  > this.domain.userData.lockDateTo) {
-            this.domain.userData[dateField] = null;
+        if (this.domain.queryData.lockDateFrom  && this.domain.queryData.lockDateTo && this.domain.queryData.lockDateFrom  > this.domain.queryData.lockDateTo) {
+            this.domain.queryData[dateField] = null;
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }

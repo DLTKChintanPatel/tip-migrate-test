@@ -31,8 +31,9 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],    
+        FormsModule,
+        SecurityGroupFindFormComponent
+    ],
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

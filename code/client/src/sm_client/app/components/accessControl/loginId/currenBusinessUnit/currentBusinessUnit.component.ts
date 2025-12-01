@@ -33,8 +33,12 @@ import { Router } from '@angular/router';
         GridComponent,
         FormsModule,
         DxCheckBoxModule,
-        WorkShiftFindFormComponent
-    ],    
+        WorkShiftFindFormComponent,
+        DepartmentFindFormComponent,
+        LoginIdFindFormComponent,
+        PersonnelTitleFindFormComponent,
+        CustomerFindFormComponent
+    ],
 })
 export class CurrentBusinessUnitComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

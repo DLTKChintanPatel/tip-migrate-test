@@ -29,7 +29,8 @@ import { ApprGrSuppRelRecordDTO } from "src/sm_client/app/common/dataservice/dto
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        SupplierFindFormComponent
     ]
 })
 export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {

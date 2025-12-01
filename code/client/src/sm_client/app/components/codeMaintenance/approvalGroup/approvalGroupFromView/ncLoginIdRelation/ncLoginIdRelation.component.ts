@@ -29,6 +29,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { Router } from '@angular/router';
+import { DevExtremeModule, DxTextBoxModule } from 'devextreme-angular';
+
 
 @Component({
     selector: 'nc-login-id-relation',
@@ -37,7 +39,11 @@ import { Router } from '@angular/router';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        DevExtremeModule,
+        DxTextBoxModule,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class NcLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,

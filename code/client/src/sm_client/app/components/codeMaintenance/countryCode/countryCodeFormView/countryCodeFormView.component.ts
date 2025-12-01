@@ -16,15 +16,21 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { GenericCodeMaintenanceComponent } from '../../genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'country-code-form-view',
     templateUrl: './countryCodeFormView.html',
     standalone: true,
     imports: [
+    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule
-    ]
+    CommonModule,
+    TipAttributeDirectivesModule,
+    TipTrimSpaceModule
+  ]
 })
 export class CountryCodeFormView extends BaseComponentController {
     countryCodeFormViewService: CountryCodeFormViewService;

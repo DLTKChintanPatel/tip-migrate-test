@@ -135,11 +135,11 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     navToActivation() : void {
-        this.navToTab('app.accesscontrol.globalproductparameters.globalproductparametersactivation');
+        this.navToTab('/app/accesscontrol/globalproductparameters/globalproductparametersactivation');
     }
 
     navToHistory() : void {
-        this.navToTab('app.accesscontrol.globalproductparameters.globalproductparametershistory');
+        this.navToTab('/app/accesscontrol/globalproductparameters/globalproductparametershistory');
     }
 
     openDownloadModuleTypeSettingsModal(): void {

@@ -25,6 +25,7 @@ import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneI
 import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
 import { NotificationTemplateFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -43,8 +44,11 @@ import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    
+        FormsModule,
+        SecurityGroupFindFormComponent,
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
@@ -98,8 +102,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
         this.interfaceDBType = [ "Oracle", "MSSQL" ];
         this.authModes = [ "Password", "JWT Token" ];
-        this.userData = {};
-        this.userData.erpProperties = {};
+        this.queryData = {};
+        this.queryData.erpProperties = {};
         this.userData = this.angularDataService.getUser().getUserData();
         this.interfaceProfiles = [];
         this.srCategoryList = [];
@@ -255,7 +259,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     geMrpVersions() {
         let params: MrpVersionsRequestDTO = {
-            "mrpType": this.userData.mrpType
+            "mrpType": this.queryData.mrpType
         };
         this.businessUnitGeneralInterfaceService.geMrpVersions(params).subscribe(data => {
             if (data.message) {
@@ -283,11 +287,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     addInterfaceProfile() {
-        this.userData = {};
-        this.userData.erpProperties = {};
+        this.queryData = {};
+        this.queryData.erpProperties = {};
         this.isProfileEditable = true;
-        this.userData.timeZoneId = this.domain.currentBuRecord.gBusinessUnitExt.timeZoneId;
-        this.updateTimeZone(this.userData);
+        this.queryData.timeZoneId = this.domain.currentBuRecord.gBusinessUnitExt.timeZoneId;
+        this.updateTimeZone(this.queryData);
         this.changeInterfaceConfigurationLabel();
         this.getMrpTypes();
         showModal("#interfaceProfileModal");
@@ -362,7 +366,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     softWarnMessageClickYes() {
-        let params = lodash.cloneDeep(this.userData);
+        let params = lodash.cloneDeep(this.queryData);
         if (!this.validateInterfaceProfile(params)) {
             return;
         }
@@ -390,14 +394,14 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
             }
-            if(params.SchemaName){
-                params.SchemaName = this.encryptDecryptService.encrypt("passphrase", params.SchemaName);
+            if(params.schemaName){
+                params.schemaName = this.encryptDecryptService.encrypt("passphrase", params.schemaName);
             }
             if(params.dbConnUrl && params.dbConnUrl != "N/A"){
                 params.dbConnUrl = this.encryptDecryptService.encrypt("passphrase", params.dbConnUrl);
             }
-            if(params.SchemaPassword){
-                params.SchemaPassword = this.encryptDecryptService.encrypt("passphrase",params.SchemaPassword);
+            if(params.schemaPassword){
+                params.schemaPassword = this.encryptDecryptService.encrypt("passphrase",params.schemaPassword);
             }
             params.notifiTemplt = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
@@ -506,7 +510,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     editProfile(query: InterfaceProfileToBuDTOExt) {
-        this.userData = query;
+        this.queryData = query;
         this.isProfileEditable = false;
         this.changeInterfaceConfigurationLabel(query.mrpType);
         this.geMrpVersions();
@@ -516,9 +520,9 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     testConnection() {
-        if (this.userData.mrpType == 'SAP') {
+        if (this.queryData.mrpType == 'SAP') {
             this.testSAPConnection();
-        } else if (this.userData.mrpType == 'D365') {
+        } else if (this.queryData.mrpType == 'D365') {
             this.testD365Connection();
         } else {
             this.testDbConnection();
@@ -528,10 +532,10 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     testDbConnection() {
 
         const params: DbConnectionRequestDTO = {
-            "dbConnUrl":      this.userData.dbConnUrl,
-            "schemaName":     this.userData.SchemaName,
-            "schemaPassword": this.userData.SchemaPassword,
-            "dbType":         this.userData.interfaceDbType
+            "dbConnUrl":      this.queryData.dbConnUrl,
+            "schemaName":     this.queryData.schemaName,
+            "schemaPassword": this.queryData.schemaPassword,
+            "dbType":         this.queryData.interfaceDbType
         };
 
         this.businessUnitGeneralInterfaceService.testDbConnection(params).subscribe(data => {
@@ -596,11 +600,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     redirectTo(to, query) {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.router.navigate([this.convertStateToRoute('app.configurationinterface.agentlog')], { queryParams: {
+        this.navigate(['/app/configurationinterface/agentlog'], {
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord
-        }});
+        });
     }
 
     exportDclDml() {
@@ -746,10 +750,10 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     testDeltekWebServiceMethod() {
         this.deltekWebServiceMethodObject.soapMethodRequest = "";
         this.deltekWebServiceMethodObject.soapMethodResponse = "";
-        if (this.userData) {
+        if (this.queryData) {
             let params: SoapConnectionRequestDTO = {
-                "mrpType":         this.userData.mrpType,
-                "businessUnit":    this.userData.businessUnit,
+                "mrpType":         this.queryData.mrpType,
+                "businessUnit":    this.queryData.businessUnit,
                 "agentType":       "VendorApproval",
                 "systemName":      this.deltekWebServiceMethodObject.DeltekSystem, /* "DELTEKCP" */
                 "companyId":       this.deltekWebServiceMethodObject.CompanyID,  /* "1" */
@@ -835,27 +839,27 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     onMrpChange() {
         this.geMrpVersions();
-        this.changeInterfaceConfigurationLabel(this.userData.mrpType);
-        this.setInterfaceProfileDefaultValues(this.userData.mrpType);
+        this.changeInterfaceConfigurationLabel(this.queryData.mrpType);
+        this.setInterfaceProfileDefaultValues(this.queryData.mrpType);
         this.getViewVersions();
     }
 
     onMrpVersionChange() {
-        this.changeInterfaceConfigurationLabel(this.userData.mrpType);
-        this.setInterfaceProfileDefaultValues(this.userData.mrpType);
+        this.changeInterfaceConfigurationLabel(this.queryData.mrpType);
+        this.setInterfaceProfileDefaultValues(this.queryData.mrpType);
     }
 
     onAuthTypeChange() {
-        this.changeInterfaceConfigurationLabel(this.userData.mrpType);
+        this.changeInterfaceConfigurationLabel(this.queryData.mrpType);
     }
 
     onSamlProviderChange() {
-        this.changeInterfaceConfigurationLabel(this.userData.mrpType);
+        this.changeInterfaceConfigurationLabel(this.queryData.mrpType);
     }
 
     setInterfaceProfileDefaultValues(mrpType) {
         if (mrpType === 'SAP') {
-            this.userData.erpProperties = {
+            this.queryData.erpProperties = {
                 'sapNamespace': "/TIP/TIPQADATA_SRV_01",
                 "sapClientId": ""
             };
@@ -878,10 +882,10 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     testSAPConnection() {
         const params: RestConnectionRequestDTO = {
-            "webServiceUrl": this.userData.dbConnUrl,
-            "username":      this.userData.SchemaName,
-            "password":      this.userData.SchemaPassword,
-            "testUrl":       "/sap/bc/ping?sap-client=" + this.userData.erpProperties.sapClientId
+            "webServiceUrl": this.queryData.dbConnUrl,
+            "username":      this.queryData.schemaName,
+            "password":      this.queryData.schemaPassword,
+            "testUrl":       "/sap/bc/ping?sap-client=" + this.queryData.erpProperties.sapClientId
         };
 
         this.businessUnitGeneralInterfaceService.testRestConnection(params).subscribe(data => {
@@ -898,9 +902,9 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     testD365Connection() {
         const params: D365RestConnectionRequestDTO = {
-            "webServiceUrl": this.userData.dbConnUrl
+            "webServiceUrl": this.queryData.dbConnUrl
         };
-        params.erpProperties = JSON.stringify(this.userData.erpProperties);
+        params.erpProperties = JSON.stringify(this.queryData.erpProperties);
         this.businessUnitGeneralInterfaceService.testD365RestConnection(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
@@ -1009,7 +1013,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     getViewVersions() {
-        if (this.userData.mrpType == 'DELTEK' || this.userData.mrpType == 'ORACLE') {
+        if (this.queryData.mrpType == 'DELTEK' || this.queryData.mrpType == 'ORACLE') {
             this.businessUnitGeneralInterfaceService.getVersionInfo().subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);

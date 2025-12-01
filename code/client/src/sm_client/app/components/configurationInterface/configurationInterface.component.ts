@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
@@ -16,8 +17,10 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
-    ],})
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
+})
 export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     constructor(configurationInterfaceService: ConfigurationInterfaceService,public domain: ConfigurationInterfaceDomain,
@@ -26,7 +29,7 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
         
     }
     ngOnInit(): void {
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/configurationinterface") && this.name == 'configurationInterface') {
             this.domain.clear();
         } 
         if (this.tipSharedService.navigationService.getCurrentParams().listData) {

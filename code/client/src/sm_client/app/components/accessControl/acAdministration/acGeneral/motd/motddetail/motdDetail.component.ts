@@ -29,8 +29,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         DxHtmlEditorModule,
         TipAttachmentBarComponent,
-        TipDateFieldModule
-    ],    
+        TipDateFieldModule,
+        MotdPopUp
+    ],
 })
 
 export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -435,7 +436,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
     checkGoingToStateToSaveModifiedData (transitionInfo) {
         let goingToState = transitionInfo.goingToState;
-        if (goingToState == "app.motd.motddetail") {
+        if (goingToState == "/app/motd/motddetail") {
             return false;
         }
         return true;

@@ -64,7 +64,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
     }
 
     loadData(): void {
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/accesscontrol/businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ) {
             this.domain.showBuHistory = false;
             this.businessUnitListService.getAllBusinessUnitList().subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("getAllBusinessUnitList result: ", data);
@@ -158,7 +158,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.lastRowCLickedId == e.rowIndex && this.rerouteOnDoubleClick) {
-                    this.router.navigate([this.convertStateToRoute('app.accesscontrol.businessunitsetup.businessunitactivation')]);
+                    this.navigate(['/app/accesscontrol/businessunitsetup/businessunitactivation']);
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
                     this.rerouteOnDoubleClick = true;

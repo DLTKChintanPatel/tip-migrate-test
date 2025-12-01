@@ -10,6 +10,7 @@ import { ActiveDirectoryStgTableMapReqDTO } from "src/sm_client/app/common/datas
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { Router } from '@angular/router';import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BusinessUnitDTOExt } from "../../accessControl/businessUnitSetup/businessUnitSetup.domain";
@@ -29,8 +30,11 @@ import { OptionsService } from "./options.service";
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
-    ],})
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
+})
 export class OptionsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     queryData: any;
@@ -77,11 +81,11 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain, 'OPTIONS', (data) => {
-            this.userData = data as ExtAgentInfoDTO;
+            this.queryData = data as ExtAgentInfoDTO;
         });
         this.subscribeToEventQueueService(this.domain, 'CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.interfaceOptions[this.inboundOptionsDataKey]);
-            this.outboundAgentOptionsData = lodash.cloneDeep(this.userData.interfaceOptions[this.outboundOptionsDataKey]);
+            this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
+            this.outboundAgentOptionsData = lodash.cloneDeep(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
             this.currentBuRecord = lodash.cloneDeep(this.mutateCurrentBuRecord);
             this.formatPropertiesForUI();
         });
@@ -95,7 +99,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
     onConstructor() {
         this.userData = this.angularDataService.getUser().getUserData();
-        this.userData = {};
+        this.queryData = {};
         this.outboundAgentOptionsData = {};
         this.interfaceAgentOptionsData = {}
         this.gridAgentWipOperationContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_WIP_OPERATION_CONTAINER;
@@ -113,7 +117,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         this.getActiveRecords();
         let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams) { 
-            this.userData = lodash.get(stateParams, "agentData", {});
+            this.queryData = lodash.get(stateParams, "agentData", {});
             this.mutateCurrentBuRecord = lodash.get(stateParams, "currentBuRecord", {});
             this.currentBuRecord = lodash.cloneDeep(this.mutateCurrentBuRecord);
             this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
@@ -121,8 +125,8 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             this.isOra = false;
             this.isDeltek = false;
        
-            if (!objectIsEmpty(this.userData)) {
-                switch (this.userData.mrpType) {
+            if (!objectIsEmpty(this.queryData)) {
+                switch (this.queryData.mrpType) {
                     case 'ORACLE':
                         this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
                         this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
@@ -146,25 +150,25 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                     default:
                         break;
                 }
-                console.log(JSON.stringify(this.userData));
+                console.log(JSON.stringify(this.queryData));
             }
-            if(!objectIsEmpty(this.userData)) {
-                if (!objectIsEmpty(this.userData) && (this.userData.interfaceOptions)  && (this.userData.interfaceOptions[this.inboundOptionsDataKey])) {
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.interfaceOptions[this.inboundOptionsDataKey]);
-                    if (this.userData.mrpType == 'ORACLE') {
+            if(!objectIsEmpty(this.queryData)) {
+                if (!objectIsEmpty(this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.inboundOptionsDataKey])) {
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
+                    if (this.queryData.mrpType == 'ORACLE') {
                         this.interfaceAgentOptionsData.SNAssignTransTypeList = this.interfaceAgentOptionsData.SNAssignTransTypeList || [];
                     }
-                    if (this.userData.mrpType == 'SAP') {
+                    if (this.queryData.mrpType == 'SAP') {
                         this.interfaceAgentOptionsData.commodityLanguage = this.interfaceAgentOptionsData.commodityLanguage || "E";
                         this.interfaceAgentOptionsData.itemMasterLanguage = this.interfaceAgentOptionsData.itemMasterLanguage || "E";
                         this.interfaceAgentOptionsData.allowablePersonnelType = this.interfaceAgentOptionsData.allowablePersonnelType || "P";
                     }
                 }
-                if (!objectIsEmpty(this.userData) && (this.userData.interfaceOptions)  && (this.userData.interfaceOptions[this.outboundOptionsDataKey])) {
-                    this.outboundAgentOptionsData = lodash.cloneDeep(this.userData.interfaceOptions[this.outboundOptionsDataKey]);
+                if (!objectIsEmpty(this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.outboundOptionsDataKey])) {
+                    this.outboundAgentOptionsData = lodash.cloneDeep(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
                 }
                 
-                if (this.userData.mrpType == 'TIPQA' && this.userData.agentType == 'Personnel') {
+                if (this.queryData.mrpType == 'TIPQA' && this.queryData.agentType == 'Personnel') {
                     if(!this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj) {
                         this.interfaceAgentOptionsData.ActiveDirectoryConfigurationObj = {};
                     }
@@ -247,11 +251,11 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     }
 
     saveOptionsData() {
-        if (this.userData.agentType == 'Vendor' && this.userData.mrpType == 'ORACLE') {
+        if (this.queryData.agentType == 'Vendor' && this.queryData.mrpType == 'ORACLE') {
             return this.saveVendor();
         }
    
-        let agentOptionsString = this.userData.interfaceOptions;
+        let agentOptionsString = this.queryData.interfaceOptions;
         let agentOptionsJson = {};
         if (agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
             agentOptionsJson = JSON.parse(agentOptionsString);
@@ -266,7 +270,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
         let allowedSAPVendorColumns = [ "companyCode", "purchasingOrganization" ];
         this.formatPropertiesForAPI();
-        if (!objectIsEmpty(this.interfaceAgentOptionsData) && this.userData.mrpType == 'ORACLE' && this.interfaceAgentOptionsData.SNAssignTransTypeList) { //// ............
+        if (!objectIsEmpty(this.interfaceAgentOptionsData) && this.queryData.mrpType == 'ORACLE' && this.interfaceAgentOptionsData.SNAssignTransTypeList) { //// ............
             this.interfaceAgentOptionsData.SNAssignTransTypeList = this.mapToAllowedColumns(this.interfaceAgentOptionsData.SNAssignTransTypeList, allowedSnColumns);
             agentOptionsJson[this.inboundOptionsDataKey] = this.interfaceAgentOptionsData;
         }
@@ -279,7 +283,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         }
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":    this.userData.agentStatusPk,
+            "agentStatusPk":    this.queryData.agentStatusPk,
             "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit,
             "interfaceOptions": agentOptionsString,
             "updateSchedule":   false,
@@ -291,30 +295,30 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.recordEdited = false;
-                    lodash.merge(this.userData, data.agentInfo);
-                    let index = this.domain.originalGridData.findIndex(row => row.agentStatusPk == this.userData.agentStatusPk);
+                    lodash.merge(this.queryData, data.agentInfo);
+                    let index = this.domain.originalGridData.findIndex(row => row.agentStatusPk == this.queryData.agentStatusPk);
 
                     if (index != -1) {
                         this.domain.originalGridData[index] = data.agentInfo;
                     }
-                    if (!objectIsEmpty(this.userData.interfaceOptions[this.inboundOptionsDataKey]) && !objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
-                        this.userData.interfaceOptions[this.inboundOptionsDataKey].SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
+                    if (!objectIsEmpty(this.queryData.interfaceOptions[this.inboundOptionsDataKey]) && !objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
+                        this.queryData.interfaceOptions[this.inboundOptionsDataKey].SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
                     }
 
-                    if (!objectIsEmpty(this.userData.interfaceOptions[this.inboundOptionsDataKey]) && !objectIsEmpty(data.agentInfo.interfaceOptions[this.inboundOptionsDataKey])) {
-                        this.userData.interfaceOptions[this.inboundOptionsDataKey].vendorOrganizationList = data.agentInfo.interfaceOptions[this.inboundOptionsDataKey].vendorOrganizationList;
+                    if (!objectIsEmpty(this.queryData.interfaceOptions[this.inboundOptionsDataKey]) && !objectIsEmpty(data.agentInfo.interfaceOptions[this.inboundOptionsDataKey])) {
+                        this.queryData.interfaceOptions[this.inboundOptionsDataKey].vendorOrganizationList = data.agentInfo.interfaceOptions[this.inboundOptionsDataKey].vendorOrganizationList;
                     }
 
-                    if (!objectIsEmpty(this.userData.interfaceOptions.oracleToQAOptionsData) && !objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
-                        this.userData.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
+                    if (!objectIsEmpty(this.queryData.interfaceOptions.oracleToQAOptionsData) && !objectIsEmpty(data.agentInfo.interfaceOptions.oracleToQAOptionsData)) {
+                        this.queryData.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList = data.agentInfo.interfaceOptions.oracleToQAOptionsData.SNAssignTransTypeList;
                     }
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.interfaceOptions[this.inboundOptionsDataKey]);
-                    this.outboundAgentOptionsData = lodash.cloneDeep(this.userData.interfaceOptions[this.outboundOptionsDataKey]);
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
+                    this.outboundAgentOptionsData = lodash.cloneDeep(this.queryData.interfaceOptions[this.outboundOptionsDataKey]);
 
                     this.domain.originalGridData.forEach((agent)=> {
-                        if (agent.interfaceOptions == this.userData.interfaceOptions) {
-                            agent.interfaceOptions = this.userData.interfaceOptions;
-                            agent.interfaceOptions = this.userData.interfaceOptions;
+                        if (agent.interfaceOptions == this.queryData.interfaceOptions) {
+                            agent.interfaceOptions = this.queryData.interfaceOptions;
+                            agent.interfaceOptions = this.queryData.interfaceOptions;
                         }
                     });
 
@@ -324,12 +328,12 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                         this.mutateCurrentBuRecord.sendOnlyCompletedReceiver = 'T';
                     }
                     this.formatPropertiesForUI();
-                    if (this.userData.mrpType == 'TIPQA' && this.userData.agentType == 'Personnel') {
+                    if (this.queryData.mrpType == 'TIPQA' && this.queryData.agentType == 'Personnel') {
                         this.getActiveDirectoryAttributesList();
                     }
 
-                    if (this.userData.mrpType == 'SAP' && this.userData.agentType == 'Vendor') {
-                        this.setVendorOptionsToVendorApprovalAgent(this.userData.interfaceOptions);
+                    if (this.queryData.mrpType == 'SAP' && this.queryData.agentType == 'Vendor') {
+                        this.setVendorOptionsToVendorApprovalAgent(this.queryData.interfaceOptions);
                     }
                 }
             });

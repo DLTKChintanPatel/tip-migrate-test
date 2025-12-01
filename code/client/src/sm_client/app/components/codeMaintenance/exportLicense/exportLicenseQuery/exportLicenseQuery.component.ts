@@ -15,17 +15,27 @@ import { ExportLicenseQueryRequestDTO } from 'src/sm_client/app/common/dataservi
 import * as lodash from 'lodash';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { GenericCodeMaintenanceComponent } from '../../genericCodeMaintenance/genericCodeMaintenance.component';
 
 @Component({
 	selector: 'export-license-query',
 	templateUrl: './exportLicenseQuery.html',
     standalone: true,
     imports: [
+    CommonModule,
+    GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
+    DxCheckBoxModule
   ]
   })
 export class ExportLicenseQuery extends ExportLicenseCommonController {
@@ -39,7 +49,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
 
     constructor(private exportLicenseQueryService: ExportLicenseQueryService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, router: Router) {
         super("exportLicenseQuery", exportLicenseDomain, tipSharedService, exportLicenseQueryService, router);
-        
+
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
@@ -58,7 +68,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
-        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
         this.convertDataForServer(queryDataCopy);
         let params: ExportLicenseQueryRequestDTO = {
             "exportLicense":          queryDataCopy.exportLicense,

@@ -16,6 +16,7 @@ import { ImportExportBuSettingsService } from './importExportBuSettings.service'
 import { ImportExportbuSettingsCommonController } from './importExportBuSettingsCommon.controller';
 import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/refactorBuSettingsRequestDTO.model';
 import { Router } from '@angular/router';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'import-export-bu-settings',
@@ -25,7 +26,8 @@ import { Router } from '@angular/router';
         CommonModule,
         FormsModule,
         TipDownloadFileComponent,
-        ExportImportLogComponent
+        ExportImportLogComponent,
+        TipTrueFalseValueDirective
     ],    
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {

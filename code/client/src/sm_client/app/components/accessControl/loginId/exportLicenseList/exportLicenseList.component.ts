@@ -116,7 +116,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.exportLicenseListGridData = data.exportLicenseList;
                     }
