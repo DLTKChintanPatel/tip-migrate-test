@@ -15,6 +15,7 @@ import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
 import { LoggedInUsersCountDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersCountDTO.model";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
@@ -22,6 +23,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     templateUrl: './loggedInUsersList.html',
     standalone: true,
     imports: [
+    CommonModule,
     GenericCodeMaintenanceListComponent,
     FormsModule,
     DxCheckBoxModule

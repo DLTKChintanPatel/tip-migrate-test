@@ -59,7 +59,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
 
     onConstructor(): void {
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitDpmResults") && this.name == 'businessUnitDpmResultsController') {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitDpmResults") && this.name == 'businessUnitDpmResultsController') {
             this.domain.clear();
         }
         this.initializeComponent();

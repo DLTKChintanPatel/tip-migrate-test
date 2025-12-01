@@ -71,16 +71,14 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
     }
 
     queryData(){
-        fillUpFromToDatesIfNull(this.domain.userData, "fromDate", "toDate");
-        if (this.validateDates(this.domain.userData.fromDate, this.domain.userData.toDate, '#transactionLogQuery1')) {
+        fillUpFromToDatesIfNull(this.domain.queryData, "fromDate", "toDate");
+        if (this.validateDates(this.domain.queryData.fromDate, this.domain.queryData.toDate, '#transactionLogQuery1')) {
             let params : GTransactLogRequestDTO = {
-                loginId: this.domain.userData.loginId,
+                loginId: this.domain.queryData.loginId,
                 businessUnit: this.userData.businessUnit,
-                fromDate: this.domain.userData.fromDate,
-                toDate: this.domain.userData.toDate,
-                //fromDate: this.dateTimeConvertion(this.domain.userData.fromDate),
-                //toDate: this.dateTimeConvertion(this.domain.userData.toDate),
-                userType: this.domain.userData.userType
+                fromDate: this.domain.queryData.fromDate,
+                toDate: this.domain.queryData.toDate,
+                userType: this.domain.queryData.userType
             };
             this.transactionLogQueryService.getGTransactLog(params).subscribe(data => {
                 if(data.message) {
@@ -114,7 +112,7 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
     }
 
     loginIdFindFormGridClickOK(data) {
-        this.domain.userData.loginId = data[0].loginId;
+        this.domain.queryData.loginId = data[0].loginId;
     }
 
     validateDates(dateFrom, dateTo, focusId) {

@@ -16,6 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ac-work-day-form-view',
@@ -25,9 +26,10 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldModule
+        TipDateFieldModule,
+        TipAttributeDirectivesModule
     ],
-    
+
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayFormViewService: AcWorkDayFormViewService;

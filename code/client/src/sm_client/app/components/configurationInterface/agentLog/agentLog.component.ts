@@ -61,16 +61,16 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
 
     onConstructor() {
       
-        this.userData = {};
+        this.queryData = {};
         this.agentLogList = [];
         this.userData = this.angularDataService.getUser().getUserData();
         this.gridAgentLogContainer = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
 
         if (this.tipSharedService.navigationService.getCurrentParams().agentData) {
-            this.userData = this.tipSharedService.navigationService.getCurrentParams().agentData;
+            this.queryData = this.tipSharedService.navigationService.getCurrentParams().agentData;
         } else if(this.domain.currentSelectedAgent) {
-            this.userData = lodash.cloneDeep(this.domain.currentSelectedAgent);
+            this.queryData = lodash.cloneDeep(this.domain.currentSelectedAgent);
         }
 
         this.customStore = new CustomStore({
@@ -83,7 +83,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 if (loadOptions.take) {
                     params.takeRows = loadOptions.take;
                 }
-                if (objectIsEmpty(this.userData)) {
+                if (objectIsEmpty(this.queryData)) {
                     return Promise.resolve({
                         "data":       [],
                         "totalCount": 0
@@ -94,9 +94,9 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                     params = {
                         ...params,
                         "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
-                        "serviceType":  this.userData.mrpType,
-                        "processType":  this.userData.interfaceType,
-                        "agentType":    this.userData.agentType
+                        "serviceType":  this.queryData.mrpType,
+                        "processType":  this.queryData.interfaceType,
+                        "agentType":    this.queryData.agentType
                     };
                     return firstValueFrom(this.agentLogService.getAgentLog(params))
                         .then( (data) => {
@@ -133,14 +133,14 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
 
     refreshLogs() {
         this.gridComponent.getGridInstance().refresh();
-        if (!objectIsEmpty(this.userData)) {
+        if (!objectIsEmpty(this.queryData)) {
             this.refreshDataFields();
         }
     }
 
     refreshDataFields() {
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk": this.userData.agentStatusPk,
+            "agentStatusPk": this.queryData.agentStatusPk,
             "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
         };
         this.agentLogService.getAgentInfo(params)
@@ -191,12 +191,12 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     }
 
     triggerRunOnce() {
-        if (this.userData && this.userData.agentType) {
+        if (this.queryData && this.queryData.agentType) {
             let params: AgentProcessRequestDTO = {
-                "mrpType":       this.userData.mrpType,
-                "agentType":     this.userData.agentType,
-                "interfaceType": this.userData.interfaceType,
-                "businessUnit":  this.userData.businessUnit
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
+                "businessUnit":  this.queryData.businessUnit
             };
             this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params)
                 .subscribe(data => {
@@ -214,12 +214,12 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     }
 
     forceStop() {
-        if (this.userData && this.userData.agentType) {
+        if (this.queryData && this.queryData.agentType) {
             let params: AgentProcessRequestDTO = {
-                "mrpType":       this.userData.mrpType,
-                "agentType":     this.userData.agentType,
-                "interfaceType": this.userData.interfaceType,
-                "businessUnit":  this.userData.businessUnit
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
+                "businessUnit":  this.queryData.businessUnit
             };
             this.agentLogService.forStopBackgroundProcessdAgent(params)
                 .subscribe(data => {

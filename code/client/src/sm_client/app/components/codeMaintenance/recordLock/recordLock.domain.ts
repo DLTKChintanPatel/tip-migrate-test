@@ -25,17 +25,6 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
         moduleCode: string,
         lockedForOffline: string,
     };
-    userData: {
-        recordLocked: boolean,
-        includeChild: boolean,
-        lockDateTo: Date,
-        lockDateFrom: Date,
-        lockSn: number,
-        lockValue: string,
-        lockBy: string,
-        moduleCode: string,
-        lockedForOffline: string,
-    };
     recordEdited: boolean;
     saveDataDisable: boolean;
     originalGridData: (GLockFile)[];
@@ -64,17 +53,6 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
     clear () {
         AP.set( this, {} );
         this.queryData = {
-            recordLocked: true,
-            includeChild: false,
-            lockDateTo: null,
-            lockDateFrom: null,
-            lockSn: null,
-            lockValue: null,
-            lockBy: null,
-            moduleCode: null,
-            lockedForOffline: null,
-        };
-        this.userData = {
             recordLocked: true,
             includeChild: false,
             lockDateTo: null,

@@ -23,7 +23,6 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for userData
-    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,7 +42,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmMassDocReassign326';
         this.customTabSettings = this.getCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.massdocreassignment", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/massdocreassignment", this.customTabSettings);
         this.clear();
     }
 
@@ -72,10 +71,6 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false
-        };
-        this.userData = {
             active: true,
             usingChildren: false
         };

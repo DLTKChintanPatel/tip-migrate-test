@@ -64,7 +64,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
 
     activate(): void {
         super.activate();
-        if (!this.navigationService.getCurrentState().name.includes('app.accesscontrol.acsecuritygroup.itemmasteruiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/accesscontrol/acsecuritygroup/itemmasteruiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
@@ -387,11 +387,11 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     navToFormViewTab() {
-        this.router.navigate([this.convertStateToRoute('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview')]);
+        this.navigate(['/app/accesscontrol/acsecuritygroup/acsecuritygroupsecurityview']);
     }
 
     navToQueryTab() {
-        this.router.navigate([this.convertStateToRoute('app.accesscontrol.acsecuritygroup.acsecuritygroupquery')]);
+        this.navigate(['/app/accesscontrol/acsecuritygroup/acsecuritygroupquery']);
     }
 
     isLanguageEdited() {

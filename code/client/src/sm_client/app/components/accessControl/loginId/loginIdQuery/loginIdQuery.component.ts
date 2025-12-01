@@ -29,8 +29,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        DxCheckBoxModule,        FormsModule
-    ],    
+        DxCheckBoxModule,
+        FormsModule,
+        CountryCodeFindFormComponent,
+        CustomerFindFormComponent,
+        DepartmentFindFormComponent,
+        ProjectFindFormComponent,
+        SecurityGroupFindFormComponent,
+        SupplierFindFormComponent
+    ],
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
       
@@ -76,7 +83,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
     ngOnInit(): void {
         super.onInit();
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.loginid")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/accesscontrol/loginid")) {
             this.initializeVariables();
         }
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
@@ -149,9 +156,9 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
 		this.domain.gridStateInfo.listQueryInitiated = true;
         console.log('LOGIN ID: Query initialized with composite key');
         if (this.domain.gridRefreshClicked) {
-            this.router.navigate([this.convertStateToRoute('app.accesscontrol.loginid.loginidlist')], { queryParams: {} });
+            this.navigate(['/app/accesscontrol/loginid/loginidlist']);
         } else {
-            this.router.navigate([this.convertStateToRoute('app.accesscontrol.loginid.loginidlist')]);
+            this.navigate(['/app/accesscontrol/loginid/loginidlist']);
         }
     }
 

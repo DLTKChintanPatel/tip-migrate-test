@@ -20,6 +20,8 @@ import { BusinessUnitSrMonthlyResultDomain } from "../businessUnitSrMonthlyResul
 import { BusinessUnitSrMonthlyResultService } from "../businessUnitSrMonthlyResult.service";
 import { BusinessUnitSrMonthlyResultCommonController } from "../businessUnitSrMonthlyResultCommon.controller";
 import { CalculateSrService } from "./calculateSr.service";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'calculate-sr',
@@ -27,7 +29,12 @@ import { CalculateSrService } from "./calculateSr.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        SupplierFindFormComponent
     ],    
 
 })
@@ -69,7 +76,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     }
     ngOnInit(): void {
         super.onInit();
-        this.userData = lodash.cloneDeep(this.domain.agentData);
+        this.queryData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceDBType = [ "Oracle", "MSSQL" ];
         this.recordIsEdited = false;
         this.TSrMonthlyResultOptions = {};
@@ -94,7 +101,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     }
 
     activate() {
-        this.userData = this.domain.agentData;
+        this.queryData = this.domain.agentData;
         this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
         lodash.get(this.domain.agentData.agentOptions, "TSRMnthRsltOptions.Data", {}) : {}; 
         this.TSrMonthlyResultOptions.SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === "" || !this.TSrMonthlyResultOptions.SupplierNum ?  '<ALL>' : this.TSrMonthlyResultOptions.SupplierNum;
@@ -206,7 +213,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
+            "agentStatusPk":  this.queryData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
@@ -223,7 +230,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
                     this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
                     lodash.get(this.domain.agentData.agentOptions, "TSRMnthRsltOptions.Data", {}) : {}; 
-                    this.userData = lodash.cloneDeep(this.domain.agentData);
+                    this.queryData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
     }

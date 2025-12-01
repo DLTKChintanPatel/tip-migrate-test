@@ -114,7 +114,7 @@ implements OnInit, AfterViewInit, OnDestroy {
         agentOptionsJson["TEmailOptions.Data"] = lodash.cloneDeep(this.TEmailOptions);
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
+            "agentStatusPk":  this.queryData.agentStatusPk,
             "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
@@ -126,7 +126,7 @@ implements OnInit, AfterViewInit, OnDestroy {
                     this.showWarningMessage(data.message);
                 } else {
                     this.recordEdited = false;
-                    this.userData = lodash.cloneDeep(data.agentInfo);
+                    this.queryData = lodash.cloneDeep(data.agentInfo);
                     this.agentInfoListEmail = lodash.cloneDeep(data.agentInfo);
                     this.TEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
                     this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEmailOptions.Data']);
@@ -137,7 +137,7 @@ implements OnInit, AfterViewInit, OnDestroy {
     cancelSaving() {
         this.recordEdited = false;
         this.TEmailOptions = lodash.cloneDeep(this.OriginalTEmailOptions);
-        this.agentInfoListEmail = lodash.cloneDeep(this.userData);
+        this.agentInfoListEmail = lodash.cloneDeep(this.queryData);
     }
 
     getAgentServerList() {
@@ -169,7 +169,7 @@ implements OnInit, AfterViewInit, OnDestroy {
 
         this.emailIntegrationEventViewerService.getAgentDetail(params).subscribe(data => {
             if (data.agentInfoList && data.agentInfoList.length > 0) {
-                this.userData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
                 this.agentInfoListEmail = lodash.cloneDeep(data.agentInfoList[0]);
                 this.TEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
                 this.OriginalTEmailOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TEmailOptions.Data']);
@@ -221,7 +221,7 @@ implements OnInit, AfterViewInit, OnDestroy {
 
     resendEmailMsg() {
         let params: ResendErroredEmailRequest = {
-            "businessUnit": this.userData ? this.userData.businessUnit : this.userData.businessUnit,
+            "businessUnit": this.queryData ? this.queryData.businessUnit : this.userData.businessUnit,
             "msgId":        this.currentSelectedMsg.msgId
         };
         this.emailIntegrationEventViewerService.resendErroredEmail(params)

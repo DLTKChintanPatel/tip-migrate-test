@@ -250,7 +250,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
             this.domain.setCurrentSelectedRecord(null);
-            this.router.navigate([this.convertStateToRoute('app.accesscontrol.acworkday.acworkdaylist')]);
+            this.navigate(['/app/accesscontrol/acworkday/acworkdaylist']);
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }

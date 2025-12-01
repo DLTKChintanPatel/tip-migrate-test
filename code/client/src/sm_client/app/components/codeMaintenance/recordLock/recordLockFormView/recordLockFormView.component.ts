@@ -15,6 +15,7 @@ import { RecordLockFormViewService } from "./recordLockFormView.service";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { GLockFile } from 'src/sm_client/app/common/dataservice/domain/gLockFile.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'record-lock-form-view',
@@ -23,7 +24,8 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 
