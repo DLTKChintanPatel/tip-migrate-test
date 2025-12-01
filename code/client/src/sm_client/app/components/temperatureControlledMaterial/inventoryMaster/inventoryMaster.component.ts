@@ -73,6 +73,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     // Update amount properties for toggle functionality
     mechanicalLifeUpdateAmount: number = 0;
+    handlingLifeUpdateAmount: number = 0; // TFS-2331817: Corresponding HTML field implemented in this ticket (requirement unknown). Binding added to enable clearing when modal opens as per reported failure.
 
     @ViewChild(GridComponent) copyRecordGeneratorGridComponent: GridComponent;
     @ViewChild("inventoryMasterMemoContainer") inventoryMasterMemoContainerComponent: DxHtmlEditorComponent;
@@ -126,6 +127,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         // Subscribe to enhanced modal events from list component (JMW-0001.06)
         this.subscribeToEventQueueService(this.domain, 'OPEN_ENHANCED_MASS_UPDATE_MODAL', (data: any) => {
 
+            // Reset modal data
+            this.mechanicalLifeUpdateAmount = 0;
+            this.handlingLifeUpdateAmount = 0;
             // Set modal state for mass update launch
             this.modalMode = data.mode || 'update';
             this.isModalReadOnly = false;
@@ -453,13 +457,13 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         if (this.mechanicalLifeUpdateValue > 0 && this.mechanicalLifeUpdateAmount > 0) {
             if (this.mechanicalLifeActionType === 'decrease') {
                 // Decrease: New Remaining = Current Remaining - Update Amount
-                const newRemaining = Math.max(0, this.newRemainingMechanicalLifeMinutes - this.mechanicalLifeUpdateAmount);
+                const newRemaining = Math.max(0, this.mechanicalLifeUpdateValue - this.mechanicalLifeUpdateAmount);
                 // New Accumulated Time = New Mechanical Life Minutes - New Remaining
                 this.newAccumulatedTime = this.mechanicalLifeUpdateValue - newRemaining;
                 this.newRemainingMechanicalLifeMinutes = newRemaining;
             } else if (this.mechanicalLifeActionType === 'increase') {
                 // Increase: New Remaining = Current Remaining + Update Amount
-                const newRemaining = this.newRemainingMechanicalLifeMinutes + this.mechanicalLifeUpdateAmount;
+                const newRemaining = this.mechanicalLifeUpdateValue + this.mechanicalLifeUpdateAmount;
                 // New Accumulated Time = New Mechanical Life Minutes - New Remaining
                 this.newAccumulatedTime = Math.max(0, this.mechanicalLifeUpdateValue - newRemaining);
                 this.newRemainingMechanicalLifeMinutes = newRemaining;
@@ -1516,15 +1520,20 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 break;
             case 'newRemainingHandlingLifeMinutes':
                 if (this.newRemainingHandlingLifeMinutes >= 0) {
-                    // Calculate: New Staging Life = New Mechanical Life - New Handling Life
-                    this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - (this.handlingLifeUpdateValue || 0));
+                    this.updateNewStagingLifeMinutes();
                 }
                 break;
         }
     }
+        
+    private updateNewStagingLifeMinutes() {
+        // https://tfs.deltek.com/tfs/Deltek/TIP/_workitems/edit/2516521#2458196
+        // Calculate: New Staging Life = New Mechanical Life - New Handling Life
+        this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - (this.handlingLifeUpdateValue || 0));
+    }
 
     /**
-     * Recalculates remaining mechanical life and accumulated time (JMW-0002.01)
+     * Recalculates remaining mechanical life and accumulated time (TFS-2331817 JMW-0002.05)
      */
     private recalculateRemainingMechanicalLife(): void {
         if (this.mechanicalLifeUpdateValue && this.mechanicalLifeUpdateValue > 0) {
@@ -1543,20 +1552,17 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     /**
-     * Recalculates handling life fields including staging life (JMW-0002.02)
+     * Recalculates handling life fields including staging life (TFS-2331817 JMW-0002.06)
      */
     private recalculateHandlingLifeFields(): void {
         if (this.handlingLifeUpdateValue && this.handlingLifeUpdateValue > 0) {
             const currentAccumulatedTime = this.domain.currentSelectedIM?.accumulatedTime || 0;
             // New Remaining = New Handling Life - Current Accumulated Time
             this.newRemainingHandlingLifeMinutes = Math.max(0, this.handlingLifeUpdateValue - currentAccumulatedTime);
-
-            // Calculate: New Staging Life = New Mechanical Life - New Handling Life
-            this.newStagingLifeMinutes = Math.max(0, (this.mechanicalLifeUpdateValue || 0) - this.handlingLifeUpdateValue);
         } else {
             this.newRemainingHandlingLifeMinutes = 0;
-            this.newStagingLifeMinutes = 0;
         }
+        this.updateNewStagingLifeMinutes();
     }
 
     /**
@@ -1787,6 +1793,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.newStagingLifeMinutes = 0;
         this.newLifeLimitExpDate = '';
         this.currentDateOfReceiptCompletion = '';
+        this.mechanicalLifeUpdateAmount = 0;
+        this.handlingLifeUpdateAmount = 0;
     }
 
     /**
@@ -1957,12 +1965,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             "newAccumulatedTime": this.newAccumulatedTime || 0,
             "newStagingLifeMinutes": this.newStagingLifeMinutes || 0,
             "newLifeLimitExpDate": this.newLifeLimitExpDate ? dateToFrmtDate(this.newLifeLimitExpDate) : null,
-            "newRemainingMechanicalLifeMinutes": this.newRemainingMechanicalLifeMinutes,
             "newRemainingHandlingLifeMinutes": this.newRemainingHandlingLifeMinutes,
             "newShelfLifeExpirationDate": this.domain.newShelfLifeExpirationDate ? dateToFrmtDate(this.domain.newShelfLifeExpirationDate) : null,
             "newShelfLifeWipExpirationDate": this.domain.newShelfLifeWipExpirationDate ? dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate) : null,
             "newStorageLifeExpirationDate": this.domain.newStorageLifeExpirationDate ? dateToFrmtDate(this.domain.newStorageLifeExpirationDate) : null,
-            "newRemainingRoomMinutes": this.domain.newRemainingRoomMinutes || 0,
+            "newRemainingRoomMinutes": this.newRemainingMechanicalLifeMinutes || 0,
             "dateOfRequalification": this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : null,
             "massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty
         };
