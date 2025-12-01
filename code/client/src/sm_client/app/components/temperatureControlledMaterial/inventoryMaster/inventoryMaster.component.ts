@@ -136,6 +136,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             this.domain.inventoryMasterMassListGenericName,
             this.domain.inventoryMasterMassListGridComponent.getGridInstance());
         this.loadAttachmentSettings();
+        this.setupMassUpdateModalDrag();
     }
 
     prepareWarningMessageList() {
@@ -1170,5 +1171,9 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     dateToFrmtDate(date: string) {
         return dateToFrmtDate(date);
+    }
+
+    private setupMassUpdateModalDrag(): void {
+        ($('#inventoryMassUpdateModal').find('.modal-dialog') as any).draggable('option', 'handle', '.modal-header, .modal-footer');
     }
 }
