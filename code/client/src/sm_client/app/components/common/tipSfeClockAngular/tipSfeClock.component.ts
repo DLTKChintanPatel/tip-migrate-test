@@ -9,6 +9,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import { getVariMessage, buildfailedOpCode } from '../../../utils/tipUtils';
+import { focusElementById } from '../../../utils/tipElementUtils';
 import { Enums } from '../enums-angular';
 import { TipTwoPaneFormComponent } from '../tipTwoPaneForm/tipTwoPaneForm.component';
 import { NonconformanceFindFormComponent } from '../findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
@@ -140,7 +141,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     sfeClockOnModalCancel() {
         hideModal(this.sfeClockOnModal.nativeElement);
-        this.setFocusToBarcodeInput("barCodeInput");
+        focusElementById("barCodeInput");
         let val = {
             "userId":    this.userId,
             "message":   null,
@@ -155,7 +156,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             this.extendChecks();
         } else {
             hideModal(this.sfeClockOnModal.nativeElement);
-            
+            focusElementById("barCodeInput");
             let failedOpCodeList = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
             if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
                 this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
@@ -181,7 +182,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         this.resolveFunc(val);
                     }
                 });
-                this.setFocusToBarcodeInput("barCodeInput");
+                focusElementById("barCodeInput");
             }
         }
     }
@@ -865,6 +866,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     sfeClockMultiOK() {
         $log.info("sfeClockMultiOK");
         hideModal(this.sfeClockOnModal.nativeElement);
+        focusElementById("barCodeInput");
         let failedOpCodeList = priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []));
         if (!this.fromGroupManagement && this.sfeDomain.currentOperationInfo &&
             this.sfeDomain.currentOperationInfo.operation &&
@@ -1009,7 +1011,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             this.laborTypeDisable = true;
         }
         showModal(this.sfeClockOnModal.nativeElement);
-        this.setFocusToBarcodeInput("barCodeInputSfeClockOnModal");
+        focusElementById("barCodeInputSfeClockOnModal");
     }
 
     newClockRec(currentDateTime?: any, wORelatedData?: any, stepOrderRealtedData?: any) {
@@ -1092,7 +1094,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     sfeClockYesNoNo() {
         hideModal(this.sfeClockYesNoModal.nativeElement);
-        this.setFocusToBarcodeInput("barCodeInput");
+        focusElementById("barCodeInput");
         let val = {
             "userId":    this.userId,
             "message":   this.warningMessage,
@@ -1111,7 +1113,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     sfeClockYesNoYes() {
         
         hideModal(this.sfeClockYesNoModal.nativeElement);
-        this.setFocusToBarcodeInput("barCodeInput");
+        focusElementById("barCodeInput");
         switch (this.ynBranch) {
             case 'WarnClockOn':
                 this.doExtendChecks = false;
@@ -1807,15 +1809,6 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         ];
 
         return columns;
-    }
-
-    setFocusToBarcodeInput(id: string): void {
-        let element =  document.getElementById('#' + id);
-        if (element) {
-            setTimeout(() => {
-                document.getElementById('#' + id).focus();
-            }, 50);
-        }
     }
 
     barCodeEntered(isMultiClock) {

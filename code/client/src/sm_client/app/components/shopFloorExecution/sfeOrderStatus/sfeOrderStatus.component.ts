@@ -255,6 +255,7 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
             //     entry.approved = entry.deviceApproved === 'T';
             // }
         }
+        this.focusElementById("barCodeInput");
     }
 
     getGridConfig(columns: TipGridColumn[], clickHandler: Function, gridContainer: string): TipGridConfig<any> {

@@ -607,6 +607,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 }
             }
             this.isExecutingQuery = false;
+            this.focusElementById("barCodeInput");
         });
     }
 

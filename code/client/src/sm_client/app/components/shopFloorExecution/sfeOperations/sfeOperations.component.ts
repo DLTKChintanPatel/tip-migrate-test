@@ -49,6 +49,9 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
             this.domain.dispatchEvent("CHECK_OP_VALIDATION");
         }
         super.activate();
+        this.domain.refreshPromise.then(() => {
+            this.focusElementById("barCodeInput", 0);
+        });
     }
     ngOnDestroy(): void {
         super.onDestroy();

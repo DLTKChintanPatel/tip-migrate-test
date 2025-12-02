@@ -7,7 +7,7 @@ import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Transition, UIRouter } from '@uirouter/core';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
-import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
+import { fillUpFromToDatesIfNull, focusElementById as focusElementByIdUtil } from '../utils/tipElementUtils';
 import {environment} from "../../../environments/environment";
 import { Observable, Subscription} from "rxjs";
 import {EventQueueService} from "../appEvent/event.queue.service";
@@ -412,6 +412,11 @@ class BaseComponentController {
      */
     getUser() {
         return USER.get(this);
+    }
+
+    //Wrapper funtion so that whoever inherits the baseComponentController will have the function by default saving the import.
+    protected focusElementById(elementId: string, timeoutMs: number = 100): void {
+        focusElementByIdUtil(elementId, timeoutMs);
     }
 
     removeOrAddListeners(add) {
