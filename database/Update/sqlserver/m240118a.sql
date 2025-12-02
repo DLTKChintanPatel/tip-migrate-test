@@ -24,14 +24,30 @@ Begin
 	PRINT 'execute ' + @filename
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
-	-- ----------------------------------------------------------------------	
-	
+	-- ----------------------------------------------------------------------
+
+	-- Conditional logic for renamed column: MRP_ROUTE_REV → ROUTING_REVISION
+	DECLARE @useNewColumnNames bit = 0;
+	IF COL_LENGTH('G_WORK_ORDERS_AUDIT', 'ROUTING_REVISION') IS NOT NULL
+		SET @useNewColumnNames = 1;
+
     --G_WORK_ORDERS_AUDIT
-    set @cnt = dbo.columnExists('G_WORK_ORDERS_AUDIT', 'MRP_ROUTE_REV');
-    if @cnt > 0
-    begin
-        ALTER TABLE G_WORK_ORDERS_AUDIT ALTER COLUMN MRP_ROUTE_REV nvarchar(20);
-    end;
+    IF @useNewColumnNames = 1
+    BEGIN
+        set @cnt = dbo.columnExists('G_WORK_ORDERS_AUDIT', 'ROUTING_REVISION');
+        if @cnt > 0
+        begin
+            ALTER TABLE G_WORK_ORDERS_AUDIT ALTER COLUMN ROUTING_REVISION nvarchar(20);
+        end;
+    END
+    ELSE
+    BEGIN
+        set @cnt = dbo.columnExists('G_WORK_ORDERS_AUDIT', 'MRP_ROUTE_REV');
+        if @cnt > 0
+        begin
+            ALTER TABLE G_WORK_ORDERS_AUDIT ALTER COLUMN MRP_ROUTE_REV nvarchar(20);
+        end;
+    END;
 	
     --IP_CRIT_REQ_TOOLS
     set @cnt = dbo.columnExists('IP_CRIT_REQ_TOOLS', 'ASSET_NAME');
