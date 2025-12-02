@@ -3261,7 +3261,7 @@
                 <div class="modal-header">
                     <div class="col-md-2">
                         <h5 class="modal-title" style="display: inline-block;" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">{{vari[0].RECORD_TRACEABILITY}}</h5>
-                        <div style="display: inline-block; padding-left: 10px;" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
+                        <div style="display: inline-block; padding-left: 10px;">
                             <input id="barCodeInputTraceabilityModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'recordTraceabilityModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
                         </div>
                     </div>
