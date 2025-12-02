@@ -1661,6 +1661,11 @@
                 <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
             </column>
         </property>
+        <property name="notiTempltAssigned" type="string">
+            <column name="NOTI_TEMPLT_ASSIGNED" length="100">
+                <comment>Notification template to be used when task is assigned</comment>
+            </column>
+        </property>
         <property name="sendTaskEmailApproved" type="string">
             <column length="1" name="SEND_TASK_EMAIL_APPROVED" not-null="true">
                 <comment>When checked (true) an email is sent when the task is Approved. (Default = 'F')</comment>
