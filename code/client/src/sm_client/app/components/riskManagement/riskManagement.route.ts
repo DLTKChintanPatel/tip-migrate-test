@@ -28,7 +28,7 @@ export const RiskManagementRoute: Routes = [
       },
       {
         path: 'rsklist',
-        loadComponent: () => import('./rskList/rskList.component').then(m => m.RskListComponent)
+        loadComponent: () => import('./rsklist/rskList.component').then(m => m.RskListComponent)
       },
       {
         path: 'rskprocessing',

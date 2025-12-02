@@ -1,4 +1,4 @@
-import { StgCommon } from '../domain/stgCommon.model';
+import { StgCommon } from '../domain/StgCommon.model';
 export interface StgAslStatus extends StgCommon {
     statusCode?: string;
     supplierStatus?: string;
