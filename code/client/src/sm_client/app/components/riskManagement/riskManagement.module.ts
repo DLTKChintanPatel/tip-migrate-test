@@ -13,7 +13,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
 // 
 import { RiskManagementComponent } from "./riskManagement.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { RskListModule } from "./rskList/rskList.module";
+import { RskListModule } from "./rsklist/rskList.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { RskProcessingModule } from "./rskProcessing/rskProcessing.module";
