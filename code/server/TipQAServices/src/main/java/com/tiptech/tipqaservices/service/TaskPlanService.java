@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
+import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.RiskManagementDAO;
@@ -18,6 +20,9 @@ import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.FmeRecord;
+import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
+import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
@@ -76,6 +81,12 @@ public class TaskPlanService {
     private RskTypeDAO rskTypeDAO;
 
     @Autowired
+    private FailureModeEffectsDAO failureModeEffectsDAO;
+
+    @Autowired
+    private FmeTypeDAO fmeTypeDAO;
+
+    @Autowired
     private BusinessUnitService businessUnitService;
 
     public BaseDTO sendEmailsForTaskPlans(TaskPlanEmailRequestDTO request) {
@@ -102,12 +113,18 @@ public class TaskPlanService {
             sendTaskPlanAssigneeEmailForRsk(request);
         }
 
+        if (!ListUtils.isListNullOrEmpty(request.getFmeTaskPlans())) {
+            sendTaskPlanAssigneeEmailForFme(request);
+        }
+
         return response;
     }
 
     public void sendTaskPlanAssigneeEmailForNc(TaskPlanEmailRequestDTO request) {
         List<NcTaskPlan> selectedTaskPlansForAssignedEmail = request.getNcTaskPlans();
+
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcTaskPlans().get(0).getNcsn(), request.getNcTaskPlans().get(0).getBusinessUnit());
+
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
 
         if ("T".equals(ncTypeHistObj.getSendTaskEmailAssigned())
@@ -151,9 +168,6 @@ public class TaskPlanService {
     }
 
     public void sendTaskPlanAssigneeEmailForApq(TaskPlanEmailRequestDTO request) {
-        System.out.println("🔔 sendTaskPlanAssigneeEmailForApq CALLED at " + new java.util.Date());
-        System.out.println("📊 Number of task plans in request: " + request.getApqTaskPlans().size());
-
         List<ApqTaskPlan> selectedTaskPlansForAssignedEmail = request.getApqTaskPlans();
         ApqRecord apqRecord = advProductQualityDAO.getApqRecordByApqSn(request.getApqTaskPlans().get(0).getApqsn(), request.getApqTaskPlans().get(0).getBusinessUnit());
 
@@ -172,10 +186,7 @@ public class TaskPlanService {
                 for (ApqTaskPlan apqTaskPlan : apqTaskPlanGroup) {
                     taskCodeList.add(apqTaskPlan.getTaskCode());
                 }
-                System.out.println("✉️ SENDING EMAIL to: " + assignTo + " for tasks: " + taskCodeList);
-                System.out.println("📧 Template: " + apqTypeHistObj.getNotiTempltAssigned());
                 notificationTemplateService.sendSingleTaskPlanEmailForApq(apqRecord, apqTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
-                System.out.println("✅ Email sent successfully");
             });
         }
     }
@@ -208,27 +219,18 @@ public class TaskPlanService {
     }
 
     public void sendTaskPlanAssigneeEmailForRsk(TaskPlanEmailRequestDTO request) {
-        System.out.println("🔔 sendTaskPlanAssigneeEmailForRsk CALLED at " + new java.util.Date());
-        System.out.println("📊 Number of task plans in request: " + request.getRskTaskPlans().size());
-
         List<RskTaskPlan> selectedTaskPlansForAssignedEmail = request.getRskTaskPlans();
         long rsksn = request.getRskTaskPlans().get(0).getRsksn();
         String businessUnit = request.getRskTaskPlans().get(0).getBusinessUnit();
 
-        System.out.println("🔍 Fetching RSK record: rsksn=" + rsksn + ", businessUnit=" + businessUnit);
         RskRecord rskRecord = riskManagementDAO.getRskRecordByRskSn(rsksn, businessUnit);
 
         if (rskRecord == null) {
-            System.out.println("❌ ERROR: RSK Record is NULL! Cannot send email.");
             return;
         }
 
-        System.out.println("✅ RSK Record found: rskNumber=" + rskRecord.getRsknumber() + ", rskType=" + rskRecord.getRskType());
-
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(rskRecord.getBusinessUnit());
         RskTypeHist rskTypeHistObj = rskTypeDAO.getRskTypeHistByRevision(rskRecord.getRskType(), rskRecord.getTypeRev(), businessUnitList);
-
-        System.out.println("📋 RSK Type: " + (rskTypeHistObj != null ? "Found" : "NULL"));
 
         if (rskTypeHistObj != null && "T".equals(rskTypeHistObj.getSendTaskEmailAssigned())) {
 
@@ -238,10 +240,38 @@ public class TaskPlanService {
                 for (RskTaskPlan rskTaskPlan : rskTaskPlanGroup) {
                     taskCodeList.add(rskTaskPlan.getRisk() != null ? rskTaskPlan.getRisk() : String.valueOf(rskTaskPlan.getTaskSequence()));
                 }
-                System.out.println("✉️ SENDING EMAIL to: " + assignTo + " for tasks: " + taskCodeList);
-                System.out.println("📧 Template: " + rskTypeHistObj.getNotiTempltAssigned());
                 notificationTemplateService.sendSingleTaskPlanEmailForRsk(rskRecord, rskTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
-                System.out.println("✅ Email sent successfully");
+            });
+        }
+    }
+
+    public void sendTaskPlanAssigneeEmailForFme(TaskPlanEmailRequestDTO request) {
+        List<FmeTaskPlan> selectedTaskPlansForAssignedEmail = request.getFmeTaskPlans();
+        long fmesn = request.getFmeTaskPlans().get(0).getFmesn();
+        String businessUnit = request.getFmeTaskPlans().get(0).getBusinessUnit();
+
+        FmeRecord fmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(fmesn, businessUnit);
+
+        if (fmeRecord == null) {
+            return;
+        }
+
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(fmeRecord.getBusinessUnit());
+        FmeTypeHist fmeTypeHistObj = fmeTypeDAO.getFmeTypeHist(fmeRecord.getFmeType(), fmeRecord.getTypeRev(), businessUnitList);
+
+        if (fmeTypeHistObj != null && "T".equals(fmeTypeHistObj.getSendTaskEmailAssigned())) {
+
+            selectedTaskPlansForAssignedEmail.sort(Comparator.comparing(FmeTaskPlan::getTaskSequence, Comparator.nullsLast(Comparator.naturalOrder())).thenComparing(FmeTaskPlan::getAction, Comparator.nullsLast(Comparator.naturalOrder())));
+            selectedTaskPlansForAssignedEmail.stream().collect(groupingBy(FmeTaskPlan::getAssignTo)).forEach((assignTo, fmeTaskPlanGroup) -> {
+                List<String> taskCodeList = new ArrayList<>();
+                for (FmeTaskPlan fmeTaskPlan : fmeTaskPlanGroup) {
+                    // Use item field if available, otherwise fall back to action or task sequence
+                    String taskDescription = fmeTaskPlan.getItem() != null ? fmeTaskPlan.getItem() :
+                                            (fmeTaskPlan.getAction() != null ? fmeTaskPlan.getAction() :
+                                            String.valueOf(fmeTaskPlan.getTaskSequence()));
+                    taskCodeList.add(taskDescription);
+                }
+                notificationTemplateService.sendSingleTaskPlanEmailForFme(fmeRecord, fmeTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
             });
         }
     }

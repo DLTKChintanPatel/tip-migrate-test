@@ -32,11 +32,13 @@ import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeFailureMode.model';
 import { FmeTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model';
 import { FmeTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanDTO.model';
+import { TaskPlanEmailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanEmailRequestDTO.model';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
 import { FmeTypeHist } from 'src/sm_client/app/common/dataservice/domain/fmeTypeHist.model';
 import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import dxDataGrid from 'devextreme/ui/data_grid';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
@@ -72,6 +74,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     fmeTaskPlanRecordsForCaGridHelper: GridHelper;
     editableColumns: string[] = [];
     isSaving: boolean = false;
+    assignToChangedTaskPlanList: TaskPlanEmailRequestDTO = {fmeTaskPlans: []};
+    fmeTaskPlanListBeforeSendingEmail: FmeTaskPlanDTO[] = [];
 
     @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
@@ -366,7 +370,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         gridConfig.onFocusedCellChanged = (e) => {
             if ( this.isModified && !this.isSaving && (e.column.dataField === 'assignTo' || e.column.dataField === 'preventionControl'
                 || e.column.dataField === 'failureMode' || e.column.dataField === 'detectionControl') ) {
-                 this.saveButtonClick();
+                 this.autoSave(); // Auto-save without sending emails
             }
         };
 
@@ -1033,12 +1037,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
     }
 
-    saveTaskPlans() {
+    saveTaskPlans(isSaveButtonClicked: boolean = false): Promise<boolean> {
         if(!this.dateExtendedValidation()) {
             return Promise.resolve(false);
         }
 
         if (this.isSaving) {
+            // Prevent concurrent saveTaskPlans calls
             return Promise.resolve(false);
         }
 
@@ -1064,11 +1069,25 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.resequence();
                 this.originalFmeTaskPlanGridData = lodash.cloneDeep(this.fmeTaskPlanGridData);
                 this.unlockFme(this.fmeRecord.fmesn);
+
+                // Only send emails when user explicitly clicks Save button
+                if (isSaveButtonClicked) {
+                    this.sendFmeTaskPlanAssigneeEmail();
+                }
+
                 return true;
             }
         }).catch(error => {
             this.isSaving = false;
             throw error;
+        });
+    }
+
+    // Auto-save without sending emails
+    autoSave(): void {
+        let dataGrid: dxDataGrid = this.fmeTaskPlanGridComponent.getGridInstance();
+        dataGrid.saveEditData().then(() => {
+            this.saveTaskPlans(false);
         });
     }
 
@@ -1114,6 +1133,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         });
     }
 
+    // Explicit save button click - sends emails
     saveButtonClick() {
         if (this.isSaving) {
             return;
@@ -1123,7 +1143,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         dataGrid.saveEditData().then(() => {
             this.validateDateActionDue().then(success => {
                 if (success) {
-                    this.saveTaskPlans();
+                    this.saveTaskPlans(true); // true = send emails
                 }
             });
         });
@@ -1254,6 +1274,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.originalFmeTaskPlanGridData.splice(0, this.originalFmeTaskPlanGridData.length, ...lodash.cloneDeep(newFmeTaskPlanGridData));
                 this.fmeTaskPlanGridData.forEach(row => this.updateRpn(row));
                 this.fmeTaskPlanGridData.forEach(row => this.updateReEvalRpn(row));
+                this.fmeTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.fmeTaskPlanGridData);
             }
         });
     }
@@ -1439,5 +1460,28 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 break;
         }
         return true;
+    }
+
+    sendFmeTaskPlanAssigneeEmail(): void {
+        const changedTaskPlans = this.fmeTaskPlanGridData.filter(item1 => {
+            const sameTaskCodes = this.fmeTaskPlanListBeforeSendingEmail.find(item2 => item1.fmeTaskPlanPk === item2.fmeTaskPlanPk);
+            return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
+        });
+
+        this.fmeTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.fmeTaskPlanGridData);
+
+        if(!isNullOrEmpty(changedTaskPlans)) {
+            // Send complete task plan objects so the email template has all the data
+            this.assignToChangedTaskPlanList.fmeTaskPlans = changedTaskPlans;
+
+            this.fmeTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                console.log('✅ Email API call completed');
+            }, (error) => {
+                console.error('❌ Email API call failed:', error);
+            });
+        }
     }
 }
