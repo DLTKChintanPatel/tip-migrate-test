@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, viewChild, ChangeDetectionStrategy, signal} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -24,6 +24,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 	selector: 'commodity-code-query',
 	templateUrl: './commodityCodeQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         LoginIdFindFormModule,
         FormsModule,
@@ -42,10 +43,10 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
     domain: CommodityCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    commodityCodeMRUValues: string[];
+    commodityCodeMRUValues = signal<string[]>([]);
 
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+    queryComponent = viewChild<GenericCodeMaintenanceQueryComponent>(GenericCodeMaintenanceQueryComponent);
+    loginIdFindFormComponent = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
 
     constructor(commodityCodeQueryService: CommodityCodeQueryService, angularDataService: AngularDataService, 
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -61,7 +62,7 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
 
     ngOnInit(): void {
         super.onInit();
-        this.commodityCodeMRUValues = this.commodityCodeQueryService.getMRUList("commodityCodeMRU");
+        this.commodityCodeMRUValues.set(this.commodityCodeQueryService.getMRUList("commodityCodeMRU"));
     }
 
     ngOnDestroy(): void {
@@ -92,13 +93,13 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
                     this.domain.currentGridResults = data.commCodeList;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);              
+                    this.queryComponent().navToTab(CODE_MAINTENANCE_TABS.LIST);
                   }
             } )
     }
 
     openLoginIdForm() {
-       this.loginIdFindFormComponent.showFindForm();
+       this.loginIdFindFormComponent().showFindForm();
     }
 
     loginIdFindFormGridClickOK(selectedRow: LoginIdFindFormEvent) {

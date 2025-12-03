@@ -13,7 +13,9 @@
                         <input id='commodityCodeQuery1' type="text" maxlength="81" class="form-control" list="commodityCodeNumberMRUList" [(ngModel)]="domain.queryData.commRefNum" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '2ef956faf105de15a8e66b1ef7f8d081f9b8dbda5337f648ec202335686058dc:1')" >
                         <datalist id="commodityCodeNumberMRUList">
-                            <option *ngFor="let mruData of commodityCodeMRUValues" value="{{mruData}}">{{mruData}}</option>
+                            @for (mruData of commodityCodeMRUValues(); track mruData) {
+                                <option value="{{mruData}}">{{mruData}}</option>
+                            }
                         </datalist>
                     </div>
                 </div>
