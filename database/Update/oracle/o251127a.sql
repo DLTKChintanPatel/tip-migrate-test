@@ -32,23 +32,11 @@ BEGIN
       -- RSK_TYPE_HIST --
       BEGIN
 		EXECUTE IMMEDIATE 'ALTER TABLE RSK_TYPE_HIST ADD NOTI_TEMPLT_TASK_COMPLETED VARCHAR2(100)';
+		dbms_output.put_line('Column NOTI_TEMPLT_TASK_COMPLETED added to RSK_TYPE_HIST');
 		EXCEPTION
 			WHEN column_exists THEN
-				NULL;
+				dbms_output.put_line('Column NOTI_TEMPLT_TASK_COMPLETED already exists in RSK_TYPE_HIST');
 	  END;
-
-	  -- Update RSK Task Assignment Email Template --
-	  -- Update the existing 'Default RSK Task Plan Template' used by all RSK types
-	  -- Note: Server automatically appends the task assignment notice, so we don't include it in template
-	  UPDATE G_NOTIFICATION_TEMPLATE
-	  SET CONTENT = '<p><b>Risk Management RSK Document &lt;RSK Number&gt; at Status &lt;RSK Status&gt; in Business Unit &lt;Business Unit&gt; was assigned to &lt;Assign To&gt; (&lt;Assign To Details&gt;) on &lt;DATE_MODIFIED&gt; by &lt;Revised By&gt; (&lt;Revised By Details&gt;) on &lt;DATE_MODIFIED&gt;</b></p><p><br></p><p><b>Task(s) Assigned:</b><br>&lt;Task Risk&gt;</p><p><br></p><p>&lt;Record Link&gt;</p>',
-		  SUBJECT = 'RSK Task Assignment - <RSK Number>',
-		  DATE_REVISED = SYSDATE,
-		  REVISED_BY = 'SYSTEM'
-	  WHERE DESCRIPTION = 'Default RSK Task Plan Template'
-	  AND MODULE_TYPE = 'RSK';
-
-	  dbms_output.put_line('Default RSK Task Plan Template updated successfully');
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

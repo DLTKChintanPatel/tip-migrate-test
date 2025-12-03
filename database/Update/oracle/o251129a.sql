@@ -37,53 +37,7 @@ BEGIN
 		dbms_output.put_line('Column NOTI_TEMPLT_ASSIGNED added to FME_TYPE_HIST');
 		EXCEPTION
 			WHEN column_exists THEN
-				NULL;
-	  END;
-
-      -- Check if FME Task Assigned Template already exists --
-      SELECT COUNT(*) INTO template_exists
-      FROM G_NOTIFICATION_TEMPLATE
-      WHERE DESCRIPTION = 'Default FME Task Plan Template'
-      AND MODULE_TYPE = 'FME';
-
-      -- Create FME Task Assignment Email Template if it doesn't exist --
-      IF template_exists = 0 THEN
-        INSERT INTO G_NOTIFICATION_TEMPLATE (
-          DESCRIPTION,
-          BUSINESS_UNIT,
-          MODULE_TYPE,
-          SUBJECT,
-          CONTENT,
-          FROM_EMAIL,
-          REVISED_BY,
-          DATE_REVISED
-        ) VALUES (
-          'Default FME Task Plan Template',
-          'DEF',
-          'FME',
-          'FME Task Assignment - <FME Number>',
-          '<p><b>Failure Mode Effects FME Document &lt;FME Number&gt; at Status &lt;FME Status&gt; in Business Unit &lt;Business Unit&gt; was assigned to &lt;Assign To&gt; (&lt;Assign To Details&gt;) on &lt;DATE_MODIFIED&gt; by &lt;Revised By&gt; (&lt;Revised By Details&gt;) on &lt;DATE_MODIFIED&gt;</b></p><p><br></p><p><b>Task(s) Assigned:</b><br>&lt;Task Action&gt;</p><p><br></p><p>&lt;Record Link&gt;</p>',
-          'SMTP_USERNAME',
-          'SYSTEM',
-          SYSDATE
-        );
-
-        dbms_output.put_line('Default FME Task Plan Template created successfully');
-      ELSE
-        dbms_output.put_line('Default FME Task Plan Template already exists, skipping creation');
-      END IF;
-
-	  -- Configure FME_TYPE_HIST to use the new template --
-	  -- Use dynamic SQL to handle the newly added column
-	  BEGIN
-	    EXECUTE IMMEDIATE 'UPDATE FME_TYPE_HIST
-	      SET NOTI_TEMPLT_ASSIGNED = ''Default FME Task Plan Template'',
-	          DATE_MODIFIED = SYSDATE,
-	          WHO_MODIFIED = ''SYSTEM''
-	      WHERE (NOTI_TEMPLT_ASSIGNED IS NULL OR NOTI_TEMPLT_ASSIGNED = '''')
-	      AND SEND_TASK_EMAIL_ASSIGNED = ''T''';
-
-	    dbms_output.put_line('FME_TYPE_HIST records configured for task assignment emails');
+				dbms_output.put_line('Column NOTI_TEMPLT_ASSIGNED already exists in FME_TYPE_HIST');
 	  END;
 
 	  -- ----------------------------------------------------------------------

@@ -25,15 +25,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	-- Update the FME Task Assignment Email Template to include task details
-	UPDATE G_NOTIFICATION_TEMPLATE
-	SET CONTENT = '<p><b>Failure Mode &amp; Effects FME Document &lt;FME Number&gt; at Status &lt;FME Status&gt; in Business Unit &lt;Business Unit&gt; was assigned to &lt;Task Assigned To&gt; (&lt;Task Assigned To Details&gt;) on &lt;Date Modified&gt; by &lt;Who Modified&gt; (&lt;Who Modified Details&gt;)</b></p><p><br></p><p><b>Task(s) Assigned:</b><br>&lt;Task Action&gt;</p><p><br></p><p>&lt;Record Link&gt;</p>',
-		DATE_REVISED = GETUTCDATE(),
-		REVISED_BY = 'SYSTEM'
-	WHERE DESCRIPTION = 'Default FME Task Plan Template'
-	AND MODULE_TYPE = 'FME';
-
-	PRINT 'FME Task Plan Template updated with task assignment details';
+	-- No changes needed - template updates removed as per requirements
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
