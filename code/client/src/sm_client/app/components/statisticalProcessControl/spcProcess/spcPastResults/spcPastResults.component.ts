@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal, computed } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
@@ -41,12 +41,30 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     messageDialogBoxService: MessageDialogBoxService;
     spcPartResultsCaTypeGridContainer: string;
     tipSharedService : TipSharedService;
-    @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
+    spcPartResultGridComponent = viewChild.required<GridComponent>('spcPartResultGridComponent');
     setup: any;
 
     // Signal properties for grid
     caTypeListGridConfig = signal<TipGridConfig<any> | null>(null);
     caTypeListGridData = signal<CaType[]>([]);
+
+    // Signal properties for navigation state
+    gridDataResults = signal<any[]>([]);
+    currentRecordIndex = signal<number>(0);
+
+    // Computed signals for button states
+    allowPrevRecord = computed(() =>
+        this.gridDataResults().length > 1 && this.currentRecordIndex() > 0
+    );
+    allowNextRecord = computed(() =>
+        this.gridDataResults().length > 1 && this.currentRecordIndex() < this.gridDataResults().length - 1
+    );
+    allowFirstRecord = computed(() =>
+        this.gridDataResults().length > 1 && this.currentRecordIndex() > 0
+    );
+    allowLastRecord = computed(() =>
+        this.gridDataResults().length > 1 && this.currentRecordIndex() < this.gridDataResults().length - 1
+    );
 
     constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router, private cdr: ChangeDetectorRef){
         super("spcPastResults", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
@@ -101,6 +119,26 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
 
     ngOnInit(): void {
         super.onInit();
+
+        // Initialize signals from domain
+        if (this.domain.gridDataResults) {
+            this.gridDataResults.set(this.domain.gridDataResults);
+        }
+        if (this.domain.currentRecordIndex !== undefined) {
+            this.currentRecordIndex.set(this.domain.currentRecordIndex);
+        }
+
+        // Subscribe to domain events to sync signals
+        this.subscribeToEventQueueService(this.domain, 'SPC_PAST_RESULTS_RECORD_CHANGED', () => {
+            if (this.domain.gridDataResults) {
+                this.gridDataResults.set(this.domain.gridDataResults);
+            }
+            if (this.domain.currentRecordIndex !== undefined) {
+                this.currentRecordIndex.set(this.domain.currentRecordIndex);
+            }
+            this.cdr.markForCheck();
+        });
+
         this.cdr.markForCheck();
     }
 
@@ -120,46 +158,34 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         });
     }
 
-    allowPrevRecord() {
-        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0;
-    }
-
     prevRecord() {
         if (this.allowPrevRecord()) {
             this.domain.currentRecordIndex--;
+            this.currentRecordIndex.set(this.domain.currentRecordIndex);
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
-    }
-
-    allowNextRecord() {
-        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
     nextRecord() {
         if (this.allowNextRecord()) {
             this.domain.currentRecordIndex++;
+            this.currentRecordIndex.set(this.domain.currentRecordIndex);
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
-    }
-
-    allowFirstRecord() {
-        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0;
     }
 
     firstRecord() {
         if (this.allowFirstRecord()) {
             this.domain.currentRecordIndex = 0;
+            this.currentRecordIndex.set(0);
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
-    }
-
-    allowLastRecord() {
-        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
     lastRecord() {
         if (this.allowLastRecord()) {
             this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+            this.currentRecordIndex.set(this.domain.currentRecordIndex);
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
     }
@@ -199,7 +225,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     }
 
     selectedCaType() {
-        let rows = this.spcPartResultGridComponent.getGridInstance().getSelectedRowsData();
+        let rows = this.spcPartResultGridComponent().getGridInstance().getSelectedRowsData();
         if (rows.length > 0) {
             this.createCaWithCaType(rows[0]);
         }

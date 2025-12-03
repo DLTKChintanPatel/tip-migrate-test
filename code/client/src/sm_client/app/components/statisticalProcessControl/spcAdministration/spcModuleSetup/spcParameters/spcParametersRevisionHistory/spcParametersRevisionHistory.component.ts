@@ -1,6 +1,6 @@
 'use strict';
 import { Router } from '@angular/router';
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -39,7 +39,7 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
     gridData = signal<SpcSetupDTO[]>([]);
 
     gridDataSource: TipGridDataSource<SpcSetupDTO>;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
 
     constructor(spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService, spcParametersDomain: SpcParametersDomain,
                 tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
@@ -70,8 +70,8 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
     }
 
     setupGrid() {
-        this.domain.dataGrid = this.dataGrid;
-        const helper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.domain.dataGrid = this.dataGrid();
+        const helper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid().getGridInstance());
         this.gridHelper.set(helper);
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),

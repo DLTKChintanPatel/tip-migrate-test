@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import * as lodash from 'lodash';
@@ -30,7 +30,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     spcPastResultsGridContainer: string;
     spcPastResultsGridGenericName: string;
     domain: SpcPastResultsDomain;
-    @ViewChild('spcPastResultsGridComponent') spcPastResultsGridComponent: GridComponent;
+    spcPastResultsGridComponent = viewChild.required<GridComponent>('spcPastResultsGridComponent');
     spcPastResultsGridHelper : GridHelper;
 
     // Signal properties for grid
@@ -68,7 +68,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     }
 
     ngAfterViewInit(): void{
-        this.spcPastResultsGridHelper = new GridHelper(this.angularDataService, this.spcPastResultsGridContainer, this.spcPastResultsGridGenericName, this.spcPastResultsGridComponent.getGridInstance());
+        this.spcPastResultsGridHelper = new GridHelper(this.angularDataService, this.spcPastResultsGridContainer, this.spcPastResultsGridGenericName, this.spcPastResultsGridComponent().getGridInstance());
         this.loadData();
     }
 
@@ -108,7 +108,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
-            let dataGrid = this.spcPastResultsGridComponent.getGridInstance();
+            let dataGrid = this.spcPastResultsGridComponent().getGridInstance();
 
             if (this.domain.gridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -165,6 +165,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.gridDataResults = self.domain.mapSource.store()._array;
+                self.domain.dispatchEvent('SPC_PAST_RESULTS_RECORD_CHANGED');
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()
@@ -172,6 +173,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.gridDataResults = items;
                             self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(self.domain.currentSelectedRecord);
+                            self.domain.dispatchEvent('SPC_PAST_RESULTS_RECORD_CHANGED');
                         });
                 }
             }
@@ -189,6 +191,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
                     this.domain.sessionAvailable = true;
+                    this.domain.dispatchEvent('SPC_PAST_RESULTS_RECORD_CHANGED');
                     this.changeSelectedRow();
                 }
             }
@@ -198,7 +201,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     }
 
     changeSelectedRow() {
-        let dataGrid = this.spcPastResultsGridComponent.getGridInstance();
+        let dataGrid = this.spcPastResultsGridComponent().getGridInstance();
         let key = {
             'sessionSn':    this.domain.currentSelectedRecord.sessionSn,
             'businessUnit': this.domain.currentSelectedRecord.businessUnit

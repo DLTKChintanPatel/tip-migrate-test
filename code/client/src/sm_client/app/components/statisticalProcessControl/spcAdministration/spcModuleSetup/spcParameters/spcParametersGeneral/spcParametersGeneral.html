@@ -58,8 +58,9 @@
                                             (ngModelChange)="onSelectChange('removeRsltForFromri', $event)"
                                             style="width:auto; display:inline"
                                             (focus)="helpModalListener(vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED, 'Flow_Results_from_Modules', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:3')">
-                                        <option *ngFor="let temp of nmpOptions"
-                                                value="{{temp.id}}">{{temp.id + " - " + temp.name}}</option>
+                                        @for (temp of nmpOptions; track temp.id) {
+                                            <option value="{{temp.id}}">{{temp.id + " - " + temp.name}}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
@@ -106,8 +107,9 @@
                                                     (ngModelChange)="onSelectChange('machValidate', $event)"
                                                     style="width:auto; display:inline"
                                                     (focus)="helpModalListener(vari[0].MACHINE_CODE, 'Machine_Code', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:10')">
-                                                <option *ngFor="let temp of ['O', 'L', 'V', 'N']"
-                                                        value="{{temp}}">{{temp}}</option>
+                                                @for (temp of ['O', 'L', 'V', 'N']; track temp) {
+                                                    <option value="{{temp}}">{{temp}}</option>
+                                                }
                                             </select>
                                         </div>
                                     </div>
