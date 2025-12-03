@@ -2,7 +2,6 @@
 import lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { InventoryMasterCommonController, keyValueType } from "../inventoryMasterCommon.controller";
 import { InventoryMasterListService } from "./inventoryMasterList.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
@@ -10,7 +9,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
-import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType, ValueSourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -18,7 +17,6 @@ import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMm
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { KeyPressEvent } from 'devextreme/ui/text_box';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
@@ -43,18 +41,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     styleUrls: ['./revised-modal.css'],
     standalone: true,
     imports: [
-    QueryBuilderComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-    DxCheckBoxModule,
-    GridComponent,
-    TipAttachmentBarComponent,
-    TipConditionFormatComponent,
-    DxHtmlEditorModule,
-    TipAttributeDirectivesModule
-  ],
-
+        QueryBuilderComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GridComponent,
+        TipConditionFormatComponent,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     inventoryMasterListGridContainer: string;

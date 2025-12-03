@@ -66,10 +66,6 @@ import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_clien
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryAcIdRelDTO.model';
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component';
-import { DesignAuthorityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
   selector: 'tip-query-builder',
@@ -105,15 +101,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         PartGroupFindFormComponent,
         CommodityFindFormComponent,
         CustomerFindFormComponent,
-        ManufacturerFindFormComponent,
-        ModelNumberFindFormComponent,
-        DesignAuthorityFindFormComponent,
         KeywordFindFormComponent,
         ContractFindFormComponent,
         WorkShiftFindFormComponent,
         TipQaUiComponent
-    ],})
-
+    ]
+})
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {
     @Input() lang: Map<string, string>;
     @Input() queryBuilderConfig: QueryBuilderConfig = {};

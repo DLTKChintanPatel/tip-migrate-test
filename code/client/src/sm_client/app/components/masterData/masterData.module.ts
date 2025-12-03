@@ -7,7 +7,6 @@ import { PlanningApprovalTypeModule } from './General/planningApprovalType/plann
 import { ProjectToPlanApprovalRelationModule } from './General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module';
 import { ProgramToPlanApprovalRelationModule } from './General/programToPlanApprovalRelation/programToPlanApprovalRelation.module';
 import { MdManufacturingPlanModule } from './mdManufacturingPlan/mdManufacturingPlan.module';
-import { MdWorkOrderModule } from './mdWorkOrder/mdWorkOrder.module';
 import { MdRoutingModule } from './mdRouting/mdRouting.module';
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // MIGRATION: State files will be converted to Angular Router routes
@@ -24,7 +23,6 @@ import { MasterDataComponent  } from './masterData.component';
         ProjectToPlanApprovalRelationModule,
         ProgramToPlanApprovalRelationModule,
         MdManufacturingPlanModule,
-        MdWorkOrderModule,
         MdRoutingModule,
         MasterDataComponent
     ]

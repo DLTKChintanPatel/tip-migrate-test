@@ -43,7 +43,6 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],
@@ -62,7 +61,6 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipInfoDrilldownComponent,
         PoNumberFindFormComponent,

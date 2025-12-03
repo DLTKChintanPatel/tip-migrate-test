@@ -1,5 +1,5 @@
-import { Router, RouterModule } from '@angular/router';// 'use strict';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
@@ -7,7 +7,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
-import BaseComponentController from '../../baseComponent.controller';
 import { SpecificInstructionDomain } from './specificInstruction.domain';
 import { SpecificInstructionService } from './specificInstruction.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
@@ -19,7 +18,6 @@ import { OperationFindFormComponent } from 'src/sm_client/app/components/common/
 import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../common/enums-angular';
@@ -49,7 +47,6 @@ export interface StateInfoObjectType  {
         GridComponent,
         FormsModule,
         AngularSplitModule,
-        TipAttachmentBarComponent,
         PartNumberFindFormComponent,
         OperationFindFormComponent,
         WorkOrderFindFormComponent,

@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, Input } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -23,8 +22,6 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcMultipleNcsnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncMultipleNcsnRequestDTO.model';
-import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -44,7 +41,6 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LoadResultObject } from 'devextreme/common/data';
-import { NcTypeSetupDefectCodeRelation } from '../ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.component';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
@@ -56,22 +52,19 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     templateUrl: './ncList.html',
     standalone: true,
     imports: [
-    TipPivotGridComponent,
-    QueryBuilderComponent,
-    LoginIdFindFormModule,
-    FormsModule,
-    CommonModule,
-    DxCheckBoxModule,
-    TipUiSortableComponent,
-    TipQaUiComponent,
-    GridComponent,
-    TipConditionFormatComponent,
-    LocationFindFormComponent,
-    LoginIdFindFormComponent,
-    MassReassCommForNcCaComponent,
-    CopyMultiNcFormComponent
-  ]
-
+        TipPivotGridComponent,
+        QueryBuilderComponent,
+        LoginIdFindFormModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GridComponent,
+        TipConditionFormatComponent,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        MassReassCommForNcCaComponent,
+        CopyMultiNcFormComponent
+    ]
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route

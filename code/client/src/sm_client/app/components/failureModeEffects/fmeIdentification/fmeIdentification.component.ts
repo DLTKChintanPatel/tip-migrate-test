@@ -46,9 +46,6 @@ import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
 import { ImCustomData } from 'src/sm_client/app/common/dataservice/domain/imCustomData.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
@@ -74,9 +71,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         LoginIdFindFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
-        TipAttachmentBarComponent,
-    ],
+        TipQaUiComponent
+    ]
 })
 export class FmeIdentificationComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {

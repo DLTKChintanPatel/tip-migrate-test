@@ -16,7 +16,7 @@ import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '
 import { ExtendedTcIndentureGrid, TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import dxTreeList, { Column, ContentReadyEvent, RowClickEvent, RowPreparedEvent, SelectionChangedEvent, ToolbarItemLocation } from 'devextreme/ui/tree_list';
+import dxTreeList, { Column, ContentReadyEvent, RowPreparedEvent, SelectionChangedEvent, ToolbarItemLocation } from 'devextreme/ui/tree_list';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { TraceableIndenturedListsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedListsRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -53,14 +53,13 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     standalone: true,
     imports: [
         TipTreeListComponent,
-    FormsModule,
-    CommonModule,
+        FormsModule,
+        CommonModule,
         RouterModule,
         RouterOutlet,
-    DxCheckBoxModule,
-    TipNodeViewComponent,
-    TipConditionFormatComponent,
-        TipAttachmentBarComponent,
+        DxCheckBoxModule,
+        TipNodeViewComponent,
+        TipConditionFormatComponent,
         TipDownloadFileComponent
     ]
 })

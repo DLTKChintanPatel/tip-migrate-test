@@ -2,12 +2,11 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeSkillLevelRelationService } from './operationCodeSkillLevelRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -19,13 +18,9 @@ import { OperationCodeCommonController } from '../operationCodeCommon.controller
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { map } from 'rxjs/operators';
-import BaseComponentController from '../../../baseComponent.controller';
 import { InspectionSkillLevelFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component";
 import { OperationSkillRelationDTO } from 'src/sm_client/app/common/dataservice/dto/operationSkillRelationDTO.model';
 import { ParentChileBuListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/parentChileBuListResponseDTO.model';
-import { FindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.component';
-//import SkillLevelFindFormController from 'src/sm_client/app/common/skillLevelFindForm/skillLevelFindForm.controller'
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
@@ -39,9 +34,9 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         CommonModule,
         GridComponent,
         FormsModule,
-        InspectionSkillLevelFindFormComponent,
-        SkillLevelFindFormComponent
-    ],  })
+        InspectionSkillLevelFindFormComponent
+    ]
+})
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
     angularDataService : AngularDataService;

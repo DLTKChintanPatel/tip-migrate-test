@@ -46,20 +46,18 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
+    selector: 'ca-list',
     templateUrl: './caList.html',
     standalone: true,
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,              // CRITICAL - most commonly missed
         TipPivotGridComponent,
         QueryBuilderComponent,
         GridComponent,
         TipConditionFormatComponent,
         MassReassCommForNcCaComponent
-    ],
-    selector: 'ca-list',
-
+    ]
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route
