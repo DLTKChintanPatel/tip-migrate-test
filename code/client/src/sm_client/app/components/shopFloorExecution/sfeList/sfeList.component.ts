@@ -638,15 +638,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     startOperationIfNotStarted(selectedRow: ShopFloorWorkOrderItem): Promise<void> {
         let gWorkOrderStep: UpdateWorkOrderOperationStepsRequestDTO = {
-            "workOrder":       selectedRow.workOrder,
-            "operationStatus": selectedRow.operationStatus,
-            "whoModifiedStep": this.userData.loginId,
-            "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
-            "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
-            "businessUnit":    this.userData.businessUnit,
-            "routeRev":        selectedRow.routeRev ? selectedRow.routeRev : 0,
-            "mfgQty":          null,
-            "partNumber":      selectedRow.partNumber
+            "workOrder":          selectedRow.workOrder,
+            "operationStatus":    selectedRow.operationStatus,
+            "whoModifiedStep":    this.userData.loginId,
+            "stepOrder":          selectedRow.stepOrder ? selectedRow.stepOrder : 0,
+            "stepOrderSub":       selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
+            "businessUnit":       this.userData.businessUnit,
+            "auditTrailRevision": selectedRow.auditTrailRevision ? selectedRow.auditTrailRevision : 0,
+            "mfgQty":             null,
+            "partNumber":         selectedRow.partNumber
         };
         if (selectedRow.operationStatus === 'W') {
             return firstValueFrom(this.sfeListService.startWorkOrderOperation(gWorkOrderStep)).then(data => {

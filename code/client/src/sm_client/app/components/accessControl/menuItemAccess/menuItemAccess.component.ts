@@ -205,6 +205,18 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
         }
     }
 
+    isFirstRecordDisabled(): boolean {
+        return !this.domain.currentSecurityGroupGridResults ||
+               this.domain.currentSecurityGroupGridResults.length <= 1 ||
+               this.domain.currentRecordIndex === 0;
+    }
+
+    isLastRecordDisabled(): boolean {
+        return !this.domain.currentSecurityGroupGridResults ||
+               this.domain.currentSecurityGroupGridResults.length <= 1 ||
+               this.domain.currentRecordIndex === this.domain.currentSecurityGroupGridResults.length - 1;
+    }
+
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;

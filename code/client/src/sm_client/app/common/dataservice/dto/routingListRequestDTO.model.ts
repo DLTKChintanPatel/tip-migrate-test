@@ -4,10 +4,11 @@ export interface RoutingListRequestDTO extends BaseRequestDTO {
     description?: string;
     routingNumber?: number;
     routingReleased?: string;
-    routeRev?: number;
-    mrpRevision?: string;
+    auditTrailRevision?: number;
+    routingRevision?: string;
     alternate?: string;
     hostOrganization?: string;
+    hostManaged?: any;
     orgRouteCode?: string;
     ncNumber?: string;
     dateRevisedFrom?: string;
@@ -25,7 +26,6 @@ export interface RoutingListRequestDTO extends BaseRequestDTO {
     planRevision?: number;
     workCenterDesc?: string;
     allowMaxRecordsLimit?: boolean;
-    mrpRouteRev?: string;
     partNumber?: string;
     partRevision?: string;
     loadOptions?: any;

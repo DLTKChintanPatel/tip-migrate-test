@@ -15,8 +15,8 @@ import java.util.List;
 public class RoutingDataRequestDTO extends BaseRequestDTO{
     private String routeCode;
     private String alternate;
-    private String mrpRouteRev;
-    private Long routeRev;
+    private String routingRevision;
+    private Long auditTrailRevision;
     private long routeNumber;
     private long routingSequenceId;
     private long planNumber;
@@ -64,12 +64,12 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
         this.routeCode = routeCode;
     }
 
-    public Long getRouteRev() {
-        return routeRev;
+    public Long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(Long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(Long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public long getRouteNumber() {
@@ -80,12 +80,12 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
         this.routeNumber = routeNumber;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public List<String> getLaunchExternalTypeList() {

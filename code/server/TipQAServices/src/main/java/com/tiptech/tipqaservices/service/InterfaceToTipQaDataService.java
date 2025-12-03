@@ -80,6 +80,7 @@ import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.service.utils.AgentInfoException;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import jakarta.validation.constraints.Null;
 import org.apache.commons.collections4.map.HashedMap;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -2862,7 +2863,7 @@ public class InterfaceToTipQaDataService {
             workOrder.setTemplateRouteNumberUsed(0L);
             workOrder.setAdddate(dateUtils.getDate());
             workOrder.setPlanApprovalStatus("APPROVED");
-            workOrder.setRouteRev(1L);
+            workOrder.setAuditTrailRevision(1L);
             workOrder.setWorkOrderNoteMtsn(stgWorkOrderCopy.getWorkOrderNoteMtsn());
         }
         
@@ -2870,15 +2871,15 @@ public class InterfaceToTipQaDataService {
             workOrder.setOrderQty(stgWorkOrder.getOrderQty());
         }
 
-        if (workOrder.getRouteRev() == null) {
-            workOrder.setRouteRev(1L);
+        if (workOrder.getAuditTrailRevision() == null) {
+            workOrder.setAuditTrailRevision(1L);
         }
 
         String[] propertiesToSkip = {"orderQty"}; 
         applyOverwriteSettings(logId, agentInfo, stgWorkOrderCopy, workOrder, newRecord, new HashMap<>(), propertiesToSkip);
         workOrder.setJobdate(dateUtils.convertToUTCTimezone(stgWorkOrder.getJobDate(), interfaceTimeZoneId));
         workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
-        workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
+        workOrder.setRoutingRevision(stgWorkOrder.getRoutingRevision());  // TFS-2506375
         workOrder.setAlternate(stgWorkOrder.getAlternate());
     }
 
@@ -3010,10 +3011,10 @@ public class InterfaceToTipQaDataService {
 
                         if (!newRecord && shouldRunWoRoutingForMfg(workOrder, gItemMaster, routeHeader, false, agentInfo, logId)) {
                             agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, uniqueIdentifier + " Updating Route Rev", logs);
-                            workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+                            workOrder.setAuditTrailRevision(workOrder.getAuditTrailRevision() + 1);
                             //Setting the work order's route revision
                             gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(),
-                                    workOrder.getBusinessUnit(), workOrder.getRouteRev());
+                                    workOrder.getBusinessUnit(), workOrder.getAuditTrailRevision());
                         }
                         workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1L);
                         if(!routingExists && newRecord) {
@@ -3125,8 +3126,8 @@ public class InterfaceToTipQaDataService {
         gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentUTCDate());
         gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
-        Long routeRev = gWorkOrder.getRouteRev();
-        gWorkOrder.setRouteRev(routeRev == null ? 1L : routeRev + 1L);
+        Long auditTrailRevision = gWorkOrder.getAuditTrailRevision();
+        gWorkOrder.setAuditTrailRevision(auditTrailRevision == null ? 1L : auditTrailRevision + 1L);
     }
 
     private Boolean processSubAgentWoOrderRouting(InterfaceAgentLogDTO interfaceAgentLogDTO, List<String> workOrderUpdateList) throws Exception {
@@ -3216,13 +3217,13 @@ public class InterfaceToTipQaDataService {
                     populateWorkOrderRoutingInfoFromStage(gWorkOrder, stgWorkOrderRouteHeader);
                     //String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder
                     // .getBusinessUnit());
-                    //gWorkOrder.setMrpRouteRev(mrpRouteRev);
+                    //gWorkOrder.setRoutingRevision(mrpRouteRev);
 
                     try {
                         gWorkOrder.setWorkOrderRevision(gWorkOrder.getWorkOrderRevision() + 1L);
                         workOrderDAO.saveGWorkOrders(gWorkOrder);
                         gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(gWorkOrder.getWorkOrder(),
-                                gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
+                                gWorkOrder.getBusinessUnit(), gWorkOrder.getAuditTrailRevision());
                         saveResult = true;
                     } catch (Exception e) {
                         saveResult = false;
@@ -3231,7 +3232,7 @@ public class InterfaceToTipQaDataService {
                         agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "Saved Work order: " + gWorkOrder.getWorkOrder() +
                                 "; Business Unit: " + gWorkOrder.getBusinessUnit() +
-                                "; Route Rev: " + gWorkOrder.getRouteRev() +
+                                "; Audit Trail Revision: " + gWorkOrder.getAuditTrailRevision() +
                                 "; Exception: " + e.getMessage(),
                                 logs);
                     }
@@ -3316,7 +3317,7 @@ public class InterfaceToTipQaDataService {
     public void createWORoutingAndOperationSteps(GWorkOrders gWorkOrder,  RoutingListDTO routeCode) throws Exception {
         gWorkOrder.setTemplateRouteCodeUsed(routeCode.getRouteCode());
         gWorkOrder.setTemplateRoutingSeqIdUsed(routeCode.getRoutingSequenceId());
-        gWorkOrder.setTemplateRouteRevUsed(routeCode.getRouteRev());
+        gWorkOrder.setTemplateRouteRevUsed(routeCode.getAuditTrailRevision());
         gWorkOrder.setTemplateRouteNumberUsed(routeCode.getRouteNumber());
         workOrderService.AddWoOpStepRelation(gWorkOrder, false, EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
     }
@@ -3375,7 +3376,7 @@ public class InterfaceToTipQaDataService {
                     stgWorkOrderRouteHeader.getWorkOrder(),
                     stgWoOpStep.getStepOrder(),
                     ((stgWoOpStep.getStepOrderSub() == null) ? 1L : stgWoOpStep.getStepOrderSub()),
-                    gWorkOrder.getRouteRev(),
+                    gWorkOrder.getAuditTrailRevision(),
                     stgWorkOrderRouteHeader.getHostOrganization(),
                     0L,
                     businessUnit);
@@ -3394,7 +3395,7 @@ public class InterfaceToTipQaDataService {
                 populateGWorkOrderOperationStepsDefaultValues(gWoOpSteps);
                 gWoOpSteps.setWorkOrder(gWorkOrder.getWorkOrder());
                 gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
-                gWoOpSteps.setRouteRev((gWorkOrder.getRouteRev() != null) ? gWorkOrder.getRouteRev() : 1L);
+                gWoOpSteps.setAuditTrailRevision((gWorkOrder.getAuditTrailRevision() != null) ? gWorkOrder.getAuditTrailRevision() : 1L);
                 gWoOpSteps.setStepQty(gWorkOrder.getOrderQty());
                 String[] ignoreProperties = {"RStatus"};
                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
@@ -3438,7 +3439,7 @@ public class InterfaceToTipQaDataService {
                     gWoOpSteps.setStepQty(gWorkOrder.getOrderQty());
                 }
                 if ("D".equals(stgWoOpStep.getTransType())) {
-                    gWoOpSteps.setRouteRev(gWoOpSteps.getRouteRev() - 1);
+                    gWoOpSteps.setAuditTrailRevision(gWoOpSteps.getAuditTrailRevision() - 1);
                 }
             }
             if (null != gWoOpSteps.getAltOperation()) {
@@ -3494,7 +3495,7 @@ public class InterfaceToTipQaDataService {
             gWoOpSteps.setPlanApprovalStatus(EnumTypes.PLAN_APPROVAL_STATUS.NEW.getValue());
             // Change Event updates the following field values in Work Order but not in Operation Step
             gWoOpSteps.setChangeEventNum(gWorkOrder.getChangeEventNum() + 1L);
-            gWoOpSteps.setRouteRev(gWorkOrder.getRouteRev() + 1L);
+            gWoOpSteps.setAuditTrailRevision(gWorkOrder.getAuditTrailRevision() + 1L);
         } else {
             // Planning Approval Status WAITING: Cancel Approval function updates operation steps based on Status WAITING
             // Planning Approval Status NEW: Syncing Operation Step with Work Order Change Event fields is sufficient
@@ -3741,7 +3742,7 @@ public class InterfaceToTipQaDataService {
                 "T")) {
             List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
                     gWorkOrders.getPartNumber(), gWorkOrders.getPartRevision(), gWorkOrders.getAlternate(),
-                    gWorkOrders.getMrpRouteRev(), gWorkOrders.getRouteNumber(), businessUnitList);
+                    gWorkOrders.getRoutingRevision(), gWorkOrders.getRouteNumber(), businessUnitList);  // TFS-2506375
             logger.debug("MFGDEBUG =>WorkOrderManufacturingDTO records are " + woManufacturingList);
             if (!woManufacturingList.isEmpty()) {
                 logger.debug("MFGDEBUG =>PLAN LIST FOR THE WO IS NOT EMPTY ");
@@ -3751,7 +3752,7 @@ public class InterfaceToTipQaDataService {
                     gWorkOrders.setPlanNumber(planWithMaxRevision.getPlanNumber());
                     gWorkOrders.setPlanRevision(planWithMaxRevision.getPlanRevision());
                     gWorkOrders.setAlternate(planWithMaxRevision.getAlternate());
-                    gWorkOrders.setMrpRouteRev(planWithMaxRevision.getMrpRouteRev());
+                    gWorkOrders.setRoutingRevision(planWithMaxRevision.getRoutingRevision());  // TFS-2506375
                     integrateRoutingWithWo(gWorkOrders, businessUnitList);
                 } else {
                     logger.debug("MFGDEBUG =>BUT THE PLANWithMaxRevision is NOT APPROVED");
@@ -3765,7 +3766,7 @@ public class InterfaceToTipQaDataService {
                                 gWorkOrders.setPlanNumber(record.getPlanNumber());
                                 gWorkOrders.setPlanRevision(record.getPlanRevision());
                                 gWorkOrders.setAlternate(record.getAlternate());
-                                gWorkOrders.setMrpRouteRev(record.getMrpRouteRev());
+                                gWorkOrders.setRoutingRevision(record.getRoutingRevision());  // TFS-2506375
                                 logger.debug("MFGDEBUG =>ASSOCIATING A PRIOR PLAN WITH WO " + record);
                                 integrateRoutingWithWo(gWorkOrders, businessUnitList);
                                 break;
@@ -3818,7 +3819,7 @@ public class InterfaceToTipQaDataService {
         List<AgentLogDTO> logs = new ArrayList<>();
         List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
                 gWorkOrders.getPartNumber(), gWorkOrders.getPartRevision(), gWorkOrders.getAlternate(),
-                gWorkOrders.getMrpRouteRev(), getRouteNumberOrDefault(routeHeader), businessUnitList);
+                gWorkOrders.getRoutingRevision(), getRouteNumberOrDefault(routeHeader), businessUnitList);  // TFS-2506375
 
         //send email if no plan or max rev plan is not approved
         if (woManufacturingList.isEmpty() || !"APPROVED".equals(woManufacturingList.get(0).getPlanApprovalStatus())) {
@@ -3877,9 +3878,9 @@ public class InterfaceToTipQaDataService {
             workOrderNew.setRouteReleased("T");
             workOrderNew.setTemplateRouteCodeUsed(routeListResponse.getRouteCode());
             workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponse.getRoutingSequenceId());
-            workOrderNew.setTemplateRouteRevUsed(routeListResponse.getRouteRev());
+            workOrderNew.setTemplateRouteRevUsed(routeListResponse.getAuditTrailRevision());
             workOrderNew.setTemplateRouteNumberUsed(routeListResponse.getRouteNumber());
-            workOrderNew.setMrpRouteRev(routeListResponse.getMrpRouteRev());
+            workOrderNew.setRoutingRevision(routeListResponse.getRoutingRevision());  // TFS-2506375
             workOrderNew.setWhoModifiedRouting(routeListResponse.getWhoModified());
             workOrderNew.setDateModifiedRouting(routeListResponse.getDateModified());
             addWoOpStepRelation(workOrderNew, businessUnitList);
@@ -3894,7 +3895,7 @@ public class InterfaceToTipQaDataService {
         if (!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
                     workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),
-                    workOrder.getPlanNumber(), workOrder.getPlanRevision(), workOrder.getMrpRouteRev(),
+                    workOrder.getPlanNumber(), workOrder.getPlanRevision(), workOrder.getRoutingRevision(),  // TFS-2506375
                     workOrder.getAlternate());
             logger.debug(
                     "MFGDEBUG =>The Route Code retrieved since Template Route Code is available in WO is " + routeCode);
@@ -3902,14 +3903,25 @@ public class InterfaceToTipQaDataService {
             if (routeCode != null) {
                 logger.debug("MFGDEBUG =>About to associate WO Operation Steps ");
                 gOperationSteps.addAll(gRouteCodeDAO.getRouteOperationDetail(workOrder.getTemplateRouteCodeUsed(),
-                        routeCode.getRouteRev(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits,
+                        routeCode.getAuditTrailRevision(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits,
                         routeCode.getRouteNumber(), routeCode.getPlanNumber(), routeCode.getPlanRevision(),
-                        routeCode.getMrpRouteRev(), routeCode.getAlternate()));
+                        routeCode.getRoutingRevision(), routeCode.getAlternate()));
                 logger.debug("MFGDEBUG =>Done associating WO Operation Steps " + gOperationSteps);
             }
+            int totalSteps = gOperationSteps.size();
+            int includedSteps = 0;
+
             for (GRouteOperationSteps opSp : gOperationSteps) {
+                // TFS-2093935-JMW-0017: Skip future-dated or expired routing steps
+                if(opSp.getStartDate() != null && opSp.getStartDate().after(now)) {
+                    continue;
+                }
+                if(opSp.getEndDate() != null && opSp.getEndDate().before(now)) {
+                    continue;
+                }
+                includedSteps++;
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
-                String[] skipProperties = {"routeRev"};
+                String[] skipProperties = {"auditTrailRevision"};
                 copyProperties(workOrder, gWorkOrderOperationSteps, skipProperties);
                 copyProperties(opSp, gWorkOrderOperationSteps);
                 if ("N".equals(opSp.getAltOperation())) {
@@ -3936,17 +3948,21 @@ public class InterfaceToTipQaDataService {
                 // GRouteOperationSteps does not have MfgPercentageCmplt field
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
 
-                gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                gWorkOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
                 shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
             }
-        } else if (!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
+            if(includedSteps < totalSteps) {
+                logger.debug("TFS-2093935: WO {} date filtering: included {}/{} routing steps",
+                        workOrder.getWorkOrder(), includedSteps, totalSteps);
+            }
+        } else if (!isNullorEmpty(workOrder.getWorkOrderTemplateUsed())) {
             logger.debug("MFGDEBUG =>The WO did not have Template Route Code SET ");
             List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(
-                    workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits,
+                    workOrder.getWorkOrderTemplateUsed(), workOrder.getBusinessUnit(), businessUnits,
                     workOrder.getWoRoutingTemplateRev());
             logger.debug("MFGDEBUG =>Associating these WO Operation Steps to the WO " + woOpStepRelList);
             for (WoOpStepResultDTO opSp : woOpStepRelList) {
@@ -3972,7 +3988,7 @@ public class InterfaceToTipQaDataService {
                 }
                 gWorkOrderOperationSteps.setMfgPercentageCmplt(0L);
                 
-                gWorkOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                gWorkOrderOperationSteps.setAuditTrailRevision(workOrder.getAuditTrailRevision());
                 gWorkOrderOperationSteps.setDateModifiedStep(now);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
@@ -4734,7 +4750,7 @@ public class InterfaceToTipQaDataService {
                         mrbUploadReq.setBusinessUnit(businessUnit);
                         mrbUploadReq.setWorkOrder(stgWorkOrder.getWorkOrder());
                         mrbUploadReq.setBusinessUnit(businessUnit);
-                        mrbUploadReq.setRouteRev(woOpStep.getRouteRev());
+                        mrbUploadReq.setAuditTrailRevision(woOpStep.getAuditTrailRevision());
                         mrbUploadReq.setOperationCode(woOpStep.getOperationCode());
                         mrbUploadReq.setStepOrder(woOpStep.getStepOrder());
                         mrbUploadReq.setStepOrderSub(woOpStep.getStepOrderSub());
@@ -5925,7 +5941,7 @@ public class InterfaceToTipQaDataService {
         if (!Objects.equals(stgRouting.getRouteDesc(), gRouting.getRouteDesc())) {
             return true;
         }
-        //if (!Objects.equals(stgRouting.getMrpRouteRev(), gRouting.getMrpRouteRev())) {
+        //if (!Objects.equals(stgRouting.getRoutingRevision(), gRouting.getRoutingRevision())) {
         //    return true;
         //}
         // commenting out as it is a separate Route now
@@ -6019,7 +6035,7 @@ public class InterfaceToTipQaDataService {
                 long routeNumber = getRouteNumberOrDefault(stgRouting);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(),
                         routeNumber,
-                        businessUnit, stgRouting.getMrpRouteRev(),
+                        businessUnit, stgRouting.getRoutingRevision(),
                         stgRouting.getAlternate(), childParentbuList);
                  boolean shouldSkipRoute = (!(businessUnit.equals(gRouting.getBusinessUnit())) && "A".equals(gRouting.getRStatus()))
                          || (businessUnit.equals(gRouting.getBusinessUnit()) && "I".equals(gRouting.getRStatus()));
@@ -6038,8 +6054,8 @@ public class InterfaceToTipQaDataService {
                         stgRouting.getRouteCode(),
                         routeNumber,
                         stgRouting.getStepOrder(), stgRouting.getStepOrderSub(), 0L,
-                        stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getMrpRouteRev(),
-                        stgRouting.getAlternate(), gRouting.getRouteRev());
+                        stgRouting.getRoutingSequenceId(), businessUnit, stgRouting.getRoutingRevision(),
+                        stgRouting.getAlternate(), gRouting.getAuditTrailRevision());
 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
 
@@ -6086,18 +6102,18 @@ public class InterfaceToTipQaDataService {
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
                                 gRouting.setPlanApprovalStatus("APPROVED");
-                                gRouting.setRouteRev(1L);
+                                gRouting.setAuditTrailRevision(1L);
                                 gRouting.setWorkOrder(snSetup.getSubstWorkOrder());
                             } else if (currentRouteCodePk != gRouting.getGRouteCodePk()) {
 
-                                prevRouteRevision = gRouting.getRouteRev();
-                                gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
-                                newRouteRevision = gRouting.getRouteRev();
+                                prevRouteRevision = gRouting.getAuditTrailRevision();
+                                gRouting.setAuditTrailRevision(gRouting.getAuditTrailRevision() + 1L);
+                                newRouteRevision = gRouting.getAuditTrailRevision();
                                 isRouteRevisionChanged = true;
 
                             }
 
-                            String[] defaultProperties = {"routeRev", "workOrder"};
+                            String[] defaultProperties = {"auditTrailRevision", "workOrder"};
                             propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip),
                                     Arrays.stream(defaultProperties)).toArray(String[]::new);
                             applyOverwriteSettings(logId, agentInfo, stgRouting, gRouting, newRecord, new HashMap<>(),
@@ -6109,6 +6125,8 @@ public class InterfaceToTipQaDataService {
                                 // will only come here if route code is new, since we are searching route code by routeNumber 1
                                 gRouting.setRouteNumber(1);
                             }
+                            // TFS-2093935-JMW-0016.01: Mark routing as Host Managed for all interface imports (agnostic)
+                            gRouting.setHostManaged("T");
                             gRouting.setDateModified(currentDate);
                             gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             Boolean saveResult = true;
@@ -6157,7 +6175,7 @@ public class InterfaceToTipQaDataService {
 
                             if (op.getGRouteOperationStepsPk() < 1L) {
                                 op.setOperationCode(stgRouting.getOperationCode());
-                                op.setRouteRev(gRouting.getRouteRev());
+                                op.setAuditTrailRevision(gRouting.getAuditTrailRevision());
                                 if (!isNullorEmpty(stgRouting.getAltOperation())) {
                                     op.setAltOperation(stgRouting.getAltOperation());
                                 } else {
@@ -6166,7 +6184,7 @@ public class InterfaceToTipQaDataService {
                                 op.setFromHost("T");
 
                             } else {
-                                op.setRouteRev(gRouting.getRouteRev());
+                                op.setAuditTrailRevision(gRouting.getAuditTrailRevision());
                                 if (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())) {
                                     op.setOperationCode(stgRouting.getOperationCode());
                                     op.setFromHost("T");
@@ -6178,11 +6196,15 @@ public class InterfaceToTipQaDataService {
                             op.setHostMrpType(stgRouting.getHostMrpType());
                             op.setHostLastImportDate(stgRouting.getHostLastImportDate());
                             op.setHostOrganization(stgRouting.getHostOrganization());
-                            op.setMrpRouteRev(stgRouting.getMrpRouteRev());
+                            op.setRoutingRevision(stgRouting.getRoutingRevision());
                             op.setAlternate(stgRouting.getAlternate());
                             op.setWorkCenter(stgRouting.getWorkCenter());
                             op.setOperationHours(stgRouting.getOperationHours());
-
+                            // TFS-2093935-JMW-0015.01: Transfer date effectiveness fields (agnostic for all interfaces
+                            if(stgRouting.getStartDate() != null) op.setStartDate(stgRouting.getStartDate());
+                            else {
+                                logger.warn("START_DATE is NULL in staging for route: {}", stgRouting.getRouteCode());
+                            }op.setEndDate(stgRouting.getEndDate()); // NULL is valid for END_DATE
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
                             } catch (Exception ex) {
@@ -6201,11 +6223,11 @@ public class InterfaceToTipQaDataService {
                             gRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, false);
 
-                            prevRouteRevision = gRouting.getRouteRev();
+                            prevRouteRevision = gRouting.getAuditTrailRevision();
 
                             // insert new RC record with max rev + 1
-                            gRouting.setRouteRev(gRouting.getRouteRev() + 1);
-                            newRouteRevision = gRouting.getRouteRev();
+                            gRouting.setAuditTrailRevision(gRouting.getAuditTrailRevision() + 1);
+                            newRouteRevision = gRouting.getAuditTrailRevision();
                             isRouteRevisionChanged = true;
                             gRouting.setRStatus("A");
                             gRouting.setDateModified(currentDate);
@@ -6239,12 +6261,12 @@ public class InterfaceToTipQaDataService {
                         List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(
                                 gRouting.getRouteCode(), prevRouteRevision, gRouting.getRoutingSequenceId(),
                                 businessUnitList, gRouting.getRouteNumber(), gRouting.getPlanNumber(),
-                                gRouting.getPlanRevision(), gRouting.getMrpRouteRev(), gRouting.getAlternate());
+                                gRouting.getPlanRevision(), gRouting.getRoutingRevision(), gRouting.getAlternate());
 
                         for (GRouteOperationSteps op : gRouteOperationStepsList) {
                             for (GRouteOperationSteps opstep : operationSteps) {
                                 if (opstep.getGRouteOperationStepsPk() != op.getGRouteOperationStepsPk()) {
-                                    opstep.setRouteRev(newRouteRevision);
+                                    opstep.setAuditTrailRevision(newRouteRevision);
                                     stgRoutingDAO.saveOrUpdateObject(opstep);
                                 }
                             }

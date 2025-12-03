@@ -84,8 +84,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     ngDoCheck(): void {
-        if (!lodash.isEqual(this.watchValue, this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom)) {
-            this.watchValue = this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+        // Watch both codes AND descriptions to ensure footer updates when dropdown changes
+        const currentValue = this.userData.gtData.gtype + '#' +
+                            this.userData.gtData.stockRoom + '#' +
+                            (this.userData.gtData.gtTypeDesc || '') + '#' +
+                            (this.userData.gtData.stockRoomDesc || '');
+
+        if (!lodash.isEqual(this.watchValue, currentValue)) {
+            this.watchValue = currentValue;
             this.domain.initialize();
             if (this.domain.addCol && this.domain.addCol.gtTypeStockroom) {
                 this.domain.addCol.gtTypeStockroom.gtType = this.userData.gtData.gtype;

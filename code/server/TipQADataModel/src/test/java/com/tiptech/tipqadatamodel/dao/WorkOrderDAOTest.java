@@ -86,7 +86,7 @@ class WorkOrderDAOTest extends BaseDAOTest {
             assertThat(result).isEqualTo(5L);
             verify(session).createNativeQuery(argThat(sql -> {
                 String sqlStr = sql.toString();
-                return sqlStr.contains("select max(ROUTE_REV) from G_WORK_ORDER_OPERATION_STEPS") &&
+                return sqlStr.contains("select max(AUDIT_TRAIL_REVISION) from G_WORK_ORDER_OPERATION_STEPS") &&
                        sqlStr.contains("WORK_ORDER = :WORK_ORDER") &&
                        sqlStr.contains("BUSINESS_UNIT = :BUSINESS_UNIT");
             }));

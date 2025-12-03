@@ -303,6 +303,8 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GRiskAssessmentLevel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GRouteCode.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GRouteOperationSteps.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GHostRouteCode.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GHostRouteOperationSteps.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSampleLetters.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSampleLettersExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSampleLevels.hbm.xml"/>

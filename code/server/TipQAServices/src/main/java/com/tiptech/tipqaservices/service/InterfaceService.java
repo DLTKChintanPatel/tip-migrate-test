@@ -3040,7 +3040,8 @@ public class InterfaceService {
                         "ROUTE_RELEASED", "ROUTE_TYPE", "STEP_ORDER_SUB"};
                 break;
             case SAP:
-                missingColumns = new String[]{"ROUTE_DESC", "ROUTE_REV", "LINE_NUMBER", "MRP_ROUTE_REV", "SUPERSEDE_PREV", "ROUTE_TYPE",
+                // TFS-2434522 / TFS-2506384: Changed MRP_ROUTE_REV to ROUTING_REVISION to match G_ROUTE_CODE column name
+                missingColumns = new String[]{"ROUTE_DESC", "AUDIT_TRAIL_REVISION", "LINE_NUMBER", "ROUTING_REVISION", "SUPERSEDE_PREV", "ROUTE_TYPE",
                         "ROUTE_RELEASED", "ROUTE_NUMBER", "ALTERNATE", "PLAN_NUMBER", "PLAN_REVISION"};
                 break;
             default:
@@ -3071,9 +3072,10 @@ public class InterfaceService {
         String[] missingColumns = {};
         switch (EnumTypes.MRP_TYPE.getType(mrpType)) {
             case DELTEK:
+                // TFS-2434522 / TFS-2506384: Changed MRP_ROUTE_REV to ROUTING_REVISION to match G_WORK_ORDERS column name
                 missingColumns = new String[]{"PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER", "ACTUAL_COST",
                         "ACCT_CLASS_CODE", "REPAIR_NUMBER", "TOTAL_INCURRED_COST", "CONTRACT", "COMPLETION_SUBINVENTORY",
-                        "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "MRP_ROUTE_REV", "ALTERNATE", "HOST_WORK_ORDER_PRIORITY",
+                        "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "ROUTING_REVISION", "ALTERNATE", "HOST_WORK_ORDER_PRIORITY",
                         "LOT_CODE" };
                 break;
             case ORACLE:
@@ -3081,8 +3083,9 @@ public class InterfaceService {
                         "PRODUCT_GROUP", "PRODUCT_SUBGROUP", "FRACAS_IDENTIFIER", "ACTUAL_COST", "REPAIR_NUMBER", "TOTAL_INCURRED_COST" };
                 break;
             case SAP:
+                // TFS-2434522 / TFS-2506384: Changed MRP_ROUTE_REV to ROUTING_REVISION to match G_WORK_ORDERS column name
                 missingColumns = new String[]{"PROJECT", "SCH_COMPLETE_DATE", "PART_STD_COST", "CONFIG_EFF_DATE", "BOM_CONFIG_ID", "PRODUCT_SUBGROUP", "PRODUCT_GROUP",
-                        "FRACAS_IDENTIFIER", "ACTUAL_COST", "WORK_SUPERVISOR", "MRP_ROUTE_REV", "ACCT_CLASS_CODE", "TOTAL_INCURRED_COST","REPAIR_NUMBER", "WORK_ORDER_STATUS",
+                        "FRACAS_IDENTIFIER", "ACTUAL_COST", "WORK_SUPERVISOR", "ROUTING_REVISION", "ACCT_CLASS_CODE", "TOTAL_INCURRED_COST","REPAIR_NUMBER", "WORK_ORDER_STATUS",
                         "CONTRACT", "WAREHOUSE", "ALTERNATE", "PROJECT_ID", "TASK_ID", "PLANNING_GROUP", "COMPLETION_SUBINVENTORY", "LOT_CODE", "HOST_WORK_ORDER_PRIORITY"};
                 break;
             default:

@@ -2745,7 +2745,7 @@ public class TraceableConfigurationListService {
             }
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit());
             if(workOrder != null) {
-                response.setRouterList(workOrderDAO.getWorkOrderOperationsList(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit(), businessUnits, ((workOrder.getRouteRev() != null) ? workOrder.getRouteRev() : 0L), true));
+                response.setRouterList(workOrderDAO.getWorkOrderOperationsList(upperLevel.getWorkOrder(), upperLevel.getBusinessUnit(), businessUnits, ((workOrder.getAuditTrailRevision() != null) ? workOrder.getAuditTrailRevision() : 0L), true));
             }
             response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecord(upperLevel.getUlSerialNumber(), upperLevel.getUlPartNumber(), upperLevel.getBusinessUnit()));
         }

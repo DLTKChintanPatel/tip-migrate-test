@@ -3,7 +3,7 @@ export interface GRouteCode extends DomainBase {
     grouteCodePk?: number;
     routeCode?: string;
     routeDesc?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;  // TFS-2506384: Changed from routeRev
     rstatus?: string;
     whoModified?: string;
     dateModified?: string;
@@ -14,11 +14,12 @@ export interface GRouteCode extends DomainBase {
     lineNumber?: number;
     origRouteCode?: string;
     workOrder?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506384: Added for Manufacturing Plan module
     supersedePrev?: string;
     hostMrpType?: string;
     hostOrganization?: string;
     hostLastImportDate?: string;
+    hostManaged?: string;
     routeType?: string;
     routeReleased?: string;
     routeNumber?: number;

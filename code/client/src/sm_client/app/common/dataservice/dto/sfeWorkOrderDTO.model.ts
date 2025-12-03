@@ -28,16 +28,16 @@ export interface SfeWorkOrderDTO extends BaseInterface {
     productSubgroup?: string;
     fracasIdentifier?: string;
     workSupervisor?: string;
-    templateRouterCodeUsed?: string;
+    templateRouteCodeUsed?: string;
     templateRouteRevUsed?: number;
     templateRouteNumberUsed?: number;
-    woRoutingTemplate?: string;
+    workOrderTemplateUsed?: string;  // TFS-2506375: Renamed from woRoutingTemplate
     woRoutingTemplateRev?: number;
-    routeRev?: number;
+    auditTrailRevision?: number;
     whoModifiedRouting?: string;
     dateModifiedRouting?: string;
     routingFromHost?: string;
-    mrpRouteRev?: string;
+    routingRevision?: string;  // TFS-2506375: Renamed from mrpRouteRev
     repairNumber?: string;
     hostOrganization?: string;
     businessUnit?: string;

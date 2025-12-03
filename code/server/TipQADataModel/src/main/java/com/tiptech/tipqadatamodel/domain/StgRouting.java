@@ -26,7 +26,7 @@ public class StgRouting extends StgMasterBase {
     private String routeCode;
     private String operationCode;
     private String workOrder;
-    private String mrpRouteRev;
+    private String routingRevision;
     private String routeDesc;
     private String supersedePrev;
     private long stepOrder;
@@ -63,6 +63,8 @@ public class StgRouting extends StgMasterBase {
     private Long stepOrderSub;
     private long routeNumber;
     private BigDecimal operationHours;
+    private Date startDate;
+    private Date endDate;
 
     public StgRouting() {
         this.routeNumber = 1L;
@@ -100,12 +102,12 @@ public class StgRouting extends StgMasterBase {
         this.workOrder = workOrder;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+        public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getRouteDesc() {
@@ -346,6 +348,12 @@ public class StgRouting extends StgMasterBase {
         }
     }
 
+    public Date getStartDate() { return startDate; }
+    public void setStartDate(Date startDate) { this.startDate = startDate; }
+
+    public Date getEndDate() { return endDate; }
+    public void setEndDate(Date endDate) { this.endDate = endDate; }
+
     public long getRouteNumber() {
         return routeNumber;
     }
@@ -361,7 +369,7 @@ public class StgRouting extends StgMasterBase {
                 ", routeCode='" + routeCode + '\'' +
                 ", operationCode='" + operationCode + '\'' +
                 ", workOrder='" + workOrder + '\'' +
-                ", mrpRouteRev='" + mrpRouteRev + '\'' +
+                ", routingRevision='" + routingRevision + '\'' +
                 ", routeDesc='" + routeDesc + '\'' +
                 ", supersedePrev='" + supersedePrev + '\'' +
                 ", stepOrder=" + stepOrder +
@@ -399,7 +407,7 @@ public class StgRouting extends StgMasterBase {
             .thenComparingLong(StgRouting::getRoutingSequenceId)
             .thenComparingLong(StgRouting::getRouteNumber)
             .thenComparing(StgRouting::getBusinessUnit)
-            .thenComparing(StgRouting::getMrpRouteRev, Comparator.nullsFirst(Comparator.naturalOrder()))
+            .thenComparing(StgRouting::getRoutingRevision, Comparator.nullsFirst(Comparator.naturalOrder()))
             .thenComparing(StgRouting::getAlternate, Comparator.nullsFirst(Comparator.naturalOrder()))
             .compare(stgRouting1, stgRouting2);
 
