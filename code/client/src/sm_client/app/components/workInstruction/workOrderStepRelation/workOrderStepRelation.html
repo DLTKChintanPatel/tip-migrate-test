@@ -24,8 +24,8 @@
                 <div class="white-bk" style="margin-bottom: 100px">
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label for="mdRoutingNum">{{vari[0].CURR_ROUTING_HEADER_REV}}</label>
-                            <input id='workOrderStepRelation1' class="form-control   input-sm" [(ngModel)]="domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
+                            <label for="mdRoutingNum">{{vari[0].CURR_AUDIT_TRAIL_REVISION}}</label>  <!-- TFS-2506375: Re-labeled from "Current Routing Header Revision" to "Current Audit Trail Revision" -->
+                            <input id='workOrderStepRelation1' class="form-control   input-sm" [(ngModel)]="domain.workInstructions.selectedWo.auditTrailRevision" readonly capitalize="true"> 
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum">{{vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>

@@ -242,6 +242,42 @@ export class MdManufacturingPlanRoutingOpStepService {
             "allowEditing": false,
             "dataType":     'number'
         },
+        // TFS-2093935-JMW-0014.01, 0014.03: Start Date column with red asterisk
+        {
+            "alignment":    'center',
+            "dataField":    'startDate',
+            "dataType":     'date',
+            "caption":      lang["START_DATE"],
+            "format":       'MM/dd/yyyy',
+            "editorOptions": {
+                "type": 'date',
+                "displayFormat": 'MM/dd/yyyy'
+            },
+            "headerCellTemplate": (columnHeader, headerInfo) => {
+                columnHeader.append(`${lang["START_DATE"]} *`);
+                $(columnHeader).addClass("red-color");
+            }
+        },
+        // TFS-2093935-JMW-0014.02, 0014.09: End Date column
+        {
+            "alignment":    'center',
+            "dataField":    'endDate',
+            "dataType":     'date',
+            "caption":      lang["END_DATE"],
+            "format":       'MM/dd/yyyy',
+            "editorOptions": {
+                "type": 'date',
+                "displayFormat": 'MM/dd/yyyy'
+            }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'auditTrailRevision',
+            "caption":      lang["AUDIT_TRAIL_REVISION"],
+            "allowEditing": false,
+            "cssClass":     'readonly',
+            "dataType":     'number'
+        },
         ];
         return columns;
     }

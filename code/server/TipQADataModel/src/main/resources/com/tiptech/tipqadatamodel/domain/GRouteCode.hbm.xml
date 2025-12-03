@@ -20,9 +20,9 @@
         <comment>Route Code Description : An explanation of the route code.</comment>
       </column>
     </property>
-    <property name="routeRev" type="long">
-      <column name="ROUTE_REV" not-null="true" precision="10" scale="0">
-        <comment>Route Revision: Routing Revision for that part number.</comment>
+    <property name="auditTrailRevision" type="long">
+      <column name="AUDIT_TRAIL_REVISION" not-null="true" precision="10" scale="0">
+        <comment>Audit Trail Revision: Routing Revision for that part number.</comment>
       </column>
     </property>
     <property name="RStatus" type="string">
@@ -73,8 +73,8 @@
         <comment>Work Order: The reference number of the work order.</comment>
       </column>
     </property>
-    <property name="mrpRouteRev" type="string">
-      <column length="20" name="MRP_ROUTE_REV"/>
+    <property name="routingRevision" type="string">
+      <column length="20" name="ROUTING_REVISION"/>
     </property>
     <property name="supersedePrev" type="string">
       <column length="1" name="SUPERSEDE_PREV" not-null="true" default="'F'"/>
@@ -90,6 +90,11 @@
     <property name="hostLastImportDate" type="timestamp">
       <column length="7" name="HOST_LAST_IMPORT_DATE">
         <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
+      </column>
+    </property>
+    <property name="hostManaged" type="string">
+      <column length="1" name="HOST_MANAGED" not-null="true" default="'F'">
+        <comment>Host Managed Flag: Indicates if this routing is managed by the host ERP system (T/F). When T, routing was created/imported from host system and certain fields may be read-only.</comment>
       </column>
     </property>
     <property name="routeType" type="string">
@@ -138,7 +143,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_ROUTE_CODE001" ON "G_ROUTE_CODE" ("ROUTE_CODE", "ROUTING_SEQUENCE_ID", "ROUTE_REV", "ROUTE_NUMBER", "BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION", "MRP_ROUTE_REV", "ALTERNATE")
+      CREATE UNIQUE INDEX "G_ROUTE_CODE001" ON "G_ROUTE_CODE" ("ROUTE_CODE", "ROUTING_SEQUENCE_ID", "AUDIT_TRAIL_REVISION", "ROUTE_NUMBER", "BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION", "ROUTING_REVISION", "ALTERNATE")
     </create>
     <drop></drop>
   </database-object>

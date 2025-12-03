@@ -52,6 +52,7 @@ import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/qu
 import { RiSkipLotRequestDTO } from '../../common/dataservice/dto/riSkipLotRequestDTO.model';
 import { SiCreateResponseDTO } from '../../common/dataservice/dto/siCreateResponseDTO.model';
 import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 
 @Component({
     selector: 'receiving-inspection',
@@ -165,17 +166,22 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild("ClauseNoteEditor") clauseIdNotesHtmlEditorComponent: DxHtmlEditorComponent;   
     @ViewChild("poLineTextEditor")poLineTextHtmlEditorComponent: DxHtmlEditorComponent;  
-    @ViewChild("poLineHeaderTextEditor") poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent; 
+    @ViewChild("poLineHeaderTextEditor") poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ClauseIdNotesAttachmentbar") clauseIdNotesAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("poLineAttachmentbar") poLineAttachmentbarComponent: TipAttachmentBarComponent;
     @ViewChild("poLineHeaderTextAttachmentbar") poLineHeaderTextAttachmentComponent: TipAttachmentBarComponent;
+
+    auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
+    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
+        this.auditTrailComponent.componentSetter(element);
+    }
 
     sourceCreateModal = new LazyLoadedChildHelper<SourceCreateComponent>();
     @ViewChild(SourceCreateComponent) set sourceCreateModalInit(e: SourceCreateComponent) {
         this.sourceCreateModal.componentSetter(e);
     }
 
-    constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain, 
+    constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipShardService: TipSharedService,
         public receivingInspectionListService: ReceivingInspectionListService) {
         super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
@@ -250,6 +256,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         //     this.domain.setCurrentPurchaseDetailsIndex.bind(this.domain)
         // );
 
+        this.auditTrailComponent.loadComponent();
         this.setEditorConfigDocRev();
         this.setEditorConfigDocEdit();
     }
@@ -1666,6 +1673,25 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         };
         this.setPrintOnlyCriteriaState();
         ($(this.riProcessReportModal.nativeElement) as any).modal('show');
+    }
+
+    showRiAuditTrails(): void {
+        if (!this.domain.currentSelectedRI?.risn) {
+            this.tipSharedService.messageDialogBoxService.show('Please select a Receiving Inspection record to view audit trail.', this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
+        let customDataParams: AuditTrailCustomDataParams = {
+            moduleFk: this.domain.modifiedRiIdentRec?.riRecord?.riTypeFk,
+            moduleRev: this.domain.modifiedRiIdentRec?.riRecord?.riTypeRev,
+            moduleSn: this.domain.currentSelectedRI?.risn,
+            filterConditions: (elementData: any, selectedAuditRecord: any) => {
+                return true;
+            }
+        }
+        this.auditTrailComponent.loadComponent().then(element => {
+            element.showAuditTrail("RI", this.domain.currentSelectedRI.risn, this.userData.businessUnit, customDataParams);
+        });
     }
 
     async downloadReport() {

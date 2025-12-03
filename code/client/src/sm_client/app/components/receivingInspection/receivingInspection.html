@@ -59,6 +59,12 @@
         <button id='receivingInspectionButton14' class="btn" title="Cancel" [disabled]="!canCancel()" (mousedown)="cancelChanges()">
             <i class="glyphicon glyphicon-remove noMargin"></i>
         </button>
+        <button id='auditTrailBtn'
+            class="btn" title="{{vari[0].AUDIT_TRAIL}}"
+            (click)="showRiAuditTrails()"
+            [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+            <i class="fa fa-history"></i>
+        </button>
         <button id='receivingInspectionButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" *ngIf="canClickDone()">
             {{vari[0].DONE}}
@@ -1062,4 +1068,5 @@
     </div>
 </div>
 
+<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 <tip-download-file [vari]="vari"></tip-download-file>

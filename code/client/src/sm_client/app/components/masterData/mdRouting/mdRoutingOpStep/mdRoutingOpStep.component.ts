@@ -8,6 +8,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
+import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -67,6 +68,12 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     gridListConfig: TipGridConfig<any>;
     gridKey: any;
     opFindFormParams: any;
+    // TFS-2093935-JMW-0005.22: Feature flag for transtat tracking
+    transtatEnabled: boolean = true;
+    // TFS-2093935-JMW-0005.24: Track what was modified for correct save behavior
+    // This ensures only changed data is saved, resulting in correct audit trail increments
+    headerModified: boolean = false;
+    opStepsModified: boolean = false;
 
     constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, public notificationService: NotificationService){
         super("mdRoutingOpStep", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
@@ -88,10 +95,12 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.opStepListGenericName = "routingOpStepListGenericName";
 
         if (this.domain.routingData && this.domain.routingData.operationSteps) {
-            this.opStepListGridData = this.domain.routingData.operationSteps;
+            // Clone to prevent modifying domain.routingData.operationSteps directly
+            this.opStepListGridData = lodash.cloneDeep(this.domain.routingData.operationSteps);
             this.fillOpCodeDesc();
         }
-        this.domain.applyOrCancelShow = false;
+        // TFS-2093935-JMW-0012.05: Preserve applyOrCancelShow if set by Copy Routing, otherwise set to false
+        this.domain.applyOrCancelShow = this.domain.applyOrCancelShow === true;
 
         this.opRecordedEdited = false;
         this.opNewRecord = false;
@@ -120,6 +129,12 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
         self.forceNavigateToRouteTab = false;
 
+        // TFS-2093935-JMW-0005.24: Read headerModified flag from domain if set by Routing Tab
+        if (this.domain['headerModified']) {
+            this.headerModified = this.domain['headerModified'];
+            $log.info('TFS-2093935-JMW-0005.24: Header was modified in Routing Tab, headerModified=true');
+        }
+
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
             this.forceNavigateToRouteTab = true;
             this.mdRoutingComponent.navigateToRouteTab();
@@ -134,8 +149,18 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             } else {
                 self.domain.screenIsViewOnly = false;
             }
-            self.opStepListGridData = self.domain.routingData.operationSteps;
+            // Clone to prevent modifying domain.routingData.operationSteps directly
+            self.opStepListGridData = lodash.cloneDeep(self.domain.routingData.operationSteps);
+
+            // TFS-2093935-JMW-0007.01 & JMW-0007.02: Sync fromHost with hostManaged when routing loads
+            self.syncFromHostWithHostManaged(self.opStepListGridData);
+
             self.fillOpCodeDesc();
+
+            // TFS-2093935-JMW-0005.24: Reset modification flags when routing changes (new record loaded)
+            self.headerModified = false;
+            self.opStepsModified = false;
+            self.domain['headerModified'] = false;
             let dataGrid = this.opStepGridListComponent.getGridInstance();
             self.updateColumnEditOption(self, dataGrid);
             if (self.opStepListGridData.length > 0) {
@@ -157,10 +182,33 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            self.opStepListGridData = self.domain.routingData.operationSteps;
+            // Clone to prevent modifying domain.routingData.operationSteps directly
+            self.opStepListGridData = lodash.cloneDeep(self.domain.routingData.operationSteps);
             self.fillOpCodeDesc();
             //this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
+
+        // TFS-2093935-JMW-0005.19 & JMW-0007.07: Handle Save button click when on Operation Step Relation tab
+        // Check if non-deleted operation steps exist and show PREVENT-UM-0001 warning if none
+        // EXCEPTION: For Host Managed routings, allow saving even if all steps are deleted
+        this.subscribeToEventQueueService(this.domain, 'ROUTING_SAVE', () => {
+            
+
+            // Check if non-deleted operation steps exist
+            let nonDeletedSteps = self.opStepListGridData ? self.opStepListGridData.filter(step => step.transtat !== 'D') : [];
+
+            if ((!nonDeletedSteps || nonDeletedSteps.length === 0)) {
+                // TFS-2093935-JMW-0005.19: Show PREVENT-UM-0001 warning
+                self.warningMessage = self.vari[0].ROUTING_OPERATION_STEP_REQUIRED;
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                $log.info('TFS-2093935-JMW-0005.19: PREVENT-UM-0001 warning shown - no non-deleted operation steps exist (non-Host-Managed routing)');
+                // TFS-2093935-JMW-0005.20: Cancel save attempt, stay on OpStep tab (implicit by returning)
+            } else {
+                // Operation steps exist OR it's a Host Managed routing, trigger apply
+                $log.info('Triggering apply - either operation steps exist or Host Managed routing with deletions');
+                self.applyStepRelation();
+            }
+        }); 
 
     }
 
@@ -176,6 +224,68 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.opStepGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepGridListComponent.getGridInstance());
         if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
             this.lockStatusCheck(this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+        }
+    }
+
+    /**
+     * TFS-2093935-JMW-0005.22, JMW-0005.23 & JMW-0007.03: Initialize transtat property for operation steps
+     * Sets transtat to null for existing rows, or 'A' for rows with fromHost='T' AND hostManaged='T'
+     * JMW-0007.03: Ensures inserted rows with fromHost='T' and transtat=NULL have transtat='A'
+     * @param rows - Array of operation step objects
+     */
+    initializeTranstat(rows: any[]) {
+        if (!rows || !Array.isArray(rows)) {
+            return;
+        }
+
+        // Check if routing is Host Managed
+        const isHostManaged = this.domain?.routingData?.routeCode?.hostManaged === 'T';
+
+        rows.forEach(row => {
+            // Initialize transtat if not already set
+            if (row.transtat === undefined) {
+                row.transtat = null;
+            }
+
+            // TFS-2093935-JMW-0005.23 & JMW-0007.03: Set transtat='A' when From Host is 'T' and transtat is NULL
+            // JMW-0007.03: Ensures inserted rows with fromHost='T' always have transtat='A'
+            // Only set if routing is Host Managed
+            if (isHostManaged &&
+                (row.fromHost === 'T' || row.fromHost === true) &&
+                (row.transtat === null || row.transtat === undefined)) {
+                row.transtat = 'A';
+                $log.info('Set transtat=A for From Host row (Host Managed routing)', row);
+            }
+        });
+    }
+
+    /**
+     * TFS-2093935-JMW-0007.01 & JMW-0007.02: Sync all fromHost values with hostManaged
+     * - JMW-0007.02: If hostManaged='T' → set all fromHost='T' (checked, read-only)
+     * - JMW-0007.01: If hostManaged≠'T' → set all fromHost='F' (unchecked, read-only)
+     * - fromHost checkbox is ALWAYS read-only and ALWAYS mirrors hostManaged
+     * @param rows - Array of operation step objects
+     */
+    syncFromHostWithHostManaged(rows: any[]): void {
+        if (!rows || !Array.isArray(rows) || rows.length === 0) {
+            return;
+        }
+
+        // Determine target value based on hostManaged
+        const isHostManaged = this.domain?.routingData?.routeCode?.hostManaged === 'T';
+        const targetFromHostValue = isHostManaged ? 'T' : 'F';
+
+        // Sync all rows
+        let changedCount = 0;
+        rows.forEach(row => {
+            if (row.fromHost !== targetFromHostValue) {
+                row.fromHost = targetFromHostValue;
+                changedCount++;
+            }
+        });
+
+        if (changedCount > 0) {
+            $log.info(`Synced ${changedCount} row(s) - fromHost='${targetFromHostValue}' (hostManaged=${this.domain.routingData.routeCode.hostManaged})`);
         }
     }
 
@@ -232,9 +342,15 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         if (this.selectedStep == null || this.saveStepRelation()) {
             var self = this;
             //this.domain.recordEdited = true;
-            this.recordEdited();
+            // Mark operation steps as modified (but don't call recordEdited() as we're adding, not editing)
+            this.opStepsModified = true;
             this.opNewRecord = true;
             //gridAddRow(this.gridListContainer);
+            // TFS-2093935-JMW-0007.01 & JMW-0007.02: Set fromHost to mirror hostManaged (always read-only)
+            const isHostManaged = self.domain.routingData.routeCode.hostManaged === 'T';
+            let fromHostValue = isHostManaged ? 'T' : 'F';
+            $log.info(`Setting fromHost='${fromHostValue}' for new operation step (hostManaged=${self.domain.routingData.routeCode.hostManaged})`);
+
             let params = {
                 "stepOrderSub":           1,
                 "routeNumber":            self.domain.routingData.routeCode.routeNumber,
@@ -244,13 +360,27 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "opControlInspection":    'F',
                 "opControlManufacturing": 'F',
                 "opControlOsp":           'F',
-                "fromHost":               'F',
+                "fromHost":               fromHostValue,
                 "reworkStep":             'F',
                 "operationCode":          "",
                 "planNumber":             0,
                 "planRevision":           0,
-                "operator":               ""
+                "operator":               "",
+                // TFS-2093935-JMW-0013.03: Date effectiveness fields
+                "startDate":              new Date(),  // Default to current date
+                "endDate":                null,         // Optional field
+                // TFS-2093935-JMW-0005.22: Mark new row as 'Add' (only for Host Managed)
+                "transtat":               isHostManaged ? 'A' : null
             };
+
+            // TFS-2093935-JMW-0007.04: Populate host fields when fromHost='T' (From Host selected)
+            if (isHostManaged) {
+                params["hostOrganization"] = self.domain.routingData.routeCode.hostOrganization;
+                params["hostMrpType"] = self.domain.routingData.routeCode.hostMrpType;
+                params["hostLastImportDate"] = dateToFrmtDate(new Date());
+                $log.info(`Populated host fields for new row - hostOrganization='${params["hostOrganization"]}', hostMrpType='${params["hostMrpType"]}', hostLastImportDate='${params["hostLastImportDate"]}'`);
+            }
+
             this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
             if (this.selectedStepIndex > this.opStepListGridData.length) {
                 this.selectedStepIndex = this.opStepListGridData.length;
@@ -308,11 +438,137 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             response = response && this.opStepListValid(data, applyingStepList);
         }
 
+        // TFS-2093935-JMW-0013.04, 0013.06, 0013.09: Date effectiveness validation
+        if (!this.validateOperationStepDates(data)) {
+            response = false;
+        }
+
         return response;
+    }
+
+    /**
+     * Validate operation step date effectiveness
+     * TFS-2093935-JMW-0013.04, 0013.06, 0013.09
+     */
+    validateOperationStepDates(data): boolean {
+        // PREVENT-UM-0002: Start Date is required
+        if (!data.startDate || data.startDate === null || data.startDate === '') {
+            this.warningMessage = this.vari[0].STARTING_DATE_REQUIRED;
+            // TFS-2093935-JMW-0013.05: Focus to Start Date after modal closes
+            $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                this.setFocusToDateField(data, 'startDate');
+            });
+            showModal("#generalRoutingOpWarningModal");
+            return false;
+        }
+
+        // PREVENT-UM-0004: End Date >= Start Date
+        if (data.endDate && data.startDate) {
+            const startTime = new Date(data.startDate).getTime();
+            const endTime = new Date(data.endDate).getTime();
+
+            if (endTime < startTime) {
+                this.warningMessage = this.vari[0].VERIFY_ENDING_DATE;
+                // TFS-2093935-JMW-0013.10: Focus to End Date after modal closes
+                $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                    this.setFocusToDateField(data, 'endDate');
+                });
+                showModal("#generalRoutingOpWarningModal");
+                return false;
+            }
+        }
+
+        // PREVENT-UM-0003: Sub-step start date validation
+        const parentSubStep = this.findParentSubStep(data.stepOrder);
+
+        if (parentSubStep && data.startDate) {
+            const currentStepTime = new Date(data.startDate).getTime();
+
+            if (parentSubStep.stepOrderSub === data.stepOrderSub) {
+                // This IS the parent substep - check that its date is <= all other substeps
+                const childSubSteps = this.opStepListGridData.filter(step =>
+                    step.stepOrder === data.stepOrder && step.stepOrderSub > data.stepOrderSub
+                );
+
+                for (const childStep of childSubSteps) {
+                    if (childStep.startDate) {
+                        const childStepTime = new Date(childStep.startDate).getTime();
+                        if (currentStepTime > childStepTime) {
+                            this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                            // TFS-2093935-JMW-0013.07: Focus to Start Date after modal closes
+                            $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                                this.setFocusToDateField(data, 'startDate');
+                            });
+                            showModal("#generalRoutingOpWarningModal");
+                            return false;
+                        }
+                    }
+                }
+            } else if (parentSubStep.stepOrderSub < data.stepOrderSub) {
+                // This is NOT the parent - validate that parent date <= current date
+                if (parentSubStep.startDate) {
+                    const parentStepTime = new Date(parentSubStep.startDate).getTime();
+                    if (parentStepTime > currentStepTime) {
+                        this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                        // TFS-2093935-JMW-0013.07: Focus to Start Date after modal closes
+                        $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
+                            this.setFocusToDateField(data, 'startDate');
+                        });
+                        showModal("#generalRoutingOpWarningModal");
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Find the parent substep (smallest/lowest substep) for the same step order
+     * Example: If Step 10 has substeps 4, 5, 6 → Parent is 10.4
+     * TFS-2093935-JMW-0013.06
+     */
+    findParentSubStep(stepOrder: number): any {
+        // Get all sub-steps for the same step order
+        const allSubSteps = this.opStepListGridData.filter(step =>
+            step.stepOrder === stepOrder
+        );
+
+        // If no sub-steps found, return null
+        if (!allSubSteps || allSubSteps.length === 0) {
+            return null;
+        }
+
+        // Find the substep with the minimum stepOrderSub (parent)
+        return allSubSteps.reduce((minSubStep, current) => {
+            return (current.stepOrderSub < minSubStep.stepOrderSub) ? current : minSubStep;
+        });
+    }
+
+    /**
+     * Set focus to date field after validation error
+     * TFS-2093935-JMW-0013.05, 0013.07, 0013.10
+     */
+    setFocusToDateField(data: any, fieldName: string): void {
+        if (this.opStepGridListComponent) {
+            const dataGrid = this.opStepGridListComponent.getGridInstance();
+            const rowIndex = this.opStepListGridData.indexOf(data);
+            if (rowIndex >= 0) {
+                setTimeout(() => {
+                    dataGrid.editCell(rowIndex, fieldName);
+                }, 100);
+            }
+        }
     }
 
     saveStepRelation() {
         let success = false;
+        // TFS-2093935-JMW-0013.04: Close active cell editor before validation
+        if (this.opStepGridListComponent) {
+            const dataGrid = this.opStepGridListComponent.getGridInstance();
+            dataGrid.closeEditCell();
+        }
         if (this.RowValidation(this.selectedStep, false)) {
             this.opRecordedEdited = false;
             this.opNewRecord = false;
@@ -335,7 +591,13 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                 }
                 let dataGrid = this.opStepGridListComponent.getGridInstance();
-                dataGrid.selectRows(this.selectedStep, false );
+                if (dataGrid) {
+                    dataGrid.refresh();
+                    dataGrid.selectRows(this.selectedStep, false);
+                }
+            } else {
+                this.selectedStep = null;
+                this.selectedStepIndex = -1;
             }
         } else {
             if (this.selectedStepCopy) {
@@ -353,24 +615,79 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
     deleteStepRelation(confirm?) {
         if (confirm) {
-            this.lockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
-            this.opStepListGridData.splice(this.selectedStepIndex, 1);
-            if (this.opStepListGridData.length > 0) {
-                if (this.selectedStepIndex == 0) {
-                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+            if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
+                this.lockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
+            }
+
+            const isHostManaged = this.domain?.routingData?.routeCode?.hostManaged === 'T';
+
+            // TFS-2093935-JMW-0005.22 & JMW-0007.09: Handle deletion based on row state
+            if (this.selectedStep.transtat === 'A') {
+                // TFS-2093935-JMW-0007.09: Host Steps from database must be marked as deleted
+                if (this.selectedStep.fromHost === 'T' && this.selectedStep.grouteOperationStepsPk > 0) {
+                    this.selectedStep.transtat = 'D';
                 } else {
+                    this.opStepListGridData.splice(this.selectedStepIndex, 1);
+                }
+            } else {
+                // Row exists in database
+                if (isHostManaged) {
+                    // Host Managed: Mark as deleted to send deletion to outbound system
+                    if (this.selectedStep.fromHost === 'T') {
+                        $log.info('Continuing with deletion of Host Step - marking as deleted for outbound system', this.selectedStep);
+                    } else {
+                        $log.info('Marking existing row as deleted', this.selectedStep);
+                    }
+                    this.selectedStep.transtat = 'D';
+                } else {
+                    // Non-Host Managed: Remove from grid (will be deleted from database on Apply)
+                    $log.info('Removing row from grid - non-Host Managed routing', this.selectedStep);
+                    this.opStepListGridData.splice(this.selectedStepIndex, 1);
+                }
+            }
+
+            // Refresh grid to update transtat column display
+            let dataGrid = this.opStepGridListComponent.getGridInstance();
+            if (dataGrid) {
+                dataGrid.refresh();
+            }
+
+            // Update selection to next row
+            if (this.opStepListGridData.length > 0) {
+                let nextIndex = this.selectedStepIndex;
+
+                if (nextIndex >= 0) {
+                    this.selectedStepIndex = nextIndex;
+                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                    this.newRec = this.selectedStepIndex;
+                } else if (this.selectedStepIndex == 0 && this.opStepListGridData[0]) {
+                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                } else if (this.selectedStepIndex > 0) {
                     this.selectedStepIndex--;
                     this.newRec = this.selectedStepIndex;
                     this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
                 }
-                let dataGrid = this.opStepGridListComponent.getGridInstance();
-                dataGrid.selectRows(this.selectedStep, false );
+
+                if (this.selectedStep) {
+                    dataGrid.selectRows(this.selectedStep, false);
+                }
                 this.domain.applyOrCancelShow = true;
+                // TFS-2093935-JMW-0005.24: Mark operation steps as modified for correct save behavior
+                this.opStepsModified = true;
             } else {
                 this.domain.applyOrCancelShow = true;
+                this.selectedStep = null;
+                // TFS-2093935-JMW-0005.24: Mark operation steps as modified for correct save behavior
+                this.opStepsModified = true;
             }
         } else {
-            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            // TFS-2093935-JMW-0007.05: Show specific prompt when deleting Host Step (fromHost='T')
+            if (this.selectedStep && this.selectedStep.fromHost === 'T') {
+                this.warningMessage = this.vari[0].DELETE_HOST_STEP_CONFIRM;
+                $log.info('Showing Host Step deletion confirmation');
+            } else {
+                this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            }
             showModal("#yesNoDeleteWarningModal");
         }
     }
@@ -394,6 +711,20 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     }
 
     applyStepRelation() {
+        // TFS-2093935-JMW-0005.19 & JMW-0007.07: Check if non-deleted operation steps exist
+        // Costpoint and Oracle ERP require at least one Operation Step Relation record
+        // EXCEPTION: For Host Managed routings, allow saving even if all steps are deleted
+        // because deletions must be sent to the host system via outbound table
+        let nonDeletedSteps = this.opStepListGridData ? this.opStepListGridData.filter(step => step.transtat !== 'D') : [];
+
+        if (!nonDeletedSteps || nonDeletedSteps.length === 0) {
+            
+            this.warningMessage = this.vari[0].ROUTING_OPERATION_STEP_REQUIRED;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            $log.info('Preventing save - no non-deleted operation steps exist (non-Host-Managed routing)');
+            return; // TFS-2093935-JMW-0005.20: Cancel save, stay on OpStep tab
+        }
+
         var allowSave = true;
         for (var i = 0; i < this.opStepListGridData.length;i++) {
             if (!this.RowValidation(this.opStepListGridData[i], true)) {
@@ -403,39 +734,193 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         }
 
         if (allowSave == true) {
-            let params = {
-                "businessUnit":   this.userData.businessUnit,
-                "isNew":          false,
-                "routeCode":      this.domain.routingData.routeCode,
-                "operationSteps": this.opStepListGridData
-            };
             this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode);
             let routingPrevSn = this.domain.routingData.routeCode.grouteCodePk;
-            this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
-                .subscribe(data => {
-                    $log.info('routingList: ', data);
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        showModal("#generalRoutingOpWarningModal");
-                    } else {
-                        this.domain.routingData = data;
-                        this.opStepListGridData = data.operationSteps;
-                        this.domain.newRecord = false;
-                        this.domain.recordEdited = false;
 
-                        for (let j = 0; j < this.opStepListGridData.length; j++) {
-                            if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
-                                this.selectedStepIndex = j;
-                            }
+            // TFS-2093935-JMW-0005.24: Conditional save based on what was modified
+            $log.info('TFS-2093935-JMW-0005.24: headerModified=' + this.headerModified + ', opStepsModified=' + this.opStepsModified);
+
+            if (this.headerModified && this.opStepsModified) {
+                // Scenario 1 & 4: Both header and operation steps modified
+                // Two-phase save: Save header first (+1), then save operation steps (+1) → Audit Trail +2
+                $log.info('TFS-2093935-JMW-0005.24: Both header and operation steps modified - Two-phase save (Audit Trail +2)');
+
+                let headerParams = {
+                    "businessUnit":   this.userData.businessUnit,
+                    "isNew":          this.domain.newRecord,
+                    "routeCode":      this.domain.routingData.routeCode,
+                    "operationSteps": this.domain.routingData.operationSteps
+                };
+
+                this.angularDataService.saveUpdateRouting(headerParams).pipe(map(response => response.body ))
+                    .subscribe(data => {
+                        if (data.message) {
+                            this.warningMessage = data.message;
+                            showModal("#generalRoutingOpWarningModal");
+                        } else {
+                            this.domain.routingData = data;
+                            this.oldRouteCode = lodash.cloneDeep(data.routeCode);
+                            this.applyOperationStepsAfterHeaderSave(routingPrevSn);
                         }
-                        this.domain.applyOrCancelShow = false;
-                        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                        this.fillOpCodeDesc();
-                        this.openMassUpdate();
-                        this.resetRecordSubscription(routingPrevSn, this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
-                    }
-                });
+                    }, error => {
+                        $log.error('Header save failed:', error);
+                        this.warningMessage = this.vari[0].SAVE_FAILED || 'Header save failed';
+                        showModal("#generalRoutingOpWarningModal");
+                    });
+            } else if (this.headerModified && !this.opStepsModified) {
+                // Scenario 2: Only header modified
+                // Single save: Save header with existing operation steps → Audit Trail +1
+                $log.info('TFS-2093935-JMW-0005.24: Only header modified - Single save (Audit Trail +1)');
+
+                let params = {
+                    "businessUnit":   this.userData.businessUnit,
+                    "isNew":          this.domain.newRecord,
+                    "routeCode":      this.domain.routingData.routeCode,
+                    "operationSteps": this.opStepListGridData
+                };
+
+                this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
+                    .subscribe(data => {
+                        if (data.message) {
+                            this.warningMessage = data.message;
+                            showModal("#generalRoutingOpWarningModal");
+                        } else {
+                            this.handleSuccessfulSave(data, routingPrevSn);
+                        }
+                    }, error => {
+                        $log.error('Save failed:', error);
+                        this.warningMessage = this.vari[0].SAVE_FAILED || 'Save failed';
+                        showModal("#generalRoutingOpWarningModal");
+                    });
+            } else if (!this.headerModified && this.opStepsModified) {
+                // Scenario 3: Only operation steps modified
+                // Single save: Save existing header with modified operation steps → Audit Trail +1
+                $log.info('TFS-2093935-JMW-0005.24: Only operation steps modified - Single save (Audit Trail +1)');
+
+                let params = {
+                    "businessUnit":   this.userData.businessUnit,
+                    "isNew":          this.domain.newRecord,
+                    "routeCode":      this.domain.routingData.routeCode,
+                    "operationSteps": this.opStepListGridData
+                };
+
+                this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
+                    .subscribe(data => {
+                        if (data.message) {
+                            this.warningMessage = data.message;
+                            showModal("#generalRoutingOpWarningModal");
+                        } else {
+                            this.handleSuccessfulSave(data, routingPrevSn);
+                        }
+                    }, error => {
+                        $log.error('Save failed:', error);
+                        this.warningMessage = this.vari[0].SAVE_FAILED || 'Save failed';
+                        showModal("#generalRoutingOpWarningModal");
+                    });
+            } else {
+                // Neither modified - should not reach here, but save both as fallback
+                $log.warn('TFS-2093935-JMW-0005.24: Neither header nor operation steps marked as modified - Fallback save');
+
+                let params = {
+                    "businessUnit":   this.userData.businessUnit,
+                    "isNew":          this.domain.newRecord,
+                    "routeCode":      this.domain.routingData.routeCode,
+                    "operationSteps": this.opStepListGridData
+                };
+
+                this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
+                    .subscribe(data => {
+                        if (data.message) {
+                            this.warningMessage = data.message;
+                            showModal("#generalRoutingOpWarningModal");
+                        } else {
+                            this.handleSuccessfulSave(data, routingPrevSn);
+                        }
+                    });
+            }
         }
+    }
+
+    /**
+     * TFS-2093935-JMW-0005.24: Handle successful save (single-phase save)
+     * This is called after a single save completes successfully
+     * @param data - Response data from save
+     * @param routingPrevSn - Previous routing serial number for subscription reset
+     */
+    handleSuccessfulSave(data: any, routingPrevSn: number) {
+        this.domain.routingData = data;
+        // Clone to prevent modifying domain.routingData.operationSteps directly
+        this.opStepListGridData = lodash.cloneDeep(data.operationSteps);
+        this.domain.newRecord = false;
+        this.domain.recordEdited = false;
+
+        for (let j = 0; j < this.opStepListGridData.length; j++) {
+            if (this.selectedStep && this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
+                this.selectedStepIndex = j;
+            }
+        }
+        this.domain.applyOrCancelShow = false;
+        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        this.fillOpCodeDesc();
+        this.openMassUpdate();
+        this.resetRecordSubscription(routingPrevSn, this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+
+        // TFS-2093935-JMW-0005.24: Reset modification flags after successful save
+        this.headerModified = false;
+        this.opStepsModified = false;
+        this.domain['headerModified'] = false;
+        $log.info('TFS-2093935-JMW-0005.24: Save completed successfully, flags reset');
+    }
+
+    /**
+     * TFS-2093935-JMW-0005.24: Apply operation steps after successful header save
+     * This is called after the header has been saved successfully (two-phase save)
+     * @param routingPrevSn - Previous routing serial number for subscription reset
+     */
+    applyOperationStepsAfterHeaderSave(routingPrevSn: number) {
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "isNew":          false,
+            "routeCode":      this.domain.routingData.routeCode,
+            "operationSteps": this.opStepListGridData
+        };
+
+        $log.info('Applying operation steps with updated header');
+        this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
+            .subscribe(data => {
+                $log.info('Operation steps apply response:', data);
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    showModal("#generalRoutingOpWarningModal");
+                } else {
+                    this.domain.routingData = data;
+                    // Clone to prevent modifying domain.routingData.operationSteps directly
+                    this.opStepListGridData = lodash.cloneDeep(data.operationSteps);
+                    this.domain.newRecord = false;
+                    this.domain.recordEdited = false;
+
+                    for (let j = 0; j < this.opStepListGridData.length; j++) {
+                        if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
+                            this.selectedStepIndex = j;
+                        }
+                    }
+                    this.domain.applyOrCancelShow = false;
+                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                    this.fillOpCodeDesc();
+                    this.openMassUpdate();
+                    this.resetRecordSubscription(routingPrevSn, this.domain.routingData.routeCode.grouteCodePk, this.notificationService, this.domain);
+
+                    // TFS-2093935-JMW-0005.24: Reset modification flags after successful two-phase save
+                    this.headerModified = false;
+                    this.opStepsModified = false;
+                    this.domain['headerModified'] = false;
+                    $log.info('TFS-2093935-JMW-0005.24: Two-phase save completed successfully - header saved first, then operation steps, flags reset');
+                }
+            }, error => {
+                $log.error('Operation steps apply failed:', error);
+                this.warningMessage = this.vari[0].SAVE_FAILED || 'Operation steps apply failed';
+                showModal("#generalRoutingOpWarningModal");
+            });
     }
 
     modelClickYes() {
@@ -455,9 +940,58 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     }
 
     cancelStepRelation() {
-        this.domain.applyOrCancelShow = false;
+        // TFS-2093935-JMW-0005.26: Cancel all Operation Step edits for the session
+        // Reload operation steps from domain.routingData.operationSteps (restore to state before edits)
+        $log.info('Canceling Operation Step edits');
+
+        // Reload operation steps from domain to restore state before edits
+        if (this.domain.routingData && this.domain.routingData.operationSteps) {
+            this.opStepListGridData = lodash.cloneDeep(this.domain.routingData.operationSteps);
+            // TFS-2093935-JMW-0007.01 & JMW-0007.02: Sync fromHost after restoring from domain (MUST be FIRST)
+            this.syncFromHostWithHostManaged(this.opStepListGridData);
+        } else {
+            // No operation steps in domain, clear the grid
+            this.opStepListGridData = [];
+        }
+
+        // Clear row edit state
         this.opRecordedEdited = false;
-        this.mdRoutingComponent.cancelRouting();
+        this.opNewRecord = false;
+
+        // TFS-2093935-JMW-0005.24: Reset modification flags when canceling
+        this.headerModified = false;
+        this.opStepsModified = false;
+        this.domain['headerModified'] = false;
+        $log.info('TFS-2093935-JMW-0005.24: Cancel - modification flags reset');
+
+        // TFS-2093935-JMW-0005.26: If in initial Insert mode for a new Routing
+        // Keep Apply button enabled and domain.recordEdited = true
+        if (this.domain.newRecord) {
+            // Initial Insert mode - keep Apply enabled, keep recordEdited = true
+            $log.info('Initial Insert mode - keeping Apply enabled and recordEdited = true');
+            this.domain.applyOrCancelShow = true;
+            // domain.recordEdited stays true - user still has unsaved routing header changes
+            // User stays on Operation Step Relation tab and can add operation steps
+        } else {
+             // NOT in initial Insert mode - disable Apply/Cancel after cancel
+            $log.info('Existing routing - disabling Apply/Cancel after cancel');
+            this.domain.applyOrCancelShow = false;
+            // For existing routing, clear recordEdited since we restored from domain
+            this.domain.recordEdited = false;
+        }
+
+        // Refresh the grid display
+        if (this.opStepListGridData.length > 0) {
+            this.selectedStepIndex = 0;
+            this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+            let dataGrid = this.opStepGridListComponent.getGridInstance();
+            if (dataGrid) {
+                dataGrid.refresh();
+            }
+        } else {
+            this.selectedStep = null;
+            this.selectedStepIndex = -1;
+        }
     }
 
     getListGridConfigs () {
@@ -475,6 +1009,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
+
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes( [0] );
@@ -485,6 +1020,11 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             }
             e.component.columnOption("alternateGrp", "visible", self.domain.routingData.routeCode.planNumber === 0);
             e.component.columnOption("alternateGrp", "showInColumnChooser", self.domain.routingData.routeCode.planNumber === 0);
+
+            // TFS-2093935-JMW-0007.01 & JMW-0007.02: Sync fromHost with hostManaged on grid render
+            // This ensures values are correct after navigation from Route tab
+            self.syncFromHostWithHostManaged(self.opStepListGridData);
+
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -509,7 +1049,20 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             e.data.opControlInspection = 'F';
             e.data.opControlManufacturing = 'F';
             e.data.opControlOsp = 'F';
-            e.data.fromHost = 'F';
+            // TFS-2093935-JMW-0007.01 & JMW-0007.02: Set fromHost to mirror hostManaged (always read-only)
+            const isHostManaged = this.domain.routingData.routeCode.hostManaged === 'T';
+            e.data.fromHost = isHostManaged ? 'T' : 'F';
+            $log.info(`Setting fromHost='${e.data.fromHost}' for grid new row (hostManaged=${this.domain.routingData.routeCode.hostManaged})`);
+            // TFS-2093935-JMW-0005.22: Mark new row as 'Add' (only for Host Managed)
+            e.data.transtat = isHostManaged ? 'A' : null;
+
+            // TFS-2093935-JMW-0007.04: Populate host fields when fromHost='T' (From Host selected)
+            if (isHostManaged) {
+                e.data.hostOrganization = this.domain.routingData.routeCode.hostOrganization;
+                e.data.hostMrpType = this.domain.routingData.routeCode.hostMrpType;
+                e.data.hostLastImportDate = dateToFrmtDate(new Date());
+                $log.info(`Populated host fields for grid new row - hostOrganization='${e.data.hostOrganization}', hostMrpType='${e.data.hostMrpType}', hostLastImportDate='${e.data.hostLastImportDate}'`);
+            }
         };
 
         gridConfig.onCellClick = ( e ) => {
@@ -620,6 +1173,15 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 }
                 if (e.column.dataField === 'routingSequenceId') {
                     this.checkAndAddReadOnlyToCellTemplate(e.cellElement, e.data, false);
+                }
+                // TFS-2093935-JMW-0007.01 & JMW-0007.02: fromHost is ALWAYS read-only
+                if (e.column.dataField === 'fromHost') {
+                    // Always apply readonly styling - fromHost always mirrors hostManaged (never editable)
+                    e.cellElement.classList.add('readonly');
+                }
+                // TFS-2093935-JMW-0013.02: Add red border to Start Date cell
+                if (e.column.dataField === 'startDate') {
+                    $(e.cellElement).addClass('required-field2');
                 }
             }
         };
@@ -752,10 +1314,42 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         e.editorOptions.readOnly = !canEditStep;
                     } else if (e.dataField == 'routingSequenceId') {
                         e.editorOptions.readOnly = !canEditStep;
+                    } else if (e.dataField == 'startDate') {
+                        // TFS-2093935-JMW-0013.02: Add red border to Start Date field
+                        e.editorElement.classList.add('required-field2');
+                        e.editorOptions.readOnly = !canEditStep;
                     }
                 }
             }
         };
+
+        // TFS-2093935-JMW-0005.23: START - Handle From Host checkbox change
+        let superOnEditorPreparing = gridConfig.onEditorPreparing;
+        gridConfig.onEditorPreparing = ( e ) => {
+            if (superOnEditorPreparing) {
+                superOnEditorPreparing(e);
+            }
+
+            // TFS-2093935-JMW-0007.01 & JMW-0007.02: fromHost is ALWAYS read-only and mirrors hostManaged
+            if (e.parentType == 'dataRow' && e.dataField == 'fromHost') {
+                // Always disable checkbox - user cannot manually change fromHost
+                e.editorOptions.disabled = true;
+
+                // Force correct value based on hostManaged (defensive sync)
+                const isHostManaged = self.domain.routingData.routeCode.hostManaged === 'T';
+                const correctFromHostValue = isHostManaged ? 'T' : 'F';
+
+                // Auto-correct if value doesn't match
+                if (e.row.data.fromHost !== correctFromHostValue) {
+                    $log.info(`Auto-correcting fromHost to '${correctFromHostValue}' (hostManaged=${self.domain.routingData.routeCode.hostManaged})`, e.row.data);
+                    e.row.data.fromHost = correctFromHostValue;
+                }
+
+                // No value change handler needed (checkbox is disabled)
+                e.editorOptions.onValueChanged = null;
+            }
+        };
+        // TFS-2093935-JMW-0007.01 & JMW-0007.02: END - Handle From Host checkbox (always disabled)
 
         gridConfig.onRowUpdating = ( e ) => {
             if ( e.newData.operationCode ) {
@@ -859,6 +1453,24 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "allowEditing":  !this.domain.isRouteReadOnly,
                 "editorOptions": positiveIntegerValidation
             },
+            // TFS-2093935-JMW-0005.22: START - New in-memory Transtat column
+            {
+                "alignment":    'center',
+                "dataField":    'transtat',
+                "dataType":     'string',
+                "caption":      lang["TRANSTAT"],
+                "allowEditing": false,  // Read-only per requirement
+                "width":        90,
+                "cssClass":     'readonly',
+                "calculateCellValue": function (data) {
+                    // TFS-2093935-JMW-0005.22: Ensure uppercase alphanumeric
+                    if (data.transtat === null || data.transtat === undefined || data.transtat === '') {
+                        return '';
+                    }
+                    return data.transtat.toString().toUpperCase();
+                }
+            },
+            // TFS-2093935-JMW-0005.22: END - New in-memory Transtat column
             {
                 "alignment":    'center',
                 "dataField":    'stepOrderDesc',
@@ -1013,8 +1625,15 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
                     return cellvalue;
                 },
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                // TFS-2093935-JMW-0007.01 & JMW-0007.02: Column must be editable for onEditorPreparing to fire
+                // fromHost is ALWAYS disabled (read-only) and ALWAYS mirrors hostManaged checkbox
+                // JMW-0007.02: hostManaged='T' → fromHost='T' (checked, read-only)
+                // JMW-0007.01: hostManaged≠'T' → fromHost='F' (unchecked, read-only)
+                "allowEditing": true,
+                "setCellValue": function (rowData, value, currentRowData) {
+                    let newValue = (value == true ? 'T' : 'F');
+                    this.defaultSetCellValue(rowData, newValue, currentRowData);
+                }
             },
             {
                 "alignment":    'center',
@@ -1087,13 +1706,49 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 "dataField":    'origBusinessUnit',
                 "allowEditing": false,
                 "caption":      lang["ORIGINATING_BUSINESS_UNIT"]
+            },
+            // TFS-2093935-JMW-0013.01, 0013.02: Start Date column with red asterisk
+            {
+                "alignment":    'center',
+                "dataField":    'startDate',
+                "dataType":     'date',
+                "caption":      lang["START_DATE"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "format":       'MM/dd/yyyy',
+                "editorOptions": {
+                    "type": 'date',
+                    "displayFormat": 'MM/dd/yyyy'
+                },
+                "headerCellTemplate": (columnHeader, headerInfo) => {
+                    columnHeader.append(`${lang["START_DATE"]} *`);
+                    $(columnHeader).addClass("red-color");
+                }
+            },
+            // TFS-2093935-JMW-0013.08: End Date column
+            {
+                "alignment":    'center',
+                "dataField":    'endDate',
+                "dataType":     'date',
+                "caption":      lang["END_DATE"],
+                "allowEditing": !this.domain.isRouteReadOnly,
+                "format":       'MM/dd/yyyy',
+                "editorOptions": {
+                    "type": 'date',
+                    "displayFormat": 'MM/dd/yyyy'
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'auditTrailRevision',
+                "allowEditing": false,
+                "caption":      lang["AUDIT_TRAIL_REVISION"]
             }
         ];
         return columns;
     }
 
     openMassUpdate() {
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.auditTrailRevision, true);
     }
 
     openOperationFindForm(index) {
@@ -1240,7 +1895,9 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState);
-                if ((this.opRecordedEdited || this.domain.applyOrCancelShow) && transitionInfo.goingToState != transitionInfo.leavingState) {
+                // TFS-2093935-JMW-0012.05: Only block navigation if actively editing OR if operation steps were modified
+                // Allow navigation after copy routing (applyOrCancelShow=true but opStepsModified=false)
+                if ((this.opRecordedEdited || (this.domain.applyOrCancelShow && this.opStepsModified)) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
                 }
@@ -1378,6 +2035,31 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
     recordEdited(): void {
         this.opRecordedEdited = true;
+
+        // TFS-2093935-JMW-0005.24: Mark operation steps as modified for correct save behavior
+        this.opStepsModified = true;
+
+        // TFS-2093935-JMW-0005.22 & JMW-0005.23: Set transtat based on row state
+        // Only set transtat if routing is Host Managed
+        const isHostManaged = this.domain?.routingData?.routeCode?.hostManaged === 'T';
+
+        if (this.selectedStep && isHostManaged) {
+            // Rule 1: If already 'A' (newly added) or 'D' (deleted), don't change
+            if (this.selectedStep.transtat !== 'A' && this.selectedStep.transtat !== 'D') {
+                // TFS-2093935-JMW-0007.11: If fromHost='T' and transtat is NULL, set to 'U' (Update)
+                if ((this.selectedStep.fromHost === 'T' || this.selectedStep.fromHost === true) &&
+                    (this.selectedStep.transtat === null || this.selectedStep.transtat === undefined)) {
+                    this.selectedStep.transtat = 'U';
+                    $log.info('Set transtat=U for From Host row on edit', this.selectedStep);
+                }
+                // Rule 3 (JMW-0005.22): Otherwise, set to 'U' (update)
+                else if (this.selectedStep.transtat !== 'A') {
+                    this.selectedStep.transtat = 'U';
+                    $log.info('Set transtat=U for edited row', this.selectedStep);
+                }
+            }
+        }
+
         if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
             this.lockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
         }

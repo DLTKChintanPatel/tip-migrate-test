@@ -119,8 +119,9 @@
         <property name="taskId" type="java.lang.Long">
             <column name="TASK_ID" precision="10" scale="0"/>
         </property>
-        <property name="mrpRouteRev" type="string">
-            <column name="MRP_ROUTE_REV" length="20"/>
+        <!-- TFS-2506375: Renamed property from mrpRouteRev to routingRevision -->
+        <property name="routingRevision" type="string">
+            <column name="ROUTING_REVISION" length="20"/>
         </property>
         <property name="alternate" type="string">
             <column name="ALTERNATE" length="60"/>

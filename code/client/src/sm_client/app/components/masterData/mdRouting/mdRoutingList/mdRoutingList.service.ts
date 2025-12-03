@@ -44,8 +44,8 @@ export class MdRoutingListService {
           },
           {
               "alignment": 'center',
-              "dataField": 'routeRev',
-              "caption": lang["ROUTING_REVISION"]
+              "dataField": 'auditTrailRevision',
+              "caption": lang["AUDIT_TRAIL_REVISION"]
           },
           {
               "alignment": 'center',
@@ -54,8 +54,8 @@ export class MdRoutingListService {
           },
           {
               "alignment": 'center',
-              "dataField": 'mrpRouteRev',
-              "caption": lang["MRP_REVISION"]
+              "dataField": 'routingRevision',
+              "caption": lang["ROUTING_REVISION"]
           },
           {
               "alignment": 'center',
@@ -71,6 +71,15 @@ export class MdRoutingListService {
               "alignment": 'center',
               "dataField": 'hostOrganization',
               "caption": lang['HOST_ORG']
+          },
+          {
+              "alignment": 'center',
+              "dataField": 'hostManaged',
+              "caption": lang['HOST_MANAGED'],
+              "dataType": 'boolean',
+              "calculateCellValue": function (data) {
+                  return (data.hostManaged == 'T' || data.hostManaged == true) ? true : false;
+              }
           },
           {
               "alignment": 'center',

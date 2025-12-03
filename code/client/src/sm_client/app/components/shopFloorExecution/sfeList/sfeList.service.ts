@@ -178,14 +178,15 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouterCodeUsed',
-                "caption":   lang["WO_ROUTE_TEMPLATE"],
+                "dataField": 'templateRouteCodeUsed',  // TFS-2506384: Fixed typo from templateRouterCodeUsed to templateRouteCodeUsed
+                "caption":   lang["TEMPLATE_ROUTE_CODE_USED"],  // TFS-2506375: Updated caption key to match standard across modules
             },
-            {
-                "alignment": 'center',
-                "dataField": 'templateRouteRevUsed',
-                "caption":   lang["WO_ROUTE_TEMPLATE_REV"],
-            },
+            // TFS-2506375: Removed WO_ROUTE_TEMPLATE_REV column per requirements. Field still exists in backend data but should not be displayed to users.
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'templateRouteRevUsed',
+            //     "caption":   lang["WO_ROUTE_TEMPLATE_REV"],
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'planner',
@@ -412,33 +413,23 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'templateRouterCodeUsed',
-                "caption":   lang["ROUTE_TEMPLATE"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'templateRouteRevUsed',
-                "caption":   lang["ROUTE_TEMPLATE_REV"],
+                "dataField": 'templateRouteCodeUsed',
+                "caption":   lang["TEMPLATE_ROUTE_CODE_USED"],
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteNumberUsed',
-                "caption":   lang["ROUTE_TEMPLATE_NUM"],
+                "caption":   lang["ROUTING_NUMBER"],
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplate',
+                "dataField": 'workOrderTemplateUsed',  // TFS-2506375: Renamed from woRoutingTemplate
                 "caption":   lang["WO_TEMPLATE"],
             },
             {
                 "alignment": 'center',
-                "dataField": 'woRoutingTemplateRev',
-                "caption":   lang["WO_TEMPLATE_REV"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'routeRev',
-                "caption":   lang["ROUTE_HEADER_REV"],
+                "dataField": 'auditTrailRevision',
+                "caption":   lang["AUDIT_TRAIL_REVISION"],
             },
             {
                 "alignment": 'center',
@@ -458,8 +449,8 @@ export class SfeListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"],
+                "dataField": 'routingRevision',  // TFS-2506375: Renamed from mrpRouteRev
+                "caption":   lang["ROUTING_REVISION"],
             },
             {
                 "alignment": 'center',
@@ -560,7 +551,6 @@ export class SfeListService {
                 "dataField": 'nextWorkCenter',
                 "caption":   lang["NEXT_WORK_CENTER"],
             }
-            
         ];
         return columns;
     }

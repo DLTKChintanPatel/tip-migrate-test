@@ -2578,21 +2578,22 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         }
     }
 
-    viewAuditTrail() {
-        if (this.domain.modifiedRiIdentRec.riRecord) {
-            let params: RiAuditTrailModalParams = {
-                "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
-                "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-                "isTraceControlled": this.isTraceControlled(),
-                "riSetup": this.domain.riSetup
-            };
-            this.findFormLoaded.riaudittrailmodal = true;
-            this.riAuditTrail.loadComponent().then(element=>{
-                element.openRiAuditTrailModal(params);
-            })
-        }
-    }
+    // Old viewAuditTrail method - Commented out as new generic tip-audit-trail component is now used via history icon
+    // viewAuditTrail() {
+    //     if (this.domain.modifiedRiIdentRec.riRecord) {
+    //         let params: RiAuditTrailModalParams = {
+    //             "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
+    //             "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+    //             "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+    //             "isTraceControlled": this.isTraceControlled(),
+    //             "riSetup": this.domain.riSetup
+    //         };
+    //         this.findFormLoaded.riaudittrailmodal = true;
+    //         this.riAuditTrail.loadComponent().then(element=>{
+    //             element.openRiAuditTrailModal(params);
+    //         })
+    //     }
+    // }
 
     setScreenViewOnly() {
         this.isFieldsReadOnly = true;

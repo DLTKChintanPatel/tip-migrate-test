@@ -24,7 +24,7 @@ public class RoutingListDTO {
      private long GRouteCodePk;
      private String routeCode;
      private String routeDesc;
-     private long routeRev;
+     private long auditTrailRevision;
      private String RStatus;
      private String whoModified;
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
@@ -37,10 +37,11 @@ public class RoutingListDTO {
      private Long lineNumber;
      private String origRouteCode;
      private String workOrder;
-     private String mrpRouteRev;
+     private String routingRevision;
      private String supersedePrev;
      private String hostMrpType;
      private String hostOrganization;
+     private String hostManaged;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
@@ -61,7 +62,7 @@ public class RoutingListDTO {
          this.routeCode = (String)queryResult[i++];
          this.routeDesc = (String)queryResult[i++];
          if(queryResult[i] != null){
-             this.routeRev = ((BigDecimal)queryResult[i]).longValue();
+             this.auditTrailRevision = ((BigDecimal)queryResult[i]).longValue();
          }
          i++;
          this.RStatus = queryResult[i] instanceof String? (String)queryResult[i++] : queryResult[i++].toString();
@@ -80,7 +81,7 @@ public class RoutingListDTO {
          i++;
          this.origRouteCode = (String)queryResult[i++];
          this.workOrder = (String)queryResult[i++];
-         this.mrpRouteRev = (String)queryResult[i++];
+         this.routingRevision = (String)queryResult[i++];
          this.supersedePrev = (String)queryResult[i++];
          this.hostMrpType = (String)queryResult[i++];
          this.hostOrganization = (String)queryResult[i++];
@@ -103,7 +104,8 @@ public class RoutingListDTO {
          this.planNumber = queryResult[i] == null ? 0L : ((Number) queryResult[i++]).longValue();
          this.planRevision = queryResult[i] == null ? 0L : ((Number) queryResult[i++]).longValue();
          this.partNumber = (String)queryResult[i++];
-         this.partRevision = (String)queryResult[i];
+         this.partRevision = (String)queryResult[i++];
+         this.hostManaged = (String)queryResult[i];
      }
 
     public String getWorkCenter() {
@@ -146,12 +148,12 @@ public class RoutingListDTO {
         this.routeDesc = routeDesc;
     }
 
-    public long getRouteRev() {
-        return routeRev;
+    public long getAuditTrailRevision() {
+        return auditTrailRevision;
     }
 
-    public void setRouteRev(long routeRev) {
-        this.routeRev = routeRev;
+    public void setAuditTrailRevision(long auditTrailRevision) {
+        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getRStatus() {
@@ -234,12 +236,12 @@ public class RoutingListDTO {
         this.workOrder = workOrder;
     }
 
-    public String getMrpRouteRev() {
-        return mrpRouteRev;
+    public String getRoutingRevision() {
+        return routingRevision;
     }
 
-    public void setMrpRouteRev(String mrpRouteRev) {
-        this.mrpRouteRev = mrpRouteRev;
+    public void setRoutingRevision(String routingRevision) {
+        this.routingRevision = routingRevision;
     }
 
     public String getSupersedePrev() {
@@ -264,6 +266,14 @@ public class RoutingListDTO {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public String getHostManaged() {
+        return hostManaged;
+    }
+
+    public void setHostManaged(String hostManaged) {
+        this.hostManaged = hostManaged;
     }
 
     public Date getHostLastImportDate() {

@@ -91,8 +91,8 @@ export class RouteCodeFindFormComponent implements OnInit {
             },
             {
                 alignment: 'center',
-                dataField: 'routeRev',
-                caption:   this.lang.ROUTE_REVISION,
+                dataField: 'auditTrailRevision',
+                caption:   this.lang.AUDIT_TRAIL_REVISION,
             },
             {
                 alignment: 'center',
@@ -106,8 +106,8 @@ export class RouteCodeFindFormComponent implements OnInit {
             },
             {
                 alignment: 'center',
-                dataField: 'mrpRouteRev',
-                caption:   this.lang.MRP_REVISION,
+                dataField: 'routingRevision',
+                caption:   this.lang.ROUTING_REVISION,
             },
             {
                 alignment: 'center',
@@ -148,6 +148,15 @@ export class RouteCodeFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'partRevision',
                 caption:   this.lang.PART_REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'hostManaged',
+                caption:   this.lang.HOST_MANAGED,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    return (data.hostManaged == 'T' || data.hostManaged == true) ? true : false;
+                }
             }
 
         ];
@@ -249,13 +258,14 @@ export class RouteCodeFindFormComponent implements OnInit {
             routeCode:          this.findFormData.routeCode,
             routingNumber:      this.findFormData.routingNumber,
             description:        this.findFormData.description,
-            mrpRevision:        this.findFormData.mrpRevision,
+            routingRevision:        this.findFormData.routingRevision,
             alternate:          this.findFormData.alternate,
             hostOrganization:   this.findFormData.hostOrganization,
             orgRouteCode:       this.findFormData.originalRouteCode,
             ncNumber:           this.findFormData.ncNumber,
             routingType:        this.findFormData.routingType,
             routingReleased:    this.findFormData.routingReleased == true ? 'T' : (this.findFormData.routingReleased == false ? 'F' : this.findFormData.routingReleased),
+            hostManaged:        this.findFormData.hostManaged === true ? 'T' : this.findFormData.hostManaged === false ? 'F' : '',
             businessUnit:       this.userData.businessUnit,
             planNumber:         this.findFormData.planNumber,
             planRevision:       this.findFormData.planRevision,
@@ -373,13 +383,13 @@ export class RouteCodeFindFormComponent implements OnInit {
         if (this.routeCodeRowData && this.routeCodeRowData.routeCode) {
             let params : GetRouteOperationStepsForMassUpdateRequestDTO = {
                 routeCode:              this.routeCodeRowData.routeCode,
-                routeRev:               this.routeCodeRowData.routeRev,
+                auditTrailRevision:               this.routeCodeRowData.auditTrailRevision,
                 routeNumber:            this.routeCodeRowData.routeNumber,
                 routingSequenceId:      this.routeCodeRowData.routingSequenceId,
                 planNumber:             this.routeCodeRowData.planNumber,
                 planRevision:           this.routeCodeRowData.planRevision,
                 businessUnit:           this.routeCodeRowData.businessUnit ? this.routeCodeRowData.businessUnit : this.userData.businessUnit,
-                mrpRouteRev:            this.routeCodeRowData.mrpRouteRev,
+                routingRevision:            this.routeCodeRowData.routingRevision,
                 launchExternalTypeList: this.launchExternalTypeList,
             };
             this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).subscribe(data => {
@@ -438,22 +448,22 @@ type FindFormDataType = {
     originalRouteCode?: string;
     routingNumber?: number;
     description?: string;
-    mrpRevision?: string;
+    routingRevision?: string;
     alternate?: string;
     hostOrganization?: string;
     orgRouteCode?: string;
     ncNumber?: string;
     routingType?: string;
     routingReleased?: boolean;
+    hostManaged?: any;
     businessUnit?: string;
     planNumber?: number;
     planRevision?: number;
     partNumber?: string;
     partRevision?: string;
-    routeRev?: number;
+    auditTrailRevision?: number;
     routeNumber?: number;
     routingSequenceId?: number;
-    mrpRouteRev?: string;
 }
 
 export type RouteCodeFindFormEvent = RouteCodeDTO[];

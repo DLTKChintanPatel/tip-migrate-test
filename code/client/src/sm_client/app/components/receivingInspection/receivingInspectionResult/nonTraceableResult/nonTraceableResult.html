@@ -5,7 +5,8 @@
             <div class="col-md-12 text-right">
                 <button id='nonTraceableResultButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromRiUIConfig || !userData.isWebAdmin" [disabled]="isFromRiUIConfig && riParametersDomain.isScreenReadOnly"
                     (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                <button id='nonTraceableResultButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button>
+                <!-- Old Audit Trail button - Commented out as new generic tip-audit-trail component is now used via history icon -->
+                <!-- <button id='nonTraceableResultButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button> -->
             </div>
         </div>
         <div class="row">
@@ -166,7 +167,8 @@
             <div class="col-md-12">
                 <button id='nonTraceableResultButton5' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly" (click)="openStandardRemarks()"> {{vari[0].STANDARD_REMARK}} </button>
                 <button id='nonTraceableResultButton6' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !domain.riSetup.dispRiNcBthHst || objectIsEmpty(domain.modifiedRiIdentRec) || domain.riSetup.dispRiNcBthHst == 'N'" (click)="openRiNcHistoryModal()"> {{vari[0].RI_NC_HISTORY}} </button>
-                <button id='nonTraceableResultButton7' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button>
+                <!-- Old Audit Trail button - Commented out as new generic tip-audit-trail component is now used via history icon -->
+                <!-- <button id='nonTraceableResultButton7' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button> -->
                 <button id='nonTraceableResultButton8' type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" [disabled]="isFromRiUIConfig || (getInspStatus() != 'C' && domain.riSetup.allowLblPrintingStarted != 'T')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || domain.riSetup.labelSn == 0">{{vari[0].PRINT_LABEL}}</button>
                 <button id='nonTraceableResultButton9' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !allowGenerateNc() || fieldReadOnly" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
                 <button id='nonTraceableResultButton10' type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="(getInspStatus() != 'S' && !(getInspStatus() == 'C' && domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !canCreateConfig || domain.lockedByOther" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
@@ -638,7 +640,8 @@
 <tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-prompt>
 <tip-location-find-form [lang]="vari[0]" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"
  *ngIf="locationFindForm.componentLoaded"></tip-location-find-form>
-<ri-audit-trail-modal [lang]="vari[0]" *ngIf="riAuditTrail.componentLoaded"></ri-audit-trail-modal>
+<!-- Old RiAuditTrail modal - Commented out as new generic tip-audit-trail component is now used via history icon -->
+<!-- <ri-audit-trail-modal [lang]="vari[0]" *ngIf="riAuditTrail.componentLoaded"></ri-audit-trail-modal> -->
 <tip-zoom-memo-form [lang]="vari[0]" *ngIf="zoomMemo.componentLoaded"></tip-zoom-memo-form>
 <ri-nc-history-modal *ngIf="riNcHistoryModal.componentLoaded"></ri-nc-history-modal>
 <spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded"></spc-past-results-details-standalone>

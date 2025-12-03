@@ -262,7 +262,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "priorPlanOnHold":      'T',
             "priorPlanOnHoldValue": true,
             "planningType":         this.domain.defaultPlanningType,
-            "mrpRouteRev":          "NEW",
+            "routingRevision":      "NEW",  // TFS-2506384: Changed from mrpRouteRev
             "routeNumber":          1,
             "approvalMtsn":         0,
             "attachGrpAppr":        0,
@@ -277,6 +277,31 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         } else if (!this.domain.currentSelectedRecord.partRevision) {
             this.showWarningMessage('PARTREV_REQUIRED', this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
+            // TFS-2506384: For DELTEK, validate Part Revision matches Routing Revision when saving existing records (after initial save)
+            if (this.doesBuHaveDeltekInterfaceProfile() &&
+                !this.domain.newRecord &&
+                this.domain.currentSelectedRecord.routingRevision &&
+                this.domain.currentSelectedRecord.partRevision !== this.domain.currentSelectedRecord.routingRevision) {
+
+                // Show PREVENT-UM-0003 message
+                let message = this.getVariMessage('PART_REV_MISMATCH_WITH_ROUTING_REV_PREVENT')
+                    .replace('%1%', this.domain.currentSelectedRecord.partRevision)
+                    .replace('%2%', this.domain.currentSelectedRecord.routingRevision);
+
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    .then(() => {
+                        // Set focus back to Part Revision field
+                        setTimeout(() => {
+                            const partRevField = document.getElementById('partRevisionMfg');
+                            if (partRevField) {
+                                partRevField.focus();
+                            }
+                        }, 100);
+                    });
+                // Cancel save - do not dispatch save event
+                return;
+            }
+
             //! TODO - Migrate AttachmentBar
             // saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
                 this.domain.dispatchEvent("SAVE_MANUFACTURING_PLAN_RECORD_CHANGES");
@@ -793,11 +818,11 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "routeCode":         routeData.routeCode,
             "alternate":         routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "routeRev":          routeData.routeRev,
+            "auditTrailRevision": routeData.auditTrailRevision,  // TFS-2506384: Changed from routeRev to auditTrailRevision
             "routeNumber":       routeData.routeNumber,
             "planNumber":        routeData.planNumber,
             "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev,
+            "routingRevision":   routeData.routingRevision,  // TFS-2506384: Changed from mrpRouteRev
             "rStatus":           "A"
         };
         return new Promise( resolve => { this.mdManufacturingPlanService.getRoutingData(params)
@@ -838,7 +863,22 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         || !this.isMfgPlanFormView()
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) 
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
-        && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
+         && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
+    }
+
+
+    // TFS-2506384: Disable Routing Revision field with DELTEK-specific logic
+    disableRoutingRevisionField() {
+        // For DELTEK interface: Read-only by default unless user has alwEditMfgPlanHeader permission
+        if (this.doesBuHaveDeltekInterfaceProfile()) {
+            return this.domain.isScreenReadOnly
+                || !this.isMfgPlanFormView()
+                || this.domain.sfeSetup.alwEditMfgPlanHeader != 'T'
+                || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T'
+                && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
+        }
+        // For non-DELTEK interface: Use standard header field logic
+        return this.disableMfgPlanHeaderSelectedFields();
     }
 
     checkScreenReadOnly() {

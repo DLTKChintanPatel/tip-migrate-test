@@ -28,7 +28,7 @@ export interface SFETraceableItemDTO {
     itemType?: string;
     project?: string;
     orderQty?: number;
-    templateRouterCodeUsed?: string;
+    templateRouteCodeUsed?: string;
     templateRouteRevUsed?: number;
     planner?: string;
     jobdate?: string;

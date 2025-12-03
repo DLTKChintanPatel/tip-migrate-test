@@ -24,6 +24,13 @@
                             <input id='mdRoutingQuery3' type="number" validate-number class="form-control" [(ngModel)]="queryData.routingNumber"
                             max="9999999999" onKeyPress="if(this.value.length==10) return false;" (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:2')" >
                         </div>
+                        <div class="col-md-6" style="padding-top: 20px">
+                            <dx-check-box id="hostManaged" (onValueChanged)="checkBoxToggled($event)"
+                            [(ngModel)]="queryData.hostManaged"></dx-check-box>
+                            <label>{{vari[0].HOST_MANAGED}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-6" style="padding-top: 20px"  [hidden]="isBUOracleERPIntegrated">
                             <dx-check-box  id="routingReleased" (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="queryData.routingReleased"
@@ -33,14 +40,9 @@
                     </div>
                     <div class="row">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].ROUTE_REVISION}}">{{vari[0].ROUTE_REVISION}}</label>
-                            <input id='mdRoutingQuery4' type="text" validate-number class="form-control" [(ngModel)]="queryData.routeRev"
-                            (focus)="helpModalListener(vari[0].ROUTE_REVISION, 'Route_Revision', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:4')" >
-                        </div>
-                        <div class="col-md-6">
-                            <label class="wrap-lablel" attr.title="{{vari[0].MRP_REVISION}}">{{vari[0].MRP_REVISION}}</label>
-                            <input id='mdRoutingQuery5' type="text" class="form-control" [(ngModel)]="queryData.mrpRevision" name="none" autocomplete="off"
-                            maxlength="6" (focus)="helpModalListener(vari[0].MRP_REVISION, 'MRP_Revision', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:5')" >
+                            <label class="wrap-lablel" attr.title="{{vari[0].ROUTING_REVISION}}">{{vari[0].ROUTING_REVISION}}</label>
+                            <input id='mdRoutingQuery5' type="text" class="form-control" [(ngModel)]="queryData.routingRevision" name="none" autocomplete="off"
+                            maxlength="6" (focus)="helpModalListener(vari[0].ROUTING_REVISION, 'Routing_Revision', '2e3ba44404873c3e34d38854b45575f2526209126ed6248c02918b21356a0ff6:5')" >
                         </div>
                     </div>
                     <div class="row">
