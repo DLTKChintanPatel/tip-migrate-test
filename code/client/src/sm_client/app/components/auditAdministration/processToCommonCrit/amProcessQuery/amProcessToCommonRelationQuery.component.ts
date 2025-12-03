@@ -20,7 +20,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
-	selector: 'process-to-common-relation-query',
+	selector: 'am-process-to-common-relation-query',
 	templateUrl: './amProcessToCommonRelationQuery.html',
     standalone: true,
     imports: [
