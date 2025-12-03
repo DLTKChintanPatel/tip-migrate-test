@@ -3,10 +3,10 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <button id='commodityCodeClauseCodeRelationButton1' class="btn" title="New" [disabled]="relationDataEdit || !domain.currentSelectedRecord || screenIsViewOnly" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='commodityCodeClauseCodeRelationButton2' class="btn" title="Delete" [disabled]="relationDataEdit || screenIsViewOnly || (selectedRelationKey && selectedRelationKey.businessUnit != userData.businessUnit)" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='commodityCodeClauseCodeRelationButton3' class="btn" title="Save" [disabled]="!relationDataEdit || screenIsViewOnly" (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='commodityCodeClauseCodeRelationButton4' class="btn" title="Cancel" [disabled]="!relationDataEdit || screenIsViewOnly" (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='commodityCodeClauseCodeRelationButton1' class="btn" title="New" [disabled]="relationDataEdit() || !currentSelectedRecord() || screenIsViewOnly()" (click)="createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='commodityCodeClauseCodeRelationButton2' class="btn" title="Delete" [disabled]="relationDataEdit() || screenIsViewOnly() || (selectedRelationKey() && selectedRelationKey().businessUnit != userData.businessUnit)" (click)="triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='commodityCodeClauseCodeRelationButton3' class="btn" title="Save" [disabled]="!relationDataEdit() || screenIsViewOnly()" (click)="triggerSaveRelation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='commodityCodeClauseCodeRelationButton4' class="btn" title="Cancel" [disabled]="!relationDataEdit() || screenIsViewOnly()" (click)="cancelRelationData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -14,8 +14,8 @@
         <div class="col-xs-12">
             <tip-grid 
             [gridContainer]="gridListContainer"
-            [gridConfig]="gridListConfig"
-            [results]="commodityCodeClauseCodeRelationListData"
+            [gridConfig]="gridListConfig()"
+            [results]="commodityCodeClauseCodeRelationListData()"
             [stateGenericName]="gridListGenericName"
             [gridHelper]="gridListHelper"
             [lang]="vari[0]"
@@ -33,14 +33,16 @@
     <div class="row">
         <div class="col-sm-12">
             <dx-html-editor id='commodityCodeClauseCodeRelationHTMLEditor1' #clauseCodeHtmlEditor
-            [(value)]="memoText"
+            [value]="memoText()"
+            (valueChange)="memoText.set($event)"
             [readOnly]="true"
             (onFocusIn)="helpModalListener(vari[0].COMMENTS_GLOBAL, 'Comments_Global')"
         ></dx-html-editor>
 
         <tip-attachment-bar #clauseCodeAttachment
         [vari]="vari"
-        [(settings)]="clauseCodeAttachmentSettings"
+        [settings]="clauseCodeAttachmentSettings()"
+        (settingsChange)="clauseCodeAttachmentSettings.set($event)"
     ></tip-attachment-bar>
         </div>
     </div>
