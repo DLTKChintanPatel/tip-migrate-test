@@ -1,5 +1,5 @@
 'use strict';
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersService} from './spcParameters.service';
@@ -15,6 +15,7 @@ import { CommonModule } from '@angular/common';
     selector: 'spc-parameters',
     templateUrl: './spcParameters.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericCodeMaintenanceTabsComponent,
         CommonModule,

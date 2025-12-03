@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import * as lodash from 'lodash';
@@ -18,32 +18,36 @@ import { NavigationService } from '../../../../../services/navigation.service';
     selector: 'spc-past-results-list',
     templateUrl: './spcPastResultsList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule
-    ],    
+    ],
 })
 export class SpcPastResultsListComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsListService: SpcPastResultsListService;
     spcPastResultsGridContainer: string;
     spcPastResultsGridGenericName: string;
     domain: SpcPastResultsDomain;
-    spcPastResultsGridConfig: TipGridConfig<any>;
     @ViewChild('spcPastResultsGridComponent') spcPastResultsGridComponent: GridComponent;
     spcPastResultsGridHelper : GridHelper;
-    spcPastResultsRowData: any;
 
-    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router){
+    // Signal properties for grid
+    spcPastResultsGridConfig = signal<TipGridConfig<any> | null>(null);
+    spcPastResultsRowData = signal<any>(null);
+    gridData = signal<any[]>([]);
+
+    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router, private cdr: ChangeDetectorRef){
         super("spcPastResultsList", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
-        
+
         this.spcPastResultsListService = spcPastResultsListService;
         this.domain = spcPastResultsDomain;
         let self = this;
         this.spcPastResultsGridContainer = 'spcPastResultsGridContainer';
         this.spcPastResultsGridGenericName = 'spcPastResultsGridGenericName';
         this.domain.createMapSource();
-        
+
         this.subscribeToEventQueueService(this.domain, 'SPC_PAST_RESULTS_RECORD_CHANGED', () => {
             self.changeSelectedRow();
         });
@@ -55,6 +59,12 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
 
     ngOnInit(): void {
         super.onInit();
+
+        // Initialize gridData signal from domain
+        if (this.domain.gridData) {
+            this.gridData.set(this.domain.gridData);
+        }
+        this.cdr.markForCheck();
     }
 
     ngAfterViewInit(): void{
@@ -63,7 +73,18 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     }
 
     loadData() {
-        this.spcPastResultsGridConfig = this.getGridConfig();
+        this.spcPastResultsGridConfig.set(this.getGridConfig());
+        // Sync domain grid data to signal
+        if (this.domain.gridData) {
+            this.gridData.set(this.domain.gridData);
+        }
+        this.cdr.markForCheck();
+    }
+
+    // Helper method to update grid data signal
+    updateGridData(data: any[]): void {
+        this.gridData.set(data);
+        this.cdr.markForCheck();
     }
 
     getGridConfig() {
@@ -121,10 +142,12 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes([0]);
                    // e.component.option();
-                    self.spcPastResultsRowData = e.component.getSelectedRowsData()[0];
-                    if (self.spcPastResultsRowData) {
-                        this.domain.currentSelectedRecord = self.spcPastResultsRowData;
+                    const rowData = e.component.getSelectedRowsData()[0];
+                    self.spcPastResultsRowData.set(rowData);
+                    if (rowData) {
+                        this.domain.currentSelectedRecord = rowData;
                         this.domain.sessionAvailable = true;
+                        self.cdr.markForCheck();
                     }
                     let selectedRowData = e.component.getSelectedRowsData()[0];
                     if (selectedRowData) {
@@ -182,6 +205,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         };
         dataGrid.selectRows([key], false);
         dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
+        this.cdr.markForCheck();
     }
 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {

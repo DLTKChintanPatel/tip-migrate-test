@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import * as lodash from 'lodash';
@@ -27,6 +27,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'spc-past-results-query',
     templateUrl: './spcPastResultsQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         WorkOrderFindFormComponent,
@@ -61,7 +62,22 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
 
-    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router){
+    // Signal properties for query data
+    queryData = signal<any>({
+        sessionSn: null,
+        workOrder: null,
+        workCenter: null,
+        receiverNum: null,
+        partNumber: null,
+        partRevision: null,
+        operationCode: null,
+        machine: null,
+        sessionDate: null,
+        employee: null,
+        active: true
+    });
+
+    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router, private cdr: ChangeDetectorRef){
         super("spcPastResultsQuery", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
         this.spcPastResultsQueryService = spcPastResultsQueryService;
         this.angularDataService = angularDataService;
@@ -82,20 +98,44 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     ngOnInit(): void {
         super.onInit();
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
+
+        // Initialize signal from domain
+        if (this.domain.query) {
+            this.queryData.set(this.domain.query);
+        }
+
         if (this.stateParams.sessionSn != null) {
             this.query();
         }
+        this.cdr.markForCheck();
     }
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.query = {
-            "active": true
+        const defaultQuery = {
+            sessionSn: null,
+            workOrder: null,
+            workCenter: null,
+            receiverNum: null,
+            partNumber: null,
+            partRevision: null,
+            operationCode: null,
+            machine: null,
+            sessionDate: null,
+            employee: null,
+            active: true
         };
+        this.queryData.set(defaultQuery);
+        this.domain.query = defaultQuery;
+        this.cdr.markForCheck();
     }
 
     query() {
         // TODO: Fix hlog usage - $log.info( 'query' );
+
+        // Sync signal data back to domain before submitting
+        this.domain.query = this.queryData();
+
         if (this.domain.query.workOrder) {
             this.angularDataService.addMRUEntry('workOrderMRU', this.domain.query.workOrder);
         }
@@ -130,11 +170,32 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
                         this.domain.sessionAvailable = false;
                         this.domain.points = pointsData.spcPointList;
                         this.domain.createMapSource();
+                        this.cdr.markForCheck();
                         this.navigate(['/app/statisticalprocesscontrol/spcpastresults/spcpastresultslist'], {});
                     }
                 });
             }
         });
+    }
+
+    // Helper function to update query data property
+    updateQueryDataProperty(property: string, value: any): void {
+        this.queryData.update(q => {
+            const updated = { ...q };
+            updated[property] = value;
+            return updated;
+        });
+        this.cdr.markForCheck();
+    }
+
+    // Generic update function for query data changes
+    onQueryDataChange(property: string, event: any): void {
+        this.updateQueryDataProperty(property, event);
+    }
+
+    // Update function for tip-date-field component
+    onDateChange(property: string, event: any): void {
+        this.updateQueryDataProperty(property, event);
     }
 
     openWorkOrderFindForm() {
@@ -143,11 +204,11 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
 
     selectWorkOrderFind(selectedRow) {
         if (selectedRow) {
-            this.domain.query.workOrder = selectedRow.workOrder;
+            this.updateQueryDataProperty('workOrder', selectedRow.workOrder);
         }
     }
     workOrderFindFormClickOk(data) {
-        this.domain.query.workOrder = data.workOrder;
+        this.updateQueryDataProperty('workOrder', data.workOrder);
     }
 
     openReceiverFindForm () {
@@ -159,7 +220,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     receiverFindFormGridClickOK(selectedRow) {
        // angular.element('#receiverQuery').modal('hide');
         if (selectedRow && selectedRow[0] && selectedRow[0].receiverNum) {
-            this.domain.query.receiverNum = selectedRow[0].receiverNum;
+            this.updateQueryDataProperty('receiverNum', selectedRow[0].receiverNum);
         }
     }
 
@@ -171,8 +232,8 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     partNumberFindFormGridClickOK(selectedRows) {
        // angular.element('#partNumberQuery').modal('hide');
         if (selectedRows && selectedRows[0] && selectedRows[0].partNumber) {
-            this.domain.query.partNumber = selectedRows[0].partNumber;
-            this.domain.query.partRevision = selectedRows[0].partRevision;
+            this.updateQueryDataProperty('partNumber', selectedRows[0].partNumber);
+            this.updateQueryDataProperty('partRevision', selectedRows[0].partRevision);
         }
     }
 
@@ -185,7 +246,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
 
     selectOperationFind(selectedRow) {
         if (selectedRow && selectedRow[0] && selectedRow[0].operationCode) {
-            this.domain.query.operationCode = selectedRow[0].operationCode;
+            this.updateQueryDataProperty('operationCode', selectedRow[0].operationCode);
         }
     }
 
@@ -195,7 +256,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
 
     machineCodeFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0] && selectedRows[0].machine) {
-            this.domain.query.machine = selectedRows[0].machine;
+            this.updateQueryDataProperty('machine', selectedRows[0].machine);
         }
     }
 
@@ -205,7 +266,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
 
     loginIdFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
-            this.domain.query.employee = selectedRows[0].loginId;
+            this.updateQueryDataProperty('employee', selectedRows[0].loginId);
         }
     }
 
@@ -215,7 +276,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
 
     workCenterFindFormGridClickOK(selectedRow) {
         if (selectedRow) {
-            this.domain.query.workCenter = selectedRow[0].workCenter;
+            this.updateQueryDataProperty('workCenter', selectedRow[0].workCenter);
         }
     }
 }
