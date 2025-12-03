@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -374,7 +375,11 @@ public class InterfacePurgeRecordService {
     private String getWhereClause(String tableName, String parentTableName, List<String> parentJoinColumns) {
         StringBuilder sb = new StringBuilder();
         String firstCol = parentJoinColumns.get(0);
-        sb.append(" SELECT DISTINCT ").append(tableName).append(".").append(firstCol).append(" FROM ").append(tableName).append(" WITH (NOLOCK) ");
+        boolean isMSSQL = ConnectionStats.SUPPORTED_DATABASES.MSSQL.equals(ConnectionStats.USED_DATABASE);
+        sb.append(" SELECT DISTINCT ").append(tableName).append(".").append(firstCol).append(" FROM ").append(tableName);
+        if (isMSSQL) {
+            sb.append(" WITH (NOLOCK) ");
+        }
         sb.append(" WHERE BUSINESS_UNIT = :businessUnit");
         parentJoinColumns.forEach(column -> {
             sb.append(" AND ").append(tableName).append(".").append(column);
