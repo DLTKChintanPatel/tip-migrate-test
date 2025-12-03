@@ -18,6 +18,36 @@
                             </div>
                             <div id="auditTrailCollapse{{i}}" class="panel-collapse collapse">
                                 <div class="panel-body">
+                                    <!-- Criteria Code and Description text fields for RI Criteria section -->
+                                    <div class="row" [hidden]="auditTrailModule !== 'RI' || i !== 2" style="margin-bottom: 10px;">
+                                        <div class="col-md-3">
+                                            <div class="form-group" style="margin-bottom: 0;">
+                                                <label class="control-label" style="display: inline-block; width: 40%; margin-right: 5px;">Criteria Code:</label>
+                                                <input type="text" class="form-control" style="display: inline-block; width: 55%;" [value]="currentCriteriaCode" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group" style="margin-bottom: 0;">
+                                                <label class="control-label" style="display: inline-block; width: 30%; margin-right: 5px;">Description:</label>
+                                                <input type="text" class="form-control" style="display: inline-block; width: 65%;" [value]="currentCriteriaDesc" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <button type="button" class="btn" title="First" [disabled]="isFirstCriteria()" (click)="navigateToFirstCriteria()">
+                                                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                                            </button>
+                                            <button type="button" class="btn" title="Previous" [disabled]="isFirstCriteria()" (click)="navigateToPreviousCriteria()">
+                                                <i class="glyphicon glyphicon-backward noMargin"></i>
+                                            </button>
+                                            <button type="button" class="btn" title="Next" [disabled]="isLastCriteria()" (click)="navigateToNextCriteria()">
+                                                <i class="glyphicon glyphicon-forward noMargin"></i>
+                                            </button>
+                                            <button type="button" class="btn" title="Last" [disabled]="isLastCriteria()" (click)="navigateToLastCriteria()">
+                                                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
                                     <tip-grid
                                         #auditGrid
                                         [gridContainer]="auditTrailGridContainers[i]"
@@ -26,6 +56,7 @@
                                         [lang]="vari[0]"
                                         [gridHelper]="auditTrailGridHelpers[i]"
                                     ></tip-grid>
+
                                     <div class="row" [hidden]="auditTrailModule !== 'IP' || i != 0">
                                         <div class="col-md-12">
                                             <label class="wrap-lablel equal-margin" title="{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}">{{vari[0].REVERSAl_CLOSURE_EDIT_COMMENT}}</label>
