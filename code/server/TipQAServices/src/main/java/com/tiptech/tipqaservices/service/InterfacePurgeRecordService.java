@@ -374,7 +374,7 @@ public class InterfacePurgeRecordService {
     private String getWhereClause(String tableName, String parentTableName, List<String> parentJoinColumns) {
         StringBuilder sb = new StringBuilder();
         String firstCol = parentJoinColumns.get(0);
-        sb.append(" SELECT DISTINCT ").append(tableName).append(".").append(firstCol).append(" FROM ").append(tableName);
+        sb.append(" SELECT DISTINCT ").append(tableName).append(".").append(firstCol).append(" FROM ").append(tableName).append(" WITH (NOLOCK) ");
         sb.append(" WHERE BUSINESS_UNIT = :businessUnit");
         parentJoinColumns.forEach(column -> {
             sb.append(" AND ").append(tableName).append(".").append(column);
