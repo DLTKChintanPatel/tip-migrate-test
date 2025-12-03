@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { RouterModule } from '@angular/router';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +11,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import lodash from 'lodash';
-import BaseComponentController from '../../baseComponent.controller';
 import { OperationCodeService } from './operationCode.service';
 import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,18 +18,15 @@ import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from './../../common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils'
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
-import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
-import { sfePwAdminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sfePwAdminResponseDTO.model';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
 import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../../utils/objectUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipOperationUpdateFormComponent } from 'src/sm_client/app/components/common/tipOperationUpdateForm/tipOperationUpdateForm.component';
 import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 import { OperationCodeCommonController } from './operationCodeCommon.controller';
+
 @Component({
 	selector: 'operation-code',
     templateUrl: './operationCode.html',
@@ -40,9 +36,9 @@ import { OperationCodeCommonController } from './operationCodeCommon.controller'
         RouterModule,
         DxCheckBoxModule,
         GridComponent,
-        FormsModule,
-        TipOperationUpdateFormComponent
-    ],  })
+        FormsModule
+    ]
+})
 export class OperationCodeComponent extends  OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
     angularDataService : AngularDataService;

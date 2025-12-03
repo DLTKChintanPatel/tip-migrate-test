@@ -12,9 +12,6 @@ import NonconformanceService from "../nonconformance.service";
 import { NcIdentificationService } from "./ncIdentification.service";
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipQaUiLabelComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component";
-import { ValidationSetupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/validation-setup/validation-setup.component";
-import { TipQaUiDropDownComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-drop-down/tip-qa-ui-drop-down.component";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -127,9 +124,8 @@ import { StandardDispositionListRequestDTO } from "src/sm_client/app/common/data
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { GStandardDisp } from "src/sm_client/app/common/dataservice/domain/gStandardDisp.model";
-import { NcTypeListModal, NcTypeListParams } from "src/sm_client/app/components/common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeListParams } from "src/sm_client/app/components/common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 
 type SerialNumberObjectType = {
@@ -157,15 +153,11 @@ type physAccountabilityDataType = {
         CommonModule,
         FormsModule,
         TipQaUiComponent,
-        TipQaUiLabelComponent,
-        ValidationSetupComponent,
-        TipQaUiDropDownComponent,
         WorkOrderFindFormComponent,
         TipUiSortableComponent,
         PartNumberFindFormComponent,
         GridComponent,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent,
         ModelNumberFindFormComponent,
         BinLocationFindFormComponent,
         PoNumberFindFormComponent,
@@ -190,8 +182,7 @@ type physAccountabilityDataType = {
         WorkOrderFindFormComponent,
         ManufacturerFindFormComponent,
         WorkCenterFindFormComponent,
-        TipTwoPaneFormComponent,
-        NcTypeListModal
+        TipTwoPaneFormComponent
     ],
 })
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {

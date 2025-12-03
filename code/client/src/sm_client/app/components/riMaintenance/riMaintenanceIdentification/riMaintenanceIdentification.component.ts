@@ -51,8 +51,6 @@ import { NcCustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { AttachmentModuleName } from '../../baseComponent.controller';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 @Component({
@@ -86,7 +84,6 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         WarehouseFindFormComponent,
         TipAdminUiDrawerComponent,
         RiAuditTrail,
-        LanguageOptionsComponent,
         TipUiSortableComponent
     ]
 })

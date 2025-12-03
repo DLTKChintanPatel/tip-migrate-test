@@ -6,7 +6,6 @@ import { FormsModule } from '@angular/forms';
 import { NavigationService } from '../../services/navigation.service';
 import $log from 'hlog';
 import lodash from "lodash";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
@@ -49,14 +48,6 @@ import { ClipboardLinkParamsType } from "../../utils/utilTypes";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 import { TipNavigationEvent } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { CaListComponent } from "./caList/caList.component";
-import { CaIdentificationComponent } from "./caIdentification/caIdentification.component";
-import { CaApprovalsComponent } from "./caApprovals/caApprovals.component";
-import { CaFollowUpComponent } from "./caFollowUp/caFollowUp.component";
-import { CaClosureComponent } from "./caClosure/caClosure.component";
-import { CaActionHistoryComponent } from "./caActionHistory/caActionHistory.component";
-import { CaTaskPlanComponent } from "./caTaskPlan/caTaskPlan.component";
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -84,19 +75,9 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipInfoDrilldownComponent,
         GridComponent,
-        TipAttachmentBarComponent,
         TipEmailReportComponent,
         LoginIdFindFormComponent,
         DxTextBoxModule,
-        //CaAdministrationCompo,
-        //CaProcessReportTypeModule,
-        CaListComponent,
-        CaIdentificationComponent,
-        CaApprovalsComponent,
-        CaFollowUpComponent,
-        CaClosureComponent,
-        CaActionHistoryComponent,
-        CaTaskPlanComponent,
         Popup5WhyComponent,
         TipPopupComponent
     ]

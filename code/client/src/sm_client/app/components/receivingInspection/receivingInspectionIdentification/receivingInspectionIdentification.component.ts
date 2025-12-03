@@ -37,22 +37,16 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { TipModelNumberInfoFormComponent } from 'src/sm_client/app/components/common/tipModelNumberInfoForm/tipModelNumberInfoForm.component';
 import { FindFormModelNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormModelNumberRequestDTO.model';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { RiAuditTrail, RiAuditTrailModalParams } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { RiAuditTrail } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
 import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
@@ -64,11 +58,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        PoNumberFindFormComponent,
         LocationFindFormComponent,
-        PartNumberFindFormComponent,
-        ManufacturerFindFormComponent,
-        SupplierFindFormComponent,
         LoginIdFindFormComponent,
         PartCriticalityFindFormComponent,
         ProjectFindFormComponent,
@@ -82,7 +72,6 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         RiAuditTrail,
         RISerialNumber,

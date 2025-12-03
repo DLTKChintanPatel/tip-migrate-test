@@ -3,7 +3,6 @@ import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicCom
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import $log from 'hlog';
 import lodash from "lodash";
@@ -75,7 +74,6 @@ import { ChangeManagementDomain } from "../../changeManagement/changeManagement.
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { map } from "rxjs/operators";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 import { LocationWorkCenterRelDTO } from "src/sm_client/app/common/dataservice/dto/locationWorkCenterRelDTO.model";
@@ -86,12 +84,8 @@ import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData, EditingStartEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { getCustomerName, populateCustomerName } from "src/sm_client/app/utils/customerUtils";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { ProcessFindFormComponent } from "../../common/findFormAngular/processFindForm/processFindForm.component";
-import { CommodityFindFormComponent } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import { DxTextBoxComponent, DxTextBoxModule } from "devextreme-angular";
+import { DxTextBoxModule } from "devextreme-angular";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -111,11 +105,9 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
         TipUiSortableComponent,
         GridComponent,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent,
         WorkOrderFindFormComponent,
         AuditFindFormComponent,
         TipValidationTypeInfoComponent,
-		TipInfoDrilldownComponent,
 		TipValidationTypeInfoComponent,
 		AlternatePartFindFormComponent,
 		ContractFindFormComponent,
@@ -127,13 +119,11 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 		ProductSubGroupFindFormComponent,
 		ProgramFindFormComponent,
 		PoNumberFindFormComponent,
-		ProcessFindFormComponent,
 		ProjectFindFormComponent,
 		SupplierFindFormComponent,
 		WorkCenterFindFormComponent,
 		DataSegmentFindFormComponent,
 		LoginIdFindFormComponent,
-		CommodityFindFormComponent,
 		CorrectiveActionFindFormComponent,
 		NonconformanceFindFormComponent,
 		ComplaintFindFormComponent,

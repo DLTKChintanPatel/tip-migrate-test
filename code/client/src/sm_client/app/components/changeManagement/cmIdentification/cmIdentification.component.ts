@@ -41,7 +41,6 @@ import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.do
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
-import { map } from "rxjs/operators";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
@@ -75,7 +74,6 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
-        TipAttachmentBarComponent,
         TipQaUiComponent,
         TipUiSortableComponent,
         TipValidationTypeInfoComponent

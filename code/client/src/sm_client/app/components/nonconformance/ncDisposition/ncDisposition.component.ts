@@ -120,9 +120,8 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         DxCheckBoxModule,
-        GridComponent,
-        NcTypeListModal
-    ],
+        GridComponent
+    ]
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

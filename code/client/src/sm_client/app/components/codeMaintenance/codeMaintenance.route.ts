@@ -145,15 +145,15 @@ export const CodeMaintenanceRoute: Routes = [{
                 },
                 {
                     path: 'assetcriticalitycodequery',
-                    loadComponent: () => import('./assetCriticalitycode/assetCriticalitycodeQuery/assetCriticalityCodeQuery.component').then(m => m.AssetCriticalityCodeQuery)
+                    loadComponent: () => import('./assetCriticalitycode/assetCriticalityCodeQuery/assetCriticalityCodeQuery.component').then(m => m.AssetCriticalityCodeQuery)
                 },
                 {
                     path: 'assetcriticalitycodelist',
-                    loadComponent: () => import('./assetCriticalitycode/assetCriticalitycodeList/assetCriticalityCodeList.component').then(m => m.AssetCriticalityCodeList)
+                    loadComponent: () => import('./assetCriticalitycode/assetCriticalityCodeList/assetCriticalityCodeList.component').then(m => m.AssetCriticalityCodeList)
                 },
                 {
                     path: 'assetcriticalitycodeformview',
-                    loadComponent: () => import('./assetCriticalitycode/assetCriticalitycodeFormView/assetCriticalityCodeFormView.component').then(m => m.AssetCriticalityCodeFormView)
+                    loadComponent: () => import('./assetCriticalitycode/assetCriticalityCodeFormView/assetCriticalityCodeFormView.component').then(m => m.AssetCriticalityCodeFormView)
                 }
             ]
         },
@@ -513,15 +513,15 @@ export const CodeMaintenanceRoute: Routes = [{
                 },
                 {
                     path: 'stockroomquery',
-                    loadComponent: () => import('./stockRoom/stockRoomQuery/stockroomQuery.component').then(m => m.StockroomQuery)
+                    loadComponent: () => import('./stockRoom/stockroomQuery/stockroomQuery.component').then(m => m.StockroomQuery)
                 },
                 {
                     path: 'stockroomlist',
-                    loadComponent: () => import('./stockRoom/stockRoomList/stockroomList.component').then(m => m.StockroomList)
+                    loadComponent: () => import('./stockRoom/stockroomList/stockroomList.component').then(m => m.StockroomList)
                 },
                 {
                     path: 'stockroomformview',
-                    loadComponent: () => import('./stockRoom/stockRoomFormView/stockroomFormView.component').then(m => m.StockroomFormView)
+                    loadComponent: () => import('./stockRoom/stockroomFormView/stockroomFormView.component').then(m => m.StockroomFormView)
                 }
             ]
         },

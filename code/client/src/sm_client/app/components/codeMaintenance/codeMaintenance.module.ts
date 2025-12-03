@@ -47,7 +47,6 @@ import { FailureModeModule } from "./failureMode/failureMode.module";
 import { ChangeClassificationModule } from "./changeClassification/changeClassification.module";
 import { PreventionControlModule } from "./preventionControl/preventionControl.module";
 import { EnvironmentModule } from './environment/environment.module';
-import { StockroomModule } from './stockRoom/stockroom.module';
 import { StockRoomLocationModule } from './stockRoomLocation/stockRoomLocation.module';
 import { EventLocationModule } from "./eventLocation/eventLocation.module";
 import { ChangePriorityModule } from "./changePriority/changePriority.module";
@@ -65,7 +64,6 @@ import { TmTrainingTypeModule } from "./tmTrainingType/tmTrainingType.module";
 import { ChangeDispositionModule } from "./changeDisposition/changeDisposition.module";
 import { AssetCategoryModule } from "./assetCategory/assetCategory.module";
 import { AssetClassificationModule } from "./assetClassification/assetClassification.module";
-import { AssetCriticalityCodeModule } from "./assetCriticalitycode/assetCriticalityCode.module";
 import { FederalSupplyCodeModule } from "./federalSupplyCode/federalSupplyCode.module";
 import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
@@ -104,7 +102,6 @@ import { LocationCodeModule } from "./locationCode/locationCode.module";
 import { CommodityCodeModule } from "./commodityCode/commodityCode.module";
 import { GtassetscurrentlyinuseModule } from "./gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse.module";
 import { GtCertificationLetterModule } from "./gtCertificationLetter/gtCertificationLetter.module";
-import { GtReprintReceipts } from "./gtReprintReceipts/gtReprintReceipts.component";
 import { GtreprintreceiptsModule } from "./gtReprintReceipts/gtReprintReceipts.module";
 import { GtpmscheduleModule } from "./gtPMSchedule/gtPMSchedule.module";
 import { ReorderPointModule } from "./reorderPoint/reorderPoint.module";
@@ -123,7 +120,6 @@ import { ProgramToNotificationRelationModule } from "./programToNotificationRela
 import { AssetRepairModule } from './assetRepair/assetRepair.module';
 import { CustomerMasterModule } from "./customerMaster/customerMaster.module";
 import { PartGroupModule } from "./partGroup/partGroup.module";
-import { SpecificInstructionModule } from "./specificInstruction/specificInstruction.module";
 import { EventsModule } from "./events/events.module";
 import { DataSegmentModule } from "./dataSegment/dataSegment.module";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -186,7 +182,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         ChangeClassificationModule,
         PreventionControlModule,
         EnvironmentModule,
-        StockroomModule,
         StockRoomLocationModule,
         PreventionControlModule,
         ChangePriorityModule,
@@ -205,7 +200,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         ChangeDispositionModule,
         AssetCategoryModule,
         AssetClassificationModule,
-        AssetCriticalityCodeModule,
         FederalSupplyCodeModule,
         IntervalTypeModule,
         ProcedureCodeModule,
@@ -260,7 +254,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         EventsModule,
         CustomerMasterModule,
         PartGroupModule,
-        SpecificInstructionModule,
         DataSegmentModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,

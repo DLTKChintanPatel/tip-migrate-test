@@ -9,7 +9,6 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } fr
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
 import lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
@@ -58,7 +57,6 @@ import { RiSkipLotRequestDTO } from '../../common/dataservice/dto/riSkipLotReque
 import { SiCreateResponseDTO } from '../../common/dataservice/dto/siCreateResponseDTO.model';
 import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 @Component({
     selector: 'receiving-inspection',
@@ -81,8 +79,6 @@ import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip
         SupplierFindFormComponent,
         ManufacturerFindFormComponent,
         PartFamilyFindFormComponent,
-        DataSegmentFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent,
         TipEmailReportComponent,
         RIInitiation,
         RISerialNumber,
