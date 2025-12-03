@@ -295,7 +295,6 @@ public class NcTypeHist extends DomainBase {
     private String reqTaskActionDueDate;
     private String statusForTaskEmail;
     private String sendTaskEmailAssigned;
-    private String notiTempltAssigned;
     private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
     private Integer taskEscNotify;
@@ -2610,14 +2609,6 @@ public class NcTypeHist extends DomainBase {
 
     public void setSendTaskEmailAssigned(String sendTaskEmailAssigned) {
         this.sendTaskEmailAssigned = sendTaskEmailAssigned;
-    }
-
-    public String getNotiTempltAssigned() {
-        return this.notiTempltAssigned;
-    }
-
-    public void setNotiTempltAssigned(String notiTempltAssigned) {
-        this.notiTempltAssigned = notiTempltAssigned;
     }
 
     public String getSendTaskEmailApproved() {
