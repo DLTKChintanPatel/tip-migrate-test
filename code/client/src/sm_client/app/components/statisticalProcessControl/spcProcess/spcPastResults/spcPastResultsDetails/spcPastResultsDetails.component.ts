@@ -1,6 +1,6 @@
 // LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -121,14 +121,14 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     customizePointXbarData: any;
     adaptiveLayoutXbarDataExtended: any;
     zoomAndPanXbar: any;
-    @ViewChild('xbarChart', { static: false }) xbarChartComponent: DxChartComponent;
-    @ViewChild('xbarChartExpanded', { static: false }) xbarChartExpandedComponent: DxChartComponent;
-    @ViewChild('histogramChart', { static: false }) histogramChartComponent: DxChartComponent;
-    @ViewChild('histogramChartExpanded', { static: false }) histogramChartExpandedComponent: DxChartComponent;
-    @ViewChild('rangeChart', { static: false }) rangeChartComponent: DxChartComponent;
-    @ViewChild('rangeChartExpanded', { static: false }) rangeChartExpandedComponent: DxChartComponent;
-    @ViewChild('runChart', { static: false }) runChartComponent: DxChartComponent;
-    @ViewChild('runChartExpanded', { static: false }) runChartExpandedComponent: DxChartComponent;
+    xbarChartComponent = viewChild<DxChartComponent>('xbarChart');
+    xbarChartExpandedComponent = viewChild<DxChartComponent>('xbarChartExpanded');
+    histogramChartComponent = viewChild<DxChartComponent>('histogramChart');
+    histogramChartExpandedComponent = viewChild<DxChartComponent>('histogramChartExpanded');
+    rangeChartComponent = viewChild<DxChartComponent>('rangeChart');
+    rangeChartExpandedComponent = viewChild<DxChartComponent>('rangeChartExpanded');
+    runChartComponent = viewChild<DxChartComponent>('runChart');
+    runChartExpandedComponent = viewChild<DxChartComponent>('runChartExpanded');
     adaptiveLayoutHistogramBinsExpanded: any;
     adaptiveLayoutRangeDataExpanded: any;
     zoomAndPanRangeChart: any;
@@ -611,8 +611,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.adaptiveLayoutXbarDataExtended = { "width": 1000, "height": 600 };
 
         setTimeout(() => {
-            this.xbarChartComponent?.instance.render();
-            this.xbarChartExpandedComponent?.instance.render();
+            this.xbarChartComponent()?.instance.render();
+            this.xbarChartExpandedComponent()?.instance.render();
           }, 10);
 
     }
@@ -716,8 +716,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         }
         this.adaptiveLayoutHistogramBinsExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.histogramChartComponent?.instance.render();
-            this.histogramChartExpandedComponent?.instance.render();
+            this.histogramChartComponent()?.instance.render();
+            this.histogramChartExpandedComponent()?.instance.render();
         }, 10);
         // this.customizePointHistogramBins = (point) => {
         //     var color = this.argument < this.specMax || this.argument > this.specMax ? '#bbb8b8' : '#00ced1';
@@ -966,8 +966,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
         this.adaptiveLayoutRangeDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.rangeChartComponent?.instance.render();
-            this.rangeChartExpandedComponent?.instance.render();
+            this.rangeChartComponent()?.instance.render();
+            this.rangeChartExpandedComponent()?.instance.render();
         }, 10);
         // this.rangeChart = {
         //     "dataSource":           this.rangeData,
@@ -1128,8 +1128,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         };
         this.adaptiveLayoutRunDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.runChartComponent?.instance.render();
-            this.runChartExpandedComponent?.instance.render();
+            this.runChartComponent()?.instance.render();
+            this.runChartExpandedComponent()?.instance.render();
         }, 10);
         // this.runChart = {
         //     "dataSource":           this.runData,

@@ -1,5 +1,5 @@
 'use strict';
-import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersService} from './spcParameters.service';
@@ -27,7 +27,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     domain: SpcParametersDomain;
     tipSharedService: TipSharedService;
 
-    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    downloadModuleTypeSettingsComponent = viewChild.required<DownloadModuleTypeSettingsComponent>(DownloadModuleTypeSettingsComponent);
 
     constructor(spcParametersService: SpcParametersService, spcParametersDomain: SpcParametersDomain,
                 tipSharedService: TipSharedService, protected router: Router) {
@@ -181,7 +181,7 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("SPC", this.domain.currentSelectedRecord.businessUnit);
+        this.downloadModuleTypeSettingsComponent().showDownloadModuleTypeSettingsModal("SPC", this.domain.currentSelectedRecord.businessUnit);
     }
 
     updateDmWhereUsedList(): void {

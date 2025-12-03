@@ -128,10 +128,12 @@
                        (ngModelChange)="onTextInputChange('riEmailRecipient', $event)"
                        name="none" autocomplete="off"
                        (focus)="helpModalListener(vari[0].RI_EMAIL_RECIPIENT, 'RI_Email_Recipient')">
-                <span (click)="openLoginIdForm('riEmailRecipient')"
-                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                      *ngIf="!isActiveControlRulesFieldDisabled()" class="form-control-feedback"><i
-                    class="fa fa-ellipsis-v"></i></span>
+                @if (!isActiveControlRulesFieldDisabled()) {
+                    <span (click)="openLoginIdForm('riEmailRecipient')"
+                          style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                          class="form-control-feedback"><i
+                        class="fa fa-ellipsis-v"></i></span>
+                }
             </div>
         </div>
         <div class="row equal-margin">
@@ -153,10 +155,12 @@
                        (ngModelChange)="onTextInputChange('ipEmailRecipient', $event)"
                        name="none" autocomplete="off"
                        (focus)="helpModalListener(vari[0].IP_TI_EMAIL_RECIPIENT, 'IP_TI_Email_Recipient')">
-                <span (click)="openLoginIdForm('ipEmailRecipient')"
-                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                      *ngIf="!isActiveControlRulesFieldDisabled()" class="form-control-feedback"><i
-                    class="fa fa-ellipsis-v"></i></span>
+                @if (!isActiveControlRulesFieldDisabled()) {
+                    <span (click)="openLoginIdForm('ipEmailRecipient')"
+                          style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                          class="form-control-feedback"><i
+                        class="fa fa-ellipsis-v"></i></span>
+                }
             </div>
         </div>
         <div class="row equal-margin">
@@ -178,10 +182,12 @@
                        (ngModelChange)="onTextInputChange('shopEmailRecipient', $event)"
                        name="none" autocomplete="off"
                        (focus)="helpModalListener(vari[0].SHOP_EMAIL_RECIPIENT, 'Shop_Email_Recipient')">
-                <span (click)="openLoginIdForm('shopEmailRecipient')"
-                      style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                      *ngIf="!isActiveControlRulesFieldDisabled()" class="form-control-feedback"><i
-                    class="fa fa-ellipsis-v"></i></span>
+                @if (!isActiveControlRulesFieldDisabled()) {
+                    <span (click)="openLoginIdForm('shopEmailRecipient')"
+                          style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                          class="form-control-feedback"><i
+                        class="fa fa-ellipsis-v"></i></span>
+                }
             </div>
         </div>
         <br><br><br>
@@ -196,8 +202,10 @@
 </div>
 
 <!-- Find Form -->
-<tip-login-id-find-form
-    [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)">
-</tip-login-id-find-form>
+@if (loginIdFindForm.componentLoaded) {
+    <tip-login-id-find-form
+        [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)">
+    </tip-login-id-find-form>
+}
 
 

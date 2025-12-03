@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import * as lodash from 'lodash';
@@ -51,13 +51,13 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     workCenterMRUValues: string[];
     messageDialogBoxService: MessageDialogBoxService;
     tipSharedService: TipSharedService;
-    @ViewChild(WorkOrderFindFormComponent) workOrderFindForm: WorkOrderFindFormComponent;
-    @ViewChild(ReceiverFindFormComponent) receiverFindForm: ReceiverFindFormComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
-    @ViewChild(OperationFindFormComponent) operationFindForm: OperationFindFormComponent;
-    @ViewChild(MachineCodeFindFormComponent) machineCodeFindForm: MachineCodeFindFormComponent;
-    @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
-    @ViewChild(WorkCenterFindFormComponent) workCenterFindForm: WorkCenterFindFormComponent;
+    workOrderFindForm = viewChild.required<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
+    receiverFindForm = viewChild.required<ReceiverFindFormComponent>(ReceiverFindFormComponent);
+    partNumberFindForm = viewChild.required<PartNumberFindFormComponent>(PartNumberFindFormComponent);
+    operationFindForm = viewChild.required<OperationFindFormComponent>(OperationFindFormComponent);
+    machineCodeFindForm = viewChild.required<MachineCodeFindFormComponent>(MachineCodeFindFormComponent);
+    loginIdFindForm = viewChild.required<LoginIdFindFormComponent>(LoginIdFindFormComponent);
+    workCenterFindForm = viewChild.required<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
     opFindParams: any;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
@@ -199,7 +199,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     }
 
     openWorkOrderFindForm() {
-        this.workOrderFindForm.showFindForm();
+        this.workOrderFindForm().showFindForm();
     }
 
     selectWorkOrderFind(selectedRow) {
@@ -214,7 +214,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     openReceiverFindForm () {
         // angular.element('#receiverQuery').modal('show');
         // openReceiverFindForm( this );
-        this.receiverFindForm.showFindForm();
+        this.receiverFindForm().showFindForm();
     }
 
     receiverFindFormGridClickOK(selectedRow) {
@@ -225,7 +225,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     }
 
     openPartNumberFindForm() {
-        this.partNumberFindForm.showFindForm(false);
+        this.partNumberFindForm().showFindForm(false);
         //openPartNumberFindForm(this, true);
     }
 
@@ -240,8 +240,8 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     openOperationFindForm () {
          this.opFindParams = {};
         this.opFindParams.appliesTo = [ 'APPLIES_TO_SPC' ];
-        this.operationFindForm.showFindForm();
-        
+        this.operationFindForm().showFindForm();
+
     }
 
     selectOperationFind(selectedRow) {
@@ -251,7 +251,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     }
 
     openMachineCodeFindForm() {
-       this.machineCodeFindForm.showFindForm(false);
+       this.machineCodeFindForm().showFindForm(false);
     }
 
     machineCodeFindFormGridClickOK(selectedRows) {
@@ -261,7 +261,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     }
 
     openLoginIdFindForm() {
-        this.loginIdFindForm.showFindForm(false);
+        this.loginIdFindForm().showFindForm(false);
     }
 
     loginIdFindFormGridClickOK(selectedRows) {
@@ -271,7 +271,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     }
 
     openWorkCenterFindForm() {
-        this.workCenterFindForm.showFindForm();
+        this.workCenterFindForm().showFindForm();
     }
 
     workCenterFindFormGridClickOK(selectedRow) {

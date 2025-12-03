@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -37,8 +37,8 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
     memoLoading = signal<boolean>(false);
     commentsAttachSettings = signal<TipAttachmentSettings | null>(null);
 
-    @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
-    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    commentsTextEditor = viewChild.required<DxHtmlEditorComponent>("commentsTextEditor");
+    commentsAttachmentBar = viewChild.required<TipAttachmentBarComponent>("commentsAttachment");
 
     constructor(spcParametersCommentsService: SpcParametersCommentsService, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, protected router: Router) {
         super("spcParametersComments", spcParametersDomain, tipSharedService, router);
@@ -82,7 +82,7 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
         };
         this.commentsAttachSettings.set(settings);
         this.setupAttachBars(settings);
-        this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar];
+        this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar()];
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {
@@ -116,7 +116,7 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
+        setHtmlConfigToComponent(this.commentsTextEditor(), editorConfig);
     }
 
     loadMemoText() {

@@ -17,7 +17,9 @@
                 <div class="col-sm-9 input-group add-on has-feedback">
                     <input id='spcPastResultsQuery2' type="text" list="workOrderMRUList" class="form-control input" [ngModel]="queryData().workOrder" (ngModelChange)="onQueryDataChange('workOrder', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
                     <datalist id="workOrderMRUList">
-                        <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                        @for (mruData of workOrderMRUValues; track mruData) {
+                            <option value="{{mruData}}"></option>
+                        }
                     </datalist>
                     <span (click)="openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -29,7 +31,9 @@
                 <div class="col-sm-9 input-group add-on has-feedback">
                     <input id='spcPastResultsQuery3' type="text" list="workCenterMRUList" class="form-control input" [ngModel]="queryData().workCenter" (ngModelChange)="onQueryDataChange('workCenter', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
                     <datalist id="workCenterMRUList">
-                        <option *ngFor="let mruData of workCenterMRUValues" value="{{mruData}}"></option>
+                        @for (mruData of workCenterMRUValues; track mruData) {
+                            <option value="{{mruData}}"></option>
+                        }
                     </datalist>
                     <span (click)="openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -50,7 +54,9 @@
                 <div class="col-sm-9 input-group add-on has-feedback">
                     <input id='spcPastResultsQuery5' type="text" list="partNumberMRUList" class="form-control input" [ngModel]="queryData().partNumber" (ngModelChange)="onQueryDataChange('partNumber', $event)" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:3')">
                     <datalist id="partNumberMRUList">
-                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                            <option value="{{partNumberMRUData}}"></option>
+                        }
                     </datalist>
                     <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>

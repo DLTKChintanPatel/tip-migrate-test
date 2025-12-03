@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -28,14 +28,19 @@ export class SpcParametersControl extends SpcParametersCommonController implemen
     domain: SpcParametersDomain;
     loginIdFor: string;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
+    loginIdFindFormComponent = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
 
     constructor(spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, protected router: Router) {
         super("spcParametersControl", spcParametersDomain, tipSharedService, router);
         this.domain = spcParametersDomain;
+
+        // Set up effect to call componentSetter when viewChild is available
+        effect(() => {
+            const component = this.loginIdFindFormComponent();
+            if (component) {
+                this.loginIdFindForm.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
