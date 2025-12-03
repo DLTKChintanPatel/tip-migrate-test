@@ -1,6 +1,6 @@
 // LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -25,6 +25,7 @@ let standaloneController:any = null;
     selector: 'spc-past-results-details',
     templateUrl: './spcPastResultsDetails.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxChartModule,
@@ -34,9 +35,30 @@ let standaloneController:any = null;
 export class SpcPastResultsDetailsComponent extends BaseComponentController implements OnInit, OnDestroy{
     spcPastResultsDetailsService: SpcPastResultsDetailsService;
     domain: SpcPastResultsDomain;
-    xbarData: any[];
-    rangeData: any[];
-    runData: any[];
+
+    // Signal properties for reactive data
+    xbarData = signal<any[]>([]);
+    rangeData = signal<any[]>([]);
+    runData = signal<any[]>([]);
+    histogramBins = signal<any[]>([]);
+
+    // Signal properties for UI state
+    showingXbarSigmaZones = signal<boolean>(false);
+    showingRangeSigmaZones = signal<boolean>(false);
+    xbarChartIsExpanded = signal<boolean>(false);
+    histogramChartIsExpanded = signal<boolean>(false);
+    rangeChartIsExpanded = signal<boolean>(false);
+    runChartIsExpanded = signal<boolean>(false);
+
+    // Signal properties for display values
+    cp = signal<number>(0);
+    cpk = signal<number>(0);
+
+    // Signal properties for selected data
+    selectedSubgroupData = signal<any>({});
+    selectedPointData = signal<any>({});
+
+    // Regular properties (non-reactive, set once during config)
     xbarBar: number;
     rbar: number;
     xucl: number;
@@ -46,8 +68,6 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     specMax: number;
     target: number;
     specMin: number;
-    cp: number;
-    cpk: number;
     xbarGraphMax: number;
     xbarGraphMin: number;
     rangeGraphMax: number;
@@ -57,19 +77,10 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     histogramYMax: number;
     histogramXMin: number;
     histogramXMax: number;
-    histogramBins: any[];
     subgroupRange: number[];
     runRange: number[];
     subgroupData: any[];
     pointData: any[];
-    showingXbarSigmaZones: boolean;
-    showingRangeSigmaZones: boolean;
-    xbarChartIsExpanded: boolean;
-    histogramChartIsExpanded: boolean;
-    rangeChartIsExpanded: boolean;
-    runChartIsExpanded: boolean;
-    selectedSubgroupData: any;
-    selectedPointData: any;
     messageDialogBoxService: MessageDialogBoxService;
     setup: any;
     xbarChart: any;
@@ -124,7 +135,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
 
-    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef){
         let name;
         if (spcPastResultsDomain.standalone) {
             name = "spcPastResultsDetailsStandalone";
@@ -166,12 +177,27 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
     ngOnInit(): void {
         super.onInit();
+        this.cdr.markForCheck();
     }
 
     clearValues() {
-        this.xbarData = [];
-        this.rangeData = [];
-        this.runData = [];
+        // Clear signal properties
+        this.xbarData.set([]);
+        this.rangeData.set([]);
+        this.runData.set([]);
+        this.histogramBins.set([]);
+        this.showingXbarSigmaZones.set(false);
+        this.showingRangeSigmaZones.set(false);
+        this.xbarChartIsExpanded.set(false);
+        this.histogramChartIsExpanded.set(false);
+        this.rangeChartIsExpanded.set(false);
+        this.runChartIsExpanded.set(false);
+        this.cp.set(0);
+        this.cpk.set(0);
+        this.selectedSubgroupData.set({});
+        this.selectedPointData.set({});
+
+        // Clear regular properties
         this.xbarBar = 0;
         this.rbar = 0;
         this.xucl = 0;
@@ -181,8 +207,6 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.specMax = 0;
         this.target = 0;
         this.specMin = 0;
-        this.cp = 0;
-        this.cpk = 0;
         this.xbarGraphMax = 0;
         this.xbarGraphMin = 0;
         this.rangeGraphMax = 0;
@@ -192,19 +216,10 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         this.histogramYMax = 0;
         this.histogramXMin = 0;
         this.histogramXMax = 0;
-        this.histogramBins = [];
         this.subgroupRange = [ 0, 0 ];
         this.runRange = [ 0, 0 ];
         this.subgroupData = [];
         this.pointData = [];
-        this.showingXbarSigmaZones = false;
-        this.showingRangeSigmaZones = false;
-        this.xbarChartIsExpanded = false;
-        this.histogramChartIsExpanded = false;
-        this.rangeChartIsExpanded = false;
-        this.runChartIsExpanded = false;
-        this.selectedSubgroupData = {};
-        this.selectedPointData = {};
     }
 
     loadChartData() {
@@ -242,8 +257,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     }
 
     setupCharts() {
-        this.xbarData = [];
-        this.rangeData = [];
+        const xbarDataArray: any[] = [];
+        const rangeDataArray: any[] = [];
         for (let i = 0; i < this.subgroupData.length; i++) {
             let subgroup = this.subgroupData[i];
             let xbarViolation = false;
@@ -255,13 +270,17 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             }
             extraData.xbarViolation = xbarViolation;
             extraData.rangeViolation = rangeViolation;
-            this.xbarData.push({ "x": i, "y": subgroup.xbar, "extraData": extraData });
-            this.rangeData.push({ "x": i, "y": subgroup.range, "extraData": extraData });
+            xbarDataArray.push({ "x": i, "y": subgroup.xbar, "extraData": extraData });
+            rangeDataArray.push({ "x": i, "y": subgroup.range, "extraData": extraData });
         }
-        this.runData = [];
+        this.xbarData.set(xbarDataArray);
+        this.rangeData.set(rangeDataArray);
+
+        const runDataArray: any[] = [];
         for (let i = 0; i < this.pointData.length; i++) {
-            this.runData.push({ "x": i, "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
+            runDataArray.push({ "x": i, "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
         }
+        this.runData.set(runDataArray);
         if (this.subgroupData.length > 0) {
             let lastSubgroup = this.subgroupData[this.subgroupData.length - 1];
             this.xbarBar = lastSubgroup.xbarBar;
@@ -270,8 +289,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.xlcl = lastSubgroup.xlcl;
             this.rucl = lastSubgroup.rucl;
             this.rlcl = lastSubgroup.rlcl;
-            this.cp = lastSubgroup.cpClCalc;
-            this.cpk = lastSubgroup.cpkClCalc;
+            this.cp.set(lastSubgroup.cpClCalc);
+            this.cpk.set(lastSubgroup.cpkClCalc);
             this.xbarGraphMax = ((lastSubgroup.xucl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.xbarGraphMin = ((lastSubgroup.xlcl - lastSubgroup.xbarBar) * 1.2) + lastSubgroup.xbarBar;
             this.rangeGraphMax = ((lastSubgroup.rucl - lastSubgroup.rbar) * 1.2) + lastSubgroup.rbar;
@@ -331,33 +350,32 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             if (centerBinCount % 2 == 0) {
                 centerBinCount++;
             }
-            this.histogramBins = [];
+            const histogramBinsArray: any[] = [];
             let histogramBinSize = (centerMax - centerMin) / centerBinCount;
             this.histogramXMin = centerMin - (histogramBinSize / 2);
             this.histogramXMax = centerMax + (histogramBinSize / 2);
-            this.histogramBins.push({ "x": this.histogramXMin, "y": 0 });
+            histogramBinsArray.push({ "x": this.histogramXMin, "y": 0 });
             for (let i = 0; i < centerBinCount; i++) {
-                this.histogramBins.push({ "x": centerMin + (histogramBinSize * (i + 0.5)), "y": 0 });
+                histogramBinsArray.push({ "x": centerMin + (histogramBinSize * (i + 0.5)), "y": 0 });
             }
-            this.histogramBins.push({ "x": this.histogramXMax, "y": 0 });
+            histogramBinsArray.push({ "x": this.histogramXMax, "y": 0 });
             for (let i = 0; i < this.pointData.length; i++) {
                 let y = this.pointData[i].measure;
                 if (y < centerMin) {
-                    this.histogramBins[0].y++;
+                    histogramBinsArray[0].y++;
                 } else if (y > centerMax) {
-                    this.histogramBins[centerBinCount + 1].y++;
+                    histogramBinsArray[centerBinCount + 1].y++;
                 } else {
-                    let histogramBinsValue = this.histogramBins[1 + Math.floor(((y - centerMin) / (centerMax - centerMin)) * centerBinCount)];
+                    let histogramBinsValue = histogramBinsArray[1 + Math.floor(((y - centerMin) / (centerMax - centerMin)) * centerBinCount)];
                     if (histogramBinsValue != undefined) {
                         histogramBinsValue.y++;
                     }
-                    // this.histogramBins[1 + Math.floor(((y - centerMin) / (centerMax - centerMin)) * centerBinCount)].y++;
                 }
             }
             this.histogramYMax = 0;
             for (let i = 0; i < centerBinCount + 2; i++) {
-                if (this.histogramBins[i].y > this.histogramYMax) {
-                    this.histogramYMax = this.histogramBins[i].y;
+                if (histogramBinsArray[i].y > this.histogramYMax) {
+                    this.histogramYMax = histogramBinsArray[i].y;
                 }
             }
             // let sigma = (centerMax - centerMin) / 6;
@@ -367,7 +385,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             let center = (centerMax + centerMin) / 2;
             let maxNormal = 1 / Math.sqrt(2 * Math.PI * sigma2);
             for (let i = 0; i < centerBinCount + 2; i++) {
-                this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
+                histogramBinsArray[i].normalY = Math.pow(Math.E, -1 * (Math.pow((histogramBinsArray[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
             if (this.pointData.length > this.domain.visibleDataPointLimit) {
                 this.runRange = [ this.pointData.length - this.domain.visibleDataPointLimit, this.pointData.length - 1 ];
@@ -376,12 +394,14 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             }
 
             // Convert x to string for discrete bar alignment (removes bar gaps)
-            this.histogramBins = this.histogramBins.map(bin => ({
+            const finalHistogramBins = histogramBinsArray.map(bin => ({
                 ...bin,
                 "x": parseFloat(bin.x.toFixed(3)).toString()
             }));
+            this.histogramBins.set(finalHistogramBins);
         }
         this.configCharts();
+        this.cdr.markForCheck();
     }
 
     getSetup() {
@@ -419,8 +439,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         let zoneCUpper:any = (this.xbarBar + ((this.xucl - this.xbarBar) * (1 / 3))).toPrecision(5);
         let zoneCLower:any = (this.xbarBar + ((this.xlcl - this.xbarBar) * (1 / 3))).toPrecision(5);
         let constantLines:any[] = [];
-        if (this.xbarData && this.xbarData.length > 0) {
-            if (!this.showingXbarSigmaZones) {
+        if (this.xbarData() && this.xbarData().length > 0) {
+            if (!this.showingXbarSigmaZones()) {
                 if (this.xbarBar != this.xucl) {
                     constantLines.push({
                         "value":     this.xucl,
@@ -567,7 +587,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             "valueMarginsEnabled": false
         };
 
-        const yValues = this.xbarData.map(p => p.y);
+        const yValues = this.xbarData().map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
@@ -598,7 +618,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     }
 
     isHistogramBinsEmpty () {
-        for (let bin of this.histogramBins) {
+        for (let bin of this.histogramBins()) {
             if (bin > 0) {
                 return false;
             }
@@ -608,7 +628,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
     configHistogram() {
         let histogramConstantLines:any[] = [];
-        if (this.histogramBins && this.histogramBins.length > 0 && !this.isHistogramBinsEmpty()) {
+        if (this.histogramBins() && this.histogramBins().length > 0 && !this.isHistogramBinsEmpty()) {
             if (this.specMax !== null && this.specMax !== undefined) {
                 let maxLine = {
                     "value":     this.specMax,
@@ -775,8 +795,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         let zoneCUpper:any = (this.rbar + ((this.rucl - this.rbar) * (1 / 3))).toPrecision(5);
         let zoneCLower:any = (this.rbar + ((this.rlcl - this.rbar) * (1 / 3))).toPrecision(5);
         let constantLines:any[] = [];
-        if (this.rangeData && this.rangeData.length > 0) {
-            if (!this.showingRangeSigmaZones) {
+        if (this.rangeData() && this.rangeData().length > 0) {
+            if (!this.showingRangeSigmaZones()) {
                 if (this.rbar != this.rucl) {
                     constantLines.push({
                         "value":     this.rucl,
@@ -922,7 +942,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             "valueMarginsEnabled": false
         };
 
-        const yValues = this.rangeData.map(p => p.y);
+        const yValues = this.rangeData().map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
@@ -1013,7 +1033,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         let specMin = this.specMin;
 
         let runChartConstantLines:any[] = [];
-        if (this.runData && this.runData.length > 0) {
+        if (this.runData() && this.runData().length > 0) {
             if (this.specMax !== null && this.specMax !== undefined) {
                 let maxLine = {
                     "value":     this.specMax,
@@ -1085,7 +1105,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             "valueMarginsEnabled": false
         };
 
-        const yValues = this.runData.map(p => p.y);
+        const yValues = this.runData().map(p => p.y);
         const maxY = Math.max(...yValues);
         const minY = Math.min(...yValues);
         const yRange = maxY - minY;
@@ -1171,47 +1191,47 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     }
 
     toggleXbarSigmaZones() {
-        this.showingXbarSigmaZones = !this.showingXbarSigmaZones;
+        this.showingXbarSigmaZones.set(!this.showingXbarSigmaZones());
         this.configXbarChart();
     }
 
     toggleRangeSigmaZones() {
-        this.showingRangeSigmaZones = !this.showingRangeSigmaZones;
+        this.showingRangeSigmaZones.set(!this.showingRangeSigmaZones());
         this.configRangeChart();
     }
 
     toggleXbarChartExpand() {
-        this.xbarChartIsExpanded = !this.xbarChartIsExpanded;
+        this.xbarChartIsExpanded.set(!this.xbarChartIsExpanded());
         this.configXbarChart();
     }
 
     toggleHistogramChartExpand() {
-        this.histogramChartIsExpanded = !this.histogramChartIsExpanded;
+        this.histogramChartIsExpanded.set(!this.histogramChartIsExpanded());
         this.configHistogram();
     }
 
     toggleRangeChartExpand() {
-        this.rangeChartIsExpanded = !this.rangeChartIsExpanded;
+        this.rangeChartIsExpanded.set(!this.rangeChartIsExpanded());
         this.configRangeChart();
     }
 
     toggleRunChartExpand() {
-        this.runChartIsExpanded = !this.runChartIsExpanded;
+        this.runChartIsExpanded.set(!this.runChartIsExpanded());
         this.configRunChart();
     }
 
     onPointClickRunData(e){
-        this.selectedPointData = lodash.cloneDeep(e.target.tag);
+        this.selectedPointData.set(lodash.cloneDeep(e.target.tag));
         showModal('#pointInfo');
     }
 
     onPointClickRangeData(e){
-        this.selectedSubgroupData = lodash.cloneDeep(e.target.tag);
+        this.selectedSubgroupData.set(lodash.cloneDeep(e.target.tag));
         showModal('#rangeSubgroupInfo');
     }
 
     onPointClickXbarData(e){
-        this.selectedSubgroupData = lodash.cloneDeep(e.target.tag);
+        this.selectedSubgroupData.set(lodash.cloneDeep(e.target.tag));
         showModal("#xbarSubgroupInfo");
     }
 

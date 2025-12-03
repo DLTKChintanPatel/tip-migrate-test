@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
@@ -26,11 +26,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     selector: 'spc-past-results',
     templateUrl: './spcPastResults.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,
+        RouterModule,
+        GridComponent,
         FormsModule
-    ],    
+    ],
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsService: SpcPastResultsService;
@@ -39,12 +41,14 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     messageDialogBoxService: MessageDialogBoxService;
     spcPartResultsCaTypeGridContainer: string;
     tipSharedService : TipSharedService;
-    caTypeListGridConfig: TipGridConfig<any>;
-    caTypeListGridData: CaType[] ;
     @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
     setup: any;
 
-    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router){
+    // Signal properties for grid
+    caTypeListGridConfig = signal<TipGridConfig<any> | null>(null);
+    caTypeListGridData = signal<CaType[]>([]);
+
+    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router, private cdr: ChangeDetectorRef){
         super("spcPastResults", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
         
         this.spcPastResultsService = spcPastResultsService;
@@ -72,17 +76,20 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         }
 
         if (this.vari) {
-            this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
+            this.caTypeListGridConfig.set(this.getCaTypeListGridConfigs());
+            this.cdr.markForCheck();
         } else {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
                 this.vari = this.angularDataService.returnLanguage();
-                this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
+                this.caTypeListGridConfig.set(this.getCaTypeListGridConfigs());
+                this.cdr.markForCheck();
             });
         }
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.angularDataService.returnLanguage();
+            self.cdr.markForCheck();
         });
 
         this.getPwadmin();
@@ -94,6 +101,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
 
     ngOnInit(): void {
         super.onInit();
+        this.cdr.markForCheck();
     }
 
     getPwadmin () {
@@ -176,12 +184,13 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.caTypeListGridData = data.caTypes;
-                if (this.caTypeListGridData.length > 1) {
+                this.caTypeListGridData.set(data.caTypes);
+                this.cdr.markForCheck();
+                if (this.caTypeListGridData().length > 1) {
                     //angular.element('#caTypeModal').modal('show');
                     showModal("#caTypeModal");
-                } else if (this.caTypeListGridData.length == 1) {
-                    this.createCaWithCaType(this.caTypeListGridData[0]);
+                } else if (this.caTypeListGridData().length == 1) {
+                    this.createCaWithCaType(this.caTypeListGridData()[0]);
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }

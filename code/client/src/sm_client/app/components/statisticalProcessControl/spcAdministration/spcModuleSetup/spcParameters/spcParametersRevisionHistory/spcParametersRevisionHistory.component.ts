@@ -1,6 +1,6 @@
 'use strict';
 import { Router } from '@angular/router';
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -20,25 +20,29 @@ import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     selector: 'spc-parameters-revision-history',
     templateUrl: './spcParametersRevisionHistory.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule
-    ],    
+    ],
 })
 export class SpcParametersRevisionHistory extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService;
     domain: SpcParametersDomain;
-    gridData: any[];
     gridContainer: string;
     gridGenericName: string;
-    gridConfig: TipGridConfig<SpcSetupDTO>;
+
+    // Signal properties
+    gridConfig = signal<TipGridConfig<SpcSetupDTO> | null>(null);
+    gridHelper = signal<GridHelper | null>(null);
+    gridData = signal<SpcSetupDTO[]>([]);
+
     gridDataSource: TipGridDataSource<SpcSetupDTO>;
-    gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService, spcParametersDomain: SpcParametersDomain,
-                tipSharedService: TipSharedService, protected router: Router) {
+                tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
         super("spcParametersRevisionHistory", spcParametersDomain, tipSharedService, router);
 
         this.spcParametersRevisionHistoryService = spcParametersRevisionHistoryService;
@@ -54,6 +58,7 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
         this.subscribeToEventQueueService(this.domain, "SPC_PARAMETERS_RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
+        this.cdr.markForCheck();
     }
 
     ngOnDestroy(): void {
@@ -66,7 +71,8 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
 
     setupGrid() {
         this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        const helper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper.set(helper);
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),
@@ -83,7 +89,8 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
         if (this.domain.originalGridData.length == 0) {
             this.domain.originalGridData = [];
         }
-        this.gridConfig = this.getListGridConfig();
+        this.gridData.set(this.domain.originalGridData);
+        this.gridConfig.set(this.getListGridConfig());
     }
 
     getListGridConfig() {
@@ -112,8 +119,8 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
-        gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.gridHelper()?.initGridStateStoring(this.domain.getGridSetting());
+        gridConfig.toolbar = this.gridHelper()?.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -175,13 +182,16 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
                     } else {
                         this.domain.originalGridData = [];
                     }
+                    this.gridData.set(this.domain.originalGridData);
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
                     this.setupGrid();
+                    this.cdr.markForCheck();
                 }
             });
         } else {
+            this.gridData.set(this.domain.originalGridData);
             this.setupGrid();
         }
     }
