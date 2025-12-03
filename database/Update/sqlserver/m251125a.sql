@@ -32,10 +32,6 @@ Begin
 	begin
 	  ALTER TABLE APQ_TYPE_HIST ADD NOTIFI_TEMPLT_ASSIGNED nvarchar(100) NULL;
 	  PRINT 'Column NOTIFI_TEMPLT_ASSIGNED added to APQ_TYPE_HIST'
-
-	  -- Populate with default template for task assignments
-	  UPDATE APQ_TYPE_HIST SET NOTIFI_TEMPLT_ASSIGNED = 'Default APQ Task Plan Template' WHERE NOTIFI_TEMPLT_ASSIGNED IS NULL;
-	  PRINT 'Default template set for APQ_TYPE_HIST.NOTIFI_TEMPLT_ASSIGNED'
 	end
 	else
 	begin

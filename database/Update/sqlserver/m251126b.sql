@@ -25,21 +25,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	-- Update CM Task Plan Template to include Task Code display
-	-- NOTE: Placeholders use HTML entities (&lt; and &gt;) not angle brackets
-	-- NOTE: The "Note" text is added dynamically by code, not in template
-	UPDATE G_NOTIFICATION_TEMPLATE
-	SET CONTENT = '<p>Change Management CM Document &lt;CM Number&gt; at Status &lt;CM Status&gt; in Business Unit &lt;Business Unit&gt; was assigned to &lt;CM Who Resp&gt; (&lt;CM Who Resp Details&gt;) on &lt;Date Modified&gt; by &lt;Who Modified&gt; (&lt;Who Modified Details&gt;) on &lt;Date Modified&gt;.</p>
-
-<p><strong>Assigned Task Codes: &lt;Task Code&gt;</strong></p>
-
-<p>Summary: &lt;CM Summary&gt;</p>
-
-<p>&lt;Record Link&gt;</p>'
-	WHERE DESCRIPTION = 'Default CM Task Plan Template'
-	AND MODULE_TYPE = 'CM';
-
-	PRINT 'Updated Default CM Task Plan Template content'
+	-- No changes needed - template updates removed as per requirements
 
 	-- ----------------------------------------------------------------------
 	--			Log the mod - do not modify this procedure call

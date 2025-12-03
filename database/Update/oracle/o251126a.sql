@@ -35,13 +35,6 @@ BEGIN
          DBMS_OUTPUT.PUT_LINE('Column NOTIFI_TEMPLT_ASSIGNED already exists in CM_TYPE_HIST');
       END IF;
 
-      -- Populate with default template for task assignments (check again after ALTER)
-      v_ex := columnExists('CM_TYPE_HIST', 'NOTIFI_TEMPLT_ASSIGNED');
-      IF v_ex >= 1 THEN
-         EXECUTE IMMEDIATE 'UPDATE CM_TYPE_HIST SET NOTIFI_TEMPLT_ASSIGNED = ''Default CM Task Plan Template''';
-         DBMS_OUTPUT.PUT_LINE('Default template set for CM_TYPE_HIST.NOTIFI_TEMPLT_ASSIGNED');
-      END IF;
-
       ----------------------------------------------------------------------
       --              Log the mod - do not modify this procedure call
       ----------------------------------------------------------------------

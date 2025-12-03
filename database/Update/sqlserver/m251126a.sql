@@ -38,14 +38,6 @@ Begin
 	  PRINT 'Column NOTIFI_TEMPLT_ASSIGNED already exists in CM_TYPE_HIST'
 	end;
 
-	-- Populate with default template for task assignments (check again after ALTER)
-	set @ex = dbo.columnExists('CM_TYPE_HIST', 'NOTIFI_TEMPLT_ASSIGNED');
-	if @ex >= 1
-	begin
-	  EXEC('UPDATE CM_TYPE_HIST SET NOTIFI_TEMPLT_ASSIGNED = ''Default CM Task Plan Template''');
-	  PRINT 'Default template set for CM_TYPE_HIST.NOTIFI_TEMPLT_ASSIGNED'
-	end;
-
 	-- ----------------------------------------------------------------------
 	--			Log the mod - do not modify this procedure call
 	-- ----------------------------------------------------------------------
