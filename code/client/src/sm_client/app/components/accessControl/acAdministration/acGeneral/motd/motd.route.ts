@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 export const MotdRoute: Routes = [
   {
-    path: 'motd',
+    path: '',
     loadComponent: () => import('./motd.component').then(m => m.Motd),
     children: [
       {

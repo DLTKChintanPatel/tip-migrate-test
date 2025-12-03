@@ -13,7 +13,7 @@ import BaseComponentController from "../../baseComponent.controller";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
-	selector: 'process-to-common-relation',
+	selector: 'am-process-to-common-relation',
     templateUrl: './amProcessToCommonRelation.html',
     standalone: true,
     imports: [

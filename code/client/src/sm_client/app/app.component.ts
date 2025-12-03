@@ -1284,6 +1284,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         //         }
         //     }
         // }
+        if (!toState || !toState.name) {
+            return;
+        }
         for (let openItem in this.openItemsArray) {
             if (toState.name.startsWith(this.openItemsArray[openItem].parentName)) {
                 this.openItemsArray[openItem].url = toState.name;

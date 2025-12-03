@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import BaseComponentController from "../../../baseComponent.controller";
 
 @Component({
-	selector: 'process-to-common-relation-list',
+	selector: 'am-process-to-common-relation-list',
 	templateUrl: './amProcessToCommonRelationList.html',
     standalone: true,
     imports: [GenericCodeMaintenanceListComponent]
