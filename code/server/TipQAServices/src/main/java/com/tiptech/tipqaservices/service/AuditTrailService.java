@@ -463,7 +463,7 @@ public class AuditTrailService {
                 columnNames.add(dataField);
             }
             criteriaAuditRecord.setColumnNames(columnNames);
-
+            
             Map<String, Object> criteria = new HashMap<>();
             criteria.put(criteriaKeyField, criteriaKeyValue);
 
@@ -471,8 +471,7 @@ public class AuditTrailService {
             List<Object> rowData = (List<Object>) auditTrailDao.getAuditTrail(
                 criteriaAuditClass,
                 criteria,
-                businessUnit,
-                null
+                businessUnit
             );
             criteriaAuditRecord.setRowData(rowData);
             criteriaAuditRecord.setMemoAttachments(getAllMemoAttach(criteriaAuditClass.getSimpleName()));
