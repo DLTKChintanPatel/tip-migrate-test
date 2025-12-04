@@ -1,9 +1,9 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-   mods by: Claude Code
+   mods by: Milind Ghawale
    date: 11/25/2025
-   versions: 10.19
+   versions: 10.20
    issue: 2288695
    desc: Add column NOTIFI_TEMPLT_ASSIGNED to APQ_TYPE_HIST table for task assignment email notifications.
 */
@@ -13,7 +13,7 @@ DECLARE @res int
 DECLARE @ex int
 select @filename = 'm251125a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename
