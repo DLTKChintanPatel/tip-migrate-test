@@ -1,24 +1,30 @@
-// LINT_TAG 40C61A4E572E7596C0B268B4CA38E4E63D6E2D1E53E0512B6105087D95D67F22
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CustomerTypeDomain } from '../customerType.domain';
 import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
 import { CustomerTypeListService } from './customerTypeList.service';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'customer-type-list',
     templateUrl: './customerTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class CustomerTypeList extends CustomerTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -26,7 +32,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
     angularDataService: AngularDataService;
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     customerTypeListGridContainer: string;
     customerTypeListGridGenericName: string;
@@ -35,16 +41,14 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
     customerTypeGridDataSource: TipGridDataSource<any>;
     customerTypeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService,
-        customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('customerTypeList', angularDataService, uiRouter, customerTypeDomain, tipSharedService);
+    constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('customerTypeList', angularDataService, navigationService, customerTypeDomain, tipSharedService, router);
         
         this.customerTypeListService = customerTypeListService;
         this.angularDataService = angularDataService;
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.customerTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER;
@@ -114,7 +118,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 if (this.domain.originalGridData.length > 0) {
@@ -137,7 +141,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.customertype.customertypeformview');
+                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.customertype.customertypeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);

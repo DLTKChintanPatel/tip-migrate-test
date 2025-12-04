@@ -1,36 +1,40 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from '../../../../../../app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {DefectToFactoryRelationService} from './defectToFactoryRelation.service';
 import {DefectToFactoryRelationDomain} from './defectToFactoryRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../app/components/common/enums-angular';
 import { DefectToFactoryRelationCommonController } from './defectToFactoryRelationCommon.controller';
-
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'defect-to-factory-relation',
-    templateUrl: './defectToFactoryRelation.html'
-  })
+    templateUrl: './defectToFactoryRelation.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class DefectToFactoryRelation extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy{
     defectToFactoryRelationService: DefectToFactoryRelationService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(defectToFactoryRelationService: DefectToFactoryRelationService, angularDataService: AngularDataService,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelation", defectToFactoryRelationService,angularDataService, messageDialogBoxService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectToFactoryRelation", defectToFactoryRelationService,angularDataService, messageDialogBoxService, navigationService, defectToFactoryRelationDomain, tipSharedService, router);
 
         this.domain = defectToFactoryRelationDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +42,7 @@ export class DefectToFactoryRelation extends DefectToFactoryRelationCommonContro
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectToFactoryRelationService = defectToFactoryRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -64,7 +68,6 @@ export class DefectToFactoryRelation extends DefectToFactoryRelationCommonContro
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

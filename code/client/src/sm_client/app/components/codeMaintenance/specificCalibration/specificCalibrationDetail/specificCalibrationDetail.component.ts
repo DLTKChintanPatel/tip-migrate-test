@@ -1,19 +1,20 @@
-// LINT_TAG BBC42896DDDF7CADB2B3FEAC2A24C45B167E44D60E2B1CD67701B11DB282D17C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Subscription } from 'rxjs';
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
 import { GtCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/gtCritRequiredTools.model';
 import { OpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/opCritRequiredTools.model';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
@@ -23,28 +24,45 @@ import { GtCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/datase
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { Router } from '@angular/router';import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GtCalCriteriaExt, GtCalCriteriaSpecificCalibrationRequestDTOExt, SpecificCalibrationDomain, SpecificCalibrationDomainEventType, stringToBoolean } from '../specificCalibration.domain';
 import { SpecificCalibrationService } from '../specificCalibration.service';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { SpecificCalibrationDetailService } from './specificCalibrationDetail.service';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { ValidateNumber } from "src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive";
 
 @Component({
     selector: 'specific-calibration-detail',
     templateUrl: './specificCalibrationDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        PartNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        ValidateNumber
+    ]
 })
-
 export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     gdtPrimaryList: string[];
     getValue: any;
@@ -123,8 +141,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     constructor ( public specificCalibrationDetailService: SpecificCalibrationDetailService, public specificCalibrationService: SpecificCalibrationService,
-        public domain: SpecificCalibrationDomain, public  tipSharedService: TipSharedService) {
-        super( 'specificCalibrationDetail', specificCalibrationService, domain,tipSharedService );
+        public domain: SpecificCalibrationDomain, public  tipSharedService: TipSharedService, router: Router) {
+        super( 'specificCalibrationDetail', specificCalibrationService, domain, tipSharedService, router );
         this.angularDataService = this.tipSharedService.angularDataService;
 
     }
@@ -695,14 +713,14 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                 val = row[ fieldName ];
             }
         }
-        $log.info( "getFieldValue: ", val );
+        // TODO: Fix hlog usage - $log.info( "getFieldValue: ", val );
         return val;
     }
 
     populateDescriptionField ( descToBeSet: string, descProperty: string, codePropertyNeedToBeMatched: string, listOfObjects ): void {
         console.log();
         let value = this.getFieldValue( descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
-        $log.info( "populateDescriptionField: ", value );
+        // TODO: Fix hlog usage - $log.info( "populateDescriptionField: ", value );
         this[descToBeSet] = value;
         this.dataChanged();
     }
@@ -982,7 +1000,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -997,7 +1015,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1005,10 +1023,10 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoving', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoving', e );
         };
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         gridConfig.stateStoring = this.historyGridHelper.initGridStateStoring( this.domain.getHistoryGridState() );
         gridConfig.toolbar = this.historyGridHelper.getToolBarConfig(gridConfig.columns);
@@ -1058,12 +1076,12 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ((this.isDataModified || this.domain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     showModal('#specificCalibrationDetailWarningModal');
@@ -1080,7 +1098,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

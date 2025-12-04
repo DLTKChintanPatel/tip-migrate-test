@@ -1,12 +1,10 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {ItemMasterDomain} from "./itemMaster.domain";
 import {map} from "rxjs/operators";
-import {
-    TipQaUiElement,
-    TipQaUiElementId
-} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {GetItemMasterQueryResponseObject} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import { AcItemMasterUiConfig } from "src/sm_client/app/common/dataservice/domain/acItemMasterUiConfig.model";
 import { GetItemMasterUiConfigRequestDTO } from "src/sm_client/app/common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -20,8 +18,8 @@ export class ItemMasterCommonController extends BaseComponentController {
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     uiConfigPromise: Promise<void>;
 
-    constructor(name: string, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, itemMasterDomain, tipSharedService);
+    constructor(name: string, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, itemMasterDomain, tipSharedService, router);
         this.domain = itemMasterDomain;
         this.setAccess();
     }
@@ -118,9 +116,9 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigateWithReload(this.convertStateToRoute(url), {reload:url});
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigate([this.convertStateToRoute(url)]);
         }
 
     }
@@ -234,8 +232,7 @@ export class ItemMasterCommonController extends BaseComponentController {
             {
                 id: '6',
                 name: '6'
-            },
-        ];
+            }];
     }
 
     getPartTypeObjectArray(): any {
@@ -266,8 +263,7 @@ export class ItemMasterCommonController extends BaseComponentController {
             {
                 id: 'COTS',
                 name: 'COTS'
-            },
-        ];
+            }];
     }
 
     convertCheckBoxToValues(queryParam) : void {
@@ -328,5 +324,4 @@ export class ItemMasterCommonController extends BaseComponentController {
         queryParam.queryLbu = this.domain.queryData.usingChildren;
     }
 
-    
 }

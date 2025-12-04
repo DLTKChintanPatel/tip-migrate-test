@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -6,9 +5,10 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { DefectLocationDefectRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationDefectRelDTO.model';
 import { NcGeneralDefectLocationDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectLocationDataDTO.model';
 import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DefectLocationToDefectRelationDomainEventTypes = DomainEventTypes | "DEFECT_LOCATION_CHANGED";
 
@@ -22,7 +22,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     currentSelectedRecord: NcGeneralDefectLocationDataDTO;
     originalGridData: (NcGeneralDefectLocationDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -36,7 +36,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmDefectLocToDefect953';
-        this.tabInfoList = this.getDefaultTabInfoList("app.defectlocationtodefectrelation", "DEFECT_CODE_RELATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/defectlocationtodefectrelation", "DEFECT_CODE_RELATION", "defectcode");
         this.clear();
     }
 
@@ -49,12 +49,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            defectLocation: null,
-            defectLocDesc: null,
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -158,34 +153,12 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             active: true,
             usingChildren : false,
             defectLocation: null,
             defectLocDesc: null,
         };
-    }
-
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "defectcode",
-                "title":    formViewTitle
-            }
-        ];
     }
 }

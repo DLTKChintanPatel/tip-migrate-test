@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type PartGroupToCommonCritDomainEventTypes = DomainEventTypes;
 
@@ -22,7 +22,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     currentSelectedRecord: GPartGroup;
     originalGridData: (GPartGroup) [];
     newRecord: boolean;
-    queryData: PartGroupToCommonCritQuery 
+    queryData: PartGroupToCommonCritQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,12 +41,12 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.ampartgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/ampartgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
         let baseScreenName = "ampartgroup";
-        baseUrl = baseUrl + "." + baseScreenName;
+        baseUrl = baseUrl + "/" + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,

@@ -1,18 +1,19 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdProgramCodeAccessService } from "./loginIdProgramCodeAccess.service";
-import  $log from 'hlog';
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import lodash from "lodash";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../../common/findFormAngular/programFindForm/programFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ProgramCodeAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessLoginIdDTO.model";
 import { ProgramCodeAccessHistoryDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessHistoryDTO.model";
@@ -20,10 +21,18 @@ import { ProgramCodeAccessBusinessUnitDTO } from "src/sm_client/app/common/datas
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'login-id-program-code-access',
-    templateUrl: './loginIdProgramCodeAccess.html'
+    templateUrl: './loginIdProgramCodeAccess.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        ProgramFindFormComponent
+    ],
 })
 export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -48,17 +57,14 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     @ViewChild(GridComponent) loginIdProgramCodeAccessDataGrid: GridComponent;
     @ViewChild(GridComponent) programCodeHistoryDataGrid: GridComponent;
     @ViewChild(GridComponent) allBusinessUnitsDataGrid: GridComponent;
-	
 
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programCodeFindFormInit(element: ProgramFindFormComponent) {
          this.programFindForm.componentSetter(element);
     }
 
-
-    
-    constructor(public loginIdProgramCodeAccessService: LoginIdProgramCodeAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("loginIdProgramCodeAccess", loginIdService, domain, tipSharedService);
+    constructor(public loginIdProgramCodeAccessService: LoginIdProgramCodeAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("loginIdProgramCodeAccess", loginIdService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -87,7 +93,6 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
 
     initiate() {
 
@@ -103,7 +108,6 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         this.loadData();
         this.setMenuItemAccess("ACtsProgAccess319");
         this.loginIdProgramCodeAccessGridCanEdit = false;
-      
 
         this.mapSource = new DataSource({
             "store":    this.loginIdProgramCodeAccessGridData.slice(),
@@ -129,13 +133,13 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.loginIdProgramCodeAccessDataGrid.getGridInstance();
 
             if (this.loginIdProgramCodeAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.currentSelectedProgramCodeAccessRecord;
@@ -156,11 +160,10 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
                 this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
-
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.loginIdSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
                                 this.domain.currentSelectedProgramCodeAccessRecord = this.loginIdProgramCodeAccessGridData[0];
@@ -175,7 +178,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentSelectedProgramCodeAccessRecord = e.data;
                 this.domain.currentSelectedProgramCodeAccessRecordIndex =
@@ -384,4 +387,4 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         this.domain.currentBusinessUnitDataModified = true;
         this.dataModified();
     }
-}
+}// Missing CommonModule export

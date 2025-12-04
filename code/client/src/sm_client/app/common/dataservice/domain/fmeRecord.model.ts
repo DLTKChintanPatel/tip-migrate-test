@@ -1,7 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
-
 export interface FmeRecord extends BaseInterface {
      fmesn?: number;
      fmenumber?: string;

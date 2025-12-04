@@ -1,42 +1,51 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
 import { CorrectiveActionCodeQueryService } from './correctiveActionCodeQuery.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'corrective-action-code-query',
-    templateUrl: './correctiveActionCodeQuery.html'
+    templateUrl: './correctiveActionCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+    ]
 })
 export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeQueryService: CorrectiveActionCodeQueryService;
     dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     correctiveActionCodeMRUValues: any;
 
     constructor(correctiveActionCodeQueryService: CorrectiveActionCodeQueryService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeQuery', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('correctiveActionCodeQuery', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService, router);
         this.correctiveActionCodeQueryService = correctiveActionCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
-        });
     }
 
     ngOnDestroy(): void {
@@ -44,7 +53,6 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {
             usingChildren: false,
             correctCode: null,
@@ -58,7 +66,6 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params = {
             "correctCode":     this.domain.queryData.correctCode,
             "correctLongDesc": this.domain.queryData.correctLongDesc,
@@ -73,7 +80,6 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
         };
         this.correctiveActionCodeQueryService.getCorrectiveActionCodeList( params ).toPromise()
             .then( data => {
-                $log.info( 'getCorrectiveActionCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

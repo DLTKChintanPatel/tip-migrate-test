@@ -1,17 +1,28 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/acPersonnelTitle.model';
 
 @Component({
   selector: 'tip-personnel-title-find-form',
-  templateUrl: './personnelTitleFindForm.html'
+  templateUrl: './personnelTitleFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        FormsModule
+    ]
 })
 
 export class PersonnelTitleFindFormComponent implements OnInit {

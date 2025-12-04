@@ -1,32 +1,40 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskProcessReportTypeListService } from './rskProcessReportTypeList.service';
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
-import {UIRouter} from '@uirouter/angular';
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
-import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
-import lodash from "lodash";
+import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'rsk-process-report-type-list',
-	templateUrl: './rskProcessReportTypeList.html'
+	templateUrl: './rskProcessReportTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
   })
 export class RskProcessReportTypeList extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeListService: RskProcessReportTypeListService;
     domain: RskProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -38,14 +46,14 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
 
     constructor(rskProcessReportTypeListService: RskProcessReportTypeListService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeList", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskProcessReportTypeList", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.rskProcessReportTypeListService = rskProcessReportTypeListService;
         this.angularDataService = angularDataService;
         this.domain = rskProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.RSK_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER;
@@ -119,7 +127,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
         gridConfig.wordWrapEnabled = true
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.rskProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -135,7 +143,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToGeneralTab();

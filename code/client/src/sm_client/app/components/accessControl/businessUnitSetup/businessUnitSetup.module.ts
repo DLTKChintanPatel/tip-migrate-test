@@ -1,27 +1,29 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { BusinessUnitActivationModule } from "./businessUnitActivation/businessUnitActivation.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { BusinessUnitCronSchedularModule } from "./businessUnitCronSchedular/businessUnitCronSchedular.module";
 import { BusinessUnitIntegrationModule } from "./businessUnitIntegration/businessUnitIntegration.module";
 import { BusinessUnitInterfaceModule } from "./businessUnitInterface/businessUnitInterface.module";
 import { BusinessUnitListModule } from "./businessUnitList/businessUnitList.module";
-import { BusinessUnitSetupComponent } from "./businessUnitSetup.component";
-import { businessUnitSetupState } from "./businessUnitSetup.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { BusinessUnitSetupDetailsModule } from "./businessUnitSetupDetails/businessUnitSetupDetails.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
-
-
+import { BusinessUnitActivationModule } from "./businessUnitActivation/businessUnitActivation.module";
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipAttachmentBarModule,
         BusinessUnitActivationModule,
@@ -31,13 +33,13 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         BusinessUnitCronSchedularModule,
         BusinessUnitInterfaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitSetupState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ BusinessUnitSetupComponent ]
 })
 
 export class BusinessUnitSetupModule {};

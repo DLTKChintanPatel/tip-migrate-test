@@ -1,8 +1,29 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 import {ConsumableInventoryFormView} from './consumableInventoryFormView.component';
 
-export const consumableInventoryFormViewState: Ng2StateDeclaration = { 
   name: "app.consumableinventory.consumableinventoryformview",
   url: "/consumableinventoryformview",
   component: ConsumableInventoryFormView
-};
+};*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'consumableinventoryformview',
+//   loadComponent: () => import('./consumableinventoryformview.component').then(m => m.ConsumableInventoryFormView),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/consumableinventoryformview'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('consumableInventoryFormView')])

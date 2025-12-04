@@ -1,16 +1,15 @@
-
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {CriteriaStatusDomain} from './criteriaStatus.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class CriteriaStatusCommonController extends BaseComponentController {
     domain: CriteriaStatusDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, criteriaStatusDomain: CriteriaStatusDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, criteriaStatusDomain: CriteriaStatusDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, criteriaStatusDomain, tipSharedService, router);
 
         this.domain = criteriaStatusDomain;
     }
@@ -41,15 +40,14 @@ export class CriteriaStatusCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.criteriastatus.criteriastatuslist');
+        this.navigate(['/app/codemaintenance/criteriastatus/criteriastatuslist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.criteriastatus.criteriastatusquery');
+        this.navigate(['/app/codemaintenance/criteriastatus/criteriastatusquery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.criteriastatus.criteriastatusformview');
+        this.navigate(['/app/codemaintenance/criteriastatus/criteriastatusformview']);
     }
-    
 }

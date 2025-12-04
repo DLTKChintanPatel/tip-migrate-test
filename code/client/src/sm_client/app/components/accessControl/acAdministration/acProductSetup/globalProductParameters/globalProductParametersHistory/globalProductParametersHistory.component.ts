@@ -1,22 +1,30 @@
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersHistoryService} from './globalProductParametersHistory.service';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
-import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import $log from "hlog";
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
-import {GSetupDTO} from "../../../../../../common/dataservice/dto/gSetupDTO.model";
-import lodash from "lodash";
+import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'GPP-revision-history',
-    templateUrl: './globalProductParametersHistory.html'
+    templateUrl: './globalProductParametersHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class GlobalProductParametersHistoryComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     globalProductParametersHistoryService: GlobalProductParametersHistoryService;
@@ -30,8 +38,8 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(globalProductParametersHistoryService: GlobalProductParametersHistoryService, globalProductParametersDomain: GlobalProductParametersDomain,
-                tipSharedService: TipSharedService) {
-        super("globalProductParametersHistory", globalProductParametersDomain, tipSharedService);
+                tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParametersHistory", globalProductParametersDomain, tipSharedService, router);
 
         this.globalProductParametersHistoryService = globalProductParametersHistoryService;
         this.domain = globalProductParametersDomain;
@@ -100,7 +108,7 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -139,7 +147,7 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
 
     getHistoryGridData() : void {
         this.globalProductParametersHistoryService.getGSetupHist().subscribe(data => {
-            $log.info("getGSetupHist results: ", data);
+            // TODO: Fix hlog usage - $log.info("getGSetupHist results: ", data);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {

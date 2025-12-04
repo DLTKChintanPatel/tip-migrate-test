@@ -12,15 +12,12 @@ import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAd
 import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 
-
-
 @Injectable({
     providedIn: 'root'
 })
 export class LoginIdService {
 
     constructor(private angularDataService: AngularDataService) {};
-
 
     saveOrUpdateLoginId( params: SaveLoginIdRequestDTO ) {
         return this.angularDataService.saveOrUpdateLoginId(params).pipe(
@@ -76,7 +73,6 @@ export class LoginIdService {
         )
     }
 
-    
     supervisorAuthenticate(params: SupervisorAuthenticateRequestDTO) {
         return this.angularDataService.supervisorAuthenticate(params);
     }

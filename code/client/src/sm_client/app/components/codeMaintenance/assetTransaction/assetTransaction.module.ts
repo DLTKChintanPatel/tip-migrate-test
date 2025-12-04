@@ -3,35 +3,33 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { FindFormModule } from "../../common/findFormAngular/genericFindForm/findForm.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { AssetTransactionComponent } from "./assetTransaction.component";
-import { assetTransactionState } from "./assetTransaction.state";
-import { AssetTransactionFormViewModule } from "./assetTransactionFormView/assetTransactionFormView.module";
-import { AssetTransactionGridviewModule } from "./assetTransactionGridview/assetTransactionGridview.module";
-import { AssetTransactionQueryModule } from "./assetTransactionQuery/assetTransactionQuery.module";
-import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// //
+import { RouterModule } from "@angular/router";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+//
+// MIGRATION: State import disabled
+import { AssetTransactionQueryModule } from './assetTransactionQuery/assetTransactionQuery.module';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      //child modules
-      AssetTransactionQueryModule,
-      AssetTransactionGridviewModule,
-      AssetTransactionFormViewModule,
-      TipNavigationBarModule,
-      UIRouterModule.forChild({
-        states: [
-            assetTransactionState
-        ]
-      }),
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        //child modules
+        AssetTransactionQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [AssetTransactionComponent]
-  })
+})
 
 class AssetTransactionModule { }
 

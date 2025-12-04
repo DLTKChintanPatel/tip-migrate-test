@@ -1,38 +1,42 @@
-// LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
 'use strict';
-import $log from 'hlog';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {  PoductGroupQueryService } from './productGroupQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'product-group-query',
-	templateUrl: './productGroupQuery.html'
+	templateUrl: './productGroupQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class ProductGroupQuery extends ProductGroupCommonController implements OnInit, OnDestroy {
-
     productGroupQueryService:  PoductGroupQueryService;
     domain: ProductGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('productGroupQuery', angularDataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('productGroupQuery', angularDataService, navigationService, productGroupDomain, tipSharedService, router);
 
         this.productGroupQueryService = productGroupQueryService;
         this.domain = productGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-
-
-        this.subscribeToEventQueueService(tipSharedService.appDomain,  'RECORD_CHANGED', ()=> {
-            $log.info( 'recordChanged' );
-        } );
     }
 
     ngOnInit(): void {
@@ -44,14 +48,12 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {};
         this.domain.active = true;
         this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params = {
             "productGroup":     this.domain.queryData.productGroup,
             "productGroupDesc": this.domain.queryData.productGroupDesc,
@@ -61,7 +63,6 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
         };
         this.productGroupQueryService.getProductGroupList( params )
             .subscribe( data => {
-                $log.info( 'productGroupList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

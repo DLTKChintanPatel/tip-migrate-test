@@ -1,4 +1,3 @@
-// LINT_TAG ABEBA97D9D9EF6D701D27A3299BD71043A7333E541E4CD570148413D44C03E09
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
@@ -7,19 +6,18 @@ import { SrVendorLetter } from 'src/sm_client/app/common/dataservice/domain/srVe
 import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
 import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LetterDistributionDomainEventTypes = DomainEventTypes;
-
 export interface LetterDistributionGridDataType extends SrLetterDistribution {
     supplierTypeDesc?: string,
     setupTypeObj?: SrVendorLetter,
     supplierTypeObj?: SrVendorType,
     srCategoryObj?: SrCategoryDTO;
 }
-
 @Injectable({
     providedIn: 'root',
 })
@@ -59,7 +57,7 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
         this.clear();
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmSRMonthlyLetter35';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.suppliermanagement.letterdistribution", "LETTER_DISTRIBUTION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/suppliermanagement/letterdistribution", "LETTER_DISTRIBUTION");
     }
 
     onBusinessUnitUpdated(userData: any) {

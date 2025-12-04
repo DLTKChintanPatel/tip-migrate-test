@@ -1,24 +1,32 @@
-// LINT_TAG 774DC3A980BFD682049775693606B8C9EF3F4CDFD6F3E1C8853BC30BED2FD25E
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupListService } from './acSecurityGroupList.service';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ac-security-group-list',
     templateUrl: './acSecurityGroupList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ],    
 })
 export class AcSecurityGroupListComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
@@ -34,8 +42,8 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
     securityGridHelper: GridHelper;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
-    constructor(acSecurityGroupListService : AcSecurityGroupListService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupList", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupListService : AcSecurityGroupListService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupList", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
 
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
@@ -82,13 +90,13 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.gridSecurityGroupComponent.getGridInstance();
 
             if (this.domain.securityGroupList.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
@@ -114,7 +122,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
                 if (filter || sortOptions) {
                     self_.mapSource.load()
                         .then(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self_.domain.originalGridData = items;
                             if (!self_.domain.firstLoad) {
                                 self_.domain.currentRecordIndex = 0;
@@ -128,10 +136,10 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview");
+                    this.navigate(['/app/accesscontrol/acsecuritygroup/acsecuritygroupsecurityview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

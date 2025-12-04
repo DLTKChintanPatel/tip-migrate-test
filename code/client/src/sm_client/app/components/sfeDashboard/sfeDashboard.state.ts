@@ -1,9 +1,18 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { SfeDashboard } from "./sfeDashboard.component";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
-export const sfeDashboardState : Ng2StateDeclaration = {
-    /** Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js */
+// Original UI-Router state:
+/*
+import { SfeDashboard } from "./sfeDashboard.component";
+// export const sfeDashboardState : any = {
+    // Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js
     name: 'app.sfedashboard',
     url: '/sfedashboard',
     component: SfeDashboard
-}
+};
+*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)

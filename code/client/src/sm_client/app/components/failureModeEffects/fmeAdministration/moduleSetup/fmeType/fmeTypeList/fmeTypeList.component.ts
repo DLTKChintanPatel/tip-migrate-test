@@ -1,7 +1,10 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeTypeCommonController } from '../fmeTypeCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from '../fmeType.service';
@@ -16,7 +19,14 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 
 @Component({
 	selector: 'fme-type-list',
-	templateUrl: './fmeTypeList.html'
+	templateUrl: './fmeTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ]
 })
 
 export class FmeTypeListComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -30,9 +40,8 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     @ViewChild(GridComponent) fmeTypeListGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(private fmeTypeListService: FmeTypeListService, public domain: FmeTypeDomain, 
-        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeTypeList", domain, tipSharedService, fmeTypeService);
+    constructor(private fmeTypeListService: FmeTypeListService, public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeTypeList", domain, tipSharedService, fmeTypeService, router);
         
         this.fmeTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_CONTAINER;
         this.fmeTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_GENERIC_NAME;
@@ -178,7 +187,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go('app.fmetype.fmetypeactivation')
+                    this.navigate(['/app/fmetype/fmetypeactivation'])
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.fmeTypeGridResults.indexOf(e.data);
@@ -208,4 +217,4 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('FME', businessUnit, selectedModuleType);
     }
-}
+}// Missing CommonModule export

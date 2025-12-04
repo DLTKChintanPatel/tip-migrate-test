@@ -1,24 +1,33 @@
-import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import { OnInit, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeHistoryService } from './dmTypeHistory.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmTypeHist } from 'src/sm_client/app/common/dataservice/domain/dmTypeHist.model';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DmTypeService } from '../dmType.service';
-
 
 @Component({
 	selector: 'dm-type-history',
-    templateUrl: './dmTypeHistory.html'
-  })
+    templateUrl: './dmTypeHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent
+    ]
+})
 export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	dmTypeHistoryListGridContainer: string;
 	dmTypeHistoryListGenericName: string;
@@ -31,10 +40,9 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 	@ViewChild("dmTypeHistoryAttachment") dmTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeHistoryService: DmTypeHistoryService, dmTypeService: DmTypeService) {
-		super("dmTypeHistory", domain, tipSharedService, dmTypeService);
+        private dmTypeHistoryService: DmTypeHistoryService, dmTypeService: DmTypeService, router: Router) {
+		super("dmTypeHistory", domain, tipSharedService, dmTypeService, router);
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -122,7 +130,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = e.component;
             if (this.dmTypeHistoryList.length > 0) {
@@ -135,7 +143,7 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.loadHistoryData(e.data);
             }
@@ -184,4 +192,4 @@ export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnD
         };
 		setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

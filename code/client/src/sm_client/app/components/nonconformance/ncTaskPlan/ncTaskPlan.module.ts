@@ -1,15 +1,20 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule, DxNumberBoxModule, DxTextBoxModule } from "devextreme-angular";
-import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { NcTaskPlanComponent } from "./ncTaskPlan.component";
-import { NcTaskPlanState } from "./ncTaskPlan.state";
-import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module';
 
 @NgModule({
     imports: [
@@ -23,17 +28,14 @@ import { TipTaskPlanCommonModule } from "../../tipProcessComponents/tipTaskPlanC
         DxTextBoxModule,
         DxNumberBoxModule,
         TipTaskPlanCommonModule,
-        UIRouterModule.forChild({
-          states: [
-            NcTaskPlanState
-          ]
-        }),
-    ],
-    declarations: [
-        NcTaskPlanComponent
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
     exports: [
-        NcTaskPlanComponent
-    ]
+        ],
 })
 export class NcTaskPlanModule {}

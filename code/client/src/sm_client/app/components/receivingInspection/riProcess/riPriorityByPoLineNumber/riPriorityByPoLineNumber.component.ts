@@ -1,21 +1,28 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {RiPriorityByPoLineNumberService} from './riPriorityByPoLineNumber.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {RiPriorityByPoLineNumberService} from './riPriorityByPoLineNumber.service';
 import {RiPriorityByPoLineNumberDomain} from './riPriorityByPoLineNumber.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { RiPriorityDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityDeleteRequestDTO.model';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'ri-priority-by-po-line-number',
-    templateUrl: './riPriorityByPoLineNumber.html'
+    templateUrl: './riPriorityByPoLineNumber.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class RiPriorityByPoLineNumber extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService;
@@ -23,13 +30,13 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
     vari: any[];
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService, angularDataService: AngularDataService,
         riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByPoLineNumber", angularDataService, uiRouter, riPriorityByPoLineNumberDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByPoLineNumber", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService, router);
 
         this.domain = riPriorityByPoLineNumberDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +44,7 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByPoLineNumberService = riPriorityByPoLineNumberService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -63,7 +70,6 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : RiPriorityDeleteRequestDTO  = {

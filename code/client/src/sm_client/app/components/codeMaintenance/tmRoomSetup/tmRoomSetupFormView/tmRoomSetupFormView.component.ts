@@ -1,29 +1,33 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmRoomSetupFormViewService } from './tmRoomSetupFormView.service';
 import { TmRoomSetupDomain } from '../tmRoomSetup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TmRoomSetup } from 'src/sm_client/app/common/dataservice/domain/tmRoomSetup.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'tm-room-setup-form-view',
-    templateUrl: './tmRoomSetupFormView.html'
+    templateUrl: './tmRoomSetupFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule
+    ]
 })
 export class TmRoomSetupFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmRoomSetupFormViewService: TmRoomSetupFormViewService;
     angularDataService: AngularDataService;
     domain: TmRoomSetupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newTmRoomSetupRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +37,8 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
 
     constructor(tmRoomSetupFormViewService: TmRoomSetupFormViewService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmRoomSetupFormView", angularDataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmRoomSetupFormView", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService, router);
 
         this.tmRoomSetupFormViewService = tmRoomSetupFormViewService;
         this.domain = tmRoomSetupDomain;
@@ -74,7 +78,7 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
 
         this.tmRoomSetupFormViewService.saveUpdateTmRoomSetup( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmRoomSetup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmRoomSetup: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
@@ -97,13 +101,12 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

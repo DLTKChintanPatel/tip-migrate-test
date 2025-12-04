@@ -11,7 +11,6 @@ var four0four = require('./utils/404')();
 
 var environment = process.env.NODE_ENV;
 
-
 app.use(favicon(__dirname + '/favicon.ico'));
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(bodyParser.json());
@@ -36,7 +35,7 @@ switch (environment){
         break;
     default:
         console.log('** DEV **');
-        app.use(express.static('./src/sm_client/app/common/user/dummyLogin/'));
+        app.use(express.static('src/sm_client/app/common/user/dummyLogin/'));
         app.use(express.static('./src/sm_client/'));
         app.use(express.static('./'));
         app.use(express.static('./tmp'));

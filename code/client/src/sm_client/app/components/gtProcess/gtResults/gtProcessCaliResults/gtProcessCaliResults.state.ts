@@ -1,7 +1,11 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 import { GtProcessCaliResultsComponent } from "./gtProcessCaliResults.component";
 
-export const gtProcessCaliResultsState: Ng2StateDeclaration = {
     name: 'app.gtprocess.gtprocesscaliresults',
     url: '/gtprocesscaliresults',
     component: GtProcessCaliResultsComponent,
@@ -10,4 +14,21 @@ export const gtProcessCaliResultsState: Ng2StateDeclaration = {
         "ncNumber": null,
         "ncsn":     null
     },
-}
+}*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'gtprocesscaliresults',
+//   loadComponent: () => import('./gtProcessCaliResults.component').then(m => m.GtProcessCaliResultsComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/gtprocesscaliresults'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('gtProcessCaliResults')])

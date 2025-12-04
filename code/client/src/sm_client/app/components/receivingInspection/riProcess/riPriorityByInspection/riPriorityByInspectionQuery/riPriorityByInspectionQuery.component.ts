@@ -1,36 +1,52 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { RiPriorityByInspectionQueryService } from './riPriorityByInspectionQuery.service';
 import {RiPriorityByInspectionDomain} from '../riPriorityByInspection.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { RiPriorityByInspListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityByInspListRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-
-import { SupplierFindFormComponent } from '../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { PartNumberFindFormComponent } from '../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from '../../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ReceiverFindFormComponent } from '../../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ReceiverFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
-	selector: 'ri-priority-by-inspection-query',
-	templateUrl: './riPriorityByInspectionQuery.html'
-  })
+    selector: 'ri-priority-by-inspection-query',
+    templateUrl: './riPriorityByInspectionQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        SupplierFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        ReceiverFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent : SupplierFindFormComponent;
@@ -47,14 +63,14 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
     poNumberMRUValues?: string[];
     receiverNumberMRUValues?: string[];
     constructor(riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService, angularDataService: AngularDataService, 
-        riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspectionQuery", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByInspectionQuery", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService, router);
         
         this.riPriorityByInspectionQueryService = riPriorityByInspectionQueryService;
         this.angularDataService = angularDataService;
         this.domain = riPriorityByInspectionDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');

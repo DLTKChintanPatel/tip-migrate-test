@@ -1,8 +1,8 @@
 import {map} from "rxjs/operators";
-import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
-import {SecurityGroupSaveRequestDTO} from "../../../../../common/dataservice/dto/securityGroupSaveRequestDTO.model";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {SecurityGroupSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model";
 import {Injectable} from "@angular/core";
-import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
+import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 
 @Injectable({
     providedIn: 'root',

@@ -1,22 +1,32 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {ReceivingQualityService} from "./receivingQuality.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {SupplierRIQuality} from "../../../common/dataservice/domain/supplierRIQuality.model";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {SupplierRIQuality} from "src/sm_client/app/common/dataservice/domain/supplierRIQuality.model";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'pmr-receiving-quality',
-    templateUrl: './receivingQuality.html'
+    templateUrl: './receivingQuality.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class ReceivingQuality extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;
     receivingQualityService: ReceivingQualityService;
-
 
     gridListContainer: string;
     gridListGenericName: string;
@@ -25,8 +35,8 @@ export class ReceivingQuality extends ProcessMonthlyResultsCommonController impl
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(receivingQualityService: ReceivingQualityService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
-                tipSharedService: TipSharedService) {
-        super("receivingQuality", processMonthlyResultsDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("receivingQuality", processMonthlyResultsDomain, tipSharedService, router);
         this.receivingQualityService = receivingQualityService;
         this.domain = processMonthlyResultsDomain;
     }

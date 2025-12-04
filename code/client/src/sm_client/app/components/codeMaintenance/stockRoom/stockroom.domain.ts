@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GtStockRoomResponseDTO } from '../../../common/dataservice/dto/gtStockRoomResponseDTO.model';
+import { GtStockRoomResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type StockroomDomainEventTypes = DomainEventTypes;
 
@@ -22,7 +22,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
     currentSelectedRecord: GtStockRoomResponseDTO;
     originalGridData: (GtStockRoomResponseDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -36,7 +36,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
         // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtStockRooms262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.stockroom", "STOCK_ROOM");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/stockroom", "STOCK_ROOM");
         this.clear();
     }
 
@@ -156,7 +156,8 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
 
     clearQueryData(){
         this.queryData = {
-            active: true
+            active: true,
+            usingChildren: false
         };
     }
 

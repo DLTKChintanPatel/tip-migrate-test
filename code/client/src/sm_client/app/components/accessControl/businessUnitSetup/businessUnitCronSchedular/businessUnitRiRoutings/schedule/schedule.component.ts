@@ -1,5 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TRIRoutingsOptions } from "src/sm_client/app/common/dataservice/domain/tRIRoutingsOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -12,12 +15,23 @@ import { BusinessUnitRiRoutingsDomain } from "../businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "../businessUnitRiRoutings.service";
 import { BusinessUnitRiRoutingsCommonController } from "../businessUnitRiRoutingsCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 const AGENT_OPTION_KEY = 'TRIRoutingsOptions.Data';
 
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+
+    ],    
 })
 export class ScheduleComponent extends BusinessUnitRiRoutingsCommonController implements  OnInit, OnDestroy {
     
@@ -39,8 +53,8 @@ export class ScheduleComponent extends BusinessUnitRiRoutingsCommonController im
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
-        public domain: BusinessUnitRiRoutingsDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitRiRoutingsService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitRiRoutingsDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitRiRoutingsService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -85,7 +99,6 @@ export class ScheduleComponent extends BusinessUnitRiRoutingsCommonController im
         }
        
     }
-
 
     setScheduleTime(): void {
         if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
@@ -269,4 +282,4 @@ export class ScheduleComponent extends BusinessUnitRiRoutingsCommonController im
             });
     }
 
-}
+}// Missing CommonModule export

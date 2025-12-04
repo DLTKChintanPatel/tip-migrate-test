@@ -1,25 +1,40 @@
-// LINT_TAG 56E6EE9DE01BD513FA891DB677A021D423F62232B03638F02EB83375F273A30A
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
+import { Router } from '@angular/router';import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { CheckInTransactionFromCustomerService } from './fromCustomer.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import dxTreeList from 'devextreme/ui/tree_list';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'check-in-transaction-from-customer',
-    templateUrl: './fromCustomer.html'
+    templateUrl: './fromCustomer.html',
+    standalone: true,
+    imports: [
+    TipTreeListComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    CustomerFindFormComponent,
+    ContractFindFormComponent,
+    StockRoomFindFormComponent,
+    TipAttributeDirectivesModule
+  ],
+    
 })
 export class CheckInTransactionFromCustomerComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerNumberMRUValues: string[];
@@ -39,8 +54,8 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionFromCustomerService: CheckInTransactionFromCustomerService,
-        public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super("FromCustomer", checkInTransactionService, domain, tipSharedService);
+        public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("FromCustomer", checkInTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

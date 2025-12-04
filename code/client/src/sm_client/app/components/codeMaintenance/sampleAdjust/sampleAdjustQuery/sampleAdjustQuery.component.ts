@@ -1,71 +1,74 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { SampleAdjustQueryService } from './sampleAdjustQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { SampleAdjustQueryService } from './sampleAdjustQuery.service';
 import {SampleAdjustDomain} from '../sampleAdjust.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { SampleAdjustRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleAdjustRequestDTO.model';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'sample-adjust-query',
-	templateUrl: './sampleAdjustQuery.html'
-  })
-export class SampleAdjustQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './sampleAdjustQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule, 
+        CommonModule, 
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
+export class SampleAdjustQuery extends BaseComponentController {
     sampleAdjustQueryService: SampleAdjustQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: SampleAdjustDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(sampleAdjustQueryService: SampleAdjustQueryService, angularDataService: AngularDataService,
-        sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sampleAdjustQuery", angularDataService, uiRouter, sampleAdjustDomain, tipSharedService);
-
+        sampleAdjustDomain: SampleAdjustDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sampleAdjustQuery", angularDataService, navigationService, sampleAdjustDomain, tipSharedService, router);
+        
         this.sampleAdjustQueryService = sampleAdjustQueryService;
         this.angularDataService = angularDataService;
         this.domain = sampleAdjustDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
+    queryData() {
+        let params: SampleAdjustRequestDTO = {
+            autoLevel: this.domain.userData.autoLevel,
+            autoLevelDesc: this.domain.userData.autoLevelDesc,
+            planCode: this.domain.userData.planCode,
+            inspectionLevel: this.domain.userData.inspectionLevel,
+            aql: this.domain.userData.aql,
+            sampleType: this.domain.userData.sampleType,
+            businessUnit: this.userData.businessUnit
+        };
 
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        $log.info("queryData");
-        this.domain.sampleType = this.domain.queryData.sampleType;
-        this.domain.queryData.businessUnit = this.userData.businessUnit;
-
-        this.sampleAdjustQueryService.queryAdjustmentLevel(this.domain.queryData).subscribe( data => {
-            $log.info("queryData results: ", data);
-            if ( data.message ) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.originalGridData = data.autoLevelList;
-                if (data.autoLevelList && data.autoLevelList.length > 0) {
-                    this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+        this.sampleAdjustQueryService.queryAdjustmentLevel(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.sampleAdjustList || [];
                     this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-            }
-        });
+            });
     }
-
 }

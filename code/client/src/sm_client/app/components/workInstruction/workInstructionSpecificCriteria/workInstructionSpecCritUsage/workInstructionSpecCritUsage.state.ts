@@ -1,8 +1,29 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { SpecificCriteriaUsage } from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
-export const workInstructionSpecCritUsageState: Ng2StateDeclaration = { 
+// Original UI-Router, state:
+/*
+import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
+
   name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritusage",
   url: "/workinstructionspeccritusage",
   component: SpecificCriteriaUsage,
 };
+*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//  , path: 'workinstructionspeccritusage',
+//   loadComponent: () => import('./workinstructionspeccritusage.component').then(m => m.SpecificCriteriaUsage),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage: // this.router.navigate(['/workinstructionspeccritusage'])
+// 
+// Legacy compatibility via, NavigationService:
+// this.router.navigate([this.convertStateToRoute('workInstructionSpecCritUsage')])

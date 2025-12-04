@@ -1,12 +1,11 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentsRequestDTO.model';
 import { GDepartmentToAprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRequestDTO.model';
 import { UpdateDerpartmentToApprovalRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateDerpartmentToApprovalRelationRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmDepartmentToApprovalRelationFormView } from './dmDepartmentToApprovalRelationFormView.component';
 
 @Injectable({
@@ -91,8 +90,7 @@ export class DmDepartmentToApprovalRelationFormViewService {
                 "dataField":    'businessUnit',
                 "caption":      lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-            },
-        ]
+            }]
         return columns;
     }
 }

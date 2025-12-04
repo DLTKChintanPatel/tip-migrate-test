@@ -29,10 +29,10 @@
                 <button id='assetInventoryButton3' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button id='assetInventoryButton4' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button id='assetInventoryButton5' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button id='assetInventoryButton6' class="btn" title="New" [disabled]='domain.viewOnly || domain.newRecord || uiRouter.globals.current.name != "app.assetinventory.assetinventorylist"' (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='assetInventoryButton7' class="btn" title="Delete" [disabled]='domain.viewOnly || domain.newRecord || !domain.currentSelectedRecord || uiRouter.globals.current.name != "app.assetinventory.assetinventorylist"' (click)="deleteSegment()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='assetInventoryButton8' class="btn" title="Save" [disabled]='!domain.newRecord || uiRouter.globals.current.name != "app.assetinventory.assetinventorylist"' (click)="inputToolOption()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='assetInventoryButton9' class="btn" title="Cancel" [disabled]='!domain.newRecord || uiRouter.globals.current.name != "app.assetinventory.assetinventorylist"' (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='assetInventoryButton6' class="btn" title="New" [disabled]='domain.viewOnly || domain.newRecord || getCurrentStateName() != "app.assetinventory.assetinventorylist"' (click)="createNewSegment()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='assetInventoryButton7' class="btn" title="Delete" [disabled]='domain.viewOnly || domain.newRecord || !domain.currentSelectedRecord || getCurrentStateName() != "app.assetinventory.assetinventorylist"' (click)="deleteSegment()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='assetInventoryButton8' class="btn" title="Save" [disabled]='!domain.newRecord || getCurrentStateName() != "app.assetinventory.assetinventorylist"' (click)="inputToolOption()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='assetInventoryButton9' class="btn" title="Cancel" [disabled]='!domain.newRecord || getCurrentStateName() != "app.assetinventory.assetinventorylist"' (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -40,20 +40,20 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_0" class="inner_tab wrap-lablel" uiSref="app.assetinventory.assetinventoryquery"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_0" class="inner_tab wrap-lablel" [routerLink]="['/app/assetinventory/assetinventoryquery']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_1" class="inner_tab wrap-lablel" uiSref="app.assetinventory.assetinventorylist"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_1" class="inner_tab wrap-lablel" [routerLink]="['/app/assetinventory/assetinventorylist']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ASSET_INVENTORY}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>
 

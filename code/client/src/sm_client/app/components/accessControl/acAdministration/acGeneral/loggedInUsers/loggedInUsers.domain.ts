@@ -1,4 +1,3 @@
-// LINT_TAG BBAF90E0960053D65260F4E0C11D637A27EEAB32581543E4F9E858F0ED5A2779
 'use strict';
 
 import { Injectable } from "@angular/core";
@@ -10,7 +9,7 @@ import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_c
 import { CODE_MAINTENANCE_TABS } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_REFRESH";
 
@@ -18,9 +17,7 @@ export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_
     providedIn : 'root',
 })
 
-
-export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, LoggedInUsersDomainEventTypes> {
-    
+export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<LoggedInUsersList, LoggedInUsersDomainEventTypes> {
 
     currentRecordIndex: number;
     currentGridResults: (LoggedInUsersList) [];
@@ -28,7 +25,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     currentSelectedRecord: LoggedInUsersList;  
     originalGridData: (LoggedInUsersList) [];
     newRecord: boolean;
-    queryData: queryDataType; 
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +43,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
         this.buIndependent = true;
         this.menuAccessKey = 'ACfrmLoggedInUser326';
         this.customTabInfoListSettings = this.getCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.accesscontrol.loggedinusers", this.customTabInfoListSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/accesscontrol/loggedinusers", this.customTabInfoListSettings);
         
         this.clear();
         this.showAllBu = true;
@@ -63,8 +60,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
                 name: CODE_MAINTENANCE_TABS.CHART,
                 url: 'chart',
                 title: 'CHART',
-            },
-        ]
+            }]
     }
 
     onBusinessUnitUpdated(userData: any): void {  

@@ -1,19 +1,30 @@
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { CmTypeDomain } from "../cmType.domain";
 import { CmTypeService } from "../cmType.svc";
 import { CmTypeCommonController } from "../cmTypeCommon.controller";
 
 @Component({
 	selector: 'apq-type-ui-config',
-    templateUrl: './uiConfig.html'
+    templateUrl: './uiConfig.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        LanguageOptionsComponent
+    ],    
   })
 export class CmTypeUiConfig extends CmTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
     constructor(cmTypeService: CmTypeService, cmTypeDomain: CmTypeDomain, 
-            uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("cmTypeUiConfig", cmTypeDomain, cmTypeService, tipSharedService);
+            navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeUiConfig", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

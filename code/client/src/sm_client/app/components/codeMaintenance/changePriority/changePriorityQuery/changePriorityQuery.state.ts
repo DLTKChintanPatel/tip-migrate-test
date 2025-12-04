@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChangePriorityQuery} from './changePriorityQuery.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChangePriorityQuery } from './changePriorityQuery.component';
 
-export const changePriorityQueryState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.changepriority.changepriorityquery",
-  url: "/changepriorityquery",
+export const changePriorityQueryRoute: Route = {
+  path: 'changepriorityquery',
   component: ChangePriorityQuery
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.changepriority.changepriorityquery"
+UI-Router: url: "/changepriorityquery"
+Angular Router: path: "changepriorityquery"
+*/

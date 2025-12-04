@@ -1,4 +1,4 @@
-@import '../tip-attachment-bar-core.component.scss';
+@use '../tip-attachment-bar-core.component' as *;
 label {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }

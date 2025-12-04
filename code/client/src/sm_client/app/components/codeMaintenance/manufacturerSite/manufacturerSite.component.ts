@@ -1,21 +1,28 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import {ManufacturerSiteService} from './manufacturerSite.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {ManufacturerSiteService} from './manufacturerSite.service';
 import {ManufacturerSiteDomain} from './manufacturerSite.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import {ManufacturerSiteUpdateRequestDTO} from "../../../common/dataservice/dto/manufacturerSiteUpdateRequestDTO.model";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {ManufacturerSiteUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/manufacturerSiteUpdateRequestDTO.model";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'manufacturer-site',
-    templateUrl: './manufacturerSite.html'
+    templateUrl: './manufacturerSite.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class ManufacturerSite extends BaseComponentController implements OnInit, OnDestroy{
     manufacturerSiteService: ManufacturerSiteService;
@@ -23,13 +30,13 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
     vari: any[];
     domain: ManufacturerSiteDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(manufacturerSiteService: ManufacturerSiteService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("manufacturerSite", angularDataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("manufacturerSite", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService, router);
 
         this.domain = manufacturerSiteDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +44,7 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
         this.userData = this.angularDataService.getUser().getUserData();
         this.manufacturerSiteService = manufacturerSiteService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -63,7 +70,6 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ManufacturerSiteUpdateRequestDTO = {

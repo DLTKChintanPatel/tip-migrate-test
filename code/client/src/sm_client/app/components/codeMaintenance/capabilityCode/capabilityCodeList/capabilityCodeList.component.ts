@@ -1,24 +1,29 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CapabilityCodeListService } from './capabilityCodeList.service';
 import {CapabilityCodeDomain, CapabilityCodeDomainEventTypes} from '../capabilityCode.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/SrPCodeStatus.model';
+import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/srPCodeStatus.model';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'capability-code-list',
-	templateUrl: './capabilityCodeList.html'
-  })
+	templateUrl: './capabilityCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CapabilityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     capabilityCodeListService: CapabilityCodeListService;
     domain: CapabilityCodeDomain;
@@ -29,8 +34,8 @@ export class CapabilityCodeList extends BaseComponentController implements OnIni
 
     constructor(capabilityCodeListService: CapabilityCodeListService, angularDataService: AngularDataService,
         capabilityCodeDomain: CapabilityCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("capabilityCodeList", angularDataService, uiRouter, capabilityCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("capabilityCodeList", angularDataService, navigationService, capabilityCodeDomain, tipSharedService, router);
 
         this.capabilityCodeListService = capabilityCodeListService;
 

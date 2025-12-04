@@ -1,8 +1,8 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ChangeDispositionQueryService } from './changeDispositionQuery.service';
 import {ChangeDispositionDomain} from '../changeDisposition.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -10,48 +10,51 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'change-disposition-query',
-	templateUrl: './changeDispositionQuery.html'
-  })
+	templateUrl: './changeDispositionQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class ChangeDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];
     domain: ChangeDispositionDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(private changeDispositionQueryService: ChangeDispositionQueryService, angularDataService: AngularDataService, 
-        changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeDispositionQuery", angularDataService, uiRouter, changeDispositionDomain, tipSharedService);
+        changeDispositionDomain: ChangeDispositionDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeDispositionQuery", angularDataService, navigationService, changeDispositionDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = changeDispositionDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
     ngOnInit(): void {
         super.onInit();
     }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "changeDisposition":     this.domain.queryData.changeDisposition,
-            "changeDispositionDesc": this.domain.queryData.changeDispositionDesc,
-            "rStatus":               this.domain.queryData.active == true ? "A" : "I",
+            "changeDisposition":     this.domain.userData.changeDisposition,
+            "changeDispositionDesc": this.domain.userData.changeDispositionDesc,
+            "rStatus":               this.domain.userData.active == true ? "A" : "I",
             "businessUnit":          this.userData.businessUnit,
-            "queryLbu":              this.domain.queryData.usingChildren
+            "queryLbu":              this.domain.userData.usingChildren
         };
         this.changeDispositionQueryService.getChangeDispositionList(params)
             .subscribe( data => {
-                $log.info( 'changeDispositionList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'changeDispositionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

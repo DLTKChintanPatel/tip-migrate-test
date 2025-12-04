@@ -1,11 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipTreeListModule } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
-import { BusinessUnitListComponent } from "./businessUnitList.component";
-import { businessUnitListState } from "./businessUnitList.state";
-import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
     imports: [
@@ -13,13 +18,13 @@ import { DownloadModuleTypeSettingsModule } from "../../../downloadModuleTypeSet
         FormsModule,
         TipTreeListModule,
         DownloadModuleTypeSettingsModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ BusinessUnitListComponent ]
 })
 
 export class BusinessUnitListModule {};

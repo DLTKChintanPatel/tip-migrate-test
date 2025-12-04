@@ -1,25 +1,24 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {ProcessCodeDomain} from './processCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class ProcessCodeCommonController extends BaseComponentController {
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter,
-        processCodeDomain: ProcessCodeDomain, tipSharedService: TipSharedService) {
-            super(name, angularDataService, uiRouter, processCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, processCodeDomain: ProcessCodeDomain, tipSharedService: TipSharedService, router: Router) {
+            super(name, angularDataService, navigationService, processCodeDomain, tipSharedService, router);
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.processcode.processcodelist');
+        this.navigate(['/app/codemaintenance/processcode/processcodelist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.processcode.processcodequery');
+        this.navigate(['/app/codemaintenance/processcode/processcodequery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.processcode.processcodeformview');
+        this.navigate(['/app/codemaintenance/processcode/processcodeformview']);
     }
 }

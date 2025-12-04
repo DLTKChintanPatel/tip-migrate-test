@@ -1,11 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { fmeListState } from "./fmeList.state";
-import { FmeListComponent } from "./fmeList.component";
-import { FormsModule } from "@angular/forms";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
@@ -13,11 +18,13 @@ import { FormsModule } from "@angular/forms";
         FormsModule,
         GridModule,
         QueryBuilderModule,
-        UIRouterModule.forChild({
-            states: [fmeListState]
-        })
-    ], 
-    declarations: [FmeListComponent]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class FmeListModule {}; 
-export {FmeListModule};
+export class FmeListModule {}
+

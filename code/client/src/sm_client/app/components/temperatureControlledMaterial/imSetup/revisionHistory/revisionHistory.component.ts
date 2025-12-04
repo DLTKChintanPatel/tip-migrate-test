@@ -1,24 +1,31 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {RevisionHistoryService} from './revisionHistory.service';
 import {ImSetupDomain} from '../imSetup.domain';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
-import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import $log from "hlog";
-import {isNullOrEmpty} from "../../../../utils/objectUtils";
-import {ImSetup} from "../../../../common/dataservice/domain/imSetup.model";
+import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model";
 
 @Component({
     selector: 'imsetup-revision-history',
-    templateUrl: './revisionHistory.html'
+    templateUrl: './revisionHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;
@@ -32,8 +39,8 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(revisionHistoryService: RevisionHistoryService, imSetupDomain: ImSetupDomain,
-                tipSharedService: TipSharedService) {
-        super("revisionHistory", imSetupDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("revisionHistory", imSetupDomain, tipSharedService, router);
 
         this.revisionHistoryService = revisionHistoryService;
         this.domain = imSetupDomain;
@@ -96,7 +103,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {

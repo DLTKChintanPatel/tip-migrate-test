@@ -1,8 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
+import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCategory.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -12,11 +12,15 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmCategoryDomain, DmCategoryDomainEventTypes } from '../dmCategory.domain';
 import { DmCategoryListService } from './dmCategoryList.service';
-
+import { Router } from '@angular/router';
 @Component({
 	selector: 'dm-category-list',
-	templateUrl: './dmCategoryList.html'
-  })
+	templateUrl: './dmCategoryList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class DmCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmCategoryListService: DmCategoryListService;
     domain: DmCategoryDomain;
@@ -29,8 +33,8 @@ export class DmCategoryList extends BaseComponentController implements OnInit, O
 
     constructor(dmCategoryListService: DmCategoryListService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmCategoryList", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmCategoryList", angularDataService, navigationService, dmCategoryDomain, tipSharedService, router);
 
         this.dmCategoryListService = dmCategoryListService;
         this.messageDialogBoxService = messageDialogBoxService;

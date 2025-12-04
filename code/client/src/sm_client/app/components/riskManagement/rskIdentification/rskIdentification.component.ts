@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import lodash from 'lodash';
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
@@ -7,8 +9,9 @@ import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { Router } from '@angular/router';
+import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
@@ -28,7 +31,7 @@ import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMe
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
@@ -41,6 +44,8 @@ import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMa
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -49,8 +54,31 @@ interface RskIdentificationRskRecord extends ExtendedRskRecord {
     _customerNamePromise?: Promise<void>,
 }
 @Component({
+    selector: 'rsk-identification',
     templateUrl: './rskIdentification.html',
-    selector: 'rsk-identification'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        AlternatePartFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        DataSegmentFindFormComponent,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        SupplierFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent
+    ]
 })
 export class RskIdentificationComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     criticalView: TipQaUiElement[] = [];
@@ -130,8 +158,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskIdentificationService: RskIdentificationService1,
-        public notificationService: NotificationService, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
-        super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService);
+        public notificationService: NotificationService, router: Router, public changeManagementService: RiskManagementService, public rskTypeDomain: RskTypeDomain) {
+        super('rskIdentification', domain, tipSharedService, notificationService, changeManagementService, router);
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("rsksn"))  {
             let rsksn = url.searchParams.get("rsksn");
@@ -139,9 +167,9 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 this.rsksn = Number.parseInt(rsksn);
             }
         } else {
-            this.rsksn = this.uiRouter.globals.params.rsksn;
+            this.rsksn = this.navigationService.getCurrentParams().rsksn;
         }
-        
+
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }
@@ -155,7 +183,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('rsktypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('rsktypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
@@ -176,7 +204,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.saveData(false);
         });
 
-        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {          
+        this.subscribeToEventQueueService(this.domain, this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED, () => {
             this.initializeRskIdentificationFields();
         });
 
@@ -320,7 +348,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     assignTypeCodeChangeEvent(): void {
         uiLayoutUtils.assignTypeCodeChangeEvent(this.getCombinedArrayOfAllSection(), this.updateRskType.bind(this));
-    } 
+    }
 
     updateRskType(): void {
         if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
@@ -472,7 +500,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.rskTypeDomain && this.rskTypeDomain.isScreenReadOnly)) {
             this.disableSortableOptions();
         }
-    } 
+    }
 
     /* Set all fields of the scrren in view only mode */
     setScreenViewOnly(): void {
@@ -496,7 +524,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.initializeUILayout();
                 }
             });
-        } 
+        }
         else {
             this.getRskRecordForIdentification();
             this.getPotentialAreasOfImpactList();
@@ -575,7 +603,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
                 this.oldPartNumber = this.rskRecord.rskPn;
                 if (this.dmWhereUsedDataChanged) {
-                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn,
                         this.rskRecord.rsksn, this.rskRecord.rskPn);
                 }
                 this.saveCustomElementsData(this.domain.getRskRecord())
@@ -702,7 +730,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.rskRecord.rskPn = selectedRows[0].partNumber;
             this.rskRecord.rskSupplier = selectedRows[0].supplier;
             this.rskRecord.siteCode = selectedRows[0].siteCode;
-            this.updateSiteCode(false);      
+            this.updateSiteCode(false);
             this.setSupplierAndSiteCodeReadOnly();
             this.loadPartNumberDetails(this.rskRecord.rskPn);
             this.partNumberChanged();
@@ -790,12 +818,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 }
             }
         }
-        
+
         flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
         this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
 
-    
     openProductGroupFindForm(): void {
         this.productGroupFindForm.loadComponent()
             .then(element => {
@@ -827,7 +854,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.doFocus();
         }
     }
-    
+
     openContractFindForm(): void {
         this.contractFindForm.loadComponent()
             .then(element => {
@@ -1810,7 +1837,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             this.lookUpUIElementById.get("siteCode").isReadOnly = this.readOnlyBasedOnSupplier("siteCode") || this.isIdentificationViewOnly();
         }
     }
-    
+
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
         let params: PartNumberRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -1823,7 +1850,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             .subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    if (shouldDisplayValidation) {  
+                    if (shouldDisplayValidation) {
                         if (message.indexOf("exception") >= 0) {
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();

@@ -1,17 +1,17 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
- import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiskAssessmentLevelDomain } from './riskAssessmentLevel.domain';
 import BaseComponentController from '../../baseComponent.controller';
- 
- 
+
 export class RiskAssessmentLevelCommonController extends BaseComponentController {
  
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService, router);
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.mdriskassessmentlevel.mdriskassessmentlevellist');
+        this.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevellist']);
     }
 }

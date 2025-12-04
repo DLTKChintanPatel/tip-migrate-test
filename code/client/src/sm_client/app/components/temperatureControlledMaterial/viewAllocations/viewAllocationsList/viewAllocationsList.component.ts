@@ -1,44 +1,61 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ViewAllocationsListService } from './viewAllocationsList.service';
 import {ViewAllocationsDomain} from '../viewAllocations.domain';
 
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ViewAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationDTO.model';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ViewAllocationQueryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationQueryResponseDTO.model';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import * as lodash from 'lodash';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { TCMViewAllocationMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMViewAllocationMassUpdateRequestDTO.model';
 import { ViewAllocationsCommonController } from '../viewAllocationsCommon.controller';
 import { ViewAllocationsService } from '../viewAllocations.service';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
-import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
 import { WOMaterialInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/wOMaterialInfoRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeHeadAndBodyTagsFromHTML, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'view-allocations-list',
-	templateUrl: './viewAllocationsList.html'
+	templateUrl: './viewAllocationsList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent,
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipConditionFormatComponent,
+        TipAttributeDirectivesModule
+    ],
+
   })
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {
     viewAllocationsListService: ViewAllocationsListService;
@@ -90,8 +107,8 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     @ViewChild('viewAllocMassUpdateAttachement') viewAllocMassUpdateAttachementComponent: TipAttachmentBarComponent;
     
     constructor(viewAllocationsListService: ViewAllocationsListService, viewAllocationsService: ViewAllocationsService,
-        viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService) {
-        super("viewAllocationsList", viewAllocationsDomain, tipSharedService, viewAllocationsService);
+        viewAllocationsDomain: ViewAllocationsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("viewAllocationsList", viewAllocationsDomain, tipSharedService, router, viewAllocationsService);
 
         this.viewAllocationsListService = viewAllocationsListService;
         this.domain = viewAllocationsDomain;
@@ -192,7 +209,6 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         dataGrid.repaint();
     }
 
-   
     formatRows(e: RowPreparedEvent<ViewAllocationDTO>) {
         let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_ALLOCATION);
         let getterMap: Map<string, Function> = new Map();
@@ -240,7 +256,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         };
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (this.domain.currentGridResults.length > 0) {
@@ -318,9 +334,9 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        $log.info('queryData: ', params);
+        // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.viewAllocationsListService.queryViewAllocations(params).subscribe(data => {
-            $log.info('getViewAllocationQueryList: ', data);
+            // TODO: Fix hlog usage - $log.info('getViewAllocationQueryList: ', data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -402,7 +418,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         gridConfig.height = 200;
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let veiwOverrideGridData = e.component.getVisibleRows().map(row => row.data);
             if (veiwOverrideGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();

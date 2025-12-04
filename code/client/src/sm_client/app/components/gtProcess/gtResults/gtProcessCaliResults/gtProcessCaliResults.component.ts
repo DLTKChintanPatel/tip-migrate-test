@@ -1,9 +1,14 @@
-// LINT_TAG 980D40DF0ED91E644012F32AD2A17612513C4E6B20B956D027606C820A2CF9B7
 'use strict';
 
-import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import * as lodash from 'lodash';
 import { GtMaster } from "src/sm_client/app/common/dataservice/domain/gtMaster.model";
 import { GtCalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model";
 import { GtProcCalibPmResultsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
@@ -11,10 +16,10 @@ import { StandardToolUsedObj } from "src/sm_client/app/common/dataservice/dto/st
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, dateToFrmtDateDetailed, formatDateWithCurrentTime, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GtProcessDomain } from "../../gtProcess.domain";
 import { GtProcessService } from "../../gtProcess.service";
 import { GtResultsService } from "../gtResults.service";
@@ -22,13 +27,14 @@ import { GtResultsCommonController } from "../gtResultsCommon.controller";
 import { GtProcessCaliResultsService } from "./gtProcessCaliResults.service";
 import { GtUpdateCaliResultsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestDTO.model';
 import { GtUpdateCaliResultsRequestObj } from 'src/sm_client/app/common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -36,7 +42,7 @@ import { Subscription } from 'rxjs';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtCalibStdToolSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalibStdToolSaveUpdateRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GetCalRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCalRecordRequestDTO.model';
@@ -46,14 +52,14 @@ import { LabelGtCal } from 'src/sm_client/app/common/dataservice/domain/labelGtC
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { GtProcCalibResultsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
 import { GtResultToolUsage } from 'src/sm_client/app/common/dataservice/domain/gtResultToolUsage.model';
 import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';
-import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
@@ -61,6 +67,24 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'gt-process-cali-results',
     templateUrl: './gtProcessCaliResults.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        StandardTextFindFormComponent,
+        AssetNumberFindFormComponent,
+        LocationFindFormComponent,
+        SupplierFindFormComponent,
+        TipLinkedNcCreationPromptComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent
+    ]
 })
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -127,10 +151,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.reassigneeFindFormComponent.componentSetter(component);
     }
 
-    constructor(public gtProcessCaliResultsService: GtProcessCaliResultsService,
-        public gtResultsService: GtResultsService, public gtProcessService: GtProcessService,
-        public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
-        super("gtProcessCaliResults", domain, gtResultsService, tipSharedService, gtProcessService, notificationService);
+    constructor(public gtProcessCaliResultsService: GtProcessCaliResultsService, public gtResultsService: GtResultsService, public gtProcessService: GtProcessService, public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, public navigationService: NavigationService, public angularDataService: AngularDataService) {
+        super("gtProcessCaliResults", domain, gtResultsService, angularDataService, navigationService, tipSharedService, gtProcessService, notificationService, router);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
@@ -147,7 +169,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'GT_PROCESS_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()})
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
@@ -238,13 +260,13 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     this.loadCalResults();
                     this.loadUILayouts();
                     this.loadResultRemarks();
-                    if ( this.tipSharedService.uiRouter.globals.params.ncNumber && this.tipSharedService.uiRouter.globals.params.ncStatus && this.loadDataFlag) {
+                    if ( this.tipSharedService.navigationService.getCurrentParams().ncNumber && this.tipSharedService.navigationService.getCurrentParams().ncStatus && this.loadDataFlag) {
                         this.loadDataFlag = false;
                         let eventParams: LinkedNcEmittedEventsType = {
                             ncRecord: {
-                                ncNumber: this.tipSharedService.uiRouter.globals.params.ncNumber,
-                                ncStatus: this.tipSharedService.uiRouter.globals.params.ncStatus,
-                                ncsn: this.tipSharedService.uiRouter.globals.params.ncsn,
+                                ncNumber: this.tipSharedService.navigationService.getCurrentParams().ncNumber,
+                                ncStatus: this.tipSharedService.navigationService.getCurrentParams().ncStatus,
+                                ncsn: this.tipSharedService.navigationService.getCurrentParams().ncsn,
                             },
                             selectedLetters: null
                         }
@@ -375,7 +397,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
         };
 
@@ -391,7 +413,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             this.toolGridDataModified();
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
         };
         gridConfig.stateStoring = this.stdToolNumGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.stdToolNumGridHelper.getToolBarConfig(gridConfig.columns);
@@ -648,8 +670,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             "ngChangeEvent":         this.screenDataModified.bind(this),
             "maxlength":             60,
             "helpdoc_key":           "LOCATION_CODE"
-        },
-        ];
+        }
+    ];
     }
 
     checkSupplier(): void {
@@ -1185,8 +1207,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             ["ncQtyNc", "1"],
             ["ncQtyInsp", "1"],
             ["ncToolNum", "toolNum"],
-            ["ncToolDesc", "toolNumDesc"],
-        ]);
+            ["ncToolDesc", "toolNumDesc"]
+    ]);
 
         let evaluations: any[] = [];
         let promises: Promise<void>[] = [];
@@ -1412,12 +1434,12 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.recordEdited) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     showModal( '#gtCalibResultsWarningModal' );
@@ -1429,7 +1451,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                         this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                     }
                     //this.domain.lockedByOther = false;
-                    if (!transitionInfo.goingToState.includes("app.gtprocess")) {
+                    if (!transitionInfo.goingToState.includes("/app/gtprocess")) {
                         this.clearStatusList();
                     }
                 }
@@ -1669,7 +1691,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source: string) => {

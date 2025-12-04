@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeDomain } from './rskType.domain';
@@ -15,8 +15,8 @@ import { LocalizationServiceType } from 'src/sm_client/app/common/localizationSe
 export class RskTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];
 
-    constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     onInit(): void {
@@ -27,7 +27,7 @@ export class RskTypeCommonController extends BaseComponentController {
     
     activate(): void {
         super.activate();
-        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.rsktype.rsktypeuiconfig')) {
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/app/rsktype/rsktypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -89,11 +89,11 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.rsktype.rsktypeactivation');
+        this.navigate(['/app/rsktype/rsktypeactivation']);
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.rsktype.rsktypelist');
+        this.navigate(['/app/rsktype/rsktypelist']);
     }
 
     validateNotificationTemplate(field: string): void {
@@ -144,23 +144,23 @@ export class RskTypeCommonController extends BaseComponentController {
         let shouldPreventStateChange: boolean = false;
         let relationTabList: string[] = [ 'rskTypeRelApprovalGroup', 'rskTypeRelProcessReport', 'rskTypeRelPotentialAreasOfImpact', 'rskTypeRelCaType' ];
         let rskTypeTabListWithoutListAndUiConfigTab: string[] = [ 'rskTypeActivation', 'rskTypeComments', 'rskTypeEscalation', 'rskTypeVoidRevisionReassignment' ];
-        let allowedState: string[] = [ 'app.rsktype.rsktypeactivation', 'app.rsktype.rsktypenotifications.rsktypeescalation', 'app.rsktype.rsktypevoidrevisionreassignment', 'app.rsktype.rsktypecomments' ];
+        let allowedState: string[] = [ '/app/rsktype/rsktypeactivation', '/app/rsktype/rsktypenotifications/rsktypeescalation', '/app/rsktype/rsktypevoidrevisionreassignment', '/app/rsktype/rsktypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (rskTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(transitionInfo.goingToState);
-        } else if (this.isLanguageEdited() && (!transitionInfo.goingToState.startsWith('app.rsktype.rsktypeuiconfig') && !allowedState.includes(transitionInfo.goingToState))) {
+        } else if (this.isLanguageEdited() && (!transitionInfo.goingToState.startsWith('/app/rsktype/rsktypeuiconfig') && !allowedState.includes(transitionInfo.goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkShouldPreventStateChange(transitionInfo)) {
                     this.showMessage("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);
                     return false;

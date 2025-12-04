@@ -1,28 +1,39 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaService } from './criteria.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ReassigneeFindFormComponent} from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent} from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { RiParametersService } from '../riParameters.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'ri-parameters-criteria',
-    templateUrl: './criteria.html'
+    templateUrl: './criteria.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceDirective,
+        TipTrueFalseValueDirective,
+        ReassigneeFindFormComponent
+    ]
 })
 export class Criteria extends RiParametersCommonController implements OnInit, OnDestroy {
     criteriaService: CriteriaService;
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     thisContext: Criteria;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     checkBoxes: string[];
@@ -40,8 +51,8 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
     }
     constructor(criteriaService: CriteriaService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("criteria", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("criteria", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.criteriaService = criteriaService;
         this.domain = riParametersDomain;
@@ -60,8 +71,8 @@ export class Criteria extends RiParametersCommonController implements OnInit, On
             'ignoreCritCert',
             'activatePlanningCheck',
             'reqCritApproval',
-            'reqApprovalDiff',
-        ];
+            'reqApprovalDiff'
+    ];
         this.autofillRcvrCritOptions = [
             { "option": 'A', "label": this.vari[0].AMN_ALWAYS },
             { "option": 'M', "label": this.vari[0].AMN_MESSAGE },

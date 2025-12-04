@@ -1,8 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelSourceCodeService } from './ChTypeRelSourceCode.service';
 import { ChTypeService } from '../../chType.service';
@@ -10,7 +11,7 @@ import { ChTypeDomain } from '../../chType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { ChTypeToSourceDTO } from 'src/sm_client/app/common/dataservice/dto/ChTypeToSourceDTO.model';
+import { ChTypeToSourceDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToSourceDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,7 +28,14 @@ import { ChSource } from 'src/sm_client/app/common/dataservice/domain/chSource.m
 
 @Component({
     selector: 'ch-type-rel-source-code',
-    templateUrl: './ChTypeRelSourceCode.html'
+    templateUrl: './ChTypeRelSourceCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        SourceCodeFindFormComponent
+    ],    
 })
 export class ChTypeRelSourceCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToSourceDTO, ChTypeDomain, ChTypeRelSourceCodeService> {
@@ -54,8 +62,8 @@ export class ChTypeRelSourceCodeComponent extends ChTypeCommonController impleme
     }
 
     constructor(public relationService: ChTypeRelSourceCodeService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelSourceCode", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelSourceCode", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -136,7 +144,7 @@ export class ChTypeRelSourceCodeComponent extends ChTypeCommonController impleme
             ChTypeDomain, ChTypeRelSourceCodeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("sourceCode", "allowEditing", false);
@@ -156,7 +164,7 @@ export class ChTypeRelSourceCodeComponent extends ChTypeCommonController impleme
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'sourceCode') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.sourceCode = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -234,7 +242,7 @@ export class ChTypeRelSourceCodeComponent extends ChTypeCommonController impleme
     }
 
     onSourceCodeValueChanged(e: ValueChangedEvent): void {
-        $log.info('onSourceCodeValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onSourceCodeValueChanged: ', e);
         this.selectedRelation.sourceCode = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

@@ -1,44 +1,52 @@
-// LINT_TAG 4D6DE08051AA5FA85E0429FCB1E00E312141ADC01B49589449B60429DE7DA383
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeQueryService } from './machineCodeQuery.service';
-import { SpcMachineListRequestDTO } from '../../../../common/dataservice/dto/spcMachineListRequestDTO.model';
+import { SpcMachineListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcMachineListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { MachineCodeDomain } from '../machineCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-
-import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'machine-code-query',
     templateUrl: './machineCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeQueryService: MachineCodeQueryService;
     angularDataService: AngularDataService;
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
-    constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService,
-        machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('machineCodeQuery', angularDataService, uiRouter, machineCodeQueryDomain, tipSharedService);
+    constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService, machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService, router);
 
         this.machineCodeQueryService = machineCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = machineCodeQueryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.machinecode')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/machinecode')) {
             this.domain.clear();
         }
     }
@@ -52,7 +60,6 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {
             "allowQueryLbu": false,
             "active":        true,
@@ -66,7 +73,6 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params : SpcMachineListRequestDTO = {
             machine:      this.domain.queryData.machine,
             machineDesc:  this.domain.queryData.machineDesc,
@@ -76,7 +82,6 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
         };
         this.machineCodeQueryService.listSpcMachines( params )
             .subscribe( data => {
-                $log.info( 'machineCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -85,7 +90,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodelist');
+                    this.navigate(['/app/codemaintenance/machinecode/machinecodelist']);
                 }
             } );
     }

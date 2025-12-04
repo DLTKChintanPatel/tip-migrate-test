@@ -1,27 +1,32 @@
 import {FormsModule} from '@angular/forms';
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {globalProductParametersDmViewerListState} from './globalProductParametersDmViewerList.state';
-import {GlobalProductParametersDmViewerListComponent} from './globalProductParametersDmViewerList.component';
+// MIGRATION: UI-Router removed
+
+import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import {CommonModule} from "@angular/common";
 import {DxHtmlEditorModule} from "devextreme-angular";
-import {TipAttachmentBarModule} from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
         FormsModule,
         CommonModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                globalProductParametersDmViewerListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
         DxHtmlEditorModule,
-        TipAttachmentBarModule
+        TipAttachmentBarModule,
     ],
-    declarations: [GlobalProductParametersDmViewerListComponent]
 })
 class GlobalProductParametersDmViewerListModule {
 }

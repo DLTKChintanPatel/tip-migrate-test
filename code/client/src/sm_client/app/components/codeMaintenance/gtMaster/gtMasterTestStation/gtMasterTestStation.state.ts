@@ -1,8 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterTestStationComponent } from "./gtMasterTestStation.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterTestStationComponent } from './gtMasterTestStation.component';
 
-export const gtMasterTestStationState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmasterteststation',
-    url: '/gtmasterteststation',
-    component: GtMasterTestStationComponent
-}
+export const gtMasterTestStationRoute: Route = {
+  path: 'gtmasterteststation',
+  component: GtMasterTestStationComponent
+};
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gtmaster.gtmasterteststation"
+UI-Router: url: "/gtmasterteststation"
+Angular Router: path: "gtmasterteststation"
+*/

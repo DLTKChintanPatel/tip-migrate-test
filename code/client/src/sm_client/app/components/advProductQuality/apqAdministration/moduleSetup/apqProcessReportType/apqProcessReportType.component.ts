@@ -1,22 +1,30 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ApqProcessReportTypeService} from './apqProcessReportType.service';
 import {ApqProcessReportTypeDomain} from './apqProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import {MESSAGE_DIALOG_BOX} from "../../../../common/enums-angular";
-import $log from "hlog";
+import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import {ApqProcessReportTypeCommonController} from "./apqProcessReportTypeCommon.controller";
-import {ApqProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/apqProcessReportDeleteRequestDTO.model";
-import {ApqProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/apqProcessReportUpdateSaveRequestDTO.model";
+import {ApqProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/apqProcessReportDeleteRequestDTO.model";
+import {ApqProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/apqProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
 	selector: 'apq-process-report-type',
-    templateUrl: './apqProcessReportType.html'
+    templateUrl: './apqProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class ApqProcessReportType extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy{
     apqProcessReportTypeService: ApqProcessReportTypeService;
@@ -24,12 +32,12 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
     vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(apqProcessReportTypeService: ApqProcessReportTypeService, angularDataService: AngularDataService,
         apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqProcessReportType", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqProcessReportType", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = apqProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +45,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
         this.userData = this.angularDataService.getUser().getUserData();
         this.apqProcessReportTypeService = apqProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -159,7 +167,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
 
         this.apqProcessReportTypeService.deleteApqProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

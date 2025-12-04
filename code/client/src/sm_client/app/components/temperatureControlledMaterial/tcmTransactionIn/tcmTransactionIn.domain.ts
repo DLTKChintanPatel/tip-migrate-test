@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 @Injectable({
     providedIn: 'root'

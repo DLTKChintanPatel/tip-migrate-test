@@ -1,40 +1,53 @@
-// LINT_TAG 405C2250167D7BC74ED7731E632558ABADA66AD416D7A61F46699253DBC8D916
 'use strict';
-import { FindingCodeListRequestDTO } from '../../../../common/dataservice/dto/findingCodeListRequestDTO.model';
+import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
 import { FindingCodeQueryService } from './findingCodeQuery.service';
-import {MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
+import {MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import { FindingCodeCommonController } from '../findingCodeCommon.controller';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { FindingCodeDomain } from '../findingCode.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import $log from 'hlog'; 
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'finding-code-query',
-	templateUrl: './findingCodeQuery.html'
-  })
+	templateUrl: './findingCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class FindingCodeQuery extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeQueryService: FindingCodeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: FindingCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    constructor(findingCodeQueryService: FindingCodeQueryService, angularDataService: AngularDataService, 
-        findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("findingCodeQuery",findingCodeQueryService, angularDataService,messageDialogBoxService, uiRouter, findingCodeDomain, tipSharedService);
+    navigationService: NavigationService;
+
+    constructor(findingCodeQueryService: FindingCodeQueryService, angularDataService: AngularDataService, findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+            super("findingCodeQuery",findingCodeQueryService, angularDataService,messageDialogBoxService, navigationService, findingCodeDomain, tipSharedService, router);
             this.findingCodeQueryService = findingCodeQueryService;
             this.angularDataService = angularDataService;
             this.domain = findingCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
             this.setAccess();
     }
+
     ngOnInit(): void {
         super.onInit();
     }
@@ -42,8 +55,8 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {
             "includeChild": false,
             "active":       true
@@ -51,7 +64,6 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params: FindingCodeListRequestDTO = {
             "findingCode":              this.domain.queryData.findingCode,
             "findingCodeDesc":          this.domain.queryData.findingCodeDesc,
@@ -63,7 +75,6 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
         };
         this.findingCodeQueryService.getFindingCodeList( params )
             .subscribe( data => {
-                $log.info( 'findingCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -78,10 +89,11 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.uiRouter.stateService.go('app.codemaintenance.findingcode.findingcodelist');
+                    this.navigate(['/app/codemaintenance/findingcode/findingcodelist']);
                 }
             } );
     }
+
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }

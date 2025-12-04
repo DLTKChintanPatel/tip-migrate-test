@@ -1,57 +1,81 @@
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
 import { isObjectNullOrEmpty, objectIsEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../../common/enums-angular';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { hideModal, showModal } from './../../../../utils/htmlComponentUtils';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { isNullOrEmpty } from './../../../../utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RiSpecificCriteriaHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
 import { CharManagementFormView } from '../../../charManagement/charManagementFormView/charManagementFormView.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ri-specific-criteria-form-view',
-    templateUrl: './riSpecificCriteriaFormView.html'
+    templateUrl: './riSpecificCriteriaFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldComponent,
+        FormsModule,
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        TipAttachmentBarComponent,
+        GridComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        PartNumberFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: RiSpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
@@ -150,8 +174,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     isRequired: boolean;
     dataLoading: boolean;
     @Output() onContentReady = new EventEmitter();
-    constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService)
+    constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaFormView", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaFormViewService, router)
         this.riSpecificCriteriaFormViewService = riSpecificCriteriaFormViewService;
         this.domain = riSpecificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -266,7 +290,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         editorConfig.readOnly = this.readOnly;
         editorConfig.width = '100%';
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance = e.component;
             let quillInstance = instance.getQuillInstance();
             quillInstance.on('text-change', (delta, oldDelta, source) => {
@@ -358,8 +382,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.domain.allAttachmentBarComponents = [
             this.dmTemplateAttachmentBar,
             this.visibleAttachmentBar,
-            this.instructionAttachmentBar,
-        ];
+            this.instructionAttachmentBar
+    ];
         this.domain.setAttachmentBarsInCommon(this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar);
     }
 
@@ -638,7 +662,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             });
             return false;
         }
-        return true
+        return true;
     }
 
     dependentListPopulateDefault(): void {
@@ -838,7 +862,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 val = row[ fieldName ];
             }
         }
-        $log.info( "getFieldValue: ", val );
+        // TODO: Fix hlog usage - $log.info( "getFieldValue: ", val );
         return val;
     }
 
@@ -1086,7 +1110,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         gridConfig.columns = this.riSpecificCriteriaFormViewService.getListGridColumns( this.vari[0] );
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 && this.riSpecificCriteriaHistoryList && this.riSpecificCriteriaHistoryList.length > 0 ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -1411,7 +1435,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach(row => {
-                            $log.info('clickDelete row', row);
+                            // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                             let index = this.customDataCalcGridData.indexOf(row);
                             if (index == this.customDataCalcGridData.length - 1 && this.customDataCalcGridData.length > 1) {
                                 this.customDataCalcGridData[this.customDataCalcGridData.length - 2].finalChekbox = "T";
@@ -1489,8 +1513,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 operationCode: ""
             };
             this.riSpecificCriteriaFormViewService.getInspectMachineFuncResponse(url, params).then(data=>{
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if ((data as any).message) {
+                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1530,11 +1554,11 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.isRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

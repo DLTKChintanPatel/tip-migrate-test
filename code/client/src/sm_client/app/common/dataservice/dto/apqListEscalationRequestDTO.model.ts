@@ -1,7 +1,5 @@
 import { BaseRequestDTO } from "./baseRequestDTO.model";
 
-
-
 export interface ApqListEscalationRequestDTO extends BaseRequestDTO {
       apqNumber?: string;
       nextEscDate?: Date | string;

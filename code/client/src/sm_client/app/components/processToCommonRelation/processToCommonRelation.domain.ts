@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
-import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GProcessCode } from '../../common/dataservice/domain/gProcessCode.model';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes;
 
@@ -23,6 +23,8 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean, 
         process?: string, processDesc?: string; }; 
+    userData: { active: boolean; usingChildren: boolean, 
+        process?: string, processDesc?: string; };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,16 +39,16 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         this.buIndependent = false;
         
         this.menuAccessKey = 'IPfrmIpProcessToCrit121';
-        this.tabInfoList = this.getDefaultTabInfoList("app.processtocommonrelation", "COMMON_CRITERIA_RELATION", "PROCESS_LIST");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/processtocommonrelation", "COMMON_CRITERIA_RELATION", "PROCESS_LIST");
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit
+    onBusinessUnitUpdated(queryData: any) {
+        this.businessUnit = queryData.businessUnit;
     }
 
-    shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    shouldClear(queryData: any): boolean {
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear () {
@@ -116,9 +118,9 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
-            "whoModified": userData.loginId
+            "whoModified": queryData.loginId
         };
     }
 
@@ -154,35 +156,39 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         return this.newRecord;
     }
 
+    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, listTabTitle?: string) {
+        return [
+            {
+                "name":     CODE_MAINTENANCE_TABS.QUERY,
+                "url":      baseUrl + "/processtocommonrelationquery",
+                "title":    "QUERY"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.LIST,
+                "url":      baseUrl + "/processtocommonrelationlist",
+                "title":    listTabTitle ? listTabTitle : "LIST"
+            },
+            {
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      baseUrl + '/processtocommoncriteria',
+                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+            }
+        ]
+    }
+
     clearQueryData(){
         this.queryData = {
             active: true,
             usingChildren: false,
             process: "",
             processDesc: ""
-
         };
-    }
-
-
-    getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, listTabTitle?: string) {
-        return [
-            {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + ".processtocommonrelationquery",
-                "title":    "QUERY"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + ".processtocommonrelationlist",
-                "title":    listTabTitle ? listTabTitle : "LIST"
-            },
-            {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + '.processtocommoncriteria',
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
-            }
-        ]
+        this.userData = {
+            active: true,
+            usingChildren: false,
+            process: "",
+            processDesc: ""
+        };
     }
 
 }

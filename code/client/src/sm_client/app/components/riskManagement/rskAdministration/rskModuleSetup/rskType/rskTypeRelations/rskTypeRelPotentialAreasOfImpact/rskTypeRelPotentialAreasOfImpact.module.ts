@@ -1,26 +1,30 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { DevExtremeModule } from "devextreme-angular";
 import { RskTypeRelPotentialAreasOfImpact } from './rskTypeRelPotentialAreasOfImpact.component';
-import { rskTypeRelPotentialAreasOfImpactState } from './rskTypeRelPotentialAreasOfImpact.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { PotentialAreasOfImpactFindFormModule } from "src/sm_client/app/components/common/findFormAngular/potentialAreasOfImpactFindForm/potentialAreasOfImpactFindForm.module";
+// import { PotentialAreasOfImpactFindFormModule } from './rskTypeRelPotentialAreasOfImpact.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    PotentialAreasOfImpactFindFormModule,
-    UIRouterModule.forChild({
-      states: [ rskTypeRelPotentialAreasOfImpactState ]
-    }),
-  ],
-  declarations: [ RskTypeRelPotentialAreasOfImpact ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        // PotentialAreasOfImpactFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        RskTypeRelPotentialAreasOfImpact
+    ],
 })
 class RskTypeRelPotentialAreasOfImpactModule {}
 

@@ -1,12 +1,12 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TransactionInAndOutWarningComponent } from "./transactionInAndOutWarning.component";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
-        GridModule
+        GridModule,
+        TransactionInAndOutWarningComponent
     ],
-    declarations: [TransactionInAndOutWarningComponent],
-    exports: [TransactionInAndOutWarningComponent]
+    exports: [TransactionInAndOutWarningComponent],
 })
-export class TransactionInAndOutWarningModule{ };
+export class TransactionInAndOutWarningModule {};

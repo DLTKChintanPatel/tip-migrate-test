@@ -1,49 +1,66 @@
-// LINT_TAG 6FFEE69ED23B28B2883316942FAAE6445F58070267A13D29C1E824F34CCF282C
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { StateParams, UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../../utils/dateUtils';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { ToolTypeFindFormComponent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { ToolTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import {  ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import {  ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
 import { AssetTransactionComponent } from '../assetTransaction.component';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { AssetTransactionService } from '../assetTransaction.service';
 import { AssetTransactionQueryService } from './assetTransactionQuery.service';
-import { StockRoomLocFindFormComponent } from '../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
-import { ContractFindFormComponent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ProgramFindFormComponent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
-import { CustomerFindFormComponent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { StockRoomFindFormComponent } from '../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { StockRoomLocFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { StockRoomFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 @Component({
 	selector: 'asset-transaction-query',
-    templateUrl: './assetTransactionQuery.html'
-})
+    templateUrl: './assetTransactionQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        AssetNumberFindFormComponent,
+        ToolTypeFindFormComponent,
+        LoginIdFindFormComponent,
+        ProjectFindFormComponent,
+        StockRoomLocFindFormComponent,
+        ContractFindFormComponent,
+        FactoryFindFormComponent,
+        WorkCenterFindFormComponent,
+        LocationFindFormComponent,
+        SupplierFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent,
+        StockRoomFindFormComponent
+    ],})
 export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
-    fromState: StateParams;
+    // MIGRATION: StateParams replaced with Angular Router params type
+    fromState: any;
     assetTransactionQueryService: AssetTransactionQueryService;
     assetTransactionService: AssetTransactionService;
     domain: AssetTransactionDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     tipSharedService: TipSharedService;
     workOrderMRUValues: string[];
     assetTransactionComponent: AssetTransactionComponent;
     @ViewChild(ToolTypeFindFormComponent) toolTypeFindFormComponent: ToolTypeFindFormComponent;
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
-    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormcomponent: AssetFamilyFindFormComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocFindFormComponent: StockRoomLocFindFormComponent;
     @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
@@ -69,14 +86,15 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     flag_chkInStkRoom: boolean;
     flag_chkOutStkRoom: boolean;
 
-    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
-        super("assetTransactionQuery", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
-        this.fromState = this.uiRouter.globals.params.fromState;
+    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private activatedRoute: ActivatedRoute, router: Router){
+        super("assetTransactionQuery", angularDataService, navigationService, assetTransactionDomain, tipSharedService, router);
+        // MIGRATION: UI-Router StateParams replaced with Angular Router params
+        this.fromState = this.activatedRoute.snapshot.queryParams;
         this.assetTransactionQueryService = assetTransactionQueryService;
         this.assetTransactionService = assetTransactionService;
         this.domain = assetTransactionDomain;
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.assetTransactionComponent = assetTransactionComponent;
@@ -128,6 +146,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
 
         };
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.record = {};
 
     }
 
@@ -138,10 +157,9 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     ngOnInit(): void {
         super.onInit();
     }
-  
-    
+
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {};
         if (this.userData.restrictCustomer) {
             this.domain.queryData.customer = this.userData.restrictCustomer;
@@ -149,7 +167,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             //category: this.domain.queryData.category,
             //categoryDesc: this.domain.queryData.categoryDesc,
@@ -159,7 +177,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         };
         this.listAssetTransaction( params )
             .subscribe( data => {
-                $log.info( 'listAssetTransaction: ', data );
+                // TODO: Fix hlog usage - $log.info( 'listAssetTransaction: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     showModal('#warningMessAssetTransactionQuery');
@@ -456,5 +474,4 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         return this.angularDataService.listAssetTransaction(params).pipe(map(response => response.body ));
     }
 }
-
 

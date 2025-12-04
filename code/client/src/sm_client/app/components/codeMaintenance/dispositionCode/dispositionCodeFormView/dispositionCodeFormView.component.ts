@@ -1,33 +1,44 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { Component, ViewChild } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DispositionCodeFormViewService } from './dispositionCodeFormView.service';
 import { DispositionCodeDomain } from '../dispositionCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
     selector: 'disposition-code-form-view',
-    templateUrl: './dispositionCodeFormView.html'
+    templateUrl: './dispositionCodeFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    TipTrueFalseValueDirective
+  ]
 })
-export class DispositionCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class DispositionCodeFormView extends BaseComponentController {
     angularDataService: AngularDataService;
     domain: DispositionCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GDispCodes;
     vari: any[];
     readOnly: boolean;
+
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(private dispositionCodeFormViewService: DispositionCodeFormViewService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCodeFormView", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dispositionCodeFormView", angularDataService, navigationService, dispositionCodeDomain, tipSharedService, router);
 
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;
@@ -69,7 +80,7 @@ export class DispositionCodeFormView extends BaseComponentController implements 
 
         this.dispositionCodeFormViewService.saveUpdateDispositionCode(params)
             .subscribe(data => {
-                $log.info('saveUpdateDispositionCode: ', data);
+                // TODO: Fix hlog usage - $log.info('saveUpdateDispositionCode: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].DISPOSITION_CODE);
@@ -87,11 +98,11 @@ export class DispositionCodeFormView extends BaseComponentController implements 
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,9 +1,8 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PartGroupListService } from './partGroupList.service';
 import {PartGroupDomain, PartGroupDomainEventTypes} from '../partGroup.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -14,8 +13,12 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
 @Component({
 	selector: 'part-group-list',
-	templateUrl: './partGroupList.html'
-  })
+	templateUrl: './partGroupList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class PartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     partGroupListService: PartGroupListService;
     domain: PartGroupDomain;
@@ -25,8 +28,8 @@ export class PartGroupList extends BaseComponentController implements OnInit, On
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(partGroupListService: PartGroupListService, 
-            partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroupList", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+            partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupList", tipSharedService.angularDataService, tipSharedService.navigationService, partGroupDomain, tipSharedService, router);
 
         this.partGroupListService = partGroupListService;
 

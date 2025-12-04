@@ -5,22 +5,39 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import { CustomerMasterQueryService } from "./customerMasterQuery.service";
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
-import {CustomerMasterQueryRequestDTO} from "../../../../common/dataservice/dto/customerMasterQueryRequestDTO.model";
+import {CustomerMasterQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterQueryRequestDTO.model";
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-query',
-    templateUrl: './customerMasterQuery.html'
+    templateUrl: './customerMasterQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class CustomerMasterQuery extends CustomerMasterCommonController implements OnInit, OnDestroy {
     customerMasterQueryService: CustomerMasterQueryService;
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-
     customerNumberMRUValues: string[];
 
     constructor(customerMasterQueryService: CustomerMasterQueryService,
-                customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterQuery", customerMasterDomain, tipSharedService);
+                customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterQuery", customerMasterDomain, tipSharedService, router);
 
         this.customerMasterQueryService = customerMasterQueryService;
         this.domain = customerMasterDomain;

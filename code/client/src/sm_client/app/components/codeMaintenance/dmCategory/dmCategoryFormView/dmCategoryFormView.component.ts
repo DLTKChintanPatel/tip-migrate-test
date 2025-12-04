@@ -1,9 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -12,7 +11,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DmCategoryDomain } from '../dmCategory.domain';
 import { DmCategoryFormViewService } from './dmCategoryFormView.service';
-import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
+import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCategory.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -21,20 +20,34 @@ import { DMCatToApprovalsUpdateRequestDTO } from 'src/sm_client/app/common/datas
 import { DMCategoryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dMCategoryUpdateRequestDTO.model';
 import { DmCatToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmCatToAprovals.model';
 import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DmCatToApprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCatToApprovalsRequestDTO.model';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'dm-category-form-view',
-    templateUrl: './dmCategoryFormView.html'
+    templateUrl: './dmCategoryFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    DxTextBoxModule,
+    GridComponent,
+    ReassigneeFindFormComponent,
+    TipAttributeDirectivesModule
+  ]
 })
 export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryFormViewService: DmCategoryFormViewService;
     angularDataService: AngularDataService;
     domain: DmCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>;
     dmCategoryApprovalGridHelper: GridHelper;
@@ -55,8 +68,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     constructor(dmCategoryFormViewService: DmCategoryFormViewService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmCategoryFormView", angularDataService, uiRouter, dmCategoryDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmCategoryFormView", angularDataService, navigationService, dmCategoryDomain, tipSharedService, router);
 
         this.dmCategoryFormViewService = dmCategoryFormViewService;
         this.domain = dmCategoryDomain;
@@ -170,7 +183,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             });
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (this.domain.relationDataEdited) {
                 return;
             }
@@ -189,7 +202,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
                 e.cancel = true;
             } else {
@@ -197,7 +210,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.parentType == 'dataRow') {
                 if (!this.isRelationGridEditable()) {
                     e.editorOptions.disabled = true;
@@ -537,7 +550,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             };
             this.dmCategoryFormViewService.saveDmCategoryData(params)
                 .subscribe(data => {
-                    $log.info('saveUpdateDmCategory: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveUpdateDmCategory: ', data);
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
@@ -556,11 +569,11 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

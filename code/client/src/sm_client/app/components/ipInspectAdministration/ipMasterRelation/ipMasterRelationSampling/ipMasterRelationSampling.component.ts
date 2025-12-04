@@ -1,39 +1,46 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { IpMasterRelationSamplingService } from './ipMasterRelationSampling.service';
 import { ExtendedIpMaster, ExtendedIpSampLevel, IpMasterRelationDomain } from '../ipMasterRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import lodash from 'lodash';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import * as lodash from 'lodash';
 import { IpMaster } from 'src/sm_client/app/common/dataservice/domain/ipMaster.model';
 import { IpSampLevel } from 'src/sm_client/app/common/dataservice/domain/ipSampLevel.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { IpSampLevelHist } from 'src/sm_client/app/common/dataservice/domain/ipSampLevelHist.model';
 import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { IpSampLevelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelQueryRequestDTO.model';
 import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
-
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'ip-master-relation-sampling',
-    templateUrl: './ipMasterRelationSampling.html'
+    templateUrl: './ipMasterRelationSampling.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    GridComponent
+  ],
+    
 })
 export class IpMasterRelationSampling extends BaseComponentController implements OnInit, OnDestroy {
     ipMasterRelationSamplingService: IpMasterRelationSamplingService;
     angularDataService: AngularDataService;
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newIpMasterRelationRecord: IpSampLevel;
     record: ExtendedIpMaster;
     vari: any[];
@@ -62,8 +69,8 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     samplingHistoryListGridHelper: GridHelper;
 
     constructor(ipMasterRelationSamplingService: IpMasterRelationSamplingService,
-            ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
-        super("ipMasterRelationSampling", tipSharedService.angularDataService, tipSharedService.uiRouter, ipMasterRelationDomain, tipSharedService);
+            ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("ipMasterRelationSampling", tipSharedService.angularDataService, tipSharedService.navigationService, ipMasterRelationDomain, tipSharedService, router);
 
         this.ipMasterRelationSamplingService = ipMasterRelationSamplingService;
         this.domain = ipMasterRelationDomain;
@@ -189,7 +196,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var dataGrid = this.dataGrid.getGridInstance();
             var keys = dataGrid.getSelectedRowKeys();
@@ -201,9 +208,8 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             }
         };
 
-
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 let rowData = e.row.data;
                 let filterValue: string[]  = null;
@@ -226,14 +232,14 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = self.ipMasterRelationSamplingList.indexOf(e.data);
             if (index != self.selectedRelationIndex || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             }
         };
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.data) {
                 e.component.columnOption("currLvlRev", "allowEditing", false);
                 e.component.columnOption("changeDate", "allowEditing", false);
@@ -251,7 +257,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (self.isGridDataModified == false) {
                 let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
                 if (data) {
@@ -524,7 +530,6 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         return record.ipMasterPk == item.ipMasterPk;
     }
 
-
     getSamplingHistory() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk) {
             let params = {
@@ -560,31 +565,29 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         };
         gridConfig.height = 300;
 
-
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
 
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         gridConfig.stateStoring = this.samplingHistoryListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.samplingHistoryListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

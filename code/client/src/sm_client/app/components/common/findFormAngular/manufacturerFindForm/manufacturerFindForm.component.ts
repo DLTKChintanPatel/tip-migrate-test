@@ -1,17 +1,28 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManufacturer.model';
 
 @Component({
   selector: 'tip-manufacturer-find-form',
-  templateUrl: './manufacturerFindForm.html'
+  templateUrl: './manufacturerFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 
 export class ManufacturerFindFormComponent implements OnInit {
@@ -153,8 +164,8 @@ export class ManufacturerFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESSS_UNIT,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -223,4 +234,4 @@ type ManufacturerFindFormType = {
     city?: string;
     state?: string;
     country?: string;
-}
+}// Missing CommonModule export

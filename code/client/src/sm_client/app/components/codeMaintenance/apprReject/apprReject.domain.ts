@@ -1,10 +1,11 @@
-// LINT_TAG 286FD29A744B931374928EDF559692834747AD9E5EF125EC75B13585FC358BE0
 'use strict'
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
 import { isNull } from 'lodash';
+import { DomainInterface } from "../../../interfaces/domain.interface";
+
 export type ApprRejectDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 
  | 'DELETE_DATA'
@@ -43,7 +44,7 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
         this.queryData = {
             "active": true,
             "usingChildren": false
-        }
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -77,7 +78,6 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
             "appliesToNc"
         ];
     }
-
 
     createRecord() {
         this.recordEdited = true;
@@ -141,7 +141,6 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
 
 }
 
-
 interface Query {
     active?: boolean; 
     usingChildren?: boolean;
@@ -152,5 +151,4 @@ interface Query {
     appliesToDm?: string;
     appliesToNc?: string;
 }
-
 

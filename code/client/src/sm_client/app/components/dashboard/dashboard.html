@@ -4,16 +4,16 @@
         <ul class="nav nav-tabs" role="tablist">
             <li id="dashboardSummaryTab" role="presentation" class="tablinks active"
                 (click)="openTab($event, 'dashboardSummary')" style="height: 40px">
-                <a id="dashboardSummaryLink" attr.title="{{vari[0].SUMMARY}}" class="inner_tab wrap-lablel "
+                <a id="dashboardSummaryLink" attr.title="{{vari?.[0]?.SUMMARY}}" class="inner_tab wrap-lablel "
                     aria-controls="" style="height: 40px">
-                    {{vari[0].SUMMARY}}
+                    {{vari?.[0]?.SUMMARY}}
                 </a>
             </li>
             <li id="dashboardChartingTab" role="presentation" class="tablinks"
                 (click)="openChartTab($event, 'dashboardCharting')" style="height: 40px">
-                <a id="dashboardChartingLink" attr.title="{{vari[0].CHARTING}}" class="inner_tab wrap-lablel "
+                <a id="dashboardChartingLink" attr.title="{{vari?.[0]?.CHARTING}}" class="inner_tab wrap-lablel "
                     aria-controls="" style="height: 40px">
-                    {{vari[0].CHARTING}}
+                    {{vari?.[0]?.CHARTING}}
                 </a>
             </li>
         </ul>
@@ -24,13 +24,13 @@
             </div>
             <br>
             <div class="form-horizontal">
-                <button id='dashboardButton1' type="button" class="btn btn-primary ng-binding" (click)="showDataForCurrentUser();">{{vari[0].CURRENTLY_LOGGED_IN_USER}}</button>
+                <button id='dashboardButton1' type="button" class="btn btn-primary ng-binding" (click)="showDataForCurrentUser();">{{vari?.[0]?.CURRENTLY_LOGGED_IN_USER}}</button>
                 <button id='dashboardButton2' type="button" class="btn btn-primary ng-binding" (click)="showDataForCurrentSupervisor();">{{userSupervisedBy}}</button>
-                <button id='dashboardButton3' type="button" class="btn btn-primary ng-binding" (click)="showLoginFindFormModal();">{{vari[0].CHANGE_LOGIN_ID}}</button>
-                <button id='dashboardButton4' type="button" class="btn btn-primary ng-binding" (click)="refreshQueries();">{{vari[0].REFRESH_QUERIES}}</button>
+                <button id='dashboardButton3' type="button" class="btn btn-primary ng-binding" (click)="showLoginFindFormModal();">{{vari?.[0]?.CHANGE_LOGIN_ID}}</button>
+                <button id='dashboardButton4' type="button" class="btn btn-primary ng-binding" (click)="refreshQueries();">{{vari?.[0]?.REFRESH_QUERIES}}</button>
             </div>
 
-            <div class="white-bk" *ngIf="vari[0].DEMO_ENVIRONMENT == 'TRUE' && !userData.isSupplier && userData.moduleId == enums.MODULE_NAME.SFE">
+            <div class="white-bk" *ngIf="vari?.[0]?.DEMO_ENVIRONMENT == 'TRUE' && !userData.isSupplier && userData.moduleId == enums.MODULE_NAME.SFE">
                 <div class="row">
                     <br>
                     <div class="col-sm-12">
@@ -40,7 +40,7 @@
                             [gridHelper]="sfeDashboardGridHelper"
                             [results]="sfeDashboardGridData" 
                             [stateGenericName]="domain.sfeDashboardGridGenericName"
-                            [lang]="vari[0]">
+                            [lang]="vari?.[0]">
                         </tip-grid>
                         <!-- gridcanedit="sfeDashboardGridCanDelete" -->
                     </div>
@@ -49,7 +49,7 @@
             <div class="white-bk">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].LOGIN_RECORDS}}</label>
+                        <label>{{vari?.[0]?.LOGIN_RECORDS}}</label>
                     </div>
                     <div class="col-sm-12">
                         <tip-grid #actionCountGrid 
@@ -58,7 +58,7 @@
                             [gridHelper]="actionCountGridHelper"
                             [results]="actionCountGridData" 
                             [stateGenericName]="actionCountGridGenericName"
-                            [lang]="vari[0]">
+                            [lang]="vari?.[0]">
                         </tip-grid>
                         <!-- gridcanedit="actionCountGridCanEdit" -->
                     </div>
@@ -68,7 +68,7 @@
             <div class="white-bk">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].WORK_ORDER_INSPECTION_CALLBOARD}}</label>
+                        <label>{{vari?.[0]?.WORK_ORDER_INSPECTION_CALLBOARD}}</label>
                     </div>
                     <div class="col-sm-12">
                         <tip-grid #workOrderCallBoardGrid
@@ -77,7 +77,7 @@
                             [gridHelper]="workOrderCallBoardGridHelper"
                             [results]="workOrderCallBoardGridData"
                             [stateGenericName]="workOrderCallBoardGridGenericName"
-                            [lang]="vari[0]">
+                            [lang]="vari?.[0]">
                         </tip-grid>
                     </div>
                 </div>
@@ -86,7 +86,7 @@
             <div class="white-bk">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].APPROVAL_GROUP_RECORDS}}</label>
+                        <label>{{vari?.[0]?.APPROVAL_GROUP_RECORDS}}</label>
                     </div>
                     <div class="col-sm-12">
                         <tip-grid #approvalGroupAssginedGrid
@@ -95,7 +95,7 @@
                             [gridHelper]="approvalGroupAssginedGridHelper"
                             [results]="approvalGroupAssginedGridData"
                             [stateGenericName]="approvalGroupAssginedGridGenericName"
-                            [lang]="vari[0]">
+                            [lang]="vari?.[0]">
                         </tip-grid>
                     </div>
                 </div>
@@ -104,13 +104,13 @@
             <div class="white-bk">
                 <div class="row">
                     <div class="col-lg-8">
-                        <label>{{vari[0].TRENDS}}</label>
+                        <label>{{vari?.[0]?.TRENDS}}</label>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        <button id='dashboardButton5' class="btn pull-right" attr.title="{{vari[0].DELETE}}" (click)="removeTrendRow()" [disabled]="trendDeleteDisabled()">
+                        <button id='dashboardButton5' class="btn pull-right" attr.title="{{vari?.[0]?.DELETE}}" (click)="removeTrendRow()" [disabled]="trendDeleteDisabled()">
                             <i class="glyphicon glyphicon-minus noMargin"></i>
                         </button>
-                        <button id='dashboardButton6' class="btn pull-right" attr.title="{{vari[0].NEW}}" (click)="addTrendRow()">
+                        <button id='dashboardButton6' class="btn pull-right" attr.title="{{vari?.[0]?.NEW}}" (click)="addTrendRow()">
                             <i class="glyphicon glyphicon-plus noMargin"></i>
                         </button>
                     </div>
@@ -124,7 +124,7 @@
                             [gridHelper]="trendGridHelper"
                             [results]="trendGridData"
                             [stateGenericName]="trendGridGenericName"
-                            [lang]="vari[0]">
+                            [lang]="vari?.[0]">
                         </tip-grid>
                     </div>
                 </div>
@@ -134,42 +134,42 @@
             <div class="white-bk">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label>{{vari[0].TOTAL}}:</label>
+                        <label>{{vari?.[0]?.TOTAL}}:</label>
 
-                        <label style="padding-left: 15px;" attr.title="{{vari[0].NC}}">{{vari[0].NC_ABBR}}:</label>
+                        <label style="padding-left: 15px;" attr.title="{{vari?.[0]?.NC}}">{{vari?.[0]?.NC_ABBR}}:</label>
                         <label>{{totalDashboardAssingedRecord['ncAssignedCount']}}</label>
-                        <label style="padding-left: 15px;">{{vari[0].NC_TASKS}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.NC_TASKS}}:</label>
                         <label>{{totalDashboardAssingedRecord['ncTaskCount']}}</label>
 
-                        <label style="padding-left: 15px;" attr.title="{{vari[0].CORRECTIVE_ACTION}}">{{vari[0].CA_ABBR}}:</label>
+                        <label style="padding-left: 15px;" attr.title="{{vari?.[0]?.CORRECTIVE_ACTION}}">{{vari?.[0]?.CA_ABBR}}:</label>
                         <label>{{totalDashboardAssingedRecord['caAssignedCount']}}</label>
-                        <label style="padding-left: 15px;">{{vari[0].CA_TASKS}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.CA_TASKS}}:</label>
                         <label>{{totalDashboardAssingedRecord['caTaskCount']}}</label>
 
-                        <label style="padding-left: 15px;" attr.title="{{vari[0].COMPLAINT_HANDLING}}">{{vari[0].CH_ABBR}}:</label>
+                        <label style="padding-left: 15px;" attr.title="{{vari?.[0]?.COMPLAINT_HANDLING}}">{{vari?.[0]?.CH_ABBR}}:</label>
                         <label>{{totalDashboardAssingedRecord['chAssignedCount']}}</label>
 
-                        <label style="padding-left: 15px;" attr.title="{{vari[0].AUDIT_MANAGEMENT}}">{{vari[0].AM_ABBR}}:</label>
+                        <label style="padding-left: 15px;" attr.title="{{vari?.[0]?.AUDIT_MANAGEMENT}}">{{vari?.[0]?.AM_ABBR}}:</label>
                         <label>{{totalDashboardAssingedRecord['amCount']}}</label>
 
-                        <label style="padding-left: 15px;" attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">{{vari[0].DM_ABBR}}:</label>
+                        <label style="padding-left: 15px;" attr.title="{{vari?.[0]?.DOCUMENT_MANAGEMENT}}">{{vari?.[0]?.DM_ABBR}}:</label>
                         <label>{{totalDashboardAssingedRecord['dmAssignedCount']}}</label>
 
                         <!--
-                        <label style="padding-left: 15px;">{{vari[0].IP_COMM_CRIT}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.IP_COMM_CRIT}}:</label>
                         <label>{{totalDashboardAssingedRecord['ipCommCritCount']}}</label>
-                        <label style="padding-left: 15px;">{{vari[0].IP_CRITERIA}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.IP_CRITERIA}}:</label>
                         <label>{{totalDashboardAssingedRecord['ipCriteriaCount']}}</label>
 
-                        <label style="padding-left: 15px;">{{vari[0].MANUFACTURING_PLAN}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.MANUFACTURING_PLAN}}:</label>
                         <label>{{totalDashboardAssingedRecord['manufacturingPlanCount']}}</label>
 
-                        <label style="padding-left: 15px;">{{vari[0].RI_COMM_CRIT}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.RI_COMM_CRIT}}:</label>
                         <label>{{totalDashboardAssingedRecord['riCommCritCount']}}</label>
-                        <label style="padding-left: 15px;">{{vari[0].RI_CRITERIA}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.RI_CRITERIA}}:</label>
                         <label>{{totalDashboardAssingedRecord['riCriteriaCount']}}</label>
 
-                        <label style="padding-left: 15px;">{{vari[0].WORK_ORDER}}:</label>
+                        <label style="padding-left: 15px;">{{vari?.[0]?.WORK_ORDER}}:</label>
                         <label>{{totalDashboardAssingedRecord['workOrderCount']}}</label>
                         -->
                     </div>
@@ -184,15 +184,15 @@
                 <div class="form-group">
                     <div class="col-sm-3">
                         <button id='dashboardButton7' class="btn btn-primary ng-binding"
-                            (click)="openAddChartModal();">{{vari[0].ADD_CHART_BTN_TEXT}}</button>
+                            (click)="openAddChartModal();">{{vari?.[0]?.ADD_CHART_BTN_TEXT}}</button>
                     </div>
                     <div class="col-sm-3" *ngIf="domain.allowDashboardConfig">
                         <button id='dashboardButton8' class="btn btn-primary ng-binding"
-                            (click)="navToDataManager();">{{vari[0].DATA_MANAGER}}</button>
+                            (click)="navToDataManager();">{{vari?.[0]?.DATA_MANAGER}}</button>
                     </div>
                     <div class="col-sm-3" *ngIf="domain.allowDashboardConfig">
                         <button id='dashboardButton9' class="btn btn-primary ng-binding"
-                            (click)="navToChartWizard();">{{vari[0].CHART_WIZARD}}</button>
+                            (click)="navToChartWizard();">{{vari?.[0]?.CHART_WIZARD}}</button>
                     </div>
                 </div>
             </div>
@@ -313,7 +313,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <!-- <div class="modal-header">
-        <h5 class="modal-title">{{ vari[0].REMOVE_CHART_TITLE }}</h5>
+        <h5 class="modal-title">{{ vari?.[0]?.REMOVE_CHART_TITLE }}</h5>
     </div> -->
             <br /> <b> NOTE: </b>The results below are based on most recent datapoint.<br />
             <div class="modal-body">
@@ -338,7 +338,7 @@
                 </ng-container>
                     <br />
                 <div class="col-sm-5 col-xs-5">
-                    <label for="businessUnit">{{vari[0].BUSINESS_UNIT}}
+                    <label for="businessUnit">{{vari?.[0]?.BUSINESS_UNIT}}
                         :</label>{{drilldownTable.executeBusinessUnit}}
                 </div>
                 <div class="wrap">
@@ -346,7 +346,7 @@
                         <tr>
                             <ng-container *ngFor="let header of drilldownTable.headerFieldNames; index as i">
                                 <th (click)="sortDrillDownTable(i);">
-                                    {{ vari[0][header] || header }}&nbsp;&nbsp;
+                                    {{ vari?.[0]?.[header] || header }}&nbsp;&nbsp;
                                     <i class="make-invisible"
                                         [ngClass]="{
                                     'fa fa-sort-asc': drilldownTable.currentSortOrder === 'asc',
@@ -374,7 +374,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='dashboardButton10' type="button" class="btn" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+                <button id='dashboardButton10' type="button" class="btn" data-dismiss="modal">{{vari?.[0]?.CLOSE}}</button>
             </div>
         </div>
     </div>
@@ -388,7 +388,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='dashboardButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                <button id='dashboardButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK }}">
                     <div class="fixed-length" style="width: 30px;">Ok</div>
                 </button>
             </div>
@@ -400,17 +400,17 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ vari[0].REMOVE_CHART_TITLE }}</h5>
+                <h5 class="modal-title">{{ vari?.[0]?.REMOVE_CHART_TITLE }}</h5>
             </div>
             <div class="modal-body">
                 <div class="padding-sevenpx">
-                    {{ vari[0].REMOVE_CHART_DESC }}
+                    {{ vari?.[0]?.REMOVE_CHART_DESC }}
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='dashboardButton12' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='dashboardButton12' type="button" class="btn-sm" data-dismiss="modal">{{vari?.[0]?.CANCEL}}</button>
                 <button id='dashboardButton13' type="button" class="btn-sm btn-primary" data-dismiss="modal"
-                    (click)="removeChartFromDashboard();">{{ vari[0].REMOVE_CHART}}</button>
+                    (click)="removeChartFromDashboard();">{{ vari?.[0]?.REMOVE_CHART}}</button>
             </div>
         </div>
     </div>
@@ -420,15 +420,15 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ vari[0].INFORMATION }}</h5>
+                <h5 class="modal-title">{{ vari?.[0]?.INFORMATION }}</h5>
             </div>
             <div class="modal-body">
                 <div class="padding-sevenpx">
-                    {{ vari[0].DUPLICATE_CHART_ON_DASHBOARD }}
+                    {{ vari?.[0]?.DUPLICATE_CHART_ON_DASHBOARD }}
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='dashboardButton14' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{ vari[0].OK}}</button>
+                <button id='dashboardButton14' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{ vari?.[0]?.OK}}</button>
             </div>
         </div>
     </div>
@@ -438,7 +438,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ 'Add a Chart' || vari[0].ADD_A_CHART_TITLE }}</h5>
+                <h5 class="modal-title">{{ vari?.[0]?.ADD_A_CHART_TITLE || 'Add a Chart' }}</h5>
             </div>
             <div class="modal-body">
                 <select id='dashboardDropdown1' class="form-control chart-type-select" [(ngModel)]="newChartId">
@@ -446,13 +446,13 @@
                 </select>
                 <!-- <form class="form-horizontal offset-top">
             <div class="form-group">
-                <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vari[0].TITLE }}</label>
+                <label for="addChartModalChartTitle" class="col-sm-3 control-label">{{ vari?.[0]?.TITLE }}</label>
                 <div class="col-sm-9">
                     <input [(ngModel)]="addChart.title" type="text" class="form-control" id="addChartModalChartTitle" placeholder="title" name="addChartModalChartTitle" autocomplete="off">
                 </div>
             </div>
             <div class="form-group">
-                <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vari[0].ADD_CHART_TYPE }}</label>
+                <label for="addChartModalChartType" class="col-sm-3 control-label">{{ vari?.[0]?.ADD_CHART_TYPE }}</label>
                 <div class="col-sm-9">
                     <select id='dashboardDropdown2' [(ngModel)]="addChart.chartType" class="form-control chart-type-select" ng-options="type.value as type.label disable when type.value !== addChart.chartType for type in addChartTypes | orderBy: 'label'"></select>
                 </div>
@@ -460,12 +460,12 @@
         </form> -->
             </div>
             <div class="modal-footer">
-                <!-- <button id='dashboardButton15' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="addNewChart();" [ngClass]="{ 'disable-cursor': isAddChartModalSubmitBtnDisabled() }" [disabled]="isAddChartModalSubmitBtnDisabled();">{{ vari[0].ADD_CHART_BTN_TEXT }}</button> -->
-                <button id='dashboardButton16' type="button" class="btn-sm" data-dismiss="modal">{{ vari[0].CANCEL }}</button>
+                <!-- <button id='dashboardButton15' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="addNewChart();" [ngClass]="{ 'disable-cursor': isAddChartModalSubmitBtnDisabled() }" [disabled]="isAddChartModalSubmitBtnDisabled();">{{ vari?.[0]?.ADD_CHART_BTN_TEXT }}</button> -->
+                <button id='dashboardButton16' type="button" class="btn-sm" data-dismiss="modal">{{ vari?.[0]?.CANCEL }}</button>
                 <button id='dashboardButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal"
                     (click)="addNewChartToDashboard();"
                     [ngClass]="{ 'disable-cursor': isAddChartToDashboardModalSubmitBtnDisabled() }"
-                    [disabled]="isAddChartToDashboardModalSubmitBtnDisabled()">{{ vari[0].SAVE }}</button>
+                    [disabled]="isAddChartToDashboardModalSubmitBtnDisabled()">{{ vari?.[0]?.SAVE }}</button>
 
             </div>
         </div>
@@ -476,7 +476,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <!-- <div class="modal-header">
-        <h5 class="modal-title">{{ vari[0].REMOVE_CHART_TITLE }}</h5>
+        <h5 class="modal-title">{{ vari?.[0]?.REMOVE_CHART_TITLE }}</h5>
     </div> -->
             <br /> <b> NOTE: </b>The results below are based on most recent datapoint.<br />
             <div class="modal-body">
@@ -501,7 +501,7 @@
                     </ng-container>
                 <br />
                 <div class="col-sm-5 col-xs-5">
-                    <label for="businessUnit">{{vari[0].BUSINESS_UNIT}}
+                    <label for="businessUnit">{{vari?.[0]?.BUSINESS_UNIT}}
                         :</label>{{drilldownTable.executeBusinessUnit}}
                 </div>
                 <div class="wrap">
@@ -509,7 +509,7 @@
                         <tr>
                             <ng-container *ngFor="let header of drilldownTable.headerFieldNames">
                                 <th (click)="sortDrillDownTable($index);">
-                                    {{ vari[0][header] || header }}&nbsp;&nbsp;
+                                    {{ vari?.[0]?.[header] || header }}&nbsp;&nbsp;
                                     <i class="make-invisible"
                                         [ngClass]="{
                                     'fa fa-sort-asc': drilldownTable.currentSortOrder === 'asc',
@@ -537,7 +537,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='dashboardButton18' type="button" class="btn" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+                <button id='dashboardButton18' type="button" class="btn" data-dismiss="modal">{{vari?.[0]?.CLOSE}}</button>
             </div>
         </div>
     </div>
@@ -550,7 +550,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='dashboardButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                <button id='dashboardButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK }}">
                     <div class="fixed-length" style="width: 30px;">Ok</div>
                 </button>
             </div>
@@ -563,7 +563,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].SELECT_RECORD}}</h5>
+                <h5 class="modal-title">{{vari?.[0]?.SELECT_RECORD}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -577,31 +577,31 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-lg-6">
-                        <label>{{vari[0].EMAIL_NOTIFICATION_OPTION}}</label>
+                        <label>{{vari?.[0]?.EMAIL_NOTIFICATION_OPTION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <input id='dashboard1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="emailOnAlertHighCheckBoxValue"
                                 (ngModelChange)="emailCheckboxChanged()"/>
-                        <label style="margin-left:5px;">{{vari[0].HIGH_ALERT}}</label>
+                        <label style="margin-left:5px;">{{vari?.[0]?.HIGH_ALERT}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <input id='dashboard2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="emailOnAlertLowCheckBoxValue"
                                 (ngModelChange)="emailCheckboxChanged()"/>
-                        <label style="margin-left:5px;">{{vari[0].LOW_ALERT}}</label>
+                        <label style="margin-left:5px;">{{vari?.[0]?.LOW_ALERT}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <input id='dashboard3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="noEmailCheckBoxValue"
                                 [disabled]="emailOnAlertHighCheckBoxValue == 'T' || emailOnAlertLowCheckBoxValue == 'T'"/>
-                        <label style="margin-left:5px;">{{vari[0].NO_EMAIL}}</label>
+                        <label style="margin-left:5px;">{{vari?.[0]?.NO_EMAIL}}</label>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
                 <button id='dashboardButton20' type="button" class="btn btn-primary" data-dismiss="modal" [disabled]="selectDashboardConfigModalOkDisabled()"
-                    (click)="selectDashboardConfigModalOkClicked()" >{{vari[0].OK}}</button>
-                <button id='dashboardButton21' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                    (click)="selectDashboardConfigModalOkClicked()" >{{vari?.[0]?.OK}}</button>
+                <button id='dashboardButton21' type="button" class="btn btn-primary" data-dismiss="modal" >{{vari?.[0]?.CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -626,10 +626,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='dashboardButton22' type="button" class="btn btn-primary" data-dismiss="modal" (click)="trendDrilldownModalOkClicked()">{{vari[0].OK}}</button>
+                <button id='dashboardButton22' type="button" class="btn btn-primary" data-dismiss="modal" (click)="trendDrilldownModalOkClicked()">{{vari?.[0]?.OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-login-id-find-form *ngIf="loginIdFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form *ngIf="loginIdFindForm.componentLoaded" [lang]="vari?.[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

@@ -1,24 +1,26 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 
-import { apqTypeVoidRevisionReassignmentState } from './apqTypeVoidRevisionReassignment.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ApqTypeVoidRevisionReassignment } from './apqTypeVoidRevisionReassignment.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        apqTypeVoidRevisionReassignmentState
-      ]
-    }),
-  ],
-  declarations: [ApqTypeVoidRevisionReassignment]
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        ApqTypeVoidRevisionReassignment
+    ],
 })
 class ApqTypeVoidRevisionReassignmentModule { }
 

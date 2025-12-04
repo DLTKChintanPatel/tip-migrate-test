@@ -1,5 +1,8 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectorRef } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import lodash from "lodash";
 import $log from 'hlog';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -13,32 +16,33 @@ import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTypeDomain } from "../apqAdministration/moduleSetup/apqType/apqType.domain";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableOptions, TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],
@@ -48,8 +52,31 @@ interface ApqIdentificationApqRecord extends ExtendedApqRecord {
 type ApqTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 
 @Component({
+    selector: 'apq-identification',
     templateUrl: "./apqIdentification.html",
-    selector: 'apq-identification'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        TipInfoDrilldownComponent,
+        PoNumberFindFormComponent,
+        AlternatePartFindFormComponent,
+        PartNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent,
+        LoginIdFindFormComponent,
+        SupplierFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipValidationTypeInfoComponent
+    ]
 })
 export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqsn: number;
@@ -130,11 +157,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             element.handleAdminUIPaneOpenClose('APQIdentificationParentId', false);
         }
     }
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqIdentification', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain, public router: Router) {
+        super( 'apqIdentification', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
 
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("apqsn"))  {
@@ -143,7 +170,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 this.apqsn = Number.parseInt(apqsn);
             }
         } else {
-            this.apqsn = uiRouter.globals.params.apqsn;
+            this.apqsn = this.navigationService.getCurrentParams().apqsn;
         }
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
@@ -151,7 +178,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('apqtypeuiconfig')) {
+
+        // Initialize language variables - this was missing and causing vari[0] to be undefined
+        this.vari = this.angularDataService.returnLanguage();
+
+        if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.apqRecord = {};
@@ -198,7 +229,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.initializeUILayout();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.initializeApqIdentificationFields();
         });
 
@@ -248,7 +279,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
             this.subscribeForRecordLockNotification();
         });
-        
+
     }
 
     getAllAttachmentBarSettings () {
@@ -579,7 +610,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 }
             } else {
                 if (this.dmWhereUsedDataChanged && data?.apqData?.apqRecord?.apqsn) {
-                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "APQ", data.apqData.apqRecord.apqsn, 
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "APQ", data.apqData.apqRecord.apqsn,
                         data.apqData.apqRecord.apqsn, data.apqData.apqRecord.apqPn);
                 }
                 let apqRecord = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
@@ -968,7 +999,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     lookupSupplier () {
         this.updateSiteCode(false);
     }
-    
+
     addDataSegment() {
         this.dataSegmentFindForm.loadComponent()
             .then(element => super.addDataSegment(element))
@@ -1822,7 +1853,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 }
             }
         }
-        
+
         flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
         this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
@@ -1881,7 +1912,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
 
-    setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {   
+    setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {
         this.isSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted).then(isFieldReadOnly => {
 			if (this.lookUpUIElementById?.has("apqSupplier")) {
 				this.lookUpUIElementById.get("apqSupplier").isReadOnly = (isFieldReadOnly || this.domain.getApqType()?.lockSupplierFld == 'T');
@@ -1966,10 +1997,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             .then(data => {
                 if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
                     isValidPoNumber = false;
-                } 
+                }
                 return isValidPoNumber;
             })
-         
+
     }
 
     updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {

@@ -1,12 +1,19 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-// import { UIRouterModule } from "@uirouter/angular";
+// // MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
+// 
+// MIGRATION: State import removed - no state file exists
 // import { MassUpdateRouteState } from "./massUpdateRoute.state"
 import { MassUpdateRouteController } from "./massUpdateRoute.component";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
@@ -15,20 +22,10 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         DxCheckBoxModule,
         GridModule,
         TipAttachmentBarModule,
-        // UIRouterModule.forChild({
-        //     states: [
-        //         MassUpdateRouteState
-        //       ]
-        // })
-
-    ],
-    declarations: [
-        MassUpdateRouteController
-    ],
-    exports: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),  // Modal component - no routing needed
         MassUpdateRouteController
     ],
 })
-class MassUpdateRouteModule {};
+export class MassUpdateRouteModule {}
 
-export { MassUpdateRouteModule };

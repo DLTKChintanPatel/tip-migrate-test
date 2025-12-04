@@ -1,9 +1,17 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChEscalation} from './chEscalation.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChEscalation } from './chEscalation.component';
 
-export const chEscalationState: Ng2StateDeclaration = { 
-  name: "app.chescalation",
-  url: "/chescalation",
+export const chEscalationRoute: Route = {
+  path: 'chescalation',
   component: ChEscalation,
-  abstract: true
+  children: [] // Abstract state converted to parent route with children
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.chescalation"
+UI-Router: url: "/chescalation"
+UI-Router: abstract: true
+Angular Router: path: "chescalation" with children array
+*/

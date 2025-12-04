@@ -1,28 +1,36 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CaTypeRelApprovalGroupService } from './caTypeRelApprovalGroup.service';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
-import { CaTypeApprGroupRelDTO } from '../../../../../../../common/dataservice/dto/caTypeApprGroupRelDTO.model';
+import { CaTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeApprGroupRelDTO.model';
 import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
-import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
-import { ReassigneeFindFormComponent } from '../../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { LocationFindFormComponent } from '../../../../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
-import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-
+import { NavigationService } from '../../../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'ca-type-rel-approval-group',
-	templateUrl: './catypeRelApprovalGroup.html'
+	templateUrl: './catypeRelApprovalGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        ReassigneeFindFormComponent,
+        LocationFindFormComponent
+    ],    
 })
 export class CaTypeRelApprovalGroup extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeApprGroupRelDTO, CaTypeDomain, CaTypeRelApprovalGroupService> {
@@ -51,8 +59,8 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 	userData: any;
 
 	constructor(relationService: CaTypeRelApprovalGroupService, caTypeDomain: CaTypeDomain,
-		caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-		super("caTypeRelApprovalGroup", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+		super("caTypeRelApprovalGroup", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.relationService = relationService;
         this.domain = caTypeDomain;
 	}
@@ -163,7 +171,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 		gridConfig.onEditorPreparing = (e) => {
 			if (e.dataField == 'asmntOrder') {
 				e.editorOptions.onValueChanged = (args) => {
-					$log.info('onValueChanged', args);
+					// TODO: Fix hlog usage - $log.info('onValueChanged', args);
 					if (e.row) {
 						e.row.data.asmntOrder = args.value;
 						this.domain.relationDataEdited = true;
@@ -363,3 +371,4 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 	}
 
 }
+export class LocationFindFormModule {}

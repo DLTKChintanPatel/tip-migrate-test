@@ -3,7 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
 import { GetAgentOverwriteSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsResponseDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -23,7 +23,6 @@ export class overwriteSettingsService {
             map(response => response.body)
         )
     }
-
 
     getGridAgentOverwriteSettingsColumns(lang) {
         let columns: TipGridColumn[] = [
@@ -53,15 +52,12 @@ export class overwriteSettingsService {
                     "dataSource": [
                         { "id": 0, "name": lang.ALLOW },
                         { "id": 1, "name": lang.ALLOW_EXCEPT_NULLS },
-                        { "id": 2, "name": lang.DO_NOT_ALLOW },
-                    ],
+                        { "id": 2, "name": lang.DO_NOT_ALLOW }],
                     "valueExpr":   "id",
                     "displayExpr": "name"
                 }
-            },
-        ];
+            }];
         return columns;
     }
 
-  
 }

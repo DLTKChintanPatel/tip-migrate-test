@@ -1,27 +1,30 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
-import { gtProcessIdentState } from './gtProcessIdent.state';
-import { GtProcessIdent } from './gtProcessIdent.component';
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-
+import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TipZoomMemoFormModule,
-    TipQaUiModule,
-    UIRouterModule.forChild({
-      states: [
-        gtProcessIdentState
-      ]
-    }),
-  ],
-  declarations: [GtProcessIdent]
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipZoomMemoFormModule,
+        TipQaUiModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class GtProcessIdentModule { }
-
-export { GtProcessIdentModule };
+export class GtprocessidentModule {}

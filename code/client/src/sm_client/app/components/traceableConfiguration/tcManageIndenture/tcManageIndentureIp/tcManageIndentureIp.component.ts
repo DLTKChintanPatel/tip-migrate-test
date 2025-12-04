@@ -1,20 +1,28 @@
 
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TcManageIndentureIpService} from "./tcManageIndentureIp.service";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
-import {IPInspectRecord} from "../../../../common/dataservice/dto/iPInspectRecord.model";
+import {IPInspectRecord} from "src/sm_client/app/common/dataservice/dto/iPInspectRecord.model";
 
 @Component({
     selector: 'tc-manage-indenture-ip',
-    templateUrl: './tcManageIndentureIp.html'
-})
+    templateUrl: './tcManageIndentureIp.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 
 export class TcManageIndentureIpComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureIpService : TcManageIndentureIpService;
@@ -28,8 +36,8 @@ export class TcManageIndentureIpComponent extends TcManageIndentureCommmonContro
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(tcManageIndentureIpService : TcManageIndentureIpService,
-                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
-        super("tcManageIndentureIp", traceableConfigurationDomain, tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
+        super("tcManageIndentureIp", traceableConfigurationDomain, tipSharedService, router )
 
         this.tcManageIndentureIpService = tcManageIndentureIpService;
         this.domain = traceableConfigurationDomain;

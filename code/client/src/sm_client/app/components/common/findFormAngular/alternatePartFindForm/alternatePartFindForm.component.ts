@@ -1,15 +1,19 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {TipGridColumn} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import {FindFormGridUtils} from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { dateToFrmtDate } from "../../../../utils/dateUtils";
-import { GAltItem } from "../../../../common/dataservice/domain/gAltItem.model";
-import { FindFormAltItemRequestDTO } from "../../../../common/dataservice/dto/findFormAltItemRequestDTO.model";
+import { GAltItem } from "src/sm_client/app/common/dataservice/domain/gAltItem.model";
+import { FindFormAltItemRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormAltItemRequestDTO.model";
 import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { PartNumberFindFormComponent } from "../partNumberFindForm/partNumberFindForm.component";
 import { ManufacturerFindFormComponent } from "../manufacturerFindForm/manufacturerFindForm.component";
@@ -17,7 +21,19 @@ import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldo
 
 @Component({
   selector: 'tip-alternate-part-find-form',
-  templateUrl: './alternatePartFindForm.html'
+  templateUrl: './alternatePartFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        PartNumberFindFormComponent,
+        ManufacturerFindFormComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 
 export class AlternatePartFindFormComponent implements OnInit {
@@ -162,9 +178,8 @@ export class AlternatePartFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESS_UNIT,
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -289,4 +304,4 @@ type FindFormDataType = {
     manufacturerPartRevision?: string;
 }
 
-export type AlternatePartFindFormEvent = GAltItem[]
+export type AlternatePartFindFormEvent = GAltItem[]// Missing CommonModule export

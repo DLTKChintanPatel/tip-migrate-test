@@ -1,25 +1,28 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
-import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-import { gtMasterPropertyRecordState } from "./gtMasterPropertyRecord.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
+import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GtMasterPropertyRecordComponent } from "./gtMasterPropertyRecord.component";
-import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
-import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
-import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
-import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
+import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import { DepartmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module";
+import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [gtMasterPropertyRecordState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipQaUiModule,
@@ -28,8 +31,7 @@ import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMe
         DepartmentFindFormModule,
         DataSegmentFindFormModule,
         TipZoomMemoFormModule,
+        GtMasterPropertyRecordComponent
     ],
-    declarations: [GtMasterPropertyRecordComponent],
 })
-class GtMasterPropertyRecordModule {};
-export { GtMasterPropertyRecordModule };
+export class GtMasterPropertyRecordModule {}

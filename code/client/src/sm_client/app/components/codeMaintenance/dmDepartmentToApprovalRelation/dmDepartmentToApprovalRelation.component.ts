@@ -1,25 +1,31 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DmDepartmentToApprovalRelationDomain} from './dmDepartmentToApprovalRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'dm-department-to-approval-relation',
-    templateUrl: './dmDepartmentToApprovalRelation.html'
+    templateUrl: './dmDepartmentToApprovalRelation.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+  ]
   })
-export class DmDepartmentToApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
+export class DmDepartmentToApprovalRelation extends BaseComponentController {
     vari: any[];
     domain: DmDepartmentToApprovalRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelation", tipSharedService.angularDataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmDepartmentToApprovalRelation", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService, router);
         this.domain = dmDepartmentToApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.returnLanguage();

@@ -1,5 +1,11 @@
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component, ElementRef, ChangeDetectorRef, NgZone } from "@angular/core";
 import lodash from "lodash";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+
 import moment from "moment";
 import $log from "hlog";
 import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
@@ -11,6 +17,7 @@ import { TestInspectValidationRequestDTO } from "src/sm_client/app/common/datase
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -20,9 +27,9 @@ import { TestInspectDefectCodeListRequestDTO } from "../../../../common/dataserv
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { SfeTestInspCreateSetup, ValidateToolNumberPromiseType } from "../../../shopFloorExecution/shopFloorExecution.types";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { TestInspectDomain } from "../testInspect.domain";
 import { TestInspectCommonController } from "../testInspectCommon.controller";
 import { TestInspectCreateService } from "./testInspectCreate.svc";
@@ -31,29 +38,29 @@ import { OpenNcSnListRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { WorkOrderSnOperationsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderSnOperationsListRequestDTO.model";
 import { WorkOrderSnOperationsDTO } from "src/sm_client/app/common/dataservice/dto/workOrderSnOperationsDTO.model";
 import { SFEToolUsageRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageRequestDTO.model";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { SFEToolUsageDTO } from "src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model";
 import { ComponentPartFromBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMRequestDTO.model";
 import { ComponentRefDesFromBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model";
 import { CellPreparedEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
 import { ValidatePNReqestDTO } from "src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
 import { TestInspectSerialRequestDTO } from "src/sm_client/app/common/dataservice/dto/testInspectSerialRequestDTO.model";
-import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { WorkOrderOperationStepsFindFormComponent } from "../../../common/findFormAngular/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import { WorkOrderOperationStepsFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.component";
 import { OperationCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { FindPartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model";
 import { SfeFindWorkOrderListRequestDTO } from "src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model";
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { NcWorkflowHoldStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
 import { NcWorkFlowHoldStatusPromptComponent } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { SnRefDesignatorDTO } from "src/sm_client/app/common/dataservice/dto/snRefDesignatorDTO.model";
 import { ComponentPartFromBOMDTO } from "src/sm_client/app/common/dataservice/dto/componentPartFromBOMDTO.model";
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
@@ -67,6 +74,7 @@ import { TestInspectValidationResponseDTO } from "src/sm_client/app/common/datas
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { CapitalizeDirective } from "src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive";
 
 // Global jQuery declaration
 declare const $: any;
@@ -74,9 +82,28 @@ declare const $: any;
 @Component({
     selector: 'test-inspect-create',
     templateUrl: './testInspectCreate.html',
-    styleUrls: ['./testInspectCreate.css']
+    styleUrls: ['./testInspectCreate.css'],
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
+        CapitalizeDirective,
+        WorkOrderFindFormComponent,
+        AssetNumberFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderOperationStepsFindFormComponent,
+        PartNumberFindFormComponent,
+        WorkCenterFindFormComponent,
+        NcWorkFlowHoldStatusPromptComponent,
+        TipInfoDrilldownComponent
+    ]
 })
-export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
+export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     findFormLoaded: {
         assetNumber?: boolean;
@@ -270,14 +297,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     failedSerialList: string[];
     onlyCreateSNUpper: boolean;
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
-        public notificationService: NotificationService, public tcDetailService: TcDetailService, private cdr: ChangeDetectorRef, private ngZone: NgZone) {
-        super('testInspectCreate', domain, tipSharedService, notificationService);
+        public notificationService: NotificationService, public tcDetailService: TcDetailService, private cdr: ChangeDetectorRef, private ngZone: NgZone, navigationService: NavigationService, router: Router) {
+        super('testInspectCreate', domain, tipSharedService, notificationService, navigationService, router);
         this.domain.setUserData(this.userData);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.navigationService.getCurrentParams();
         this.shopDataDisabled = false;
         this.isOperationFail = false;
         this.inspectionQuantity = 0;
@@ -296,7 +323,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.multiDefectGridContainer = 'multiDefectGridContainer';
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.standardTextGridContainer = 'standardTextGridContainer';
-        this.tiBOMGridContainer = 'tiBOMGridContainer'; 
+        this.tiBOMGridContainer = 'tiBOMGridContainer';
         this.tiBOMPartRevGridContainer = 'tiBOMPartRevGridContainer';
         this.multiDefectGridCanEdit = true;
         this.validateUnAuthorizedAccess('SNfrmSnTestInsp5');
@@ -311,7 +338,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         } else {
             this.inspectionViewOnly = false;
         }
-        
+
         this.loadSnSetup();
         this.getPwadmin(); // Load SN PwAdmin data for TC Detail navigation
         this.addNewDefCode = false;
@@ -440,11 +467,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' } ];
         this.dataObject.selectedDefectCode = { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' };
         this.dataObject.defectCodeDesc = 'No Defect';
-        this.defectCode = this.dataObject.selectedDefectCode.defectCode; 
+        this.defectCode = this.dataObject.selectedDefectCode.defectCode;
         this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
     }
-
-    
 
     initMiscObjects(): void {
         let miscObjects = this.testInspectCreateService.getMiscObjects();
@@ -465,8 +490,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         ];
         this.domain.allAttachmentBarComponents = [
             this.standardRemarkAttachmentComponent,
-            this.resultAttachmentComponent,
-        ];
+            this.resultAttachmentComponent
+    ];
     }
 
     resultToggle(selected: string): void {
@@ -526,14 +551,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.updateDataGripdDefectCodeDropDown();
             this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
             this.tiBOMPartRevGridConfiguration = this.gettiBOMPartRevGridConfiguration();
-            if (this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") ||
-                this.tipSharedService.stateInfoService.getPreviousState().includes("app.testinspect.testinspectnccreate")) {
+            if (this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance") ||
+                this.tipSharedService.stateInfoService.getPreviousState().includes("/app/testinspect/testinspectnccreate")) {
                 this.componentDetails = this.domain.currentTestInspection.componentDetails;
                 this.dataObject = this.domain.currentTestInspection.dataObject;
                 this.operation = this.domain.operation;
                 this.isMultiple = this.domain.isMultiple;
                 this.workOrder = this.domain.workOrder;
-                
+
                 if (!isNullOrUndefined(this.stateParams.ncsn)
                     && this.stateParams.ncsn > 0) {
                     this.ncCreationDone = true;
@@ -658,7 +683,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.supplierNumberField = true;
                         this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
                             this.warningResponse();
-                            this.doFocus('supplier'); 
+                            this.doFocus('supplier');
                         });
                     }
                     if (this.dataObject.snSetup.supplierValidate === 'L') {
@@ -671,7 +696,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.supplierNumberField = true;
                     this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
                         this.warningResponse();
-                        this.doFocus('supplier'); 
+                        this.doFocus('supplier');
                     });
                 }
             } else {
@@ -1450,8 +1475,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     printLabel() {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
-                name: 'sn/downloadCSV', 
+            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST",
+                name: 'sn/downloadCSV',
                 fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
 
         });
@@ -1531,7 +1556,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         input.value = front + timeStamp + "\n" + back; // new text with time stamp
 
         pos = pos + timeStamp.length;
-        
+
         // put cursor at next position after time stamp
         input.selectionStart = pos + 1;
         input.selectionEnd = pos + 1;
@@ -1573,10 +1598,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             snSetup: this.domain.snSetup,
             snPwadmin: this.snPwadmin,
             accessType: 'E',
-            stateToReturn: 'app.testinspect.testinspectcreate'
+            stateToReturn: '/app/testinspect/testinspectcreate'
         };
 
-        this.tipSharedService.uiRouter.stateService.go('app.traceableconfiguration.tcdetail', params);
+        this.navigate(['/app/traceableconfiguration/tcdetail'], params);
     }
 
     createTc(): void {
@@ -2073,8 +2098,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         //save current state
         this.saveCurrentState();
         //this.saveCurrentState();
-        $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
-        this.uiRouter.stateService.go('app.testinspect.testinspectnccreate', { "data": params });
+        // TODO: Fix hlog usage - $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
+        this.navigate(['/app/testinspect/testinspectnccreate'], { "data": params });
     }
 
     saveCurrentState(): void {
@@ -2163,7 +2188,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         };
 
         setTimeout(() => {
-            this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.testinspect.testinspectcreate');
+            this.navigateToCreateNC(null, nonconformanceListDto, null, null, '/app/testinspect/testinspectcreate');
             this.skipRetestValidation = false;
         }, 250);
     }
@@ -2283,7 +2308,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         gridConfig.onEditorPreparing = (e) => {
             this.editorPreparing(e);
         };
-        
+
         gridConfig.height = 250;
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart');
@@ -2328,7 +2353,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             //e.editorElement.dxSelectBox('instance').option('onValueChanged', (evt) => {
                 e.editorOptions.onValueChanged = (args) => {
                 this.gridRef = e;
-                this.confirmDefectInGrid(e, args);               
+                this.confirmDefectInGrid(e, args);
             };
         }
 
@@ -2360,8 +2385,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-   
-
     setGridPartFromBOM(e): void {
         if (e.row.data.refDesignator) {
             let qryParams: ComponentPartFromBOMRequestDTO = {
@@ -2382,7 +2405,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.fromGridPartRev = 'true';
                         this.initializePartRevision();
                         this.BOMPartRevList = data.componentParts;
-                        this.tiBOMPartRevGrid.getGridInstance().option('dataSource', this.BOMPartRevList); 
+                        this.tiBOMPartRevGrid.getGridInstance().option('dataSource', this.BOMPartRevList);
                         showModal("#tiBomPartRevision");
                     }
                 }
@@ -2465,7 +2488,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.partNumberField = false;
                     this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
                         this.warningResponse();
-                        this.doFocus('partNumber'); 
+                        this.doFocus('partNumber');
                     });
                 } else if (!data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')) {
                     this.validationWarningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
@@ -2477,12 +2500,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     this.partNumberField = false;
                     this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
                         this.warningResponse();
-                        this.doFocus('partNumber'); 
+                        this.doFocus('partNumber');
                     });
                 } else if (!data.isValid && this.dataObject.snSetup.componentValidate == 'L') {
                     this.gridInstanceTemp = e;
                     this.validationWarningMessage = this.vari[0].YES_NO_PART_NUMBER;
-                    showModal('#validationWarningMessYesNo');                    
+                    showModal('#validationWarningMessYesNo');
                     this.partNumberField = true;
                 }
             });
@@ -2492,7 +2515,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     clickDefectMinus(): void {
         $log.info("clickDefectMinus");
 
-        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys(); 
+        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
         if (keys[0]) {
             this.multiDefectDataGrid.getGridInstance().deleteRow(this.multiDefectDataGrid.getGridInstance().getRowIndexByKey(keys[0]));
         }
@@ -2550,7 +2573,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             const dupExits = toolUsage.some(row => {
                 return (row.toolNum === toolNum);
             });
-    
+
             if (dupExits) {
                 validation.validated = false;
                 validation.message = "The Asset Number " + toolNum + " has already been entered.";
@@ -2628,7 +2651,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     deleteToolList(): void {
         const deleteAssets: SFEToolUsageDTO[] = this.shopToolsDeleted.filter((deleteAsset) =>
-            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum)    
+            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum)
         );
         const params: SnToolUsageListDTO = {
             "snToolUsageList": deleteAssets
@@ -2683,7 +2706,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     appendStandardRemarkModalValue(): void {
         this.dataObject.resultRemarks = (this.dataObject.resultRemarks || '') + '\n' + (this.standardRemarkModalValue || '');
         if (this.standardRemarkAttachSettings.attachmentGrp || this.standardTextAttachTemplate) {
-            this.testInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings, 
+            this.testInspectCreateService.appendStandardRemarkModalValue(this.standardRemarkAttachSettings,
                 this.resultAttachSettings, this.standardTextAttachTemplate);
         }
     }
@@ -2693,14 +2716,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
         if(keys.length === 0) {
             return ;
-        } 
+        }
         if(this.dataObject.snSetup.reqCnfmDfctInfo == "T") {
             this.copyNewDefCode = true;
             this.selectedDefectOnModal = this.getDefectCodeObject(keys[0].defectCode);
             showModal("#defectCofirmationModal");
         } else {
             this.addCopiedDefectCodeObj(keys[0].defectCode);
-           
+
         }
     }
 
@@ -3064,7 +3087,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.openOperationCodeFindForm();
         }
     }
-    
+
     openOperationCodeFindForm (): void {
         this.operationFindFormParams = {
             appliesTo: ["APPLIES_TO_ROUTING"],
@@ -3437,7 +3460,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     defectCodeChanged(value: string) {
-       
+
         if(this.dataObject.snSetup.reqCnfmDfctInfo === "T") {
             this.preDefCode = this.dataObject.selectedDefectCode;
             this.selectedDefectOnModal = this.dataObject.defectCodeList.filter((obj: GDefectCodes) => obj.defectCode == value)[0];
@@ -3463,10 +3486,10 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                this.defectCodeRowValue = this.selectedDefectOnModal.defectCode;
                this.setDefectGridRow(this.defectCodeRowData, this.defectCodeRowValue);
             }
-           
+
         }
-        
-        hideModal("#defectCofirmationModal")
+
+        hideModal("#defectCofirmationModal");
     }
 
     defectConfirmNo() {
@@ -3541,7 +3564,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         TipAttachmentBarComponent.updateDmWhereUsedList([this.resultAttachmentComponent]);
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
@@ -3552,7 +3575,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams)
+                        this.navigate([this.convertStateToRoute(goingToState)], goingToStateParams)
                     });
                     return false;
                 } else {

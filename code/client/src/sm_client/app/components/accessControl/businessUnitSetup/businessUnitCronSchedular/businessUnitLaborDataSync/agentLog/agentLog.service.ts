@@ -7,7 +7,6 @@ import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservic
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
-
 @Injectable({
     providedIn: 'root'
 })
@@ -35,8 +34,7 @@ export class AgentLogService {
                 "allowSorting":   false,
                 "allowFiltering": false,
                 // "allowSearching": false
-            },
-        ];
+            }];
         return columns;
     }
 

@@ -1,29 +1,37 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { GSecToDisCdRel } from '../../../../../../common/dataservice/domain/gSecToDisCdRel.model';
-import { SecGrpToDispCdRelDTO } from '../../../../../../common/dataservice/dto/secGrpToDispCdRelDTO.model';
-import { SecGrpToDispCdRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToDispCdRelSaveRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GSecToDisCdRel } from 'src/sm_client/app/common/dataservice/domain/gSecToDisCdRel.model';
+import { SecGrpToDispCdRelDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToDispCdRelDTO.model';
+import { SecGrpToDispCdRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToDispCdRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
-import { DispositionCodeFindFormComponent } from '../../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
+import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupDispCdRelService } from './acSecurityGroupDispCdRel.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ac-security-group-disp-cd-rel',
     templateUrl: './acSecurityGroupDispCdRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DispositionCodeFindFormComponent
+    ],    
 })
 export class AcSecurityGroupDispCdRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
@@ -49,8 +57,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
     selectedRelationCopy: any;
     gridKey: any;
     
-    constructor(acSecurityGroupDispCdRelService : AcSecurityGroupDispCdRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupDispCdRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupDispCdRelService : AcSecurityGroupDispCdRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupDispCdRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupDispCdRelService = acSecurityGroupDispCdRelService;
@@ -120,7 +128,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         };
         this.angularDataService.getSecGrpToDispCdRelList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('secGrpToDispCdRelationGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('secGrpToDispCdRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -251,7 +259,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e );
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes([0]);
@@ -263,7 +271,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.secGrpToDispCdRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToDispCdRelationGridData[self.selectedRelationIndex];
@@ -277,7 +285,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -296,7 +304,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.secGrpToDispCdRelationGridData.indexOf(e.data);
             if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -317,14 +325,14 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
                         {
                             "type":    "required",
                             "message": self.vari[0].ENTER_VALID_DISP_CD
-                        },
-                    ];
+                        }
+    ];
                 }
             });
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             // if (e.dataField == "disCode") {
             //     e.editorOptions.onValueChanged = function (args) {
@@ -476,7 +484,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -485,5 +493,4 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         return true;
     }
 }
-
 

@@ -1,12 +1,11 @@
-// LINT_TAG 2B9F502D916A3E358FC1366E0AE244A5579667D7305ED9C55FEBF4AF9315216E
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { Ca6MPopupDataDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDataDTO.model';
 import { CaClsLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caClsLetterRequestDTO.model';
-import { TipTreeListColumn } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { TipTreeListColumn } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 
 @Injectable({
   providedIn: 'root',

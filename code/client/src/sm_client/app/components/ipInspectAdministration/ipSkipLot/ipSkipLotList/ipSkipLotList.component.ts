@@ -1,22 +1,29 @@
-// LINT_TAG 2C11CEC106A38B743EB1C1AFCBDD4591C467023A180902A29589D72EAB00EDE9
 'use strict';
 import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpSkipLotListService } from './ipSkipLotList.service';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import lodash from 'lodash';
-import $log from 'hlog';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import * as lodash from 'lodash';
 import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot.model';
 
 @Component({
     selector: 'ip-skip-lot-list',
-    templateUrl: './ipSkipLotList.html'
+    templateUrl: './ipSkipLotList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpSkipLotDomain;
@@ -30,16 +37,14 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
     @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;
     ipSkipLotGridData: IpSkipLot[];
 
-
-    constructor(ipSkipLotListService: IpSkipLotListService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService) {
-        super("ipSkipLotFormView", ipSkipLotDomain, tipSharedService);
+    constructor(ipSkipLotListService: IpSkipLotListService, ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("ipSkipLotFormView", ipSkipLotDomain, tipSharedService, router);
 
         this.ipSkipLotListService = ipSkipLotListService;
         this.domain = ipSkipLotDomain;
 
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_SKIP_LOT_LIST_GRID_CONTAINER;
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_SKIP_LOT_LIST_GENERIC_NAME;
-
 
     }
     ngOnInit(): void {
@@ -117,7 +122,7 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridVisibleItems.findIndex(item => item.ipSkipLotPk == e.selectedRowsData[0].ipSkipLotPk);

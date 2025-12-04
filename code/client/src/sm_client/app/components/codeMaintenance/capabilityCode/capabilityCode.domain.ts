@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { SrPCodeStatus } from '../../../common/dataservice/domain/SrPCodeStatus.model';
+import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/srPCodeStatus.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CapabilityCodeDomainEventTypes = DomainEventTypes;
 
@@ -34,7 +34,7 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'SRfrmSrPCodeStatus467';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.capabilitycode", "CAPABILITY_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/capabilitycode", "CAPABILITY_CODE");
         this.clear();
     }
 
@@ -47,12 +47,7 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            statusCode: "",
-            statusDesc: ""
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -155,7 +150,7 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             active: true,
             usingChildren : false,

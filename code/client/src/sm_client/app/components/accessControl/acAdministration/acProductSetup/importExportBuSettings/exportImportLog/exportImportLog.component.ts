@@ -1,7 +1,8 @@
-// LINT_TAG 11B61C83BFF69F5AE265D7F1BA44AFAEA59F9ABF93C646656FFD3DB873231862
 'use strict';
 
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import CustomStore from "devextreme/data/custom_store";
 import { BaseCursorRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseCursorRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -13,7 +14,7 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { ImportExportBuSettingsDomain } from "../importExportBuSettings.domain";
-import { ImportExportBuSettingsService } from "../importExportbuSettings.service";
+import { ImportExportBuSettingsService } from "../importExportBuSettings.service";
 import { ExportImportLogService } from "./exportImportLog.service";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 
@@ -21,6 +22,12 @@ const ModalId = "exportImportLogModal";
 @Component({
     selector: 'export-import-log',
     templateUrl: './exportImportLog.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 
 export class ExportImportLogComponent implements OnInit, OnDestroy {
@@ -43,7 +50,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
-        this.queryData = {};
+        this.userData = {};
         this.exportImportLogList = [];
         this.exportImportLogGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EXPORT_IMPORT_LOG_GRID_CONTAINER;
         this.modalActive = false;

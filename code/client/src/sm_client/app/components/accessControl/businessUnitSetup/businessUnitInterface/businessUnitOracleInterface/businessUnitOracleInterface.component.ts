@@ -1,15 +1,23 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
 import { BusinessUnitOracleInterfaceService } from "./businessUnitOracleInterface.service";
 
-
-
 @Component({
     selector: 'business-unit-oracle-interface',
     templateUrl: './businessUnitOracleInterface.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
 })
 export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    
@@ -19,9 +27,9 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
 
     constructor(private businessUnitOracleInterfaceService: BusinessUnitOracleInterfaceService
         ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService) {
+         businessUnitSetupService: BusinessUnitSetupService, router: Router) {
 
-        super("businessUnitOracleInterface", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitOracleInterface", domain, tipSharedService, businessUnitSetupService, router);
     }
     ngOnInit(): void {
        super.onInit();
@@ -38,7 +46,6 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
            }
        ];
 
-      
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED',  ( ) => {
            this.loadData();
         });
@@ -51,11 +58,7 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
            this.enableWarehouseItemRelModified = false;
         });
 
-
-      
-    
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -94,4 +97,4 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

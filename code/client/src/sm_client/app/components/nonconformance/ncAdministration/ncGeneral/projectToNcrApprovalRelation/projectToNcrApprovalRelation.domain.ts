@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -9,7 +8,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProjectToNcrApprovalRelationDomainEventTypes = DomainEventTypes;
 
@@ -23,7 +22,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
     currentSelectedRecord: NcGeneralProjectDataDTO;
     originalGridData: (NcGeneralProjectDataDTO) [];
     newRecord: boolean;
-    queryData: ProjectToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
+    queryData: ProjectToNcrApprovalRelationQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +36,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmNcProLog199';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.projecttoncrapprovalrelation", "NCR_APPROVAL_REL", "result");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/projecttoncrapprovalrelation", "NCR_APPROVAL_REL", "result");
         this.clear();
     }
 

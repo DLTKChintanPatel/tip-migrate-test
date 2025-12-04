@@ -4,14 +4,12 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 
-
 @Injectable({
     providedIn: 'root'
 })
 export class BusinessUnitDpmResultsService {
 
     constructor(private angularDataService: AngularDataService) {};
-
 
     getAgentDetail(params: AgentsInfoRequestDTO) {
         return this.angularDataService.getAgentDetail(params).pipe(

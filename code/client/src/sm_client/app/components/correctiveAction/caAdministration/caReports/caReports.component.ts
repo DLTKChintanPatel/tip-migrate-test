@@ -1,18 +1,27 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CaReportsService} from './caReports.service';
 import {CaReportsDomain} from './caReports.domain';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CaReportsCommonController} from "./caReportsCommon.controller";
-
+import { CaReportsPareto } from './caReportsPareto/caReportsPareto.component';
 
 @Component({
 	selector: 'ca-reports',
-    templateUrl: './caReports.html'
+    templateUrl: './caReports.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class CaReports extends CaReportsCommonController implements OnInit, OnDestroy{
     caReportsService: CaReportsService;
@@ -20,13 +29,13 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
     vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild('downloadCommentsModel', { static: false }) downloadCommentsModel: ElementRef;
 
     constructor(caReportsService: CaReportsService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caReports", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caReports", caReportsService, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService, router);
 
         this.domain = caReportsDomain;
         this.angularDataService = angularDataService;
@@ -34,7 +43,7 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.caReportsService = caReportsService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
     }
 
@@ -63,3 +72,4 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
         }
     }
 }
+export class CaReportsParetoModule {}

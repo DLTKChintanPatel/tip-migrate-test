@@ -1,10 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { DxTextBoxModule } from "devextreme-angular";
-import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipProcessSubscriptionComponent } from "./tip-process-subscription.component";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipProcessSubscriptionComponent  } from './tip-process-subscription.component';
 
 @NgModule({
     imports: [
@@ -12,9 +12,12 @@ import { TipProcessSubscriptionComponent } from "./tip-process-subscription.comp
         FormsModule,
         GridModule,
         LoginIdFindFormModule,
-        DxTextBoxModule
+        DxTextBoxModule,
+        TipProcessSubscriptionComponent  // Standalone component imported instead of declared
     ],
-    declarations: [TipProcessSubscriptionComponent],
-    exports: [TipProcessSubscriptionComponent]
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [TipProcessSubscriptionComponent],
 })
 export class TipProcessSubscriptionModule {}

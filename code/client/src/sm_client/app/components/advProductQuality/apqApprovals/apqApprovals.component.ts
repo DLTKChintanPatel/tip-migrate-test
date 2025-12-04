@@ -1,8 +1,12 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqAppr } from "src/sm_client/app/common/dataservice/domain/apqAppr.model";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
@@ -20,13 +24,13 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { AdvProductQualityDomain, ApqData, ExtendedApqRecord } from "../advProductQuality.domain";
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
@@ -39,8 +43,16 @@ interface ApqApprovalData extends ApqData{
 }
 
 @Component({
+    selector: 'apq-approvals',
     templateUrl: './apqApprovals.html',
-    selector: 'apq-approvals'
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqApprovalsGridContainer: string;
@@ -77,12 +89,12 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     @ViewChild(GridComponent) apqApprovalsGrid: GridComponent;
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService,
-        private apqApprovalsService: ApqApprovalsService) {
-        super( 'apqApproval', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        private apqApprovalsService: ApqApprovalsService, public router: Router) {
+        super( 'apqApproval', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.apqApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_APPROVALS_GRID_CONTAINER;
         this.apqApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_APPROVALS_GRID_GENERIC_NAME;
 

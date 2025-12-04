@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtEscalationQuery} from './gtEscalationQuery.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtEscalationQuery } from './gtEscalationQuery.component';
 
-export const gtEscalationQueryState: Ng2StateDeclaration = { 
-  name: "app.gtescalation.gtescalationquery",
-  url: "/gtescalationquery",
+export const gtEscalationQueryRoute: Route = {
+  path: 'gtescalationquery',
   component: GtEscalationQuery
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gtescalation.gtescalationquery"
+UI-Router: url: "/gtescalationquery"
+Angular Router: path: "gtescalationquery"
+*/

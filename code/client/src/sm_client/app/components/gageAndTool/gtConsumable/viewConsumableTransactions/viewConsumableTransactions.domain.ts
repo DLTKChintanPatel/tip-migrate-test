@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../../common/dataservice/domain/tempEmptyModel.model';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
 import { GtInventoryTrans } from 'src/sm_client/app/common/dataservice/domain/gtInventoryTrans.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ViewConsumableTransactionsDomainEventTypes = DomainEventTypes;
 
@@ -35,7 +35,7 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'GTfrmViewConsumableTransactions1150';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewconsumabletransactions", "VIEW_CONSUMABLE_TRANSACTIONS");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/viewconsumabletransactions", "VIEW_CONSUMABLE_TRANSACTIONS");
         this.clear();
     }
 

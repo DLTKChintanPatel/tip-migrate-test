@@ -1,20 +1,21 @@
-// LINT_TAG CB3F9E15520572B9CA795D1B6F9CC97E563A2FFED91C69ACAB4CDF91CDFEBC7
 'use strict';
-import $log from 'hlog';
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { SampleMethodToSampleSizeFormViewService } from './sampleMethodToSampleSizeFormView.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
 import { GetSampleMethodToSampleSizeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getSampleMethodToSampleSizeListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model';
 import { GAqlSampleDTO } from 'src/sm_client/app/common/dataservice/dto/gAqlSampleDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -22,7 +23,13 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'sample-method-to-sample-size-form-view',
-    templateUrl: './sampleMethodToSampleSizeFormView.html'
+    templateUrl: './sampleMethodToSampleSizeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
@@ -38,8 +45,8 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     @ViewChild(GridComponent) sampleSizeDataGrid: GridComponent;
     gridcanedit: boolean;
 
-    constructor(sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
-        super("sampleMethodToSampleSizeFormView", sampleMethodToSampleSizeDomain, tipSharedService);
+    constructor(sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService, router: Router) {
+        super("sampleMethodToSampleSizeFormView", sampleMethodToSampleSizeDomain, tipSharedService, router);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeFormViewService = sampleMethodToSampleSizeFormViewService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -134,7 +141,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.domain.firstLoad = false;
@@ -156,7 +163,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info("onEditingStart: ", e);
+            // TODO: Fix hlog usage - $log.info("onEditingStart: ", e);
             this.domain.currentSampleSizeIndex = e.component.getRowIndexByKey(e.key);
             this.domain.currentSampleSizeRecord = e.data;
             e.component.selectRows(e.key, false);

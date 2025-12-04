@@ -1,18 +1,26 @@
-// LINT_TAG 605CF3051D172D1AA351E4C8D090330032BEEB6D4C363CA2AB8FF7F2A489A31F
 'use strict';
 import { TmPersonnelClassQueryService } from './tmPersonnelClassQuery.service';
+import { Router } from '@angular/router';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
-import $log from 'hlog';
-
 
 @Component({
 	selector: 'tm-personnel-class-query',
-	templateUrl: './tmPersonnelClassQuery.html'
+	templateUrl: './tmPersonnelClassQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ],    
   })
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
@@ -20,15 +28,15 @@ import $log from 'hlog';
     vari: any[];
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     constructor(tmPersonnelClassQueryService: TmPersonnelClassQueryService, 
-        tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassQuery",tmPersonnelClassQueryService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
+        tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmPersonnelClassQuery",tmPersonnelClassQueryService,messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService, router);
         this.tmPersonnelClassQueryService = tmPersonnelClassQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmPersonnelClassDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -41,7 +49,7 @@ import $log from 'hlog';
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             "personnelClass": '',
             "personnelClassDesc":''
@@ -51,7 +59,7 @@ import $log from 'hlog';
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "personnelClass":     this.domain.queryData.personnelClass,
             "personnelClassDesc": this.domain.queryData.personnelClassDesc,
@@ -61,7 +69,7 @@ import $log from 'hlog';
         };
         this.tmPersonnelClassQueryService.getTmPersonnelClassList( params )
             .subscribe( data => {
-                $log.info( 'getTmPersonnelClassList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getTmPersonnelClassList: ', data );
                 if ( data.message ) {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);

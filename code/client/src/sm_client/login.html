@@ -284,11 +284,11 @@ License: You must have a valid license purchased only from themeforest(the above
 						  if (result.messageType == 'INFO') {
 								console.log('forcePasswordChange: ' + result.forcePasswordChange);
 								console.log('showDashboard: ' + result.showDashboard);
-								// window.location.replace("index.spa.html#!/app/transfer");
+								// window.location.replace("index.spa.html#/app/transfer");
 								let url = new URL(window.location.href);
 								let pathName = url.pathname.replace("login", "index.spa");
 								url.pathname = pathName;
-								url.hash = "#!/app/transfer";
+								url.hash = "#/app/transfer";
 								sessionStorage.removeItem("overageCountExceededParams");
 								if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
 									sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));

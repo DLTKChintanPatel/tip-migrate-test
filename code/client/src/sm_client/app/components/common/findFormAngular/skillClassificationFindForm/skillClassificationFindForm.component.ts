@@ -1,7 +1,10 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -11,7 +14,15 @@ import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gIn
 
 @Component({
   selector: 'tip-skill-classification-find-form',
-  templateUrl: './skillClassificationFindForm.html'
+  templateUrl: './skillClassificationFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 
 export class SkillClassificationFindFormComponent implements OnInit {
@@ -65,8 +76,8 @@ export class SkillClassificationFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESS_UNIT,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -119,4 +130,4 @@ export class SkillClassificationFindFormComponent implements OnInit {
 type FindFormDataType = {
     skillClass?: string;
     skillClassDesc?: string;
-}
+}// Missing CommonModule export

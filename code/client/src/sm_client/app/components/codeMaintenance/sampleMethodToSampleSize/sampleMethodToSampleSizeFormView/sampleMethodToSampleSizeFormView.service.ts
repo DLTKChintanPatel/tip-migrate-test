@@ -1,11 +1,10 @@
-// LINT_TAG 5E8789337138F2BB18F35D15FC1B9891787781D67FF3D67AA1E30131D4479065
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GetSampleMethodToSampleSizeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSampleMethodToSampleSizeListRequestDTO.model";
 import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',

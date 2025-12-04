@@ -1,11 +1,17 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
-import { SpecInstWithNoDataSegmentComponent } from "./specInstWithNoDataSegment.component";
+import { CommonModule } from "@angular/common";
+import { SpecInstWithNoDataSegmentComponent  } from './specInstWithNoDataSegment.component';
 
 @NgModule({
-    imports: [BrowserModule, FormsModule],
-    declarations: [SpecInstWithNoDataSegmentComponent],
-    exports: [SpecInstWithNoDataSegmentComponent]
+    imports: [
+        CommonModule, 
+        FormsModule,
+        SpecInstWithNoDataSegmentComponent  // Standalone component imported instead of declared
+    ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [SpecInstWithNoDataSegmentComponent],
 })
 export class SpecInstWithNoDataSegmentModule {};

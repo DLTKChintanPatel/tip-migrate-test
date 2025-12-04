@@ -1,20 +1,30 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {DxHtmlEditorComponent} from "devextreme-angular";
+import {DxHtmlEditorComponent, DxHtmlEditorModule} from "devextreme-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {GlobalProductParametersCommentService} from "./globalProductParametersComment.service";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
-import {MemoRequestDTO} from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'GPP-comments',
-    templateUrl: './globalProductParametersComment.html'
+    templateUrl: './globalProductParametersComment.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarComponent
+    ],    
 })
 export class GlobalProductParametersCommentComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: GlobalProductParametersDomain;
@@ -26,8 +36,8 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
 
     constructor(globalProductParametersCommentService: GlobalProductParametersCommentService,
-                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super("globalProductParametersComment", globalProductParametersDomain, tipSharedService);
+                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParametersComment", globalProductParametersDomain, tipSharedService, router);
 
         this.globalProductParametersCommentService = globalProductParametersCommentService;
         this.domain = globalProductParametersDomain;

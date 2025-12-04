@@ -1,21 +1,41 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TransactionLogQueryService } from './transactionLogQuery.service';
 import {TransactionLogDomain} from '../transactionLog.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS } from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { GTransactLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTransactLogRequestDTO.model';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'transaction-log-query',
-	templateUrl: './transactionLogQuery.html'
+	templateUrl: './transactionLogQuery.html',
+    standalone: true,
+    imports: [
+    LoginIdFindFormModule,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipDateFieldComponent,
+    LoginIdFindFormComponent
+  ],
+    
   })
 export class TransactionLogQuery extends BaseComponentController implements OnInit, OnDestroy {
     transactionLogQueryService: TransactionLogQueryService;
@@ -23,22 +43,21 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: TransactionLogDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     transactionType: string[];
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
 
     constructor(transactionLogQueryService: TransactionLogQueryService, angularDataService: AngularDataService, 
-        transactionLogDomain: TransactionLogDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("transactionLogQuery", angularDataService, uiRouter, transactionLogDomain, tipSharedService);
+        transactionLogDomain: TransactionLogDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("transactionLogQuery", angularDataService, navigationService, transactionLogDomain, tipSharedService, router);
         
         this.transactionLogQueryService = transactionLogQueryService;
         this.angularDataService = angularDataService;
         this.domain = transactionLogDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.transactionType = ["", "Internal", "Supplier"];
     }
@@ -59,8 +78,6 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
                 businessUnit: this.userData.businessUnit,
                 fromDate: this.domain.queryData.fromDate,
                 toDate: this.domain.queryData.toDate,
-                //fromDate: this.dateTimeConvertion(this.domain.queryData.fromDate),
-                //toDate: this.dateTimeConvertion(this.domain.queryData.toDate),
                 userType: this.domain.queryData.userType
             };
             this.transactionLogQueryService.getGTransactLog(params).subscribe(data => {

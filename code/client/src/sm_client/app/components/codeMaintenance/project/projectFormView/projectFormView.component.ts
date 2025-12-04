@@ -1,31 +1,36 @@
-// LINT_TAG F242A00F74344DAC240163BC47DB5F81D47B9B6AD940FDC3CF6BFE496BB6A15B
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProjectFormViewService } from './projectFormView.service';
 import { ProjectDomain } from '../project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ProjectCommonController } from '../projectCommon.controller';
-import $log from 'hlog';
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'project-form-view',
-	templateUrl: './projectFormView.html'
-  })
+	templateUrl: './projectFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ],  })
 
   export class ProjectFormView extends ProjectCommonController implements OnInit, OnDestroy {
     projectFormViewService: ProjectFormViewService;
     angularDataService: AngularDataService;
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: any;
     vari: any[];
     readOnly: boolean;
@@ -35,8 +40,8 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     focusId: string;
     constructor(projectFormViewService: ProjectFormViewService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("projectFormView",projectFormViewService, angularDataService, messageDialogBoxService,uiRouter, projectDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("projectFormView", projectFormViewService, angularDataService, messageDialogBoxService, navigationService, projectDomain, tipSharedService, router);
         this.projectFormViewService = projectFormViewService;
         this.angularDataService = angularDataService;
         this.domain = projectDomain;
@@ -55,7 +60,6 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
             this.changeRecordTo(newProjectRecord);
         }
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();

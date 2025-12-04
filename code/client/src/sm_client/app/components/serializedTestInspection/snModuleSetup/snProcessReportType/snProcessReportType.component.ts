@@ -1,31 +1,40 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SnProcessReportTypeService} from './snProcessReportType.service';
 import {SnProcessReportTypeDomain} from './snProcessReportType.domain';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {SnProcessReportTypeCommonController} from "./snProcessReportTypeCommon.controller";
-import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "../../../../common/dataservice/dto/snProcReportTypeSaveUpdateDeleteRequestDTO.model";
+import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/snProcReportTypeSaveUpdateDeleteRequestDTO.model";
 
 @Component({
 	selector: 'sn-process-report-type',
-    templateUrl: './snProcessReportType.html'
-  })
+    templateUrl: './snProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]})
 export class SnProcessReportType extends SnProcessReportTypeCommonController implements OnInit, OnDestroy{
     snProcessReportTypeService: SnProcessReportTypeService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(snProcessReportTypeService: SnProcessReportTypeService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("snProcessReportType", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("snProcessReportType", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = snProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -33,7 +42,7 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.snProcessReportTypeService = snProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

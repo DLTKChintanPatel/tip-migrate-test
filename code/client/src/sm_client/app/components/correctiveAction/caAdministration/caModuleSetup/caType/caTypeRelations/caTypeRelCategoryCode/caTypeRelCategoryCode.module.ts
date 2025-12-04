@@ -1,30 +1,36 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
-import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.module";
-import { caTypeRelCategoryCodeState } from "./caTypeRelCategoryCode.state";
-import { CaTypeRelCategoryCode } from "./caTypeRelCategoryCode.component";
-import { CategoryCodeFindFormModule } from "../../../../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.module";
-
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// 
+// MIGRATION: State import disabled
+// CategoryCodeFindFormModule import removed - was empty class from component file
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    CategoryCodeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeRelCategoryCodeState
-      ]
-    }),
-  ],
-  declarations: [ CaTypeRelCategoryCode ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        // CategoryCodeFindFormModule removed - was empty class, not real NgModule
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-class CaTypeRelCategoryCodeModule { }
-
-export { CaTypeRelCategoryCodeModule };
+export class CatyperelcategorycodeModule {}

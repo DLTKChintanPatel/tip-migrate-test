@@ -1,8 +1,10 @@
 'use strict';
+import * as lodash from 'lodash';
 import $log from 'hlog';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { StateParams } from "@uirouter/core";
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -19,34 +21,63 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
-import { ContractFindFormComponent, ContractFindFormEvent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
-import { WarehouseFindFormComponent, WarehouseFindFormEvent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipModelNumberInfoFormComponent } from '../../common/tipModelNumberInfoForm/tipModelNumberInfoForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { WarehouseFindFormComponent, WarehouseFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipModelNumberInfoFormComponent } from 'src/sm_client/app/components/common/tipModelNumberInfoForm/tipModelNumberInfoForm.component';
 import { FindFormModelNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormModelNumberRequestDTO.model';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { RiAuditTrail, RiAuditTrailModalParams } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
-import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { RiAuditTrail } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.component';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
-import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
+    selector: 'receiving-inspection-identification',
     templateUrl: './receivingInspectionIdentification.html',
-    selector: 'receiving-inspection-identification'
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        PartCriticalityFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        FactoryFindFormComponent,
+        ProgramFindFormComponent,
+        WarehouseFindFormComponent,
+        PartGroupFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipModelNumberInfoFormComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        RiAuditTrail,
+        RISerialNumber,
+        RITraceability,
+        TipValidationTypeInfoComponent
+    ]
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     isFieldsReadOnly: boolean;
@@ -71,7 +102,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             element.handleAdminUIPaneOpenClose('RIIdentificationParentId', false);
         }
     }
-    
+
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set LoginIdFindFormInit(e: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(e);
@@ -135,25 +166,25 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.riTraceabilityModal.componentSetter(element);
     }
 
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 
-    constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService, 
+    constructor(public domain: ReceivingInspectionDomain, public receivingInspectionIdentificationService: ReceivingInspectionIdentificationService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService,
-        public riParametersDomain: RiParametersDomain) {
-		super('receivingInspectionIdentification', receivingInspectionService, domain, notificationService, 
-        tipSharedService, !tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration'));
+        public riParametersDomain: RiParametersDomain, router: Router) {
+		super('receivingInspectionIdentification', receivingInspectionService, domain, notificationService,
+        tipSharedService, !tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration'), router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
         this.domain.updateRiSetup = this.updateRiSetup.bind(this);
     }
 
     ngOnInit(): void {
         super.onInit();
-        
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
         this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
         if (this.stateParams.risn != null) {
@@ -169,9 +200,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         // Initial field readonly calculation
        // this.updateFieldReadOnlyStatus();
-        
+
         this.RIIdentDeliveryDateDetailGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_IDENT_DELIVERY_DATE_DETAIL_GRID_CONTAINER;
-        
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.initializeRiIdentificationFields();
@@ -184,7 +214,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS', () => {
             this.saveCustomElementsData();
         });
-        
+
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RECEIVING_INSPECTION_CHANGES', () => {
             this.setIsFieldReadOnly();
             this.initializeUILayout();
@@ -255,7 +285,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.setLanguageFromUiConfiguration();
         }
 
-        this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);        
+        this.RIIdentDeliveryDateDetailGridConfig = this.listGetDeliveryDateDetailGridConfig(this);
         this.zoomMemoForm = this.zoomMemoFormIdent;
         if (!objectIsEmpty(this.domain.currentSelectedRI) && this.domain.isIdentificationTabEdited == false) {
             this.initializeRiIdentificationFields();
@@ -271,10 +301,9 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         if (lang) {
             this.vari = [ lang ];
         }
-        GridHelper.updateGridColumns(this.deliveryDateDetailGrid, 
+        GridHelper.updateGridColumns(this.deliveryDateDetailGrid,
             this.receivingInspectionIdentificationService.getListGridColumns(this.vari[0]));
     }
-    
 
     initializeRiIdentificationFields() {
         this.setIsFieldReadOnly();
@@ -299,17 +328,17 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 this.initializeUILayout();
             }
         });
-        
+
     }
 
     setIsFieldReadOnly() {
         // Normal behavior for all records
         const inspStatus = this.getInspStatus(); // Get status once to avoid type issues
-        
-        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() || 
-                               this.domain.isScreenReadOnly || 
-                               objectIsEmpty(this.domain.currentSelectedRI) || 
-                               (inspStatus == 'W' && !this.domain.isInitiationStarted && !this.domain.isPendingInitialization) || 
+
+        this.isFieldsReadOnly = !this.isEditAllowedBasedOnInspectionOrigin() ||
+                               this.domain.isScreenReadOnly ||
+                               objectIsEmpty(this.domain.currentSelectedRI) ||
+                               (inspStatus == 'W' && !this.domain.isInitiationStarted && !this.domain.isPendingInitialization) ||
                                this.domain.readOnlyRiRecord ||
                                (inspStatus == 'C' && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
@@ -332,8 +361,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
             this.domain.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
             //38336 - Need to make whoResp read only for RI and editable for SI
-            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord 
-                && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" && this.domain.lookUpUIElementById 
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord
+                && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" && this.domain.lookUpUIElementById
                 && !this.domain.lookUpUIElementById.get("whoResp").isReadOnly) {
                 this.domain.lookUpUIElementById.get("whoResp").isReadOnly = true;
             }
@@ -652,8 +681,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig 
-            || this.riParametersDomain.recordIsEdited 
+        if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig
+            || this.riParametersDomain.recordIsEdited
             || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
                 "disabled": true,
@@ -825,8 +854,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
         this.criticalView = [
             {
                 "id":                      "partNumber",
@@ -2136,8 +2165,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     valueChanged() {
         this.domain.isIdentificationTabEdited = true;
-        if (this.domain.modifiedRiIdentRec.riRecord 
-            && this.domain.modifiedRiIdentRec.riRecord.risn 
+        if (this.domain.modifiedRiIdentRec.riRecord
+            && this.domain.modifiedRiIdentRec.riRecord.risn
             && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
             this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
         }
@@ -2426,7 +2455,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "drilldownType":   type
             };
             this.findFormLoaded.tipinfodrilldownform = true;
-            
+
             this.infoDrillDown.loadComponent()
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].CUSTOMER, params);

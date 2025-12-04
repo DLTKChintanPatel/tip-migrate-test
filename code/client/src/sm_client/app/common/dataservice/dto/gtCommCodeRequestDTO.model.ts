@@ -1,7 +1,5 @@
 import { BaseRequestDTO } from "./baseRequestDTO.model";
 
-
-
 export interface GtCommCodeRequestDTO extends BaseRequestDTO {
      commRefNum?: string;
      commDesc?: string;

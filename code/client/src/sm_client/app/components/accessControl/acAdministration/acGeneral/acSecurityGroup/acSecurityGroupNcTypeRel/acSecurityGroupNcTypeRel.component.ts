@@ -1,26 +1,32 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { SecGrpToNcTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToNcTypeRelSaveRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { SecGrpToNcTypeRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToNcTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupNcTypeRelService } from './acSecurityGroupNcTypeRel.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ac-security-group-nc-type-rel',
     templateUrl: './acSecurityGroupNcTypeRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
@@ -45,8 +51,8 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
     
-    constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupNcTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupNcTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupNcTypeRelService = acSecurityGroupNcTypeRelService;
         this.angularDataService = angularDataService;
@@ -114,7 +120,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         };
         this.angularDataService.getSecGrpToNcTypeRelList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('secGrpToNcTypeRelationGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('secGrpToNcTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -247,7 +253,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes([0]);
@@ -259,7 +265,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.secGrpToNcTypeRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToNcTypeRelationGridData[self.selectedRelationIndex];
@@ -274,7 +280,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
             this.secGrpToNcTypeGridComponent.getGridInstance().repaint();
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -293,7 +299,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.secGrpToNcTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
                 if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose') {
@@ -311,7 +317,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
 
             if ( e.dataField == "ncType" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.ncType = args.value;
                     self.dataModified(true, true);
                     self.updateDesc(e.row.data);
@@ -322,7 +328,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                     e.editorOptions.readOnly = true;
                 } else {
                     e.editorOptions.onValueChanged = function ( args ) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data.allowCreate = args.value == true ? 'T' : 'F';
                         self.selectedRelation.allowCreate = e.row.data.allowCreate;
                         if (self.selectedRelation.allowCreate == 'T') {
@@ -338,7 +344,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                     e.editorOptions.readOnly = true;
                 } else {
                     e.editorOptions.onValueChanged = function ( args ) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data.allowEdit = args.value == true ? 'T' : 'F';
                         self.selectedRelation.allowEdit = e.row.data.allowEdit;
                         if (self.selectedRelation.allowCreate == 'T') {
@@ -354,7 +360,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                     e.editorOptions.readOnly = true;
                 } else {
                     e.editorOptions.onValueChanged = function ( args ) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data.allowView = args.value == true ? 'T' : 'F';
                         self.selectedRelation.allowView = e.row.data.allowView;
                         self.dataModified(true, false);
@@ -366,7 +372,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
                     e.editorOptions.readOnly = true;
                 } else {
                     e.editorOptions.onValueChanged = function ( args ) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data.allowClose = args.value == true ? 'T' : 'F';
                         self.selectedRelation.allowClose = e.row.data.allowClose;
                         self.dataModified(true, false);
@@ -494,7 +500,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
         };
         return firstValueFrom(this.angularDataService.getNcTypeListForCodeMaintenance(params).pipe(map(response => response.body ))).
             then( result => {
-                $log.info( 'Received: ', result );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -559,7 +565,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

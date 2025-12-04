@@ -1,32 +1,42 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PartGroupFormViewService } from './partGroupFormView.service';
 import { PartGroupDomain } from '../partGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { PartGroup } from 'src/sm_client/app/common/dataservice/domain/partGroup.model';
 import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupUpdateRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
 import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'part-group-form-view',
-    templateUrl: './partGroupFormView.html'
+    templateUrl: './partGroupFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class PartGroupFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupFormViewService: PartGroupFormViewService;
     angularDataService: AngularDataService;
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newPartGroupRecord: any;
     record: PartGroupDTO;
     vari: any[];
@@ -37,8 +47,8 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(partGroupFormViewService: PartGroupFormViewService,
-            partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroupFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+            partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupFormView", tipSharedService.angularDataService, tipSharedService.navigationService, partGroupDomain, tipSharedService, router);
 
         this.partGroupFormViewService = partGroupFormViewService;
         this.domain = partGroupDomain;
@@ -133,7 +143,6 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
 
         this.partGroupFormViewService.saveUpdatePartGroup( params )
             .subscribe( data => {
-                $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].PART_GROUP);
@@ -162,11 +171,11 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,24 +1,32 @@
-// LINT_TAG 7FF9ED8DC7E09865BB75FF8093CB44DDE674A7EBDFE75C737BD50C26F45EB53A
 'use strict';
-import $log from 'hlog';
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
+import { Router } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmPersonnelTypeListService } from './tmPersonnelTypeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import { TmPersonnelType } from '../../../../../../common/dataservice/domain/tmPersonnelType.model';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'tm-personnel-type-list',
-	templateUrl: './tmPersonnelTypeList.html'
+	templateUrl: './tmPersonnelTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 
 export class TmPersonnelTypeList extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {
@@ -29,17 +37,13 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
     tmPersonnelTypeListGridData: TmPersonnelType[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     tmPersonnelTypeGridConfig: TipGridConfig<any>;
-    $state: any;
     tmPersonnelTypeGridHelper: GridHelper;
     domain: TmPersonnelTypeDomain;
     tmPersonnelTypeGridDataSource: any;
     firstLoad: boolean;
-    
 
-
-    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-        super('tmPersonnelTypeList', uiRouter, tmPersonnelTypeDomain, tipSharedService);
-        
+    constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super('tmPersonnelTypeList', navigationService, tmPersonnelTypeDomain, tipSharedService, router);
 
         this.tmPersonnelTypeListService = tmPersonnelTypeListService;
         this.domain = tmPersonnelTypeDomain;
@@ -61,7 +65,6 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
             
     }
 
-   
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
         this.tmPersonnelTypeGridHelper = new GridHelper(this.angularDataService, this.tmPersonnelTypeGridContainer, this.tmPersonnelTypeListGridGenericName, this.dataGrid.getGridInstance());
@@ -109,7 +112,7 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.tmPersonnelTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -142,6 +145,5 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
         return gridConfig;
     }
 
-   
 }
 

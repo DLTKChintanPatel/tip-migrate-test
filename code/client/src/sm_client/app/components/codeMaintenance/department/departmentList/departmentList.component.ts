@@ -1,23 +1,30 @@
-// LINT_TAG E2F1BBFF7BF37D31CD07B2063F0BB36F05A110BF08CD1386C5223AF229691064
 'use strict';
-import $log from 'hlog';
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DepartmentDomain} from "../department.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {DepartmentCommonController} from "../departmentCommon.controller";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {DepartmentListService} from "./departmentList.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'department-list',
     templateUrl: './departmentList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class DepartmentList extends DepartmentCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -25,7 +32,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     domain: DepartmentDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListGenericName: string;
@@ -34,9 +41,9 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     departmentGridHelper: GridHelper;
     departmentGridDataSource: TipGridDataSource<any>;
-    constructor(departmentListService: DepartmentListService, angularDataService: AngularDataService, uiRouter : UIRouter,
-                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentlist", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+    constructor(departmentListService: DepartmentListService, angularDataService: AngularDataService, navigationService: NavigationService,
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("departmentlist", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService, router);
         this.departmentListService = departmentListService;
         this.domain = departmentDomain;
 
@@ -106,7 +113,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             superOnContentReady(e);
@@ -121,14 +128,14 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
             this.departmentGridDataSource.storeState(e.component, this.domain.setDepartmentGridState.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

@@ -1,27 +1,36 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { GenericCodeMaintenanceListModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { LogEventsLogEvent } from "./logEventsLogEvent.component";
-import { logEventsLogEventState } from "./logEventsLogEvent.state";
-import {GridModule} from "../../tipBasicComponents/grid/grid.module";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
+// MIGRATION: Replacing UI-Router with Angular Router
+//
+import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+// MIGRATION: LogEventsLogEvent component is now standalone - removed from imports
+// MIGRATION: State files will be converted to Angular Router routes
+//
+// MIGRATION: State import disabled
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+
+// MIGRATION: LogEventsLogEvent component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
         TipInfoDrilldownModule,
-        UIRouterModule.forChild({
-            states: [
-                logEventsLogEventState
-            ]
-        }),
         GridModule,
+        // MIGRATION: LogEventsLogEvent is now standalone and loaded via routes
+        // LogEventsLogEvent removed from imports
+    ],
+    declarations: [
+        // Standalone components should not be declared in NgModules
     ],
     exports: [
-        LogEventsLogEvent
+        // MIGRATION: LogEventsLogEvent is now standalone and loaded via routes
+        // LogEventsLogEvent removed from exports
     ],
-    declarations: [LogEventsLogEvent]
 })
 
 class LogEventsLogEventModule { }
-export { LogEventsLogEventModule }
+
+export { LogEventsLogEventModule };

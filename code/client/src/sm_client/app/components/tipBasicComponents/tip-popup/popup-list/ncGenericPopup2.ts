@@ -254,8 +254,7 @@ export const ncGenericPopup2: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-12",
                         "cssStyleParent":       {'margin-top': '10px'},
                         "maxlength":            30,
-                    },
-                ]
+                    }]
             },
             {
                 "id":                   "ncGen2DiscrepantCharacteristic",
@@ -290,7 +289,6 @@ export const ncGenericPopup2: TipPopupUiElement = {
                 "cssStyleLabel":        {'text-align': 'left'},
                 "cssStyle":             {'width': '100%'},
                 "height":               "120px",
-            },
-        ];
+            }];
     }
 }

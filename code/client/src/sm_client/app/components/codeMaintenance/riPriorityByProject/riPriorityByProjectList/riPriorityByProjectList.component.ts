@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiPriorityByProjectListService } from './riPriorityByProjectList.service';
 import {RiPriorityByProjectDomain, RiPriorityByProjectDomainEventTypes} from '../riPriorityByProject.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
-
 @Component({
 	selector: 'ri-priority-by-project-list',
-	templateUrl: './riPriorityByProjectList.html'
-  })
+	templateUrl: './riPriorityByProjectList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RiPriorityByProjectList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByProjectListService: RiPriorityByProjectListService;
     domain: RiPriorityByProjectDomain;
@@ -29,8 +31,8 @@ export class RiPriorityByProjectList extends BaseComponentController implements 
 
     constructor(riPriorityByProjectListService: RiPriorityByProjectListService, angularDataService: AngularDataService,
         riPriorityByProjectDomain: RiPriorityByProjectDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByProjectList", angularDataService, uiRouter, riPriorityByProjectDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByProjectList", angularDataService, navigationService, riPriorityByProjectDomain, tipSharedService, router);
 
         this.riPriorityByProjectListService = riPriorityByProjectListService;
 

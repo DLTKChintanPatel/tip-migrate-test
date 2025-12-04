@@ -1,13 +1,13 @@
-// LINT_TAG FF346D369478105374AF51DC8B727E80AF893DFF78C5DC9A70DA73FA75664A4D
 'use strict';
-import $log from 'hlog';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { RouterModule, Router } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DefectLocationService } from './defectLocation.service';
 import { DefectLocationDomain } from './defectLocation.domain';
 import { DefectLocationCommonController } from './defectLocationCommon.controller';
@@ -15,30 +15,36 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
 @Component({
 	selector: 'defect-location',
-    templateUrl: './defectLocation.html'
-  })
-  export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
+    templateUrl: './defectLocation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
+export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
     defectLocationService: DefectLocationService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
 
     constructor(defectLocationService: DefectLocationService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocation", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectLocation", angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
         this.domain = defectLocationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectLocationService = defectLocationService;
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.defectlocation")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/defectlocation")) {
             this.domain.clear();
         }
     }
@@ -72,7 +78,6 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
         this.defectLocationService.saveUpdateDefectLocation( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_LOCATION));
@@ -137,7 +142,6 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
         this.defectLocationService.saveUpdateDefectLocation( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
@@ -164,7 +168,6 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
                     this.defectLocationService.saveUpdateDefectLocation( params )
                         .subscribe(data => {
-                            $log.info( 'saveUpdateDefectLocation: ', data );
                             if ( data.message ) {
                                 params.defectRecord.RStatus = "I";
                                 let warningMessage = this.vari[0][data.message];

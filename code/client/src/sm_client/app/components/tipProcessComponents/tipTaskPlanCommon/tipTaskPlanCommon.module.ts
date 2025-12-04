@@ -1,17 +1,20 @@
 import { FormsModule } from "@angular/forms";
 import { TipTaskPlanCommonComponent } from "./tipTaskPlanCommon.component";
 import { CommonModule } from "@angular/common";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { NgModule } from "@angular/core";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
         FormsModule,
         CommonModule,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipTaskPlanCommonComponent  // Standalone component imported instead of declared
     ],
-    declarations: [TipTaskPlanCommonComponent],
-    exports: [TipTaskPlanCommonComponent]
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [TipTaskPlanCommonComponent],
 })
 class TipTaskPlanCommonModule {
 }

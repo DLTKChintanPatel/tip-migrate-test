@@ -1,8 +1,10 @@
-// LINT_TAG B2A8C8CCC2C5DCD064E34DA47787A6887CCB23F042D2957EBFB579F4EF682F03
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -50,7 +52,13 @@ export interface dmPwadminExtended extends Omit<DmPwadmin, dmPwadminBooleanKeys>
 
 @Component({
     selector: 'document-management-module',
-    templateUrl: './documentManagementModule.html'
+    templateUrl: './documentManagementModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class DocumentManagementModuleComponent {
     @Input() lang: any;
@@ -170,6 +178,4 @@ export class DocumentManagementModuleComponent {
         this.initializeData();
     }
 }
-
-
 

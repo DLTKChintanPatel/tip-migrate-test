@@ -3,11 +3,11 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DmGetDocumentSubscriptionRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmGetDocumentSubscriptionRelRequestDTO.model";
 import { DmSubscriptionDTO } from "src/sm_client/app/common/dataservice/dto/dmSubscriptionDTO.model";
 import { DmUpdateSubscriptionRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmUpdateSubscriptionRelRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { DmGetDocumentSubscriptionRelResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmGetDocumentSubscriptionRelResponseDTO.model";
 import { SubscriptionParentInfo } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 import { TipProcessSubscriptionDataSource } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription-data-source";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 export interface DmSubscriptionParentInfo extends SubscriptionParentInfo {
     dmsn: number
@@ -58,7 +58,6 @@ export class DmSubscriptionDataSource implements TipProcessSubscriptionDataSourc
         }
         return this.getDmSubscription(data.dmSubscriptionRel, record.dmsn, record.loginId, record.businessUnit);
     }
-    
 
     async deleteSubscriptionRelation(record: DmSubscriptionDTO): Promise<void> {
         let params: DmUpdateSubscriptionRelRequestDTO = {

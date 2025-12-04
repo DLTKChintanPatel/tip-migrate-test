@@ -1,4 +1,3 @@
-// LINT_TAG 25D8A7BEFA108EDC532B1137C2E157A1D6242E84BDDBB2298AE688DE33CD0A1A
 'use strict';
 import { ChDefaultsService } from './chDefaults.service';
 import { ChTypeDomain } from '../chType.domain';
@@ -6,18 +5,27 @@ import { ChTypeService } from '../chType.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { SourceCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CustomerTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerTypeListRequestDTO.model';
 import { EventLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/eventLocationListRequestDTO.model';
 
 @Component({
     selector: 'ch-defaults',
-    templateUrl: './chDefaults.html'
+    templateUrl: './chDefaults.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        ManufacturerFindFormComponent
+    ],    
 })
 export class ChDefaultsComponent extends ChTypeCommonController implements OnInit, OnDestroy {
 
@@ -27,8 +35,8 @@ export class ChDefaultsComponent extends ChTypeCommonController implements OnIni
     @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
         this.manufacturerFindFormComponent.componentSetter(element);
     }
-    constructor(public chDefaultsService: ChDefaultsService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chDefaults", domain, tipSharedService);
+    constructor(public chDefaultsService: ChDefaultsService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("chDefaults", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

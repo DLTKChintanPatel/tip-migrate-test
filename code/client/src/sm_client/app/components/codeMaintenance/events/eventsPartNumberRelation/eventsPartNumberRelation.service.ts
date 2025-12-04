@@ -1,14 +1,14 @@
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
 import {
     GetEventPartNumberRelListRequestDTO
-} from "../../../../common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
-import {GetIntervalControlRequestDTO} from "../../../../common/dataservice/dto/getIntervalControlRequestDTO.model";
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
+} from "src/sm_client/app/common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
+import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice/dto/getIntervalControlRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {
     SaveUpdateEventPartNumberRelRequestDTO
-} from "../../../../common/dataservice/dto/saveUpdateEventPartNumberRelRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveUpdateEventPartNumberRelRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -101,8 +101,7 @@ export class EventsPartNumberRelationService {
                 "dataField": 'dateModified',
                 "dataType":  'date',
                 "caption":   lang['DATE_REVISED']
-            },
-        ];
+            }];
         return columns;
     }
 

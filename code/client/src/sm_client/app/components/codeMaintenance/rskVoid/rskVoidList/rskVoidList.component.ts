@@ -1,23 +1,24 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RskVoidListService } from './rskVoidList.service';
 import {RskVoidDomain, RskVoidDomainEventTypes} from '../rskVoid.domain';
-import {UIRouter} from '@uirouter/angular';
-
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { RskVoidDTO } from 'src/sm_client/app/common/dataservice/dto/rskVoidDTO.model';
-
 @Component({
 	selector: 'rsk-void-list',
-	templateUrl: './rskVoidList.html'
+	templateUrl: './rskVoidList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceListComponent]
   })
 export class RskVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     rskVoidListService: RskVoidListService;
@@ -29,8 +30,8 @@ export class RskVoidList extends BaseComponentController implements OnInit, OnDe
 
     constructor(rskVoidListService: RskVoidListService, angularDataService: AngularDataService,
         rskVoidDomain: RskVoidDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoidList", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskVoidList", angularDataService, navigationService, rskVoidDomain, tipSharedService, router);
 
         this.rskVoidListService = rskVoidListService;
 

@@ -1,15 +1,14 @@
-// LINT_TAG 863D97F804B38F2E7E1F545A1EB211E7A5CF7E92967B7D4B567A158D4CDA4866
 'use strict';
 
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {LogEventSummaryListRequestDTO} from "../../common/dataservice/dto/logEventSummaryListRequestDTO.model";
-import {EventUpdateRequestDTO} from "../../common/dataservice/dto/eventUpdateRequestDTO.model";
-import {EventListRequestDTO} from "../../common/dataservice/dto/eventListRequestDTO.model";
-import {TipGridColumn} from "../tipBasicComponents/grid/grid.types";
-import {GetIntervalControlRequestDTO} from "../../common/dataservice/dto/getIntervalControlRequestDTO.model";
-import {EventAuditAtRevisionRequestDTO} from "../../common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
+import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
+import {EventUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventUpdateRequestDTO.model";
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice/dto/getIntervalControlRequestDTO.model";
+import {EventAuditAtRevisionRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -86,8 +85,7 @@ export class LogEventsService {
                 "dataField": 'lifeLimitWarnAt',
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_WARN_AT'],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -106,8 +104,7 @@ export class LogEventsService {
                 "dataField": 'description',
                 "dataType": 'string',
                 "caption": lang['DESCRIPTION']
-            },
-        ];
+            }];
         return columns;
     }
 }

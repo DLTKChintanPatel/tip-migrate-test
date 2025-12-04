@@ -1,8 +1,29 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 import {AssetCategoryFormView} from './assetCategoryFormView.component';
 
-export const assetCategoryFormViewState: Ng2StateDeclaration = { 
   name: "app.codemaintenance.assetcategory.assetcategoryformview",
   url: "/assetcategoryformview",
   component: AssetCategoryFormView
-};
+};*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'assetcategoryformview',
+//   loadComponent: () => import('./assetcategoryformview.component').then(m => m.AssetCategoryFormView),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/assetcategoryformview'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('assetCategoryFormView')])

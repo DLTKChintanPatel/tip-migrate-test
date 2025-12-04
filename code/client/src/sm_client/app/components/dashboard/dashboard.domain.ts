@@ -1,7 +1,6 @@
-// LINT_TAG 45E0522481E5C0549F5967AE763A4B771E57DF7DAB125828D0E8FF8EEF05D423
-
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type DashboardtDomainEventType = "RECORD_CHANGED" 
     | "LANGUAGE_READY" 

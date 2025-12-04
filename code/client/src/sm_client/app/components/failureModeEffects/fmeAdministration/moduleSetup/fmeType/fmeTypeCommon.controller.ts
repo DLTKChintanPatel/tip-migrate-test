@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { FmeTypeDomain } from './fmeType.domain';
 import { FmeTypeService } from "./fmeType.service";
@@ -7,10 +7,10 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
-import { GetNotificationTemplateRequestDTO } from './../../../../../common/dataservice/dto/getNotificationTemplateRequestDTO.model';
-import { GNotificationTemplate } from './../../../../../common/dataservice/domain/gNotificationTemplate.model';
+import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
+import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 type modifiedType = "dateModified";
 export interface FmeTypeExtendedType extends Omit<FmeType, modifiedType> {    
@@ -22,14 +22,13 @@ export class FmeTypeCommonController extends BaseComponentController {
     record: FmeTypeExtendedType;
     hasSavedAttachmentBars: boolean;
 
-    constructor(public name: string, public domain: FmeTypeDomain, 
-        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
     }
 
     activate() {
         super.activate();
-        if (!this.tipSharedService.uiRouter.globals.current.name.includes('app.fmetype.fmetypeuiconfig')) {
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/app/fmetype/fmetypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -64,7 +63,7 @@ export class FmeTypeCommonController extends BaseComponentController {
         } else {
             this.domain.isScreenReadOnly = true;
             this.warningMessage = "You are not authorized to access FME Type";
-            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['error'], { data: this.warningMessage });
         }
     }
 
@@ -150,24 +149,24 @@ export class FmeTypeCommonController extends BaseComponentController {
         let goingToState = transitionInfo.goingToState;
         let relationTabList = [ 'fmeTypeRelApprovalGroup', 'fmeTypeRelProcessReport', 'fmeTypeRelTaskPlanTemplate' ];
         let fmeTypeTabListWithoutListAndUiConfigTab = [ 'fmeTypeActivation', 'fmeTypeComments', 'fmeEscalation', 'fmeTypeVoidRevisionReassignment' ];
-        let allowedState = [ 'app.fmetype.fmetypeactivation', 'app.fmetype.fmetypenotifications.fmetypeescalation', 'app.fmetype.fmetypevoidrevisionreassignment', 'app.fmetype.fmetypecomments' ];
+        let allowedState = [ '/app/fmetype/fmetypeactivation', '/app/fmetype/fmetypenotifications/fmetypeescalation', '/app/fmetype/fmetypevoidrevisionreassignment', '/app/fmetype/fmetypecomments' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (fmeTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.fmetype.fmetypeuiconfig') && !allowedState.includes(goingToState))) {
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('/app/fmetype/fmetypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
     }
 
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange": 
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
@@ -176,17 +175,17 @@ export class FmeTypeCommonController extends BaseComponentController {
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false; 
-                } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypecomments')) {      
+                } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypecomments')) {
                     if (!this.hasSavedAttachmentBars) {
                         let goingToState = transitionInfo.goingToState;
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.navigate([goingToState], goingToStateParams);
                         });
                     }
                 }
-                if (!transitionInfo.goingToState.includes("app.fmetype")) {
+                if (!transitionInfo.goingToState.includes("/app/fmetype")) {
                     this.domain.fmeTypeGridData = [];
                 }
                 break;

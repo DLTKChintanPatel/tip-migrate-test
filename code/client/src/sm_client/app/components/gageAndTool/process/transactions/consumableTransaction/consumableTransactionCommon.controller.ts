@@ -1,11 +1,11 @@
 import BaseComponentController from "../../../../baseComponent.controller";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
-import { isNullOrEmpty } from '../../../../../utils/objectUtils';
-import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
+import { Router } from '@angular/router';import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import DataSource from 'devextreme/data/data_source';
 import { ConsumableTransactionDomain } from "./consumableTransaction.domain";
 import { ConsumableTransactionService } from "./consumableTransaction.service";
-import { FindFormLoginIdRequestDTO } from "../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 
 export class ConsumableTransactionCommonController extends BaseComponentController {
 
@@ -13,8 +13,8 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
     filter: any;
 
     constructor(public name: string, public domain: ConsumableTransactionDomain, public tipSharedService: TipSharedService,
-		public consumableTransactionService: ConsumableTransactionService) {
-			super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+		public consumableTransactionService: ConsumableTransactionService, router: Router) {
+			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 	}
 
     getCurrentLoggedInUserData() {

@@ -1,9 +1,8 @@
-// LINT_TAG 88A8292D9DCA1D822206E56BF2AC561C650AE41F62502813034F27DB55EEB5DD
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
@@ -11,26 +10,31 @@ import { SpecificInstructionApprovalsService } from './specificInstructionApprov
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
 @Component({
 	selector: 'specific-instruction-approvals',
-    templateUrl: './specificInstructionApprovals.html'
+    templateUrl: './specificInstructionApprovals.html',
+    standalone: true,
+    imports: [
+        GenericApprovalComponent
+    ]
 })
 export class SpecificInstructionApprovalsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionApprovalsService: SpecificInstructionApprovalsService;
     domain: SpecificInstructionDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     screenIsViewOnly: boolean;
     isFromMfgPlan: any;
    
-    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, uiRouter: UIRouter, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService) {
-        super("specificInstructionApprovals", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstrucionListService, notificationService);
+    constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router) {
+        super("specificInstructionApprovals", angularDataService,  specificInstructionDomain, navigationService, tipSharedService, mdManufacturingPlanDomain, specificInstrucionListService, notificationService, router);
         super.activate();
         this.specificInstructionApprovalsService = specificInstructionApprovalsService;
         this.domain = specificInstructionDomain;
         this.angularDataService = angularDataService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.returnLanguage();
         let self = this;
 
@@ -50,7 +54,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                self.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+                this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
             }
         });
         
@@ -71,7 +75,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
     }
@@ -124,11 +128,11 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
                 }

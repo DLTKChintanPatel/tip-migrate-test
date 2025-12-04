@@ -1,26 +1,33 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import { GetActiveTypeListRequestDTO } from "../../../../../../common/dataservice/dto/getActiveTypeListRequestDTO.model";
-import { SecGrpRelListRequestDTO } from "../../../../../../common/dataservice/dto/secGrpRelListRequestDTO.model";
-import { SecGrpToApqTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToApqTypeRelSaveRequestDTO.model";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getActiveTypeListRequestDTO.model";
+import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
+import { SecGrpToApqTypeRelSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpToApqTypeRelSaveRequestDTO.model";
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import { firstValueFrom } from "../../../../../../utils/observableUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import { GridComponent } from "../../../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupApqTypeRelService } from "./acSecurityGroupApqTypeRel.service";
 
-
 @Component({
     selector: 'ac-security-group-apq-type-rel',
     templateUrl: './acSecurityGroupApqTypeRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ],    
 })
 export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     acSecurityGroupApqTypeRelService: AcSecurityGroupApqTypeRelService;
@@ -43,8 +50,8 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupApqTypeRelService : AcSecurityGroupApqTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupApqTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupApqTypeRelService : AcSecurityGroupApqTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupApqTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.acSecurityGroupApqTypeRelService = acSecurityGroupApqTypeRelService;
         this.acSecurityGroupComponent = acSecurityGroupComponent;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -405,7 +412,7 @@ export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController 
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

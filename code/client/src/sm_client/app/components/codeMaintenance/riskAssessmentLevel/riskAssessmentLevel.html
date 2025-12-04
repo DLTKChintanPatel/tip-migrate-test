@@ -26,25 +26,22 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="caQuery" role="presentation" uiSrefActive="active" style="max-width:7em">
-                <a id="tab_0" class="inner_tab wrap-lablel" uiSref="app.mdriskassessmentlevel.mdriskassessmentlevelquery" aria-controls="tab_disposition"
-                    role="tab">
+            <li id="caQuery" role="presentation" routerLinkActive="active" style="max-width:7em">
+                <a id="tab_0" class="inner_tab wrap-lablel" [routerLink]="['/app/mdriskassessmentlevel/mdriskassessmentlevelquery']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li id="caList" role="presentation" uiSrefActive="active" style="max-width:7em">
-                <a id="tab_1" class="inner_tab wrap-lablel" uiSref="app.mdriskassessmentlevel.mdriskassessmentlevellist" aria-controls="tab_disposition"
-                    role="tab">
+            <li id="caList" role="presentation" routerLinkActive="active" style="max-width:7em">
+                <a id="tab_1" class="inner_tab wrap-lablel" [routerLink]="['/app/mdriskassessmentlevel/mdriskassessmentlevellist']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li id="caFormView" role="presentation" uiSrefActive="active">
-                <a id="tab_2" class="inner_tab wrap-lablel" uiSref="app.mdriskassessmentlevel.mdriskassessmentlevelformview" aria-controls="tab_disposition"
-                    role="tab">
+            <li id="caFormView" role="presentation" routerLinkActive="active">
+                <a id="tab_2" class="inner_tab wrap-lablel" [routerLink]="['/app/mdriskassessmentlevel/mdriskassessmentlevelformview']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].RISK_ASSESSMENT_LEVEL}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

@@ -1,9 +1,13 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TSRLetterDistributionOptions } from "src/sm_client/app/common/dataservice/domain/tSRLetterDistributionOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -12,6 +16,7 @@ import { BusinessUnitLetterDistributionDomain } from "../businessUnitLetterDistr
 import { BusinessUnitLetterDistributionService } from "../businessUnitLetterDistribution.service";
 import { BusinessUnitLetterDistributionCommonController } from "../businessUnitLetterDistributionCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 const AGENT_OPTION_KEY = 'TSRLetterDistOptions.Data';
 const NAN_VALUE = NaN;
@@ -19,6 +24,13 @@ const NAN_VALUE = NaN;
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class ScheduleComponent extends BusinessUnitLetterDistributionCommonController implements  OnInit, OnDestroy {
 
@@ -34,15 +46,14 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
     monthList: number[];
     loggingLevel: string[];
 
-
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent)  set loginIdFindInit(element:   LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitLetterDistributionService: BusinessUnitLetterDistributionService,
-        public domain: BusinessUnitLetterDistributionDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitLetterDistributionService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitLetterDistributionDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitLetterDistributionService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -87,7 +98,6 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
         }
        
     }
-
 
     setScheduleTime(): void {
         if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
@@ -288,4 +298,4 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
         }
     }
 
-}
+}// Missing CommonModule export

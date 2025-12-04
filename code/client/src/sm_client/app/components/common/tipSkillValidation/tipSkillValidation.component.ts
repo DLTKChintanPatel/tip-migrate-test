@@ -1,17 +1,18 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../enums-angular';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Enums } from '../enums-angular';
 import { TipInfoDrilldownComponent } from "../tipInfoDrilldown/tipInfoDrilldown.component";
-import { UserSkillLevelAccessInfo } from '../../../common/dataservice/domain/userSkillLevelAccessInfo.model';
+import { UserSkillLevelAccessInfo } from 'src/sm_client/app/common/dataservice/domain/userSkillLevelAccessInfo.model';
 import { SkillLevelOverrideDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelOverrideDTO.model';
 import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
 import { map } from 'rxjs/operators';
@@ -22,7 +23,15 @@ const USER = new WeakMap();
 
 @Component({
     selector: 'tip-skill-validation',
-    templateUrl: './tipSkillValidation.html'
+    templateUrl: './tipSkillValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 export class TipSkillValidationComponent implements OnInit, AfterViewInit {
 
@@ -79,7 +88,6 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
             }
         });
     }
-
 
     ngAfterViewInit(): void {
         makeModalResizableAndDraggable(this.skillLevelModalComponent.nativeElement);
@@ -347,11 +355,11 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         return gridConfig;
     }
@@ -459,4 +467,4 @@ type SkillLevelValidationResponse = {
     overrideComments?: string,
     attachmentGrp?: number,
     whoApproved?: string
-}
+}// Missing CommonModule export

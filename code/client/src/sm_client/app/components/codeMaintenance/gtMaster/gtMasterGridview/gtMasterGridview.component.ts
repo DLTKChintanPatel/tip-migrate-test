@@ -2,6 +2,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -16,15 +17,15 @@ import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../.
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ContractFindFormComponent, ContractFindFormEvent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GtMasterHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterHistRequestDTO.model';
 import { GTMasterMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTMasterMassUpdateRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { TipPivotGridConfig } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
+import { TipPivotGridConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { TipGridConfig, TipGridConfigPreparationParams, TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
@@ -33,6 +34,12 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import CustomStore from 'devextreme/data/custom_store';
 import { LoadResultObject } from "devextreme/common/data/custom-store";
 import dxDataGrid from "devextreme/ui/data_grid";
@@ -40,7 +47,21 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 
 @Component({
     selector: 'gt-master-grid-view',
-    templateUrl: './gtMasterGridView.html'
+    templateUrl: './gtMasterGridView.html',
+    standalone: true,
+    imports: [
+    TipPivotGridComponent,
+    QueryBuilderComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GridComponent,
+    ContractFindFormComponent,
+    CustomerFindFormComponent,
+    PartNumberFindFormComponent,
+    AssetFamilyFindFormComponent
+  ]
 })
 export class GtMasterGridViewComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridListContainer: string;
@@ -78,7 +99,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     @ViewChild(GridComponent) gtMasterListGridComponent: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    
+
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
         this.contractFindForm.componentSetter(element);
@@ -93,19 +114,14 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
     }
-    
+
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent) {
         this.assetFamilyFindForm.componentSetter(element);
     }
 
-    
-    constructor(private gtMasterGridViewService: GtMasterGridViewService, public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterGridView", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+    constructor(private gtMasterGridViewService: GtMasterGridViewService, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, router: Router) {
+        super("gtMasterGridView", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -169,10 +185,10 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     ngAfterViewInit(): void {
-        this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, 
+        this.gtMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer,
                                                                     this.gridListGenericName, this.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer,
             this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
 
         this.loadListGridBasedOnPreviousActions();
@@ -202,7 +218,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request))
             .then(data => {
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                     let stockRoomMap = {};
@@ -252,7 +268,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
         return gridConfig;
     }
-    
+
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {
             "isListGrid": true,
@@ -279,12 +295,16 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         }
     }
 
+    navToIdentificationTab() {
+        this.navigate(['/app/gtmaster/gtmasteridentification'], {});
+    }
+
     getgtMasterRevisiomHistory(req: GtMasterHistRequestDTO) {
         return firstValueFrom(this.gtMasterGridViewService.getgtMasterRevisiomHistory(req)).then(result => result);
     }
 
-    navToIdentificationTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmasteridentification');
+    navToListTab() {
+        this.navigate(['/app/gtmaster/gtmasteridentification'], {});
     }
 
     onAssetTypeChanged(event: { gtype: string, stockroom: string }): void {
@@ -318,7 +338,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.loadGTMasterData(queryParams.params, queryParams.querySource);
     }
 
-    loadGTMasterData(params?: QueryBuilderQueryType, qsource?: QuerySourceType): void {  
+    loadGTMasterData(params?: QueryBuilderQueryType, qsource?: QuerySourceType): void {
         if (isObjectNullOrEmpty(params)) {
             params = { queryType: "GT_MS", conditions: '{}' };
         }
@@ -342,15 +362,15 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.domain.lastQuery = params;
         this.setupCustomStoreForQuery(params);
     }
-    
+
     setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
         this.gtMasterListGridCustomStore = this.gtMasterListGridComponent.setupCustomStoreForQuery(
-            this.domain.getKeyName(), 
-            params, 
+            this.domain.getKeyName(),
+            params,
             (params) => this.performGtMasterListQuery(params)
         );
     }
-    
+
     formateDateProperty(gtMasterListGridData: ExtendedGtMaster[]) {
         gtMasterListGridData.forEach(rowData => {
             rowData.dateModified = dateToFrmtDate(rowData.dateModified);
@@ -549,7 +569,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     refreshList() {
         if (this.domain.lastQuery) {
             this.loadGTMasterData(this.domain.lastQuery);
-        }    
+        }
     }
 
     setPivotGridConfig() {
@@ -560,7 +580,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     buildAdditionalGridColumns(): TipGridColumn[] {
         let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
         const columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(), 
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(),
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         if (!listNullOrEmpty(additionalColumns)) {
@@ -570,8 +590,8 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         }
         return additionalColumns;
     }
-    
-    openPivotGrid(): void {		
+
+    openPivotGrid(): void {
         if(!this.domain.isPivotGridUpdated) {
             this.setPivotGridConfig();
             this.updatePivotDataSource();

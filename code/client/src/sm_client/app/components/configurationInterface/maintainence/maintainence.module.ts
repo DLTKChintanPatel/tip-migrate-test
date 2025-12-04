@@ -1,15 +1,19 @@
 
 
-
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { MaintainenceComponent } from "./maintainence.component";
-import { maintainenceState } from "./maintainence.state";
+// MIGRATION: UI-Router removed
 
+import { NgModule  } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -17,13 +21,13 @@ import { maintainenceState } from "./maintainence.state";
         FormsModule,
         GridModule,
         LoginIdFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                maintainenceState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ MaintainenceComponent ]
 })
 
-export class MaintainenceModule {};
+export class MaintenanceModule {};

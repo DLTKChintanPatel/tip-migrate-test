@@ -3,6 +3,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 type TcmTransactionOutDomainEventType ="";
 

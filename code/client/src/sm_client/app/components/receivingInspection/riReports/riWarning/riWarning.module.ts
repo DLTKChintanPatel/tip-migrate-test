@@ -1,24 +1,27 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { RiWarningScheduleModule } from "./riWarningSchedule/riwarningschedule.module";
-import { RiWarningRecipientModule } from "./riWarningRecipient/riWarningRecipient.module";
-import { GenericCodeMaintenanceTabsModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { riWarningState } from "./riWarning.state";
-import { RiWarning } from "./riWarning.component";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
+import { RiwarningscheduleModule } from "./riWarningSchedule/riwarningschedule.module";
+import { RiwarningrecipientModule } from "./riWarningRecipient/riWarningRecipient.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { RiWarning } from './riWarning.component';
+
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                riWarningState
-            ]
-        }),
-        RiWarningScheduleModule,
-        RiWarningRecipientModule,
-        GenericCodeMaintenanceTabsModule
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        RiwarningscheduleModule,
+        RiwarningrecipientModule,
+        GenericCodeMaintenanceTabsModule,
+        RiWarning
     ],
-    declarations: [ RiWarning ]
 })
+export class RiWarningModule {}
 
-export class RiWarningModule {};

@@ -73,22 +73,22 @@
 
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active" style="max-width:6em">
+            <li role="presentation" routerLinkActive="active" style="max-width:6em">
                 <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel"
-                   uiSref="app.inventorymaster.inventorymasterlist"
+                   routerLink="/app/inventorymaster/inventorymasterlist"
                    aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" style="max-width:12em">
+            <li role="presentation" routerLinkActive="active" style="max-width:12em">
                 <a id="tab_2" attr.title="{{vari[0].INVENTORY_MASTER}}" class="inner_tab wrap-lablel"
-                   uiSref="app.inventorymaster.inventory"
+                   routerLink="/app/inventorymaster/inventory"
                    aria-controls="tab_disposition" role="tab">
                     {{vari[0].INVENTORY_MASTER}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 
     <!--Requalification Modal-->

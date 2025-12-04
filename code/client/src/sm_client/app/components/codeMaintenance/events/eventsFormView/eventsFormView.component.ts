@@ -1,28 +1,35 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {EventsFormViewService} from './eventsFormView.service';
 import {EventsDomain} from '../events.domain';
-import {
-    GenericCodeMaintenanceFormViewComponent
-} from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import {CleanUpEvents, StateTransitionInfo} from '../../../baseComponent.controller';
-import $log from 'hlog';
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import {EventsCommonController} from "../eventsCommon.controller";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListRequestDTO.model";
-import {SnEventHist} from "../../../../common/dataservice/domain/snEventHist.model";
+import { Router } from '@angular/router';
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
+import {SnEventHist} from "src/sm_client/app/common/dataservice/domain/snEventHist.model";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 
 @Component({
     selector: 'events-form-view',
-    templateUrl: './eventsFormView.html'
+    templateUrl: './eventsFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GridComponent
+    ]
 })
 export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     eventsFormViewService: EventsFormViewService;
@@ -40,13 +47,12 @@ export class EventsFormViewComponent extends EventsCommonController implements O
     auditGridSettings: any;
     recordViewOnly: boolean;
 
-
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('auditTrailModal', {static: false}) auditTrailModal: ElementRef;
 
-    constructor(eventsFormViewService: EventsFormViewService, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsFormView", eventsDomain, tipSharedService);
+    constructor(eventsFormViewService: EventsFormViewService, eventsDomain: EventsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("eventsFormView", eventsDomain, tipSharedService, router);
 
         this.eventsFormViewService = eventsFormViewService;
         this.domain = eventsDomain;
@@ -191,7 +197,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.auditGridData.length > 0) {
                 if (e.component.getSelectedRowKeys().length == 0 && this.firstLoad) {
@@ -210,11 +216,11 @@ export class EventsFormViewComponent extends EventsCommonController implements O
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

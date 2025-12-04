@@ -10,24 +10,25 @@ import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachme
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import lodash from 'lodash';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type MdManufacturingPlanEventTypes = 'LANGUAGE_READY' |
-    'UPDATE_LANG' | 
-    'GET_MANUFACTURING_PLAN_AUDITS' | 
-    'MANUFACTURING_PLAN_RECORD_CHANGED' | 
-    'SAVE_MANUFACTURING_PLAN_RECORD_CHANGES' | 
-    'CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES' | 
-    'SEND_QB_PREP' | 
-    'PREP_QUERYBUILDER' | 
-    'MASS_UPDATE_WORK_ORDER' | 
-    'ROUTING_CHANGED' | 
-    'ROUTING_CREATE' | 
-    'ROUTING_SAVE' | 
-    'ROUTING_CHANGED' | 
-    'GO_TO_MFG_SPECIFIC_INSTRUCTION' | 
+    'UPDATE_LANG' |
+    'GET_MANUFACTURING_PLAN_AUDITS' |
+    'MANUFACTURING_PLAN_RECORD_CHANGED' |
+    'SAVE_MANUFACTURING_PLAN_RECORD_CHANGES' |
+    'CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES' |
+    'SEND_QB_PREP' |
+    'PREP_QUERYBUILDER' |
+    'MASS_UPDATE_WORK_ORDER' |
+    'ROUTING_CHANGED' |
+    'ROUTING_CREATE' |
+    'ROUTING_SAVE' |
+    'ROUTING_CHANGED' |
+    'GO_TO_MFG_SPECIFIC_INSTRUCTION' |
     'APPROVAL_PARENT_RECORD_CHANGED'|
-    'SET_SCREEN_VIEW_ONLY' | 
-    'REFRESH_RECORD' | 
+    'SET_SCREEN_VIEW_ONLY' |
+    'REFRESH_RECORD' |
     'RECORD_REFRESHED';
 
 const AP = new WeakMap();
@@ -36,7 +37,7 @@ const AP = new WeakMap();
 })
 
 export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturingPlanEventTypes, any> implements DomainInterface, RecordLock{
-    
+
     currentSelectedRecord : any;
     latestManufacturingPlan: ManufacturingPlanDTO;
     recordEdited: boolean;
@@ -193,7 +194,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     shouldClear(userData: any): boolean {
         return false;
     }
-    
+
     setScreenReadOnly(): void {
         this.dispatchEvent('SET_SCREEN_VIEW_ONLY');
     }
@@ -209,5 +210,5 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     refreshSelectedRecord(): void {
         this.dispatchEvent('REFRESH_RECORD');
     }
-   
+
 }

@@ -1,39 +1,45 @@
-// LINT_TAG 9BF0B7F6266207BA7C789FC0156AF396F7653C2A12B4C016A7B4E17976F6F4F8
 'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-
+import { RouterModule, Router } from '@angular/router';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProcessCodeCommonController } from './processCodeCommon.controller';
 import { ProcessCodeService } from './processCode.service';
 import { ProcessCodeDomain } from './processCode.domain';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'process-code',
     templateUrl: './processCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
-
 export class ProcessCode extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeService: ProcessCodeService;
     angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
+
     constructor(processCodeService: ProcessCodeService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-            super('processCode', angularDataService, uiRouter, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+            super('processCode', angularDataService, navigationService, processCodeDomain, tipSharedService, router);
 
             this.processCodeService = processCodeService;
             this.angularDataService = angularDataService;
             this.domain = processCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.vari = this.angularDataService.languageObject;
 
             this.validateUnAuthorizedAccess("MDfrmProcess953", "NOT_AUTHORIZED");
@@ -41,7 +47,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     }
     
     ngOnInit(): void {
-        super.onInit();    
+        super.onInit();
+        this.domain.onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {
@@ -92,7 +99,6 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
 
         this.processCodeService.saveUpdateProcessCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -121,7 +127,6 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
 
                     this.processCodeService.saveUpdateProcessCode( params )
                         .subscribe( data => {
-                            $log.info( 'saveUpdateProcessCode: ', data );
                             if (data?.message ) {
                                 this.domain.currentSelectedRecord.RStatus = "I";
                                 this.domain.currentSelectedRecord.rstatus = "I";

@@ -1,15 +1,13 @@
-// LINT_TAG 2F6F626E3DEEC4D9931794740683B0E2B8DDD47CE9658F10F80C9051E6EF9342
 'use strict';
-import $log from 'hlog';
 import { EventQueueService } from "../../../appEvent/event.queue.service";
 import { CodeMaintenanceDomainInterface } from "../../../interfaces/codeMaintenanceDomain.interface";
 import {Injectable} from "@angular/core";
-import {DomainEventTypes, TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {GRiPartGroupList} from "../../../common/dataservice/dto/GRiPartGroup.model";
-import {EndUsePartModelDomainEventTypes} from "../../codeMaintenance/endUsePartModel/endUsePartModel.domain";
-import {RiPgrpToComCritDTO} from "../../../common/dataservice/dto/riPgrpToComCritDTO.model";
-
+import {DomainEventTypes, TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {GRiPartGroupList} from "src/sm_client/app/common/dataservice/dto/GRiPartGroup.model";
+import {EndUsePartModelDomainEventTypes} from "src/sm_client/app/components/codeMaintenance/endUsePartModel/endUsePartModel.domain";
+import {RiPgrpToComCritDTO} from "src/sm_client/app/common/dataservice/dto/riPgrpToComCritDTO.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type PartGroupToCommonRelationDomainEventTypes = 'PART_GROUP_RECORD_CHANGED' | 'STATE_LOADED';
 
@@ -29,7 +27,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     dataGrid: GridComponent;
     partGroupGridState:any;
     originalGridData: GRiPartGroupList[];
-    queryData: any;
+    userData: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
@@ -128,7 +126,6 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
         this.currentPGCritIndex = index;
     }
 
-
     clearPartGroupToCommCritDomain():void {
         this.partGroupList = [];
         this.currentPartGroupData = {};
@@ -139,5 +136,4 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     }
 
 }
-
 

@@ -1,11 +1,11 @@
-// LINT_TAG 39C5CD2D7AA13F29546DB594F4B9380AC8C85295C412A0BD6398C8C5B9D7ECA1
 'use strict';
 
-
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -26,7 +26,14 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'nc-type-setup-nc-type-list',
-	templateUrl: './ncTypeSetupNcTypeList.html'
+	templateUrl: './ncTypeSetupNcTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ],    
   })
 export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService;
@@ -39,21 +46,19 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     ncTypeSetupListCurrentGridConfig: TipGridConfig<any>;
     ncTypeGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     ncTypeListGridData: NcTypeListResponseDTO[];
     ncTypeListGridConfig: TipGridConfig<any>;
 
-    constructor(ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
-        super("ncTypeSetupNcTypeList", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupNcTypeList", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
     }
 
     ngOnInit(): void {
@@ -61,7 +66,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_CONTAINER;
         this.ncTypeListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_TYPE_LIST_GRID_GENERIC_NAME;
-        
+
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
@@ -93,12 +98,12 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
 
     getNcTypeList ( refresh? ) {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.uiRouter.globals.current.name.includes("app.nctypesetup") || refresh) {
+        if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.navigationService.getCurrentState().name.includes("app.nctypesetup") || refresh) {
             this.ncTypeSetupNcTypeListService.getNcTypeList()
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.ncTypeListGridData = data.ncTypeList;
                         this.domain.ncTypeListGridData = this.ncTypeListGridData;
@@ -142,7 +147,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -172,13 +177,13 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
         });
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.setNcType( e.data );
                 this.domain.currentRecordIndex = this.domain.ncTypeGridResults.indexOf( e.data );
                 if (gridDoubleClick(e)) {
                     this.getDispositionCodes().then(() => {
-                        this.uiRouter.stateService.go("app.nctypesetup.nctypesetupactivation.general");
+                        this.navigate(['/app/nctypesetup/nctypesetupactivation/general']);
                     });
                 } else {
                     setTimeout(() => {

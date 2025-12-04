@@ -1,37 +1,31 @@
+// MIGRATION: Replacing UI-Router with Angular Router
 import { CommonModule } from '@angular/common';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from '@uirouter/angular';
-import { NgModule } from '@angular/core'; 
+import { NgModule } from "@angular/core"; 
 import { FormsModule } from '@angular/forms';
-import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { RecordToolUsage } from './recordToolUsage.component';
-import { RecordToolUsageState } from './recordToolUsage.state';
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { WorkOrderFindFormModule } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
-import { AssetNumberFindFormModule } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
-import { OperationFindFormModule } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.module';
-import { StepOrderFindFormModule } from "../../../../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
-
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
+import { StepOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         WorkOrderFindFormModule,
         AssetNumberFindFormModule,
         OperationFindFormModule,
         StepOrderFindFormModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                RecordToolUsageState
-            ]
-        }),
-    ],
-    declarations: [RecordToolUsage],
-    
+        RecordToolUsage],
 })
+export class RecordToolUsageModule {}
 
-export class RecordToolUsageModule { };

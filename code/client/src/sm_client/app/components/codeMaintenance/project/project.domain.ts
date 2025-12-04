@@ -1,16 +1,14 @@
-// LINT_TAG 7DACEFDD6BEE16C786AD89CF8D0B74AECC660D05860D27E8F871B59AFFA26B86
 'use strict';
 import { Injectable } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
-import { GProject } from '../../../common/dataservice/domain/gProject.model';
-import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
+import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProjectDomainEventTypes = 'CREATE_PROJECT_RECORD' |
     'PROJECT_RECORD_CHANGED' |
     'DELETE_PROJECT_RECORD' |
     'SAVE_PROJECT_CHANGES' |
     'CANCEL_PROJECT_CHANGES';
-
 
 const AP = new WeakMap();
 @Injectable({
@@ -85,7 +83,6 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
         this.gridSettings = gridSetting;
     }
 
-
     clear() {
         AP.set(this, {});
         this.active = true;
@@ -118,8 +115,7 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
             "MICROPURCHASE",
             "NON-DOD CONTRACT (FAR)",
             "NON-DOD CONTRACT (NON-FAR)",
-            "INTERNATIONAL AGREEMENT",
-        ];
+            "INTERNATIONAL AGREEMENT"];
         this.contractCodeOptions = this.contractCodeOptions.sort();
         this.gridSettings = {};
     }

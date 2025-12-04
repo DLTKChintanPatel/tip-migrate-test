@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ViewChildren, QueryList, AfterViewChecked } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { DmReleasedDocumentService } from './dmReleasedDocument.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -7,21 +7,31 @@ import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { DocumentFamilyTreeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyTreeView.model';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipTreeListComponent } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListConfig } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
-import $log from 'hlog';
+import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
 import { CellClickEvent } from 'devextreme/ui/tree_list';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { TipChartNode, TipNodeViewComponent } from '../../../tipBasicComponents/tip-node-view/tip-node-view.component';
-import { DmNotificationListRequestDTO } from '../../../../common/dataservice/service/dmNotificationListRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipChartNode, TipNodeViewComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component';
+import { DmNotificationListRequestDTO } from 'src/sm_client/app/common/dataservice/service/dmNotificationListRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'dm-released-document',
-    templateUrl: './dmReleasedDocument.html'
+    templateUrl: './dmReleasedDocument.html',
+    standalone: true,
+    imports: [
+    TipTreeListComponent,
+    FormsModule,
+    CommonModule,
+    TipNodeViewComponent,
+    TipDownloadFileComponent
+  ]
 })
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -43,9 +53,8 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     parentDmDocRevList: string[] = [];
     nodeViewPage: string = "";
 
-    constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService) {
-        super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
+    constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService, protected router: Router) {
+        super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = dmProcessDomain;
         this.notificationService = notificationService;
         this.angularDataService = angularDataService;
@@ -75,7 +84,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
         this.parentDmDocRevList = [""];
         
@@ -116,16 +125,16 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
         gridConfig['parentIdExpr'] = "parentId";
         gridConfig['showRowLines'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.releasedRow = e.data;
             }
         };
         gridConfig['onCellClick'] = (e) =>{
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e && e.column && e.column.dataField == "parentId") {
                 this.validationBeforeDownload(e);
             }
@@ -230,7 +239,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -245,7 +254,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -253,8 +262,8 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }
                 break;

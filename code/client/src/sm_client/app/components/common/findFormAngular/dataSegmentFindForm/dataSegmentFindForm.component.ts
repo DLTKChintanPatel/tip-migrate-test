@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -12,9 +15,19 @@ import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservi
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 @Component({
   selector: 'tip-data-segment-find-form',
-  templateUrl: './dataSegmentFindForm.html'
+  templateUrl: './dataSegmentFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class DataSegmentFindFormComponent implements OnInit {
 	@Input() lang: any;
@@ -34,7 +47,7 @@ export class DataSegmentFindFormComponent implements OnInit {
     segmentTypeList: { id: string; name: any; }[];
     fromEmbeded: boolean;
     moduleList: string[];
-    
+
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {};
         this.fromModule = {};
@@ -53,8 +66,8 @@ export class DataSegmentFindFormComponent implements OnInit {
         this.gridInfo = {
             "gridContainer":    gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
-                gridContainer, 
-                this.getDataSegmentListGridColumns(), 
+                gridContainer,
+                this.getDataSegmentListGridColumns(),
                 this.multiSelect,
                 this.dataSegmentGridClickOK.bind(this)
                 ),
@@ -231,8 +244,8 @@ export class DataSegmentFindFormComponent implements OnInit {
                     let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true) ? true : false;
                     return cellvalue;
                 }
-            },
-        ];
+            }
+    ];
 
         return columns;
     }

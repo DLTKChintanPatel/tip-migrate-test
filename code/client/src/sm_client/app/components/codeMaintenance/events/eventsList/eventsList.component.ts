@@ -1,22 +1,28 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EventsListService } from './eventsList.service';
 import {EventsDomain, EventsDomainEventTypes} from '../events.domain';
-
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import {SnEvent} from "../../../../common/dataservice/domain/snEvent.model";
-
+import {SnEvent} from "src/sm_client/app/common/dataservice/domain/snEvent.model";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'events-list',
-    templateUrl: './eventsList.html'
+    templateUrl: './eventsList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceListComponent
+    ]
 })
 export class EventsListComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventsListService: EventsListService;
@@ -27,8 +33,8 @@ export class EventsListComponent extends BaseComponentController implements OnIn
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(eventsListService: EventsListService,
-                eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsList", tipSharedService.angularDataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
+                eventsDomain: EventsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("eventsList", tipSharedService.angularDataService, tipSharedService.navigationService, eventsDomain, tipSharedService, router);
 
         this.eventsListService = eventsListService;
 

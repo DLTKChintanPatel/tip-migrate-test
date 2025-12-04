@@ -1,12 +1,20 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { workInstructionSpecificCriteriaState } from "./workInstructionSpecificCriteria.state"
+// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+//, MIGRATION: State import disabled - converted to Angular Router
+// import { workInstructionSpecificCriteriaState } from "./workInstructionSpecificCriteria.state"
 import { WorkInstructionSpecCritDetailModule } from "./workInstructionSpecCritDetail/workInstructionSpecCritDetail.module";
 import { WorkInstructionSpecCritListModule } from "./workInstructionSpecCritList/workInstructionSpecCritList.module";
 import { WorkInstructionSpecCritReviewModule } from "./workInstructionSpecCritReview/workInstructionSpecCritReview.module";
-import { WorkInstructionSpecCritUsageModule } from "./workInstructionSpecCritUsage/workInstructionSpecCritUsage.module"
+import { WorkInstructionSpecCritUsageModule } from "./workInstructionSpecCritUsage/workInstructionSpecCritUsage.module";
 
 @NgModule({
     imports: [
@@ -16,13 +24,14 @@ import { WorkInstructionSpecCritUsageModule } from "./workInstructionSpecCritUsa
       WorkInstructionSpecCritListModule,
       WorkInstructionSpecCritReviewModule,
       WorkInstructionSpecCritUsageModule,
-      UIRouterModule.forChild({
-        states: [
-            workInstructionSpecificCriteriaState
-        ]
-      }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+   path: '',
     
+  }
+])
+    ]
   })
   class WorkInstructionSpecificCriteriaModule { }
   

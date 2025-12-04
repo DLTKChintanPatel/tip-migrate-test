@@ -1,4 +1,4 @@
-import { AssetLimitationResponseDTO } from './AssetLimitationResponseDTO.model';
+import { AssetLimitationResponseDTO } from './assetLimitationResponseDTO.model';
 import {BaseDTO} from './baseDTO.model';
 
 export interface AssetLimitationResponseListDTO extends BaseDTO {

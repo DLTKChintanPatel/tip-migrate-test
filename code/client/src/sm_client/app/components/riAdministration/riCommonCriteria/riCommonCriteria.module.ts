@@ -1,32 +1,38 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { RiCommonCriteria } from "./riCommonCriteria.component";
-import { riCommonCriteriaState } from "./riCommonCriteria.state";
-import { RiCommonCriteriaUsageModule } from "./riCommonCriteriaUsage/riCommonCriteriaUsage.module";
-import { RiCommonCriteriaQueryModule } from "./riCommonCriteriaQuery/riCommonCriteriaQuery.module";
-import { RiCommonCriteriaListModule } from "./riCommonCriteriaList/riCommonCriteriaList.module";
-import { RiCommonCriteriaDetailModule } from "./riCommonCriteriaDetail/riCommonCriteriaDetail.module";
-import { RiCommonCriteriaReviewModule } from "./riCommonCriteriaReview/riCommonCriteriaReview.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { RicommoncriteriaqueryModule } from "./riCommonCriteriaQuery/riCommonCriteriaQuery.module";
+import { RicommoncriterialistModule } from "./riCommonCriteriaList/riCommonCriteriaList.module";
+import { RicommoncriteriadetailModule } from "./riCommonCriteriaDetail/riCommonCriteriaDetail.module";
+import { RiCommonCriteria } from './riCommonCriteria.component';
+// import { RiCommonCriteriaReviewModule } from './riCommonCriteria.component';
 
 @NgModule({
     imports: [
-      FormsModule,
-      CommonModule,
-      RiCommonCriteriaUsageModule,
-      RiCommonCriteriaQueryModule,
-      RiCommonCriteriaListModule,
-      RiCommonCriteriaDetailModule,
-      RiCommonCriteriaReviewModule,
-      UIRouterModule.forChild({
-          states: [
-            riCommonCriteriaState
-          ]
-        }),
+        FormsModule,
+        CommonModule,
+        RicommoncriteriaqueryModule,
+        RicommoncriterialistModule,
+        RicommoncriteriadetailModule,
+        // RiCommonCriteriaReviewModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
+        RiCommonCriteria
     ],
-    declarations: [ RiCommonCriteria ],
-  })
+})
   class RiCommonCriteriaModule { }
-  
-  export { RiCommonCriteriaModule };
+
+export { RiCommonCriteriaModule };

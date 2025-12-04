@@ -1,15 +1,18 @@
+import { Router, RouterModule } from '@angular/router';
 'use strict';
-import lodash from 'lodash';
-import $log from 'hlog';
-import { FmeTypeDeleteRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
-import { FmeTypeRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeRequestDTO.model';
+import * as lodash from 'lodash';
+import { FmeTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
+import { FmeTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeTypeService } from './fmeType.service';
 import { TipSharedService } from './../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { FmeTypeDomain } from './fmeType.domain';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { FmeTypeSaveOrUpdateRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeSaveOrUpdateRequestDTO.model';
+import { FmeTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeCommonController } from './fmeTypeCommon.controller';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -18,20 +21,24 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'fme-type',
-    templateUrl: './fmeType.html'
+    templateUrl: './fmeType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class FmeTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     warningYesNoMessage: string;
 
-    constructor(public domain: FmeTypeDomain,
-        public tipSharedService: TipSharedService,
-        public fmeTypeService: FmeTypeService) {
-        super("fmeType", domain, tipSharedService, fmeTypeService);
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeType", domain, tipSharedService, fmeTypeService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.fmetype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/fmetype")) {
             this.domain.clear();
         }
         this.setScreenReadOnly();
@@ -86,7 +93,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.tipSharedService.uiRouter.stateService.go('app.fmetype.fmetypeactivation');
+        this.navigate(['/app/fmetype/fmetypeactivation']);
     }
 
     openDeleteConfirmModal() {
@@ -424,4 +431,4 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

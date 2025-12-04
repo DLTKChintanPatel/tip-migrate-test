@@ -1,16 +1,18 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { SfeDashboardDomain } from "./sfeDashboard.domain";
 import { SfeDashboardService } from "./sfeDashboard.service";
 import BaseComponentController from "../baseComponent.controller";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import Globalize from "jquery/globalize";
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { SFEDashboardOperatorDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorDataDTO.model";
 import { SFEDashboardOperatorRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorRequestDTO.model";
 import { SFEDashboardWorkAssignmentsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardWorkAssignmentsDataDTO.model";
@@ -19,15 +21,24 @@ import { SFEDashboardRecentActivityDataDTO } from "src/sm_client/app/common/data
 import { SFEDashboardNcActivityDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardNcActivityDataDTO.model";
 import { SFEDashboardSkillsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardSkillsDataDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { SkillPersonnelFindFormComponent } from "../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
-import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { SkillPersonnelFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'sfe-dashboard',
     templateUrl: './sfeDashboard.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        SkillPersonnelFindFormComponent,
+        TipInfoDrilldownComponent,
+        LoginIdFindFormComponent
+    ]
 })
 
 export class SfeDashboard extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
@@ -75,7 +86,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     @ViewChild('ncActivityDataGrid') ncActivityDataGrid: GridComponent;
     @ViewChild('operatorSkillsDataGrid') operatorSkillsDataGrid: GridComponent;
     @ViewChild('workAssignmentsDataGrid') workAssignmentsDataGrid: GridComponent;
-    
 
     sfeDashboardGridHelper: GridHelper;
     recentActivityGridHelper: GridHelper;
@@ -109,9 +119,8 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.operatorAssignLoginIdFindForm.componentSetter(e);
     }
 
-    constructor(sfeDashboardService: SfeDashboardService, angularDataService: AngularDataService, sfeDashboardDomain: SfeDashboardDomain,
-                tipSharedService: TipSharedService) {
-        super("sfeDashboard", angularDataService, tipSharedService.uiRouter, sfeDashboardDomain, tipSharedService);
+    constructor(sfeDashboardService: SfeDashboardService, angularDataService: AngularDataService, sfeDashboardDomain: SfeDashboardDomain, tipSharedService: TipSharedService, router: Router) {
+        super("sfeDashboard", angularDataService, tipSharedService.navigationService, sfeDashboardDomain, tipSharedService, router);
         
         this.sfeDashboardService = sfeDashboardService;
         this.angularDataService = angularDataService;
@@ -124,7 +133,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         $("#dashboard").addClass("active");
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
-        $log.info("LoggedIn UserId", this.userData.loginId);
+        // TODO: Fix hlog usage - $log.info("LoggedIn UserId", this.userData.loginId);
         this.setLanguage();
         this.isModified = false;
         this.isWorkAssignmentDataEdited = false;
@@ -171,7 +180,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         });
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', (event) => {
-            $log.info("dashboard tip:logout", event);
+            // TODO: Fix hlog usage - $log.info("dashboard tip:logout", event);
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -245,14 +254,14 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
 
         gridConfig.height = 300;
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             this.currentSelectedOperatorFromOperatorGrid = lodash.get(e, 'data.operator');
             this.loadGridsDataForSelectedTimeFrame();
         };
@@ -280,7 +289,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig.height = 500;
@@ -300,7 +309,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig.height = 500;
@@ -329,7 +338,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig.height = 300;
@@ -363,7 +372,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.workAssignmentsGridData && this.workAssignmentsGridData.length > 0) {
                 let selectedRowKeys = e.component.getSelectedRowKeys();
@@ -388,7 +397,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (!this.isWorkAssignmentDataEdited && e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentSelectedWorkAssignmentRecord = e.data;
                 this.changeSelectedRow();
@@ -405,7 +414,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == 'operator' && e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.operator = args.value;
@@ -498,7 +507,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let promise3 = this.getOperatorSkills(params);
 
         Promise.all([ promise1, promise2, promise3 ]).then(data => {
-            $log.info('Operator Dashboard Grid: ', data);
+            // TODO: Fix hlog usage - $log.info('Operator Dashboard Grid: ', data);
         });
     }
 
@@ -519,7 +528,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
                     let promise3 = this.getOperatorSkills(params);
 
                     Promise.all([ promise1, promise2, promise3 ]).then(data => {
-                        $log.info('Operator Dashboard Grid: ', data);
+                        // TODO: Fix hlog usage - $log.info('Operator Dashboard Grid: ', data);
                     });
                 }, 0);
             });
@@ -697,7 +706,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let params: any = {
             "queryType":           "NC",
             "isEnabledDoneButton": true,
-            "stateToReturn":       'app.dashboard'
+            "stateToReturn":       '/app/dashboard'
         };
         let cond = {
             "relation": "AND",
@@ -720,7 +729,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            this.uiRouter.stateService.go(navigateToState, { "data": { "params": params } } );
+            this.navigate([navigateToState], { "data": { "params": params } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -752,4 +761,4 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         }
         hideModal("#loginIdQuery");
     }
-}
+}// Missing CommonModule export

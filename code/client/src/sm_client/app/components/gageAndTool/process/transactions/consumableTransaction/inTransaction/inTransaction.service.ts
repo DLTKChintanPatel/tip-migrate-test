@@ -1,10 +1,9 @@
-// LINT_TAG BA9ED9B5BCA1EA2A9C80EFD2092826CD8B204D5ACAC0D35C73EC75F01C92B575
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { ConsumableTransactionRequestDTO } from '../../../../../../common/dataservice/dto/consumableTransactionRequestDTO.model';
-import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
+import { ConsumableTransactionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/consumableTransactionRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

@@ -1,21 +1,29 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessCommonController } from "../dmProcessCommon.controller";
 import { DmProcessDomain } from "../dmProcess.domain";
 import { DmProcessService } from "../dmProcess.service";
 import { DmWhereUsedService } from "./dmWhereUsed.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { DmDocumentManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentManagementRequestDTO.model";
 import { DmWhereUsed } from "src/sm_client/app/common/dataservice/domain/dmWhereUsed.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 
 @Component({
     selector: 'dm-where-used',
-    templateUrl: './dmWhereUsed.html'
-})
+    templateUrl: './dmWhereUsed.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;
     dmWhereUsedGridHelper: GridHelper;
@@ -25,20 +33,19 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
     dmWhereUsedGridData: DmWhereUsed[];
     @ViewChild("dmWhereUsedGrid") dmWhereUsedGrid: GridComponent;
 
-    constructor(private dmWhereUsedService: DmWhereUsedService, dmProcessService: DmProcessService, 
-        domain: DmProcessDomain, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super('dmWhereUsed', domain, tipSharedService, dmProcessService, notificationService);
+    constructor(private dmWhereUsedService: DmWhereUsedService, dmProcessService: DmProcessService, domain: DmProcessDomain, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+        super('dmWhereUsed', domain, tipSharedService, dmProcessService, notificationService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
         this.dmWhereUsedGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_CONTAINER;
         this.dmWhereUsedGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_GENERIC_NAME;
         this.dmWhereUsedGridData = [];
         this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
         super.recordLockCheck();
     }
@@ -85,4 +92,4 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
             businessUnit: this.userData.businessUnit
         });
     }
-}
+}// Missing CommonModule export

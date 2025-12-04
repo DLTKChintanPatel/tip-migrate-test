@@ -1,58 +1,89 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DocumentViewerQueryService } from './documentViewerQuery.service';
 import {DocumentViewerDomain} from '../documentViewer.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitDTO.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import $log from 'hlog';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { ContractFindFormComponent, ContractFindFormEvent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { DmTypeFindFormComponent } from '../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component';
-import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from '../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
-import { KeywordFindFormComponent, KeywordFindFormEvent } from '../../common/findFormAngular/keywordFindForm/keywordFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { DmTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component';
+import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
+import { KeywordFindFormComponent, KeywordFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/keywordFindForm/keywordFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { CodeMaintenanceDepartmentListRequestDTO } from '../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
+import { CodeMaintenanceDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
 	selector: 'document-viewer-query',
-	templateUrl: './documentViewerQuery.html'
-  })
+	templateUrl: './documentViewerQuery.html',
+    standalone: true,
+    imports: [
+        LoginIdFindFormComponent,
+        TipDateFieldComponent,
+        FormsModule,
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        GridComponent,
+        PartNumberFindFormComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        ProgramFindFormComponent,
+        LocationFindFormComponent,
+        DepartmentFindFormComponent,
+        FactoryFindFormComponent,
+        DmTypeFindFormComponent,
+        DmCategoryFindFormComponent,
+        KeywordFindFormComponent,
+        GenericCodeMaintenanceQueryComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
     documentViewerQueryService: DocumentViewerQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     currentSelectedBusinessUnits: any[] = [];
     dmViewerBusinessUnitListGridContainer: string;
     partNumberMRUValues: string[];
@@ -62,7 +93,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     dmViewerBusinessUnitListGridConfig: TipGridConfig<BusinessUnitDTO>;
     idSwitch: string;
     dmType: DmType;
-    
+
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
@@ -116,15 +147,14 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(documentViewerQueryService: DocumentViewerQueryService, 
-            documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewerQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
-        
+    constructor(documentViewerQueryService: DocumentViewerQueryService, documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService, router: Router) {
+        super("documentViewerQuery", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService, router);
+
         this.documentViewerQueryService = documentViewerQueryService;
-        this.angularDataService = tipSharedService.angularDataService;7
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = documentViewerDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
         this.dmViewerBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_VIEWR_BUSINESS_UNIT_GRID_CONTAINER;
 
@@ -204,7 +234,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.resultList;
-                this.uiRouter.stateService.go(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
+                this.navigate([this.userData ? "/app/documentviewer/documentviewerlist" : "/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerlist"]);
             }
         });
     }
@@ -388,7 +418,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
             this.documentViewerQueryService.getDmPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -488,7 +518,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                     this.domain.businessUnitList = data.businessUnitList;
                     if (data.businessUnitList.length == 1) {
                         this.domain.originalGridData = data.resultList;
-                        this.uiRouter.stateService.go(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
+                        this.navigate([this.userData ? "/app/documentviewer/documentviewerlist" : "/app/unauthorizeddocumentviewer/unauthorizeddocumentviewerlist"]);
                     } else {
                         showModal('#dmViewerBusinessUnitModal');
                     }
@@ -509,7 +539,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let businessUnitGridData = e.component.getVisibleRows().map(row => row.data);
             if (businessUnitGridData.length > 0) {
@@ -581,7 +611,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 }else{
                     if(data.departmentList){
                         this.domain.departmentNumbers = data.departmentList.filter(row => row.appliesToDmViewer === "T");
-                    }  
+                    }
                     if(this.domain.departmentNumbers){
                         this.domain.departmentNumbersBu = lodash.map(this.domain.departmentNumbers, (row) => {
                             return {

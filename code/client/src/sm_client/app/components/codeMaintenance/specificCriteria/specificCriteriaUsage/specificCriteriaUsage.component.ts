@@ -1,22 +1,25 @@
 'use strict';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { SpecificCriteriaUsageService } from './specificCriteriaUsage.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CriteriaUsageListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaUsageListRequestDTO.model';
 import { CriteriaUsageDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaUsageDTO.model';
-
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 @Component({
 	selector: 'specific-criteria-usage',
-	templateUrl: './specificCriteriaUsage.html'
+	templateUrl: './specificCriteriaUsage.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceFormViewComponent, GridComponent]
 })
 export class SpecificCriteriaUsage extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     specificCriteriaUsageService: SpecificCriteriaUsageService;
@@ -29,8 +32,8 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
     specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     specificCriteriaUsage: CriteriaUsageDTO[];
 
-    constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("specificCriteriaUsage", specificCriteriaDomain, tipSharedService, specificCriteriaUsageService);
+    constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("specificCriteriaUsage", specificCriteriaDomain, tipSharedService, specificCriteriaUsageService, router);
         
         this.specificCriteriaUsageService = specificCriteriaUsageService;
         this.domain = specificCriteriaDomain;

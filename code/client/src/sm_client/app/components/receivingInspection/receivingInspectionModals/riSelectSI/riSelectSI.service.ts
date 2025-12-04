@@ -1,17 +1,15 @@
-// LINT_TAG 3DE71BB943D473BFE7682AE87F006070CADDD2DAB3E6067571413A8A85765DA6
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { SelectSiRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/selectSiRecordRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',
 })
 export class RiSelectSIService {
-   
 
     constructor(public angularDataService: AngularDataService) {}
     

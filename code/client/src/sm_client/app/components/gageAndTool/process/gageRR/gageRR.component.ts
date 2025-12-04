@@ -1,33 +1,47 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { GageRRCommonController } from "./gageRRCommon.controller";
 import { GageRRDomain } from "./gageRR.domain";
 import { GageRRService } from "./gageRR.service";
-import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { CustomerFindFormComponent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { CustomerFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
-import { AssetFamilyFindFormComponent } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
+import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
 import { GageRRDetailsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRRDetailsRequestDTO.model";
-import { GenericCodeMaintenanceQueryComponent } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+import { GenericCodeMaintenanceQueryComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import { GtRRValuesDTO } from "src/sm_client/app/common/dataservice/dto/gtRRValuesDTO.model";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
 import { GtRrResults } from "src/sm_client/app/common/dataservice/domain/gtRrResults.model";
-import lodash from "lodash";
-import { TipDownloadFileComponent } from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import * as lodash from 'lodash';
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { GageRrAnalysisReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/gageRrAnalysisReportRequestDTO";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
-
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'gage-rr',
     templateUrl: './gageRR.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        FormsModule,
+        CommonModule,
+        CustomerFindFormComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        PartNumberFindFormComponent,
+        TipDownloadFileComponent
+    ]
 })
 
 export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
@@ -35,7 +49,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     API_BASE_URL: string;
     processReport: any; 
@@ -66,21 +80,20 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.assetFamilyFindForm.componentSetter(e);
     }
 
-    constructor(gageRRService: GageRRService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gageRR", angularDataService, uiRouter, gageRRDomain, tipSharedService);
+    constructor(gageRRService: GageRRService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gageRR", angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         
         this.gageRRService = gageRRService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.processReport = {};
-        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU"); 
+        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.gagerr")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/gagerr")) {
             this.domain.clear();
         }
 
@@ -101,7 +114,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         })
 
         this.subscribeToEventQueueService(this.domain,'tip:logout', ( ) => {
-            $log.info("GageRRController tip:logout");
+            // TODO: Fix hlog usage - $log.info("GageRRController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (isNullOrUndefined(doLogout) ) {
@@ -165,7 +178,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.domain.details.push(this.createDetail(2));
         this.domain.details.push(this.createDetail(3));
 
-        this.uiRouter.stateService.go("app.gagerr.gagerranalysis.gagerrappraiser");
+        this.navigate(['/app/gagerr/gagerranalysis/gagerrappraiser'], {});
 
     }
 
@@ -270,7 +283,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         params.gtrrsn = this.domain.currentSelectedRecord.gtrrsn;
         params.businessUnit = this.domain.currentSelectedRecord.businessUnit;
         this.gageRRService.deleteGtRrRecord(params).subscribe( data => {
-            $log.info("deleteRecord result: ", data);
+            // TODO: Fix hlog usage - $log.info("deleteRecord result: ", data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -292,7 +305,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     }
 
     saveDataToDb() {
-        $log.info( "saveDataToDb" );
+        // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         if (this.domain.currentSelectedRecord.partNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
         }
@@ -308,7 +321,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         }
 
         this.gageRRService.saveGtRrValues(params).subscribe( data => {
-            $log.info("saveGtRrValues result: ", data);
+            // TODO: Fix hlog usage - $log.info("saveGtRrValues result: ", data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -336,7 +349,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     }
 
     lastRecord ( flag ) {
-        $log.info( 'lastRecord' );
+        // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
@@ -357,4 +370,4 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     isEditHeaderDisabled() {
         return !this.domain.newRecord && this.domain.currentGridResults.length == 0;
     }   
-}
+}// Missing CommonModule export

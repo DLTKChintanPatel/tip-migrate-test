@@ -1,16 +1,20 @@
-import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+import { Router } from '@angular/router';
+
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
-import { Enums } from "../common/enums-angular";
-import { isObjectNullOrEmpty } from "../../utils/objectUtils";
+import { Enums } from "src/sm_client/app/components/common/enums-angular";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export class BaseCommonCriteriaController extends BaseComponentController {
     enums: Enums;
 
-    constructor(public name: string, angularDataService: AngularDataService, public uiRouter: UIRouter,
-        domain: DomainInterface | null, public tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, domain, tipSharedService);
+    constructor(public name: string, angularDataService: AngularDataService, public navigationService: NavigationService,
+        domain: DomainInterface | null, public tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, domain, tipSharedService, router);
     }
 
 	// Must implement the commonCriteriaValidation.interface.ts in the component where this function is used.

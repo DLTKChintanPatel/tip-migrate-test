@@ -1,21 +1,25 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { tmSetupValidationState } from "./tmSetupValidation.state";
-import { TmSetupValidation } from "./tmSetupValidation.component";
-import { FormsModule } from "@angular/forms";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+//, MIGRATION: State import disabled
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                tmSetupValidationState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+          {
+            path: '',
+          }
+        ])
     ],
-    declarations: [ TmSetupValidation ]
 })
-
-export class TmSetupValidationModule {};
+export class TmsetupvalidationModule {}

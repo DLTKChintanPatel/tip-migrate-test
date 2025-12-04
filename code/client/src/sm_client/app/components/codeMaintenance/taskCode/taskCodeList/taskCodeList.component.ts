@@ -1,49 +1,48 @@
-// LINT_TAG C6719B3170EA871576A27F1AF343A8465D5EE669E9FF4E7367073F71B9C2D149
 'use strict';
-import $log from 'hlog';
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TaskCodeListService } from './taskCodeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import { GTaskCode } from '../../../../common/dataservice/domain/gtaskCode.model';
-import lodash from "lodash"
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'task-code--list',
-	templateUrl: './taskCodeList.html'
+	templateUrl: './taskCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 export class TaskCodeList extends TaskCodeCommonController implements OnInit, OnDestroy {
-
     taskCodeListService: TaskCodeListService;
     taskCodeGridContainer: string;
     taskCodeListGridGenericName: string;
     taskCodeListGridData: GTaskCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     taskCodeGridConfig: TipGridConfig<any>;
-    $state: any;
     taskCodeGridHelper: GridHelper;
     domain: TaskCodeDomain;
     taskCodeGridDataSource: any;
     firstLoad: boolean;
-    
-    
 
-    constructor(taskCodeListService: TaskCodeListService, angularDataService: AngularDataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-        
-        super('taskCodeList', angularDataService, uiRouter, taskCodedomain, tipSharedService);
+    constructor(taskCodeListService: TaskCodeListService, angularDataService: AngularDataService, taskCodedomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('taskCodeList', angularDataService, navigationService, taskCodedomain, tipSharedService, router);
         
         this.taskCodeListService = taskCodeListService;
-
         this.domain = taskCodedomain;
         this.taskCodeListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APPR_REJECT_LIST_GRID_CONTAINER;
         this.taskCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APPR_REJECT_LIST_GRID_GENERIC_NAME;
@@ -55,12 +54,11 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
-       });
+        });
 
-       this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
-           this.changeSelectedRow();
-      });
-            
+        this.subscribeToEventQueueService(this.domain, "DELETE_DATA", () => {
+            this.changeSelectedRow();
+        });
     }
 
     ngAfterViewInit() {
@@ -118,7 +116,6 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.taskCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -135,7 +132,7 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.taskcode.taskcodeformview');
+                    this.navigate(['/app/codemaintenance/taskcode/taskcodeformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

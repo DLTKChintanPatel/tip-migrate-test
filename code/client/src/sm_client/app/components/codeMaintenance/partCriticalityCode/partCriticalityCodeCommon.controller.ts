@@ -1,16 +1,15 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../baseComponent.controller";
-
-import { UIRouter } from "@uirouter/core";
 import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 
 export class PartCriticalityCodeCommonController extends BaseComponentController {
     domain: PartCriticalityCodeDomain;
     
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, partCriticalityCodeDomain: PartCriticalityCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, partCriticalityCodeDomain, tipSharedService);
-        
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, partCriticalityCodeDomain: PartCriticalityCodeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService, router);
         this.domain = partCriticalityCodeDomain;
     }
 

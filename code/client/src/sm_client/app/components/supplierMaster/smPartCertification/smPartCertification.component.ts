@@ -1,6 +1,9 @@
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -8,11 +11,11 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmPartCertificationService } from "./smPartCertification.service";
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { AdditionalDmWhereUsedData, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AdditionalDmWhereUsedData, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SrPnCertParamsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srPnCertParamsResponseDTO.model';
 import { SupplierPartCertificationListDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartCertificationListDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -31,11 +34,22 @@ import dxHtmlEditor, { Properties } from 'devextreme/ui/html_editor';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, EditorPreparingEvent, InitNewRowEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'sm-part-certification',
-    templateUrl: './smPartCertification.html'
+    templateUrl: './smPartCertification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        PartNumberFindFormComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipTrimSpaceModule
+    ],    
 })
 export class SmPartCertificationComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -77,9 +91,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.partNumberFindForm.componentSetter(element);
     }
     
-    constructor(public smPartCertificationService: SmPartCertificationService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
-        super("smPartCertification", domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public smPartCertificationService: SmPartCertificationService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
+        super("smPartCertification", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
@@ -91,7 +104,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPnCertifications7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -113,7 +126,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -124,7 +137,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
 
@@ -140,7 +153,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -151,7 +164,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
 
@@ -229,7 +242,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         // TODO manageSupplierBySiteCode should be from supplier BU, not user BU
         
         this.smPartCertificationService.getSMPartCertificationData(params).subscribe(data => {
-            $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
@@ -259,9 +271,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
         
         this.smPartCertificationService.getPnCertParams(request).subscribe(data => {
-            $log.info('Received: ', data);
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": this.getVariMessage(data.message) });
+                this.navigate(['/error'], { "data": this.getVariMessage(data.message) });
             } else {
                 this.pnCertParams = data;
                 this.isSkipLotEnabled = (this.pnCertParams.useInSkipLot == 'T' && this.pnCertParams.skipLotUseSupplier == 'T') ? true : false;
@@ -276,9 +287,8 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smPartCertificationService.getHostOrganizationList(codeRequestDTO));
-        $log.info('Received: ', data);
         if (data.message) {
-            this.uiRouter.stateService.go('error', { "data": this.getVariMessage(data.message) });
+            this.navigate(['/error'], { "data": this.getVariMessage(data.message) });
         } else {
             this.buRecord = data.buRecord;
             if (this.buRecord.hostOrganizationAslDefault) {
@@ -313,7 +323,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
             if (!this.isSkipLotEnabled) {
@@ -328,7 +337,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            $log.info('onEditorPreparing', e);
             if (e.parentType == "dataRow") {
                 if (e.dataField == "partNumber" || e.dataField == "hostOrganization") {
                     e.editorOptions.disabled = !e.row.isNewRow;
@@ -345,7 +353,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onCellClick = (e: CellClickEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            $log.info('onCellClick ', e);
             let selectionMode: any = e.component.option('selection.mode');
             if (selectionMode != 'multiple') {
                 e.component.selectRows([e.key], false);
@@ -386,7 +393,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onInitNewRow = (e: InitNewRowEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.loginId = this.userData.loginId;
             e.data.supplierNumber = this.suppliermasterSelectedRow.supplier;
@@ -399,14 +405,12 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onRowInserting = (e: RowInsertingEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            $log.info('onRowInserting', e);
             let defer: any = $.Deferred();
             this.validateNewRow(e, defer);
             e.cancel = defer.promise();
         };
 
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            $log.info('onRowUpdating', e);
             e.cancel = true;
             if ((e.oldData.mfgPartNumber != e.newData.mfgPartNumber)) {
                 let params: PartValidateRequestDTO = {
@@ -428,7 +432,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
 
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<SupplierPartCertificationDTO, SupplierPartCertificationDTO>) => {
-            $log.info('onRowUpdated', e);
             this.domain.dataEdited = true;
         };
 
@@ -500,7 +503,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 300;
         editorConfig.onContentReady = (e: EventInfo<dxHtmlEditor>) => {
-            $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -542,7 +544,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     async savePartCertification(hideLoadPanel?: boolean): Promise<void> {
-        $log.info('savePartCertification');
         let request: SupplierPartCertificationListDTO = {
             "loginId":                     this.userData.loginId,
             "businessUnit":                this.userData.businessUnit,
@@ -558,7 +559,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             "overrideDays":                this.pnCertParams.overrideDays
         };
         const data = await firstValueFrom(this.smPartCertificationService.savePartCertification(request, hideLoadPanel));
-        $log.info('Received: ', data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             if (data.messageType == 'INFO' && data.refreshGrid) {
@@ -582,7 +582,6 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             this.showMessageBox('DELETE_RECORD_CONFIRM', MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     rowKeys.forEach(row => {
-                        $log.info('clickDelete row', row);
                         let index: number = this.smPartCertificationGridData.indexOf(row);
                         this.smPartCertificationGridData.splice(index, 1);
                     });
@@ -593,7 +592,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     clickCancel(): void {
-        this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+        this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
     }
 
     insertRow(): void {
@@ -686,18 +685,18 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.dataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             TipAttachmentBarComponent.cancelAttachmentBars(this.getAllAttachmentBars()).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.uiRouter.stateService.go(transitionInfo.goingToState, {});
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

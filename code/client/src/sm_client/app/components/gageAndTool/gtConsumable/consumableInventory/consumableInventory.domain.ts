@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
-import { GtInventory } from '../../../../common/dataservice/domain/gtInventory.model';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInventory.model';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ConsumableInventoryDomainEventTypes = DomainEventTypes;
 
@@ -21,7 +21,7 @@ export class ConsumableInventoryDomain extends EventQueueService<ConsumableInven
     currentSelectedRecord: GtInventory;
     originalGridData: (GtInventory) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -34,7 +34,7 @@ export class ConsumableInventoryDomain extends EventQueueService<ConsumableInven
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'GTfrmConsumableInventory1150';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.consumableinventory", "CONSUMABLE_INVENTORY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/consumableinventory", "CONSUMABLE_INVENTORY");
         this.clear();
     }
 

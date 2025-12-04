@@ -1,11 +1,15 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { CmIdentificationService } from "./cmIdentification.svc";
 import $log from 'hlog';
@@ -15,33 +19,33 @@ import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
+import { PoNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
-import { map } from "rxjs/operators";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component"; // BUG 2489548
+
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: string[],
     siteCodeList?: string[],
@@ -49,8 +53,31 @@ interface CmIdentificationCmRecord extends ExtendedCmRecord {
 type CmTypeFieldConfigs = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; canFlowOverField: string; }
 
 @Component({
+    selector: 'cm-identification',
     templateUrl: './cmIdentification.html',
-    selector: 'cm-identification'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        PoNumberFindFormComponent,
+        AlternatePartFindFormComponent,
+        PartNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent,
+        LoginIdFindFormComponent,
+        SupplierFindFormComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent
+    ]
 })
 export class CmIdentificationComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -137,8 +164,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     loadedPartNumber: string;
 
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmIdentificationService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain) {
-        super('cmIdentification', domain, tipSharedService, notificationService, changeManagementService);
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain, router: Router) {
+        super('cmIdentification', domain, tipSharedService, notificationService, changeManagementService, router);
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("cmsn"))  {
             let cmsn = url.searchParams.get("cmsn");
@@ -146,7 +173,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 this.cmsn = Number.parseInt(cmsn);
             }
         } else {
-            this.cmsn = this.uiRouter.globals.params.cmsn;
+            this.cmsn = this.navigationService.getCurrentParams().cmsn;
         }
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
@@ -154,7 +181,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.cmRecord = {};
@@ -202,7 +229,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             this.domain.setCmType(this.cmTypeDomain.currentSelectedRecord);
             this.initializeUILayout();
         });
-      
+
     }
 
     ngOnDestroy(): void {
@@ -435,7 +462,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         });
     }
 
-    mergeUiLayout(viewName: string, uiLayoutObj: TipQaUiElement[], allSavedElements: Map<string|number, TipQaUiElement>, 
+    mergeUiLayout(viewName: string, uiLayoutObj: TipQaUiElement[], allSavedElements: Map<string|number, TipQaUiElement>,
         allDefaultElements: Map<string|number, TipQaUiElement>): void {
         if (uiLayoutObj[viewName]) {
             this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
@@ -582,7 +609,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 }
             } else {
                 if (this.dmWhereUsedDataChanged && data?.cmData?.cmRecord?.cmsn) {
-                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "CM", data.cmData.cmRecord.cmsn, 
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "CM", data.cmData.cmRecord.cmsn,
                         data.cmData.cmRecord.cmsn, data.cmData.cmRecord.cmPn);
                 }
                 this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
@@ -721,7 +748,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 element.showFindForm(false, this.cmRecord.cmPn);
             })
     }
-    
+
     openMfgPartFindForm(): void {
         this.focusId = 'mfgPartNumber';
         this.alternateFindForm.loadComponent()
@@ -961,7 +988,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 }
             }
         }
-        
+
         flowableCustomElementsData = flowableCustomElementsData.filter(customElement => customElementIdArray.includes(customElement.elementId));
         this.assignCustomDataToElement(flowableCustomElementsData, true, true);
     }
@@ -1073,7 +1100,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             "cmPnRev":              this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartRevision"),
             "cmCommodity":          this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverCommodityCode"),
             "cmModelNumber":        this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverEndUsePartModelNumber"),
-            "partDescription":      this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartDescription"),            
+            "partDescription":      this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartDescription"),
             "customerName":         this.makeCmTypeFieldConfigsObject("lockCustomerName", "customerNameValidate", null, null, null),
         };
     }
@@ -1891,8 +1918,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "helpdoc_key":             "REVISION",
                 "integerLen":              10,
                 "floatLen":                0
-            },
-        ];
+            }
+    ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.criticalView);
@@ -1905,8 +1932,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 ...this.criticalView,
                 ...this.partView,
                 ...this.standardView,
-                ...this.referenceDocView,
-            ]
+                ...this.referenceDocView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;
@@ -1953,13 +1980,13 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             .subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    if (shouldDisplayValidation) {  
+                    if (shouldDisplayValidation) {
                         if (message.indexOf("exception") >= 0) {
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.poValidationFailure();
                         } else {
                             this.clearPartNumberAndRelatedFields();
-                            
+
                             if (this.domain.getCmType()?.poNumberValidate === 'L') {
                                 this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
                                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -1999,7 +2026,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
     }
 
-    setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {   
+    setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {
         this.isSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted).then(isFieldReadOnly => {
 			if (this.lookUpUIElementById?.has("cmSupplier")) {
 				this.lookUpUIElementById.get("cmSupplier").isReadOnly = (isFieldReadOnly || this.domain.getCmType()?.lockSupplierFld == 'T');
@@ -2065,10 +2092,10 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             .then(data => {
                 if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
                     isValidPoNumber = false;
-                } 
+                }
                 return isValidPoNumber;
             })
-             
+
     }
 
     updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {

@@ -1,7 +1,6 @@
-// LINT_TAG 3570CE128B6B4D9733315BCA19857E4CB5B734BD80D64DD40F1705E74D664E2D
 'use strict';
 import { Injectable } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GDmItemMasterRel } from 'src/sm_client/app/common/dataservice/domain/gDmItemMasterRel.model';
@@ -139,11 +138,9 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
-
 
     getSupplierPartNumberGridColumns(lang: Map<string, string>, isDeleting: boolean = false): TipGridColumn[] {
         let pnColumns: TipGridColumn[] = [

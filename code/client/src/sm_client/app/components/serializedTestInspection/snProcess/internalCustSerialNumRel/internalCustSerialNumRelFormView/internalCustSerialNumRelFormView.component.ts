@@ -1,35 +1,56 @@
-// LINT_TAG 793990A1C1AB1BCE8E8453B13825F69283E04371D9ABDF2898D0524427C69D5B
 'use strict';
-import $log from 'hlog';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {internalCustSerialNumRelFormViewService} from "./internalCustSerialNumRelFormView.service";
 import {LazyLoadedChildHelper} from "../../../../../sharedTools/LazyLoadedChildHelper";
-import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {ProjectFindFormComponent} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import {ContractFindFormComponent} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import {CustomerFindFormComponent} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
-import {InternalCustSerialNumRelQueryResponseObj} from "../../../../../common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
-import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
-import {GSerialAssignAudit} from "../../../../../common/dataservice/domain/gSerialAssignAudit.model";
-import lodash from "lodash";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import {ProjectFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import {ContractFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import {CustomerFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {InternalCustSerialNumRelQueryResponseObj} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GSerialAssignAudit} from "src/sm_client/app/common/dataservice/domain/gSerialAssignAudit.model";
+import * as lodash from 'lodash';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {frmtDateToDate} from "../../../../../utils/dateUtils";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
-import {TipZoomMemoFormComponent} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {TipZoomMemoFormComponent} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../../utils/observableUtils";
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'internal-cust-serial-num-rel-form-view',
-    templateUrl: './internalCustSerialNumRelFormView.html'
+    templateUrl: './internalCustSerialNumRelFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipTrimSpaceDirective,
+        CapitalizeDirective,
+        ValidateNumber,
+        TipAttachmentBarComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        TipZoomMemoFormComponent
+    ]
 })
 export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy,AfterViewInit {
     domain: InternalCustSerialNumRelDomain;
@@ -79,8 +100,8 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService) {
-        super('internalCustSerialNumRelFormView', internalcustserialnumreldomain, tipSharedService);
+    constructor(internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, protected router: Router) {
+        super('internalCustSerialNumRelFormView', internalcustserialnumreldomain, tipSharedService, router);
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelFormViewService = internalCustSerialNumRelFormViewService;
     }
@@ -125,7 +146,6 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             this.historyListGenericName, this.dataGrid.getGridInstance());
         this.loadCommentData();
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -359,7 +379,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             "mode": "virtual"
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentAuditTrailSelectedRow = e.selectedRowsData[0];  
             this.loadAuditTrailCommentsTextData();
         };
@@ -367,7 +387,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         gridConfig["pageSize"] = 10;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
             this.initAuditTrailAttachmentBars(); 
@@ -380,12 +400,12 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged  && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.tipSharedService.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -398,7 +418,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
@@ -436,6 +456,5 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         };
         setHtmlConfigToComponent(this.auditCommentsTextEditor, editorConfig);
     }
-
 
 }

@@ -1,27 +1,26 @@
-// LINT_TAG 47B374C29AAE6047DEC8525E82025089E6C729C8589278CF355A89865C2F183E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { CopyGtCalCritsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyGtCalCritsRequestDTO.model';
 import { ExistingCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/existingCriteriaRequestDTO.model';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { GtCalCritValidateDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCritValidateDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { Router } from '@angular/router';import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { SpecificCalibrationDomain, stringToBoolean, stringToString } from '../specificCalibration.domain';
 import { SpecificCalibrationService } from '../specificCalibration.service';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { SpecificCalibrationCopyWizardModalService } from './specificCalibrationCopyWizardModal.service';
-
 
 let parentScope = {};
 let childScope: any;
@@ -29,7 +28,12 @@ let childScope: any;
 @Component({
     selector: 'specific-calibration-copy-wizard-modal',
     templateUrl: './specificCalibrationCopyWizardModal.html',
-})
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     specCalCopyWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     specCalCopyWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -60,8 +64,8 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     isCritCreated: boolean;
 
     constructor(public specificCalibrationService: SpecificCalibrationService, public specificCalibrationCopyWizardModalService: SpecificCalibrationCopyWizardModalService,
-        public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService) {
-        super("specificCalibrationCopyWizard", specificCalibrationService, domain, tipSharedService);
+        public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("specificCalibrationCopyWizard", specificCalibrationService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -388,7 +392,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         gridConfig.height = window.innerHeight - 205;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             if (this.critListGridData && this.critListGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -396,7 +400,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.selectedCritFromList = e.selectedRowsData || [];
         };
         gridConfig.stateStoring = this.listGridHelper.initGridStateStoring();
@@ -540,11 +544,11 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowUpdating = (e) => {
             let params: CopyGtCalCritsRequestDTO = {
@@ -589,11 +593,11 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.stateStoring = this.prevGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.prevGridHelper.getToolBarConfig(gridConfig.columns);

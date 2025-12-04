@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -21,12 +24,36 @@ import { WorkCenterFindFormComponent } from '../workCenterFindForm/workCenterFin
 import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
 import { PartCriticalityFindFormComponent } from '../partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGroupFindForm.component';
-import { FindFormNCRequestDTO } from '../../../../common/dataservice/dto/findFormNcRequestDTO.model';
+import { FindFormNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormNcRequestDTO.model';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-nonconformance-find-form',
-  templateUrl: './nonconformanceFindform.html'
+  templateUrl: './nonconformanceFindform.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FindFormButtonRowComponent,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        PartNumberFindFormComponent,
+        ReceiverFindFormComponent,
+        WorkOrderFindFormComponent,
+        SupplierFindFormComponent,
+        CommodityFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        CustomerFindFormComponent,
+        ProjectFindFormComponent,
+        ProcessFindFormComponent,
+        WorkCenterFindFormComponent,
+        ProgramFindFormComponent,
+        PartCriticalityFindFormComponent,
+        ProductGroupFindFormComponent
+    ]
 })
 
 export class NonconformanceFindFormComponent implements OnInit {
@@ -209,9 +236,8 @@ export class NonconformanceFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption:   this.lang.BUSINESS_UNIT,
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -497,4 +523,4 @@ type FindFormDataType = {
     partCriticalityCode?: string;
     productGroup?: string;
     workCenterDesc?: string;
-}
+}// Missing CommonModule export

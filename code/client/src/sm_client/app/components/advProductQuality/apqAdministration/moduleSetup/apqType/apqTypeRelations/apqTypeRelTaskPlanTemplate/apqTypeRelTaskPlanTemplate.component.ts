@@ -1,9 +1,8 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeRelTaskPlanTemplateService } from './apqTypeRelTaskPlanTemplate.service';
 import { ApqTypeService } from '../../apqType.service';
@@ -18,10 +17,19 @@ import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/gen
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from '../../../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'apq-type-rel-task-plan-template',
-    templateUrl: './apqTypeRelTaskPlanTemplate.html'
+    templateUrl: './apqTypeRelTaskPlanTemplate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TaskPlanTemplateFindFormComponent
+    ],    
 })
 export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeTaskPlanTempRelDTO, ApqTypeDomain, ApqTypeRelTaskPlanTemplateService> {
@@ -45,8 +53,8 @@ export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implemen
     @ViewChild(TaskPlanTemplateFindFormComponent) taskPlanTemplateFindForm: TaskPlanTemplateFindFormComponent;
 
     constructor(relationService: ApqTypeRelTaskPlanTemplateService, tempEmptyParentDomain: ApqTypeDomain,
-        tempEmptyParentService: ApqTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqTypeRelTaskPlanTemplate", tempEmptyParentService, tempEmptyParentDomain, uiRouter, tipSharedService);
+        tempEmptyParentService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTypeRelTaskPlanTemplate", tempEmptyParentService, tempEmptyParentDomain, navigationService, tipSharedService, router);
         this.relationService = relationService;
         this.domain = tempEmptyParentDomain;
     }

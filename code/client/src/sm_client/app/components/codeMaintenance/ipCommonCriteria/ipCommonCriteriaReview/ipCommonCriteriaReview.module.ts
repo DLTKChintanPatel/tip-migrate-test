@@ -1,26 +1,27 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { IpCommonCriteriaReview } from "./ipCommonCriteriaReview.component";
-import { ipCommonCriteriaReviewState } from "./ipCommonCriteriaReview.state";
-import { DxHtmlEditorModule } from "devextreme-angular";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    DxHtmlEditorModule,
-    UIRouterModule.forChild({
-      states: [
-        ipCommonCriteriaReviewState
-      ]
-    }),
-  ],
-  declarations: [IpCommonCriteriaReview]
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class IpCommonCriteriaReviewModule { }
-
-export { IpCommonCriteriaReviewModule };
+export class IpcommoncriteriareviewModule {}
