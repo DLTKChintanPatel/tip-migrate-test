@@ -1,13 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-   mods by: Claude Code
+   mods by: Milind Ghawale
    date: 11/29/2025
-   versions: 10.19
+   versions: 10.20
    issue: 2288695
-   desc: 1. Add column NOTI_TEMPLT_ASSIGNED to FME_TYPE_HIST table for task assignment email template configuration.
-         2. Create FME task assignment email template for FME module.
-         3. Configure FME_TYPE_HIST records to use the new template.
+   desc: Add column NOTI_TEMPLT_ASSIGNED to FME_TYPE_HIST table for task assignment email template configuration.
 */
 
 DECLARE
@@ -18,7 +16,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o251129a';
-  res := update_begin_step(filename, '10.19');
+  res := update_begin_step(filename, '10.20');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));

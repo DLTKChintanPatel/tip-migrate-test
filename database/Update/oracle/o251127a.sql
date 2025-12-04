@@ -1,12 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-   mods by: Claude Code
+   mods by: Milind Ghawale
    date: 11/27/2025
-   versions: 10.19
+   versions: 10.20
    issue: 2288695
-   desc: 1. Add column NOTI_TEMPLT_TASK_COMPLETED to RSK_TYPE_HIST table for task completed email notifications.
-         2. Update 'Default RSK Task Plan Template' with proper placeholders to show task details (risk, due date) in assignment emails.
+   desc: Add column NOTI_TEMPLT_TASK_COMPLETED to RSK_TYPE_HIST table for task completed email notifications.
 */
 
 DECLARE
@@ -16,7 +15,7 @@ DECLARE
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
   filename := 'o251127a';
-  res := update_begin_step(filename, '10.19');
+  res := update_begin_step(filename, '10.20');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
