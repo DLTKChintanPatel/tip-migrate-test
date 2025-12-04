@@ -54,6 +54,8 @@ export interface FmeRecord extends BaseInterface {
      isProcessingTextRevised?: string;
      isProcessingAttachRevised?: string;
      taskPlanComplete?: string;
+     taskPlanCompletedBy?: string;
+     taskPlanDateCompleted?: Date;
      approvalMtsn?: number;
      attachGrpAppr?: number;
      isApprovalTextRevised?: string;

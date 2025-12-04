@@ -516,12 +516,12 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.uiRouter.stateService.go('app.correctiveaction.caidentification', 
-			{ 	"caType": caType, 
-				"caReturnState": this.stateInfoService.getCurrentState(), 
-				"fromModule": this.parentModule, 
-				"caDataInfo": caDataInfo, 
-				"isCreateFromOtherMod": true, 
+		this.uiRouter.stateService.go('app.correctiveaction.caidentification',
+			{ 	"caType": caType,
+				"caReturnState": this.params.stateToReturnFromParent || this.stateInfoService.getCurrentState(),
+				"fromModule": this.parentModule,
+				"caDataInfo": caDataInfo,
+				"isCreateFromOtherMod": true,
 				"flowOverItemMasterDataSegments": true,
 				"stateToReturnFromParent": this.params.stateToReturnFromParent  }
 			);

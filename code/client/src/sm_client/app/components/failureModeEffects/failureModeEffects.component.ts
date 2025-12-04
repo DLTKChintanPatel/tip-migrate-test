@@ -842,6 +842,13 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     actuallyProcessToNextStatus(approvalOrLoginId: string, userAcceptedAllWarnings: boolean) {
+        // Validation: Check if Task Plan is completed when processing from WP status
+        let fmeRecord = this.domain.getFmeRecord();
+        if (fmeRecord.fmeStatus === 'WP' && fmeRecord.taskPlanComplete !== 'T') {
+            this.showMessageBox(this.vari[0].CANNOT_PROCESS_RECORD, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.requireGroupForProcess = false;
             let fmesn = this.domain.getFmeRecord().fmesn;

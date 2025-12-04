@@ -80,6 +80,10 @@ public class FmeRecord extends DomainBase {
 //  @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
 //    private Date dateRiskCompleted;
     private String taskPlanComplete;
+    private String taskPlanCompletedBy;
+    @JsonSerialize(using= UTCDateSerializer.class)
+    @JsonDeserialize(using= UTCDateDeserializer.class)
+    private Date taskPlanDateCompleted;
     private Long approvalMtsn;
     private long attachGrpAppr;
     private String isApprovalTextRevised;
@@ -582,6 +586,22 @@ public class FmeRecord extends DomainBase {
 
   public void setTaskPlanComplete(String taskPlanComplete) {
     this.taskPlanComplete = taskPlanComplete;
+  }
+
+  public String getTaskPlanCompletedBy() {
+    return taskPlanCompletedBy;
+  }
+
+  public void setTaskPlanCompletedBy(String taskPlanCompletedBy) {
+    this.taskPlanCompletedBy = taskPlanCompletedBy;
+  }
+
+  public Date getTaskPlanDateCompleted() {
+    return taskPlanDateCompleted;
+  }
+
+  public void setTaskPlanDateCompleted(Date taskPlanDateCompleted) {
+    this.taskPlanDateCompleted = taskPlanDateCompleted;
   }
 
   public Long getApprovalMtsn() {

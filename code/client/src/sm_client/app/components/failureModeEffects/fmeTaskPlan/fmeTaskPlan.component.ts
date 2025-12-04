@@ -76,6 +76,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     fmeTaskPlanRecordsForCaGridHelper: GridHelper;
     editableColumns: string[] = [];
     isSaving: boolean = false;
+    isReopening: boolean = false;
+    completeAllCheckbox: boolean = false;
+    headerCompletedBy: string = '';
+    headerDateCompleted: string = '';
 
     fmeTaskPlanGridConfig: TipAgGridConfig<FmeTaskPlanDTO>;
     fmeTaskPlanGridData:  FmeTaskPlanDTO[];
@@ -221,7 +225,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         // For PFMEA, make Operation and Step headers red
         if (fmeStyle === 'PFMEA' && (fieldName === 'taskSequence' || fieldName === 'item')) {
-            return 'red-header';
+            return 'required';
         }
 
         return '';
@@ -297,17 +301,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             },
             {
                 field: "failureMode",
-                headerName: "Potential Failure Mode",
+                headerName: (() => {
+                    const fmeType = this.domain.getFmeType();
+                    return (fmeType && (fmeType.failureModeVal === 'V' || fmeType.failureModeVal === 'L'))
+                        ? "Potential Failure Mode *"
+                        : "Potential Failure Mode";
+                })(),
+                headerClass: (params: any) => {
+                    const fmeType = this.domain.getFmeType();
+                    return (fmeType && (fmeType.failureModeVal === 'V' || fmeType.failureModeVal === 'L')) ? 'required' : '';
+                },
                 width: 150,
                 singleClickEdit: true,
-                valueGetter: (params: any) => {
-                    // Create spanning value: item + failure mode
-                    if (params.data) {
-                        const failureMode = params.data.failureMode ?? '';
-                        return `${params.data.item}__SPAN__${failureMode}`;
-                    }
-                    return '';
-                },
                 filter: 'agSetColumnFilter',
                 filterParams: {
                     keyCreator: (params: any) => {
@@ -468,7 +473,16 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 children: [
                     {
                         field: "preventionControl",
-                        headerName: "Prevention Control",
+                        headerName: (() => {
+                            const fmeType = this.domain.getFmeType();
+                            return (fmeType && (fmeType.preventionControlVal === 'V' || fmeType.preventionControlVal === 'L'))
+                                ? "Prevention Control *"
+                                : "Prevention Control";
+                        })(),
+                        headerClass: (params: any) => {
+                            const fmeType = this.domain.getFmeType();
+                            return (fmeType && (fmeType.preventionControlVal === 'V' || fmeType.preventionControlVal === 'L')) ? 'required' : '';
+                        },
                         width: 150,
                         columnGroupShow: "open",
                         singleClickEdit: true,
@@ -605,7 +619,16 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     },
                     {
                         field: "detectionControl",
-                        headerName: "Detection Control",
+                        headerName: (() => {
+                            const fmeType = this.domain.getFmeType();
+                            return (fmeType && (fmeType.detectionControlVal === 'V' || fmeType.detectionControlVal === 'L'))
+                                ? "Detection Control *"
+                                : "Detection Control";
+                        })(),
+                        headerClass: (params: any) => {
+                            const fmeType = this.domain.getFmeType();
+                            return (fmeType && (fmeType.detectionControlVal === 'V' || fmeType.detectionControlVal === 'L')) ? 'required' : '';
+                        },
                         spanRows: false,
                         width: 150,
                         columnGroupShow: "open",
@@ -671,14 +694,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         headerName: "CA Required",
                         spanRows: false,
                         width: 120,
-                        editable: false,
+                        singleClickEdit: true,
                         columnGroupShow: "open",
                         cellClass: "ag-cell-center-checkbox",
                         cellRenderer: 'agCheckboxCellRenderer',
-                        cellRendererParams: (params: any) => ({
-                            disabled: params.data && params.data.taskComplete === 'T'
-                        }),
                         cellEditor: 'agCheckboxCellEditor',
+                        suppressKeyboardEvent: (params: any) => {
+                            return params.editing;
+                        },
                         // Convert 'T'/'F' to boolean for display
                         valueGetter: (params: any) => {
                             if (params.data) {
@@ -1106,6 +1129,60 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 ]
             },
             {
+                field: "taskComplete",
+                headerName: "Complete",
+                width: 100,
+                singleClickEdit: true,
+                cellClass: "ag-cell-center-checkbox",
+                cellRenderer: 'agCheckboxCellRenderer',
+                cellEditor: 'agCheckboxCellEditor',
+                spanRows: false,
+                suppressKeyboardEvent: (params: any) => {
+                    return params.editing;
+                },
+                valueGetter: (params: any) => {
+                    return params.data?.taskComplete === 'T';
+                },
+                valueSetter: (params: any) => {
+                    const newValue = params.newValue ? 'T' : 'F';
+                    const oldValue = params.data.taskComplete;
+
+                    if (oldValue !== newValue) {
+                        if (newValue === 'T' && !params.data.dateCompleted) {
+                            this.validateTaskPlan(params.data).then(success => {
+                                if (success) {
+                                    params.data.taskComplete = 'T';
+                                    params.data.completedBy = this.userData.loginId;
+                                    params.data.dateCompleted = params.data.dateCompleted || new Date().toISOString();
+                                    params.data.taskCompleting = 'T';
+                                    params.data.taskReopening = oldValue;
+                                    this.isModified = true;
+                                    this.dataModified();
+                                    this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+                                } else {
+                                    params.data.taskComplete = oldValue;
+                                    this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+                                }
+                            });
+                            return false;
+                        } else {
+                            params.data.taskComplete = newValue;
+                            params.data.taskReopening = oldValue;
+                            params.data.taskCompleting = newValue;
+
+                            if (newValue === 'F') {
+                                params.data.completedBy = null;
+                                params.data.dateCompleted = null;
+                            }
+
+                            this.isModified = true;
+                            this.dataModified();
+                        }
+                    }
+                    return true;
+                },
+            },
+            {
                 field: "dateCompleted",
                 headerName: "Date Completed",
                 width: 110,
@@ -1250,8 +1327,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
                 // Set editable as a function that checks task completion
                 col.editable = (params: any) => {
-                    // Don't allow editing if the task is completed
-                    if (params.data && this.isTaskCompleted(params.data)) {
+                    // If entire grid is marked as complete, make all columns read-only
+                    if (this.completeAllCheckbox) {
                         return false;
                     }
                     if (typeof originalEditable === 'function') {
@@ -1454,7 +1531,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
 
         gridConfig.onCellClick = (e) => {
-            GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
 
@@ -1494,9 +1570,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
 
         gridConfig.onCellPrepared = (e) => {
-            if (e.rowType == "data" && e.data) {
-                GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
-            }
         };
 
         gridConfig.customizeColumns = (columns) => {
@@ -1723,23 +1796,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         let dataGrid = this.fmeTaskPlanGridComponent.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
 
-        // Filter out selected rows to create new array
         const newData = this.fmeTaskPlanGridData.filter(row => !selectedRows.includes(row));
 
-        // CRITICAL: Create NEW array reference to trigger Angular change detection
         this.fmeTaskPlanGridData = [...newData];
         this.resequence();
         this.isModified = true;
-        // Don't save immediately - let user click Save or Cancel
     }
 
     resequence() {
-        // Skip resequencing for PFMEA - Operation values should be manually entered
         if (this.domain.getFmeType()?.fmeStyle === 'PFMEA') {
             return;
         }
 
-        // Sort by current taskSequence
         this.fmeTaskPlanGridData.sort((first, second) => {
             if (first.taskSequence < second.taskSequence) {
                 return -1;
@@ -1750,49 +1818,65 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             }
         });
 
-        // Renumber taskSequence sequentially starting from 1
         this.fmeTaskPlanGridData.forEach((task, index) => {
             task.taskSequence = index + 1;
         });
 
-        // Create new array reference to trigger Angular change detection
         this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
     }
 
     clickComplete() {
-        let row: FmeTaskPlanDTO = this.getSelectedRow();
-        if (row) {
-            let promise = Promise.resolve(true);
-            if (!row.dateCompleted) {
-                promise = this.validateTaskPlan(row);
+        if (this.completeAllCheckbox) {
+            // Reopen the grid - unlock for editing without clearing task data
+            this.isReopening = true;  
+            this.completeAllCheckbox = false;
+            this.headerCompletedBy = null;
+            this.headerDateCompleted = null;
+
+            this.fmeRecord.taskPlanComplete = 'F';
+            this.fmeRecord.taskPlanCompletedBy = null;
+            this.fmeRecord.taskPlanDateCompleted = null;
+
+            this.dataModified();
+            this.isModified = true;
+            this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
+            const gridApi = this.fmeTaskPlanGridComponent?.getGridInstance()?.api;
+            if (gridApi) {
+                gridApi.refreshCells({ force: true });
             }
-            promise.then(success => {
-                if (success) {
-                    // Trigger dirty state and record locking
-                    this.dataModified();
-                    this.isModified = true;
-                    row.taskReopening = row.taskComplete;
-                    row.taskCompleting = row.taskComplete == 'F' ? 'T' : 'F';
 
-                    // If completing the task, set dateCompleted and completedBy immediately
-                    if (row.taskCompleting === 'T') {
-                        const now = new Date();
-                        row.dateCompleted = now.toISOString();
-                        row.completedBy = this.userData.loginId;
-                        row.taskComplete = 'T';
-                    } else {
-                        // If reopening, clear dateCompleted and completedBy
-                        row.dateCompleted = null;
-                        row.completedBy = null;
-                        row.taskComplete = 'F';
-                    }
-
-                    // CRITICAL: Create NEW array reference to trigger Angular change detection
-                    this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
-
-                    // Don't save immediately - let user click Save or Cancel
-                }
+            this.saveTaskPlans({ taskPlanReopening: 'T' }).then(() => {
+                this.isModified = false;
+                this.isReopening = false;  
+            }).catch(() => {
+                this.isReopening = false; 
             });
+            return;
+        }
+
+        const incompleteRows = this.fmeTaskPlanGridData.filter(row =>
+            !row.dateCompleted || row.taskComplete !== 'T'
+        );
+
+        if (incompleteRows.length > 0) {
+            this.showMessageBox(this.vari[0].RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_RECORDS_HAVE_NOT_BEEN_COMPLETED, this.enums.MESSAGE_DIALOG_BOX.OK)
+            return;
+        }
+        this.completeAllCheckbox = true;
+        this.headerCompletedBy = this.userData.loginId.toLowerCase();
+        this.headerDateCompleted = new Date().toLocaleString();
+
+        this.fmeRecord.taskPlanComplete = 'T';
+        this.fmeRecord.taskPlanCompletedBy = this.userData.loginId.toLowerCase();
+        this.fmeRecord.taskPlanDateCompleted = new Date();
+        this.dataModified();
+        this.isModified = true;
+        this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
+
+        const gridApi = this.fmeTaskPlanGridComponent?.getGridInstance()?.api;
+        if (gridApi) {
+            gridApi.refreshCells({ force: true });
         }
     }
 
@@ -2049,7 +2133,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         return new Promise<boolean>((resolve, reject) => {
             let fmeType = this.domain.getFmeType();
             if (fmeType) {
-                if (taskPlan.reEvalRpn && taskPlan.reEvalRpn > fmeType.specifiedRpn && fmeType.specifiedRpn > 0) {
+                const calculatedReEvalRpn = this.calculateGroupReEvalRPN(taskPlan);
+                if (calculatedReEvalRpn && calculatedReEvalRpn > fmeType.specifiedRpn && fmeType.specifiedRpn > 0) {
                     if (fmeType.limitTaskPlanComplete == 'P') {
                         this.showMessageBox('THE_RE_EVALUATION_RPN_VALUE_IS_GREATER_THAN_SPECIFIED_AND_THE_TASK_ROW_CANNOT_BE_COMPLETED', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             resolve(false);
@@ -2087,6 +2172,47 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         });
     }
 
+    validateOperation(taskPlan: FmeTaskPlanDTO) {
+        return new Promise<boolean>((resolve, reject) => {
+            let fmeType = this.domain.getFmeType();
+            if (fmeType && fmeType.fmeStyle === 'PFMEA') {
+                // For PFMEA, Operation must be populated
+                if (!taskPlan.operation || taskPlan.operation.trim() === '') {
+                    this.showMessageBox(this.vari[0].OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
+                            this.focusCellByTaskPlan("operation", taskPlan);
+                            resolve(false);
+                        }, 100);
+                    });
+                } else {
+                    resolve(true);
+                }
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+    validateStep(taskPlan: FmeTaskPlanDTO) {
+        return new Promise<boolean>((resolve, reject) => {
+            let fmeType = this.domain.getFmeType();
+            if (fmeType && fmeType.fmeStyle === 'PFMEA') {
+                if (!taskPlan.step || taskPlan.step.trim() === '') {
+                    this.showMessageBox(this.vari[0].STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
+                            this.focusCellByTaskPlan("step", taskPlan);
+                            resolve(false);
+                        }, 100);
+                    });
+                } else {
+                    resolve(true);
+                }
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
     validateTaskPlan(taskPlan: FmeTaskPlanDTO) {
         return new Promise<boolean>((resolve, reject) => {
             this.validateRestrictTaskComplete(taskPlan).then(success => {
@@ -2102,7 +2228,19 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                                     this.validateCaClosed(taskPlan).then(success => {
                                                         if (success) {
                                                             this.validateReEvalRpn(taskPlan).then(success => {
-                                                                resolve(success);
+                                                                if (success) {
+                                                                    this.validateOperation(taskPlan).then(success => {
+                                                                        if (success) {
+                                                                            this.validateStep(taskPlan).then(success => {
+                                                                                resolve(success);
+                                                                            });
+                                                                        } else {
+                                                                            resolve(false);
+                                                                        }
+                                                                    });
+                                                                } else {
+                                                                    resolve(false);
+                                                                }
                                                             });
                                                         } else {
                                                             resolve(false);
@@ -2210,9 +2348,39 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
     }
 
-    saveTaskPlans() {
+    saveTaskPlans(options?: { taskPlanReopening?: string }) {
         if(!this.dateExtendedValidation()) {
             return Promise.resolve(false);
+        }
+        const fmeType = this.domain.getFmeType();
+        if (fmeType && fmeType.fmeStyle === 'PFMEA') {
+            // Find first task plan with missing operation
+            const taskPlanMissingOperation = this.fmeTaskPlanGridData.find(tp =>
+                !tp.operation || tp.operation.trim() === ''
+            );
+
+            if (taskPlanMissingOperation) {
+                this.showMessageBox(this.vari[0].OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        this.focusCellByTaskPlan("operation", taskPlanMissingOperation);
+                    }, 100);
+                });
+                return Promise.resolve(false);
+            }
+
+            // Find first task plan with missing step
+            const taskPlanMissingStep = this.fmeTaskPlanGridData.find(tp =>
+                !tp.step || tp.step.trim() === ''
+            );
+
+            if (taskPlanMissingStep) {
+                this.showMessageBox(this.vari[0].STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    setTimeout(() => {
+                        this.focusCellByTaskPlan("step", taskPlanMissingStep);
+                    }, 100);
+                });
+                return Promise.resolve(false);
+            }
         }
 
         if (this.isSaving) {
@@ -2225,7 +2393,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "recordBusinessUnit": this.fmeRecord.businessUnit,
-            "fmeTaskPlans":       lodash.cloneDeep(this.fmeTaskPlanGridData)
+            "fmeTaskPlans":       lodash.cloneDeep(this.fmeTaskPlanGridData),
+            "taskPlanComplete":   this.completeAllCheckbox ? 'T' : 'F',
+            "taskPlanCompletedBy": this.headerCompletedBy,
+            "taskPlanDateCompleted": this.headerDateCompleted ? new Date(this.headerDateCompleted) : null,
+            "taskPlanReopening":  options?.taskPlanReopening || 'F'
         };
 
         console.log('=== saveTaskPlans() - Sending Request ===');
@@ -2280,8 +2452,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         row.step = null;
                     }
                 });
-
-                // CRITICAL: Create NEW array reference to trigger Angular change detection
                 this.fmeTaskPlanGridData = [...savedData];
                 this.resequence();
                 this.originalFmeTaskPlanGridData = lodash.cloneDeep(this.fmeTaskPlanGridData);
@@ -2300,7 +2470,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     }, 100);
                 }
 
-                this.unlockFme(this.fmeRecord.fmesn);
+                if (!this.isReopening) {
+                    this.unlockFme(this.fmeRecord.fmesn);
+                }
                 return true;
             }
         }).catch(error => {
@@ -2617,9 +2789,21 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     }
                 });
 
-                // CRITICAL: Create NEW array reference to trigger Angular change detection
                 this.fmeTaskPlanGridData = [...newFmeTaskPlanGridData];
                 this.originalFmeTaskPlanGridData = lodash.cloneDeep(newFmeTaskPlanGridData);
+
+                if (this.fmeRecord.taskPlanComplete === 'T') {
+                    this.completeAllCheckbox = true;
+                    this.headerCompletedBy = this.fmeRecord.taskPlanCompletedBy || null;
+                    this.headerDateCompleted = this.fmeRecord.taskPlanDateCompleted
+                        ? new Date(this.fmeRecord.taskPlanDateCompleted).toLocaleString()
+                        : null;
+                    this.applyEditableLogicToColumns(this.fmeTaskPlanGridConfig.columns);
+                } else {
+                    this.completeAllCheckbox = false;
+                    this.headerCompletedBy = null;
+                    this.headerDateCompleted = null;
+                }
 
                 const gridRecordsWithCA = this.fmeTaskPlanGridData.filter(tp => tp.canumber);
             }
@@ -2627,8 +2811,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     openPersonApprovalGroupModal(index: number) {
-        // Don't allow editing if task is completed
-        if (this.fmeTaskPlanGridData[index] && this.isTaskCompleted(this.fmeTaskPlanGridData[index])) {
+        if (this.completeAllCheckbox) {
             return;
         }
 
@@ -2658,8 +2841,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     openDetectionControlFindForm(rowIndex: number) {
-        // Don't allow editing if task is completed
-        if (this.fmeTaskPlanGridData[rowIndex] && this.isTaskCompleted(this.fmeTaskPlanGridData[rowIndex])) {
+        if (this.completeAllCheckbox) {
             return;
         }
 
@@ -2689,8 +2871,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     openPreventionControlFindForm(rowIndex: number) {
-        // Don't allow editing if task is completed
-        if (this.fmeTaskPlanGridData[rowIndex] && this.isTaskCompleted(this.fmeTaskPlanGridData[rowIndex])) {
+        if (this.completeAllCheckbox) {
             return;
         }
 
@@ -2754,8 +2935,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     openFailureModeFindForm(rowIndex: number) {
-        // Don't allow editing if task is completed
-        if (this.fmeTaskPlanGridData[rowIndex] && this.isTaskCompleted(this.fmeTaskPlanGridData[rowIndex])) {
+        if (this.completeAllCheckbox) {
             return;
         }
 
@@ -2893,8 +3073,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     isAssignToEditable(row: FmeTaskPlanDTO): boolean {
-        let existingCondition: boolean = !this.isScreenReadOnly() && Boolean(row.dateActionDue || (this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate != 'T'))
-        return TaskPlanUtil.isTaskEditable(row, existingCondition, (row) => this.isTaskCompleted(row));
+        if (this.completeAllCheckbox) {
+            return false;
+        }
+        return true;
     }
 
     isTaskCompleted(row: FmeTaskPlanDTO): boolean {
@@ -2921,6 +3103,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 break;
         }
         return true;
+    }
+    override unlockFme(lockSn: number, cleanup?: boolean) {
+        if (this.isReopening) {
+            return;
+        }
+        super.unlockFme(lockSn, cleanup);
     }
 
     onCellEditingStarted(event: any) {
