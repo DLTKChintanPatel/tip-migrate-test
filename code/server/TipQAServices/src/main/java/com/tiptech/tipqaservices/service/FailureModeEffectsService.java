@@ -568,6 +568,16 @@ public class FailureModeEffectsService extends BaseDAO {
                 FmeTypeHist fmeTypeHist = fmeTypeDAO.getFmeTypeHist(session, requestFmeRecord.getFmeType(), requestFmeRecord.getTypeRev(), businessUnitList);
                 BeanUtils.copyProperties(requestFmeRecord, fmeRecordToSave);
                 this.initializeOrUpdateFmeRecord(fmeRecordToSave, businessUnit, userInfo.getLoginId(), req.isIsCreating());
+
+                // Preserve Task Plan completion fields from database for existing records
+                if (!req.isIsCreating() && originalFmeRecordInDB != null) {
+                    fmeRecordToSave.setTaskPlanComplete(originalFmeRecordInDB.getTaskPlanComplete() != null ? originalFmeRecordInDB.getTaskPlanComplete() : "F");
+                    fmeRecordToSave.setTaskPlanCompletedBy(originalFmeRecordInDB.getTaskPlanCompletedBy());
+                    fmeRecordToSave.setTaskPlanDateCompleted(originalFmeRecordInDB.getTaskPlanDateCompleted());
+                }
+                if (fmeRecordToSave.getTaskPlanComplete() == null) {
+                    fmeRecordToSave.setTaskPlanComplete("F");
+                }
                 this.updateMemoTextsForFmeRecord(session, req, fmeRecordToSave);
                 canSave = req.isIsCreating() || (req.isIsUpdating() && this.isFmeRecordModified(originalFmeRecordInDB, fmeRecordToSave));
                 boolean fromIdentification = !isNullorEmpty(req.getScreenName()) && EnumTypes.FME_SCREEN_NAME.FME_IDENTIFICATION.getValue().equals(req.getScreenName());
@@ -1052,7 +1062,10 @@ public class FailureModeEffectsService extends BaseDAO {
         List<FmeTypeApprGroupRelDTO> approvalsList = new ArrayList<>();
         List<FmeTaskPlan> fmeTaskPlanList = fmeTaskPlanDAO.getFmeTaskPlanListByFmesn(session, req.getBusinessUnit(), req.getFmesn());
         List<String> canumberList = getUnclosedCaList(session, fmeTaskPlanList, req.getBusinessUnit());
-        if("WP".equals(currentStatus) && "WA".equals(nextStatus) && !isTaskPlansComplete(fmeTaskPlanList)) {
+        // Validation: Check if grid-level Task Plan is marked as complete
+        if("WP".equals(currentStatus) && "WA".equals(nextStatus) && !"T".equalsIgnoreCase(fmeRecord.getTaskPlanComplete())) {
+            response.setMessage("The FME record cannot be processed as the record has not been Completed");
+        } else if("WP".equals(currentStatus) && "WA".equals(nextStatus) && !isTaskPlansComplete(fmeTaskPlanList)) {
             response.setMessage("RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_TASK_PLANNING_RECORDS_HAVE_NOT_BEEN_COMPLETED");
         } else if ("WCL".equals(currentStatus) && "T".equals(typeHist.getReqAllLinkedCaCls()) && !canumberList.isEmpty()) {
             response.setMessage(PropertyUtil.getString("THE_FME_TYPE_REQUIRES_THAT_ALL_LINKED_CA_BE_CLOSED_PRIOR_TO_CLOSING_THE_FME_RECORD").replace("%1%", String.join(", ", canumberList)));
@@ -1508,6 +1521,39 @@ public class FailureModeEffectsService extends BaseDAO {
             priorTaskPlan = priorTaskCompleted ? taskPlanToSave : new FmeTaskPlan();
             responseTaskPlanList.add(taskPlanToSave);
         }
+
+        // Reload FmeRecord fresh to ensure Hibernate properly tracks changes
+        FmeRecord freshFmeRecord = failureModeEffectsDAO.getFmeRecordByFmeSn(req.getFmesn(), req.getRecordBusinessUnit());
+
+        // Handle reopening - force clear all completion fields
+        if ("T".equalsIgnoreCase(req.getTaskPlanReopening())) {
+            freshFmeRecord.setTaskPlanComplete("F");
+            freshFmeRecord.setTaskPlanCompletedBy(null);
+            freshFmeRecord.setTaskPlanDateCompleted(null);
+        }
+        // Handle completing - check if transitioning from incomplete to complete
+        else if ("T".equalsIgnoreCase(req.getTaskPlanComplete()) &&
+                 !"T".equalsIgnoreCase(freshFmeRecord.getTaskPlanComplete())) {
+            // Grid is being completed - generate UTC date on backend (same pattern as individual task completion line 1578)
+            freshFmeRecord.setTaskPlanComplete("T");
+            freshFmeRecord.setTaskPlanCompletedBy(req.getLoginId());
+            freshFmeRecord.setTaskPlanDateCompleted(dateUtils.getCurrentUTCDate());
+        }
+        // Handle normal save - grid already complete, don't change completion fields
+        else {
+            freshFmeRecord.setTaskPlanComplete(req.getTaskPlanComplete());
+            // If grid is not complete, ensure completion fields are null
+            if (!"T".equalsIgnoreCase(req.getTaskPlanComplete())) {
+                freshFmeRecord.setTaskPlanCompletedBy(null);
+                freshFmeRecord.setTaskPlanDateCompleted(null);
+            }
+        }
+
+        // persist fmeRecord to ensure database is updated
+        freshFmeRecord.setWhoModified(req.getLoginId());
+        freshFmeRecord.setDateModified(dateUtils.getCurrentUTCDate());
+        freshFmeRecord.setRevision(freshFmeRecord.getRevision() + 1);
+        failureModeEffectsDAO.updateFmeRecord(freshFmeRecord);
 
         response.setFmeTaskPlanList(fmeTaskPlanDAO.convertFmeTaskPlanDTOList(responseTaskPlanList));
         return response;

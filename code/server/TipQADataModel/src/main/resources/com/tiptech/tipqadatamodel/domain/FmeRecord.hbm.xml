@@ -307,6 +307,16 @@
                 <comment>A (T)rue or (F)alse field which indicates if the Task Plan has been completed.</comment>
             </column>
         </property>
+        <property name="taskPlanCompletedBy" type="string">
+            <column name="TASK_PLAN_COMPLETED_BY" length="8">
+                <comment>Login ID of the user who completed the Task Plan grid.</comment>
+            </column>
+        </property>
+        <property name="taskPlanDateCompleted" type="timestamp">
+            <column name="TASK_PLAN_DATE_COMPLETED">
+                <comment>UTC timestamp when the Task Plan grid was completed.</comment>
+            </column>
+        </property>
         <property name="approvalMtsn" type="java.lang.Long">
             <column name="APPROVAL_MTSN" precision="10" scale="0">
                 <comment>Memo text reference for Approval comment</comment>

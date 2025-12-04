@@ -319,6 +319,9 @@ public class FailureModeEffectsDAO extends BaseDAO {
             String fmenumber = fmeRecord.getFmeType() + getPaddedFmesn(fmeRecord.getFmesn());
             fmeRecord.setFmenumber(fmenumber);
         }
+        if(fmeRecord.getTaskPlanComplete() == null) {
+            fmeRecord.setTaskPlanComplete("F");
+        }
         FmeRecordHist fmeRecordHist = new FmeRecordHist();
         session.saveOrUpdate(fmeRecord);
         copyProperties(fmeRecord, fmeRecordHist);

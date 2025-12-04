@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.FmeTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
+import java.util.Date;
 import java.util.List;
 
 public class FmeTaskPlanSaveRequestDTO extends BaseRequestDTO {
@@ -11,6 +12,10 @@ public class FmeTaskPlanSaveRequestDTO extends BaseRequestDTO {
     private String loginId;
     private String recordBusinessUnit;
     private List<FmeTaskPlanDTO> fmeTaskPlans;
+    private String taskPlanComplete;
+    private String taskPlanCompletedBy;
+    private Date taskPlanDateCompleted;
+    private String taskPlanReopening;
 
     public long getFmesn() {
         return fmesn;
@@ -42,5 +47,37 @@ public class FmeTaskPlanSaveRequestDTO extends BaseRequestDTO {
 
     public void setRecordBusinessUnit(String recordBusinessUnit) {
         this.recordBusinessUnit = recordBusinessUnit;
+    }
+
+    public String getTaskPlanComplete() {
+        return taskPlanComplete;
+    }
+
+    public void setTaskPlanComplete(String taskPlanComplete) {
+        this.taskPlanComplete = taskPlanComplete;
+    }
+
+    public String getTaskPlanCompletedBy() {
+        return taskPlanCompletedBy;
+    }
+
+    public void setTaskPlanCompletedBy(String taskPlanCompletedBy) {
+        this.taskPlanCompletedBy = taskPlanCompletedBy;
+    }
+
+    public Date getTaskPlanDateCompleted() {
+        return taskPlanDateCompleted;
+    }
+
+    public void setTaskPlanDateCompleted(Date taskPlanDateCompleted) {
+        this.taskPlanDateCompleted = taskPlanDateCompleted;
+    }
+
+    public String getTaskPlanReopening() {
+        return taskPlanReopening;
+    }
+
+    public void setTaskPlanReopening(String taskPlanReopening) {
+        this.taskPlanReopening = taskPlanReopening;
     }
 }
