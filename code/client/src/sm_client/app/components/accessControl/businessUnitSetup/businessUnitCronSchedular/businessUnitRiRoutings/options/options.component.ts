@@ -1,5 +1,8 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TRIRoutingsOptions } from "src/sm_client/app/common/dataservice/domain/tRIRoutingsOptions.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -11,11 +14,14 @@ import { BusinessUnitRiRoutingsService } from "../businessUnitRiRoutings.service
 import { BusinessUnitRiRoutingsCommonController } from "../businessUnitRiRoutingsCommon.controller";
 import { OptionsService } from "./options.service";
 
-
-
 @Component({
     selector: 'options',
-    templateUrl: "./options.html"
+    templateUrl: "./options.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class OptionsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 
@@ -25,11 +31,10 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
     interfaceDBType: string[];
 
     constructor(private optionsService: OptionsService, businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
-    public domain: BusinessUnitRiRoutingsDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("options", businessUnitRiRoutingsService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitRiRoutingsDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("options", businessUnitRiRoutingsService, domain, businessSetupDomain, tipSharedService, router);
     }
 
-    
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
@@ -135,7 +140,6 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
     }
 }
 
-
 interface ExtTRIRoutingsOptions extends TRIRoutingsOptions {
     SchemaPassword?: string
-}
+}// Missing CommonModule export

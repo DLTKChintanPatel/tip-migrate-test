@@ -1,5 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -7,18 +13,18 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { NcTypeSetupDomain } from "../ncAdministration/ncTypeSetup/ncTypeSetup.domain";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcDiscrepancyService } from "./ncDiscrepancy.service";
-import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import lodash from "lodash";
 import { NcSQMListDTO } from "src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model";
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { getAdditionalDmWhereUsedData, sortByLetter } from "src/sm_client/app/utils/tipUtils";
 import $log from 'hlog';
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -47,7 +53,6 @@ import { NcLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncL
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
 import { NcSerialDisp } from "src/sm_client/app/common/dataservice/domain/ncSerialDisp.model";
@@ -57,7 +62,6 @@ import { StandardDispDTO } from "src/sm_client/app/common/dataservice/dto/standa
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { NcTracePopupHeader } from "src/sm_client/app/common/dataservice/domain/ncTracePopupHeader.model";
 import { Popup75InfoObjDTO } from "src/sm_client/app/common/dataservice/dto/popup75InfoObjDTO.model";
 import { NcTracePopupDetailInfoDTO } from "src/sm_client/app/common/dataservice/dto/ncTracePopupDetailInfoDTO.model";
@@ -76,17 +80,17 @@ import { NcTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataserv
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { NcTaskPlanUpdateDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanUpdateDTO.model";
 import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { map } from "rxjs/operators";
-import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanDTO.model";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 import { NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
-
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
     ncLetter?: string;
@@ -96,6 +100,22 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
 @Component({
     selector: 'nc-discrepancy',
     templateUrl: './ncDiscrepancy.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReassigneeFindFormComponent,
+        TipUiSortableComponent,
+        PartNumberFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipZoomMemoFormComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        FormsModule,
+        GridComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent
+    ]
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -148,7 +168,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
 
     stateName: string;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 	screenPermNew: boolean;
 	screenPermSpr: boolean;
 	screenPermWpd: boolean;
@@ -295,11 +316,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     ncLineItemCauseCodesList: GCauseCodesExtended[];
     forceNavigate: boolean;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService,
-        private ncDiscrepancyService: NcDiscrepancyService) {
-		super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDiscrepancyService: NcDiscrepancyService, router: Router) {
+        super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
         this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');
@@ -327,12 +345,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.thisContext = this;
 	}
 
+
 	ngOnInit(): void {
 		super.onInit();
         this.isFromNcUIConfig = false;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.stateToReturn =  this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         if (this.domain.getSiStateData()) {
             this.siState = this.domain.getSiStateData();
@@ -340,9 +359,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.siState = this.tipSharedService.stateInfoService.getPreviousState();
         }
         if (this.tipSharedService.stateInfoService.getPreviousState().includes("sfetestinspectnccreate")) {
-            this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
+            this.domain.stateToReturn = "/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate";
         } else if (this.tipSharedService.stateInfoService.getPreviousState().includes("testinspectnccreate")) {
-            this.domain.stateToReturn = "app.testinspect.testinspectcreate";
+            this.domain.stateToReturn = "/app/testinspect/testinspectcreate";
         }
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -352,13 +371,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.currentNumber = this.stateParams.currentNumber;
         this.internalUser = this.userData.restrictSupplier ? false : true;
         this.hasDependency = true;
-        if (this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" || this.siState == "app.testinspect.testinspectnccreate") {
+        if (this.siState == "/app/sourceinspection/sourcenccriteriaselect" || this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate" || this.siState == "/app/testinspect/testinspectnccreate") {
             this.domain.setNcData(this.tipSharedService.angularDataService.getNcData());
             this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
             this.domain.setSiStateData(this.siState);
             this.domain.setSelectedListRow(this.tipSharedService.angularDataService.getNcData().ncRecord);
             this.domain.selectedListRow.isNcViewOnly = false;
-        } else if (this.tipSharedService.stateInfoService.getPreviousState() == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" || this.tipSharedService.stateInfoService.getPreviousState() == "app.ipinspect.ipinspectresult") {
+        } else if (this.tipSharedService.stateInfoService.getPreviousState() == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult" || this.tipSharedService.stateInfoService.getPreviousState() == "/app/ipinspect/ipinspectresult") {
             this.domain.setNcData(this.stateParams.ncData);
             this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
             let ncType = lodash.get(this.stateParams, 'ncData.ncTypeObject', this.domain.getNcType());
@@ -385,7 +404,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url, {});
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_MODIFY_KEY_DATA_UPDATED", () => {
@@ -398,7 +417,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url, {});
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -425,8 +444,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         }
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.router.url, {});
         });
 	}
 
@@ -923,8 +942,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
 
         this.subAssyView = [
             {
@@ -974,8 +993,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "ngChangeEvent":         this.dataModified.bind(this),
                 "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
-            },
-        ];
+            }
+    ];
 
         this.standardView = [
             {
@@ -1245,8 +1264,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             return Promise.resolve();
         }
     }
-
-
 
     loadDefectCodeBasedOnNcType(): Promise<void> {
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
@@ -1598,7 +1615,6 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             }
         }
     }
-
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup(): void {
@@ -2152,7 +2168,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                     return this.saveCustomElementsData(this.ncLineItem.ncLetter, null, null, docRevision).then(() => {
                                         this.ncData.nclines = data.ncLineList;
                                         this.ncDataCopy = lodash.cloneDeep(this.ncData);
-                                        
+
                                         // Properly await setNcLIneItem to ensure getChildNc completes before proceeding
                                         return this.setNcLIneItem(this.getNCLineDiscrepancy(this.currentLetterScope.currentNumber)).then(() => {
                                             this.resetMemoTextFlags();
@@ -2338,8 +2354,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     checkFromState(): void {
-        if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+        if (this.siState == "/app/sourceinspection/sourcenccriteriaselect") {
+            this.navigate(['/app/sourceinspection/sourceresults'], {});
         }
     }
 
@@ -3748,7 +3764,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                 }
                 setTimeout(() => {
-                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                    this.navigate([this.goingToStateWithoutSaving], {});
                 }, 100);
             });
         }
@@ -3780,8 +3796,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -3876,7 +3892,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn = getSnFromNumber(this.ncLineItem.canumber);
-            this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigate(['/app/correctiveaction/caidentification'], { "casn": casn });
         } else {
             this.tipSharedService.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -3895,7 +3911,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (lineNumber == -1) {
                 lineNumber = null;
             }
-            
+
             if(popupVal == TIP_POPUP_IDS.NC_CLOSURE_POPUP_4) {
                 this.populateDropdownDataForNcClosurePop4(additionalParams);
                 lineNumber = 0;
@@ -3956,7 +3972,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     canEditPopup(): boolean {
-        return !this.isStatusViewOnly 
+        return !this.isStatusViewOnly
             && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
     }
 
@@ -3965,7 +3981,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     canEditPopupWithoutrevesing(status: string): boolean {
-        return this.ncType.editPopupWoReverseWpd === 'T' 
+        return this.ncType.editPopupWoReverseWpd === 'T'
             && this.doesPwAdminAllowEditWithoutRevese(status);
     }
 
@@ -5136,8 +5152,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataField": 'traceCode',
                 "dataType":  'string',
                 "caption":   lang["TRACE_CODE"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -5167,7 +5183,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             hideModal('#NcTraceableHistory');
-            this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "parentncsn": this.ncRecord.ncsn });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "parentncsn": this.ncRecord.ncsn });
         }
     }
 
@@ -5351,7 +5367,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return firstValueFrom(this.ncDiscrepancyService.getTaskPlanTemplate(request))
             .then(data => {
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message });
                 } else {
                     //check greater then 1, if one it auto assigns.
                     if (data.taskPlanTemplates && data.taskPlanTemplates.length > 1 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
@@ -5882,7 +5898,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     return;
                 }
             }
-            
+
             if ( !this.isPopupRequired() || this.isPopupComplete('T', this.ncData.nclines, this.getPrePopupWarningMessage())) {
                 resolve();
             } else {

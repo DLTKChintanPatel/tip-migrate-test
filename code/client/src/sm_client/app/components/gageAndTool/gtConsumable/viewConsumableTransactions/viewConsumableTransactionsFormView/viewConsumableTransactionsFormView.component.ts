@@ -1,30 +1,40 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ViewConsumableTransactionsFormViewService } from './viewConsumableTransactionsFormView.service';
 import { ViewConsumableTransactionsDomain } from '../viewConsumableTransactions.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'view-consumable-transactions-form-view',
-    templateUrl: './viewConsumableTransactionsFormView.html'
+    templateUrl: './viewConsumableTransactionsFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService;
     angularDataService: AngularDataService;
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newViewConsumableTransactionsRecord: any;
     record: any;
     vari: any[];
@@ -37,8 +47,8 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
     memoLoading?: boolean;
     constructor(viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService, angularDataService: AngularDataService,
         viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("viewConsumableTransactionsFormView", angularDataService, uiRouter, viewConsumableTransactionsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("viewConsumableTransactionsFormView", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService, router);
 
         this.viewConsumableTransactionsFormViewService = viewConsumableTransactionsFormViewService;
         this.domain = viewConsumableTransactionsDomain;
@@ -110,13 +120,12 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
         }, 300);
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

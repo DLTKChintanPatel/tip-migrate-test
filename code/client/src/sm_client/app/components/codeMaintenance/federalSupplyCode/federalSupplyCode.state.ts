@@ -1,9 +1,17 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FederalSupplyCode} from './federalSupplyCode.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FederalSupplyCode } from './federalSupplyCode.component';
 
-export const federalSupplyCodeState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.federalsupplycode",
-  url: "/federalsupplycode",
+export const federalSupplyCodeRoute: Route = {
+  path: 'federalsupplycode',
   component: FederalSupplyCode,
-  abstract: true
+  children: [] // Abstract state converted to parent route with children
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.federalsupplycode"
+UI-Router: url: "/federalsupplycode"
+UI-Router: abstract: true
+Angular Router: path: "federalsupplycode" with children array
+*/

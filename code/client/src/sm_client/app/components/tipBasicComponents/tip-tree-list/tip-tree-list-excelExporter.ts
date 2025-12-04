@@ -8,7 +8,6 @@ import {
 } from 'exceljs';
 import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
-
 const MIN_COLUMN_WIDTH = 10;
 const PIXELS_PER_INDENT = 40;
 const PIXELS_PER_EXCEL_WIDTH_UNIT = 8;

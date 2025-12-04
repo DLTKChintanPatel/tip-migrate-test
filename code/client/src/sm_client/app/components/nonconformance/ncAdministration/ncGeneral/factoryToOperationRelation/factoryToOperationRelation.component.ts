@@ -1,34 +1,41 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import {FactoryToOperationRelationService} from './factoryToOperationRelation.service';
 import {FactoryToOperationRelationDomain} from './factoryToOperationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 
 @Component({
 	selector: 'factory-to-operation-relation',
-    templateUrl: './factoryToOperationRelation.html'
-  })
+    templateUrl: './factoryToOperationRelation.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class FactoryToOperationRelation extends BaseComponentController implements OnInit, OnDestroy{
     factoryToOperationRelationService: FactoryToOperationRelationService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(factoryToOperationRelationService: FactoryToOperationRelationService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelation", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("factoryToOperationRelation", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService, router);
 
         this.domain = factoryToOperationRelationDomain;
         this.angularDataService = angularDataService;
@@ -36,7 +43,7 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
         this.userData = this.angularDataService.getUser().getUserData();
         this.factoryToOperationRelationService = factoryToOperationRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -62,7 +69,6 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

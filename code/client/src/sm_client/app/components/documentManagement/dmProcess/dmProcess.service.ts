@@ -20,7 +20,7 @@ import { DmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { DmCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataSaveRequestDTO.model";
-import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { Observable } from "rxjs";
 import { ValidationAssignToDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/validationAssignToDataResponseDTO.model";

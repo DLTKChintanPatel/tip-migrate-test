@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { GageRRCommonController } from "../gageRRCommon.controller";
 import { GageRRDomain } from "../gageRR.domain";
 import { GageRRQueryService } from "./gageRRQuery.service";
@@ -16,10 +16,25 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
 import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'gage-rr-query',
     templateUrl: './gageRRQuery.html',
+    standalone: true,
+    imports: [
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    CustomerFindFormComponent,
+    AssetNumberFindFormComponent,
+    AssetFamilyFindFormComponent,
+    PartNumberFindFormComponent,
+    GenericCodeMaintenanceQueryComponent
+  ],
+    
 })
 
 export class GageRRQuery extends GageRRCommonController implements OnInit, OnDestroy{
@@ -27,7 +42,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     angularDataService: AngularDataService;
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
@@ -56,13 +71,13 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     }
 
     constructor(gageRRQueryService: GageRRQueryService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gageRRQuery", angularDataService, uiRouter, gageRRDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gageRRQuery", angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         this.gageRRQueryService = gageRRQueryService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU"); 
@@ -73,7 +88,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
             this.vari = this.tipSharedService.angularDataService.returnLanguage();
         })
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("gagerr")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/gagerr")) {
             this.initializeVariables();
         }
     }
@@ -122,7 +137,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
             "dateStartedTo":   this.domain.queryData.dateStartedTo ? dateToFrmtDate(this.domain.queryData.dateStartedTo) : this.domain.queryData.dateStartedTo,
         };
         this.gageRRQueryService.getGageRrQueryResult(params).subscribe(data =>{
-            $log.info("getGageRrQueryResult: ", data);
+            // TODO: Fix hlog usage - $log.info("getGageRrQueryResult: ", data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -194,4 +209,4 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
             this.domain.queryData.toolFamily = selectedRows[0].toolFamily;
         }
     }
-}
+}// Missing CommonModule export

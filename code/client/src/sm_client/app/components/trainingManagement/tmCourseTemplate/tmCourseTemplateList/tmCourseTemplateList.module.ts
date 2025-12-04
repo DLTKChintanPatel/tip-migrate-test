@@ -1,25 +1,26 @@
-import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { tmCourseTemplateListState } from "./tmCourseTemplateList.state";
-import { TmCourseTemplateList } from "./tmCourseTemplateList.component";
-import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { CommonModule } from "@angular/common";
+import { RouterModule } from "@angular/router";
+
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
     imports: [
         CommonModule,
         GridModule,
         QueryBuilderModule,
-        UIRouterModule.forChild({
-            states: [
-                tmCourseTemplateListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+            {
+                path: '',
+                loadComponent: () => import('./tmCourseTemplateList.component').then(c => c.TmCourseTemplateList)
+            }
+]),
     ],
-    declarations: [TmCourseTemplateList],
-    
 })
 
-class TmCourseTemplateListModule{};
-export {TmCourseTemplateListModule};
+export class TmCourseTemplateListModule {}

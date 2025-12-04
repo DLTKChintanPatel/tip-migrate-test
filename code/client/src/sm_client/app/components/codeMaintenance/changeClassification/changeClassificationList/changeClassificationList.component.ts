@@ -1,25 +1,27 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChangeClassificationListService } from './changeClassificationList.service';
 import {ChangeClassificationDomain, ChangeClassificationDomainEventTypes} from '../changeClassification.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import {CmChangeClassification} from "../../../../common/dataservice/domain/cmChangeClassification.model";
-
+import {CmChangeClassification} from "src/sm_client/app/common/dataservice/domain/cmChangeClassification.model";
 @Component({
 	selector: 'change-classification-list',
-	templateUrl: './changeClassificationList.html'
-  })
+	templateUrl: './changeClassificationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ChangeClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changeClassificationListService: ChangeClassificationListService;
     domain: ChangeClassificationDomain;
@@ -30,8 +32,8 @@ export class ChangeClassificationList extends BaseComponentController implements
 
     constructor(changeClassificationListService: ChangeClassificationListService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("changeClassificationList", angularDataService, uiRouter, changeClassificationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("changeClassificationList", angularDataService, navigationService, changeClassificationDomain, tipSharedService, router);
 
         this.changeClassificationListService = changeClassificationListService;
 

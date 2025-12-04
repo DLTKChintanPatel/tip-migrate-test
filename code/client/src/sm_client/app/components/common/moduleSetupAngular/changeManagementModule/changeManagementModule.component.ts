@@ -1,8 +1,10 @@
-// LINT_TAG 4760E87FF6FBF379DE5679D0F51010D380C1AF03AED91730AAFE6DA6A12DD8D7
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -44,7 +46,13 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
 
 @Component({
     selector: 'change-management-module',
-    templateUrl: './changeManagementModule.html'
+    templateUrl: './changeManagementModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class ChangeManagementModuleComponent {
     @Input() lang: any;
@@ -161,7 +169,4 @@ export class ChangeManagementModuleComponent {
         this.initializeData();
     }
 }
-
-
-
 

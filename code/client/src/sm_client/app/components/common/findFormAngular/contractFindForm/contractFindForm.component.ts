@@ -1,21 +1,34 @@
 import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
-import { FindFormProjectListRequestDTO } from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'tip-contract-find-form',
-  templateUrl: './contractFindForm.html'
+  templateUrl: './contractFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 
 export class ContractFindFormComponent implements AfterViewInit {
@@ -113,8 +126,8 @@ export class ContractFindFormComponent implements AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
                 "caption":   this.lang.APPLIES_TO_FRACAS
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -215,4 +228,4 @@ type FindFormDataType = {
     fracas?: boolean;
 }
 
-export type ContractFindFormEvent = GProject[];
+export type ContractFindFormEvent = GProject[];// Missing CommonModule export

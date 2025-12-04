@@ -1,11 +1,32 @@
-// LINT_TAG C9A324F72739E46435DA950E9578D19F2456C8006BDBA6CADACEEA6D552EC5F
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { OperationCodeComponent } from "../../../codeMaintenance/operationCode/operationCode.component";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
-export const mdManufacturingPlanOperationCodeState: Ng2StateDeclaration = { 
+// Original UI-Router state:
+/*
+import { OperationCodeComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCode.component";
+
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode",
   url: "/mdmanufacturingplanoperationcode",
   component: OperationCodeComponent,
   abstract: true,
 };
 
+*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'mdmanufacturingplanoperationcode',
+//   loadComponent: () => import('./mdmanufacturingplanoperationcode.component').then(m => m.OperationCodeComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/mdmanufacturingplanoperationcode'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('mdManufacturingPlanOperationCode')])

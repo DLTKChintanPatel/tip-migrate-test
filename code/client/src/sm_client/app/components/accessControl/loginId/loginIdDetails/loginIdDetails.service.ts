@@ -3,7 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
@@ -11,7 +11,6 @@ import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 export class LoginIdDetailsService {
 
     constructor(private angularDataService: AngularDataService) {};
-
 
     getCountryCodeColumns(lang) {
         let columns: TipGridColumn[] = [
@@ -328,6 +327,5 @@ export class LoginIdDetailsService {
             map(response => response.body)
         );
     }
-
 
 }

@@ -1,9 +1,17 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {EventLocation} from './eventLocation.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EventLocation } from './eventLocation.component';
 
-export const eventLocationState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.eventlocation",
-  url: "/eventlocation",
+export const eventLocationRoute: Route = {
+  path: 'eventlocation',
   component: EventLocation,
-  abstract: true
+  children: [] // Abstract state converted to parent route with children
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.eventlocation"
+UI-Router: url: "/eventlocation"
+UI-Router: abstract: true
+Angular Router: path: "eventlocation" with children array
+*/

@@ -1,6 +1,5 @@
 import { BaseDTO } from "./baseDTO.model";
 
-
 export interface DashboardQueryDTO extends BaseDTO {
     active?: boolean;
     displayType?: string;

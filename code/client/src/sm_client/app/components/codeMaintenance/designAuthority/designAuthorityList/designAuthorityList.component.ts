@@ -1,31 +1,37 @@
-// LINT_TAG D36ED82013D3DFDE1243D39CB61109C3FACA072D1FA5BDDE81AA766C7B0B989E
 'use strict';
-import { Component, OnInit, OnDestroy, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from "@uirouter/angular";
-import $log from 'hlog';
+import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import { DesignAuthorityListService } from './designAuthorityList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from '../designAuthority.domain';
-import { GridComponent, gridDoubleClick } from './../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import DevExpress from 'devextreme';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'design-authority-list',
-    templateUrl: './designAuthorityList.html'
+    templateUrl: './designAuthorityList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class DesignAuthorityList extends DesignAuthorityCommonController implements OnInit, OnDestroy, AfterViewInit {
     designAuthorityListService: DesignAuthorityListService;
     angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridListGenericName: string;
@@ -35,13 +41,13 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
     designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>;
     designAuthorityGridData: GDesignAuthority [];
 
-    constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthorityList', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('designAuthorityList', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
         this.designAuthorityListService = designAuthorityListService;
         this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     
         this.gridListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.MD_DESIGN_AUTHORITY_LIST_GENERIC_NAME;
@@ -90,7 +96,6 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         this.gridListConfig = this.getListGridConfigs();
     }
 
-
     activate() {
         if (!this.domain.originalGridData) {
             this.domain.originalGridData = [];
@@ -122,7 +127,6 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.designAuthorityGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -137,14 +141,12 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
             this.designAuthorityGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();

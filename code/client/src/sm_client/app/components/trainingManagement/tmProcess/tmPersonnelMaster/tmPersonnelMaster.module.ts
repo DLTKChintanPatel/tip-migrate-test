@@ -1,37 +1,34 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+//, MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { tmPersonnelMasterState } from "./tmPersonnelMaster.state";
-import { PersonnelMasterModule } from "./personnelMaster/personnelMaster.module";
-import { TmBusinessUnitModule } from "./tmBusinessUnit/tmbusinessunit.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+//, MIGRATION: State import disabled
+import { TmBusinessUnitModule } from "./tmBusinessUnit/tmBusinessUnit.module";
 import { TmPersonnelMasterListModule } from "./tmPersonnelMasterList/tmPersonnelMasterList.module";
 import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
-import { PersonnelToSkillRelPromptModule } from "../../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.module";
+import { PersonnelToSkillRelPromptModule } from "src/sm_client/app/components/common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TipNavigationBarModule } from "../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         TmPersonnelMasterListModule,
-        PersonnelMasterModule,
         TmBusinessUnitModule,
         PersonnelToSkillRelPromptModule,
         GridModule,
         DxHtmlEditorModule,
-        TipNavigationBarModule,
-        UIRouterModule.forChild({
-          states: [
-            tmPersonnelMasterState
-          ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),
+        TmPersonnelMasterComponent
     ],
-    declarations: [ TmPersonnelMasterComponent ],
 })
 
-class TmPersonnelMasterModule {}
-
-export {TmPersonnelMasterModule};
+export class TmPersonnelMasterModule {}

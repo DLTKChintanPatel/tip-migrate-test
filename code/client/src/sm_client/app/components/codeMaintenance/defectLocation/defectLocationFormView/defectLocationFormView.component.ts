@@ -1,37 +1,46 @@
-// LINT_TAG 90C0EA08A700B0DF4ACBD5748CCBD34CF32CD66D6D509FA13E01FA63FE974659
 'use strict';
-import $log from 'hlog';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DefectLocationFormViewService } from './defectLocationFormView.service';
 import { DefectLocationDomain } from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { DefectLocationCommonController } from '../defectLocationCommon.controller';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'defect-location-form-view',
-    templateUrl: './defectLocationFormView.html'
+    templateUrl: './defectLocationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationFormViewService: DefectLocationFormViewService;
     angularDataService: AngularDataService;
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDefectLocationRecord: any;
     record: any;
     vari: any[];
 
     constructor(defectLocationFormViewService: DefectLocationFormViewService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
 
-        super("defectLocationFormView", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
-        
+        super("defectLocationFormView", angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
         this.defectLocationFormViewService = defectLocationFormViewService;
         this.domain = defectLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -88,11 +97,11 @@ export class DefectLocationFormView extends DefectLocationCommonController imple
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

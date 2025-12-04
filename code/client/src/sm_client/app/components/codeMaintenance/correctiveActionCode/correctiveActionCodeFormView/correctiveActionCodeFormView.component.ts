@@ -1,8 +1,9 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
@@ -12,30 +13,40 @@ import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
 import { CorrectiveActionCodeFormViewService } from './correctiveActionCodeFormView.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'corrective-action-code-form-view',
-    templateUrl: './correctiveActionCodeFormView.html'
+    templateUrl: './correctiveActionCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService;
     dataSerice: AngularDataService;
     domain: CorrectiveActionCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     correctiveActionCodeMRUValues: any;
     record: GCaCode;
     newRecord: GCaCode;
     readOnly: boolean;
 
     constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('correctiveActionCodeFormView', angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('correctiveActionCodeFormView', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService, router);
         this.correctiveActionCodeFormViewService = correctiveActionCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = correctiveActionCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.setRecord(this.domain.currentSelectedRecord);
@@ -106,7 +117,6 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
         this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
@@ -136,11 +146,11 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

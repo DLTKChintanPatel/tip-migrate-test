@@ -1,16 +1,15 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import {GenericCodeMaintenanceUtils} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {GenericCodeMaintenanceUtils} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {CodeMaintenanceDomainInterface} from "../../../../../interfaces/codeMaintenanceDomain.interface";
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
-import {TempEmptyModel} from "../../../../../common/dataservice/domain/tempEmptyModel.model";
-import { DomainEventTypes, TabInfo } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TempEmptyModel} from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
+import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import { ProjectProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDTO.model';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProjectToProgramRelationDomainEventTypes = DomainEventTypes | "PROJECT_CHANGED";
 
@@ -39,7 +38,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
 
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmProjectToProgram953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.projecttoprogramrelation", "PROJECT_TO_PROGRAM_RELATION", "programcode");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/projecttoprogramrelation", "PROJECT_TO_PROGRAM_RELATION", "programcode");
 
         this.clear();
     }
@@ -53,12 +52,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            project: "",
-            projectDesc: ""
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -161,7 +155,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
         return this.newRecord;
     }
 
-    clearQueryData(){
+    clearQueryData() {
         this.queryData = {
             active: true,
             usingChildren : false,

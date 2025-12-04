@@ -5,7 +5,7 @@ import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGr
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
 import { ApprovalGroupSuppRelDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelDTO.model";
 import { RelationTabDomainInterface } from "src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface";
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 type ApprovalGroupEventType = "RECORD_CHANGED" | "SAVE_DATA" | "CANCEL_DATA" | "CREATE_RECORD" | "REACTIVATE_RECORD";
 
@@ -35,8 +35,6 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
     approvalGroupSupplierAccessGridData: ApprovalGroupSuppRelDTO;
     relationDataEdited: boolean;
     businessUnit: string;
-
-
 
     constructor() {
         super();
@@ -71,7 +69,6 @@ export interface ApprGroupsRequestDTOMod extends ApprGroupsRequestDTO {
     supplierNumber?: string,
     siteCode?: string
 }
-
 
 type QueryType = {
     approvalGroup?: string

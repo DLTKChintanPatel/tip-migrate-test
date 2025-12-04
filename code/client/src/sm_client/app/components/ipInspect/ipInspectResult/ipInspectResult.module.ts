@@ -1,36 +1,39 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';;
 import {IpInspectResultComponent} from "./ipInspectResult.component";
-import {IpInspectResultState} from "./ipInspectResult.state";
-import {GridModule} from "../../tipBasicComponents/grid/grid.module";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { MemoTextFindFormModule } from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {IpInspectResultState} from [state file];
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { MemoTextFindFormModule } from "src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.module";
-import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TipUidFormModule } from "../../common/uidForm/tipUidForm.module";
-import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.module";
-
+import { TipSfeClockModule } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.module";
+import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipUidFormModule } from "src/sm_client/app/components/common/uidForm/tipUidForm.module";
+import { SpcPastResultsStandaloneModule } from "src/sm_client/app/components/statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [
-                IpInspectResultState
-            ]
-        }),
-        GridModule,
-        TipInfoDrilldownModule,
+        TipTrimSpaceModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        GridModule, TipInfoDrilldownModule,
         MemoTextFindFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
@@ -41,8 +44,8 @@ import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/
         TipDownloadFileModule,
         TipUidFormModule,
         SpcPastResultsStandaloneModule,
+        IpInspectResultComponent
     ],
-    declarations: [IpInspectResultComponent]
 })
 class IpInspectResultModule { }
 

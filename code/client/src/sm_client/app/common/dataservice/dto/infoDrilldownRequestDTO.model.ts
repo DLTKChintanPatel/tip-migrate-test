@@ -10,4 +10,4 @@ export interface InfoDrilldownRequestDTO {
     drilldownType?: InfoDrillDownType;
 }
 
-export type InfoDrillDownType = Enums["INFO_DRILLDOWN_TYPE"] | INFO_DRILLDOWN_TYPE
+export type InfoDrillDownType = INFO_DRILLDOWN_TYPE

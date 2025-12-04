@@ -1,43 +1,49 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { SfeWorkOrderPriorityQueryService } from './sfeWorkOrderPriorityQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { SfeWorkOrderPriorityQueryService } from './sfeWorkOrderPriorityQuery.service';
 import {SfeWorkOrderPriorityDomain} from '../sfeWorkOrderPriority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'sfe-work-order-priority-query',
-	templateUrl: './sfeWorkOrderPriorityQuery.html'
-  })
+	templateUrl: './sfeWorkOrderPriorityQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
 export class SfeWorkOrderPriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService, angularDataService: AngularDataService, 
-        sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("sfeWorkOrderPriorityQuery", angularDataService, uiRouter, sfeWorkOrderPriorityDomain, tipSharedService);
+        sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("sfeWorkOrderPriorityQuery", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService, router);
         
         this.sfeWorkOrderPriorityQueryService = sfeWorkOrderPriorityQueryService;
         this.angularDataService = angularDataService;
         this.domain = sfeWorkOrderPriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -50,11 +56,11 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
     }
 
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "priority":     this.domain.queryData.priority,
+            "priority":     this.domain.userData.priority,
             "businessUnit": this.userData.businessUnit,
-            "rstatus":      this.domain.queryData.active ? "A" : "I"
+            "rstatus":      this.domain.userData.active ? "A" : "I"
         };
         console.log(params);
         this.sfeWorkOrderPriorityQueryService.getSfeWorkOrderPriorityList(params)

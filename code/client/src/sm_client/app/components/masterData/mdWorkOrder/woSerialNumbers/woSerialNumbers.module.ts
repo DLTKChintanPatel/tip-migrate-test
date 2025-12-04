@@ -1,27 +1,27 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { WOSerialNumbersComponent } from "./woSerialNumbers.component";
-import { woSerialNumbersState } from "./woSerialNumbers.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                woSerialNumbersState
-              ]
-        })
-
-    ],
-    declarations: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         WOSerialNumbersComponent
     ],
 })
-class WOSerialNumbersModule {};
+export class WOSerialNumbersModule {}
 
-export { WOSerialNumbersModule };

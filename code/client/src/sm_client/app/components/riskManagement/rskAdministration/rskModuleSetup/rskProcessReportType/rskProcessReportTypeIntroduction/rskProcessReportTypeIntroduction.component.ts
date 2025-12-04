@@ -1,12 +1,16 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RskProcessReportTypeIntroductionService } from './rskProcessReportTypeIntroduction.service';
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -14,12 +18,21 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'rsk-process-report-type-introduction',
-	templateUrl: './rskProcessReportTypeIntroduction.html'
+	templateUrl: './rskProcessReportTypeIntroduction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
+    ],
   })
 export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService;
@@ -27,21 +40,21 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
     vari: any[];
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeIntroduction", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskProcessReportTypeIntroduction", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
         
         this.rskProcessReportTypeIntroductionService = rskProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;
         this.domain = rskProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

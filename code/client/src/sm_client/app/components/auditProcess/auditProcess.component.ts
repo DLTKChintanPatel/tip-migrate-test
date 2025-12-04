@@ -1,6 +1,8 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Router, RouterModule } from '@angular/router';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AuditProcessCommonController } from "./auditProcessCommon.controller";
 import { AuditProcessDomain } from "./auditProcess.domain";
 import { AuditProcessService } from "./auditProcess.service";
@@ -8,33 +10,32 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { TipDownloadFileComponent } from './../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipEmailReportComponent } from './../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { NotificationService } from '../../common/notification/notification.service';
-import { AuditListResponseDTO } from '../../common/dataservice/dto/auditListResponseDTO.model';
-import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
-import { AmType } from '../../common/dataservice/domain/amType.model';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { AmDeleteScheduledAuditRequestDTO } from '../../common/dataservice/dto/amDeleteScheduledAuditRequestDTO.model';
-import { AmReactivateScheduledAuditRequestDTO } from '../../common/dataservice/dto/amReactivateScheduledAuditRequestDTO.model';
-import { AuditSchedulingTypeRequestDTO } from '../../common/dataservice/dto/auditSchedulingTypeRequestDTO.model';
-import { AmReverseAuditRequestDTO } from '../../common/dataservice/dto/amReverseAuditRequestDTO.model';
-import { AmTypeUpdateSaveRequestDTO } from '../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
-import { AmReportRequestDTO } from '../../common/dataservice/dto/amReportRequestDTO.model';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { AuditListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResponseDTO.model';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AmDeleteScheduledAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amDeleteScheduledAuditRequestDTO.model';
+import { AmReactivateScheduledAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReactivateScheduledAuditRequestDTO.model';
+import { AuditSchedulingTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditSchedulingTypeRequestDTO.model';
+import { AmReverseAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReverseAuditRequestDTO.model';
+import { AmTypeUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
+import { AmReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amReportRequestDTO.model';
 import { copyLinkToClipboard } from '../../utils/clipboardUtils';
-import { auditIdentificationState } from './auditIdentification/auditIdentification.state';
-import { AuditListResultDTO } from '../../common/dataservice/dto/auditListResultDTO.model';
+import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
-import { isNullOrUndefined } from '@uirouter/core';
 import { AuditListComponent } from './auditList/auditList.component';
-import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderQueryType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
-import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
+import { popupOkClickType, TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
 import { getCustomerName } from '../../utils/customerUtils';
-import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -49,15 +50,26 @@ type ProcessReportOption = {
 
 @Component({
     selector: 'audit-process',
-    templateUrl: './auditProcess.html'
-})
+    templateUrl: './auditProcess.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        TipAuditTrailComponent,
+        TipDownloadFileComponent,
+        TipEmailReportComponent,
+        TipPopupComponent,
+        TipNavigationBarComponent
+    ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;
     amTypeListGridConfig: TipGridConfig<AmType>;
     amTypeListGridData: AmType[];
     processReport: ProcessReportOption;
     isSubscribed: boolean = false;
-  
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDown.componentSetter(element);
@@ -78,11 +90,8 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     
     private isNavigating: boolean = false;
     
-    constructor(public auditProcessService: AuditProcessService, 
-            public domain: AuditProcessDomain, 
-            public notificationService: NotificationService,
-            public tipSharedService: TipSharedService) {
-        super('auditProcess', auditProcessService, domain, tipSharedService, notificationService);
+    constructor(public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, protected router: Router) {
+        super('auditProcess', auditProcessService, domain, tipSharedService, notificationService, router);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
@@ -180,13 +189,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
         this.auditProcessService.deleteAudit(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
 					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
-                    this.uiRouter.stateService.go('app.auditprocess.auditlist');
+                    this.navigate(['/app/auditprocess/auditlist']);
                 }
             });
     }
@@ -212,10 +221,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (!this.domain.recordChanged) {
             return false;
         }
-        if (this.uiRouter.globals.current.name == 'app.auditprocess.auditresult' || 
+        if (this.navigationService.getCurrentState().name == '/app/auditprocess/auditresult' || 
             (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T")) {
             if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly  && this.canEditThisRecord) { //TWJ-9568
-                if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+                if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult') {
                     if (this.domain.auditCriteriaAndDetails) {
                         res = true;
                     } else {
@@ -246,7 +255,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     isHidden(){
-        if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist'){
+        if(this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditlist'){
             return true;
         }else{
             return false;
@@ -293,12 +302,12 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
         this.auditProcessService.reactivateAudit(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', {'data': data.message});
+                    this.navigate(['/error'], {'data': data.message});
                 } else {
                     this.reloadList(data);
-                    this.uiRouter.stateService.go('app.auditprocess.auditlist');
+                    this.navigate(['/app/auditprocess/auditlist']);
                 }
             });
     }
@@ -330,7 +339,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         };
         this.auditProcessService.getAuditSchedulingTypeSelect(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.amTypeListGridData = data;
                 showModal('#AmTypeSelect');
             });
@@ -346,7 +355,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.amTypeListGridComponent.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -355,7 +364,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -365,7 +374,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             switch (e.event.key) {
                 case "Enter":
                     e.handled = true;
@@ -462,7 +471,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditidentification', newAuditParams, { "reload": 'app.auditprocess.auditidentification' });
+        this.navigate(['/app/auditprocess/auditidentification'], newAuditParams );
     }
 
     //unlockAudit
@@ -485,7 +494,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewInitializeButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() != 'app.auditprocess.auditidentification') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() != '/app/auditprocess/auditidentification') {
             return canView;
         }
         if (
@@ -509,17 +518,17 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewReassignButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditlist') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditlist') {
             //
         }
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditidentification') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditidentification') {
             if (this.domain.amRecord && !this.domain.isAuditReadOnly && !this.isAmSchedulingDisabled && !this.domain.lockedByOther) {
                 canView = true;
             } else {
                 canView = false;
             }
         }
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult') {
             //
         }
         return canView;
@@ -531,7 +540,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewGenerateCAButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && this.domain.caRequired) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && this.domain.caRequired) {
             canView = true;
         }
         return canView;
@@ -547,7 +556,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewOfflineButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && !this.domain.isFromUIConfiguration && !this.domain.isAuditReadOnly) {
             canView = true;
         }
         return canView;
@@ -559,7 +568,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewCompleteButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult' && !this.domain.isFromUIConfiguration) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult' && !this.domain.isFromUIConfiguration) {
             canView = true;
         }
         return canView;
@@ -579,7 +588,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     viewReverseButton() {
         let canView = false;
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.auditprocess.auditresult') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/auditprocess/auditresult') {
             return canView;
         }
         if (this.domain.getCurrentGridResults().length > 0 && !this.isReocredReadOnly() && this.domain.getSelectedListRow()) {
@@ -614,9 +623,9 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
         this.auditProcessService.reverseAudit(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], {"data": data.message});
                 } else {
                     let auditList = this.domain.getAuditList();
                     auditList[this.domain.currentAuditRecordIndex] = data.amRecord;
@@ -638,7 +647,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             } else {
                 this.clearRecordChanged();
                 this.clearHeaderInfo();
-                this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist');
+                this.navigate(['/app/auditprocess/auditlist']);
             }
         });
     }
@@ -684,7 +693,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     validateRequestData() {
         let isValid = true;
         if (!this.domain.sequenceNumber) {
-            $log.info("Select Audit before continue.");
+            // TODO: Fix hlog usage - $log.info("Select Audit before continue.");
             isValid = false;
         }
         return isValid;
@@ -763,7 +772,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo = this.domain.stateToReturn;
-            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+            this.navigate([stateToGo], params);
             this.domain.stateToReturn = null;
         }
     }
@@ -781,14 +790,13 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     copyToClipboard(): void {
         const amRecord: AuditListResultDTO = this.domain.getSelectedListRow();
         const params: ClipboardLinkParamsType = {
-            "state"        : auditIdentificationState.name,
+            "state"        : "/app/auditprocess/auditidentification",
             "snKey"        : "amsn",
             "snValue"      : amRecord.amsn.toString(),
             "businessUnit" : amRecord.businessUnit
         };
         copyLinkToClipboard(params);
     }
-
 
     async loadListForAuditDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
         if (!isNullOrUndefined(qsource) && qsource == 'QF') {
@@ -833,7 +841,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         
     }  
 
-    
     ncPopuDataClickOk(data: popupOkClickType) : void {
         this.domain.popupOkClickedData = data;
         this.domain.dispatchEvent("POP_UP_DATA_OK_CLICKED");

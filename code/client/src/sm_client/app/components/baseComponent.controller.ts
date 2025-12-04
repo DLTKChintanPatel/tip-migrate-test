@@ -5,7 +5,8 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Transition, UIRouter } from '@uirouter/core';
+import { NavigationService } from '../services/navigation.service';
+import { Router } from '@angular/router';
 import { hideModal, makeAllTipUsedModalResizableAndDraggable, showModal, unhideBackgroundTab } from '../utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from '../utils/tipElementUtils';
 import {environment} from "../../../environments/environment";
@@ -16,25 +17,26 @@ import { TipAttachmentSettings } from './tipBasicComponents/tip-attachment-bar/t
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getRestrictSupplierParamInfoObj, getVariMessage } from '../utils/tipUtils';
 import { firstValueFrom } from '../utils/observableUtils';
-import { LoadLayoutRequestDTO } from '../common/dataservice/dto/loadLayoutRequestDTO.model';
-import { SaveLayoutRequestDTO } from '../common/dataservice/dto/saveLayoutRequestDTO.model';
+import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
+import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { SupplierRestrictionObj } from '../types/tipBasicTypes';
 import { map } from 'rxjs/operators';
-import { InterfaceProfileRequestDTO } from '../common/dataservice/dto/interfaceProfileRequestDTO.model';
-import { InterfaceProfileListResponseDTO } from '../common/dataservice/dto/interfaceProfileListResponseDTO.model';
+import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';
+import { InterfaceProfileListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileListResponseDTO.model';
 import { dateToFrmtDateDetailed, frmtDateToDate } from '../utils/dateUtils';
-import { RecordLockingRequestDTO } from '../common/dataservice/dto/recordLockingRequestDTO.model';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
 import { Enums, MESSAGE_DIALOG_BOX } from './common/enums-angular';
 import { AppDomain } from '../app.domain';
-import { AngularDataService } from '../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isValueInList } from '../utils/listUtils';
-import { DmWhereUsedChangeRequestDTO } from '../common/dataservice/dto/dmWhereUsedChangeRequestDTO.model';
-import { NotificationService } from '../common/notification/notification.service';
+import { DmWhereUsedChangeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedChangeRequestDTO.model';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { SupplierRestrictOptions } from './common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TraceableElementDTO } from '../common/dataservice/dto/traceableElementDTO.model';
-import { UserData } from '../common/user/user';
-import { RecordLockStatusDTO } from '../common/dataservice/dto/recordLockStatusDTO.model';
+import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
+import { UserData } from 'src/sm_client/app/common/user/user';
+import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
+import { DomainInterface } from '../interfaces/domain.interface';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -80,13 +82,10 @@ class BaseComponentController {
     angularDataService: AngularDataService;
     recordLockIsProcessing: boolean;
 
-    constructor(public name: string, angularDataService: AngularDataService, public uiRouter: UIRouter,
-        domain: DomainInterface|null, public tipSharedService: TipSharedService) {
+    constructor(public name: string, angularDataService: AngularDataService, public navigationService: NavigationService, domain: DomainInterface|null, public tipSharedService: TipSharedService, protected router: Router) {
         this.angularDataService = angularDataService;
         USER.set(this, this.angularDataService.getUser());
         this.initialize();
-        this.stateTransitionList = [ "app.ipinspection.ipinspectiondetail", "app.nonconformance.nccreate", "app.nonconformance.ncclosure", "app.nonconformance.ncdispositionmanager", "app.nonconformance.nctaskplan", "app.traceableconfiguration.tcdetail" ];
-        this.stateToList = [ "app.transfer", "app.dashboard", /*"app.auditscheduling",*/ "app.auditprocessing", "app.correctiveaction", "app.nonconformance.nclist", "app.auditprocess.auditlist", "app.ipinspection.ipinspectionlist", "app.wostatus", "app.processmonthlyresults", "app.suppliermaster.supplierquery" ];
         this.selectBoxInstance = {}; //dropdown menu of config list
         this.selectedGridLayoutConfig = {};
         this.gridConfigList = {};
@@ -194,27 +193,27 @@ class BaseComponentController {
     }
 
     registerDefaultTransitionStart() {
-        this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
-            return this.beforeTransitionStart(transition)
-        });
+        // this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
+        //     return this.beforeTransitionStart(transition)
+        // });
     }
 
-    beforeTransitionStart(transition: Transition) {
-        // Update StateInfoService before cleanup to ensure component constructors see correct state
-        let stateInfo = {
-            currentState: transition.to().name,
-            previousState: transition.from().name,
-            currentStateParams: transition.targetState().params()
-        };
-        this.tipSharedService.stateInfoService.setTransitionInfo(stateInfo);
-        
-        let stateTransitionInfo: StateTransitionInfo = {
-            goingToState: transition.to().name,
-            leavingState: transition.from().name,
-            goingToStateParams: transition.targetState().params(),
-        }
-        return this.cleanup("stateChange", stateTransitionInfo);
-    }
+    // beforeTransitionStart(transition: Transition) {
+    //     // Update StateInfoService before cleanup to ensure component constructors see correct state
+    //     let stateInfo = {
+    //         currentState: transition.to().name,
+    //         previousState: transition.from().name,
+    //         currentStateParams: transition.targetState().params()
+    //     };
+    //     this.tipSharedService.stateInfoService.setTransitionInfo(stateInfo);
+
+    //     let stateTransitionInfo: StateTransitionInfo = {
+    //         goingToState: transition.to().name,
+    //         leavingState: transition.from().name,
+    //         goingToStateParams: transition.targetState().params(),
+    //     }
+    //     return this.cleanup("stateChange", stateTransitionInfo);
+    // }
 
     deregisterAllEvents() {
         const deregisterFunctions = [this.deregisterTransitionOnStart]
@@ -473,7 +472,7 @@ class BaseComponentController {
         if(!isSamlUser) {
             this.springlogout();
         }
-        
+
     }
 
     samlUserLogout() {
@@ -928,7 +927,7 @@ class BaseComponentController {
 
     navigateToUnAuthorizedState(errorMsg) {
         let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-        this.uiRouter.stateService.go('error', { "data": message });
+        this.navigate(['/error'], { queryParams: { "data": message } });
     }
 
     // Some screens are common in multiple module, e.g Operation Code, DM Task Plan Template,
@@ -1826,86 +1825,86 @@ class BaseComponentController {
         navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
             if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
                 document.title = "TIPQA";
-                this.uiRouter.stateService.go('app.dashboard', {}, { "reload": true});
+                this.navigate(['/app/dashboard'], {});
                 return;
             }
             if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
                 document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfelist',  {}, { "reload": true });
+                this.navigate(['/app/shopfloorexecution/sfelist'], {});
                 return;
             }
             if ( this.userData.licenseInfo.am && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.AMfrmAMAudit384 ) {
-                this.uiRouter.stateService.go('app.auditprocess.auditlist');
+                this.navigate(['/app/auditprocess/auditlist']);
                 return;
             }
             if ( this.userData.licenseInfo.ca && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CAfrmCaProcess1 ) {
-                this.uiRouter.stateService.go('app.correctiveaction.calist');
+                this.navigate(['/app/correctiveaction/calist']);
                 return;
             }
             if ( this.userData.licenseInfo.ch && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
-                this.uiRouter.stateService.go('app.complainthandling.chlist');
+                this.navigate(['/app/complainthandling/chlist']);
                 return;
             }
             if ( this.userData.licenseInfo.dm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
-                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmlist');
+                this.navigate(['/app/documentmanagement/dmprocess/dmlist']);
                 return;
             }
             if ( this.userData.licenseInfo.ip && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
-                this.uiRouter.stateService.go('app.ipinspect.ipinspectlist');
+                this.navigate(['/app/ipinspect/ipinspectlist']);
                 return;
             }
             if ( this.userData.licenseInfo.nc && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.NCfrmNcProcess65 ) {
-                this.uiRouter.stateService.go('app.nonconformance.nclist');
+                this.navigate(['/app/nonconformance/nclist']);
                 return;
             }
             if ( this.userData.licenseInfo.ri && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
-                this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionlist');
+                this.navigate(['/app/receivinginspection/receivinginspectionlist']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
-                this.uiRouter.stateService.go('app.suppliermaster.supplierquery');
+                this.navigate(['/app/suppliermaster/supplierquery']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
-                this.uiRouter.stateService.go('app.suppliermanagement.letterdistribution');
+                this.navigate(['app/suppliermanagement/letterdistribution']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmCalcRating3 ) {
-                this.uiRouter.stateService.go('app.processmonthlyresults.receivingdelivery');
+                this.navigate(['/app/processmonthlyresults/receivingdelivery']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmRiPoLineItem3 ) {
-                this.uiRouter.stateService.go('app.suppliermanagement.purchasingdetail.gridview');
+                this.navigate(['/app/suppliermanagement/purchasingdetail/gridview']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ) {
-                this.uiRouter.stateService.go('app.suppliermanagement.supplierrecovery');
+                this.navigate(['/app/suppliermanagement/supplierrecovery']);
                 return;
             }
             if ( this.userData.licenseInfo.sm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3 ) {
-                this.uiRouter.stateService.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
+                this.navigate(['/app/suppliermanagement/viewmonthlyresults/suppliergridview']);
                 return;
             }
             if ( this.userData.licenseInfo.tm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
-                this.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+                this.navigate(['/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist']);
                 return;
             }
             if ( this.userData.licenseInfo.tcm && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
-                this.uiRouter.stateService.go('app.inventorymaster.inventorymasterlist');
+                this.navigate(['/app/inventorymaster/inventorymasterlist']);
                 return;
             }
             if ( this.userData.licenseInfo.rsk && workFlowTab != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RSKfrmRskProcess1114 ) {
-                this.uiRouter.stateService.go('app.riskmanagement.rsklist');
+                this.navigate(['/app/riskmanagement/risklist']);
                 return;
             }
             if (workFlowTab == this.enums.MODULE_NAME.SFE) {
                 if (!isNullOrEmpty(sfeLoadUrl)) {
-                    this.uiRouter.stateService.go(sfeLoadUrl);
+                    this.navigate([this.convertStateToRoute(sfeLoadUrl)]);
                 } else {
-                    this.uiRouter.stateService.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+                    this.navigate(['/app/shopfloorexecution/sfelist'], { queryParams: { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } });
                 }
             } else {
-                this.uiRouter.stateService.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+                this.navigate(['/app/dashboard'], { queryParams: { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } });
             }
         }
 
@@ -2297,6 +2296,45 @@ class BaseComponentController {
         return message;
     }
     /* Record Lock End */
+
+    /**
+     * Schedule component for reload on next navigation
+     * Uses NavigationService for enterprise-level component reload management
+     * @param url Current URL for component path extraction
+     */
+    protected navigateWithReload(urlOrState?: string | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = true): Promise<boolean> {
+        let currentUrl = this.getURLFromState(urlOrState);
+        return this.navigationService.navigateWithReload(currentUrl, queryParams, inherit);
+    }
+
+    protected navigate(urlOrState?: any[] | { name: string; url: string; params?: any }, queryParams?: any, inherit: boolean = true): Promise<boolean> {
+        if (Array.isArray(urlOrState) && urlOrState.length > 0) {
+            return this.navigationService.navigate(urlOrState, queryParams, inherit);
+        } else if (urlOrState && typeof urlOrState === 'object' && !Array.isArray(urlOrState)) {
+            const url = urlOrState.url;
+            return this.navigationService.navigate([url], queryParams, inherit);
+        }
+    }
+
+    protected getURLFromState(urlOrState?: string | { name: string; url: string; params?: any }) {
+        if (urlOrState && typeof urlOrState === 'string') {
+            return urlOrState;
+        } else if (urlOrState && typeof urlOrState === 'object') {
+            return urlOrState.url || this.router.url;
+        } else {
+            return this.router.url;
+        }
+    }
+
+    /**
+     * Converts UI-Router state names to Angular routes
+     * Uses NavigationService for comprehensive mapping
+     * @param stateName UI-Router state name (e.g., 'app.shopfloorexecution.sfelist')
+     * @returns Angular route path (e.g., '/app/shopfloorexecution/sfelist')
+     */
+    protected convertStateToRoute(stateName: string): string {
+        return this.navigationService.getRouteForState(stateName);
+    }
 }
 
 export default BaseComponentController;

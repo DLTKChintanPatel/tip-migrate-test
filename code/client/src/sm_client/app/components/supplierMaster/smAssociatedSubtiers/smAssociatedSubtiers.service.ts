@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { SubtierSupplierAddDTO } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierAddDTO.model';
 import { SubtierSupplierDeleteDTO } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierDeleteDTO.model';
 import { SubtierSupplierListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/subtierSupplierListResponseDTO.model';

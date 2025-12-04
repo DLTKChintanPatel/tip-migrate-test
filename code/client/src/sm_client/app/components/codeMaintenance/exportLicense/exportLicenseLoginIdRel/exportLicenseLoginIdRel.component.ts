@@ -1,30 +1,41 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
+import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { ExportLicenseLoginIdRelService } from './exportLicenseLoginIdRel.service';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'export-license-loginid-rel',
-    templateUrl: './exportLicenseLoginIdRel.html'
+    templateUrl: './exportLicenseLoginIdRel.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    DxTextBoxModule,
+    GridComponent,
+    LoginIdFindFormComponent
+  ]
 })
 export class ExportLicenseLoginIdRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectLoginIdFindForm: boolean;
     loginIdRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
@@ -45,8 +56,8 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
     orignalGridData: AcExportLicenseDetailDTO[];
 
     constructor(private exportLicenseLoginIdRelService: ExportLicenseLoginIdRelService, exportLicenseLoginIdRelDomain: ExportLicenseDomain, 
-        tipSharedService: TipSharedService) {
-        super("exportLicenseLoginIdRel", exportLicenseLoginIdRelDomain, tipSharedService, exportLicenseLoginIdRelService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("exportLicenseLoginIdRel", exportLicenseLoginIdRelDomain, tipSharedService, exportLicenseLoginIdRelService, router);
 
         this.domain = exportLicenseLoginIdRelDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -131,7 +142,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelation = e.data;
@@ -152,7 +163,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             }
         };
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
             if (e.data && e.data.acExportLicenseDetailPk == 0 && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 
@@ -168,7 +179,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.recordEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -179,7 +190,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         };
 
         gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             this.setParamOnError();
             if (e.data.loginId || e.data.loginId === "" && e.data.loginId !== "") {
                 e.data.loginId = lodash.toUpper(e.data.loginId);

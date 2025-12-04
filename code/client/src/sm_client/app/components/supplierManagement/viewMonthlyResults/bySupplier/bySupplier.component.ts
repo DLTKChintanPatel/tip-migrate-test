@@ -1,6 +1,8 @@
+import { NavigationService } from "../../../../services/navigation.service";
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -11,34 +13,39 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'by-supplier',
     templateUrl: './bySupplier.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class BySupplier extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     bySupplierService: BySupplierService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
-    uiRouter: UIRouter;
     vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService
     gridContainer: string;
     viewMonthBySupGenericName: string;
     gridConfig: TipGridConfig<SupplierRating>;
-
     displayMonth: number;
     displayYear: number;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(bySupplierService: BySupplierService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super("bySupplier", angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, router: Router) {
+        super("bySupplier", angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService, router);
         this.bySupplierService = bySupplierService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = "bySupplierGridView";
@@ -59,7 +66,6 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
         super.onDestroy();
     }
 
-    
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.viewMonthBySupGenericName, this.dataGrid.getGridInstance());
         let self = this;
@@ -87,12 +93,10 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady', e );
             superOnContentReady(e);  
             e.component.selectRowsByIndexes([0])
         }
-        gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
+        gridConfig['onSelectionChanged'] = (e) => {
             if(e.selectedRowsData.length){
                 this.displayYear = e.selectedRowsData[0].ratingYear; 
                 this.displayMonth = e.selectedRowsData[0].ratingMonth; 

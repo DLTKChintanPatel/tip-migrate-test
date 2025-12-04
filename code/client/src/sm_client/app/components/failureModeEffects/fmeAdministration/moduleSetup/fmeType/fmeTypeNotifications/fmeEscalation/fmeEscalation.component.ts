@@ -1,15 +1,24 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeService } from './../../fmeType.service';
+import { Router } from '@angular/router';import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from './../../fmeType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLoadedChildHelper';
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-escalation',
-    templateUrl: './fmeEscalation.html' 
+    templateUrl: './fmeEscalation.html' ,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent
+    ]
 })
 export class FmeEscalationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;
@@ -20,8 +29,8 @@ export class FmeEscalationComponent extends FmeTypeCommonController implements O
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeEscalation", domain, tipSharedService, fmeTypeService);
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeEscalation", domain, tipSharedService, fmeTypeService, router);
     }
     
     ngOnInit(): void {
@@ -46,4 +55,4 @@ export class FmeEscalationComponent extends FmeTypeCommonController implements O
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

@@ -1,54 +1,60 @@
-// LINT_TAG E97E07D7DC3853843E7ED05C2B65112759FE82AEFF87BED7004BCE082590DD9C
 'use strict';
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import {EventsDomain} from "../../codeMaintenance/events/events.domain";
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {TipQaUiElement, TipQaUiElementId} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {EventsDomain} from "src/sm_client/app/components/codeMaintenance/events/events.domain";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipQaUiElement, TipQaUiElementId} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsViewEventService } from "./logEventsViewEvent.service";
-import lodash from "lodash";
-import $log from 'hlog';
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { SerialAssignFindFormComponent } from "../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
+import * as lodash from 'lodash';
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { SerialAssignFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
 import {
     dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate
 } from "src/sm_client/app/utils/dateUtils";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal, hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import {LogEventsCommonController} from "../logEventsCommon.controller";
-import {SnEvent} from "../../../common/dataservice/domain/snEvent.model";
+import {SnEvent} from "src/sm_client/app/common/dataservice/domain/snEvent.model";
 import {
     EnableCustomDataCaptureRequestDTO
-} from "../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import {firstValueFrom} from "../../../utils/observableUtils";
-import {CustomElementGetRequestDTO} from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
-import {GetRelatedSegmentListRequestDTO} from "../../../common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
-import {GetEventSegmentRelListRequestDTO} from "../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
+import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import {GetRelatedSegmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
+import {GetEventSegmentRelListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
 import {
     CustomElementGetSaveDataRequestDTO
-} from "../../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {WorkOrderRequestDTO} from "../../../common/dataservice/dto/workOrderRequestDTO.model";
-import {SnLogEventDTO} from "../../../common/dataservice/dto/snLogEventDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import {WorkOrderRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import {SnLogEventDTO} from "src/sm_client/app/common/dataservice/dto/snLogEventDTO.model";
 import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
-import {SaveLayoutRequestDTO} from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
-import {CustomElementDTO} from "../../../common/dataservice/dto/customElementDTO.model";
-import {CreateLogEventRequestDTO} from "../../../common/dataservice/dto/createLogEventRequestDTO.model";
-import {isNullOrEmpty} from "../../../utils/objectUtils";
-import {LoadLayoutRequestDTO} from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import {SaveLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import {CustomElementDTO} from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import {CreateLogEventRequestDTO} from "src/sm_client/app/common/dataservice/dto/createLogEventRequestDTO.model";
+import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import {LoadLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {AttachmentModuleName} from "../../baseComponent.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
 
 interface LooseObject {
     [key: string]: any
@@ -56,15 +62,30 @@ interface LooseObject {
 
 @Component({
     selector : 'log-events-view-event',
-    templateUrl: './logEventsViewEvent.html'
+    templateUrl: './logEventsViewEvent.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent,
+        TipAttachmentBarComponent,
+        DataSegmentFindFormComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        SerialAssignFindFormComponent
+    ]
 })
-
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     logEventsViewEventService : LogEventsViewEventService;
     angularDataService : AngularDataService;
     vari: any[];
     domain: LogEventsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     isFromUIConfig: boolean;
     uiconfigdomain: EventsDomain;
@@ -82,14 +103,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     generalView: TipQaUiElement[] = [];
 
-
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsAttachmentUiConfig") commentsAttachmentUiConfig: TipAttachmentBarComponent;
     @ViewChild('infoModal', {static: false}) infoModal: ElementRef;
     @ViewChild('eventDetails', {static: false}) eventDetails: ElementRef;
-
 
     lockTraceability: boolean;
     hasCustomElement: boolean;
@@ -108,7 +127,6 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     saveCustomDataFromOtherModule: boolean;
     allAttachmentBarSettings: TipAttachmentSettings[];
     standalone: boolean;
-
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
@@ -130,22 +148,29 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.serialAssignFindForm.componentSetter(e);
     }
 
-
     constructor(logEventsViewEventService : LogEventsViewEventService, logEventsDomain: LogEventsDomain,
-                tipSharedService: TipSharedService, eventsDomain : EventsDomain){
-        super("logEventsViewEvent", logEventsDomain, tipSharedService );
+                tipSharedService: TipSharedService, eventsDomain : EventsDomain, protected router: Router){
+        super("logEventsViewEvent", logEventsDomain, tipSharedService, router);
         this.logEventsViewEventService = logEventsViewEventService;
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.eventsDomain = eventsDomain;
+
+        // MIGRATION: Initialize objects to prevent undefined errors in template
+        this.eventRecord = {};
+        this.customElementData = {};
+        this.record = {};
+        this.generalView = [];
+        this.adminDrawerView = [];
+        this.allAttachmentBarSettings = [];
     }
 
     ngOnInit(): void {
         super.onInit();
         this.eventRecord = {};
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
         this.subscribeToEventQueueService(this.eventsDomain,"RECORD_CHANGED", () => {
@@ -616,7 +641,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 "businessUnit": this.uiconfigdomain.currentSelectedRecord.businessUnit,
                 "layoutObject": uiLayoutString
             };
-            $log.info("UI Layout save obj:", params);
+            // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
             super.saveUILayout(params).then(result => {
                 if (result.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ERROR_SAVING_UI_LAYOUT') + ' ' + this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -645,7 +670,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
@@ -1306,11 +1331,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && this.uiconfigdomain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

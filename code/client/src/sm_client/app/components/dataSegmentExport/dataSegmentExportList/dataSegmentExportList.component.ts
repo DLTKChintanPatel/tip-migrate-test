@@ -1,23 +1,31 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { DataSegmentExportDTO } from './../../../common/dataservice/dto/dataSegmentExportDTO.model';
+import * as lodash from 'lodash';
+import { DataSegmentExportDTO } from 'src/sm_client/app/common/dataservice/dto/dataSegmentExportDTO.model';
+import { Router } from '@angular/router';
 import { DataSegmentExportCommonController } from './../DataSegmentExportCommon.controller';
-import { TipGridConfig } from './../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipSharedService } from './../../../sharedTools/tipSharedService.service';
 import { DataSegmentExportService } from './../dataSegmentExport.service';
 import { DataSegmentExportDomain, DataSegmentExportDTOExtendedType } from './../dataSegmentExport.domain';
 import { DataSegmentExportListService } from './dataSegmentExportList.service';
-import { GridHelper } from './../../tipBasicComponents/grid/gridHelper.util';
-import { QueryBuilderQueryType, QueryParamsType } from './../../tipBasicComponents/query-builder/query-builder.types';
-import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { QueryBuilderQueryType, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'data-segment-export-list',
-    templateUrl: './dataSegmentExportList.html' 
+    templateUrl: './dataSegmentExportList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        QueryBuilderComponent,
+        GridComponent
+    ]
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -28,9 +36,9 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
     startingIdentifier: number;
     @ViewChild(GridComponent) dataSegmentExportListGrid: GridComponent;
 
-    constructor(private dataSegmentExportListService: DataSegmentExportListService, public domain: DataSegmentExportDomain, 
-        public tipSharedService: TipSharedService, public dataSegmentExportService: DataSegmentExportService) {
-        super("dataSegmentExportList", domain, tipSharedService, dataSegmentExportService);
+    constructor(private dataSegmentExportListService: DataSegmentExportListService, public domain: DataSegmentExportDomain,
+        public tipSharedService: TipSharedService, public dataSegmentExportService: DataSegmentExportService, protected router: Router) {
+        super("dataSegmentExportList", domain, tipSharedService, dataSegmentExportService, router);
 
         this.domain.clear();
         this.dataSegmentExportGridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DATA_SGEMENT_EXPORT_GRID_CONTAINER;
@@ -79,7 +87,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
 
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superContentReady(e);
             if (this.domain.dataSegmentExportListGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -109,9 +117,9 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
         }
 
         params.businessUnit = this.userData.businessUnit;
-        $log.info('queryData: ', params);
+        // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.dataSegmentExportListService.getDataSegmentExportListing(params).subscribe(data => {
-            $log.info('getDataSegmentExportListing: ', data);
+            // TODO: Fix hlog usage - $log.info('getDataSegmentExportListing: ', data);
             if ( data.message ) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

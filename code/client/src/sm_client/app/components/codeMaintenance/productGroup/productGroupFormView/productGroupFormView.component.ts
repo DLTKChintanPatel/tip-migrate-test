@@ -1,33 +1,41 @@
-// LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
 'use strict';
-import $log from 'hlog';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ProductGroupFormViewService } from './productGroupFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import {UIRouter} from '@uirouter/angular';
-import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
-import lodash from "lodash"
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
+import * as lodash from 'lodash';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { DxCheckBoxModule } from 'devextreme-angular';
 
 @Component({
 	selector: 'product-group-form-view',
-	templateUrl: './productGroupFormView.html'
+	templateUrl: './productGroupFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class ProductGroupFormView extends ProductGroupCommonController implements OnInit, OnDestroy {
-
     productGroupFormViewService: ProductGroupFormViewService;
     domain: ProductGroupDomain;
     record: ChProductGroup;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('productGroupFormView', angularDataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('productGroupFormView', angularDataService, navigationService, productGroupDomain, tipSharedService, router);
 
         this.productGroupFormViewService = productGroupFormViewService;
         this.domain = productGroupDomain;
@@ -39,7 +47,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
             this.record = lodash.cloneDeep(this.getNewProductGroupRecord());
             this.isViewOnly();
         }
-
     }
 
     ngOnInit(): void {
@@ -73,7 +80,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
             this.record = lodash.clone(this.domain.currentSelectedRecord);
             this.isViewOnly();
         });
-
     }
 
     ngOnDestroy(): void {
@@ -98,8 +104,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
         }
     }
 
-
-
     saveData(record) {
         let params = {
             "isNew":              this.domain.newRecord,
@@ -110,7 +114,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
 
         this.productGroupFormViewService.saveUpdateProductGroup( params )
             .subscribe( data => {
-                $log.info( 'productGroup: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
@@ -141,11 +144,11 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -159,8 +162,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
         }
         return true;
     }
-
-
 
 }
 

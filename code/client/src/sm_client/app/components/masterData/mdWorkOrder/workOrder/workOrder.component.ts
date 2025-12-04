@@ -1,20 +1,23 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WorkOrderService } from "./workOrder.service";
-import $log from 'hlog';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { WorkOrderAssociatedPlanRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderAssociatedPlanRequestDTO.model";
 import { WorkOrderCompleteRequest } from "src/sm_client/app/common/dataservice/dto/workOrderCompleteRequest.model";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
@@ -28,12 +31,33 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import NonconformanceService from "../../../nonconformance/nonconformance.service";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
-
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'work-order-',
-    templateUrl: './workOrder.html'
-})
+    templateUrl: './workOrder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        CapitalizeDirective,
+        ValidateNumber,
+        TipTrueFalseValueDirective,
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        CustomerFindFormComponent,
+        RouteCodeFindFormComponent,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
+    ],})
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
     workOrderData: WorkOrderQueryResultMod;
@@ -105,10 +129,9 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
-   
 
-    constructor(private workOrderService: WorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, public nonconformanceService: NonconformanceService) {
-        super('workOrder', domain, tipSharedService);
+    constructor(private workOrderService: WorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, public nonconformanceService: NonconformanceService, protected router: Router) {
+        super('workOrder', domain, tipSharedService, router);
     ;
     }
     ngOnInit(): void {
@@ -155,7 +178,6 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             };
         }
     }
-
 
     loadWorkOrder(): void {
         this.isDataLoading = true;
@@ -208,7 +230,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             "businessUnit": this.userData.businessUnit
         };
         this.workOrderService.getPreWOQueryData(params).subscribe(data => {
-            $log.info("getPreWOQueryData: ", data);
+            // TODO: Fix hlog usage - $log.info("getPreWOQueryData: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -307,7 +329,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 this.angularDataService.addMRUEntry('customerNumberMRU', this.workOrderData.customerId);
             }
             this.workOrderService.saveOrUpdateWorkOrderData(params).subscribe(data => {
-                $log.info('woList: ', data);
+                // TODO: Fix hlog usage - $log.info('woList: ', data);
                 if (data.message) {
                     if (data.message == "DUPLICATE_WORK_ORDER") {
                         let warningMessage = this.vari[0].DUPLICATE_WORK_ORDER_EXISTS;
@@ -397,7 +419,6 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         }
     }
 
-    
     convertDates( elem ): void {
         if ( elem.adddate ) {
             elem.adddate = dateToFrmtDateYyyyMmDd(new Date(elem.adddate));
@@ -418,8 +439,6 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             elem.hostLastImportDate = new Date(elem.hostLastImportDate);
         }
     }
-
-   
 
     checkViewOnlyState(): void {
         this.viewOnlyState = this.domain.screenIsViewOnly ||
@@ -527,7 +546,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     }
 
     populatePartData(pn): void {
-        $log.info("populatePartData: ", pn);
+        // TODO: Fix hlog usage - $log.info("populatePartData: ", pn);
         this.workOrderData.partRevision = pn.partRevision;
         if ( pn.snPattern ) {
             this.workOrderData.snPattern = pn.snPattern;
@@ -553,7 +572,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             "workOrder":    this.workOrderData.workOrder ? this.workOrderData.workOrder.toUpperCase() : ""
         };
         this.workOrderService.validatePartNumAndPopulateData(params).subscribe(data => {
-            $log.info('partValidateAndData: ', data);
+            // TODO: Fix hlog usage - $log.info('partValidateAndData: ', data);
             if (data.message) {
                 let warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -810,7 +829,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
 
             this.workOrderService.getWoOpStepRel(params)
                 .subscribe(data => {
-                    $log.info('operationList: ', data);
+                    // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -831,7 +850,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
 
         this.workOrderService.woCloseValidation(params)
             .subscribe(data => {
-                $log.info('operationList: ', data);
+                // TODO: Fix hlog usage - $log.info('operationList: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -923,11 +942,11 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

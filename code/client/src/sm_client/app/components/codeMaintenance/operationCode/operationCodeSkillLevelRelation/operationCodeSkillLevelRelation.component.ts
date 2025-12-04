@@ -2,26 +2,25 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeSkillLevelRelationService } from './operationCodeSkillLevelRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { map } from 'rxjs/operators';
-import BaseComponentController from '../../../baseComponent.controller';
-import { InspectionSkillLevelFindFormComponent } from "../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component";
-import { OperationSkillRelationDTO } from '../../../../common/dataservice/dto/operationSkillRelationDTO.model';
-import { ParentChileBuListResponseDTO } from '../../../../common/dataservice/dto/parentChileBuListResponseDTO.model';
-import { FindFormComponent } from '../../../common/findFormAngular/genericFindForm/findForm.component';
-//import SkillLevelFindFormController from '../../../common/skillLevelFindForm/skillLevelFindForm.controller'
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { InspectionSkillLevelFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component";
+import { OperationSkillRelationDTO } from 'src/sm_client/app/common/dataservice/dto/operationSkillRelationDTO.model';
+import { ParentChileBuListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/parentChileBuListResponseDTO.model';
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
@@ -29,15 +28,22 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-skill-level-relation',
-    templateUrl: './operationCodeSkillLevelRelation.html'
-  })
+    templateUrl: './operationCodeSkillLevelRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        InspectionSkillLevelFindFormComponent
+    ]
+})
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
-    angularDataService : AngularDataService; 
+    angularDataService : AngularDataService;
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
-    uiRouter : UIRouter;
+    navigationService : NavigationService;
     tipSharedService : TipSharedService;
     qyeryButton: boolean;
     isDataModified: boolean;
@@ -54,9 +60,11 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
-        super("operationCodeSkillLevelRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
+        super("operationCodeSkillLevelRelation", angularDataService, navigationService, operationcodedomain, tipSharedService, router);
         super.activate();
+
+        // Initialize all objects to prevent undefined errors (Phase 3.1)
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
         this.domain = operationcodedomain;
         this.warningMessage = "";
@@ -94,13 +102,13 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.domain.clearDomain();
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
-            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+            this.navigate(["/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist"]);
         });
     }
 
@@ -118,18 +126,17 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.getParentOrChildBuAndLoadData(this.userData.businessUnit);
     }
 
-
     loadData () {
         this.loadSkillLevelRelationList();
         this.operationCodeSkillLevelRelationListGridConfig = this.skillRelationSetGridConfig( this );
     }
 
     initializeVariables() {
-        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+                this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }
@@ -193,7 +200,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
 
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar =  this.gridHelper.getToolBarConfig(gridConfig['columns']);
-        
+
         return gridConfig;
     }
     getParentOrChildBuAndLoadData (businessUnit) {
@@ -211,7 +218,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.domain.saveDataDisable = true;
         if ( !this.domain.accessType ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-            this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+            this.navigate(['error'], { "data": this.warningMessage });
         }
     }
     deleteDisable() {
@@ -220,7 +227,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
     loadSkillLevelRelationList () {
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || !this.domain.accessType || this.domain.accessType == "V" || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || !this.domain.accessType || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.disabledButton();
@@ -232,7 +239,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             }
             this.disabledButton();
         }
-        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+        if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
             if (!isObjectNullOrEmpty(this.domain.currentSelectedOperationRecord)) {
                 if (this.domain.currentSelectedOperationRecord.planApprovalStatus != "NEW") {
                     this.screenIsViewOnly = true;
@@ -250,7 +257,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     showModal("#operationCodeSkillRelationWarningModal");
-                   
+
                 } else {
                     if ( data.opSkillRelationList ) {
                         this.operationCodeSkillRelationListData = data.opSkillRelationList;

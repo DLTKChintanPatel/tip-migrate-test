@@ -1,16 +1,17 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
 import { TmSetup } from 'src/sm_client/app/common/dataservice/domain/tmSetup.model';
-import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
-import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { QueryBuilderField, QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { TmPersonnelMasterQueryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterQueryListResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmClassSchedulingDomainEventTypes = DOMAIN_EVENT_TYPES;
 

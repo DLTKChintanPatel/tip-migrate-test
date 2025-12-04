@@ -1,19 +1,28 @@
-// LINT_TAG A05169020DCCBA4EC6F7F75D6ADFB0805A39E7F686FF1E37019E789F697A1335
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NcTypeSetupCodeUsageGeneralService } from './ncTypeSetupCodeUsageGeneral.service';
+import { Router } from '@angular/router';import { NcTypeSetupCodeUsageGeneralService } from './ncTypeSetupCodeUsageGeneral.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { StandardDispositionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.component';
 import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'nc-type-setup-code-usage-general',
-	templateUrl: './ncTypeSetupCodeUsageGeneral.html'
+	templateUrl: './ncTypeSetupCodeUsageGeneral.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DispositionCodeFindFormComponent,
+        StandardDispositionFindFormComponent,
+        TipAttributeDirectivesModule
+    ],    
   })
 export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
@@ -29,9 +38,9 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
     @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindFormComponent: StandardDispositionFindFormComponent;
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
 
-    constructor(public ncTypeSetupCodeUsageGeneralService: NcTypeSetupCodeUsageGeneralService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupCodeUsageGeneral", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(public ncTypeSetupCodeUsageGeneralService: NcTypeSetupCodeUsageGeneralService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupCodeUsageGeneral", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -77,12 +86,12 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -95,7 +104,7 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
@@ -159,7 +168,7 @@ export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController imp
     }
 
     validateStandardDisposition(standDisp) {
-        $log.info( "validating standard disposition = " + standDisp );
+        // TODO: Fix hlog usage - $log.info( "validating standard disposition = " + standDisp );
         let params = {
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit,

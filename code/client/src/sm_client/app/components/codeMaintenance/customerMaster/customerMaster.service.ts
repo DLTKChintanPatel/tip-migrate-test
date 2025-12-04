@@ -1,8 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {map} from "rxjs/operators";
-import {CustomerMasterInactivateCustomerRequestDTO} from "../../../common/dataservice/dto/customerMasterInactivateCustomerRequestDTO.model";
+import {CustomerMasterInactivateCustomerRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterInactivateCustomerRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

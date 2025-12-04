@@ -113,8 +113,7 @@ export class DmCategoryFormViewService {
                     let newValue = (value == true ? 'T' : 'F');
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
-            },
-        ];
+            }];
         return columns;
     }
 }

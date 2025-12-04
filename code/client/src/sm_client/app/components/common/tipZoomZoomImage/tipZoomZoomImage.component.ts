@@ -4,10 +4,17 @@ import { OnInit, AfterViewInit, OnChanges, SimpleChanges, Component, ElementRef,
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DomSanitizer } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'tip-zoom-zoom-image',
-  templateUrl: './tipZoomZoomImage.html'
+  templateUrl: './tipZoomZoomImage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class TipZoomZoomImageComponent implements OnInit, AfterViewInit, OnChanges {
     @Input() lang: any;
@@ -54,7 +61,7 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit, OnChang
             this.isVisible = false;
         }
         this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.visibleImage+'');
-        
+
         ($(this.sfeInstructionImageDiv) as any).draggable({ "handle": 'img' });
         $log.info("isVisible: ", this.isVisible);
     }

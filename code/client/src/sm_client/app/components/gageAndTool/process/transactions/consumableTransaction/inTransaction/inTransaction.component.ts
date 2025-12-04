@@ -1,26 +1,36 @@
-// LINT_TAG 59CF21EC05A23A3D8B3159DBB51A0D326F78D2084254295BD2E2609668F1152
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { InTransactionService } from './inTransaction.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ConsumableTransactionRequestDTO } from '../../../../../../common/dataservice/dto/consumableTransactionRequestDTO.model';
+import { ConsumableTransactionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/consumableTransactionRequestDTO.model';
 import { ConsumableTransactionDomain } from '../consumableTransaction.domain';
 import { ConsumableTransactionCommonController } from "../consumableTransactionCommon.controller";
 import { ConsumableTransactionService } from '../consumableTransaction.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
 	selector: 'in-transaction',
-	templateUrl: './inTransaction.html'
+	templateUrl: './inTransaction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
+    ],    
 })
 
 export class InTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -41,9 +51,9 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
     @ViewChild("inCommentsHtmlEditor") inCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     
     constructor(inTransactionService: InTransactionService, angularDataService: AngularDataService, consumableTransactionDomain: ConsumableTransactionDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService, 
-        consumableTransactionService: ConsumableTransactionService) {
-        super("inTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, 
+        consumableTransactionService: ConsumableTransactionService, protected router: Router) {
+        super("inTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService, router);
         
         this.domain = consumableTransactionDomain;
         this.angularDataService = angularDataService;

@@ -4,6 +4,7 @@ import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/ch
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChLetterTypeDomainEventTypes = "RECORD_CHANGED" | "SAVE_CHANGES" | "CANCEL_CHANGES" | "RECORD_DELETE";
 
@@ -29,7 +30,7 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
     originalClosingText: string;
     modifiedIntroductionText: string;
     modifiedClosingText: string;
-    queryData: any;
+    userData: any;
     active: boolean;
 
     originalGridData: ChStandardLetter[];
@@ -68,8 +69,7 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
                 title: 'CLOSING',
                 url:'closing',
                 name:'closing',
-            },
-        ]
+            }]
     }
 
     setOriginalGridData(gridData) {
@@ -137,7 +137,7 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
-        this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

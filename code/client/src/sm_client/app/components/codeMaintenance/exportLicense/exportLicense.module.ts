@@ -1,44 +1,46 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { ExportLicenseQueryModule } from './exportLicenseQuery/exportLicenseQuery.module';
-import { ExportLicenseListModule } from './exportLicenseList/exportLicenseList.module';
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { ExportlicensequeryModule } from './exportLicenseQuery/exportLicenseQuery.module';
+import { ExportlicenselistModule } from './exportLicenseList/exportLicenseList.module';
 import { ExportLicenseFormViewModule } from './exportLicenseFormView/exportLicenseFormView.module';
 import { ExportLicense }  from './exportLicense.component';
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { exportLicenseState } from "./exportLicense.state";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { ExportLicensePartNumberRelModule } from "./exportLicensePartNumberRel/exportLicensePartNumberRel.module";
-import { ExportLicenseLoginIdRelModule } from "./exportLicenseLoginIdRel/exportLicenseLoginIdRel.module";
-import { ExportLicenseCountryCodeRelModule } from "./exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { ExportlicensepartnumberrelModule } from "./exportLicensePartNumberRel/exportLicensePartNumberRel.module";
+import { ExportlicenseloginidrelModule } from "./exportLicenseLoginIdRel/exportLicenseLoginIdRel.module";
+import { ExportlicensecountrycoderelModule } from './exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        exportLicenseState
-      ]
-    }),
-    ExportLicenseQueryModule,
-    ExportLicenseListModule,
-    ExportLicenseFormViewModule,
-    ExportLicensePartNumberRelModule,
-    ExportLicenseLoginIdRelModule,
-    ExportLicenseCountryCodeRelModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    TipInfoDrilldownModule,
-    PartNumberFindFormModule,
-  ],
-  declarations: [ ExportLicense ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        ExportlicensequeryModule, ExportlicenselistModule,
+        ExportLicenseFormViewModule,
+        ExportlicensepartnumberrelModule,
+        ExportlicenseloginidrelModule,
+        ExportlicensecountrycoderelModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TipInfoDrilldownModule,
+        PartNumberFindFormModule,
+        ExportLicense
+    ],
 })
 class ExportLicenseModule { }
 

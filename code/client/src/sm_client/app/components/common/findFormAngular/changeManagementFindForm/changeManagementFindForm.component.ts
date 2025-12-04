@@ -1,17 +1,28 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormChangeManagementListRequestDTO } from '../../../../common/dataservice/dto/findFormChangeManagementRequestDTO.model';
+import { FindFormChangeManagementListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormChangeManagementRequestDTO.model';
 
 @Component({
   selector: 'tip-change-management-find-form',
-  templateUrl: './changeManagementFindForm.html'
+  templateUrl: './changeManagementFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FindFormComponent,
+        FindFormGridComponent,
+        FormsModule
+    ]
 })
 
 export class ChangeManagementFindFormComponent implements OnInit {
@@ -147,4 +158,4 @@ type ChangeManagementFindFormDataType = {
     cmStyle?: string;
     partNumber?: string;
     cmSupplier?: string;
-}
+}// Missing CommonModule export

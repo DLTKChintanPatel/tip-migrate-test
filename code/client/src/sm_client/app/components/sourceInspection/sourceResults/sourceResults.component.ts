@@ -1,25 +1,30 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceResultsService } from "./sourceResults.service";
-import $log from 'hlog';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { Properties } from "devextreme/ui/html_editor";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import lodash from "lodash";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import * as lodash from 'lodash';
 import moment from "moment";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { TipZoomMemoFormComponent, ZoomElementDataType } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DomSanitizer } from "@angular/platform-browser";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -35,13 +40,24 @@ import { NonconformanceListDTO } from "src/sm_client/app/common/dataservice/dto/
 import { GSkillsToEmp } from "src/sm_client/app/common/dataservice/domain/gSkillsToEmp.model";
 import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 
 const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 @Component({
     selector: 'source-results',
-	templateUrl: './sourceResults.html'
+	templateUrl: './sourceResults.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        DxChartModule,
+        GridComponent,
+        FormsModule,
+        ReassigneeFindFormComponent,
+        TipZoomMemoFormComponent
+    ]
 })
 export class SourceResultsComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
     stateName: string;
@@ -137,11 +153,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.reassigneeFindForm.componentSetter(element);
     }
 
-
-    
-
-    constructor(public sourceResultsService: SourceResultsService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, private domSanitizer: DomSanitizer)  {
-        super("sourceInspection", sourceInspectionService, domain, tipSharedService);
+    constructor(public sourceResultsService: SourceResultsService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, private domSanitizer: DomSanitizer, router: Router)  {
+        super("sourceInspection", sourceInspectionService, domain, tipSharedService, router);
 
         if (this.vari) {
             //    $log.info("this.vari", this.vari );
@@ -154,13 +167,12 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             });
         }
     }
-    
 
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain, 'SI_RECORD_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
             this.activate();
         });
 
@@ -172,7 +184,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.cancelChanges();
         });
 
-
     }
 
     ngAfterViewInit(): void {
@@ -182,7 +193,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.setEditorConfig();
         
     }
- 
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -197,7 +207,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         this.inpsectionImage = TRANSPARENT_IMAGE;
         this.sourceResultsGenericName = GRID_CONTAINERS_GENERIC_NAMES.SOURCE_INSPECTION_RESULT_GENERIC_NAME;
         this.standardTextGridContainer = 'standardTextGridContainer';
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.resultRemarks = "";
         this.initialRemarks = "";
         this.inspectorRemarks = "";
@@ -263,7 +273,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
     }
 
-
     setEditorConfig(): void {
         this.getEditorConfigForInspRem();
         this.getEditorConfigForResult();
@@ -309,7 +318,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "ngChangeEvent":  this.inspectorRemarksChanged.bind(this)
         };
     }
-
 
     initAttachmentSettings(): void {
         this.instructionAttachSettings = {
@@ -403,7 +411,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "whoModified":  this.userData.loginId,
             "risn":         this.siResultsData.risn
         };
-        $log.info('params: ' + params);
+        // TODO: Fix hlog usage - $log.info('params: ' + params);
         this.sourceResultsService.unlockSourceInspection(params, isCleanup).subscribe();
     }
 
@@ -426,7 +434,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     saveResultAttachments(attachmentGrp: number) {
-        $log.info('saveResultAttachments');
+        // TODO: Fix hlog usage - $log.info('saveResultAttachments');
         // not needed for here like it is in Nc, not sure why viewing in IP doesn't run the save event but it does in NC.
         // if (this.instructionAttachSettings.viewingDoc || this.resultAttachSettings.viewingDoc || this.standardRemarkAttachSettings.viewingDoc) {
         //     this.instructionAttachSettings.viewingDoc = false;
@@ -454,14 +462,14 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     saveInspectorRemarksAttachments(attachmentGrp: number) {
-        $log.info('saveInspectorRemarksAttachments');
+        // TODO: Fix hlog usage - $log.info('saveInspectorRemarksAttachments');
         this.saveInspectionRowRequestDTO.isInspectorRemarksAttachmentRevised = "T";
         this.saveInspectionRowRequestDTO.inspectorRemarksAttachmentGrp = attachmentGrp;
         this.saveInspection();
     }
 
     ncDiscrepancyAttachments(attachmentGrp: number) {
-        $log.info('ncDiscrepancyAttachments');
+        // TODO: Fix hlog usage - $log.info('ncDiscrepancyAttachments');
 
         let rows = this.sourceResultsGridComponent.getGridInstance().getSelectedRowsData();
 
@@ -712,7 +720,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                         this.validations.resultRemarks.tooltip = "Warning: A Result Description must be entered.";
                         break;
                     default:
-                        $log.warn("Unknown riSetup.reqResultText type when evaluating criteria.");
+                        // TODO: Fix hlog usage - $log.warn("Unknown riSetup.reqResultText type when evaluating criteria.");
                 }
             }
         }
@@ -743,12 +751,12 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     this.validations.inspectorRemarks.tooltip = "Warning: Inspector Remarks must be entered.";
                     break;
                 default:
-                    $log.warn("Unknown riSetup.reqInspectorRemarks type.");
+                    // TODO: Fix hlog usage - $log.warn("Unknown riSetup.reqInspectorRemarks type.");
             }
         }
 
         if (someCriteriaFailed || someCriteriaHasWarning) {
-            $log.info("One or more criteria failed validation for one or more of the following reasons: ", validationMessage);
+            // TODO: Fix hlog usage - $log.info("One or more criteria failed validation for one or more of the following reasons: ", validationMessage);
             this.warningMessage = "One or more criteria failed validation for one or more of the following reasons: \n".concat(validationMessage);
             //Filter grid for failed columns.
             // $("#Incomplete").prop("checked", true);
@@ -775,7 +783,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }
         } else {
             if (this.validations.inspectorRemarks.invalid) {
-                $log.info("Inspector Remarks must be entered.");
+                // TODO: Fix hlog usage - $log.info("Inspector Remarks must be entered.");
                 this.warningMessage = validationMessage;
                 if (this.data.riSetup.reqInspectorRemarks.toUpperCase() == "P") {
                     this.warningMessage = this.warningMessage.concat("\nPlease review and correct before attempting a completion.");
@@ -803,7 +811,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     clickInspectionCompleteConfirmCancel() {
-        $log.info('clickInspectionCompleteConfirmCancel');
+        // TODO: Fix hlog usage - $log.info('clickInspectionCompleteConfirmCancel');
         if (this.focusId) {//set focus for validation.
             this.doFocus('#' + this.focusId);
             this.focusId = "";
@@ -812,7 +820,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
     doInspectionComplete() {
         this.getAvailableNcCriteria(); //added a new method so the functionality could be called from multiple places
-        $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
+        // TODO: Fix hlog usage - $log.info("Failed criteria available for NC generation. NavToNcCriteriaSelect");
         if (this.failedCriteria.length > 0) {
             //if we have failed criteria and only one serial number, then check for open NCs
             //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC.
@@ -834,7 +842,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         } else {
             //No Failed Criteria!  And no unused failed criteria.
             //Tell Server Inspection Complete.
-            $log.info('SI Complete: No failed criteria or all failed criteria have been used in NC(s). Complete the SI.');
+            // TODO: Fix hlog usage - $log.info('SI Complete: No failed criteria or all failed criteria have been used in NC(s). Complete the SI.');
             this.saveInspectionRowRequestDTO.isCompleting = true;
             this.saveInspectionRowRequestDTO.qtyAccepted = this.data.lotQty; // set SI qtys
             this.saveInspectionRowRequestDTO.qtyMrb = 0; //set SI qtys
@@ -914,7 +922,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.saveInspectionRowRequestDTO.riCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
             console.log(param);
-            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourcenccriteriaselect', { "data": param });
+            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourcenccriteriaselect')], { queryParams: { "data": param } });
         });
     }
 
@@ -1144,7 +1152,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     saveInspection(sync?: any) {
-        $log.info('saveRecord');
+        // TODO: Fix hlog usage - $log.info('saveRecord');
         let row = null;
         let dataGrid = this.sourceResultsGridComponent.getGridInstance();
         
@@ -1156,7 +1164,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             let rows = dataGrid.getSelectedRowsData();
             row = rows[0];
         } catch (e) {
-            $log.error('saveInspection: Error getting current grid row. ', e);
+            // TODO: Fix hlog usage - $log.error('saveInspection: Error getting current grid row. ', e);
         }
 
         this.calculateInspectionPassAndNcrQtysFromCriteria(); //recalculate pass/ncr on save. Serials are sometimes added after measurements.
@@ -1169,7 +1177,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
         this.saveInspectionRowRequestDTO.isSaving = true;
         const hideLoadPanel = false;
-        $log.info('saveInspectionRowRequestDTO' + this.saveInspectionRowRequestDTO);
+        // TODO: Fix hlog usage - $log.info('saveInspectionRowRequestDTO' + this.saveInspectionRowRequestDTO);
         return this.saveRow(row, hideLoadPanel, sync).then(result => {
             this.saveInspectionRowRequestDTO.isSaving = false;
             this.saveInspectionRowRequestDTO.isInspectorRemarksRevised = "F";
@@ -1181,7 +1189,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     saveRow(rowData?: any, hideLoadPanel?: boolean, sync?: any) {
-        $log.info('saveRow');
+        // TODO: Fix hlog usage - $log.info('saveRow');
 
         if (rowData) {
             var saveChecks = {
@@ -1212,7 +1220,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
             this.saveInspectionRowRequestDTO.riCrit.push(rowData);
         }
-        $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
+        // TODO: Fix hlog usage - $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
 
         this.isRowUpdated = false;
         this.setCanSave(false);
@@ -1257,19 +1265,19 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     NavBack() {
-        $log.info("NavBack. to:" + this.fromState);
+        // TODO: Fix hlog usage - $log.info("NavBack. to:" + this.fromState);
 
         //this.domain.clearSIdata(); //Clear domain data when navigating back to caller.
 
         // if (!this.fromState || this.fromState === 'app.ipinspection.ipinspectionlist') {
-        //     this.tipSharedService.uiRouter.stateService.go('app.ipinspection.ipinspectionlist', { data: this.entryStateParameters });
+        //     this.router.navigate([this.convertStateToRoute('app.ipinspection.ipinspectionlist')], { queryParams: { data: this.entryStateParameters } });
         // } else {
-        //     this.tipSharedService.uiRouter.stateService.go(this.fromState);
+        //     this.router.navigate([this.convertStateToRoute(this.fromState)]);
         // }
     }
 
     WarnAndNavToList() { //If no criteria on file, only naivgate the user back to IP List if there were other inspections.
-        $log.info("WarnAndNavToList");
+        // TODO: Fix hlog usage - $log.info("WarnAndNavToList");
        
         if (!this.entryStateParameters.autoNavigated) {
             setTimeout(() => { //Cannot hide a modal and navigate in the same javascript event.
@@ -1284,7 +1292,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     changeRow(rowData: any) {
-        $log.info('changeRow');
+        // TODO: Fix hlog usage - $log.info('changeRow');
         let dataGrid = this.sourceResultsGridComponent.getGridInstance();
         dataGrid.saveEditData();
         this.currentRowIsReadOnly = false;
@@ -1427,7 +1435,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 measurementPass = true;
                 break;
             default:
-                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+                // TODO: Fix hlog usage - $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
     }
@@ -1790,7 +1798,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
-        $log.info("Changed Row data", e.key);
+        // TODO: Fix hlog usage - $log.info("Changed Row data", e.key);
         this.changedRow = e.key; //Since the key is the entire row.
     }
 
@@ -1850,7 +1858,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                                                 row.failed = true;
                                             } else {
 
-                        
                                             }
                                         }
                                     }
@@ -1868,9 +1875,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         let critList = [];
         let qtyAcc = 0;
         let qtyMrb = 0;
-        $log.info("Count pass/fail");
+        // TODO: Fix hlog usage - $log.info("Count pass/fail");
         if (this.isSerialized) {
-            $log.info(this.serialList);
+            // TODO: Fix hlog usage - $log.info(this.serialList);
             this.serialList.forEach(serial => {
                 critList = this.siCriteriaDTO.filter(c => {
                     return (c.serialNumber === serial.serialNum);
@@ -1911,7 +1918,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     createTimeStamp() {
-        $log.info('createTimeStamp()');
+        // TODO: Fix hlog usage - $log.info('createTimeStamp()');
         let currentTime = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
 
         let userData = super.getUser().getUserData();
@@ -1976,7 +1983,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.rowAlternationEnabled = true
+        gridConfig.rowAlternationEnabled = true;
 
         // gridConfig.allowColumnResizing = true
         // gridConfig.allowColumnReordering = true
@@ -1994,7 +2001,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             // e.component.element().find(".dx-datagrid-header-panel").hide();
 
@@ -2009,7 +2016,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.currentSelectedRowKeys.length > 0) {
                 this.changeRow(e.currentSelectedRowKeys[0]);
             }
@@ -2066,7 +2073,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             });
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             e.cancel = false;
             this.sourceResultsGridComponent.getGridInstance().selectRows([e.key], false);
         
@@ -2080,7 +2087,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                         this.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
-                    
                         e.cancel = true;
                     }
                 }
@@ -2095,7 +2101,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 e.cancel = true;
                 this.currentRowIsReadOnly = true;
                 this.resultAttachSettings.isViewOnly = true; //TODO: Work around until Attachment bar uses ng-disable.
-                $log.info('You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete');
+                // TODO: Fix hlog usage - $log.info('You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete');
                 this.warningMessage = 'You do not have the security authorization to edit inspection lines with a Criteria Status considered Complete. Please contact your System Administrator.';
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
@@ -2167,20 +2173,20 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig.onRowUpdated = (e) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             if (!lodash.isUndefined(e.data.serialNumber) || !lodash.isUndefined(e.data.attribute) || !lodash.isUndefined(e.data.measure) || !lodash.isUndefined(e.data.piece)) {
                 this.calculateInspectionPassAndNcrQtysFromCriteria();
             }
         };
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             this.RowUpdating(e);
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             //JPC 3/1/16 ID#31950 Add defect description tool tip to defect code dropdown.
             if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
                 e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
@@ -2195,15 +2201,13 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 e.editorOptions.max = this.MAX_MEASUREMENT;
             }
 
-          
-
         };
         gridConfig.onEditorPrepared = (e) => {
-            $log.info('onEditorPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPrepared', e);
            
         };
         gridConfig.onCellPrepared = (e) => {
-            $log.info('onCellPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onCellPrepared', e);
             // Add defect description tool tip to defect code.  Only on a true defect row.
             $(e.cellElement).on("mousemove",() => {
                 if ((e.rowType == 'data' && e.column.dataField == 'defectCode') && //Hide tool tip #32371
@@ -2222,14 +2226,12 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 }
             }); 
 
-            
-
         }; 
         gridConfig.onRowRemoving = (e) => {
-            $log.info('onRowRemoving', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
         };
         gridConfig.onInitNewRow = (e) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
         };
         gridConfig.paging = { "pageSize": 5 };
         gridConfig.stateStoring = this.sourceResultsGridHelper.initGridStateStoring();
@@ -2254,7 +2256,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     }
 
     getGridAndData() {
-        $log.info('Ri details getData()');
+        // TODO: Fix hlog usage - $log.info('Ri details getData()');
 
         // this.siCritGridData = this.domain.getResultData().siCriteriaDTO;
         // this.defectCodes =  this.domain.getResultData().defectCodeList;
@@ -2277,19 +2279,19 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         //     .then(data => {
         let data: any = this.domain.getResultData();
         this.recordIsLocked = false;
-        $log.info(`Message type received from server is : ${data.messageType}`);
+        // TODO: Fix hlog usage - $log.info(`Message type received from server is : ${data.messageType}`);
         if (data.message) {
             if (data.messageType && data.messageType == "INFO") {
                 const errorMessage = "This Record has already been locked by";
                 if (data.message.substr(0, errorMessage.length) == errorMessage) {
-                    $log.info(`Record Locked : ${data.message}`);
+                    // TODO: Fix hlog usage - $log.info(`Record Locked : ${data.message}`);
                     this.warningMessage = data.message;
                     this.recordIsLocked = true;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     //If no criteria was loaded or any other server info/warning then display a message.
                     this.recordIsLocked = true;
-                    $log.info('Server INFO/Warning message:', data.message);
+                    // TODO: Fix hlog usage - $log.info('Server INFO/Warning message:', data.message);
                     this.warningMessage = data.message;
                    
                     this.tipSharedService.messageDialogBoxService.
@@ -2297,10 +2299,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                         this.WarnAndNavToList();
                     });
 
-                    
                 }
             } else if (data.messageType && data.messageType == "ERROR") {
-                this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 //Do Nothing
             }
@@ -2318,11 +2319,11 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
         this.data = data;
         this.domain.addSiData(this.data);
-        $log.info("Received SI Record data:", data);
+        // TODO: Fix hlog usage - $log.info("Received SI Record data:", data);
         //               this.isSaveHide = (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F") ? true : false;
         this.setScreenReadOnlyFlag();
         if (this.domain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F")) {
-            $log.info('You do not have the security authorization to edit closed inspections.');
+            // TODO: Fix hlog usage - $log.info('You do not have the security authorization to edit closed inspections.');
             //                    this.warningMessage = 'You do not have the security authorization to edit closed inspections. Please contact your System Administrator.';
             //                    angular.element('#warnAndGoToList').modal('show');
         }
@@ -2336,7 +2337,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             });
         }
         this.serialDisplayList.push({ "serialNum": "" });
-        $log.info('this.serialDisplayList ' + this.serialDisplayList);
+        // TODO: Fix hlog usage - $log.info('this.serialDisplayList ' + this.serialDisplayList);
         //Set the Status dropdown items list
         this.operationStatus = data.gOperationStatusList;
         if (!this.operationStatus) {
@@ -2382,7 +2383,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.siCriteriaDTO.forEach(row => {
                 if (row.numResultSn <= 0) {
                     alert('NumResult <= 0');
-                    $log.error('Numresult error', row);
+                    // TODO: Fix hlog usage - $log.error('Numresult error', row);
                 }
                 if (row.measurementType === 'V') {
                     if (!this.isSerialized && row.preloadQtyType === '1') {
@@ -2444,7 +2445,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     //if there are existing open nonconformances associated to the inspection, prompt the user
     //to add the new failed criteria to an existing nonconformance.
     promptForNcCreation(saveMode) {
-        $log.info('IpInspectionDetailController::promptForNcCreation()');
+        // TODO: Fix hlog usage - $log.info('IpInspectionDetailController::promptForNcCreation()');
 
         this.saveMode = saveMode;
 
@@ -2462,7 +2463,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
     //if the user is saving the inspection and chooses not to create a nonconformance, just hide the popup window and refresh the inspection
     clickCreateNcQuestionCancel() {
-        $log.info("clickCreateNcQuestionCancel");
+        // TODO: Fix hlog usage - $log.info("clickCreateNcQuestionCancel");
         
         this.failedCritList = [];
         setTimeout(() => {
@@ -2480,7 +2481,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     //related to the work order and serial number. If there are open NCs, then prompt the user to update an NC.
     // If no NC exists, open the IpNcCriteriaSelect screen without prompting the user.
     clickCreateNcQuestionOk() {
-        $log.info("clickCreateNcQuestionOk");
+        // TODO: Fix hlog usage - $log.info("clickCreateNcQuestionOk");
        
         if (this.isSerialized && this.serialList.length === 1) { 
             this.sourceResultsService.getOpenNcData(this.data.orderNum, this.serialList[0].serialNum, this.data.businessUnit).then(result => {
@@ -2628,8 +2629,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 "businessUnit":   this.siResultsData.businessUnit,
             };
             this.sourceResultsService.reassignSi(params).subscribe(data => {
-                $log.info("reassignSi: " + data);
-                $log.info("message: " + data.message);
+                // TODO: Fix hlog usage - $log.info("reassignSi: " + data);
+                // TODO: Fix hlog usage - $log.info("message: " + data.message);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message];
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2663,9 +2664,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
         let defer = this.getSiIdentification(reqParams, true);
         defer.subscribe(data => {
-            $log.info('Received Selected Row Data: ', data);
+            // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data.message) {
-                this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 if (data) {
                     this.domain.setDomainData(data);
@@ -2684,7 +2685,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         gridConfig.columns = this.sourceResultsService.getStandardTextGridColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
         };
@@ -2692,7 +2693,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0])) {
                 this.getStandardTextMemo(e.selectedRowsData[0]);
             }
@@ -2731,7 +2732,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
         this.sourceResultsService.getSiStandardText(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message];
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2859,7 +2860,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         editorConfig.height = 200;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -2882,7 +2883,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         editorConfig.height = 200;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -2897,7 +2898,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         setHtmlConfigToComponent(this.instructionRemarksHtmlEditor, editorConfig);
 
     }
-
 
     getImage(): string {
         let img: any = `data:image/*;base64,${this.inpsectionImage}`;
@@ -2926,11 +2926,11 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
    }
 
    cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-    $log.info("cleanup eventType =" + eventType);
+    // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
     switch (eventType) {
         case "stateChange":
-            super.cleanup()
-            $log.info("goingtostate=", transitionInfo.goingToState);
+            super.cleanup();
+            // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
             if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
                 this.unlockInspection(false);
                 return true;
@@ -2947,7 +2947,6 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     inspectorRemarksChanged() {
         // there is no implementation inside in method 
     }
-
 
 }
 

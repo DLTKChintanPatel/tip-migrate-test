@@ -1,11 +1,9 @@
-// LINT_TAG 9D0F1D317D0921A8E2F281FC9276CE2900A9BC0CC474EC2C59DD21FD57E8B664
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -313,12 +311,9 @@ export class OperationCodeListService {
                 "alignment": 'center',
                 "dataField": 'inspectApprovalGrp',
                 "caption":   lang["INSPECTION_APPROVAL_GROUP"]
-            },
-        ];
+            }];
         return columns;
     }
     
 }
-
-
 

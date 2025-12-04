@@ -1,34 +1,38 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router, RouterModule } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import Query from "devextreme/data/query"
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { ValueChangedEvent } from "devextreme/ui/filter_builder";
 import lodash from "lodash";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { ChType } from "../../common/dataservice/domain/ChType.model";
-import { GSubscriptionIdent } from "../../common/dataservice/domain/gSubscriptionIdent.model";
-import { ChProcessReportRequestDTO } from "../../common/dataservice/dto/chProcessReportRequestDTO.model";
-import { ChSubscriptionInfoDTO } from "../../common/dataservice/dto/chSubscriptionInfoDTO.model";
-import { NotificationService } from "../../common/notification/notification.service";
-import { StateInfoService } from "../../common/stateInfoService/stateInfoService.service";
+import $log from 'hlog';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
+import { GSubscriptionIdent } from "src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model";
+import { ChProcessReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessReportRequestDTO.model";
+import { ChSubscriptionInfoDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionInfoDTO.model";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { StateInfoService } from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { ComplaintHandlingDomain } from "./complaintHandling.domain";
 import { ComplaintHandlingService } from "./complaintHandling.service";
 import { ComplaintHandlingCommonController } from "./complaintHandlingCommon.controller";
-import $log from 'hlog';
-import { ChListDTO } from "../../common/dataservice/dto/chListDTO.model";
+import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { ChReverseRequestDTO } from "../../common/dataservice/dto/chReverseRequestDTO.model";
-import { ChRecordGetRequestDTO } from "../../common/dataservice/dto/chRecordGetRequestDTO.model";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { ChReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/chReverseRequestDTO.model";
+import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { ChSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/chSubscriptionDeleteRequestDTO.model";
 import { ChSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/chSubscriptionSaveRequestDTO.model";
@@ -40,21 +44,40 @@ import { FindFormLoginIdDTO } from "../../common/dataservice/dto/findFormLoginId
 import { BusinessUnitOnlyRequestDTO } from "../../common/dataservice/dto/businessUnitOnlyRequestDTO.model";
 import { TipLinkedCaCreationPromptComponent } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
-import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
-import { SubscriptionIdentifierListRequestDTO } from "../../common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
+import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { SubscriptionIdentifierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/subscriptionIdentifierListRequestDTO.model";
 import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.domain";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import { StandardTextFindFormComponent } from "../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { StandardTextFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
-import { TipSfeClockComponent } from "../common/tipSfeClockAngular/tipSfeClock.component";
+import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
-import { TipNavigationEvent } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
-import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
-import { ChListResponseDTO } from "../../common/dataservice/dto/chListResponseDTO.model";
+import { TipNavigationEvent, TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
+import { ChListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chListResponseDTO.model";
 
 @Component({
     selector: 'complainthandling',
-    templateUrl: './complaintHandling.html'
+    templateUrl: './complaintHandling.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        ReassigneeFindFormComponent,
+        TipDownloadFileComponent,
+        TipAuditTrailComponent,
+        TipInfoDrilldownComponent,
+        GridComponent,
+        StandardTextFindFormComponent,
+        TipSfeClockComponent,
+        TipNavigationBarComponent,
+        Popup5WhyComponent,
+        LoginIdFindFormComponent,
+        TipLinkedCaCreationPromptComponent,
+        TipLinkedNcCreationPromptComponent
+    ],
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -96,12 +119,11 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
 
-    caIdentificationStateRedirectionParams: { 
-        casn?: number; 
+    caIdentificationStateRedirectionParams: {
+        casn?: number;
         caReturnState?: string
-    } = {}; 
+    } = {};
 
-    
     warningMessage: string;
     clockStatePromise: Promise<any>;
     loginIdRowIndex: number;
@@ -121,7 +143,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     @ViewChild('documentReversalCommentsContainer') documentRevarsalCommentsEditor: DxHtmlEditorComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-    
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element : ReassigneeFindFormComponent) {
         this.domain.reassignFindFormComponent.componentSetter(element);
     };
@@ -129,7 +150,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
         this.domain.infoDrillDownComponent.componentSetter(element);
     }
-
 
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.domain.loginIdFindFormComponet.componentSetter(element);
@@ -145,23 +165,19 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     @ViewChild("documentReversalCommentsContainer") documentReversalCommentEditor: DxHtmlEditorComponent;
 
-
-
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
 
-    
     @ViewChild('chStandardTextFindForm') set standardTextFindFormInit(element: StandardTextFindFormComponent) {
         this.domain.standardTextFindFormComponent.componentSetter(element);
     }
 
     @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
-    constructor(public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
-        public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
+    constructor(public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router) {
 
-        super("complainthandling", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
+        super("complainthandling", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.stateInfoService = tipSharedService.stateInfoService;
@@ -191,7 +207,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             this.createCa(this.domain.currentNumber);
         });
 
-
         this.subscribeToEventQueueService(this.domain, "REASSIGN_FIND_FORM_RETURNED", (payload) => {
             let reassigneeFindFormEvent: ReassignFindFormReassignEvent = payload.payload.event;
             this.reassignCh(reassigneeFindFormEvent);
@@ -205,11 +220,9 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.fiveWhyPopUpTitle = this.enums.POP_UP_5_WHY_TITLES.CH_5_WHY_POPUP_TITLE;
     }
 
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     ngAfterViewInit(): void {
         this.initializeGridHelpers();
@@ -218,11 +231,11 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     initializeGridHelpers(): void {
-        this.chTypeListGridHelper = new GridHelper(this.angularDataService, this.chTypeListGridContainer, this.chTypeListGenericName, 
+        this.chTypeListGridHelper = new GridHelper(this.angularDataService, this.chTypeListGridContainer, this.chTypeListGenericName,
             this.chTypeDataGrid.getGridInstance());
-        this.chSubscriptionGridHelper = new GridHelper(this.angularDataService, this.chSubscriptionGridContainer, this.chSubscriptionGridGenericName, 
+        this.chSubscriptionGridHelper = new GridHelper(this.angularDataService, this.chSubscriptionGridContainer, this.chSubscriptionGridGenericName,
             this.chSubscriptionDataGrid.getGridInstance());
-        this.chKeyDataGridHelper = new GridHelper(this.angularDataService, this.keyDataGridContainer, this.keyDataGridGenericName, 
+        this.chKeyDataGridHelper = new GridHelper(this.angularDataService, this.keyDataGridContainer, this.keyDataGridGenericName,
             this.chKeyDataGrid.getGridInstance());
     }
 
@@ -231,7 +244,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.initializeChSubscriptionGridVariables();
         this.initializeChKeyDataGridVariables();
     }
-
 
     initializeChTypeGridVariables(): void {
         this.chTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_TYPE_LIST_GRID_CONTAINER;
@@ -260,7 +272,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         this.keyDataModifiedRow = null;
         this.keyDataSavedRow = null;
     }
- 
+
     onChSubscriptionLoginIdValueChanged(e: ValueChangedEvent, options) {
         options.setValue(e.value);
         options.data.isEdited = "T";
@@ -377,7 +389,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             this.processParams.chList = [...new Set(chList.map(ch => ch.chsn))];
             return true;
         } else if (isPrintSelectedRecords) {
-            chList = this.domain.getAllSelectedListRows().filter(row => 
+            chList = this.domain.getAllSelectedListRows().filter(row =>
                 chList.some(ch => ch[this.domain.getKeyName()] == row[this.domain.getKeyName()]));
             if (!chList?.length) {
                 this.showMessageBox('RECORD_SELECTION_REQUIRED_TO_PRINT_REPORT', this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -391,7 +403,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
         return false;
     }
-    
+
     async loadListForReportDownload(): Promise<ChListDTO[]> {
         const params = {...this.domain.lastQuery, exportingData: true};
         const data = await firstValueFrom(this.complainthandlingservice.queryChList(params as QueryRequestDTO));
@@ -463,7 +475,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     areNavigationButtonsHidden(): boolean {
-       return this.tipSharedService.stateInfoService.getCurrentState() == "app.complainthandling.chlist";
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/complainthandling/chlist";
     }
 
     setDataOnNavigation(data: TipNavigationEvent): void {
@@ -683,8 +695,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     chTypeSelectCancelClick(): void {
         this.domain.isChCreating = false;
     }
-
-    
 
     isProcessEnabled(): boolean {
         if (this.domain.isChUpdating) {
@@ -1618,8 +1628,6 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         }
     }
 
-    
-
     ncCreateClick(): void {
         if (this.chRecord && this.chRecord.chsn) {
             this.lockChRecord(this.chRecord.chsn).then(data => {
@@ -1646,7 +1654,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo: string = this.domain.stateToReturn;
-            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+            this.navigate([this.convertStateToRoute(stateToGo)], params );
             this.domain.stateToReturn = null;
         }
     }
@@ -1773,7 +1781,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             .then(element => {
                 element.showAuditTrail("CH", this.domain.chData.chRecord.chsn, this.domain.chData.chRecord.businessUnit)
             })
-        
+
     }
-    
+
 }

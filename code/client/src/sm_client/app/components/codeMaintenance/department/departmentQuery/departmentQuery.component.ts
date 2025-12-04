@@ -1,19 +1,31 @@
-// LINT_TAG E7DBAEE0245854837DCB30DB1AF8696E5F65BD9D5039AF4FBEC8F7DBE82446D4
 'use strict';
-import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {DepartmentDomain} from "../department.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {DepartmentQueryService} from "./departmentQuery.service";
 import {DepartmentCommonController} from "../departmentCommon.controller";
-import {CodeMaintenanceDepartmentListRequestDTO} from "../../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model";
+import {CodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model";
+import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'department-query',
     templateUrl: './departmentQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        CapitalizeDirective,
+        TipTrimSpaceModule
+    ]
 })
 
 export class DepartmentQuery extends DepartmentCommonController implements OnInit, OnDestroy{
@@ -21,11 +33,11 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     domain: DepartmentDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
-    constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
-                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("departmentquery", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+    constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, navigationService: NavigationService,
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("departmentquery", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService, router);
         this.departmentQueryService = departmentQueryService;
         this.domain = departmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -37,7 +49,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -46,7 +58,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     }
 
     clearQuery(){
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             deptNumber: "",
             deptCode: "",
@@ -57,7 +69,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : CodeMaintenanceDepartmentListRequestDTO = {
             deptCode: this.domain.queryData.deptCode,
             deptNumber: this.domain.queryData.deptNumber,
@@ -68,7 +80,7 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
         };
         this.departmentQueryService.getDepartmentList( params )
             .subscribe( data => {
-                $log.info( 'departmentList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'departmentList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

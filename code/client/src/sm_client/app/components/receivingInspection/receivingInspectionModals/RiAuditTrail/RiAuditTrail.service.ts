@@ -1,10 +1,9 @@
-// LINT_TAG F7E4E57B0CF984A51F9F208D60A4D0AC30EE0736C0D75094C62B73BB1E188C69
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ExtendedRiSetup } from "../../../riAdministration/riParameters/riParameters.domain";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 @Injectable({
@@ -567,10 +566,7 @@ export class RiAuditTrailService {
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
             "caption":   lang['INVENTORY_ITEM_NUMBER']
-        },
-        ];
-
-        
+        }];
 
         if (riSetup) {
           columns = columns.concat([
@@ -669,5 +665,4 @@ export class RiAuditTrailService {
         return columns;
     }
 }
-
 

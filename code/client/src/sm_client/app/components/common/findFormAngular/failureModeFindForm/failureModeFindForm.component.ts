@@ -1,7 +1,10 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -11,7 +14,15 @@ import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeF
 
 @Component({
   selector: 'tip-failure-mode-find-form',
-  templateUrl: './failureModeFindForm.html'
+  templateUrl: './failureModeFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 
 export class FailureModeFindFormComponent implements OnInit {
@@ -116,4 +127,4 @@ type FailureModeFindFormDataType = {
     failureMode?: string;
 }
 
-export type FailureModeFindFormEvent = FmeFailureMode[];
+export type FailureModeFindFormEvent = FmeFailureMode[];// Missing CommonModule export

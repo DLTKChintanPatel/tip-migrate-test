@@ -1,21 +1,24 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StandardClosureListService } from './standardClosureList.service';
 import {StandardClosureDomain, StandardClosureDomainEventTypes} from '../standardClosure.domain';
-import {UIRouter} from '@uirouter/angular';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GStandardClosure } from 'src/sm_client/app/common/dataservice/domain/gStandardClosure.model';
-
 @Component({
 	selector: 'standard-closure-list',
-	templateUrl: './standardClosureList.html'
-  })
+	templateUrl: './standardClosureList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class StandardClosureList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardClosureListService: StandardClosureListService;
     domain: StandardClosureDomain;
@@ -26,8 +29,8 @@ export class StandardClosureList extends BaseComponentController implements OnIn
 
     constructor(standardClosureListService: StandardClosureListService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosureList", angularDataService, uiRouter, standardClosureDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardClosureList", angularDataService, navigationService, standardClosureDomain, tipSharedService, router);
 
         this.standardClosureListService = standardClosureListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.STANDARD_CLOSURE_LIST_GRID_CONTAINER;

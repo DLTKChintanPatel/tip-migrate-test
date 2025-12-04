@@ -1,40 +1,42 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { gtMasterGridViewState } from "./gtMasterGridview.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GtMasterGridViewComponent } from "./gtMasterGridview.component";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
-import { ContractFindFormModule } from "../../../common/findFormAngular/contractFindForm/contractFindForm.module";
-import { CustomerFindFormModule } from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
-import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { AssetFamilyFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
+import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
+import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         QueryBuilderModule,
         TipPivotGridModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [gtMasterGridViewState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxCheckBoxModule,
         ContractFindFormModule,
         CustomerFindFormModule,
         PartNumberFindFormModule,
         AssetFamilyFindFormModule,
+        GtMasterGridViewComponent
     ],
-    declarations: [GtMasterGridViewComponent],
 })
 
-class GtMasterGridViewModule {};
-export { GtMasterGridViewModule };
+export class GtMasterGridViewModule {}

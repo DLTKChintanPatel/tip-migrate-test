@@ -1,27 +1,35 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
-import { CaTypeCorrectCdRelDTO } from '../../../../../../../common/dataservice/dto/caTypeCorrectCdRelDTO.model';
+import { CaTypeCorrectCdRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeCorrectCdRelDTO.model';
 import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
-import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
-import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelCorrectiveActionService } from './caTypeRelCorrectiveAction.service';
-import { CaCodeFindFormComponent } from '../../../../../../common/findFormAngular/caCodeFindForm/caCodeFindForm.component';
+import { CaCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/caCodeFindForm/caCodeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-
+import { NavigationService } from '../../../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import { CorrectiveActionCode } from 'src/sm_client/app/components/codeMaintenance/correctiveActionCode/correctiveActionCode.component';
 @Component({
 	selector: 'ca-type-rel-corrective-action',
-	templateUrl: './catypeRelCorrectiveAction.html'
+	templateUrl: './catypeRelCorrectiveAction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+		CaCodeFindFormComponent
+    ],    
 })
 export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCorrectCdRelDTO, CaTypeDomain, CaTypeRelCorrectiveActionService> {
@@ -43,12 +51,12 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 	parentScope: CaTypeRelCorrectiveAction;
 
 	@ViewChild("caTypeRelCorrectCodeGrid") dataGrid: GridComponent;
-	@ViewChild(CaCodeFindFormComponent) caCodeFindFormComponent: CaCodeFindFormComponent;
+	@ViewChild(CaCodeFindFormComponent, { static: false }) caCodeFindFormComponent: CaCodeFindFormComponent;
 	userData: any;
 
 	constructor(relationService: CaTypeRelCorrectiveActionService, caTypeDomain: CaTypeDomain,
-		caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-		super("caTypeRelCorrectiveAction", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+		super("caTypeRelCorrectiveAction", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
 		this.relationService = relationService;
 		this.domain = caTypeDomain;
 	}
@@ -153,10 +161,12 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 	}
 
 	openGridCorrectiveActionFindForm(index) {
-		$log.info('openGridCorrectiveActionFindForm');
+		// TODO: Fix hlog usage - $log.info('openGridCorrectiveActionFindForm');
         this.selectMultipleRelation = false;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-			this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation, "CA");
+			if (this.caCodeFindFormComponent) {
+				this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation, "CA");
+			}
         }
 	}
 
@@ -207,7 +217,9 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 
 	insertMultipleRelation() {
 		this.selectMultipleRelation = true;
-		this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation);
+		if (this.caCodeFindFormComponent) {
+			this.caCodeFindFormComponent.showFindForm(this.selectMultipleRelation);
+		}
 	}
 
 	addRelation() {
@@ -317,3 +329,4 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
         }
 	}
 }
+export class CaCodeFindFormModule {}

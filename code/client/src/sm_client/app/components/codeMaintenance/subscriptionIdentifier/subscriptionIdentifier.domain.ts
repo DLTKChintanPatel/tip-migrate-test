@@ -1,9 +1,9 @@
-// LINT_TAG 40A1F853AD2AFEBE10D03F11384D5997FCCAF38492E247C04DAA82A521AED9D3
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SubscriptionIdentifierDomainEventTypes = 'SUBSCRIPTION_IDENTIFIER_RECORD_CHANGED' | 
             'CANCEL_SUBSCRIPTION_IDENTIFIER_CHANGES' | 'CREATE_SUBSCRIPTION_IDENTIFIER_RECORD' | 

@@ -1,21 +1,24 @@
 import { ViewTransactionsComponent } from './viewTransactions.component'
-import { UIRouterModule } from '@uirouter/angular';
-import { viewTransactionsState } from './viewTransactions.state';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { ViewTransactionsListModule } from "./viewTransactionsList/viewTransactionsList.module";
+import { ViewTransactionsListModule } from './viewTransactionsList/viewTransactionsList.module';
+
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                viewTransactionsState
-            ]
-        }),
-        ViewTransactionsListModule
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ViewTransactionsListModule,
+        ViewTransactionsComponent
     ],
-    declarations: [ViewTransactionsComponent],
-    
 })
 class ViewTransactionsModule { }
 export { ViewTransactionsModule };

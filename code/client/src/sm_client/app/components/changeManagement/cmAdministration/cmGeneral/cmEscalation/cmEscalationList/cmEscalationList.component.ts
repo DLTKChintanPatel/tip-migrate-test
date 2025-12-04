@@ -2,7 +2,8 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CmEscalationListService } from './cmEscalationList.service';
 import {CmEscalationDomain, CmEscalationDomainEventTypes} from '../cmEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -11,11 +12,14 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
-
 @Component({
 	selector: 'cm-escalation-list',
-	templateUrl: './cmEscalationList.html'
-  })
+	templateUrl: './cmEscalationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     cmEscalationListService: CmEscalationListService;
     domain: CmEscalationDomain;
@@ -26,8 +30,8 @@ export class CmEscalationList extends BaseComponentController implements OnInit,
 
     constructor(cmEscalationListService: CmEscalationListService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalationList", angularDataService, uiRouter, cmEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmEscalationList", angularDataService, navigationService, cmEscalationDomain, tipSharedService, router);
 
         this.cmEscalationListService = cmEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CM_ESCALATION_GRID_CONTAINER;

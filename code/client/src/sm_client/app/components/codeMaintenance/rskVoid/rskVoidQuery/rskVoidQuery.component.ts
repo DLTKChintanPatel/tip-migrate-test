@@ -1,34 +1,40 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RskVoidQueryService } from './rskVoidQuery.service';
 import {RskVoidDomain} from '../rskVoid.domain';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import $log from 'hlog'
-import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'rsk-void-query',
-	templateUrl: './rskVoidQuery.html'
-  })
+	templateUrl: './rskVoidQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipQaUiComponent, 
+        PartNumberFindFormComponent,
+        GenericCodeMaintenanceQueryComponent,
+        TipTrimSpaceModule
+    ]
+})
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidQueryService: RskVoidQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RskVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
@@ -36,15 +42,14 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
 
-    constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, 
-        rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskVoidQuery", angularDataService, uiRouter, rskVoidDomain, tipSharedService);
+    constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskVoidQuery", angularDataService, navigationService, rskVoidDomain, tipSharedService, router);
         
         this.rskVoidQueryService = rskVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = rskVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -179,7 +184,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
 
         var self = this;
         this.rskVoidQueryService.runQuery(params).subscribe(data => {
-            $log.info("runQuery", data);
+            // TODO: Fix hlog usage - $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -198,11 +203,11 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.rskvoid.' + pageName;
+        let pagePath = `/app/rskvoid/${pageName}`;
         if (reloadPage) {
-            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.navigateWithReload(pagePath, params);
         } else {
-            this.uiRouter.stateService.go(pagePath, params);
+            this.navigate([pagePath], params);
         }
     }
 

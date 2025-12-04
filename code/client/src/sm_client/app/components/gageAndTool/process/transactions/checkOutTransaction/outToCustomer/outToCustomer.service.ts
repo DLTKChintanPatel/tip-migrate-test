@@ -1,4 +1,3 @@
-// LINT_TAG DB3220D126848E06FB2ABE0B7DC16CAC23F7990BC41ADEBBAFC197677B99E562
 'use strict';
 
 import { Injectable } from "@angular/core";

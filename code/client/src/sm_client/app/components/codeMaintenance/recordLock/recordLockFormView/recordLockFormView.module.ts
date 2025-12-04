@@ -1,11 +1,15 @@
 import { FormsModule } from '@angular/forms';
 import { NgModule } from '@angular/core';
-import { UIRouterModule } from '@uirouter/angular';
-import { recordLockFormViewState } from './recordLockFormView.state';
+import { RouterModule } from "@angular/router";
 import { RecordLockFormView } from './recordLockFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-import { DxCheckBoxModule } from "devextreme-angular";
+
+import { DxCheckBoxModule } from 'devextreme-angular';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -13,13 +17,10 @@ import { DxCheckBoxModule } from "devextreme-angular";
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                recordLockFormViewState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),  // Modal component - no routing needed
+        RecordLockFormView
     ],
-    declarations: [RecordLockFormView]
 })
 
 export class RecordLockFormViewModule { };

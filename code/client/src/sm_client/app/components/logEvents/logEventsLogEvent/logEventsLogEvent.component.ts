@@ -1,28 +1,37 @@
 
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipGridConfig} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { LogEventsDomain } from '../logEvents.domain';
 import { LogEventsLogEventService } from './logEventsLogEvent.service';
 import {LogEventsCommonController} from "../logEventsCommon.controller";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
-import {LogEventListRequestDTO} from "../../../common/dataservice/dto/logEventListRequestDTO.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {LogEventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventListRequestDTO.model";
 import {firstValueFrom} from "../../../utils/observableUtils";
-import {SnLogEventDTO} from "../../../common/dataservice/dto/snLogEventDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-import {GUiElementsDTO} from "../../../common/dataservice/dto/gUiElementsDTO.model";
-import {SnLogEventWithSegmentsDTO} from "../../../common/dataservice/dto/snLogEventWithSegmentsDTO.model";
+import {SnLogEventDTO} from "src/sm_client/app/common/dataservice/dto/snLogEventDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {GUiElementsDTO} from "src/sm_client/app/common/dataservice/dto/gUiElementsDTO.model";
+import {SnLogEventWithSegmentsDTO} from "src/sm_client/app/common/dataservice/dto/snLogEventWithSegmentsDTO.model";
 import {Column} from "devextreme/ui/data_grid";
 
 @Component({
 	selector: 'log-events-log-event',
-	templateUrl: './logEventsLogEvent.html'
-  })
+	templateUrl: './logEventsLogEvent.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
     logEventsLogEventService : LogEventsLogEventService;
@@ -34,8 +43,8 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
     @ViewChild("logEventsDataGrid") dataGrid: GridComponent;
 
     constructor(logEventsLogEventService : LogEventsLogEventService,
-        logEventsDomain : LogEventsDomain,tipSharedService: TipSharedService) {
-        super("listEventslogEvents", logEventsDomain, tipSharedService )
+        logEventsDomain : LogEventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("listEventslogEvents", logEventsDomain, tipSharedService, router)
 
         this.logEventsLogEventService = logEventsLogEventService;
         this.domain = logEventsDomain;
@@ -95,10 +104,10 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             let params : LogEventListRequestDTO = {
                 "partNumber":    this.domain.currentSelectedRecord.partNumber,
                 "serialNumber":  this.domain.currentSelectedRecord.serialNumber,
-                "workOrder":     this.domain.queryData.workOrder,
-                "eventType":     this.domain.queryData.eventType,
-                "segment":       this.domain.queryData.segment,
-                "segmentResult": this.domain.queryData.segmentResult,
+                "workOrder":     this.domain.userData.workOrder,
+                "eventType":     this.domain.userData.eventType,
+                "segment":       this.domain.userData.segment,
+                "segmentResult": this.domain.userData.segmentResult,
                 "rStatus":       'A',
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };

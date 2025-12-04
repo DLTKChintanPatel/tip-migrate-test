@@ -1,28 +1,28 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ContractToProgramRelationListService } from './contractToProgramRelationList.service';
 import {ContractToProgramRelationDomain, ContractToProgramRelationDomainEventTypes} from '../contractToProgramRelation.domain';
-import {UIRouter} from '@uirouter/angular';
-import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
-import {GenericCodeMaintenanceListComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
-import BaseComponentController from "../../../../../baseComponent.controller";
-import {GenericCodeMaintenanceUtils} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {CodeMaintenanceGridInfo} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import {GenericCodeMaintenanceListComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import {GenericCodeMaintenanceUtils} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {CodeMaintenanceGridInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
-import { ContractToLocationRelationCommonController } from '../../contractToLocationRelation/contractToLocationRelationCommon.controller';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
-
 @Component({
 	selector: 'contract-to-program-relation-list',
-	templateUrl: './contractToProgramRelationList.html'
-  })
+	templateUrl: './contractToProgramRelationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ContractToProgramRelationList extends ContractToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     contractToProgramRelationListService: ContractToProgramRelationListService;
     domain: ContractToProgramRelationDomain;
@@ -34,12 +34,11 @@ export class ContractToProgramRelationList extends ContractToProgramRelationComm
 
     constructor(contractToProgramRelationListService: ContractToProgramRelationListService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
-        super("contractToProgramRelationList", contractToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService, router: Router) {
+        super("contractToProgramRelationList", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService, router);
 
         this.contractToProgramRelationListService = contractToProgramRelationListService;
 
-        // Add your grid container and generic name.
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_PROGRAM_RELATION_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_PROGRAM_RELATION_GRID_GENERIC_NAME;
 

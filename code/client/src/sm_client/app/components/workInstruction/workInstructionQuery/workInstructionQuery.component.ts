@@ -1,44 +1,73 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { WorkInstructionQueryService } from "./workInstructionQuery.service";
-import $log from 'hlog';
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { RouteCodeFindFormComponent } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import { NonconformanceFindFormComponent } from "../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component";
-import { OperationFindFormComponent, OperationFindFormEvent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { WorkCenterFindFormComponent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { ProcessFindFormComponent, ProcessFindFormEvent } from "../../common/findFormAngular/processFindForm/processFindForm.component";
-import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { RepairOrderFindFormComponent,  } from "../../common/findFormAngular/repairOrderFindForm/repairOrderFindForm.component";
-import { AssetNumberFindFormComponent } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { SkillLevelFindFormComponent } from "../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
-import { WorkOrderTypeFindFormComponent } from "../../common/findFormAngular/workOrderTypeFindForm/workOrderTypeFindForm.component";
-import { FracasIdentifierListResponseDTO } from "../../../common/dataservice/dto/fracasIdentifierListResponseDTO.model";
-import { FindFormWarehouseResponseDTO } from "../../../common/dataservice/dto/findFormWarehouseResponseDTO.model";
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { NonconformanceFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import { WorkCenterFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { ProcessFindFormComponent, ProcessFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { RepairOrderFindFormComponent,  } from "src/sm_client/app/components/common/findFormAngular/repairOrderFindForm/repairOrderFindForm.component";
+import { AssetNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { SkillLevelFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
+import { WorkOrderTypeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderTypeFindForm/workOrderTypeFindForm.component";
+import { FracasIdentifierListResponseDTO } from "src/sm_client/app/common/dataservice/dto/fracasIdentifierListResponseDTO.model";
+import { FindFormWarehouseResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormWarehouseResponseDTO.model";
 import { showModal } from "../../../utils/htmlComponentUtils";
-import { InfoDrillDownType } from "../../../common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
 @Component({
     selector: 'work-instruction-query',
-    templateUrl: './workInstructionQuery.html'
+    templateUrl: './workInstructionQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        CustomerFindFormComponent,
+        RouteCodeFindFormComponent,
+        NonconformanceFindFormComponent,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent,
+        ProcessFindFormComponent,
+        LoginIdFindFormComponent,
+        RepairOrderFindFormComponent,
+        AssetNumberFindFormComponent,
+        SkillLevelFindFormComponent,
+        WorkOrderTypeFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipDateFieldComponent
+    ]
 })
 export class WorkInstructionQueryComponent extends WorkInstructionCommonController implements OnInit {
 
@@ -152,10 +181,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.infoDrillDown.componentSetter(element);
     }
 
-
-    constructor ( public workInstructionService: WorkInstructionQueryService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super('workinstructionquery', workInstructionDomain, tipSharedService);
-
+    constructor ( public workInstructionService: WorkInstructionQueryService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
+        super('workinstructionquery', workInstructionDomain, tipSharedService, router);
 
     }
 
@@ -167,7 +194,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     onConstructor(): void {
 
         this.domain = this.workInstructionDomain;
-        this.stateParam = this.tipSharedService.uiRouter.globals.params;
+        this.stateParam = this.tipSharedService.navigationService.getCurrentParams();
 
         if ( !this.vari ) {
             this.initLanguage();
@@ -289,7 +316,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         };
         this.angularDataService.getRoutingList(params).pipe(map(response => response.body))
             .subscribe(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.domain.workInstructions.disallowApprove = true;
                     this.warningMessage = data.message;
@@ -434,7 +461,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         }
 
         this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {
-            $log.info( "getWOQueryResult: ", data );
+            // TODO: Fix hlog usage - $log.info( "getWOQueryResult: ", data );
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.domain.workInstructions.disallowApprove = true;
                 this.warningMessage = this.getVariMessage( data.message );
@@ -784,4 +811,4 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
 type WoStatusType = {
     key: string,
     display: string;
-}
+}// Missing CommonModule export

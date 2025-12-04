@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FederalSupplyCodeQuery} from './federalSupplyCodeQuery.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FederalSupplyCodeQuery } from './federalSupplyCodeQuery.component';
 
-export const federalSupplyCodeQueryState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.federalsupplycode.federalsupplycodequery",
-  url: "/federalsupplycodequery",
+export const federalSupplyCodeQueryRoute: Route = {
+  path: 'federalsupplycodequery',
   component: FederalSupplyCodeQuery
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.federalsupplycode.federalsupplycodequery"
+UI-Router: url: "/federalsupplycodequery"
+Angular Router: path: "federalsupplycodequery"
+*/

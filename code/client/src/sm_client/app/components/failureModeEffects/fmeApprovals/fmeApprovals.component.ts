@@ -1,20 +1,23 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { FmeApprovalsService } from './fmeApprovals.service';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { Router } from '@angular/router';import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { DxHtmlEditorComponent, DxTextBoxComponent} from "devextreme-angular";
 import { ExtendedFmeRecord, FailureModeEffectsDomain, FmeData } from '../failureModeEffects.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { FailureModeEffectsService } from '../failureModeEffects.service';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FmeAppr } from 'src/sm_client/app/common/dataservice/domain/fmeAppr.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { FmeTypeHist } from 'src/sm_client/app/common/dataservice/domain/fmeTypeHist.model';
@@ -30,6 +33,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
 
 interface FmeApprovalData extends FmeData {
     recordAlreadyLocked?: boolean;
@@ -37,8 +41,20 @@ interface FmeApprovalData extends FmeData {
 }
 
 @Component({
+    selector: 'fme-approvals',
     templateUrl: './fmeApprovals.html',
-    selector: 'fme-approvals'
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipTrimSpaceDirective,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class FmeApprovalsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: FmeApprovalsComponent = this;
@@ -79,8 +95,8 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
         public domain: FailureModeEffectsDomain, 
         public failureModeEffectsService: FailureModeEffectsService,
         public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
-        super('fmeApproval', failureModeEffectsService, domain, tipSharedService, notificationService)
+        public notificationService: NotificationService, router: Router) {
+        super('fmeApproval', failureModeEffectsService, domain, tipSharedService, notificationService, router);
     }
 
     ngOnInit() {
@@ -625,4 +641,4 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
             null, "Approval Comments", this.fmeRecord.fmesn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
     }
-}
+}// Missing CommonModule export

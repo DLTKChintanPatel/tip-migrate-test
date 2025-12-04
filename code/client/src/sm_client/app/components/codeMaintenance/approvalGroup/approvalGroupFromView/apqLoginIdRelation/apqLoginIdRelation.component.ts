@@ -1,9 +1,12 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqLoginIdRelationService } from './apqLoginIdRelation.service';
 
@@ -28,10 +31,22 @@ import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { DevExtremeModule, DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'apq-login-id-relation',
-    templateUrl: './apqLoginIdRelation.html'
+    templateUrl: './apqLoginIdRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DevExtremeModule,
+        DxTextBoxModule,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, ApqLoginIdRelationService> {
@@ -71,8 +86,8 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
     }
 
     constructor(relationService: ApqLoginIdRelationService, ApprovalGroupDomain: ApprovalGroupDomain,
-        approvalGroupDomain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("apqLoginIdRelation", approvalGroupService, ApprovalGroupDomain, tipSharedService);
+        approvalGroupDomain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("apqLoginIdRelation", approvalGroupService, ApprovalGroupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = approvalGroupDomain;
         this.appliesToModule = "APQ";
@@ -120,12 +135,9 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.setAccess();
     }
 
-
     setAccess() {
        this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.domain.screenIsViewOnly;
     }
-
-
 
     loadgridData() {
 
@@ -140,7 +152,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
 
             this.relationService.getRelationRecordList(params)
             .subscribe(data => {
-                $log.info('gridData: ', data);
+                // TODO: Fix hlog usage - $log.info('gridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -163,12 +175,10 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.domain.relationDataEdited = edited;
     }
 
-
     getGridConfig() {
         let gridColumns = this.relationService.getListGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel,
             ApprovalGroupDomain, ApqLoginIdRelationService>(this, gridColumns, this.domain);
-
 
         gridConfig.onCellClick = (e) => {
             if (e.data && e.data.businessUnit != this.userData.businessUnit || this.domain.screenIsViewOnly) {
@@ -182,7 +192,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.gridData.indexOf(e.data);
             if (this.domain.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -194,12 +204,12 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             let field = e.dataField;
             if (e.parentType === "dataRow" && this.checkFieldOnEditorPreparation(field)) {
                 e.editorOptions.onValueChanged = ( args ) => {
                     if(lodash.isEqual(e.row.data, this.selectedRelation) || !this.domain.relationDataEdited) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data[field] = args.value == true ? 'T' : 'F';
                         this.relationModified(true);
                         this.selectedRelation = e.row.data;
@@ -227,7 +237,6 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         })
     }
 
-    
     initDefaultRow() {
         let params = {
             "approvalGroup":      this.domain.currentSelectedRecord.approvalGroup,
@@ -304,8 +313,6 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         this.relationModified(true);
 
     }
-
-  
 
     loginIdFindFormGridClickOK(data: LoginIdFindFormEvent) {
         if ( this.multiSelectFindForm ) {
@@ -411,9 +418,7 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
         }
     }
 
-
     saveApqLoginIdRel(data: GApprGroupsToLoginRel[]) {
-
 
         let params: ApprGroupsRelUpdateRequestDTO = {
             "relations":       [],
@@ -516,7 +521,5 @@ export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController i
             }
         });
     }
-
-   
 
 }

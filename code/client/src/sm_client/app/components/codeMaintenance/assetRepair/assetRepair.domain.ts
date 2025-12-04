@@ -1,13 +1,13 @@
-// LINT_TAG CB82102079875BEBCE214EB81ED178D085BEFD34FE306F0D746746E8F499C04B
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GtRepair } from '../../../common/dataservice/domain/gtRepair.model';
+import { GtRepair } from 'src/sm_client/app/common/dataservice/domain/gtRepair.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AssetRepairDomainEventTypes = DomainEventTypes;
 
@@ -42,7 +42,8 @@ export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventT
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtRepair233';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.assetrepair", "ASSET_REPAIR");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/assetrepair", "ASSET_REPAIR");
+        this.gtSetup = {};
         this.clear();
 
     }

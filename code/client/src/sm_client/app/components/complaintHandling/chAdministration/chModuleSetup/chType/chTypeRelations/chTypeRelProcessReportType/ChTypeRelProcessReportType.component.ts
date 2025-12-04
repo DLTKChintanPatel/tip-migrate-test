@@ -1,8 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelProcessReportTypeService } from './ChTypeRelProcessReportType.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -25,7 +26,13 @@ import { ChTypeToProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/com
 
 @Component({
     selector: 'ch-type-rel-process-report-type',
-    templateUrl: './ChTypeRelProcessReportType.html'
+    templateUrl: './ChTypeRelProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeRptTypeRel, ChTypeDomain, ChTypeRelProcessReportTypeService> {
@@ -48,8 +55,8 @@ export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(public relationService: ChTypeRelProcessReportTypeService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelProcessReportType", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelProcessReportType", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -168,7 +175,7 @@ export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             if (e.dataField == 'chRptType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.chRptType = args.value;
                     this.domain.relationDataEdited = true;
                     this.populateChRptTypeDesc(args.value, e);

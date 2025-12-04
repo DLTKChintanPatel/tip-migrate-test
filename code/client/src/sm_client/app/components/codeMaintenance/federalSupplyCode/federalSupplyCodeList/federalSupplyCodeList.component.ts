@@ -1,9 +1,10 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FederalSupplyCodeListService } from './federalSupplyCodeList.service';
 import {FederalSupplyCodeDomain, FederalSupplyCodeDomainEventTypes} from '../federalSupplyCode.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -11,11 +12,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtFedSupplyCodeResponseDTO.model';
-
 @Component({
 	selector: 'federal-supply-code-list',
-	templateUrl: './federalSupplyCodeList.html'
-  })
+	templateUrl: './federalSupplyCodeList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class FederalSupplyCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     federalSupplyCodeListService: FederalSupplyCodeListService;
     domain: FederalSupplyCodeDomain;
@@ -26,8 +30,8 @@ export class FederalSupplyCodeList extends BaseComponentController implements On
 
     constructor(federalSupplyCodeListService: FederalSupplyCodeListService, angularDataService: AngularDataService,
         federalSupplyCodeDomain: FederalSupplyCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyCodeList", angularDataService, uiRouter, federalSupplyCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("federalSupplyCodeList", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService, router);
 
         this.federalSupplyCodeListService = federalSupplyCodeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.FEDERAL_SUPPLY_CODE_LIST_GRID_CONTAINER;

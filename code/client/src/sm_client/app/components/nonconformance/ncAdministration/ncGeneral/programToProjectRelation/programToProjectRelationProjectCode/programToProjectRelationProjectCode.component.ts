@@ -1,39 +1,45 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ProgramToProjectRelationProjectCodeService } from './programToProjectRelationProjectCode.service';
 import { ProgramToProjectRelationDomain } from '../programToProjectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-
 import BaseComponentController from '../../../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ProgramProjectRelDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDTO.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programListRequestDTO.model';
 import { ProgramProjectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDeleteRequestDTO.model';
 import { ProgramProjectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelSaveRequestDTO.model';
-
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'program-to-project-relation-form-view',
-    templateUrl: './programToProjectRelationProjectCode.html'
+    templateUrl: './programToProjectRelationProjectCode.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule,
+        DxTextBoxModule,
+        GridComponent,
+        ProjectFindFormComponent
+    ]
 })
 export class ProgramToProjectRelationProjectCode extends BaseComponentController implements OnInit, OnDestroy {
     programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService;
     angularDataService: AngularDataService;
     domain: ProgramToProjectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newProgramToProjectRelationRecord: ProgramProjectRelDTO;
     vari: any[];
     readOnly: boolean;
@@ -59,11 +65,10 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     programToProjectRelationProjectCodeGridHelper: GridHelper;
     programToProjectRelationProjectCodeGridGenericName: string;
 
-
     constructor(programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("programToProjectRelationProjectCode", angularDataService, uiRouter, programToProjectRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("programToProjectRelationProjectCode", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService, router);
 
         this.programToProjectRelationProjectCodeService = programToProjectRelationProjectCodeService;
         this.domain = programToProjectRelationDomain;
@@ -104,13 +109,12 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         super.onDestroy();
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -139,7 +143,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         };
         this.programToProjectRelationProjectCodeService.getProgramProjectData(params)
             .subscribe(data => {
-                $log.info('programProjectData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -255,7 +258,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (!this.programToProjectRelationGridData || this.programToProjectRelationGridData.length == 0) {
                 this.selectedRelation = null;
@@ -275,7 +277,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationIndex = this.programToProjectRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.programToProjectRelationGridData[this.selectedRelationIndex];
@@ -287,9 +288,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
             } else {
                 this.disableDeleteButton = false;
             }
-        };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -311,7 +309,6 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             var index = this.programToProjectRelationGridData.indexOf(e.data);
             if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -401,10 +398,10 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
 
                     if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].project && (this.gridDataCopyBeforeInserting[j].project == data[i].project)) {
                         exists = true;
-                        break;
+                        break;;
                     } else if (this.multiSelectLocationFindForm && this.programToProjectRelationGridData[j].project == data[i].project) {
                         exists = true;
-                        break;
+                        break;;
                     }
                 }
                 if (!exists) {
@@ -423,7 +420,7 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
                     this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     this.multiSelectLocationFindForm = false;
-                    break
+                    break;
                 }
                 params.programCode = this.domain.currentSelectedRecord.programCode;
             } else {

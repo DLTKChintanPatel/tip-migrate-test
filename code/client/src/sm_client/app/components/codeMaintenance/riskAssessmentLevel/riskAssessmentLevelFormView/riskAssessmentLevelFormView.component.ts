@@ -1,9 +1,8 @@
-// LINT_TAG 66B0E0ED07722A306DB2B10EC917E84D2F6B9AC0D21E83AB31EF0DF2582AE865
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
@@ -12,17 +11,23 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
 import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
 import { RiskAssessmentLevelFormViewService } from './riskAssessmentLevelFormView.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
     selector: 'risk-assessment-level-form-view',
-    templateUrl: './riskAssessmentLevelFormView.html'
-  })
+    templateUrl: './riskAssessmentLevelFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
+})
 export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService;
     dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     redirectToState: string;
     segmentRecord: GRiskAssessmentLevel;
     screenIsViewOnly: boolean;
@@ -30,13 +35,13 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     dataChanged: boolean;
 
     constructor(riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelFormView', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('riskAssessmentLevelFormView', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService, router);
         this.riskAssessmentLevelFormViewService = riskAssessmentLevelFormViewService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (this.domain.newRecord) {
             this.initNew();
@@ -79,7 +84,6 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
 
     setUserAccess() {
         if (this.domain.activeQuery) {
@@ -121,7 +125,6 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
         return this.riskAssessmentLevelFormViewService.saveRiskAssessmentLevelData(params)
             .toPromise()
             .then( data => {
-                $log.info("saveRiskAssessmentLevelData:", data);
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
@@ -150,7 +153,6 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     }
 
     loadData () {
-        $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
@@ -161,7 +163,6 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     }
 
     initNew () {
-        $log.info("initNew");
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.RStatus = "A";
@@ -204,11 +205,11 @@ export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonContro
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

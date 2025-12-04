@@ -1,7 +1,8 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
@@ -12,7 +13,11 @@ import { Enums } from '../enums-angular';
 
 @Component({
   selector: 'tip-ri-trace-select',
-  templateUrl: './tipRiTraceSelect.html'
+  templateUrl: './tipRiTraceSelect.html',
+    standalone: true,
+    imports: [CommonModule,
+        FormsModule,
+        GridComponent]
 })
 export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
@@ -141,11 +146,11 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     setTimeout(() => {

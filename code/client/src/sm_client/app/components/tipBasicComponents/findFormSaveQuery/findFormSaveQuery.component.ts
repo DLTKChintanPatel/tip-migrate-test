@@ -1,13 +1,21 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import BaseComponentController from '../../baseComponent.controller';
 
 @Component({
   selector: 'tip-find-form-save-query',
-  templateUrl: './findFormSaveQuery.html'
+  templateUrl: './findFormSaveQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 
 export class FindFormSaveQueryComponent extends BaseComponentController implements OnInit {
@@ -39,10 +47,10 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     hasSecGroups: boolean;
     warningMessage: string;
 
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
 
-        super('savequery', angularDataService, null, null, null);
-		this.findFormData = {}
+        super('savequery', angularDataService, null, null, null, router);
+		this.findFormData = {};
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
@@ -96,7 +104,6 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     initializeFindFormSaveQuery () {
             this.initiateSaveQueryFields();
     }
-    
 
     savedQueryChanged() {
         if (!isNullOrEmpty(this.selectedQuery)) {
@@ -216,7 +223,6 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         this.closeModal(this.savePromptElement.nativeElement);
     }
 
-
     openModal(element) {
         ($(element) as any).modal('show');
     }
@@ -267,4 +273,4 @@ type FindFormDataType = {
 type SelectedQuery = {
     configName?: string,
     gUserSettingPk?: number
-}
+}// Missing CommonModule export

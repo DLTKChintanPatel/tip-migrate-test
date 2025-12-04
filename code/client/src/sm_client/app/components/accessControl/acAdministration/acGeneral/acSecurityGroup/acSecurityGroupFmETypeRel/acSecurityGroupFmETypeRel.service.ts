@@ -1,10 +1,9 @@
-// LINT_TAG 63761B9A6171FEE8EF9888BEEFD28FFEF1AA0D2BC8049201AC586B852DBB8E47
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../../../../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',
@@ -139,5 +138,4 @@ export class AcSecurityGroupFmeTypeRelService {
         return columns;
     }
 
-    
 }

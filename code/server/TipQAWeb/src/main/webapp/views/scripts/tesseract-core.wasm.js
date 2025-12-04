@@ -6,7 +6,6 @@ var TesseractCoreWASM = (() => {
 function(TesseractCoreWASM) {
   TesseractCoreWASM = TesseractCoreWASM || {};
 
-
 var b;b||(b=typeof TesseractCoreWASM !== 'undefined' ? TesseractCoreWASM : {});var aa,ba;b.ready=new Promise(function(a,c){aa=a;ba=c});var ca=Object.assign({},b),da="./this.program",ea=(a,c)=>{throw c;},fa="object"==typeof window,ha="function"==typeof importScripts,ia="object"==typeof process&&"object"==typeof process.versions&&"string"==typeof process.versions.node,f="",ja,ka,la,fs,ma,na;
 if(ia)f=ha?require("path").dirname(f)+"/":__dirname+"/",na=()=>{ma||(fs=require("fs"),ma=require("path"))},ja=function(a,c){var d=oa(a);if(d)return c?d:d.toString();na();a=ma.normalize(a);return fs.readFileSync(a,c?void 0:"utf8")},la=a=>{a=ja(a,!0);a.buffer||(a=new Uint8Array(a));return a},ka=(a,c,d)=>{var e=oa(a);e&&c(e);na();a=ma.normalize(a);fs.readFile(a,function(g,h){g?d(g):c(h.buffer)})},1<process.argv.length&&(da=process.argv[1].replace(/\\/g,"/")),process.argv.slice(2),process.on("uncaughtException",
 function(a){if(!(a instanceof pa))throw a;}),process.on("unhandledRejection",function(a){throw a;}),ea=(a,c)=>{if(noExitRuntime)throw process.exitCode=a,c;c instanceof pa||qa("exiting due to exception: "+c);process.exit(a)},b.inspect=function(){return"[Emscripten Module object]"};else if(fa||ha)ha?f=self.location.href:"undefined"!=typeof document&&document.currentScript&&(f=document.currentScript.src),_scriptDir&&(f=_scriptDir),0!==f.indexOf("blob:")?f=f.substr(0,f.replace(/[?#].*/,"").lastIndexOf("/")+
@@ -269,7 +268,6 @@ Lh.prototype.getValue=function(a){return!!$a(this.Bf+NaN*(a||0))};Yh.prototype.g
 ci.prototype.bool=function(a){return this.wrap(a,Lh)};ci.prototype.i32=function(a){return this.wrap(a,Yh)};ci.prototype.f32=function(a){return this.wrap(a,Uh)};ci.prototype.f64=function(a){return this.hg[a]=H(Bb(8),ai)};ci.prototype.peek=function(){var a={},c;for(c in this.hg)a[c]=this.hg[c].getValue();return a};ci.prototype.get=function(){var a={},c;for(c in this.hg)a[c]=this.hg[c].getValue(),yh(this.hg[c].Bf);return a};
 L.prototype.getBoundingBox=function(a){var c=new ci;this.BoundingBox(a,c.i32("x0"),c.i32("y0"),c.i32("x1"),c.i32("y1"));return c.get()};L.prototype.getBaseline=function(a){var c=new ci;a=!!this.Baseline(a,c.i32("x0"),c.i32("y0"),c.i32("x1"),c.i32("y1"));c=c.get();c.has_baseline=a;return c};
 L.prototype.getWordFontAttributes=function(){var a=new ci,c=this.WordFontAttributes(a.bool("is_bold"),a.bool("is_italic"),a.bool("is_underlined"),a.bool("is_monospace"),a.bool("is_serif"),a.bool("is_smallcaps"),a.i32("pointsize"),a.i32("font_id"));a=a.get();a.font_name=c;return a};b.pointerHelper=ci;
-
 
   return TesseractCoreWASM.ready
 }

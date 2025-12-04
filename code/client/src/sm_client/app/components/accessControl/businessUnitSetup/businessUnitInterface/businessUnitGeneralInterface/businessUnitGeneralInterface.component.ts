@@ -1,5 +1,9 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
 import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
 import { AgentAdministrationDTO } from "src/sm_client/app/common/dataservice/dto/agentAdministrationDTO.model";
@@ -21,6 +25,7 @@ import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneI
 import { UpdateHostOrganizationRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateHostOrganizationRequestDTO.model";
 import { NotificationTemplateFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -33,10 +38,17 @@ import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterf
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
 import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt.service";
 
-
 @Component({
     selector: 'business-unit-general-interface',
     templateUrl: './businessUnitGeneralInterface.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        SecurityGroupFindFormComponent,
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective
+    ],
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
@@ -69,7 +81,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     authTypes: {bearerSamlToken: string, basicAuth: string};
     samlProviders: {okta: string, azure: string, other: string};
     encryptDecryptService: EncryptDecryptService;
-   
 
     securityGroupFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
     @ViewChild(SecurityGroupFindFormComponent) set SecurityGroupFindFormInit(element: SecurityGroupFindFormComponent) {
@@ -81,11 +92,9 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.notificationTempFindForm.componentSetter(element);
     }
 
-    constructor(private businessUnitGeneralInterfaceService: BusinessUnitGeneralInterfaceService
-        ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService, encryptDecryptService : EncryptDecryptService) {
+    constructor(private businessUnitGeneralInterfaceService: BusinessUnitGeneralInterfaceService, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessUnitSetupService: BusinessUnitSetupService, encryptDecryptService : EncryptDecryptService, router: Router) {
         
-        super("businessUnitGeneralInterface", domain, tipSharedService, businessUnitSetupService);
+        super("businessUnitGeneralInterface", domain, tipSharedService, businessUnitSetupService, router);
         this.encryptDecryptService = encryptDecryptService;
     }
     ngOnInit(): void {
@@ -117,7 +126,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.activate();
         });
-
 
         this.loadAllTimeZoneList();
         this.activate();
@@ -180,7 +188,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "businessUnit": this.userData.businessUnit
         };
 
-        
         this.businessUnitGeneralInterfaceService.getAcPwAdmin(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
@@ -523,7 +530,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     testDbConnection() {
-    
 
         const params: DbConnectionRequestDTO = {
             "dbConnUrl":      this.queryData.dbConnUrl,
@@ -594,7 +600,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     redirectTo(to, query) {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.tipSharedService.uiRouter.stateService.go("app.configurationinterface.agentlog", {
+        this.navigate(['/app/configurationinterface/agentlog'], {
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord
@@ -1020,7 +1026,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         }
     }
 
-
     getFilterAgentAdministrationInfoList(type: string ) {
 
         return this.agentAdministrationInfoList.filter(item => {
@@ -1028,10 +1033,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         })
     }
 
-    
-
 }
-
 
 export interface InterfaceProfileToBuDTOExt extends Omit<InterfaceProfileToBuDTO , "erpProperties"> {
     erpProperties?:  ErpType 
@@ -1046,8 +1048,6 @@ type ErpType = {
     sapNamespace?: string,
     samlProvider?: string
 }
-
-
 
 type DeltekWebServiceConfigObject = {
     WebServiceURL?:              string;
@@ -1064,7 +1064,6 @@ type DeltekWebServiceConfigObject = {
     cancelChanges?: Function;
 }
 
-
 type DeltekWebServiceMethodObject = {
     WebServiceURL?: string;
     WSTokenUsername?:           string,
@@ -1077,4 +1076,4 @@ type DeltekWebServiceMethodObject = {
     soapMethodRequest?:           string,
     soapMethodResponse?:          string
 
-}
+}// Missing CommonModule export

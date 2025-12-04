@@ -1,22 +1,24 @@
 import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import $log from 'hlog';
 import { AuditTrailMemoAttachDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailMemoAttachDTO.model';
 import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailRecordDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { getVariMessage, viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import lodash from 'lodash';
-import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import * as lodash from 'lodash';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { AuditTrailColumnDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailColumnDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
@@ -24,10 +26,12 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Enums } from '../../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/genericCustomDataGetRequestDTO.model';
 import { RiAuditTrailService } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.service';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;
   memoText?: string;
@@ -36,7 +40,16 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
 @Component({
   selector: 'tip-audit-trail',
   templateUrl: './tip-audit-trail.component.html',
-  styleUrls: ['./tip-audit-trail.component.scss']
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent
+    ],  styleUrls: ['./tip-audit-trail.component.scss'],
+
 })
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
   @Input() vari: any[];
@@ -484,7 +497,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     return filteredColumns;
 }
 
-
   private getAuditTrailGridData(index) {
     let dataFromDb = this.allAuditTrails[index];
     return dataFromDb.rowData;
@@ -609,7 +621,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 							!this.customDataParams.filterConditions(elementData, selectedAuditRecord)
             ) ? -1 : elementData.docRevision;
           }));
-
 
           if (maxDataSegmentDocRevision && maxDataSegmentDocRevision != -1) {
             let segmentListByCurrentElementId: any[] = this.auditCustomElementDataListByAuditIndex.get(auditTrailIndex).filter(elementData => {
@@ -744,13 +755,13 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 
           // Map the actual criteria data - take all criteria that have a criteria code
           this.criteriaCodesList = data.riCriteriaRecords
-            .filter(criteria => criteria.critCode && criteria.critCode.trim() !== '') 
+            .filter(criteria => criteria.critCode && criteria.critCode.trim() !== '')
             .map(criteria => ({
               code: criteria.critCode,
-              description: criteria.critDesc || 'No Description', 
+              description: criteria.critDesc || 'No Description',
               critType: criteria.critType,
               critSn: criteria.critSn,
-              critRev: criteria.critRev || 1 
+              critRev: criteria.critRev || 1
             }));
           if (this.criteriaCodesList.length > 0) {
             this.currentCriteriaIndex = 0;

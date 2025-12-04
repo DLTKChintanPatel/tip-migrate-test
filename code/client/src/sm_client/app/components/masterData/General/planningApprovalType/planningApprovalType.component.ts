@@ -1,7 +1,9 @@
-import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { PlanningApprovalTypeDomain } from "./planningApprovalType.domain";
 import { PlanningApprovalTypeService } from "./planningApprovalType.service";
@@ -9,12 +11,17 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
 
 @Component({
 	selector: "planning-approval-type",
-	templateUrl: "./planningApprovalType.html"
+	templateUrl: "./planningApprovalType.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
-    constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {	
-		super("planningApprovalType", uiRouter, planningApprovalTypeDomain, tipSharedService);
+    constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain, navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, protected router: Router) {	
+		super("planningApprovalType", navigationService, planningApprovalTypeDomain, tipSharedService, router);
 
         this.domain.resetDomain();
         this.domain.setUserData(this.userData);
@@ -57,7 +64,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
         this.domain.setEditModeBtnState();
         this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
         this.domain.dispatchEvent("APPROVAL_TYPE_ADD");
-        this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypeformview');
+        this.navToFormViewTab();
     }
 
     deleteOrReactiveRecord(btnName) {
@@ -96,6 +103,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
     acceptChange() {
         this.domain.dispatchEvent('APPROVAL_TYPE_ACCEPT');
     }
+
     cancelChange() {
         this.domain.dispatchEvent('APPROVAL_TYPE_CANCEL');
     }

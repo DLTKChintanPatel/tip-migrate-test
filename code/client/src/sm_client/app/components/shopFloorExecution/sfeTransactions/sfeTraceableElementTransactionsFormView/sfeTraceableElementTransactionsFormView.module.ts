@@ -1,6 +1,9 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
@@ -25,19 +28,22 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
-import { sfeTraceableElementTransactionsFormViewState } from './sfeTraceableElementTransactionsFormView.state';
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+// import { SfeTraceableElementTransactionsFormView } from './sfeTraceableElementTransactionsFormView.component';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
+    TipTrimSpaceModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        sfeTraceableElementTransactionsFormViewState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),  // Modal component - no routing needed
     PartNumberFindFormModule,
     WorkOrderFindFormModule,
     OperationFindFormModule,
@@ -59,7 +65,8 @@ import { sfeTraceableElementTransactionsFormViewState } from './sfeTraceableElem
     TipDateFieldModule,
     TipQaUiModule,
     GridModule
-  ]
+    ],
+  declarations: [/* SfeTraceableElementTransactionsFormView */],
 })
 class SfeTraceableElementTransactionsFormViewModule { }
 

@@ -1,27 +1,30 @@
-// LINT_TAG AA67D63C09DA9F0000E769A7D37320552B5168DF9A857AD889D58216079E5DD0
+import { RouterModule } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router, ActivatedRoute } from '@angular/router';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { getUserDecisionOnFromHostValue, MdManufacturingPlanRoutingService, getDefaultCopySetpsAsHostObj} from './mdManufacturingPlanRouting.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { RoutingDataRequestDTO } from '../../../../common/dataservice/dto/routingDataRequestDTO.model';
+import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
-import { RoutingDataResponseDTO } from '../../../../common/dataservice/dto/routingDataResponseDTO.model';
-import { InterfaceProfileListResponseDTO } from '../../../../common/dataservice/dto/interfaceProfileListResponseDTO.model';
-import { GRouteOperationSteps } from '../../../../common/dataservice/domain/gRouteOperationSteps.model';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
-import { RouteCodeFindFormComponent } from '../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
-import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { GRouteCode } from '../../../../common/dataservice/domain/gRouteCode.model';
+import { RoutingDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataResponseDTO.model';
+import { InterfaceProfileListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileListResponseDTO.model';
+import { GRouteOperationSteps } from 'src/sm_client/app/common/dataservice/domain/gRouteOperationSteps.model';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { GRouteCode } from 'src/sm_client/app/common/dataservice/domain/gRouteCode.model';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { Observable } from 'rxjs';
 import { MassUpdateWorkOrderComponent } from '../../mdRouting/mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.component';
@@ -35,8 +38,17 @@ import { MODULE_NAME } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
-    templateUrl: './mdManufacturingPlanRouting.html'
-  })
+    templateUrl: './mdManufacturingPlanRouting.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        RouteCodeFindFormComponent,
+        OperationFindFormComponent,
+        MassUpdateWorkOrderComponent
+    ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
     continueModelGen: any[];
@@ -83,8 +95,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
 
-    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
-        super("mdManufacturingPlanRouting", angularDataService, uiRouter, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
+    constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute) {
+        super("mdManufacturingPlanRouting", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain, router);
         this.mdManufacturingPlanRoutingService = mdManufacturingPlanRoutingService;
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;
@@ -106,7 +118,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.domain.routeScreenReadOnly = true;
             if ( !this.userData.menuAccessMap.SFEfrmGRouting827 && !this.planAccessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-                this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+                this.navigate(['/error'], { "data": this.warningMessage });
             }
         }
 
@@ -130,7 +142,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.isBUOracleERPIntegrated = data;
         });
         //marker
-        if (this.tipSharedService.stateInfoService.getPreviousState() != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
+        if (this.tipSharedService.stateInfoService.getPreviousState() != "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting") {
             this.getSfeSetup();
         }
 
@@ -161,13 +173,13 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 };
                 this.domain.fromRemoveRouting = false;
             }
-        }); 
+        });
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "REFRESH_RECORD", () => {
             console.log('Record Refreshed');
             this.getManufacturingPlanRouteCodeData(true);
         });
-        
+
         this.selectFirstRouteHistory = false;
         this.subscribeToParentMfgPlanForUpdate();
     }
@@ -308,7 +320,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     navigateToRouteTab() {
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute'], {});
     }
 
     getSfeSetup() {
@@ -374,7 +386,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 //    this.tipSharedService.messageDialogBoxService.hide();
                 // }
             });
-            
+
         }
     }
 
@@ -395,14 +407,14 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     canAudit() {
         return !this.domain.routeRecordEdited && !this.objectIsEmpty(this.domain.routingData) && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW'  && !this.domain.getDisableUpdatedPlanStatus();
     }
-    
+
     openAuditHistory() {
         this.historyRouteCodeGridData = [];
-        
+
         this.historyRouteCodeGridConfig = this.getHistoryRouteCodeGridConfig(this);
 
         this.historyOpStepsGridData = [];
-        
+
         this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
         const routeData = this.domain.routingData.gRouteCode;
         let params = {
@@ -517,7 +529,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     isCurrentScreenRouteCodeSubTab() {
-        return this.uiRouter.globals.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute');
+        return this.router.url.includes('/mdmanufacturingplanroutingroute');
     }
 
     canFindRouting() {
@@ -723,7 +735,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.addToPlan();
-            } 
+            }
             // } else {
             //    this.tipSharedService.messageDialogBoxService.hideModal();
             // }
@@ -858,7 +870,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.removeRouting();
-            } 
+            }
             // } else {
             //    this.tipSharedService.messageDialogBoxService.hideModal();
             // }
@@ -1054,7 +1066,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     disableSpecificInstructionFunc() {
-        return !this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep") || objectIsEmpty(this.domain.currentSelectedRoutingOperationStep);
+        return !this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingopstep") || objectIsEmpty(this.domain.currentSelectedRoutingOperationStep);
     }
 
     clearSelectedStep() {
@@ -1108,7 +1120,5 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         return field == null || field == "";
     }
 
-    
 }
-
 

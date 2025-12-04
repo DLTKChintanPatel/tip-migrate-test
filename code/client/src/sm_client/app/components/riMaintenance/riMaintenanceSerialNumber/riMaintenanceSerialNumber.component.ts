@@ -1,24 +1,30 @@
-// LINT_TAG D7F1288B43E78B65BAFE2FED668492D350B69910FC4C020C0388DD5A00C7D001
 'use strict';
-import $log from 'hlog';
 
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
+import { Router } from '@angular/router';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiMaintenanceSerialNumberService } from './riMaintenanceSerialNumber.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import * as lodash from 'lodash';
 import { getSerialsFromFile } from 'src/sm_client/app/utils/fileReadUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
 import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
 let childScope;
 @Component({
     selector: 'tip-ri-maintenance-serial-number',
-    templateUrl: './riMaintenanceSerialNumber.html'
-    
+    templateUrl: './riMaintenanceSerialNumber.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,        
+        FormsModule
+    ]    
 })
 export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController implements OnInit, OnDestroy{
     @Input() lang: any;
@@ -42,13 +48,13 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     @ViewChild('rimaintenanceserialnumber', { static: false }) riMaintenanceSerialNumber: ElementRef;
     @ViewChild('warningModalRiSerial', { static: false }) warningModalRiSerial: ElementRef;
     @ViewChild('warningMessRiSerial', { static: false }) warningMessRiSerial: ElementRef;
-    constructor(public riMaintenanceSerialNumberService: RiMaintenanceSerialNumberService, public riMaintenanceDomain: RiMaintenanceDomain,  public riMaintenanceService: ReceivingMaintenanceService, public tipSharedService: TipSharedService) {
-        super("riMaintenanceSerialNumber", riMaintenanceService,  riMaintenanceDomain, tipSharedService);
+    constructor(public riMaintenanceSerialNumberService: RiMaintenanceSerialNumberService, public riMaintenanceDomain: RiMaintenanceDomain,  public riMaintenanceService: ReceivingMaintenanceService, public tipSharedService: TipSharedService, router: Router) {
+        super("riMaintenanceSerialNumber", riMaintenanceService,  riMaintenanceDomain, tipSharedService, router);
         this.domain = riMaintenanceDomain;
     }
     ngOnInit(): void {
        super.onInit();
-       this.stateParams = this.tipSharedService.uiRouter.globals.params;
+       this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
        this.fromState = this.stateParams.fromState;
        let self = this;
        this.serialNumberParams = {};
@@ -296,5 +302,4 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         ($(this.riMaintenanceSerialNumber.nativeElement) as any).modal('hide');
     }
 }
-
 

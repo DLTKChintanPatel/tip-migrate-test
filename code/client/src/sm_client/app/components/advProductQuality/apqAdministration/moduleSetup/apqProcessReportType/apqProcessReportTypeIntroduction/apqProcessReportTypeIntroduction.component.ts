@@ -1,25 +1,35 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
-'use strict';
+import { Router } from '@angular/router';'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ApqProcessReportTypeIntroductionService } from './apqProcessReportTypeIntroduction.service';
 import {ApqProcessReportTypeDomain} from '../apqProcessReportType.domain';
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
+} from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'apq-process-report-type-introduction',
-	templateUrl: './apqProcessReportTypeIntroduction.html'
+	templateUrl: './apqProcessReportTypeIntroduction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent
+    ],    
   })
 export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService;
@@ -27,21 +37,21 @@ export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommon
     vari: any[];
     domain: ApqProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("headerHtmlEditor") headerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqProcessReportTypeIntroduction", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqProcessReportTypeIntroduction", angularDataService, apqProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
         
         this.apqProcessReportTypeIntroductionService = apqProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;
         this.domain = apqProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 

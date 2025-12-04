@@ -1,31 +1,35 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { AssetFamilyFindFormComponent } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { AssetFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { IpCommonCriteriaDetailService } from "./ipCommonCriteriaDetail.service";
 import $log from 'hlog'
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
-import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
-import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
+import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/gSamplePlans.model";
+import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
 import { IpCommCritHist } from "src/sm_client/app/common/dataservice/domain/ipCommCritHist.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { GtToolFamilyResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model";
@@ -35,15 +39,27 @@ import { CommonCriteriaValidationInterface } from "src/sm_client/app/interfaces/
 import { ExtendedIpCommCrit } from "src/sm_client/app/common/dataservice/domain/ipCommCrit.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
-
-
+import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ip-common-criteria-detail',
-    templateUrl: './ipCommonCriteriaDetail.html'
-  })
+    templateUrl: './ipCommonCriteriaDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        TipInfoDrilldownComponent,
+        CapitalizeDirective
+    ]
+})
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
-
 
     ipCommonCriteriaDetailService : IpCommonCriteriaDetailService;
     ipCommonCriteriaDomain : IpCommonCriteriaDomain;
@@ -116,7 +132,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     isRequired: boolean;
     qtyTypeList: string[];
 
-
     ipCommonCriteriaHistoryListGridContainer: string;
     ipCommonCriteriaHistoryListGenericName: string;
     requiredToolsGridContainer: string;
@@ -152,8 +167,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     constructor(ipCommonCriteriaDetailService: IpCommonCriteriaDetailService, angularDataService: AngularDataService,
-        uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaDetail", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+        navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
+        super("ipCommonCriteriaDetail", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router); 
 
         this.ipCommonCriteriaDetailService  = ipCommonCriteriaDetailService;
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
@@ -181,7 +196,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.ipCommonCriteriaDomain.createNewDisable = false;
         this.ipCommonCriteriaDomain.deleteDisable = false;
         this.updateButtons();
-
 
         this.initializeCustomDataVariables();
         this.ipCommonCriteriaHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
@@ -232,7 +246,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.setAuditEditorConfig();
     }
 
-
     getGdPrimaryList() {
         return [ "", "~", "!", "#", "$", "%", "^", "&",
          "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
@@ -257,7 +270,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
         return true;
     }
-
 
     initAttachmentBars() {
         this.dmTemplateAttachmentSettings = {
@@ -319,14 +331,11 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.ipCommonCriteriaDomain.allAttachmentBarComponents = [
             this.dmTemplateAttachmentBar,
             this.visibleAttachmentBar,
-            this.instructionAttachmentBar,
-        ];
+            this.instructionAttachmentBar
+    ];
         this.ipCommonCriteriaDomain.instructionAttachmentBar = this.instructionAttachmentBar;
         this.ipCommonCriteriaDomain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
     }
-    
-
-   
 
     loadDataOnScreen () {
         let self = this;
@@ -387,7 +396,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }, 300 );
     }
 
-
     manageScreenAccess () {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
@@ -413,8 +421,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
         this.updateButtons();
     }
-
-
 
     convertStringToBoolean ( property: string ) {
         return property == "T" ? true : false;
@@ -491,7 +497,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-              $log.info('onContentReady', e);
+              // TODO: Fix hlog usage - $log.info('onContentReady', e);
               superOnContentReady(e);
           };
 
@@ -518,7 +524,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.customEditField.assetName = val;
     }
 
-
     addNewRequiredTool() {
         this.ipCommonCriteriaDomain.requiredToolChanged = true;
         this.toolNumberBtnDisable.add = true;
@@ -540,7 +545,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
         this.dataChanged();
     }
-
 
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
@@ -571,7 +575,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.toolNumberBtnDisable.cancel = true;
         this.ipCommonCriteriaDomain.requiredToolChanged = false;
     }
-
 
     enableDisableMeasurmentReq () {
         this.measurementReqDisable = this.critRecord.measurementType == 'A';
@@ -623,8 +626,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "appliesToModule": "IP"
         };
         return firstValueFrom(this.ipCommonCriteriaDetailService.getDescriptionListsData(params)).then( data =>{
-            if ( data.message ) {
-                let warningMessage = data.message;
+            if ( (data as any).message ) {
+                let warningMessage = (data as any).message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.warnClickOK();
                 })
@@ -678,12 +681,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     resetMethod () {
         let sampMethod = this.ipCommonCriteriaDomain.ipSetup.sampMthdDflt ? this.ipCommonCriteriaDomain.ipSetup.sampMthdDflt : "";
-        $log.info( "resetMethod: ", sampMethod );
+        // TODO: Fix hlog usage - $log.info( "resetMethod: ", sampMethod );
         this.critRecord.planCode = sampMethod;
     }
 
     inspectLevelChanged () {
-        $log.info( "inspectLevelChanged" );
+        // TODO: Fix hlog usage - $log.info( "inspectLevelChanged" );
         this.dataChanged();
     }
 
@@ -724,7 +727,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 break;
         }
     }
-
 
     enableDisableBasedOnPlanCode () {
         this.aqlDisable = false;
@@ -824,7 +826,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             return  Promise.resolve();
         }
 
-        
     }
 
     getAqlSampleListByPlanCode () {
@@ -835,8 +836,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 "planCode":     this.critRecord.planCode
             };
          return firstValueFrom(this.ipCommonCriteriaDetailService.getAqlSampleList( params )).then( data =>{
-                if ( data.message ) {
-                    let warningMessage = data.message;
+                if ( (data as any).message ) {
+                    let warningMessage = (data as any).message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 
                     })
@@ -862,7 +863,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
         
     }
-
 
     generateElementArrayFromObjects ( objectArrayToBeConverted?: any, resultElementArrayList?: any, fieldName?: string, fieldDesc?: string, includeBlank: boolean = true ) {
         if ( objectArrayToBeConverted ) {
@@ -901,7 +901,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 val = row[ fieldName ];
             }
         }
-        $log.info( "getFieldValue: ", val );
+        // TODO: Fix hlog usage - $log.info( "getFieldValue: ", val );
         return val;
     }
 
@@ -1199,8 +1199,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 "businessUnit": this.critRecord.businessUnit
             };
             this.ipCommonCriteriaDetailService.getIpCommonCriteriaHistory( params ).subscribe( data =>{
-                if ( data.message ) {
-                    let warningMessage = data.message;
+                if ( (data as any).message ) {
+                    let warningMessage = (data as any).message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.warnClickOK();
                     })
@@ -1234,7 +1234,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
       
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             if (this.ipCommonCriteriaHistoryList && this.ipCommonCriteriaHistoryList.length > 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -1244,7 +1244,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
           
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             let index = this.ipCommonCriteriaHistoryList.indexOf(e.selectedRowsData[0]);
             this.currentCommCritHistRecord = this.ipCommonCriteriaHistoryList[index];
             this.getMemoTextHistForCommCrit();
@@ -1267,7 +1267,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.skillLevelDesc = "";
         this.inspectionLevelDesc = "";
     }
-
 
     warnClickOK () {
         switch ( this.okExecute ) {
@@ -1339,7 +1338,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
         this.ipCommonCriteriaDomain.customDataEdited = false;
     }
-
 
     getCustomDataCalcGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
@@ -1417,8 +1415,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             e.component.selectRows([e.key], false);
         }
 
-
-
         gridConfig.stateStoring = this.customDataCalcGridHelper.initGridStateStoring()
         gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -1447,7 +1443,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 this.ipCommonCriteriaDomain.segmentRecord = {};
                 this.customDataCalcGridData = [];
                 showModal("#customDataCalcModal");
-                let message = data.message;
+                let message = (data as any).message;
                 if (message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1473,14 +1469,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     } else {
                         this.createNewCustomElement();
                     }
-                    // TODO:
-                    //Data is not loading in datagrid on first attempt
+                                        //Data is not loading in datagrid on first attempt
                      this.customDataCalcDataGrid.getGridInstance().refresh();
                 }
             });
         }
     }
-
 
     createNewCustomElement() {
         this.ipCommonCriteriaDomain.segmentRecord = {
@@ -1507,7 +1501,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "dataCaptureLevel":   'O'
         };
     }
-
 
     customModalClickOk() {
         if (this.editCustomDataRow) {
@@ -1547,7 +1540,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.customDataCalcGridData.push(this.newCustomRowData);
     }
 
-
     cancelCustomDataChanges() {
         this.customDataCalcGridData = lodash.cloneDeep(this.currentCustomGrid);
         this.editCustomDataRow = false;
@@ -1563,7 +1555,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         lodash.forEach(rowKeys, (row, key) => {
-                            $log.info('clickDelete row', row);
+                            // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                             let index = self.customDataCalcGridData.indexOf(row);
                             if (index == self.customDataCalcGridData.length - 1 && self.customDataCalcGridData.length > 1) {
                                 self.customDataCalcGridData[self.customDataCalcGridData.length - 2].finalChekbox = "T";
@@ -1577,7 +1569,6 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 });
         }
     }
-
 
     saveCustomDataChanges() {
         //Attributes for custom data calculation
@@ -1662,8 +1653,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 "operationCode": ""
             };
             this.ipCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
-                if (data && data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (data && (data as any).message) {
+                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1685,8 +1676,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     "businessUnit": this.currentCommCritHistRecord.businessUnit
                 };
                 this.ipCommonCriteriaDetailService.getMemoHistText(params).subscribe(data => {
-                    if (data.message) {
-                        let warningMessage = this.getVariMessage(data.message);
+                    if ((data as any).message) {
+                        let warningMessage = this.getVariMessage((data as any).message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.ipCritInst = data.text;
@@ -1735,11 +1726,11 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.ipCommonCriteriaDomain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1756,12 +1747,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
 }
 
-
-
 type customEditFieldType = {
     assetName?: string
 }
-
 
 type toolNumberBtnDisableType = {
     add?: boolean,
@@ -1775,7 +1763,6 @@ type selectType = {
     value?: string
 }
 
-
 type aqlType = {
     order?: number,
     aql?: string
@@ -1783,4 +1770,4 @@ type aqlType = {
 
 type retrievalMethodsType = {
     method?: string
-}
+}// Missing CommonModule export

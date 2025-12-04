@@ -1,22 +1,27 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { RouterModule } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TraceableBOMDomain } from "./traceableBOM.domain";
 import { TraceableBOMService } from "./traceableBOM.service";
-import $log from 'hlog';
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import lodash from "lodash";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import * as lodash from 'lodash';
+import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import { TcBOMUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpdateRequestDTO.model";
@@ -29,7 +34,19 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'traceableBOM',
-    templateUrl: './traceableBOM.html'
+    templateUrl: './traceableBOM.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        TipInfoDrilldownComponent
+    ],    
 })
 export class TraceableBOMComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -71,13 +88,12 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     @ViewChild("modifyKeyMemoContainer") modifyKeyMemoEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ulHistoryMemoContainer") ulHistoryMemoEditorComponent: DxHtmlEditorComponent;
 
-
     @ViewChild("ulAttachment") ulAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("ulHistoryAttachment") ulHistoryAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("llHistoryAttachment") llHistoryAttachmentBar: TipAttachmentBarComponent;
 
-    constructor(traceableBOMService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService ) {
-        super("traceableBOM", traceableBOMService, domain, tipSharedService);
+    constructor(traceableBOMService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, router: Router ) {
+        super("traceableBOM", traceableBOMService, domain, tipSharedService, router);
 
         this.traceableBOMUpperHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_UPPER_HISTORY_GRID_CONTAINER;
         this.traceableBOMUpperHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.TRACEABLE_BOM_UPPER_HISTORY_GRID_GENERIC_NAME;
@@ -88,7 +104,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             this.vari = this.angularDataService.returnLanguage();
         });
 
-      
     }
 
     ngOnInit(): void {
@@ -175,15 +190,13 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.domain.upperAttachmentBarComponents = [ this.ulAttachmentBar ];
     }
 
-
-
     getUpperAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.traceableBOMUpperHistoryGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.traceableBOMService.getTraceableBOMUpperHistoryColumns(this.vari[0]);
         gridConfig.height = 350;
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentSelectedUpperHistoryRecord = e.selectedRowsData[0];
             this.ulHistoryMemoText = "";
             this.llHistoryMemoText = "";
@@ -206,7 +219,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         gridConfig.height = 350;
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentSelectedLowerHistoryRecord = e.selectedRowsData[0];
             this.llHistoryMemoText = "";
             if(this.currentSelectedLowerHistoryRecord) {
@@ -220,7 +233,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
         return gridConfig;
     }
-
 
     openAuditTrailModal() {
         this.upperHistoryGridConfig = this.getUpperAuditTrailGridConfig();
@@ -460,7 +472,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.domain.currentSelectedRecord.workOrder = rowData.workOrder;
     }
 
-
     showInfoDrilldownFrom(fieldData, caption, type) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
@@ -501,7 +512,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.dataChanged();
     }
 
-
     loadLowerHistoryData() {
         if (!this.currentSelectedUpperHistoryRecord) {
             this.traceableBOMLowerHistoryData = [];
@@ -529,7 +539,6 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         }
     }
 
-    
     createNew() {
        
         this.domain.memoText = '';

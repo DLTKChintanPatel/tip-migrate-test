@@ -1,20 +1,16 @@
-// LINT_TAG C46B6C6649E589AB9200A7D75F79D99E901E68117067B9FC2534AE1ABB4FA106
 'use strict';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GFactoryCode } from '../../../common/dataservice/domain/gFactoryCode.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-
-const AP = new WeakMap();
+import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFactoryCode.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type FactoryCodeDomainEventTypes = 'FACTORY_CODE_RECORD_CHANGED' | 'SAVE_FACTORY_CODE_CHANGES' | 'CANCEL_FACTORY_CODE_CHANGES' | 'CREATE_FACTORY_CODE_RECORD' | 'DELETE_FACTORY_CODE_RECORD';
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, any> implements DomainInterface {
     recordEdited: boolean;
     newRecord: boolean;
@@ -27,7 +23,6 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     currentRecordIndex: number;
     currentSelectedRecord: GFactoryCode;
     viewOnly: boolean;
-    
     queryData: {
         factoryCode: string,
         factoryDesc: string,
@@ -41,6 +36,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     };
     businessUnit: string;
     dataGrid: GridComponent;
+
     constructor () {
         super();
         this.clear();
@@ -72,7 +68,6 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     }
 
     clear () {
-        AP.set( this, {} );
         this.active = true;
         this.queryData = {
             factoryCode: "",
@@ -85,6 +80,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
             appliesToDm: null,
             usingChildren: false
         };
+        
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -96,7 +92,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     }
 
     dumpToLog () {
-        $log.info( 'FactoryCodeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'FactoryCodeDomain ', AP.get( this ) );
     }
     
     getOriginalGridData() {

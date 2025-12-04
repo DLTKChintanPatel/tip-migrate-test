@@ -1,5 +1,5 @@
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import lodash from "lodash";
 import $log from 'hlog'
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
@@ -11,28 +11,28 @@ import BaseComponentController, { AttachmentModuleName, CleanUpEvents, StateTran
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { AdvProductQualityDomain, ApqData, ApqDateTypeKeys, APQDomainEvents, ExtendedApqRecord } from "./advProductQuality.domain";
 import { AdvProductQualityService } from "./advProductQuality.svc";
-import { AdvProductQualityRequestDTO } from "../../common/dataservice/dto/advProductQualityRequestDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { ApqCustomDataGetRequestDTO } from "../../common/dataservice/dto/apqCustomDataGetRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { ApqCustomDataSaveRequestDTO } from "../../common/dataservice/dto/apqCustomDataSaveRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
-import { TipQaUiElement, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { AdvProductQualityRequestDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { ApqCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCustomDataGetRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { ApqCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCustomDataSaveRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import dxDataGrid from "devextreme/ui/data_grid";
-import { ApqListResultDTO } from "../../common/dataservice/dto/apqListResultDTO.model";
-import { PickKeysByType } from "../../utils/utilTypes";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
-import { firstValueFrom } from "../../utils/observableUtils";
-import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { ApqCustomData } from "../../common/dataservice/domain/apqCustomData.model";
-import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
-import { ApqTypeHist } from "../../common/dataservice/domain/apqTypeHist.model";
+import { ApqListResultDTO } from "src/sm_client/app/common/dataservice/dto/apqListResultDTO.model";
+import { PickKeysByType } from 'src/sm_client/app/utils/utilTypes';
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
+import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { ApqCustomData } from "src/sm_client/app/common/dataservice/domain/apqCustomData.model";
+import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
+import { ApqTypeHist } from "src/sm_client/app/common/dataservice/domain/apqTypeHist.model";
 import { ApqTypeDomain } from "./apqAdministration/moduleSetup/apqType/apqType.domain";
-import { prepareSingularMessage } from "../../utils/tipUtils";
+import { prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 
 type ApqValidationError = {
     [key: string]: string
@@ -51,10 +51,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
-    constructor(public name: string, public angularDataService: AngularDataService, public uiRouter: UIRouter,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService) {
-        super(name, angularDataService, uiRouter, domain, tipSharedService);
+    constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, router: Router) {
+        super(name, angularDataService, navigationService, domain, tipSharedService, router);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
     }
@@ -91,7 +89,8 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         this.cleanUpForPreviousRecord();
         this.domain.selectedApqListRow = record;
         this.setOriginalCurrentApqRecord();
-        this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(record);
+        // Uses findIndex with property comparison instead of indexOf because the record parameter may be a cloned object
+        this.domain.currentApqRecordIndex = this.domain.currentGridResults.findIndex(r => r.apqsn === record.apqsn);
         this.domain.setApqData({});
         if (changeSelectedRow) {
             changeSelectedRow(false);
@@ -109,25 +108,25 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(stateParams = {}, alternateBroadcastMessage: APQDomainEvents = null) {
-        if (objectIsEmpty(stateParams) && this.uiRouter.globals.current.name.includes('app.advproductquality.apqidentification')) {
+        if (objectIsEmpty(stateParams) && this.navigationService.getCurrentState().name.includes('/app/advproductquality/apqidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.uiRouter.stateService.go('app.advproductquality.apqidentification', stateParams);
+            this.navigate(['/app/advproductquality/apqidentification'], { queryParams: stateParams });
         }
     }
 
     navigateToProcessing() {
-        this.uiRouter.stateService.go('app.advproductquality.apqprocessing');
+        this.navigate(['/app/advproductquality/apqprocessing']);
     }
 
     navigateToApproval() {
-        this.uiRouter.stateService.go('app.advproductquality.apqapprovals');
+        this.navigate(['/app/advproductquality/apqapprovals']);
     }
 
     navigateToClosure() {
-        this.uiRouter.stateService.go('app.advproductquality.apqclosure');
+        this.navigate(['/app/advproductquality/apqclosure']);
     }
 
     setApqDataInScreen(apqData: ApqData) {
@@ -485,7 +484,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
-                                    if(!isFlowing) { 
+                                    if(!isFlowing) {
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                             this.customElementData[dataFromDb[i].elementId] = data.text;
                                             element.memoTextOriginal = "";
@@ -1060,7 +1059,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
             this.domain.subscribedRecords.push({
-                topicSn: this.getCurrentRecordSn(), 
+                topicSn: this.getCurrentRecordSn(),
                 scope: this
             });
         }
@@ -1094,7 +1093,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     isGoingToIdentificationToCreate(goingToState) {
-        return goingToState.includes("app.advproductquality.apqidentification") && this.domain.isApqCreating;
+        return goingToState.includes("/app/advproductquality/apqidentification") && this.domain.isApqCreating;
     }
 
     isViewOnlyUIConfig() {
@@ -1200,8 +1199,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     }
                 }
                 super.cleanup(eventType, transitionInfo);
-                $log.info("goingtostate=", goingToState);
-                if ((this.name == 'apqTaskPlan' || !goingToState.includes("app.advproductquality") || goingToState.includes("app.advproductquality.apqlist"))
+                if ((this.name == 'apqTaskPlan' || !goingToState.includes("/app/advproductquality") || goingToState.includes("/app/advproductquality/apqlist"))
                     && this.getRecordLockedInCurrentSession()) {
                     this.unlockApq(this.getRecordLockedInCurrentSession());
                 }
@@ -1228,7 +1226,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 

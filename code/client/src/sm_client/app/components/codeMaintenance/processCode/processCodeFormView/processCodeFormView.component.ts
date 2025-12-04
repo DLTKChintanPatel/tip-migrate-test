@@ -1,42 +1,50 @@
-// LINT_TAG 4B7CA6ECBB758DEBDF600AC5C81B544D52EE0A150F48DEC9CB0B486BE738D3B0
 'use strict';
-import $log from 'hlog';
-import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-
+import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import {ProcessCodeDomain} from "../processCode.domain";
 import { ProcessCodeCommonController } from "../processCodeCommon.controller";
 import { ProcessCodeFormViewService } from "./processCodeFormView.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'process-code-form-view',
     templateUrl: './processCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class ProcessCodeFormView extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeFormViewService: ProcessCodeFormViewService;
     angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     warningMessOkClickAction = null;
     constructor(processCodeFormViewService: ProcessCodeFormViewService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("processCodeFormViewService", angularDataService, uiRouter, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("processCodeFormViewService", angularDataService, navigationService, processCodeDomain, tipSharedService, router);
     
         this.processCodeFormViewService = processCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.warningMessOkClickAction = null;
@@ -72,7 +80,6 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
 
         this.processCodeFormViewService.saveUpdateProcessCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     if(warningMessage.includes("%1%")) {
@@ -158,11 +165,11 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

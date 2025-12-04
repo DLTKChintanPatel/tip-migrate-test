@@ -1,38 +1,45 @@
-// // LINT_TAG D0C3549F19653F42FD8A0C79E86A413B3112A1F9F8ACB8236F5D8615DA0DF461
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/core';;
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import BaseComponentController from '../../../baseComponent.controller';
 import { SpecificInstructionQueryService } from './specificInstructionQuery.service';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { SpecificInstructionComponent } from '../specificInstruction.component';
-import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { WorkOrderFindFormComponent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { RouteCodeFindFormComponent } from '../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'specific-instruction-query',
-    templateUrl: './specificInstructionQuery.html'
+    templateUrl: './specificInstructionQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        RouteCodeFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionQueryService: SpecificInstructionQueryService;
     domain: SpecificInstructionDomain;
     angularDataService: AngularDataService;
     tipSharedService: TipSharedService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     operationStepsGridContainer: string;
@@ -45,12 +52,12 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
     findFormParams: any;
 
-    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
-        super("specificinstructionquery", angularDataService, specificInstructionDomain,uiRouter, tipSharedService, mdManufactruingPlanDomain, specificInstructionListService, notificationService);
+    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router){
+        super("specificinstructionquery", angularDataService, specificInstructionDomain,navigationService, tipSharedService, mdManufactruingPlanDomain, specificInstructionListService, notificationService, router);
             super.activate();
             this.specificInstructionQueryService = specificInstructionQueryService;
             this.angularDataService = angularDataService;
-            this.uiRouter = uiRouter;
+            this.navigationService = navigationService;
             this.tipSharedService = tipSharedService;
             this.domain = specificInstructionDomain;
             this.domain.saveDataDisable = true;
@@ -76,9 +83,9 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     ngOnInit(): void {
         super.onInit(); 
         
-        if (this.uiRouter.globals.params.operationCode) {
-            this.domain.specificInstructionQuery.operationCode = this.uiRouter.globals.params.operationCode;
-            this.domain.operationCodeToUse = this.uiRouter.globals.params.operationCode;
+        if (this.navigationService.getCurrentParams().operationCode) {
+            this.domain.specificInstructionQuery.operationCode = this.navigationService.getCurrentParams().operationCode;
+            this.domain.operationCodeToUse = this.navigationService.getCurrentParams().operationCode;
             this.performQuery(true);
         } else {
             this.domain.operationCodeToUse = null;
@@ -86,16 +93,16 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (this.domain.showCurrentOperationSelected == false) {
-                this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+                this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
             }
         });
 
         if (this.isInMfgPlanSpecificInstruction()) {
-            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
+            if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
                 this.initializeVariables();
             }
-        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.codemaintenance.specificinstruction")) {
+        } else if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/codemaintenance/specificinstruction")) {
             this.domain.clearDomain();
             this.initializeVariables();
         }
@@ -114,14 +121,13 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
         });
 
-
         this.subscribeToEventQueueService(this.domain, 'OPERATION_STEP_SELECTION_CHANGED', () => {
             this.broadCastToRefreshSpecList();
         });
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
             this.domain.createNewRecord = true;
-            this.uiRouter.stateService.go(this.urlNavigateToDetails);
+            this.navigate([this.urlNavigateToDetails], {});
         });
     }  
 
@@ -196,18 +202,18 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
                     this.domain.currentSpecificInstructionGridResults = lodash.cloneDeep(this.domain.specificInstructionGridData);
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails'], {});
                     } else {
-                        this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                        this.navigate(['/app/codemaintenance/specificinstruction/specificinstructiondetails'], {});
                     }
                 } else if (this.domain.specificInstructionGridData.length > 1 || (this.domain.specificInstructionGridData.length == 0 && !fromOperationScreen)) {
                     if (this.domain.specificInstructionGridData.length > 1) {
                         this.setRecord(this.domain.specificInstructionGridData[0], true);
                     }
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
                     } else {
-                        this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructionlist');
+                        this.navigate(['/app/codemaintenance/specificinstruction/specificinstructionlist'], {});
                     }
                 } else if (this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
                     let stateParams = {
@@ -217,9 +223,9 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                         }
                     };
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructiondetails'], {});
                     } else {
-                        this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                        this.navigate(['/app/codemaintenance/specificinstruction/specificinstructiondetails'], {});
                     }
                 }
             }
@@ -229,7 +235,6 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     openPartNumber() {
         this.partNumberFindFormComponent.showFindForm();
     }
-
 
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
         hideModal("#partNumberQuery");
@@ -272,6 +277,5 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
         hideModal("#WorkOrderFind");
         this.domain.specificInstructionQuery.workOrder = selectedRow.workOrder;
     }
-
 
 }

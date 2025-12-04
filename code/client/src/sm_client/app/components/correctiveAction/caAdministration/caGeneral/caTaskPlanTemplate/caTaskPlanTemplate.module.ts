@@ -1,34 +1,37 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { CaTaskPlanTemplate } from "./caTaskPlanTemplate.component";
-import { caTaskPlanTemplateState } from "./caTaskPlanTemplate.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { CaTaskPlanTemplateFormViewModule } from "./caTaskPlanTemplateFormView/caTaskPlanTemplateFormView.module";
-import { CaTaskPlanTemplateListModule } from "./caTaskPlanTemplateList/caTaskPlanTemplateList.module";
-import { CaTaskPlanTemplateQueryModule } from "./caTaskPlanTemplateQuery/caTaskPlanTemplateQuery.module";
+import { CataskplantemplatelistModule } from "./caTaskPlanTemplateList/caTaskPlanTemplateList.module";
+// TODO: Fix missing module - CaTaskPlanTemplateQueryModule not exported from component
+// import { CaTaskPlanTemplateQueryModule } from './caTaskPlanTemplate.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        caTaskPlanTemplateState
-      ]
-    }),
-    CaTaskPlanTemplateQueryModule,
-    CaTaskPlanTemplateListModule,
-    CaTaskPlanTemplateFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ CaTaskPlanTemplate ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        // CaTaskPlanTemplateQueryModule, // TODO: Fix missing module
+        CataskplantemplatelistModule,
+        CaTaskPlanTemplateFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        CaTaskPlanTemplate
+    ],
 })
 class CaTaskPlanTemplateModule { }
 

@@ -1,41 +1,49 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
-
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartGroupToCommonCritDomain } from '../amPartGroupToCommonRelation.domain';
 import { PartGroupToCommonCritFormViewService } from './amPartGroupToCommonCrit.service';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import lodash from 'lodash';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import * as lodash from 'lodash';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GetAmPartGroupToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAmPartGroupToCommonCritListRequestDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
-import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { CommonCriteriaFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AmPgrpToCrit } from 'src/sm_client/app/common/dataservice/domain/amPgrpToCrit.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { AmPartGroupToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'part-group-to-common-crit-form-view',
-    templateUrl: './amPartGroupToCommonCrit.html'
+    templateUrl: './amPartGroupToCommonCrit.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    DxTextBoxModule,
+    TipAttributeDirectivesModule,
+    GridComponent,
+    CommonCriteriaFindFormComponent
+  ]
 })
 export class PartGroupToCommonCritFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService;
     angularDataService: AngularDataService;
     domain: PartGroupToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newPartGroupToCommonCritRecord: AmPgrpToCrit;
     vari: any[];
     readOnly: boolean;
@@ -66,8 +74,8 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCritFormView", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupToCommonCritFormView", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService, router);
 
         this.partGroupToCommonCritFormViewService = partGroupToCommonCritFormViewService;
         this.domain = partGroupToCommonCritDomain;
@@ -106,11 +114,11 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -178,7 +186,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let dataGrid = this.dataGrid.getGridInstance();
             let lastSelectedRow = this.domain.currentSelectedRecord;
             let keys = dataGrid.getSelectedRowKeys();
@@ -197,14 +205,14 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
             if (filter || sortOptions) {
                 this.mapSource.load()
                     .then(function (items) {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
 
                         this_.domain.partGroupCritList = items;
                     });
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.currentSelectedRecord = e.data;
@@ -231,10 +239,10 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == "critCode" && e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
                     if (currentCritCodes.includes(args.value)) {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
@@ -285,7 +293,6 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         this.saveAMPartGroupToCommonCritList(changedCriterias);
     }
 
-
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.currentSelectedRecord], false);
@@ -320,7 +327,6 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     }
 
     commonCriteriaFindFormGridClickOK (selectedCriterias) {
-        
 
         if (selectedCriterias && selectedCriterias.length) {
             const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);

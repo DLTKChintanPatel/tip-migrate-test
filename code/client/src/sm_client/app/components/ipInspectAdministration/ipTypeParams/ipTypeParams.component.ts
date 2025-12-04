@@ -1,10 +1,10 @@
-// LINT_TAG 9976562869D6C7B7C7058B171FB239376BE2262FE56149D560DE3656F4E9EC41
 'use strict';
-// import $log from 'hlog';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,28 +14,33 @@ import { IpTypeParamsCommonController } from './ipTypeParamsCommonController';
 import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
 import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeBaseRequestDTO.model';
 import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
 	selector: 'ip-type-params',
-    templateUrl: './ipTypeParams.html'
+    templateUrl: './ipTypeParams.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class IpTypeParams extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
-            tipSharedService: TipSharedService) {
-        super("ipTypeParams", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
+    constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("ipTypeParams", ipTypeParamsService, ipTypeParamsDomain, tipSharedService, router);
         this.domain = ipTypeParamsDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -96,7 +101,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.iptypeparams.iptypeparamsuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/iptypeparams/iptypeparamsuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -130,7 +135,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     // Navigation
     prevRecord () {
-        $log.info( 'prevRecord' );
+        // TODO: Fix hlog usage - $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpTypeParamsRecordIndex > 0 ) {
                 this.domain.currentIpTypeParamsRecordIndex--;
@@ -140,7 +145,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     }
 
     nextRecord () {
-        $log.info( 'nextRecord' );
+        // TODO: Fix hlog usage - $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpTypeParamsRecordIndex < this.domain.currentGridResults.length - 1 ) {
                 this.domain.currentIpTypeParamsRecordIndex++;
@@ -150,7 +155,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     }
 
     firstRecord () {
-        $log.info( 'firstRecord' );
+        // TODO: Fix hlog usage - $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentIpTypeParamsRecordIndex = 0;
@@ -160,7 +165,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     }
 
     lastRecord () {
-        $log.info( 'lastRecord' );
+        // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.length - 1;
@@ -260,7 +265,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 "useHistory":     this.domain.useHistory
             };
             this.ipTypeParamsService.saveIpdateDeleteIpType( params ).subscribe( data =>{
-                $log.info( "saveDataToDb result: ", data );
+                // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 this.domain.savingRecord = false;
                 if ( data.message) {
                     if (data.message != "INACTIVE_IP_TYPE_EXISTS") {
@@ -301,7 +306,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                         this.domain.ipTypeParamsGridDataSource.removeFromGrid({"typeCode": this.domain.getSelectedListRow().typeCode, "businessUnit": this.domain.getSelectedListRow().businessUnit});
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.getSelectedListRow())
                         this.resetFlags();
-                        this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
+                        this.navigate(['/app/iptypeparams/iptypeparamslist'], {});
                         return;
                     }
 
@@ -313,10 +318,10 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                     if (params.isUpdating || params.isCreating) {
                         this.domain.dispatchEvent('SAVE_CONFIGURATION');
                         if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig')) {
-                            if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
-                                this.uiRouter.stateService.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
-                            } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
-                                this.uiRouter.stateService.go('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' } );
+                            if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig/ipinspectidentuiconfigidentification')) {
+                                this.navigate(['/app/iptypeparams/iptypeparamsuiconfig/ipinspectidentuiconfigidentification'], {});
+                            } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig/ipinspectcreateuiuiconfigcreate')) {
+                                this.navigate(['/app/iptypeparams/iptypeparamsuiconfig/ipinspectcreateuiuiconfigcreate'], {});
                             }
                         }
                     }
@@ -443,7 +448,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         $( "#reportHeaderComments" ).html( "" );
         $( "#reportFooterComments" ).html( "" );
         this.dataChanged();
-        this.uiRouter.stateService.go('app.iptypeparams.iptypeparamsactivation', {},  { "reload": 'app.iptypeparams.iptypeparamsactivation' });
+        this.navigate(['/app/iptypeparams/iptypeparamsactivation'], {});
     }
 
     getHistoryList() {
@@ -466,7 +471,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.currentGridResults = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
                 this.domain.selectedListRow = {};
                 this.resetFlags();
-                this.uiRouter.stateService.go('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
+                this.navigate(['/app/iptypeparams/iptypeparamslist'], {});
                 setTimeout(() => {
                     this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
                 }, 400);

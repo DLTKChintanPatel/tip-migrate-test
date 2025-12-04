@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { ChEventLocation } from '../../../common/dataservice/domain/ChEventLocation.model';
+import { ChEventLocation } from 'src/sm_client/app/common/dataservice/domain/chEventLocation.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type EventLocationDomainEventTypes = DomainEventTypes;
 
@@ -22,6 +22,7 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
     originalGridData: (ChEventLocation) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
+    userData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,6 +49,12 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            eventLocation: "",
+            eventLocDesc: ""
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             eventLocation: "",
@@ -157,6 +164,12 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            eventLocation: "",
+            eventLocDesc: ""
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             eventLocation: "",

@@ -1,10 +1,9 @@
-// LINT_TAG 5086FB56AD7F4011658FC77B592307F37BA12C2D4BDA3CDD6049B837B71495D4
 'use strict';
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {pwAdminRequestDTO} from "../../../../common/dataservice/dto/pwAdminRequestDTO.model";
-import {InternalCustSerialNumRelUpdateRequestDTO} from "../../../../common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
+import {pwAdminRequestDTO} from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import {InternalCustSerialNumRelUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

@@ -1,6 +1,8 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeCategoryRelationService } from './dmTypeCategoryRelation.service';
 import { DmTypeDomain } from '../dmType.domain';
@@ -11,7 +13,7 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -19,13 +21,20 @@ import { DmTypeToCategoryRelRequestDTO } from 'src/sm_client/app/common/dataserv
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
 import { DmTypeToCatRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToCatRelRequestDTO.model';
-import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
+import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { DmTypeService } from '../dmType.service';
 
 @Component({
     selector: 'dm-type-category-relation',
-    templateUrl: './dmTypeCategoryRelation.html'
+    templateUrl: './dmTypeCategoryRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DmCategoryFindFormComponent
+    ]
 })
 export class DmTypeCategoryRelation extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToCategoryRelRequestDTO, DmTypeDomain, DmTypeCategoryRelationService> {
@@ -52,11 +61,10 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
 	@ViewChild(DmCategoryFindFormComponent) set partNumberFindFormInit(element: DmCategoryFindFormComponent) {
         this.dmCategoryFindForm.componentSetter(element);
     }
-    
 
     constructor(relationService: DmTypeCategoryRelationService, dmTypeDomain: DmTypeDomain,
-        tipSharedService: TipSharedService, dmTypeService: DmTypeService) {
-        super("dmTypeCategoryRelation", dmTypeDomain, tipSharedService, dmTypeService);
+        tipSharedService: TipSharedService, dmTypeService: DmTypeService, router: Router) {
+        super("dmTypeCategoryRelation", dmTypeDomain, tipSharedService, dmTypeService, router);
         this.relationService = relationService;
         this.domain = dmTypeDomain;
         this.thisContext = this;
@@ -169,12 +177,11 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             }
         };
 
-
         // Remove if not necessary
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'dmCategory') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.dmCategory = args.value;
                     this.domain.relationDataEdited = true;
                     if (!isNullOrEmpty(args.value)) {
@@ -374,11 +381,11 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.relationDataEdited == true) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

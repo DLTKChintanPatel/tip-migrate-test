@@ -1,19 +1,15 @@
-// LINT_TAG 8583134E26E9BEC58473C1C40FB407746DB165D3610A34FE314CC4B1BAEDEE05
 'use strict';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GManufacturer } from '../../../common/dataservice/domain/gManufacturer.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-
-const AP = new WeakMap();
+import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManufacturer.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ManufacturerEventTypes = 'MANUFACTURER_RECORD_CHANGED' | 'CANCEL_MANUFACTURER_CHANGES' | 'CREATE_MANUFACTURER_RECORD' | 'DELETE_MANUFACTURER_RECORD' | 'SAVE_MANUFACTURER_CHANGES';
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes, any> implements DomainInterface {
     active: boolean;
     queryData: {
@@ -26,7 +22,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         issuingAgencyCode: string,
         enterpriseIdentifier: string,
         usingChildren: boolean,
-    }
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -38,6 +34,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
     screenReadOnly: boolean;
     gridSettings: any;
     dataGrid: GridComponent;
+
     constructor() {
         super();
         this.clear();
@@ -52,7 +49,6 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
     }
 
     clear() {
-        AP.set(this, {});
         this.active = true;
         this.queryData = {
             manufacturer: '',

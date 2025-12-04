@@ -1,37 +1,48 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from './../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
-
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from './../../baseComponent.controller';
-import $log from 'hlog';
-import { objectIsEmpty } from '../../../utils/objectUtils';
-import { GenericCodeMaintenanceFormViewComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
 import { PartGroupToCommonRelationDomain } from '../partGroupToCommonRelation.domain';
 import { PartGroupToCommonCriteriaService } from './partGroupToCommonCriteria.service';
-import { GridHelper } from './../../tipBasicComponents/grid/gridHelper.util';
-import lodash from 'lodash';
-import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
-import { PartGroupToCommonCriteriaRequestDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaRequestDTO.model';
-import { PartGroupToCommonCriteriaListRequestDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaListRequestDTO.model';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import * as lodash from 'lodash';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { PartGroupToCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaRequestDTO.model';
+import { PartGroupToCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaListRequestDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from '../../../utils/dateUtils';
-import { CommonCriteriaFindFormComponent } from './../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { CommonCriteriaFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { TipGridConfig } from './../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
-import { IpPgrpToCrit } from '../../../common/dataservice/domain/ipPgrpToCrit.model';
+import { IpPgrpToCrit } from 'src/sm_client/app/common/dataservice/domain/ipPgrpToCrit.model';
 import  { hideModal, showModal } from "../../../utils/htmlComponentUtils";
-import {WarehouseFindFormComponent} from "./../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
-import { OperationFindFormComponent } from './../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model';
+import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 import { PartGroupToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaResponseDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'part-group-to-common-criteria',
-    templateUrl: './partGroupToCommonCriteria.html'
+    templateUrl: './partGroupToCommonCriteria.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        OperationFindFormComponent,
+        WarehouseFindFormComponent,
+        CommonCriteriaFindFormComponent,
+        DxTextBoxModule
+    ],
 })
 
 export class PartGroupToCommonCriteria  extends BaseComponentController implements OnInit, OnDestroy {
@@ -39,7 +50,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     angularDataService: AngularDataService;
     domain: PartGroupToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     queryButton: boolean;
     partGroupToCommonCriteriaGridContainer : string;;
     partGroupToCommonCriteriaGenericName : string;
@@ -69,8 +80,8 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, angularDataService: AngularDataService,
         partgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupToCommonCriteria", angularDataService, uiRouter, partgrouptocommonrelationdomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupToCommonCriteria", angularDataService, navigationService, partgrouptocommonrelationdomain, tipSharedService, router);
 
         this.partGroupToCommonCriteriaService = partGroupToCommonCriteriaService;
         this.domain = partgrouptocommonrelationdomain;
@@ -150,7 +161,6 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         }
     }
 
-    
     partGroupToCommonCriteriaSetGridConfig (  ) {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.partGroupToCommonCriteriaGridContainer);
@@ -181,7 +191,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         // };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             if (this.partGroupToCommonCriteriaGridData && this.partGroupToCommonCriteriaGridData.length > 0) {
                 let selectedRowKeys = e.component.getSelectedRowKeys();
@@ -195,7 +205,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (!e.row) {
                 return;
             }
@@ -249,7 +259,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (!this.isSaveBtnEnable() && e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentCriteriaRecord = e.data;
                 this.changeSelectedRow();
@@ -312,7 +322,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         };
 
         this.partGroupToCommonCriteriaService.saveOrUpdatePartGroupToCommonCriteria(params).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 if (data.message == "PLEASE_ENTER_VALID_OPERATION") {
                     this.warningMessage = this.getVariMessage("PLEASE_ENTER_VALID_OPERATION");
@@ -477,7 +487,6 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         this.operationFindForm.showFindForm(false);
     }
 
-
     operationFindFormGridClickOk ( rowData ) {
         hideModal("#OperationFind");
        // angular.element('#OperationFind').modal('hide');
@@ -487,7 +496,6 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             this.relationDataEdited = true;
         }
     }
-
 
     openWarehouseFindFormModal(index) {
         let dataGrid =  this.dataGrid.getGridInstance();
@@ -544,8 +552,5 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
         options.data.warehouse = e.value ? e.value.toUpperCase() : '';
         this.relationDataEdited = true;
     }
-
-    
-
 
 }

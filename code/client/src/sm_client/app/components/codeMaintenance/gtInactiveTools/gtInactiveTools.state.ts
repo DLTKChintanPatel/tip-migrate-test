@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtInactiveTools} from './gtInactiveTools.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtInactiveTools } from './gtInactiveTools.component';
 
-export const gtInactiveToolsState: Ng2StateDeclaration = {
-  name: "app.codemaintenance.gtinactivetools",
-  url: "/gtinactivetools",
+export const gtInactiveToolsRoute: Route = {
+  path: 'gtinactivetools',
   component: GtInactiveTools
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.gtinactivetools"
+UI-Router: url: "/gtinactivetools"
+Angular Router: path: "gtinactivetools"
+*/

@@ -3,7 +3,9 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, O
 @Component({
   selector: 'tip-auto-growable-text-box',
   templateUrl: './auto-growable-text-box.html',
+  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush
+
 })
 export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, OnChanges {
     @Input() elementId: string | number;
@@ -43,7 +45,7 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
                 this.check(false);
             });
         });
-        
+
         this.observer.observe(this.getParentElement(this.textAreaElement.nativeElement));
     }
 
@@ -189,5 +191,5 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, O
         // Trigger change detection for OnPush strategy
         this.cdr.markForCheck();
     }
-    
+
 }

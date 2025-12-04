@@ -1,5 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { InterfaceAgentOptions } from "src/sm_client/app/common/dataservice/domain/interfaceAgentOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
@@ -8,16 +10,24 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { ScheduleService } from "./schedule.service";
-
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'schedule',
-    templateUrl: './schedule.html'
+    templateUrl: './schedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class ScheduleComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
@@ -42,8 +52,8 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
     }
 
     constructor(private scheduleService: ScheduleService,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("schedule",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, router: Router) {
+        super("schedule",configurationInterfaceService,  domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -82,7 +92,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
         this.interfaceAgentOptionsData = {};
         this.clonedInterfaceAgentOptionsData = {};
         this.getActiveRecords();
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.agentData) {
             this.queryData = stateParams.agentData;
             if (this.queryData != null) {
@@ -385,7 +395,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.agentOptions['TInterfaceAgentOptions.Data']);
                     this.domain.originalGridData = this.domain.originalGridData.map ((agentInfo) => {
                         if (agentInfo.agentPk == this.queryData.agentPk && agentInfo.agentStatusPk == this.queryData.agentStatusPk
-                                && agentInfo.agentOprionsPk == this.queryData.agentOprionsPk) {
+                                && agentInfo.agentOptions == this.queryData.agentOptions) {
                             return this.queryData;
                         } else {
                             return agentInfo;
@@ -433,7 +443,6 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
             });
         }
     }
-
 
 }
 

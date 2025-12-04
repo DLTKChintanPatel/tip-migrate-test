@@ -1,13 +1,15 @@
-import { UIRouter } from "@uirouter/angular";
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
-import $log from 'hlog';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { IpCommonCriteriaService } from "./ipCommonCriteria.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
@@ -16,7 +18,6 @@ import { QueryIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/datase
 import { FindFormIpCommonCriteriaResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormIpCommonCriteriaResponseDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { BaseCommonCriteriaController } from "../../baseControllers/baseCommonCriteria.controller";
-
 
 export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
@@ -30,8 +31,8 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     warningYesNoMessage: string;
     yesAction: any;
 
-    constructor(name, angularDataService: AngularDataService, uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService | null) {
-        super(name, angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService | null, router: Router) {
+        super(name, angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, router);
 
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
@@ -43,7 +44,6 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         this.getIpSetup();
         this.validateUnAuthorizedAccess("IPfrmIpCommCrit121");
 
-        
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -101,12 +101,12 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 
@@ -134,7 +134,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     // Navigation
     prevRecord () {
-        $log.info( 'prevRecord' );
+        // TODO: Fix hlog usage - $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.ipCommonCriteriaDomain.currentGridResults && this.ipCommonCriteriaDomain.currentGridResults.length > 1 && this.ipCommonCriteriaDomain.currentCritRecordIndex > 0 ) {
                 this.ipCommonCriteriaDomain.currentCritRecordIndex--;
@@ -144,7 +144,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     nextRecord () {
-        $log.info( 'nextRecord' );
+        // TODO: Fix hlog usage - $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.ipCommonCriteriaDomain.currentGridResults && this.ipCommonCriteriaDomain.currentGridResults.length > 1 && this.ipCommonCriteriaDomain.currentCritRecordIndex < this.ipCommonCriteriaDomain.currentGridResults.length - 1 ) {
                 this.ipCommonCriteriaDomain.currentCritRecordIndex++;
@@ -154,7 +154,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     firstRecord () {
-        $log.info( 'firstRecord' );
+        // TODO: Fix hlog usage - $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.ipCommonCriteriaDomain.currentGridResults && this.ipCommonCriteriaDomain.currentGridResults.length > 1 ) {
                 this.ipCommonCriteriaDomain.currentCritRecordIndex = 0;
@@ -164,7 +164,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     lastRecord () {
-        $log.info( 'lastRecord' );
+        // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.ipCommonCriteriaDomain.currentGridResults && this.ipCommonCriteriaDomain.currentGridResults.length > 1 ) {
                 this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.length - 1;
@@ -178,7 +178,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         this.displayToleranceWarning = false;
         this.ipCommonCriteriaDomain.isReactivating = false;
         this.ipCommonCriteriaDomain.dispatchEvent( 'CREATE_NEW_CRIT' );
-        this.uiRouter.stateService.go('app.ipcommoncriteria.ipcommoncriteriadetail');
+        this.navigate(['/app/ipcommoncriteria/ipcommoncriteriadetail'], {});
     }
 
     deleteRecord () {
@@ -217,7 +217,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     self.ipCommonCriteriaDomain.modifiedCritRecord = {};
                     self.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    this.uiRouter.stateService.go( 'app.ipcommoncriteria.ipcommoncriterialist' );
+                    this.navigate(['/app/ipcommoncriteria/ipcommoncriterialist'], {});
                 }
             } );
         }
@@ -236,8 +236,6 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             this.ipCommonCriteriaDomain.dispatchEvent( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
         });
     }
-
-
 
     copyCommonCriterion ( commonCriterion ) {
         let newCommonCriterion = {};
@@ -398,7 +396,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
-        $log.info( "mergeHeaderInfoToDataToBeSaved" );
+        // TODO: Fix hlog usage - $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
             if (key != "critCode") {
                 objToBeMergedWith[key] = objToBeMerged[key];
@@ -424,7 +422,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     saveDataToDb () {
-        $log.info( "saveDataToDb" );
+        // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         let params : SaveIpCommonCriteriaRequestDTO = {
             "critRecord":           this.ipCommonCriteriaDomain.modifiedCritRecord,
             "businessUnit":         this.userData.businessUnit,
@@ -436,7 +434,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             "isReactivating":       this.ipCommonCriteriaDomain.isReactivating
         };
         return this.ipCommonCriteriaService.saveIpCommonCriteria( params ).subscribe( data =>{
-            $log.info( "saveDataToDb result: ", data );
+            // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
             let isSuccess = false;
             if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
@@ -616,8 +614,6 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
     /*eslint-enable*/
 
-   
-
     isEmptyOrNull ( fieldValue ) {
         if ( !fieldValue || fieldValue.trim() == "" ) {
             return true;
@@ -630,8 +626,6 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         $( '#saveRecordButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.saveDataDisable );
         $( '#cancelRecordChangesButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.saveDataDisable );
     }
-
-  
 
     processingSpecificOrCommonCriteriaDelete(parentScope, moduleName, reqCritApproval,
         validApprovalGroup, softWarningMessageClickYes, softWarningMessageClickNo) {

@@ -1,32 +1,34 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { DevExtremeModule } from "devextreme-angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { ModuleAccessGuard } from '../../../../../services/module-access.guard';
 
-import { NcTypeSetupTaskPlanTemplate } from './ncTypeSetupTaskPlanTemplate.component';
-import { ncTypeSetupTaskPlanTemplateState } from './ncTypeSetupTaskPlanTemplate.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { DxHtmlEditorModule } from 'devextreme-angular';
-import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { DxHtmlEditorModule, DevExtremeModule } from 'devextreme-angular';
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DxHtmlEditorModule,
-    TipAttachmentBarModule, 
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupTaskPlanTemplateState
-      ]
-    }),
-  ],
-  declarations: [NcTypeSetupTaskPlanTemplate],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class NcTypeSetupTaskPlanTemplateModule { }
-
-export { NcTypeSetupTaskPlanTemplateModule };
+export class NctypesetuptaskplantemplateModule {}

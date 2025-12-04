@@ -1,4 +1,4 @@
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const ncPredispPopup9: TipPopupUiElement = {
@@ -142,8 +142,7 @@ export const ncPredispPopup9: TipPopupUiElement = {
                         "cssStyle":             {"width": "20px", "height": "20px", "margin-left": "0px", "margin-right": "0px"},
 						"cssStyleLabel":		{"padding-right": "0px", "padding-left": "0px", "width": "85px", "padding-top": "5px"},
 						"cssStyleParent":		{"text-align": "left", "width": "180px", "padding-left": "0px", "padding-right": "0px"},
-                    },
-                ]
+                    }]
             },
             {
                 "id":                   "ncPredisp9CompAnalysisReq",
@@ -327,7 +326,6 @@ export const ncPredispPopup9: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-1",
                 "cssClassParent":       "col-sm-6 form-inline",
                 "cssStyleLabel":        {"margin-top": "10px", "padding-right": "0px"},
-            },
-        ]
+            }]
     }
 }

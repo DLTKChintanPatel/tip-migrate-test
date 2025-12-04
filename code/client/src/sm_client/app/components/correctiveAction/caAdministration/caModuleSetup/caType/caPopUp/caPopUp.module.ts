@@ -1,40 +1,39 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { caTypeCaPopUpState } from "./caPopUp.state";
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CaTypeCaPopUp } from "./caPopUp.component";
-import { TipTreeListModule } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.module';
+import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { Popup5WhyModule } from "src/sm_client/app/components/5WhyPopup/5WhyPopup.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.module";
-import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipAttachmentBarModule,
-    TipTreeListModule,
-    DxHtmlEditorModule,
-    Popup5WhyModule,
-    TipAttributeDirectivesModule,
-    TipPopupModule,
-    TipDateFieldModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeCaPopUpState
-      ]
-    }),
-  ],
-  declarations: [ CaTypeCaPopUp ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttachmentBarModule,
+        TipTreeListModule,
+        DxHtmlEditorModule,
+        Popup5WhyModule,
+        TipAttributeDirectivesModule,
+        TipPopupModule,
+        TipDateFieldModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),  // Modal component - no routing needed
+        CaTypeCaPopUp
+    ],
 })
-class CaTypeCaPopUpModule { }
-
-export { CaTypeCaPopUpModule };
+export class CaTypeCaPopUpModule { }

@@ -1,16 +1,26 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { ReassigneeFindFormComponent } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpGlobalParamsCriteriaService } from "./ipGlobalParamsCriteria.service";
 
-
 @Component({
     selector: 'ip-global-params-criteria',
-    templateUrl: './ipGlobalParamsCriteria.html'
+    templateUrl: './ipGlobalParamsCriteria.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        ReassigneeFindFormComponent
+    ],
 })
 export class IpGlobalParamsCriteria extends IpGlobalParamsController implements OnInit, OnDestroy {
 
@@ -23,14 +33,13 @@ export class IpGlobalParamsCriteria extends IpGlobalParamsController implements 
       this.reassigneeFindForm.componentSetter(element);
   }
 
-  constructor(ipGlobalParamsCriteriaService: IpGlobalParamsCriteriaService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
-    super("ipGlobalParamsCriteria", domain, tipSharedService, ipGlobalParamsService);
+  constructor(ipGlobalParamsCriteriaService: IpGlobalParamsCriteriaService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, router: Router) {
+    super("ipGlobalParamsCriteria", domain, tipSharedService, ipGlobalParamsService, router);
 
     this.domain = domain;
     this.ipGlobalParamsCriteriaService = ipGlobalParamsCriteriaService;
     this.thisContext = this;
   }
-
 
   ngOnInit(): void {
       super.onInit();
@@ -53,6 +62,5 @@ export class IpGlobalParamsCriteria extends IpGlobalParamsController implements 
         this.dataChanged();
     }
 }
-
 
 }

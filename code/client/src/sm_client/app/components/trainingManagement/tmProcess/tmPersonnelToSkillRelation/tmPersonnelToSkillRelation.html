@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist">{{vari[0].PERSONNEL_TO_SKILL_RELATION}}</a>
+            <a [routerLink]="['/app/trainingmanagement/tmpersonneltoskillrelation/tmpersonneltoskillrelationlist']">{{vari[0].PERSONNEL_TO_SKILL_RELATION}}</a>
         </li>
     </ul>
 </div>
@@ -80,20 +80,20 @@
     
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="riMasterList" role="presentation" uiSrefActive="active" style="max-width:10em">
-            <a id="tab_2" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist" aria-controls="tab_disposition"
+        <li id="riMasterList" role="presentation" routerLinkActive="active" style="max-width:10em">
+            <a id="tab_2" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/tmpersonneltoskillrelation/tmpersonneltoskillrelationlist']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].PERSONNEL_LIST}}
             </a>
         </li>
-        <li id="riMasterSkipLot" role="presentation" uiSrefActive="active" style="max-width:18em">
-            <a id="tab_3" attr.title="{{vari[0].SKILLS_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist" aria-controls="tab_disposition"
+        <li id="riMasterSkipLot" role="presentation" routerLinkActive="active" style="max-width:18em">
+            <a id="tab_3" attr.title="{{vari[0].SKILLS_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/tmpersonneltoskillrelation/tmskillrelationlist']" aria-controls="tab_disposition"
                 role="tab">
                 {{vari[0].SKILLS_RELATION}}
             </a>
         </li>
     </ul>
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
 </div>
 
     

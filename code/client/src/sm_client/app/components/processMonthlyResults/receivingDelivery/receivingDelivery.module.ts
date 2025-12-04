@@ -1,22 +1,17 @@
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import { NgModule } from "@angular/core";
 import {FormsModule} from "@angular/forms";
 import {ReceivingDelivery} from "./receivingDelivery.component";
-import {ReceivingDeliveryState} from "./receivingDelivery.state";
-import {GridModule} from "../../tipBasicComponents/grid/grid.module";
-
+// MIGRATION: State import disabled
+// import {ReceivingDeliveryState} from [state file];
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                ReceivingDeliveryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
         GridModule,
+        ReceivingDelivery
     ],
-    declarations: [ReceivingDelivery]
 })
 class ReceivingDeliveryModule {
 }

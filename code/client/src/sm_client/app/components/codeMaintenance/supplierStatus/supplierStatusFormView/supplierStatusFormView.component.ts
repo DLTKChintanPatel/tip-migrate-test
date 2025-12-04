@@ -1,36 +1,47 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SupplierStatusFormViewService } from './supplierStatusFormView.service';
 import { SupplierStatusDomain } from '../supplierStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import {CodeCreateRequestDTO} from "../../../../common/dataservice/dto/codeCreateRequestDTO.model";
-import {CodeUpdateRequestDTO} from "../../../../common/dataservice/dto/codeUpdateRequestDTO.model";
-import {SupplierStatusCodeUpdateRequestDTO} from "../../../../common/dataservice/dto/supplierStatusCodeUpdateRequestDTO.model";
-import {SupplierStatusCreateRequestDTO} from "../../../../common/dataservice/dto/supplierStatusCreateRequestDTO.model";
-import {prepareCheckboxParams} from "../../../../utils/dxUtils/dxCheckboxUtils";
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {SupplierStatusCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCodeUpdateRequestDTO.model";
+import {SupplierStatusCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCreateRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'supplier-status-form-view',
-    templateUrl: './supplierStatusFormView.html'
+    templateUrl: './supplierStatusFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class SupplierStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusFormViewService: SupplierStatusFormViewService;
     angularDataService: AngularDataService;
     domain: SupplierStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newSupplierStatusRecord: any;
     record: any;
     vari: any[];
     readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
     mrpList = ["", "A", "D", "U"];
     pnAslStatusList = [
         { "id": null, "name": "" },
@@ -40,12 +51,10 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     ];
     isBUDeltekIntegrated: any;
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-
     constructor(supplierStatusFormViewService: SupplierStatusFormViewService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatusFormView", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("supplierStatusFormView", angularDataService, navigationService, supplierStatusDomain, tipSharedService, router);
 
         this.supplierStatusFormViewService = supplierStatusFormViewService;
         this.domain = supplierStatusDomain;
@@ -109,7 +118,6 @@ export class SupplierStatusFormView extends BaseComponentController implements O
 
         this.supplierStatusFormViewService.createSupplierStatus( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateSupplierStatus: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);
@@ -138,7 +146,6 @@ export class SupplierStatusFormView extends BaseComponentController implements O
 
         this.supplierStatusFormViewService.updateSupplierStatus( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateSupplierStatus: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);
@@ -152,7 +159,6 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             } );
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -163,13 +169,12 @@ export class SupplierStatusFormView extends BaseComponentController implements O
         return item.supplierStatus == record.supplierStatus;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -188,7 +193,6 @@ export class SupplierStatusFormView extends BaseComponentController implements O
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
-
 
     isSupplierStatusFieldDisabled() {
         return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain.newRecord != true;

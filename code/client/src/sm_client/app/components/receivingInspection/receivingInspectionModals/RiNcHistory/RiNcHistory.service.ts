@@ -1,11 +1,10 @@
-// LINT_TAG 477B9F9C5580DEDD436B314EBC8E7A82E74F5F9CA1B49876A2A6F5B3B7A2EF8F
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { RiNcHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/riNcHistoryRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 @Injectable({
     providedIn: 'root',
 })
@@ -114,8 +113,7 @@ export class RiNcHistoryService {
                 "alignment": 'center',
                 "dataField": 'ardNumber',
                 "caption": lang['ALTERNATE_REJECTION_DOCUMENT']
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -162,11 +160,9 @@ export class RiNcHistoryService {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
                 "caption": lang['NC_STATUS']
-            },
-        ];
+            }];
         return columns;
     }
 
-    
 }
 

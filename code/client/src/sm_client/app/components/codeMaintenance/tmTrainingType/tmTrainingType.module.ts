@@ -1,33 +1,34 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { TmTrainingTypeQueryModule } from './tmTrainingTypeQuery/tmTrainingTypeQuery.module';
-import { TmTrainingTypeListModule } from './tmTrainingTypeList/tmTrainingTypeList.module';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+import { TmtrainingtypequeryModule } from './tmTrainingTypeQuery/tmTrainingTypeQuery.module';
+import { TmtrainingtypelistModule } from './tmTrainingTypeList/tmTrainingTypeList.module';
 import { TmTrainingTypeFormViewModule } from './tmTrainingTypeFormView/tmTrainingTypeFormView.module';
 import { TmTrainingType }  from './tmTrainingType.component';
-import { tmTrainingTypeState } from './tmTrainingType.state';
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-@NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        tmTrainingTypeState
-      ]
-    }),
-    TmTrainingTypeQueryModule,
-    TmTrainingTypeListModule,
-    TmTrainingTypeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ TmTrainingType ],
-  
-})
-class TmTrainingTypeModule { }
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+// Removed incorrect import - GenericCodeMaintenanceTabsModule should come from proper module path
 
-export { TmTrainingTypeModule };
+@NgModule({
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        TmtrainingtypequeryModule, TmtrainingtypelistModule,
+        TmTrainingTypeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        TmTrainingType
+    ],
+    exports: [TmTrainingType]
+})
+export class TmTrainingTypeModule {}

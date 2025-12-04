@@ -1,21 +1,30 @@
 'use strict';
-import { CommonCalibrationCommonController } from '../commonCalibrationCommon.controller';
+import { CommonCalibrationCommonController } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibrationCommon.controller';
 import { CommonCalibrationQueryService } from './commonCalibrationQuery.svc';
-import { CommonCalibrationService } from '../commonCalibration.svc';
-import { CommonCalibrationDomain } from '../commonCalibration.domain';
+import { CommonCalibrationService } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibration.svc';
+import { CommonCalibrationDomain } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibration.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { InspectionSkillLevelFindFormComponent } from '../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component';
+import { InspectionSkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'common-calibration-queryData',
-    templateUrl: './commonCalibrationQuery.html'
+    templateUrl: './commonCalibrationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        InspectionSkillLevelFindFormComponent
+    ]
 })
 export class CommonCalibrationQueryComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy {
     inspSkillLevelFindForm = new LazyLoadedChildHelper<InspectionSkillLevelFindFormComponent>();
@@ -23,9 +32,8 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
         this.inspSkillLevelFindForm.componentSetter(element);
     }
 
-    constructor(public commonCalibrationQueryService: CommonCalibrationQueryService, commonCalibrationService: CommonCalibrationService, 
-        domain: CommonCalibrationDomain, tipSharedService: TipSharedService) {
-        super("commonCalibrationQuery", domain, commonCalibrationService, tipSharedService);
+    constructor(public commonCalibrationQueryService: CommonCalibrationQueryService, commonCalibrationService: CommonCalibrationService, domain: CommonCalibrationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("commonCalibrationQuery", domain, commonCalibrationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -43,7 +51,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
                 this.domain.originalGridData = data.gtCommCritList ?? [];
                 this.domain.currentRecordIndex = -1;
                 this.domain.currentSelectedRecord = {};
-                this.uiRouter.stateService.go("app.commoncalibration.commoncalibrationlist");
+                this.navigate(['/app/commoncalibration/commoncalibrationlist']);
             }
         });
     }

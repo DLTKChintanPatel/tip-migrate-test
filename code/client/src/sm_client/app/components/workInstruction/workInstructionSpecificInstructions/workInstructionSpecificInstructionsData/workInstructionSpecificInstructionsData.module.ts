@@ -1,25 +1,32 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { workInstructionSpecificInstructionDataState } from "./workInstructionSpecificInstructionsData.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+//, MIGRATION: State import disabled
 import { WorkInstructionSpecificInstructionsDataComponent } from "./workInstructionSpecificInstructionsData.component";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { DataSegmentFindFormModule } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
-import { AssetFamilyFindFormModule } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module';
-import { AssetNumberFindFormModule } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
-import { TipOperationUpdateFormModule } from "../../../common/tipOperationUpdateForm/tipOperationUpdateForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
+import { AssetFamilyFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module';
+import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
+import { TipOperationUpdateFormModule } from "src/sm_client/app/components/common/tipOperationUpdateForm/tipOperationUpdateForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from "devextreme-angular";
-import { EditorModule } from '@tinymce/tinymce-angular';
+import { EditorModule } from "@tinymce/tinymce-angular";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         TipAttachmentBarModule,
         DataSegmentFindFormModule,
@@ -29,17 +36,12 @@ import { EditorModule } from '@tinymce/tinymce-angular';
         GridModule,
         DxTextBoxModule,
         EditorModule,
-        UIRouterModule.forChild({
-            states: [
-                workInstructionSpecificInstructionDataState
-              ]
-        })
-
-    ],
-    declarations: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         WorkInstructionSpecificInstructionsDataComponent
     ],
+    declarations: [
+    ],
 })
-class WorkInstructionSpecificInstructionDataModule {};
+export class WorkInstructionSpecificInstructionDataModule {}
 
-export { WorkInstructionSpecificInstructionDataModule };

@@ -1,8 +1,10 @@
-// LINT_TAG 995C3F7C94A04982505178D88216DE1A74CCA75D9D3D0443BD9F13D434E98F87
 'use strict';
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -14,7 +16,13 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
 
 @Component({
     selector: 'shop-floor-execution-module',
-    templateUrl: './shopFloorExecutionModule.html'
+    templateUrl: './shopFloorExecutionModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class ShopFloorExecutionModuleComponent {
 
@@ -206,7 +214,4 @@ export interface sfePwadminExtended extends Omit<SfePwadmin, sfePwadminBooleanKe
     workAssignmentsSupBy?: boolean | string;
     alwEditMfgPlanHeader?: boolean | string;
 }
-
-
-
 

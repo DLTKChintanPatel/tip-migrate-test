@@ -1,11 +1,10 @@
-// LINT_TAG 120CECB0B3808E3C7633C9DACE2F8290BFC4EBCA40DEAD91B8D7B093C04DEE4E
 'use strict';
-import $log from 'hlog';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type CountryCodeDomainEventTypes = 
     'RECORD_CHANGED' |
@@ -18,7 +17,6 @@ export type CountryCodeDomainEventTypes =
     providedIn: 'root',
 })
 export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface {
-
     currentRecordIndex: number;
     gridDataResults: (GDefectLocation) [];
     recordEdited: boolean;
@@ -29,7 +27,7 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     queryData: {
         usingChildren : boolean;
         [key: string]: any;
-    }
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;

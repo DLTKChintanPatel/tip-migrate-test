@@ -1,8 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterStandardToolNumberRelationComponent } from "./gtMasterStandardToolNumberRelation.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterStandardToolNumberRelationComponent } from './gtMasterStandardToolNumberRelation.component';
 
-export const gtMasterStandardToolNumberRelationState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmasterstandardtoolnumberrelation',
-    url: '/gtmasterstandardtoolnumberrelation',
-    component: GtMasterStandardToolNumberRelationComponent
-}
+export const gtMasterStandardToolNumberRelationRoute: Route = {
+  path: 'gtmasterstandardtoolnumberrelation',
+  component: GtMasterStandardToolNumberRelationComponent
+};
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gtmaster.gtmasterstandardtoolnumberrelation"
+UI-Router: url: "/gtmasterstandardtoolnumberrelation"
+Angular Router: path: "gtmasterstandardtoolnumberrelation"
+*/

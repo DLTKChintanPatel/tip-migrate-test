@@ -1,7 +1,5 @@
 import { BaseDTO } from "./baseDTO.model";
 
-
-
 export interface GtCommCodeReponseDTO extends BaseDTO {
      commRefNum?: string;
      commDesc?: string;

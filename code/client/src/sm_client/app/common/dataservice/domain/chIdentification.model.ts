@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
 export interface ChIdentification extends BaseInterface {
      chIdentificationPk?: number;
       chsn?: number;

@@ -4,16 +4,14 @@ import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehou
 import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/dto/warehouseItemRelationDTO.model";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type WarehouseDomainEventTypes = "RECORD_CHANGED" | "RECORD_DELETED" | "RECORD_CREATED" | "RECORD_SAVED" | "CANCEL_CHANGES";
-
-const AP = new WeakMap();
 
 @Injectable({
     providedIn: 'root',
 })
-
 export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes, any> implements DomainInterface{
     businessUnit: string;
     customTabSettings: CustomTabInfoListSettings;
@@ -41,13 +39,12 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     gridSettings: any;
     defaultItemType: string;
     partNumberChanged: boolean;
-    
-    
+
     constructor() {
         super();
         this.clear();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.codemaintenance.warehouse', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/codemaintenance/warehouse', this.customTabSettings);
     }
 
     getTabSettings() {
@@ -71,8 +68,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
                 title:'WAREHOUSE',
                 url:'formview',
                 name:'formview',
-            },
-        ]
+            }]
     }
 
     isRecordEdited() { 
@@ -141,8 +137,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
         this.saveDataDisable = true;
     }
 
-    clear () {  
-        AP.set(this, {});
+    clear () {
         this.active = true;
         this.includeChild = false;
         this.queryData = { active: true, usingChildren: false };

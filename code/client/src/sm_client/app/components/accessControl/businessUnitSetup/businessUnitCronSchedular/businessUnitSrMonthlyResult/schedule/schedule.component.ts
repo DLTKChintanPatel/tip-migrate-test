@@ -1,5 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TSRMonthlyResultOptions } from "src/sm_client/app/common/dataservice/domain/tSRMonthlyResultOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -12,12 +15,18 @@ import { BusinessUnitSrMonthlyResultDomain } from "../businessUnitSrMonthlyResul
 import { BusinessUnitSrMonthlyResultService } from "../businessUnitSrMonthlyResult.service";
 import { BusinessUnitSrMonthlyResultCommonController } from "../businessUnitSrMonthlyResultCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 const AGENT_OPTION_KEY = 'TSRMnthRsltOptions.Data';
 
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonController implements  OnInit, OnDestroy {
     
@@ -39,8 +48,8 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
     }
 
     constructor(private scheduleService: ScheduleService, businessUnitSrMonthlyResultService: BusinessUnitSrMonthlyResultService,
-        public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("schedule", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("schedule", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -85,7 +94,6 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
         }
        
     }
-
 
     setScheduleTime(): void {
         if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
@@ -270,4 +278,4 @@ export class ScheduleComponent extends BusinessUnitSrMonthlyResultCommonControll
             });
     }
 
-}
+}// Missing CommonModule export

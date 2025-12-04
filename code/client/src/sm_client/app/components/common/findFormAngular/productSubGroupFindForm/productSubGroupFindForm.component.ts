@@ -1,18 +1,29 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormProductGroupRequestDTO } from "../../../../common/dataservice/dto/findFormProductGroupRequestDTO.model";
-import { ChProductSubgroup } from "../../../../common/dataservice/domain/chProductSubgroup.model";
+import { FindFormProductGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProductGroupRequestDTO.model";
+import { ChProductSubgroup } from "src/sm_client/app/common/dataservice/domain/chProductSubgroup.model";
 
 @Component({
   selector: 'tip-product-sub-group-find-form',
-  templateUrl: './productSubGroupFindForm.html'
+  templateUrl: './productSubGroupFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 
 export class ProductSubGroupFindFormComponent implements OnInit {
@@ -121,4 +132,4 @@ type FindFormDataType = {
     description?: string;
 }
 
-export type ProductSubGroupFindFormEvent = ChProductSubgroup[];
+export type ProductSubGroupFindFormEvent = ChProductSubgroup[];// Missing CommonModule export

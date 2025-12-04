@@ -1,29 +1,43 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefaultService } from './default.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
-
 import { RiParametersCommonController } from '../riParametersCommon.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { RiParametersService } from '../riParameters.service';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'ri-parameters-default',
-    templateUrl: './default.html'
+    templateUrl: './default.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrueFalseValueDirective,
+        TipTrimSpaceDirective,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
 })
 export class Default extends RiParametersCommonController implements OnInit, OnDestroy {
     defaultService: DefaultService;
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     inspTypeDfltOptions: { type: string; label: string; }[];
     recOrPartPriorOptions: { type: string; label: string; }[];
     sampMthdDfltOptions: { label: string; method: string; }[];
@@ -35,8 +49,8 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
 
     constructor(defaultService: DefaultService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("default", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("default", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.defaultService = defaultService;
         this.domain = riParametersDomain;
@@ -55,8 +69,6 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
 
     loadOptions() {
         this.inspTypeDfltOptions = [

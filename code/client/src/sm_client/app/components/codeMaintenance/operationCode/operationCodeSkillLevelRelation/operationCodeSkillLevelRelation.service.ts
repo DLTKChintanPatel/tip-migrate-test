@@ -1,15 +1,13 @@
-// LINT_TAG A1A1FBE1D02979602C95F3CDB1F28062D09BBB866E7A9416FE7CC08C897F86F5
 'use strict';
 
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
-import { OperationSkillAndDefectRelationRequestDTO } from '../../../../common/dataservice/dto/operationSkillAndDefectRelationRequestDTO.model';
-import { SaveOperationCodeDataRequestDTO } from '../../../../common/dataservice/dto/saveOperationCodeDataRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { OperationSkillAndDefectRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationSkillAndDefectRelationRequestDTO.model';
+import { SaveOperationCodeDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOperationCodeDataRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -34,7 +32,6 @@ export class OperationCodeSkillLevelRelationService {
     getParentAndChildBuList(params : BaseRequestDTO) {
         return this.angularDataService.getParentAndChildBuList(params).pipe(map(response => response.body ));
     }
-
 
     getSkillRelationGridColumns ( lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [

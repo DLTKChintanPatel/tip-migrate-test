@@ -1,35 +1,36 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { riCommodityToCommonCritState } from './riCommodityToCommonCrit.state';
-import { RiCommodityToCommonCrit } from './riCommodityToCommonCrit.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
-import { CommonModule } from '@angular/common';
-import { DxTextBoxModule } from 'devextreme-angular';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
-import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
-import { WarehouseFindFormModule } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
+// MIGRATION: UI-Router removed
 
+import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from "@angular/router";
+import { DxTextBoxModule } from 'devextreme-angular';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { CommonCriteriaFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
+import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    GridModule,
-    DxTextBoxModule,
-    CommonCriteriaFindFormModule,
-    WarehouseFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        riCommodityToCommonCritState
-      ]
-    }),
-  ],
-  declarations: [RiCommodityToCommonCrit]
+    imports: [
+        FormsModule,
+        CommonModule,
+        GridModule,
+        DxTextBoxModule,
+        CommonCriteriaFindFormModule,
+        WarehouseFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class RiCommodityToCommonCritModule { }
-
-export { RiCommodityToCommonCritModule };
+export class RicommoditytocommoncritModule {}

@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ManufacturerSiteListService } from './manufacturerSiteList.service';
 import {ManufacturerSiteDomain, ManufacturerSiteDomainEventTypes} from '../manufacturerSite.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import {ChManufacturerSite} from "../../../../common/dataservice/domain/chManufacturerSite.model";
+import {ChManufacturerSite} from "src/sm_client/app/common/dataservice/domain/chManufacturerSite.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-
 @Component({
 	selector: 'manufacturer-site-list',
-	templateUrl: './manufacturerSiteList.html'
-  })
+	templateUrl: './manufacturerSiteList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ManufacturerSiteList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     manufacturerSiteListService: ManufacturerSiteListService;
     domain: ManufacturerSiteDomain;
@@ -29,8 +31,8 @@ export class ManufacturerSiteList extends BaseComponentController implements OnI
 
     constructor(manufacturerSiteListService: ManufacturerSiteListService, angularDataService: AngularDataService,
         manufacturerSiteDomain: ManufacturerSiteDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("manufacturerSiteList", angularDataService, uiRouter, manufacturerSiteDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("manufacturerSiteList", angularDataService, navigationService, manufacturerSiteDomain, tipSharedService, router);
 
         this.manufacturerSiteListService = manufacturerSiteListService;
 

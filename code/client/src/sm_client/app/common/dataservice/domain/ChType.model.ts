@@ -1,8 +1,6 @@
 import { BaseInterface } from "./baseInterface.model";
 import { ChTypeExt } from "./chTypeExt.model";
 
-
-
 export interface ChType extends BaseInterface {
      chTypePk?: number;
      chType?: string;

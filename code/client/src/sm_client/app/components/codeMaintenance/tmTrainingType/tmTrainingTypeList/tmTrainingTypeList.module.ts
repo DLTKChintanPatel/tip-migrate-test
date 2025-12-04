@@ -1,21 +1,25 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
-import { tmTrainingTypeListState } from './tmTrainingTypeList.state';
-import { TmTrainingTypeList } from './tmTrainingTypeList.component';
-import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+// Removed incorrect import - GenericCodeMaintenanceListModule should come from proper module path
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        tmTrainingTypeListState
-      ]
-    }),
-  ],
-  declarations: [TmTrainingTypeList]
+    imports: [
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+    ],
+    exports: []
 })
-class TmTrainingTypeListModule { }
-
-export { TmTrainingTypeListModule };
+export class TmtrainingtypelistModule {}

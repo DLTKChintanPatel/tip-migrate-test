@@ -1,19 +1,27 @@
-// LINT_TAG B27C8C99C31789C07032F7FB902016224C6199ED050AA586310DDA7AA75654F4
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {DepartmentService} from "./department.service";
 import {DepartmentDomain} from "./department.domain";
 import {DepartmentCommonController} from "./departmentCommon.controller";
-import {SaveCodeMaintenanceDepartmentListRequestDTO} from "../../../common/dataservice/dto/saveCodeMaintenanceDepartmentListRequestDTO.model";
+import {SaveCodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveCodeMaintenanceDepartmentListRequestDTO.model";
 
 @Component({
     selector: 'department',
     templateUrl: './department.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 
 export class Department extends DepartmentCommonController implements OnInit, OnDestroy {
@@ -22,9 +30,9 @@ export class Department extends DepartmentCommonController implements OnInit, On
     domain: DepartmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-    constructor( departmentService: DepartmentService, angularDataService: AngularDataService, uiRouter : UIRouter,
-                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super("department", angularDataService, uiRouter, departmentDomain, messageDialogBoxService, tipSharedService);
+    constructor( departmentService: DepartmentService, angularDataService: AngularDataService, navigationService: NavigationService,
+                tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super("department", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService, router);
         this.departmentService = departmentService;
         this.angularDataService = angularDataService;
         this.domain = departmentDomain;
@@ -219,4 +227,4 @@ export class Department extends DepartmentCommonController implements OnInit, On
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
-}
+}// Missing CommonModule export

@@ -1,29 +1,30 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiSpecificCriteriaCopyWizardData, RiSpecificCriteriaDomain} from './riSpecificCriteria.domain';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RiSpecificCriteriaService } from './riSpecificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import lodash from 'lodash';
 import { RiSpecificCriteriaCommonController } from './riSpecificCriteriaCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import $log from 'hlog';
 import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
@@ -31,18 +32,36 @@ import { SaveDeleteRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataser
 import { RiSpecCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecCriteriaRequestDTO.model';
 import { ValidateRiSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateRiSpecCritRequestDTO.model';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
-    templateUrl: './riSpecificCriteria.html'
+    templateUrl: './riSpecificCriteria.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        FormsModule,
+        CommonModule,
+        RouterModule,
+        GridComponent,
+        PartNumberFindFormComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent
+    ]
   })
 export class RiSpecificCriteria extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiSpecificCriteriaDomain;
     riSpecificCriteriaService: RiSpecificCriteriaService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
@@ -84,14 +103,14 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     showError: boolean;
     uploadedCritRecord: RiCriteria;
 
-    constructor(riSpecificCriteriaService: RiSpecificCriteriaService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteria", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaService);
+    constructor(riSpecificCriteriaService: RiSpecificCriteriaService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteria", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaService, router);
         this.domain = riSpecificCriteriaDomain;
         this.riSpecificCriteriaService = riSpecificCriteriaService;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
@@ -124,11 +143,11 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     ngAfterViewInit(): void {
         this.getRiPwAdmin();
         this.getRiSetup();
-        this.specCritWizDataGridHelper = new GridHelper(this.angularDataService, this.specCritWizListGridContainer, 
+        this.specCritWizDataGridHelper = new GridHelper(this.angularDataService, this.specCritWizListGridContainer,
             this.specCritWizListGenericName, this.specCritWizDataGrid.getGridInstance());
-        this.newSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.newSpecCritGridContainer, 
+        this.newSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.newSpecCritGridContainer,
             this.newSpecCritGenericName, this.newSpecCritWizDataGrid.getGridInstance());
-        this.prevSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.prevSpecCritGridContainer, 
+        this.prevSpecCritWizDataGridHelper = new GridHelper(this.angularDataService, this.prevSpecCritGridContainer,
             this.prevSpecCritGenericName, this.prevSpecCritWizDataGrid.getGridInstance());
         this.specCritWizListGridConfig = this.getSpecCritWizListGridConfig();
         this.newSpecCritGridConfig = this.getNewSpecCritWizListGridConfig();
@@ -614,7 +633,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             component.showFindForm(false);
         });
     }
-     
+
     manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent) {
         if (rows && rows.length > 0 && rows[0]?.manufacturer) {
             if (this.findFormTarget == 'main') {
@@ -633,7 +652,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             component.showFindForm();
         });
     }
-     
+
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
         if (rows && rows.length > 0 && rows[0]?.supplierNumber) {
             if (this.findFormTarget == 'main') {
@@ -652,7 +671,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             component.showFindForm();
         });
     }
-     
+
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
         if (this.findFormTarget == 'main') {
             this.domain.record.partNumber = rows[0].partNumber;

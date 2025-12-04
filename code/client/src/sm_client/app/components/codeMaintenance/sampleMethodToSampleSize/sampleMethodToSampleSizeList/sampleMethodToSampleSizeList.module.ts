@@ -1,21 +1,24 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { SampleMethodToSampleSizeList } from "./sampleMethodToSampleSizeList.component";
-import { sampleMethodToSampleSizeListState } from "./sampleMethodToSampleSizeList.state";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                sampleMethodToSampleSizeListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [SampleMethodToSampleSizeList]
 })
-
-class SampleMethodToSampleSizeListModule {  }
-
-export { SampleMethodToSampleSizeListModule };
+export class SamplemethodtosamplesizelistModule {}

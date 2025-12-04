@@ -1,22 +1,29 @@
-// LINT_TAG F83BE773515CD96B8B669ABC72FACDBBB5C17636F013ABE3EEB3F2D5C2752CC5
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupLoginIdService } from './acSecurityGroupLoginId.service';
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'ac-security-group-login-id',
     templateUrl: './acSecurityGroupLoginId.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupLoginIdComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
@@ -31,8 +38,8 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToLoginIdComponent') secGrpToLoginIdComponent:GridComponent;
 
-    constructor(acSecurityGroupLoginIdService : AcSecurityGroupLoginIdService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupLoginId", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupLoginIdService : AcSecurityGroupLoginIdService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupLoginId", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupLoginIdService = acSecurityGroupLoginIdService;
@@ -89,7 +96,7 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
         this.angularDataService.getSecGrpToLoginIdList(params).pipe(map(response => response.body)).subscribe(data => {
-                $log.info('getSecGrpToLoginIdList: ', data);
+                // TODO: Fix hlog usage - $log.info('getSecGrpToLoginIdList: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -116,10 +123,10 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -127,10 +134,10 @@ export class AcSecurityGroupLoginIdComponent extends BaseComponentController imp
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         return gridConfig;

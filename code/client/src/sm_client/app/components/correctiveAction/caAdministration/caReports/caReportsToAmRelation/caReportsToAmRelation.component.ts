@@ -1,7 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CAToAMRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToAMRelationRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -13,10 +16,22 @@ import { CaReportsDomain } from '../caReports.domain';
 import { CaReportsService } from '../caReports.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
 import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-to-am-relation',
-    templateUrl: './caReportsToAmRelation.html'
+    templateUrl: './caReportsToAmRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ],    
   })
 export class CaReportsToAmRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
@@ -46,8 +61,8 @@ export class CaReportsToAmRelation extends CaReportsCommonController implements 
     
     constructor(private caReportsToAmRelationService: CaReportsToAmRelationService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSevice: CaReportsService) {
-        super("caReportsToAmRelation", caReportsSevice, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, caReportsSevice: CaReportsService, router: Router) {
+        super("caReportsToAmRelation", caReportsSevice, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService, router);
 
         this.domain = caReportsDomain;
     }

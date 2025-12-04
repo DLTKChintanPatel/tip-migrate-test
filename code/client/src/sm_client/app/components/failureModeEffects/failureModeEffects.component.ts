@@ -1,37 +1,40 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Router, RouterModule } from '@angular/router';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { FailureModeEffectsCommonController } from "./failureModeEffectsCommon.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { NotificationService } from "../../common/notification/notification.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { FailureModeEffectsService } from "./failureModeEffects.service";
 import { FailureModeEffectsDomain } from "./failureModeEffects.domain";
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { dateToFrmtDateDetailedCorrectHours, frmtDateToDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
-import { FmeReverseRequestDTO } from '../../common/dataservice/dto/fmeReverseRequestDTO.model';
-import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { FmeType } from '../../common/dataservice/domain/fmeType.model';
-import { FmeProcessReport } from '../../common/dataservice/domain/fmeProcessReport.model';
-import { FmeProcessStatusRequestDTO } from '../../common/dataservice/dto/fmeProcessStatusRequestDTO.model';
-import { ReassignFmeRequestDTO } from '../../common/dataservice/dto/reassignFmeRequestDTO.model';
+import { FmeReverseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeReverseRequestDTO.model';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
+import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fmeProcessReport.model';
+import { FmeProcessStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessStatusRequestDTO.model';
+import { ReassignFmeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/reassignFmeRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { FmeSubscriptionComponent } from './fmeSubscription/fme-subscription.component';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getCustomerName } from '../../utils/customerUtils';
-import { FmeRecord } from '../../common/dataservice/domain/fmeRecord.model';
+import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 
 type ProcessReportOption = {
     reportType?: any;
@@ -44,7 +47,20 @@ type ProcessReportOption = {
 
 @Component({
     selector: 'failure-mode-effects',
-    templateUrl: './failureModeEffects.html'
+    templateUrl: './failureModeEffects.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAuditTrailComponent,
+        TipDownloadFileComponent,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent,
+        FmeSubscriptionComponent
+    ]
 })
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTypeListGridContainer: string;
@@ -98,11 +114,8 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.fmeSubscriptionComponent.componentSetter(element);
     }
     
-    constructor(public failureModeEffectsService: FailureModeEffectsService, 
-            public domain: FailureModeEffectsDomain, 
-            public notificationService: NotificationService,
-            public tipSharedService: TipSharedService) {
-        super('failuremodeeffects', failureModeEffectsService, domain, tipSharedService, notificationService);
+    constructor(public failureModeEffectsService: FailureModeEffectsService, public domain: FailureModeEffectsDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
+        super('failuremodeeffects', failureModeEffectsService, domain, tipSharedService, notificationService, router);
         this.thisContext = this;
     }
 
@@ -154,7 +167,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     isInFmeTaskPlan () {
-        return this.tipSharedService.stateInfoService.getCurrentState() == 'app.failuremodeeffects.fmetaskplan';
+        return this.tipSharedService.stateInfoService.getCurrentState() == '/app/failuremodeeffects/fmetaskplan';
     }
 
     allowPrev() {
@@ -235,7 +248,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -245,7 +258,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
                 this.fmeTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -258,7 +271,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             }
         };
         gridConfig.onKeyDown = ( e ) => {
-            $log.info( 'onKeyDown', e.event.key );
+            // TODO: Fix hlog usage - $log.info( 'onKeyDown', e.event.key );
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.fmeTypeSelectOKClick();
@@ -366,7 +379,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentFmeRecordIndex]);
                 } else {
                     this.domain.currentFmeRecordIndex = 0;
-                    this.tipSharedService.uiRouter.stateService.go("app.failuremodeeffects.fmelist");
+                    this.navigate(['/app/failuremodeeffects/fmelist']);
                 }
             }
         });
@@ -386,7 +399,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setFmeDataInScreen(this.getEmptyFmeData());
-                this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmelist');
+                this.navigate(['/app/failuremodeeffects/fmelist']);
             }
         });
     }

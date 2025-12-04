@@ -1,29 +1,30 @@
-// LINT_TAG 708ECE9B4D630F7F2D5E560682BB0D06E69B9F12BEA10E9062D288FA68CBE9FA
 'use strict';
+import { Router } from '@angular/router';
 import BaseComponentController from "../../baseComponent.controller";
-import {UIRouter} from "@uirouter/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {EventsDomain} from "./events.domain";
-import {EventUpdateRequestDTO} from "../../../common/dataservice/dto/eventUpdateRequestDTO.model";
+import {EventUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventUpdateRequestDTO.model";
 import {map} from "rxjs/operators";
 import {firstValueFrom} from "../../../utils/observableUtils";
 
 export class EventsCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     domain: EventsDomain;
-    constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
+    constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, eventsDomain, tipSharedService, router);
         this.domain = eventsDomain;
         this.setAccess();
     }
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigateWithReload(url, {});
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigate([url], {});
         }
-
     }
 
     isFieldReadOnly(): boolean {
@@ -46,7 +47,7 @@ export class EventsCommonController extends BaseComponentController {
         }
     }
 
-    showWarningMessage(msg: string) {
+    showWarningMessage(msg: string): Promise<string> {
         return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -62,7 +63,7 @@ export class EventsCommonController extends BaseComponentController {
         }
     }
 
-    saveData(record) : Promise<boolean|void> {
+    saveData(record: any): Promise<boolean|void> {
         let params : EventUpdateRequestDTO = {
             "isNew":        this.domain.newRecord,
             "event":        record,

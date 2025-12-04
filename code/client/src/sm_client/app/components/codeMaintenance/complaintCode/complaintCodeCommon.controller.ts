@@ -1,20 +1,17 @@
-
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {ComplaintCodeDomain} from './complaintCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export class ComplaintCodeCommonController extends BaseComponentController {
     domain: ComplaintCodeDomain;
-    uiRouter: UIRouter;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, complaintCodeDomain: ComplaintCodeDomain,
-                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, complaintCodeDomain, tipSharedService);
+    navigationService: NavigationService;
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, complaintCodeDomain, tipSharedService, router);
         this.domain = complaintCodeDomain;
-        this.uiRouter = uiRouter;
     }
 
     setAccess() {
@@ -29,14 +26,14 @@ export class ComplaintCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.complaintcode.complaintcodelist');
+        this.navigate(['/app/codemaintenance/complaintcode/complaintcodelist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.complaintcode.complaintcodequery');
+        this.navigate(['/app/codemaintenance/complaintcode/complaintcodequery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.complaintcode.complaintcodeformview');
+        this.navigate(['/app/codemaintenance/complaintcode/complaintcodeformview']);
     }
 }

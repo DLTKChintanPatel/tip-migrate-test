@@ -1,17 +1,20 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmQualitativeAnalysisService } from "./smQualitativeAnalysis.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { AdditionalDmWhereUsedData, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AdditionalDmWhereUsedData, TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SrQICRanksAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksAuditRequestDTO.model';
 import { SrQICRanksSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksSaveRequestDTO.model';
@@ -25,7 +28,14 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'sm-qualitative-analysis',
-    templateUrl: './smQualitativeAnalysis.html'
+    templateUrl: './smQualitativeAnalysis.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        GridComponent,
+    ]
 })
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -57,10 +67,9 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
     @ViewChild('smQAGrid') smQAGrid: GridComponent;
     @ViewChild('smQAAuditGrid') smQAAuditGrid: GridComponent;
-    
-    constructor(public smQAService: SmQualitativeAnalysisService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
-        super("smQualitativeAnalysis", domain, tipSharedService, notificationService, supplierMasterService);
+
+    constructor(public smQAService: SmQualitativeAnalysisService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
+        super("smQualitativeAnalysis", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
@@ -74,7 +83,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsQualitativeAnalysis7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -93,7 +102,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         this.activate();
         this.initAttachmentBars();
 
-        
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
             this.commentAttachSettings.attachmentGrp = 0;
             this.commentAttachSettings.isViewOnly = true;
@@ -109,7 +117,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -131,7 +139,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -267,7 +275,6 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         };
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrQicRanks, SrQicRanks>) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             if(lodash.size(this.smQAGridData)) {
                 let keys: SrQicRanks[] = e.component.getSelectedRowKeys();
@@ -508,7 +515,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                                 this.domain.dataEdited = false;
                                 this.recordEdited = false;
                                 this.domain.isCreating = false;
-                                this.uiRouter.stateService.go(transitionInfo.goingToState, {});
+                                this.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
                             });
                         }
                     });

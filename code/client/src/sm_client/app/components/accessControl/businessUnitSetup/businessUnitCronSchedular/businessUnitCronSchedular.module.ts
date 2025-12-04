@@ -1,29 +1,30 @@
 
 
-
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { BusinessUnitSrMonthlyResultModule } from "./businessUnitSrMonthlyResult/businessUnitSrMonthlyResult.module";
-import { BusienssUnitAutoSamplingModule } from "./businessUnitAutoSampling/businessUnitAutoSampling.module";
-import { BusinessUnitCronSchedularComponent } from "./businessUnitCronSchedular.component";
-import { businessUnitCronSchedularState } from "./businessUnitCronSchedular.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { BusinessUnitAutoSamplingModule } from "./businessUnitAutoSampling/businessUnitAutoSampling.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { BusinessUnitDpmResultsModule } from "./BusinessUnitDpmResults/businessUnitDpmResults.module";
 import { BusinessUnitRiRoutingsModule } from "./businessUnitRiRoutings/businessUnitRiRoutings.module";
 import { BusinessUnitPoDetailModule } from "./businessUnitPoDetail/businessUnitPoDetail.module";
 import { BusinessUnitLaborDataSyncModule } from "./businessUnitLaborDataSync/BusinessUnitLaborDataSync.module";
 import { BusinessUnitLetterDistributionModule } from "./BusinessUnitLetterDistribution/businessUnitLetterDistribution.module";
-import { BusinessUnitEmailIntegrationModule } from "./businessUnitEmailIntegration/businessUnitEmailIntegration.module";
-
-
-
+import { BusinessUnitEmailIntegrationModule } from './businessUnitEmailIntegration/businessUnitEmailIntegration.module';
+import { BusinessUnitSrMonthlyResultModule } from './businessUnitSrMonthlyResult/businessUnitSrMonthlyResult.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        BusienssUnitAutoSamplingModule,
+        BusinessUnitAutoSamplingModule,
         BusinessUnitDpmResultsModule,
         BusinessUnitRiRoutingsModule,
         BusinessUnitSrMonthlyResultModule,
@@ -31,14 +32,13 @@ import { BusinessUnitEmailIntegrationModule } from "./businessUnitEmailIntegrati
         BusinessUnitLaborDataSyncModule,
         BusinessUnitEmailIntegrationModule,
         BusinessUnitLetterDistributionModule,
-        UIRouterModule.forChild({
-            states: [
-                businessUnitCronSchedularState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
-    declarations: [ BusinessUnitCronSchedularComponent ],
- 
 })
 
 export class BusinessUnitCronSchedularModule {};

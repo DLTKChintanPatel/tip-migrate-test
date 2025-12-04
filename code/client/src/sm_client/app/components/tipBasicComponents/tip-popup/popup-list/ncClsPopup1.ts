@@ -1,4 +1,4 @@
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const ncClsPopup1: TipPopupUiElement = {
@@ -244,7 +244,6 @@ export const ncClsPopup1: TipPopupUiElement = {
                 "cssClassParent":       "col-sm-3 tip-pop-up-parent-div form-inline",
                 "cssStyle":                {"width": "120px"},
                 "cssStyleParent":           {'margin-top': '10px'}
-            },
-        ];
+            }];
     }
 }

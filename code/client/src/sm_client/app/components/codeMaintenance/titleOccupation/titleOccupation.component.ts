@@ -1,41 +1,49 @@
-// LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
 'use strict';
-import $log from 'hlog';
+import { Router, RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TitleOccupationService} from './titleOccupation.service';
 import {TitleOccupationDomain} from './titleOccupation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from './titleOccupationCommon.controller';
-import { SaveOrUpdateTitleOccupationRequestDTO } from '../../../common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
+import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 
 @Component({
 	selector: 'title-occupation',
-    templateUrl: './titleOccupation.html'
-  })
+    templateUrl: './titleOccupation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
     domain : TitleOccupationDomain;
     angularDataService : AngularDataService;
     titleOccupationService : TitleOccupationService;
     vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
-    uiRouter : UIRouter;
+    navigationService : NavigationService;
     readOnly: boolean;
 
     constructor(titleOccupationService: TitleOccupationService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("titleOccupation", angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("titleOccupation", angularDataService, navigationService, titleOccupationDomain, tipSharedService, router);
         this.domain = titleOccupationDomain;
         this.angularDataService = angularDataService;
         this.titleOccupationService = titleOccupationService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.titleoccupation")) {
             this.domain.clear();

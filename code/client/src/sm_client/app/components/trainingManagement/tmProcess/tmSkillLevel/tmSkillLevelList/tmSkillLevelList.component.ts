@@ -1,11 +1,12 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSkillLevelListService } from './tmSkillLevelList.service';
 import {TmSkillLevelDomain, TmSkillLevelDomainEventTypes} from '../tmSkillLevel.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -16,10 +17,14 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
 import { TmSkillLevelService } from '../tmSkillLevel.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 @Component({
 	selector: 'tm-skill-level-list',
-	templateUrl: './tmSkillLevelList.html'
+	templateUrl: './tmSkillLevelList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ],
+    
   })
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillLevelListService: TmSkillLevelListService;
@@ -30,8 +35,8 @@ export class TmSkillLevelList extends TmSkillLevelCommonController implements On
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmSkillLevelListService: TmSkillLevelListService, 
-            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
-        super("tmSkillLevelList", tmSkillLevelDomain, tipSharedService, tmSkillLevelService);
+            tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService, router: Router) {
+        super("tmSkillLevelList", tmSkillLevelDomain, tipSharedService, tmSkillLevelService, router);
 
         this.tmSkillLevelListService = tmSkillLevelListService;
 

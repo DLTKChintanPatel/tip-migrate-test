@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtAssetHistory} from './gtAssetHistory.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtAssetHistory } from './gtAssetHistory.component';
 
-export const gtAssetHistoryState: Ng2StateDeclaration = {
-  name: "app.codemaintenance.gtassethistory",
-  url: "/gtassethistory",
+export const gtAssetHistoryRoute: Route = {
+  path: 'gtassethistory',
   component: GtAssetHistory
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.gtassethistory"
+UI-Router: url: "/gtassethistory"
+Angular Router: path: "gtassethistory"
+*/

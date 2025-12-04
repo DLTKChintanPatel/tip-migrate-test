@@ -1,48 +1,79 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import clone from 'clone';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import {IpInspectDomain} from "../ipInspect.domain";
-import {NotificationService} from "../../../common/notification/notification.service";
+import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
-import {ProgramFindFormComponent} from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import {PartNumberFindFormComponent} from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {CommodityFindFormComponent} from "../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import {PartGroupFindFormComponent} from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import {ProjectFindFormComponent} from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import {ContractFindFormComponent} from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import {WorkCenterFindFormComponent} from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import {ProgramFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
+import {PartNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {CommodityFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import {PartGroupFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import {ProjectFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import {ContractFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import {WorkCenterFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import {dateToFrmtDate, frmtDateToDate} from "../../../utils/dateUtils";
-import {DataSegmentFindFormComponent} from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {TipGridColumn, TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {IpRecordToProcDTO} from "../../../common/dataservice/dto/ipRecordToProcDTO.model";
-import {SerialDTO} from "../../../common/dataservice/dto/SerialDTO.model";
-import {TipQaUiElement} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {DataSegmentFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {IpRecordToProcDTO} from "src/sm_client/app/common/dataservice/dto/ipRecordToProcDTO.model";
+import {SerialDTO} from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
+import {TipQaUiElement} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
-import {WorkOrderFindFormComponent} from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import {WarehouseFindFormComponent} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
-import {FactoryFindFormComponent} from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import {WorkOrderFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import {FactoryFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import {IpInspectService} from "../ipInspect.service";
 import {TipAuditTrailComponent} from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import {LocationFindFormComponent} from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import {TipAdminUiDrawerComponent} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
-    templateUrl: './ipInspectIdent.html'
+    templateUrl: './ipInspectIdent.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipAuditTrailComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent,
+        ProgramFindFormComponent,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        PartGroupFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        WorkCenterFindFormComponent,
+        DataSegmentFindFormComponent,
+        WorkOrderFindFormComponent,
+        WarehouseFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        TipQaUiLabelComponent
+    ]
 })
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     adminDrawerView: TipQaUiElement[] = [];
@@ -141,10 +172,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             element.handleAdminUIPaneOpenClose('ipInspectIdentParentId', false);
         }
     }
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 
-    constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
-       super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
+    constructor(public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+       super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router);
         this.name = "ipInspectIdent";
         this.domain = domain;
         this.ipIdentService = ipInspectIdentService;
@@ -152,7 +184,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.ipsn = this.stateParams.ipsn != null ? this.stateParams.ipsn : null;
         this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
         this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
@@ -165,13 +197,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
         this.inspectionIdentSerialGridContainer = "inspectionIdentSerialGridContainer";
 
-
         this.isFromIpUiConfig = false;
         this.canEditIpUiConfig = (this.userData.menuAccessMap.IPfrmIpType478 && this.userData.menuAccessMap.IPfrmIpType478.accessType === "E");
         this.historyRecord = (this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory) ? true : false;
         this.findFormLoaded = {};
         this.domain.setIsStateFromIpUIConfig( false );
-        if (this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.iptypeparams")) {
+        if (this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/iptypeparams")) {
             this.isFromIpUiConfig = true;
             this.domain.setIsStateFromIpUIConfig( true );
             this.setLanguageFromUiConfiguration();
@@ -183,7 +214,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "RECORD_CHANGED_CHILD", (event) => {
            this.getData();
         });
-
 
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "RECORD_CHANGED", (event) => {
             this.getData();
@@ -237,13 +267,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     }
 
-
-
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-                this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+                this.navigate([this.goingToStateWithoutSaving]);
             });
         }
     }
@@ -495,8 +523,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngClickEvent":      this.openCustomerFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this),
                 "helpdoc_key":       "CUSTOMER_NAME"
-            },
-        ];
+            }
+    ];
 
         this.criticalView = [
 
@@ -1183,8 +1211,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "bindValue":         "reinspect",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "REINSPECTION_CB"
-            },
-        ];
+            }
+    ];
 
         this.viewlooker = this.criticalView;
 
@@ -1947,8 +1975,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "alignment": "center",
                 "dataField": "businessUnit",
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

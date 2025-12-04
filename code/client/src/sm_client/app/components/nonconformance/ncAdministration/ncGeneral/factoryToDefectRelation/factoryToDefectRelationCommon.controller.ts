@@ -1,13 +1,14 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {FactoryToDefectRelationDomain} from './factoryToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
-import { objectIsEmpty } from '../../../../../utils/objectUtils';
-import lodash from 'lodash';
+import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { FactoryToDefectRelationService } from './factoryToDefectRelation.service';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
@@ -18,8 +19,8 @@ export class FactoryToDefectRelationCommonController extends BaseComponentContro
     domain: FactoryToDefectRelationDomain;
 
     constructor(name: string, factoryToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, factoryToDefectRelationDomain: FactoryToDefectRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, factoryToDefectRelationDomain, tipSharedService);
+        navigationService : NavigationService, factoryToDefectRelationDomain: FactoryToDefectRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, factoryToDefectRelationDomain, tipSharedService, router);
         this.domain = factoryToDefectRelationDomain;
         this.factoryToDefectRelationService = factoryToDefectRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

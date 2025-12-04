@@ -1,10 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-
-
-import {UIRouter} from '@uirouter/angular';
-import lodash from 'lodash';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from '../../../../../services/navigation.service';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NCDailyActivityLogRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nCDailyActivityLogRequestDTO.model';
@@ -25,11 +25,23 @@ import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { NcDailyActivityLogService } from './ncDailyActivityLog.service';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'nc-daily-activity-log',
-    templateUrl: './ncDailyActivityLog.html'
+    templateUrl: './ncDailyActivityLog.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        PartNumberFindFormComponent,
+        TipDateFieldModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent
+    ],    
   })
 export class NcDailyActivityLog extends NcReportsCommonController implements OnInit, OnDestroy{
     ncDailyActivityLogService: NcDailyActivityLogService;
@@ -37,7 +49,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindFormComponent.componentSetter(element);
@@ -78,8 +90,8 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
 
     constructor(ncDailyActivityLogService: NcDailyActivityLogService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncDailyActivityLog", ncDailyActivityLogService, angularDataService,  messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncDailyActivityLog", ncDailyActivityLogService, angularDataService,  messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;
@@ -87,7 +99,7 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncDailyActivityLogService = ncDailyActivityLogService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -165,7 +177,6 @@ export class NcDailyActivityLog extends NcReportsCommonController implements OnI
         fromDate.setDate(fromDate.getDate() - 7);
         this.record.dateFrom = fromDate;
     }
-
 
     openLocationFindForm() {
         let findFormParams : any = {};

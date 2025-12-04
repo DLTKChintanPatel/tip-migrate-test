@@ -3,9 +3,9 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {EventListRequestDTO} from "../../../common/dataservice/dto/eventListRequestDTO.model";
-import {FailureModeUpdateRequestDTO} from "../../../common/dataservice/dto/failureModeUpdateRequestDTO.model";
-import {LogEventSummaryListRequestDTO} from "../../../common/dataservice/dto/logEventSummaryListRequestDTO.model";
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
+import {FailureModeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/failureModeUpdateRequestDTO.model";
+import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

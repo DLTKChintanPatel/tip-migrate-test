@@ -1,15 +1,27 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
 import {LazyLoadedChildHelper} from "../../../../../../sharedTools/LazyLoadedChildHelper";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import {
     LoginIdFindFormComponent
-} from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'spc-parameters-control',
-    templateUrl: './spcParametersControl.html'
+    templateUrl: './spcParametersControl.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class SpcParametersControl extends SpcParametersCommonController implements OnInit, OnDestroy {
     domain: SpcParametersDomain;
@@ -20,8 +32,8 @@ export class SpcParametersControl extends SpcParametersCommonController implemen
         this.loginIdFindForm.componentSetter(e);
     }
 
-    constructor(spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
-        super("spcParametersControl", spcParametersDomain, tipSharedService);
+    constructor(spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("spcParametersControl", spcParametersDomain, tipSharedService, router);
         this.domain = spcParametersDomain;
     }
 

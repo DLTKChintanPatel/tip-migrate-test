@@ -1,18 +1,28 @@
-// LINT_TAG 287957D12AE4B6E892168F72FF15867EF69523549349B4CBC634A3907194797B
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import {ExportClassificationCommonController} from "./exportClassificationCommon.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationDomain} from "./exportClassification.domain";
 import {ExportClassificationService} from "./exportClassification.service";
-import {AcExportClassificationSaveRequestDTO} from "../../../common/dataservice/dto/acExportClassificationSaveRequestDTO.model";
+import {AcExportClassificationSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/acExportClassificationSaveRequestDTO.model";
 
 @Component({
     selector: 'export-classification',
     templateUrl: './exportClassification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 
 export class ExportClassification extends ExportClassificationCommonController implements OnInit, OnDestroy{
@@ -21,9 +31,9 @@ export class ExportClassification extends ExportClassificationCommonController i
     domain: ExportClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-    constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, uiRouter : UIRouter,
-                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('exportClassification', angularDataService, uiRouter, exportClassificationDomain, messageDialogBoxService, tipSharedService);
+    constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, navigationService : NavigationService,
+                tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super('exportClassification', angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService, router);
         this.exportClassificationService = exportClassificationService;
         this.domain = exportClassificationDomain;
         this.angularDataService = angularDataService;

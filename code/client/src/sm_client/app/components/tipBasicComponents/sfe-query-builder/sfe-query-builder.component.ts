@@ -1,19 +1,23 @@
-import { Component, Input, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef} from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef} from '@angular/core';
 import { Subscription } from 'rxjs';
-import {UIRouter} from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import lodash from 'lodash';
+import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
 import { QueryDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryDeleteRequestDTO.model';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { QuerySetupDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LoginIdSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model';
@@ -26,6 +30,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
 import { QueryOperationDTO } from 'src/sm_client/app/common/dataservice/dto/queryOperationDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 interface IDropdownSettingsExtend extends IDropdownSettings {
     scrollableHeight?: string,
@@ -37,8 +42,16 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
 
 @Component({
   selector: 'tip-sfe-query-builder',
-  templateUrl: './sfe-query-builder.html'
-})
+  templateUrl: './sfe-query-builder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        NgMultiSelectDropDownModule,
+        TipQaUiComponent,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ],})
 export class SfeQueryBuilderComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() lang: {[key: string]: string};
 
@@ -101,14 +114,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     loginIdOptions: QSavedQueryAcIdRelDTO[] = [];
     selectedLoginIds: string[] = [];
     isQueryViewOnly: boolean = false;
-    
+
     // Subscription management to prevent memory leaks
     private languageReadySubscription: Subscription | null = null;
     private updateLangSubscription: Subscription | null = null;
 
-    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService,
-            messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
-        super("sfeQueryBuilder", tipSharedService.angularDataService, uiRouter, null, tipSharedService);
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, protected router: Router, private cdr: ChangeDetectorRef) {
+        super("sfeQueryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
 
 		this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -193,7 +205,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     this.haveSupervisedDefault = true;
                 }
             }
-            
+
             this.setValues();
             if ( !objectIsEmpty(this.currentQuery) ) {
                 this.prepareUIFields();
@@ -399,7 +411,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getSetup(): Promise<boolean> {
         return firstValueFrom(this.angularDataService.getSFQuerySetup()).then(data => {
             if (data?.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 return false;
             } else {
                 this.setupWO = data?.woSetup;
@@ -508,7 +520,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getUserSavedQueries(eid?: number): Promise<void> {
         return firstValueFrom(this.angularDataService.getSFSavedQueries()).then(data => {
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 if (data.securityGroupList) {
                     this.prepareAllowedSecGrpList(data.securityGroupList);
@@ -653,7 +665,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         }
         this.prepareSecGrpAcIdsSelection();
         this.saveQueryReadOnly = this.isQueryReadonly();
-        
+
         showModal(this.saveQueryModal.nativeElement);
     }
 
@@ -683,7 +695,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     saveQuery(): void {
-        
+
         if (!this.currentQuery) {
             return;
         }
@@ -706,8 +718,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         }
 
         // Validate that security groups are selected if this is a public query
-        if (this.currentQuery.savePublic == "T" && 
-            this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 && 
+        if (this.currentQuery.savePublic == "T" &&
+            this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 &&
             (!this.selectedSecurityGroups || this.selectedSecurityGroups.length == 0)) {
             this.tipSharedService.messageDialogBoxService.show("Please select at least one security group.", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
@@ -725,27 +737,27 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             loginIds:          this.prepareLoginIdsForDbSave(),
             additionalProperties: JSON.stringify(additionalProperties)
         };
-        
+
         this.angularDataService.saveSFUserQuery(params).subscribe({
             next: (data) => {
-                
+
                 this.querySaveComplete = true;
                 let savedId = data.id;
-                
+
                 hideModal(this.saveQueryModal.nativeElement);
-                
+
                 // Refresh the saved queries list to show the new/updated query
                 this.getUserSavedQueries(savedId);
-                
+
                 // Show success message
                 this.messageDialogBoxService.show(
-                    'Query saved successfully!', 
+                    'Query saved successfully!',
                     this.enums.MESSAGE_DIALOG_BOX.OK
                 );
             },
             error: (error) => {
                 this.messageDialogBoxService.show(
-                    'Failed to save query. Please check the data and try again.', 
+                    'Failed to save query. Please check the data and try again.',
                     this.enums.MESSAGE_DIALOG_BOX.OK
                 );
             }
@@ -825,7 +837,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         let iter = this.ops.values();
         let arr: QueryFieldType[];
         while ( (arr = iter.next().value) ) {
-            let op = arr.find( o => 
+            let op = arr.find( o =>
                 o.id === oid
             );
             if (op) {
@@ -1303,18 +1315,18 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (!rows || !Array.isArray(rows) || rows.length === 0) {
             return;
         }
-        
+
         this.addLoginIds(rows);
     }
 
     addLoginIds(loginIds: LoginIdFindFormEvent): void {
         // Insert selected Login IDs with Login ID, First Name, Last Name
-        
+
         loginIds.forEach((newId) => {
             if (!newId?.loginId) {
                 return;
             }
-            
+
             // Create unique list with no duplicates
             let existingIndex = this.loginIdOptions.findIndex(id => id.loginid === newId.loginId);
             if (existingIndex === -1) {
@@ -1326,7 +1338,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.loginIdOptions.push(newEntry);
             }
         });
-        
+
         // Update currentQuery with the login IDs for saving
         if (this.currentQuery) {
             this.currentQuery.loginIds = [...this.loginIdOptions];
@@ -1337,16 +1349,16 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (!this.selectedLoginIds || this.selectedLoginIds.length === 0) {
             return;
         }
-        
+
         this.messageDialogBoxService.show("DELETE_REC_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then((response: string) => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.loginIdOptions = this.loginIdOptions?.filter(option =>
                         !this.selectedLoginIds?.includes(option.loginid)) || [];
-                    
+
                     // Clear selection after deletion
                     this.selectedLoginIds = [];
-                    
+
                     // Update currentQuery
                     if (this.currentQuery) {
                         this.currentQuery.loginIds = [...this.loginIdOptions];
@@ -1360,17 +1372,17 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (this.saveQueryReadOnly) {
             return true;
         }
-        
+
         // Allow default for supervised queries (always enabled)
         if (this.currentQuery?.supervisedLoginId === 'T') {
             return false;
         }
-        
+
         // Disable if supervised default exists and this is not supervised
         if (this.haveSupervisedDefault && this.currentQuery?.supervisedLoginId !== 'T') {
             return true;
         }
-        
+
         // Enable if no supervised default exists
         return false;
     }
@@ -1379,17 +1391,17 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (!this.currentQuery) {
             return;
         }
-        
+
         if (this.currentQuery.savePublic == "T") {
             this.currentQuery.supervisedLoginId = "F";
             this.loginIdOptions = this.loginIdOptions || [];
             this.loginIdOptions.length = 0;
             this.selectedLoginIds = this.selectedLoginIds || [];
             this.selectedLoginIds.length = 0;
-            
+
             // When switching to public and user has multiple security groups
             // Initialize with all security groups selected
-            if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 && 
+            if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 &&
                 (!this.selectedSecurityGroups || this.selectedSecurityGroups.length === 0)) {
                 this.selectedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
             }
@@ -1407,11 +1419,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (this.haveSupervisedDefault) {
             this.currentQuery.qDefault = "F";
         }
-        
+
         if (this.currentQuery.supervisedLoginId === "T") {
             this.currentQuery.savePublic = "F";
             this.selectedSecurityGroups = [];
-            
+
         } else if (this.currentQuery.supervisedLoginId === "F") {
             // Clear login options
             this.loginIdOptions = [];
@@ -1435,7 +1447,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     nameChanged(): void {
         if (!this.currentQuery) return;
-        
+
         let name = this.currentQuery.name;
         let existing = this.getSavedQueryByName(name);
         if (!existing) {
@@ -1484,7 +1496,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             return true;
         if(!number)
             return false;
-        if(number && typeof number === 'number') 
+        if(number && typeof number === 'number')
             return true;
         return false;
     }
@@ -1493,7 +1505,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (!this.currentQuery) {
             return;
         }
-        
+
         let selectQuery: QueryRecord | undefined = this.getSavedQueryById(this.currentQuery.id);
         if (!selectQuery) {
             return;
@@ -1514,17 +1526,17 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             },
             error: (error) => {
                 this.messageDialogBoxService.show(
-                    'Failed to delete query. Please try again.', 
+                    'Failed to delete query. Please try again.',
                     this.enums.MESSAGE_DIALOG_BOX.OK
                 );
             }
         });
     }
 
-    // Users cannot edit a query if it is created by supervisor, or 
+    // Users cannot edit a query if it is created by supervisor, or
     // if it is a public query and some security groups associated with the query has "Manage Public Grid/Query Settings" unchecked
     isQueryReadonly(): boolean {
-        return (this.currentQuery.supervisedLoginId == "T" && this.currentQuery.ownerId != this.userData.loginId) || 
+        return (this.currentQuery.supervisedLoginId == "T" && this.currentQuery.ownerId != this.userData.loginId) ||
             (this.currentQuery.savePublic == "T" && !this.canEditPublicGrid());
     }
 
@@ -1541,20 +1553,20 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     // Get default query by the following precedence: Supervised > Personal > Public
     getDefaultQueryByPrecedence(savedQueries: QueryRecord[]): QueryRecord {
         // Supervised default (user is supervised)
-        let defQuery = savedQueries.find(qry => qry.qDefault == "T" && 
+        let defQuery = savedQueries.find(qry => qry.qDefault == "T" &&
             qry.supervisedLoginId == "T" &&
             qry.loginIds?.some(id => id.loginid == this.userData?.loginId));
-        
+
         if (!defQuery) {
             // Personal default (owned by user)
             defQuery = savedQueries.find(qry => qry.qDefault == "T" && qry.ownerId == this.userData?.loginId);
-            
+
             if (!defQuery) {
                 // Security Group public default
-                defQuery = savedQueries.find(qry => qry.qDefault == "T" && 
+                defQuery = savedQueries.find(qry => qry.qDefault == "T" &&
                     qry.savePublic == "T");
             }
-        } 
+        }
 
         return defQuery;
     }

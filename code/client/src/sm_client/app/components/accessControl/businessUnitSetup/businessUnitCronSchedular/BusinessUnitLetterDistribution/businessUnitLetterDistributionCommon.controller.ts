@@ -3,9 +3,9 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitLetterDistributionDomain } from "./businessUnitLetterDistribution.domain";
 import { BusinessUnitLetterDistributionService } from "./businessUnitLetterDistribution.service";
-import $log from 'hlog';
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
+import { Router } from '@angular/router';
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'SRLETTERDIST';
 const AGENT_STATUS_OPTIONS = {
@@ -19,8 +19,8 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
 
     constructor(name: string,public businessUnitLetterDistributionService: BusinessUnitLetterDistributionService,
         public domain: BusinessUnitLetterDistributionDomain,public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.initializeComponent();
     }
 
@@ -99,11 +99,11 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -45,26 +45,26 @@
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li role="presentation" uiSrefActive="active">
-                    <a id="tab_1" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist"
+                <li role="presentation" routerLinkActive="active">
+                    <a id="tab_1" attr.title="{{vari[0].PERSONNEL_LIST}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].PERSONNEL_LIST}}
                     </a>
                 </li>
-                <li role="presentation" uiSrefActive="active">
-                    <a id="tab_2" attr.title="{{vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.personnelmaster"
+                <li role="presentation" routerLinkActive="active">
+                    <a id="tab_2" attr.title="{{vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/personnelmaster"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].PERSONNEL_MASTER}}
                     </a>
                 </li>
-                <li role="presentation" uiSrefActive="active">
-                    <a id="tab_3" attr.title="{{vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.tmbusinessunit"
+                <li role="presentation" routerLinkActive="active">
+                    <a id="tab_3" attr.title="{{vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmpersonnelmaster/tmbusinessunit"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].BUSINESS_UNIT}}
                     </a>
                 </li>
             </ul>
-            <ui-view></ui-view>
+            <router-outlet></router-outlet>
         </div>
     </div>
 </div>

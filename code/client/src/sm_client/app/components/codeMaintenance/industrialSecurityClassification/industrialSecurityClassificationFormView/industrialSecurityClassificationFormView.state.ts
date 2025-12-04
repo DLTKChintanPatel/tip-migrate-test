@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {IndustrialSecurityClassificationFormView} from './industrialSecurityClassificationFormView.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { IndustrialSecurityClassificationFormView } from './industrialSecurityClassificationFormView.component';
 
-export const industrialSecurityClassificationFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationformview",
-  url: "/industrialsecurityclassificationformview",
+export const industrialSecurityClassificationFormViewRoute: Route = {
+  path: 'industrialsecurityclassificationformview',
   component: IndustrialSecurityClassificationFormView
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.industrialsecurityclassification.industrialsecurityclassificationformview"
+UI-Router: url: "/industrialsecurityclassificationformview"
+Angular Router: path: "industrialsecurityclassificationformview"
+*/

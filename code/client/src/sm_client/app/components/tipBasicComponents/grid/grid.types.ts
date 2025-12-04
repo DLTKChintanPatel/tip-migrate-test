@@ -6,13 +6,12 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     RowInsertedEvent, RowInsertingEvent, RowRemovedEvent, RowUpdatedEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
-    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, 
+    EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent,
     FocusedCellChangingEvent } from "devextreme/ui/data_grid";
 import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
 import { GridHelper } from "./gridHelper.util";
 import { QueryBuilderQueryType } from "../query-builder/query-builder.types";
 import { LoadResultObject } from "devextreme/common/data/custom-store";
-
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
     id?: string;
@@ -34,8 +33,8 @@ export type EditingConfig = {
     selectTextOnEditStart?: DxoEditingComponent["selectTextOnEditStart"]
     startEditAction?: DxoEditingComponent["startEditAction"]
     texts?: DxoEditingComponent["texts"]
-    confirmDelete?: DxoEditingComponent["confirmDelete"] 
-    newRowPosition?: DxoEditingComponent["newRowPosition"] 
+    confirmDelete?: DxoEditingComponent["confirmDelete"]
+    newRowPosition?: DxoEditingComponent["newRowPosition"]
 }
 
 export type ExportConfig = {
@@ -72,7 +71,7 @@ export type SelectionConfig = {
 export type PagingConfig = {
     enabled?: DxoPagingComponent["enabled"]
     pageSize?: DxoPagingComponent["pageSize"]
- 
+
 }
 
 export type GridLoadingPanelConfig = {
@@ -126,13 +125,13 @@ export type TipGridConfig<TRowData> = {
     pager?: DxDataGridComponent["pager"];
     remoteOperations?: DxDataGridComponent["remoteOperations"];
     columnMinWidth?: DxDataGridComponent["columnMinWidth"];
-    onCellClick?: ($event: CellClickEvent) => any; 
+    onCellClick?: ($event: CellClickEvent) => any;
 	onContentReady?: ($event: ContentReadyEvent) => any;
-    onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void; 
+    onContextMenuPreparing?: ($event: ContextMenuPreparingEvent) => void;
     onEditorPreparing?: ($event: EditorPreparingEvent) => any;
 	onEditingStart?: ($event: EditingStartEvent) => any;
-    onExporting?: ($event: ExportingEvent) => any; 
-    onExported?: ($event: ExportingEvent) => any; 
+    onExporting?: ($event: ExportingEvent) => any;
+    onExported?: ($event: ExportingEvent) => any;
 	onInitNewRow?: ($event: InitNewRowEvent) => any;
 	onKeyDown?: ($event: KeyDownEvent) => any;
     onRowClick?: ($event: RowClickEvent) => any;
@@ -154,7 +153,6 @@ export type TipGridConfig<TRowData> = {
     onFocusedCellChanging?: ($event: FocusedCellChangingEvent) => any;
     onFocusedCellChanged?: ($event:  FocusedCellChangedEvent) => any;
 
-
     // Other types
     columnChooser?: ColumnChooser,
     export?: ExportConfig,
@@ -173,7 +171,7 @@ export type TipGridConfig<TRowData> = {
     masterDetail?: MasterDetailConfig,
     loadPanel?: GridLoadingPanelConfig,
     // preLoadEnabled?: PreLoadEnabled
-    
+
 }
 
 export type TipGridDropdownDTO = {
@@ -187,8 +185,8 @@ export type TipGridRowCickTrackerType = {
 }
 
 export type TipGridConfigPreparationParams = {
-	"dataSource": any, 
-	"gridContainer"?: string, 
+	"dataSource": any,
+	"gridContainer"?: string,
 	"gridHelper"?: GridHelper,
 	"isListGrid"?: boolean,
 	"performTaskAfterQueryFunc"?: () => void,
@@ -203,13 +201,13 @@ export type TipPaginatedGridStateInfo = {
     "pageCount"?: number,
     "totalCount"?: number,
 	"pageData"?: Map<number, any[]>,
-	"shouldUpdateSelectionOnNextLoad"?: boolean,	
+	"shouldUpdateSelectionOnNextLoad"?: boolean,
 	"allSelectedRows"?: TipPaginatedGridRowMetaData[],
 	"selectedHeaderRow"?: TipPaginatedGridRowMetaData,
 	"listQueryInitiated"?: boolean,
 	"selectedRowIndexesInPage"?: Map<number, number[]>,
 	"selectedHeaderRowIndex"?: number,
-	"selectedHeaderRowPageIndex"?: number,   
+	"selectedHeaderRowPageIndex"?: number,
 	"rowKeyProperty"?: string,
 	"isGridRowDeletionPerformed"?: boolean,
 	"deletedRowMetaData"?: TipPaginatedGridRowMetaData

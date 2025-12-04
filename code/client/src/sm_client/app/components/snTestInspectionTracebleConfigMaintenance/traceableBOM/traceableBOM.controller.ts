@@ -1,6 +1,7 @@
 import DataSource from "devextreme/data/data_source";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { TraceableBOMDomain } from "./traceableBOM.domain";
@@ -9,8 +10,6 @@ import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpp
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import { TcBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMRequestDTO.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-
-
 
 export class TraceableBOMCommonController extends BaseComponentController {
 
@@ -26,8 +25,8 @@ export class TraceableBOMCommonController extends BaseComponentController {
     isScreenReadOnly: boolean;
     placeholderLowerPk: number = -1;
     
-    constructor(name: string, traceableBomService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, traceableBomService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.traceableBOMService = traceableBomService;
         this.domain = domain;
@@ -43,7 +42,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
            this.getSnPwAdmin();
         }
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.traceablebom")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/traceablebom")) {
             this.domain.clear();
         }
 
@@ -100,7 +99,6 @@ export class TraceableBOMCommonController extends BaseComponentController {
         this.domain.dispatchEvent('TRACEABLE_BOM_RECORD_CHANGED');
         this.loadTraceableConfiguration();
     }
-
 
     firstRecord() {
         if (this.domain.traceableBOMUpperGridResults && this.domain.traceableBOMUpperGridResults.length > 1) {
@@ -213,6 +211,5 @@ export class TraceableBOMCommonController extends BaseComponentController {
 
         this.domain.traceableBOMUpperGridResults = lodash.cloneDeep(this.domain.traceableBOMUpperListGridData);
     }
-  
 
 }

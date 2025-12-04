@@ -1,18 +1,18 @@
 // LINT_TAG DABD5A7B2EF3AE95814E48277B7D4A9D793D269FC3B0BABC1EFB14F789E7D49A
 'use strict';
 import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
-
 import BaseComponentController from '../../baseComponent.controller';
 import { OperationCodeService } from './operationCode.service';
 import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { LoadLayoutRequestDTO } from '../../../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -22,15 +22,13 @@ export class OperationCodeCommonController extends  BaseComponentController  {
     mdManufacturingPlanDomain : MdManufacturingPlanDomain;
     domain: OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
-    
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, operationcodedomain: OperationCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, operationcodedomain, tipSharedService);
+
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, operationcodedomain: OperationCodeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, operationcodedomain, tipSharedService, router);
         this.tipSharedService = tipSharedService;
         this.domain = operationcodedomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.isFromMfgPlan = this.uiRouter.globals.$current.name
-        .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode');
-        
+        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions');
 
         this.subscribeToEventQueueService(this.domain, "REFRESH_RECORD", () => {
             console.log('Record Refreshed');
@@ -38,7 +36,7 @@ export class OperationCodeCommonController extends  BaseComponentController  {
         });
     }
 
-  
+
     viewOnlyCheckForMfgPlan(): boolean {
         return (this.isFromMfgPlan
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
@@ -47,7 +45,7 @@ export class OperationCodeCommonController extends  BaseComponentController  {
         || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))
         || (!objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus());
     }
-   
+
     refreshOperationCodeRecord(isOperationChanged: boolean = false) {
         let params = {
             "operationCode":             this.domain.currentSelectedOperationRecord.operationCode,
@@ -66,13 +64,13 @@ export class OperationCodeCommonController extends  BaseComponentController  {
                     this.domain.currentSelectedOperationRecord = data.operationCodeList[0];
                     this.updateOperationGridLists(this.domain.currentSelectedOperationRecord);
                     if (!isOperationChanged) {
-                        this.domain.dispatchEvent('RECORD_REFRESHED');  
+                        this.domain.dispatchEvent('RECORD_REFRESHED');
                     }
                 }
                 if (isOperationChanged) {
                     this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
                     this.domain.dispatchEvent('OPERATION_RECORD_CHANGED');
-                } 
+                }
             }
         });
     }
@@ -90,7 +88,7 @@ export class OperationCodeCommonController extends  BaseComponentController  {
             let rowIndex = this.domain.currentOperationCodeGridResults.findIndex(
                 (item) => item.goperationPk === this.domain.currentSelectedOperationRecord.goperationPk
             );
-              
+
             if ( rowIndex > -1 ) {
                 this.domain.currentOperationCodeGridResults[rowIndex] = operationRecord;
             }

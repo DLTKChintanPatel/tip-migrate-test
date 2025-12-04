@@ -1,36 +1,45 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { ProjectToPlanApprovalRelationFormViewService } from './projectToPlanApprovalRelationFormView.service';
 import { ProjectToPlanApprovalRelationDomain } from '../projectToPlanApprovalRelation.domain';
-import $log from 'hlog';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../../baseComponent.controller";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../common/enums-angular";
-import {GenericCodeMaintenanceFormViewComponent} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
+import {GenericCodeMaintenanceFormViewComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GdProjectToLoginDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginDTO.model';
 import { GdProjectToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
-
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'project-to-plan-approval-relation-form-view',
-    templateUrl: './projectToPlanApprovalRelationFormView.html'
+    templateUrl: './projectToPlanApprovalRelationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        DxTextBoxModule,
+        LoginIdFindFormComponent
+    ]
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService;
     domain: ProjectToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newProjectToPlanApprovalRelationRecord: any;
     record: GdProjectToLoginDTO;
     vari: any[];
@@ -50,12 +59,11 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
-    
 
     constructor(projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService, angularDataService: AngularDataService,
         projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("projectToPlanApprovalRelationFormView", angularDataService, uiRouter, projectToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("projectToPlanApprovalRelationFormView", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.projectToPlanApprovalRelationFormViewService = projectToPlanApprovalRelationFormViewService;
         this.domain = projectToPlanApprovalRelationDomain;
@@ -141,7 +149,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             superOnContentReady(e);
             if (this.loginIdApprovalGridData.length > 0) {
                 let dataGrid = this.dataGrid.getGridInstance();
@@ -172,7 +179,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
             if (this.relationDataEdited == false && e.data) {
                 this.selectedRelation = e.data;
             }
@@ -188,7 +194,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let dataGrid = this.dataGrid.getGridInstance();
                 dataGrid.selectRows([this.selectedRelation], false);
@@ -196,7 +201,6 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationOriginalData = lodash.cloneDeep(this.selectedRelation);
             }
@@ -395,11 +399,11 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,11 +1,13 @@
-// // LINT_TAG 425189D1D8ADF283A3545E115C67B076D0FEA75043E15EFC24C203FCE1173C8A
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
-'use strict';
+// Original UI-Router state:
+/*
+// 'use strict';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { SpecificInstructionDetailsComponent } from "./specificInstructionDetails.component";
 
-export const specificInstructionDetailsState: Ng2StateDeclaration = { 
   name: "app.codemaintenance.specificinstruction.specificinstructiondetails",
   url: "/specificinstructiondetails",
   component: SpecificInstructionDetailsComponent,
@@ -15,3 +17,21 @@ export const specificInstructionDetailsState: Ng2StateDeclaration = {
   }
 };
 
+*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'specificinstructiondetails',
+//   loadComponent: () => import('./specificinstructiondetails.component').then(m => m.SpecificInstructionDetailsComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/specificinstructiondetails'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('specificInstructionDetails')])

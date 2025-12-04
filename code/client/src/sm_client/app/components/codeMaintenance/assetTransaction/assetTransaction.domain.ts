@@ -7,6 +7,7 @@ import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GtTransRecordDTO } from '../../../common/dataservice/dto/gtTransRecordDTO.model';
 import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
 import { QueryBuilderConfig, QueryBuilderQueryType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { DomainInterface } from 'src/sm_client/app/interfaces/domain.interface';
 
 export type AssetInstructionEventTypes = 'UPDATE_LANG' | 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA'  | 'CREATE_DATA' | 'DELETE_DATA' | 'SEND_QB_PREP' | 'PREP_QUERYBUILDER';
 
@@ -29,7 +30,7 @@ export class AssetTransactionDomain extends PaginatedGridDomain<GtTransRecordDTO
     screenIsViewOnly: any;
     userData: any;
     private readonly KEY_NAME = 'compositeKey';
-    
+
     constructor () {
         super();
         AP.set( this, {} );
@@ -85,5 +86,5 @@ export class AssetTransactionDomain extends PaginatedGridDomain<GtTransRecordDTO
 
     getKeyName(): string {
         return this.KEY_NAME;
-    } 
+    }
 }

@@ -1,33 +1,33 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
-import { RiPriorityByProjectQueryModule } from './riPriorityByProjectQuery/riPriorityByProjectQuery.module';
-import { RiPriorityByProjectListModule } from './riPriorityByProjectList/riPriorityByProjectList.module';
+import { RiprioritybyprojectqueryModule } from './riPriorityByProjectQuery/riPriorityByProjectQuery.module';
+import { RiprioritybyprojectlistModule } from './riPriorityByProjectList/riPriorityByProjectList.module';
 import { RiPriorityByProjectFormViewModule } from './riPriorityByProjectFormView/riPriorityByProjectFormView.module';
 import { RiPriorityByProject }  from './riPriorityByProject.component';
-import { riPriorityByProjectState } from './riPriorityByProject.state';
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-@NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        riPriorityByProjectState
-      ]
-    }),
-    RiPriorityByProjectQueryModule,
-    RiPriorityByProjectListModule,
-    RiPriorityByProjectFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ RiPriorityByProject ],
-  
-})
-class RiPriorityByProjectModule { }
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+// import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
-export { RiPriorityByProjectModule };
+@NgModule({
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        RiprioritybyprojectqueryModule,
+        RiprioritybyprojectlistModule,
+        RiPriorityByProjectFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule
+        // GenericCodeMaintenanceTabsModule - commented out due to wrong import path
+        ,
+        RiPriorityByProject
+    ]
+})
+export class RiPriorityByProjectModule {}

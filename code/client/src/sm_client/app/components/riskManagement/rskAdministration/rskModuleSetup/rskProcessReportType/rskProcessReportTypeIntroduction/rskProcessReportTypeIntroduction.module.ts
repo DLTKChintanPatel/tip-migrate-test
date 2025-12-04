@@ -1,29 +1,31 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { rskProcessReportTypeIntroductionState } from './rskProcessReportTypeIntroduction.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { RskProcessReportTypeIntroduction } from './rskProcessReportTypeIntroduction.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipAttributeDirectivesModule} from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {TipZoomMemoFormModule} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import {DxHtmlEditorModule} from "devextreme-angular";
+import { RouterModule } from "@angular/router";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipZoomMemoFormModule} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                rskProcessReportTypeIntroductionState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipZoomMemoFormModule,
         DxHtmlEditorModule,
+        RskProcessReportTypeIntroduction
     ],
-  declarations: [RskProcessReportTypeIntroduction]
 })
 class RskProcessReportTypeIntroductionModule { }
 

@@ -1,25 +1,33 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { SecGrpToCaTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToCaTypeRelSaveRequestDTO.model';
+import $log from 'hlog';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { SecGrpToCaTypeRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToCaTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupCaTypeRelService } from './acSecurityGroupCaTypeRel.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ac-security-group-ca-type-rel',
     templateUrl: './acSecurityGroupCaTypeRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ],
 })
 export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
@@ -44,8 +52,8 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupCaTypeRelService : AcSecurityGroupCaTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupCaTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupCaTypeRelService : AcSecurityGroupCaTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupCaTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupCaTypeRelService = acSecurityGroupCaTypeRelService;
@@ -68,7 +76,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         });
         this.relationDataEdited = false;
         this.relationNewRecord = false;
-        this.disableDeleteButton = false; 
+        this.disableDeleteButton = false;
         this.multiSelectFindForm = false;
         this.newRec = 0;
         this.continueModel = [];
@@ -90,13 +98,12 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             if (self.domain.currentSelectedRecord.securityGroup) {
                 self.acSecurityGroupComponent.saveSecurityGroup(self.domain.currentSelectedRecord);
-                self.changeAccessType();
             } else {
                 let warningMessage = self.vari[0].ENTER_SECURITY_GROUP;
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-       
+
     }
 
     ngOnDestroy(): void {
@@ -289,7 +296,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
             if (self.relationDataEdited == false) {
                 self.newRec = self.secGrpToCaTypeRelationGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([self.newRec]);
-            } 
+            }
             self.selectedRelationCopy = lodash.cloneDeep(self.selectedRelation);
         };
 

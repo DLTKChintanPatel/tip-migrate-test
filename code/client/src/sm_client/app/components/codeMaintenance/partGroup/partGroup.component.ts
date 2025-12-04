@@ -1,35 +1,41 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import {PartGroupService} from './partGroup.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {PartGroupService} from './partGroup.service';
 import {PartGroupDomain} from './partGroup.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { PartGroupCommonController } from './partGroupCommon.controller';
-import $log from 'hlog';
 import { PartGroupUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupUpdateRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'part-group',
-    templateUrl: './partGroup.html'
-  })
+    templateUrl: './partGroup.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
     partGroupService: PartGroupService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(partGroupService: PartGroupService,
-        partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
-        super("partGroup", tipSharedService.angularDataService, tipSharedService.uiRouter, partGroupDomain, tipSharedService);
+        partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("partGroup", tipSharedService.angularDataService, tipSharedService.navigationService, partGroupDomain, tipSharedService, router);
 
         this.domain = partGroupDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -37,7 +43,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupService = partGroupService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, (event) => {
             this.createNewSegment();
@@ -63,7 +68,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
             self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("OperationCodeController tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -121,7 +125,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: PartGroupUpdateRequestDTO = {
@@ -134,7 +137,6 @@ export class PartGroup extends PartGroupCommonController implements OnInit, OnDe
 
         this.partGroupService.saveUpdatePartGroup( params )
             .subscribe( data => {
-                $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
                     if(isReactivating) {
                         params.partGroupRecord.RStatus = "I";

@@ -1,6 +1,9 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { Component, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+// MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CaEscalationDomain} from './caEscalation.domain';
 import { CaEscalationService } from './caEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -8,32 +11,37 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'ca-escalation',
-    templateUrl: './caEscalation.html'
-  })
-export class CaEscalation extends BaseComponentController implements OnInit, OnDestroy{
+    templateUrl: './caEscalation.html',
+    standalone: true,
+    imports: [
+    CommonModule,
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ]
+})
+
+export class CaEscalation extends BaseComponentController {
     vari: any[];
     domain: CaEscalationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalation", tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caEscalation", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
         this.domain = caEscalationDomain;
         this.angularDataService =  tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-    }
-
-    ngOnInit(): void {
-        super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
     }
 
-    ngOnDestroy(): void {
-        super.onDestroy();
+    onInit(): void {
+        super.onInit();
     }
 }

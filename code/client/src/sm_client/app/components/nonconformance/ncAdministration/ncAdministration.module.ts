@@ -1,13 +1,9 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule } from "@angular/platform-browser";
-
-import { NcGeneralModule } from "./ncGeneral/ncGeneral.module";
+import { CommonModule } from "@angular/common";
 
 @NgModule({
     imports: [
-        BrowserModule,
-        NcGeneralModule
-    ],
+        CommonModule],
     declarations: [],
 })
 

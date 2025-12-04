@@ -1,23 +1,27 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
 import {FormsModule} from "@angular/forms";
-import {CustomerMasterContactState} from "./customerMasterContact.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {CustomerMasterContactState} from [state file];
 import {CustomerMasterContact} from "./customerMasterContact.component";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [
-                CustomerMasterContactState
-            ]
-        }),
+        TipTrimSpaceModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
+        CustomerMasterContact
     ],
-    declarations: [CustomerMasterContact]
 })
 class CustomerMasterContactModule {
 }

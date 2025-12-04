@@ -1,12 +1,11 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
-import { ContractLocationRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/contractLocationRelSaveRequestDTO.model';
-import { ContractListRequestDTO } from '../../../../../../common/dataservice/dto/contractListRequestDTO.model';
-import { ContractLocationRelDeleteRequestDTO } from '../../../../../../common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { ContractLocationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelSaveRequestDTO.model';
+import { ContractListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractListRequestDTO.model';
+import { ContractLocationRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

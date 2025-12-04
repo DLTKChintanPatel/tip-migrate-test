@@ -1,30 +1,38 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InventoryStatusFormViewService } from './inventoryStatusFormView.service';
 import { InventoryStatusDomain } from '../inventoryStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { objectIsEmpty } from '../../../../utils/objectUtils';
-import lodash from 'lodash';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'inventory-status-form-view',
-    templateUrl: './inventoryStatusFormView.html'
+    templateUrl: './inventoryStatusFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    TipAttributeDirectivesModule
+  ]
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     inventoryStatusFormViewService: InventoryStatusFormViewService;
     angularDataService: AngularDataService;
     domain: InventoryStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newInventoryStatusRecord: any;
     record: any;
     vari: any[];
@@ -44,8 +52,8 @@ export class InventoryStatusFormView extends BaseComponentController implements 
 
     constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inventoryStatusFormView", angularDataService, uiRouter, inventoryStatusDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("inventoryStatusFormView", angularDataService, navigationService, inventoryStatusDomain, tipSharedService, router);
 
         this.inventoryStatusFormViewService = inventoryStatusFormViewService;
         this.domain = inventoryStatusDomain;
@@ -316,8 +324,6 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         return this.disabledState.inventoryStatusDesc  || (this.record && (this.record.status !== "OUT" || this.preventCheckOut));
     }
 
-
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -328,13 +334,12 @@ export class InventoryStatusFormView extends BaseComponentController implements 
          return item.title == record.title;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

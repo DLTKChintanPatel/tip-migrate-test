@@ -1,13 +1,12 @@
-// LINT_TAG C2C7D68C4D2BFD927C4B738B2F9ECD6746DA8F455AEB4F9B56E245307DC5DE6A
 'use strict';
 import { Injectable } from "@angular/core";
 import {map} from "rxjs/operators";
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {AttachmentRequestDTO} from "../../../common/dataservice/dto/attachmentRequestDTO.model";
-import {ActionCodeListRequestDTO} from "../../../common/dataservice/dto/actionCodeListRequestDTO.model";
-import {FindingCodeListRequestDTO} from "../../../common/dataservice/dto/findingCodeListRequestDTO.model";
-import {GetCustomDataCalcRunTimeDataRequestDTO} from "../../../common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {AttachmentRequestDTO} from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
+import {ActionCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model";
+import {FindingCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model";
+import {GetCustomDataCalcRunTimeDataRequestDTO} from "src/sm_client/app/common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { RICriteriaAuxRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaAuxRequestDTO.model';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
@@ -23,10 +22,12 @@ import { RIBlankCritModRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { RIDeleteCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIDeleteCriteriaRequestDTO.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { SaveRiNumCustomDataCalcHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiNumCustomDataCalcHistRequestDTO.model';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 
-@Injectable()
+@Injectable({
+    providedIn: 'root',
+  })
 export  class ReceivingInspectionCriteriaService {
     constructor ( public angularDataService: AngularDataService) {}
 
@@ -105,8 +106,6 @@ export  class ReceivingInspectionCriteriaService {
     riAddCriteriaRow(params: RIInspectSaveRequestDTO) {
         return this.angularDataService.riAddCriteriaRow(params).pipe(map(response => response.body));
     }
-
-
 
     countRIResultRows(riResultPk: number, rows: RICriteriaRecordDTO[]): number{
         let count = 0;
@@ -1049,8 +1048,7 @@ export  class ReceivingInspectionCriteriaService {
                 "alignment": "center",
                 "dataField": 'customerOversightReq',
                 "caption":   lang['CUSTOMER_OVERSIGHT_REQUIRED']
-            },
-        ];
+            }];
         return columns;
     }
 

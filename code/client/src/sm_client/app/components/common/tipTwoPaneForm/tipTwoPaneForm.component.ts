@@ -1,16 +1,21 @@
-// LINT_TAG DFD13932C80E2E7D9F9274450A4BAE70AED7CC5FBC5CEDAAE8CB9F5CDBB051D6
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, Component, ElementRef, Input, ViewChild, Output, EventEmitter } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 
 //Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
 @Component({
   selector: 'tip-two-pane-form',
-  templateUrl: './tipTwoPaneForm.html'
+  templateUrl: './tipTwoPaneForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class TipTwoPaneFormComponent implements OnInit {
 	@Input() lang: any;
@@ -135,7 +140,7 @@ export class TipTwoPaneFormComponent implements OnInit {
     }
 
     openTwoPaneForm ( params: TipTwoPaneFormParamType ) {
-        $log.info("tipTwoPane open");
+        // TODO: Fix hlog usage - $log.info("tipTwoPane open");
         showModal(this.twoPaneForm.nativeElement);
         this.setup( params );
     }
@@ -163,4 +168,4 @@ export type TipTwoPaneFormParamType = {
     hasDestroyedSerial?: boolean;
     minLeft?: number;   // No use case found in the directive, kept for matching legacy code
     minRight?: number;  // No use case found in the directive, kept for matching legacy code
-}
+}// Missing CommonModule export

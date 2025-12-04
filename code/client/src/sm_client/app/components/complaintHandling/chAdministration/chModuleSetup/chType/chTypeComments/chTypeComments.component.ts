@@ -1,7 +1,10 @@
-// LINT_TAG 2987593B5324F6FC4A3CFB88563BCCCECC5E2CFCC04AD8F2A77E3A1676513E86
 'use strict';
 
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -15,10 +18,16 @@ import { ChTypeService } from "../chType.service";
 import { ChTypeCommonController } from "../chTypeCommon.controller";
 import { ChTypeCommentsService } from "./chTypeComments.service";
 
-
 @Component({
     selector: 'ch-type-comments',
-    templateUrl: './chTypeComments.html'
+    templateUrl: './chTypeComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],    
 })
 export class ChTypeCommentsComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     commentsForType: string;
@@ -28,8 +37,8 @@ export class ChTypeCommentsComponent extends ChTypeCommonController implements O
     @ViewChild("commentsMemoContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBarComponent: TipAttachmentBarComponent;
 
-    constructor(public chTypeCommentsService: ChTypeCommentsService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chTypeComments", domain, tipSharedService);
+    constructor(public chTypeCommentsService: ChTypeCommentsService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("chTypeComments", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

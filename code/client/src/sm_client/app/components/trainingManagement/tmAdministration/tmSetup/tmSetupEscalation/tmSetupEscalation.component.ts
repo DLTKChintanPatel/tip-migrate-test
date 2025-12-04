@@ -1,5 +1,7 @@
-import $log from 'hlog';
 import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmSetupDomain } from "../tmSetup.domain";
 import { TmSetupCommonController } from "../tmSetupCommon.controller";
@@ -11,6 +13,12 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 @Component({
     selector: 'tm-setup-escalation',
     templateUrl: './tmSetupEscalation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        PersonnelIdFindFormComponent
+    ],    
 })
 export class TmSetupEscalation extends TmSetupCommonController implements OnInit, OnDestroy {
     tmSetupEscalationService: TmSetupEscalationService;
@@ -22,8 +30,8 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
         this.personnelIdFindFormComponent.componentSetter(e);
     }
 
-    constructor(tmSetupEscalationService: TmSetupEscalationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
-        super('tmSetupEscalation', tmSetupDomain, tipSharedService);
+    constructor(tmSetupEscalationService: TmSetupEscalationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super('tmSetupEscalation', tmSetupDomain, tipSharedService, router);
         this.tmSetupEscalationService = tmSetupEscalationService;
         this.domain = tmSetupDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -58,11 +66,11 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
     }
 
     cleanup(eventType, transitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged && this.domain.currentSelectedRecord && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

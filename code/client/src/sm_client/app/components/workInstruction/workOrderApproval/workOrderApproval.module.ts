@@ -1,27 +1,29 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GenericApprovalModule } from "../../common/genericApproval/genericApproval.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { GenericApprovalModule } from "src/sm_client/app/components/common/genericApproval/genericApproval.module";
 import { WorkOrderApprovalComponent } from "./workOrderApproval.component";
-import { WorkOrderApprovalState } from "./workOrderApproval.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         GenericApprovalModule,
-        UIRouterModule.forChild({
-            states: [
-                WorkOrderApprovalState
-              ]
-        })
-
-    ],
-    declarations: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         WorkOrderApprovalComponent
     ],
+    declarations: [
+    ],
 })
-class WorkOrderApprovalModule {};
+export class WorkOrderApprovalModule {}
 
-export { WorkOrderApprovalModule };

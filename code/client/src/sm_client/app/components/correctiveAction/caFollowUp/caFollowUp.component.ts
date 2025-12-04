@@ -2,7 +2,10 @@ import $log from 'hlog';
 import lodash from "lodash";
 import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -10,21 +13,21 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaFollowUpService } from "./caFollowUp.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
@@ -35,15 +38,31 @@ import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/info
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { TIP_POPUP_IDS } from '../../common/enums-angular';
+import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
 @Component({
 	selector: 'ca-follow-up',
 	templateUrl: './caFollowUp.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        DataSegmentFindFormComponent,
+        Ca6mPopUpComponent,
+        TipValidationTypeInfoComponent,
+        TipUiSortableComponent
+    ],
 })
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
-	stateParams: StateParams;
+	stateParams: any;
 	caRecord: ExtendedCaRecord;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
 	canEditWithoutReverse: boolean = false;
@@ -100,11 +119,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	@ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService, private caFollowUpService: CaFollowUpService,
-        private changeDetectorRef: ChangeDetectorRef) {
-		super('caFollowUp', domain, tipSharedService, notificationService, correctiveActionService);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caFollowUpService: CaFollowUpService, private changeDetectorRef: ChangeDetectorRef, router: Router) {
+        super('caFollowUp', domain, tipSharedService, notificationService, correctiveActionService, router);
 
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
@@ -124,7 +140,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.isFromCaUIConfig = false;
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.setIsStatusViewOnly(false);
@@ -138,7 +154,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+				this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -146,7 +162,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+				this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			});
 
 			this.setLanguageFromUiConfiguration();
@@ -157,7 +173,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+			this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			this.activate();
 		});
 
@@ -183,7 +199,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			this.activate();
         });
 	}
@@ -605,8 +621,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "FOLLOW_UP_COMMENTS"
-            },
-        ];
+            }
+    ];
         this.reinspectionResultView = [
             {
                 "id":                      "caReinOh",
@@ -658,9 +674,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "REINSPECTION_RESULTS_GB"
-            },
-
-        ];
+            }
+    ];
         this.effectivityView = [
             {
                 "id":                      "caDateEff",
@@ -712,9 +727,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "UNIT_EFFECTIVE_LOCAL"
-            },
-
-        ];
+            }
+    ];
 
         this.d6PermanentCorrectiveView = [
             {
@@ -766,9 +780,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
-            },
-
-        ];
+            }
+    ];
 
         if (this.isFromCaUIConfig && this.caTypeDomain) {
             [ ...this.followUpView,
@@ -999,9 +1012,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.setCurrentRecord( this.caData.caResults, true).then(response => {
                     if(response) {
                         if (this.getMenuAccessMatch('CAtsClosure336') == 'N') {
-                            this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                            this.navigate([this.tipSharedService.stateInfoService.getCurrentState()], {});
                         } else {
-                            this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.caclosure', {} );
+                            this.navigate(['/app/correctiveaction/caclosure'], {});
                         }
                     }
                 });
@@ -1112,7 +1125,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			} else {
 				this.setScreenViewOnly();
 				this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_WFL;
-				this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+				this.navigate(['error'], { "data": this.warningMessage });
 			}
 		}
 	}
@@ -1162,7 +1175,6 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             }
         }
     }
-
 
     async saveData(cleanup: boolean = false ): Promise<void>{
         this.comingfromProcess = false;
@@ -1253,7 +1265,6 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
          resolve(true);
         });
     }
-
 
 	 showNextWarningMessage () {
         if ( this.savedDataWarningMsgs.length ) {
@@ -1555,7 +1566,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             "fromState":      this.tipSharedService.stateInfoService.getCurrentState(),
             "screenReadOnly": !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit
         };
-        this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cataskplan', params );
+        this.navigate(['/app/correctiveaction/cataskplan'], params);
     }
 
 	setResetPca () {
@@ -1635,7 +1646,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                this.navigate([this.goingToStateWithoutSaving], {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -1703,7 +1714,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	}
 
 	reassignInfoOkClick () {
-        this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cafollowup', {}, { "reload": 'app.correctiveaction.cafollowup' } );
+        this.navigateWithReload('/app/correctiveaction/cafollowup', {});
     }
 
 	showFlwPopUp() {
@@ -1761,12 +1772,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 super.cleanup();
                 $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
-                if ( ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) || transitionInfo.goingToState.includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
+                if ( ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) || transitionInfo.goingToState.includes( "/app/correctiveaction/calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                 } else {
                     this.updateMemosTextForLetter();
                 }
-                if ( !transitionInfo.goingToState.includes( "app.correctiveaction" ) ) {
+                if ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) ) {
                     this.domain.setCaReturnState(null);
                     this.domain.clearPreviousStateData();
                 }
@@ -1914,3 +1925,4 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         return true;
     }
 }
+export class Ca6mPopUpModule {}

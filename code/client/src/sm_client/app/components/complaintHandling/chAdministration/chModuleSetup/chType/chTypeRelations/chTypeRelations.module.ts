@@ -1,10 +1,16 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { ChTypeRelApprovalGroupModule } from "./chTypeRelApprovalGroup/ChTypeRelApprovalGroup.module";
 import { ChTypeRelationsComponent } from "./chTypeRelations.component";
-import { chTypeRelationsState } from "./chTypeRelations.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ChTypeRelCaTypeModule } from "./chTypeRelCaType/ChTypeRelCaType.module";
 import { ChTypeRelCauseCodeModule } from "./chTypeRelCauseCode/ChTypeRelCauseCode.module";
 import { ChTypeRelComplaintCodeModule } from "./chTypeRelComplaintCode/ChTypeRelComplaintCode.module";
@@ -12,17 +18,14 @@ import { ChTypeRelProcessReportTypeModule } from "./chTypeRelProcessReportType/C
 import { ChTypeRelProductGroupModule } from "./chTypeRelProductGroup/ChTypeRelProductGroup.module";
 import { ChTypeRelProductSubgroupModule } from "./chTypeRelProductSubGroup/ChTypeRelProductSubGroup.module";
 import { ChTypeRelProgramCodeModule } from "./chTypeRelProgramCode/ChTypeRelProgramCode.module";
-import { ChTypeRelSourceCodeModule } from "./chTypeRelSourceCode/ChTypeRelSourceCode.module";
+import { ChTypeRelSourceCodeModule } from './chTypeRelSourceCode/ChTypeRelSourceCode.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                chTypeRelationsState
-            ],
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         ChTypeRelCaTypeModule,
         ChTypeRelCauseCodeModule,
         ChTypeRelSourceCodeModule,
@@ -32,9 +35,7 @@ import { ChTypeRelSourceCodeModule } from "./chTypeRelSourceCode/ChTypeRelSource
         ChTypeRelProgramCodeModule,
         ChTypeRelApprovalGroupModule,
         ChTypeRelProcessReportTypeModule,
+        ChTypeRelationsComponent
     ],
-    declarations: [ChTypeRelationsComponent]
 })
-
-class ChTypeRelationsModule {  }
-export { ChTypeRelationsModule };
+export class ChTypeRelationsModule {  }
