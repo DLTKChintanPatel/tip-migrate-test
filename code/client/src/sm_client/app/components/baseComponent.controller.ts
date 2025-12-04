@@ -51,6 +51,7 @@ const USER = new WeakMap();
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
+    private static isProcessingLogout: boolean = false;
     vari:any;
     userData: UserData;
     messageHandler: any;
@@ -141,6 +142,13 @@ class BaseComponentController {
 
         this.beforeunloadHandler = (event?: BeforeUnloadEvent) => {
             $log.info("CAPTURED beforeUnload event.");
+
+            // Skip warning if logout is already being processed
+            if (BaseComponentController.isProcessingLogout) {
+                $log.info("Logout already being processed - skipping beforeunload warning");
+                return;
+            }
+
             if (this.angularDataService.deleteOnUnload) {
                 this.angularDataService.deleteFilesFromDirectory();
             }
@@ -1113,7 +1121,67 @@ class BaseComponentController {
 
     commonLogoutEventListener() {
         $log.info("tip:logout");
-        this.removeOrAddListeners(false);
+
+        // Prevent re-entry if already processing logout
+        if (BaseComponentController.isProcessingLogout) {
+            $log.info("Already processing logout - ignoring duplicate call");
+            return;
+        }
+
+        // DM-specific fix: If we're in a DM state and this is NOT a DM component (e.g., app.component),
+        // let the DM component handle the logout exclusively
+        const currentState = this.uiRouter?.stateService?.current?.name || '';
+        const isDmState = currentState.includes('dmprocess') || currentState.includes('dm.');
+        const isDmComponent = this.constructor.name.toLowerCase().includes('dm');
+
+        if (isDmState && !isDmComponent) {
+            $log.info("In DM state but not DM component - deferring to DM component for logout handling");
+            return;
+        }
+
+        // Check for unsaved changes before logout
+        const hasUnsaved = this.hasUnsavedChanges();
+        $log.info("Logout - hasUnsavedChanges:", hasUnsaved);
+
+        if (hasUnsaved) {
+            // Remove listeners FIRST to prevent beforeunload from firing
+            this.removeOrAddListeners(false);
+
+            // Set flag as additional safety
+            BaseComponentController.isProcessingLogout = true;
+            $log.info("Set isProcessingLogout flag to true");
+
+            // Get confirmation message
+            const confirmationMessage = this.vari && this.vari[0] && this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
+                ? this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
+                : "You have unsaved changes. Are you sure you want to exit?";
+
+            if (!confirm(confirmationMessage)) {
+                $log.info("User cancelled logout due to unsaved changes");
+
+                // Re-add listeners immediately
+                this.removeOrAddListeners(true);
+
+                // Reset angularDataService flag to allow future logout attempts
+                this.angularDataService.setIsProcessingLogout(false);
+
+                // Delay resetting the flag to prevent other components from showing their dialogs
+                // This gives time for all pending event handlers to check the flag and skip
+                setTimeout(() => {
+                    BaseComponentController.isProcessingLogout = false;
+                    $log.info("Reset isProcessingLogout flag to false after delay");
+                }, 100);
+
+                $log.info("Re-added listeners and scheduled flag reset");
+                return;
+            }
+
+            $log.info("User confirmed logout despite unsaved changes - unlocking records");
+            this.unlockRecordsOnExit();
+        } else {
+            // No unsaved changes, just remove listeners
+            this.removeOrAddListeners(false);
+        }
         let doLogout = this.cleanup("tip:logout");
         if (isNullOrUndefined(doLogout)) {
             doLogout = true;
