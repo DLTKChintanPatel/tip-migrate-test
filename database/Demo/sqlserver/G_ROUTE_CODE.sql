@@ -1,7 +1,8 @@
+
 PRINT 'execute G_ROUTE_CODE.sql'
 SET IDENTITY_INSERT [G_ROUTE_CODE] ON
 
--- Conditional logic for renamed columns: ROUTE_REV → AUDIT_TRAIL_REVISION, MRP_ROUTE_REV → ROUTING_REVISION
+-- Conditional logic for renamed columns: ROUTE_REV ? AUDIT_TRAIL_REVISION, MRP_ROUTE_REV ? ROUTING_REVISION
 DECLARE @useNewColumnNames bit = 0;
 IF COL_LENGTH('G_ROUTE_CODE', 'ROUTING_REVISION') IS NOT NULL
 	SET @useNewColumnNames = 1;

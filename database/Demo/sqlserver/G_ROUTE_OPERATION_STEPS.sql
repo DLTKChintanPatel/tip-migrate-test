@@ -1,7 +1,7 @@
 PRINT 'execute G_ROUTE_OPERATION_STEPS.sql'
 SET IDENTITY_INSERT [G_ROUTE_OPERATION_STEPS] ON 
 
--- Conditional logic for renamed column: [ROUTE_REV] â†’ [AUDIT_TRAIL_REVISION]
+-- Conditional logic for renamed column: [ROUTE_REV] → [AUDIT_TRAIL_REVISION]
 DECLARE @useNewColumnNames bit = 0;
 IF COL_LENGTH('G_ROUTE_OPERATION_STEPS', 'AUDIT_TRAIL_REVISION') IS NOT NULL
 	SET @useNewColumnNames = 1;
