@@ -90,6 +90,10 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
         this.domain.recordEdited = true;
     }
 
+    onCommentsAttachSettingsChange(settings: TipAttachmentSettings): void {
+        this.commentsAttachSettings.set(settings);
+    }
+
     updateTcmParamsCommentsText() {
         if (!this.memoLoading() && this.commentsText() != this.domain.currentSelectedRecord.commentsText) {
             this.domain.currentSelectedRecord.commentsUpdated = true;

@@ -52,6 +52,11 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     gridDataResults = signal<any[]>([]);
     currentRecordIndex = signal<number>(0);
 
+    // Signal properties for Create CA button state
+    caPwadminAllowDocumentCreation = signal<string>('F');
+    sessionAvailable = signal<boolean>(false);
+    readOnly = signal<boolean>(false);
+
     // Computed signals for button states
     allowPrevRecord = computed(() =>
         this.gridDataResults().length > 1 && this.currentRecordIndex() > 0
@@ -64,6 +69,11 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     );
     allowLastRecord = computed(() =>
         this.gridDataResults().length > 1 && this.currentRecordIndex() < this.gridDataResults().length - 1
+    );
+
+    // Computed signal for Create CA button disabled state
+    createCaButtonDisabled = computed(() =>
+        this.caPwadminAllowDocumentCreation() !== 'T' || !this.sessionAvailable() || this.readOnly()
     );
 
     constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router, private cdr: ChangeDetectorRef){
@@ -88,6 +98,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         }, 0);
 
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
+        this.readOnly.set(this.domain.readOnly);
         // TODO: Fix hlog usage - $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage();
@@ -128,6 +139,14 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             this.currentRecordIndex.set(this.domain.currentRecordIndex);
         }
 
+        // Initialize sessionAvailable signal based on currentSelectedRecord
+        if (this.domain.currentSelectedRecord &&
+            !(Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object)) {
+            this.sessionAvailable.set(true);
+        } else {
+            this.sessionAvailable.set(false);
+        }
+
         // Subscribe to domain events to sync signals
         this.subscribeToEventQueueService(this.domain, 'SPC_PAST_RESULTS_RECORD_CHANGED', () => {
             if (this.domain.gridDataResults) {
@@ -135,6 +154,13 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             }
             if (this.domain.currentRecordIndex !== undefined) {
                 this.currentRecordIndex.set(this.domain.currentRecordIndex);
+            }
+            // Sync sessionAvailable when record changes
+            if (this.domain.currentSelectedRecord &&
+                !(Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object)) {
+                this.sessionAvailable.set(true);
+            } else {
+                this.sessionAvailable.set(false);
             }
             this.cdr.markForCheck();
         });
@@ -154,6 +180,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.caPwadmin = data.caPwadmin;
+                this.caPwadminAllowDocumentCreation.set(data.caPwadmin?.allowDocumentCreation || 'F');
             }
         });
     }
@@ -194,8 +221,10 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         this.domain.currentSelectedRecord = record;
         if (Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object) {
             this.domain.sessionAvailable = false;
+            this.sessionAvailable.set(false);
         } else {
             this.domain.sessionAvailable = true;
+            this.sessionAvailable.set(true);
         }
         this.domain.dispatchEvent('SPC_PAST_RESULTS_RECORD_CHANGED');
     }

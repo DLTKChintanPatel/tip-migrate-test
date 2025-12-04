@@ -13,6 +13,7 @@
             <tip-attachment-bar #commentsAttachment
                                 [vari]="vari"
                                 [settings]="commentsAttachSettings()"
+                                (settingsChange)="onCommentsAttachSettingsChange($event)"
                                 (saveAttachmentGrp)="commentsAttachmentSaveEvent($event)">
             </tip-attachment-bar>
         </div>

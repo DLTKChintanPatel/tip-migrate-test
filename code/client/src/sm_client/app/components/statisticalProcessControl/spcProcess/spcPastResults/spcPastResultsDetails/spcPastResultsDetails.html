@@ -1,7 +1,8 @@
   <!-- --ignore-html-conversion -->
   <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
-        <div class="col-sm-6" *ngIf="xbarData()?.length > 0" [hidden]="xbarChartIsExpanded() || histogramChartIsExpanded() || rangeChartIsExpanded() || runChartIsExpanded()">
+        @if (xbarData()?.length > 0) {
+            <div class="col-sm-6" [hidden]="xbarChartIsExpanded() || histogramChartIsExpanded() || rangeChartIsExpanded() || runChartIsExpanded()">
             <dx-chart #xbarChart
             [dataSource]="xbarData()" id="xbarChart"
             [commonSeriesSettings]="commonSeriesSettingsXbarData" 
@@ -23,8 +24,10 @@
                     <button type="button" class="btn btn-default" id="xbarChartExpand" (click)="toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
-        </div>
-        <div class="col-sm-6" *ngIf="histogramBins()?.length > 0" [hidden]="xbarChartIsExpanded() || histogramChartIsExpanded() || rangeChartIsExpanded() || runChartIsExpanded()">
+            </div>
+        }
+        @if (histogramBins()?.length > 0) {
+            <div class="col-sm-6" [hidden]="xbarChartIsExpanded() || histogramChartIsExpanded() || rangeChartIsExpanded() || runChartIsExpanded()">
             <dx-chart #histogramChart id="histogramChart"
                 [dataSource]="histogramBins()" 
                 [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
@@ -44,8 +47,10 @@
                     <label (focus)="helpModalListener(vari[0].CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:0')" >{{vari[0].CP}}</label>: {{cp()}} <label (focus)="helpModalListener(vari[0].CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:1')" >{{vari[0].CPK}}</label>: {{cpk()}} <button type="button" class="btn btn-default" id="histogramChartExpand" (click)="toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
-        </div>
-        <div class="col-sm-12" *ngIf="xbarData()?.length > 0" [hidden]="!xbarChartIsExpanded()">
+            </div>
+        }
+        @if (xbarData()?.length > 0) {
+            <div class="col-sm-12" [hidden]="!xbarChartIsExpanded()">
             <dx-chart #xbarChartExpanded [dataSource]="xbarData()" id="xbarChartExpanded"
             [commonSeriesSettings]="commonSeriesSettingsXbarData" 
             [legend]="legendXbarData" 
@@ -63,8 +68,10 @@
                     <button type="button" class="btn btn-primary" id="xbarChartShrink" (click)="toggleXbarChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
-        </div>
-        <div class="col-sm-12" *ngIf="histogramBins()?.length > 0" [hidden]="!histogramChartIsExpanded()">
+            </div>
+        }
+        @if (histogramBins()?.length > 0) {
+            <div class="col-sm-12" [hidden]="!histogramChartIsExpanded()">
             <dx-chart #histogramChartExpanded id="histogramChartExpanded"
                 [dataSource]="histogramBins()" 
                 [commonSeriesSettings]="commonSeriesSettingsHistogramBins" 
@@ -83,8 +90,10 @@
                     <label (focus)="helpModalListener(vari[0].CP, 'CP', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:2')" >{{vari[0].CP}}</label>: {{cp()}} <label (focus)="helpModalListener(vari[0].CPK, 'CpK', '3a6a7286386490311e148ad1b9681fe9b0beeb888bfdf11713274b5edfc22ec5:3')" >{{vari[0].CPK}}</label>: {{cpk()}} <button type="button" class="btn btn-primary" id="histogramChartShrink" (click)="toggleHistogramChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
-        </div>
-        <div class="col-sm-12" *ngIf="rangeData()?.length > 0" [hidden]="!rangeChartIsExpanded()">
+            </div>
+        }
+        @if (rangeData()?.length > 0) {
+            <div class="col-sm-12" [hidden]="!rangeChartIsExpanded()">
             <dx-chart #rangeChartExpanded id="rangeChartExpanded"
             [dataSource]="rangeData()" 
             [commonSeriesSettings]="commonSeriesSettingsRangeData" 
@@ -106,8 +115,10 @@
                     <button type="button" class="btn btn-primary" id="rangeChartShrink" (click)="toggleRangeChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
-        </div>
-        <div class="col-sm-12" *ngIf="runData()?.length > 0" [hidden]="!runChartIsExpanded()">
+            </div>
+        }
+        @if (runData()?.length > 0) {
+            <div class="col-sm-12" [hidden]="!runChartIsExpanded()">
             <dx-chart #runChartExpanded id="runChartExpanded"
                 [dataSource]="runData()" 
                 [commonSeriesSettings]="commonSeriesSettingsRunData" 
@@ -128,14 +139,16 @@
                     <button type="button" class="btn btn-primary" id="runChartShrink" (click)="toggleRunChartExpand()"><i class="glyphicon glyphicon-fullscreen"></i></button>
                 </div>
             </div>
-        </div>
+            </div>
+        }
     </div>
-    <div class="row" *ngIf="rangeData()?.length > 0" [hidden]="xbarChartIsExpanded() || histogramChartIsExpanded() || rangeChartIsExpanded() || runChartIsExpanded()">
+    <div class="row" [hidden]="xbarChartIsExpanded() || histogramChartIsExpanded() || rangeChartIsExpanded() || runChartIsExpanded()">
+    @if (rangeData()?.length > 0) {
         <div class="col-sm-6">
             <dx-chart #rangeChart id="rangeChart"
-            [dataSource]="rangeData()" 
-            [commonSeriesSettings]="commonSeriesSettingsRangeData" 
-            [legend]="legendRangeData" 
+            [dataSource]="rangeData()"
+            [commonSeriesSettings]="commonSeriesSettingsRangeData"
+            [legend]="legendRangeData"
             [series]="seriesRangeData"
             [argumentAxis]="argumentAxisRangeData"
             [valueAxis]="valueAxisRangeData"
@@ -153,11 +166,13 @@
                 </div>
             </div>
         </div>
-        <div class="col-sm-6" *ngIf="runData()?.length > 0" [hidden]="xbarChartIsExpanded() || histogramChartIsExpanded() || rangeChartIsExpanded() || runChartIsExpanded()">
+    }
+    @if (runData()?.length > 0) {
+        <div class="col-sm-6">
             <dx-chart #runChart id="runChart"
-                [dataSource]="runData()" 
-                [commonSeriesSettings]="commonSeriesSettingsRunData" 
-                [legend]="legendRunData" 
+                [dataSource]="runData()"
+                [commonSeriesSettings]="commonSeriesSettingsRunData"
+                [legend]="legendRunData"
                 [series]="seriesRunData"
                 [argumentAxis]="argumentAxisRunData"
                 [valueAxis]="valueAxisRunData"
@@ -174,6 +189,7 @@
                 </div>
             </div>
         </div>
+    }
     </div>
 </div>
 
@@ -215,11 +231,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].INSPECTION_SN}}</label>: 
-                        <span *ngIf="selectedPointData().modLinkSn">
-                            {{selectedPointData().modLinkSn}}
-                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedPointData)"></i>
-                        </span>
+                        <label>{{vari[0].INSPECTION_SN}}</label>:
+                        @if (selectedPointData().modLinkSn) {
+                            <span>
+                                {{selectedPointData().modLinkSn}}
+                                <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedPointData)"></i>
+                            </span>
+                        }
                     </div>
                 </div>
                 <div class="row">
@@ -279,11 +297,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].INSPECTION_SN}}</label>: 
-                        <span *ngIf="selectedSubgroupData().modLinkSn">
-                            {{selectedSubgroupData().modLinkSn}}
-                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
-                        </span>
+                        <label>{{vari[0].INSPECTION_SN}}</label>:
+                        @if (selectedSubgroupData().modLinkSn) {
+                            <span>
+                                {{selectedSubgroupData().modLinkSn}}
+                                <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
+                            </span>
+                        }
                     </div>
                 </div>
                 <div class="row">
@@ -349,11 +369,13 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>{{vari[0].INSPECTION_SN}}</label>: 
-                        <span *ngIf="selectedSubgroupData().modLinkSn">
-                            {{selectedSubgroupData().modLinkSn}}
-                            <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
-                        </span>
+                        <label>{{vari[0].INSPECTION_SN}}</label>:
+                        @if (selectedSubgroupData().modLinkSn) {
+                            <span>
+                                {{selectedSubgroupData().modLinkSn}}
+                                <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(selectedSubgroupData)"></i>
+                            </span>
+                        }
                     </div>
                 </div>
                 <div class="row">
