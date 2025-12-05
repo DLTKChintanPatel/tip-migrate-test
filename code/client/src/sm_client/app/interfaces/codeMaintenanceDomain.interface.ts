@@ -3,6 +3,7 @@ import { GridComponent } from '../components/tipBasicComponents/grid/grid.compon
 import { TabInfo } from '../components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { Observable } from 'rxjs';
 import { AppEvent } from '../appEvent/event.class';
+import { WritableSignal } from '@angular/core';
 
 export interface CodeMaintenanceDomainInterface<T, R> {
     originalGridData: T[];
@@ -10,6 +11,14 @@ export interface CodeMaintenanceDomainInterface<T, R> {
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
+    originalGridDataSignal?: WritableSignal<T[]>;
+    queryDataSignal?: WritableSignal<any>;
+    currentSelectedRecordSignal?: WritableSignal<T>;
+    currentRecordIndexSignal?: WritableSignal<number>;
+    currentGridResultsSignal?: WritableSignal<T[]>;
+    recordEditedSignal?: WritableSignal<boolean>;
+    viewOnlySignal?: WritableSignal<boolean>;
+    newRecordSignal?: WritableSignal<boolean>;
     getOriginalGridData(): T[];
     getCurrentGridResults(): T[];
     getCurrentSelectedRecord(): T;

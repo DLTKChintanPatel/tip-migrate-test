@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, Input, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -15,14 +15,15 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
     imports: [
         CommonModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommonController implements OnInit{
-	@Input() titleLabel: string;
-    @Input() customTitleLabel: boolean = false;
+	titleLabel = input<string>("");
+    customTitleLabel = input<boolean>(false);
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	@Input() lang: Map<string, string>;
-    @Input() ignoreAccessCheck: boolean = false;
+	lang = input.required<Map<string, string>>();
+    ignoreAccessCheck = input<boolean>(false);
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, router: Router) {
         super("genericFormView", angularDataService, navigationService, tipSharedService, router);
@@ -38,7 +39,7 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
     }
 
     setAccessType() {
-        if (!this.ignoreAccessCheck) {
+        if (!this.ignoreAccessCheck()) {
             this.setAccess();
         }
     }
