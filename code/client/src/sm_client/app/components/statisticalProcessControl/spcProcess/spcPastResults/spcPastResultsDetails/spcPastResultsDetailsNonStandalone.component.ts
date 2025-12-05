@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { DxChartComponent } from 'devextreme-angular';
@@ -22,8 +22,8 @@ import { Router } from '@angular/router';import { AngularDataService } from 'src
 })
 export class SpcPastResultsDetailsNonStandaloneComponent extends SpcPastResultsDetailsComponent implements OnInit, OnDestroy {
     
-    constructor(spcPastResultsDetailsService: SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, navigationService, tipSharedService, router);
+    constructor(spcPastResultsDetailsService: SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router, cdr: ChangeDetectorRef) {
+        super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, navigationService, tipSharedService, router, cdr);
     }
 
     ngOnDestroy(): void {
