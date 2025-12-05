@@ -447,51 +447,148 @@ public class SerialNumberRangeService {
             serials.add( startingSn );
         } else if ( StringUtils.isEmpty( startingSn ) && StringUtils.isNotEmpty( endingSn ) ) {
             serials.add(endingSn);
-        } else if (startingSn.length() != endingSn.length()) {
-            errMessage = "STARTING_AND_ENDING_SERIAL_NUMBERS_NEED_TO_BE_THE_SAME_LENGTH";
-            isSuccessful = false;
-            messageCode = 0;
-        } else {          
-            // We need to figure out ending commonality and create a psuedo pattern to increment numeric
-            for ( int i = startingSn.length() - 1; i > 0; i-- ) {
-                s = startingSn.charAt( i );
-                if ( s == endingSn.charAt( i ) && !Character.isDigit( s ) ) {
-                    patternEnd.insert( 0, s );
-                } else {
-                    break;
-                }
-            }
-
-            if ( patternEnd.length() > 0 ) {
-                startingSn = startingSn.substring( 0, ( startingSn.length() - patternEnd.length() ) );
-            }
-
+        } else {
+            // Check if both serial numbers are pure integers with different lengths first
             boolean intRange = false;
+            String originalStartingSn = startingSn;
+            String originalEndingSn = endingSn;
+            String patternPrefix = "";
+
             if ( StringHelper.isValidInteger(startingSn) && StringHelper.isValidInteger(endingSn) && startingSn.length() != endingSn.length()) {
                 intRange = true;
-            } 
-            
-            serials = getSerialNumbers( startingSn, endingSn, quantity, "", patternEnd.toString(), intRange, requestDTO, session );
-
-            if (serials.isEmpty()) {
-                isSuccessful = false;
-                messageCode = 4;
-                errMessage = "SERIAL_ALREADY_EXISTS";
-                return serials;
             }
 
-            String lastSn = serials.get(serials.size() - 1);
-            if (!isNullorEmpty(endingSn) && !lastSn.equals(endingSn)) {
-                isSuccessful = false;
-                if (serials.size() == 1000) {
-                    errMessage = "START_END_SERIAL_INVALID";
-                    messageCode = 0;
-                } else {
-                    messageCode = 1;
-                    messageText = lastSn;
-                    errMessage = "Ending Serial Number does not match expected value of " + lastSn;
+            // If not pure integers, try to find common prefix to handle cases like KK9 to KK11
+            if (!intRange && startingSn.length() != endingSn.length()) {
+                // Find common prefix by comparing characters from the start
+                int commonPrefixLength = 0;
+                int minLength = Math.min(startingSn.length(), endingSn.length());
+                for (int i = 0; i < minLength; i++) {
+                    if (startingSn.charAt(i) == endingSn.charAt(i)) {
+                        commonPrefixLength++;
+                    } else {
+                        break;
+                    }
                 }
-                serials.clear();
+
+                // If we found a common prefix, check if the remaining parts are integers with different lengths
+                if (commonPrefixLength > 0) {
+                    patternPrefix = startingSn.substring(0, commonPrefixLength);
+                    String tempStartingSn = startingSn.substring(commonPrefixLength);
+                    String tempEndingSn = endingSn.substring(commonPrefixLength);
+
+                    // Check if remaining parts after prefix are integers with different lengths
+                    if (StringHelper.isValidInteger(tempStartingSn) && StringHelper.isValidInteger(tempEndingSn)
+                        && tempStartingSn.length() != tempEndingSn.length()) {
+                        intRange = true;
+                        startingSn = tempStartingSn;
+                        endingSn = tempEndingSn;
+                    } else if (!intRange && tempStartingSn.length() != tempEndingSn.length()) {
+                        // After stripping prefix, check for common suffix (e.g., "9KK" to "11KK")
+                        int commonSuffixLength = 0;
+                        int minLen = Math.min(tempStartingSn.length(), tempEndingSn.length());
+                        for (int i = 1; i <= minLen; i++) {
+                            if (tempStartingSn.charAt(tempStartingSn.length() - i) == tempEndingSn.charAt(tempEndingSn.length() - i)
+                                && !Character.isDigit(tempStartingSn.charAt(tempStartingSn.length() - i))) {
+                                commonSuffixLength++;
+                            } else {
+                                break;
+                            }
+                        }
+
+                        // If we found a common suffix, check if remaining parts are integers with different lengths
+                        if (commonSuffixLength > 0) {
+                            String afterPrefixSuffix1 = tempStartingSn.substring(0, tempStartingSn.length() - commonSuffixLength);
+                            String afterPrefixSuffix2 = tempEndingSn.substring(0, tempEndingSn.length() - commonSuffixLength);
+
+                            if (StringHelper.isValidInteger(afterPrefixSuffix1) && StringHelper.isValidInteger(afterPrefixSuffix2)
+                                && afterPrefixSuffix1.length() != afterPrefixSuffix2.length()) {
+                                intRange = true;
+                                // Build patternEnd from the detected suffix
+                                patternEnd.append(tempStartingSn.substring(tempStartingSn.length() - commonSuffixLength));
+                                // Use the stripped values (without suffix)
+                                startingSn = afterPrefixSuffix1;
+                                endingSn = afterPrefixSuffix2;
+                            }
+                        }
+                    }
+                } else if (!intRange && startingSn.length() != endingSn.length()) {
+                    // No common prefix, check for common suffix only (e.g., "9KK" to "11KK")
+                    int commonSuffixLength = 0;
+                    int minLen = Math.min(startingSn.length(), endingSn.length());
+                    for (int i = 1; i <= minLen; i++) {
+                        if (startingSn.charAt(startingSn.length() - i) == endingSn.charAt(endingSn.length() - i)
+                            && !Character.isDigit(startingSn.charAt(startingSn.length() - i))) {
+                            commonSuffixLength++;
+                        } else {
+                            break;
+                        }
+                    }
+
+                    // If we found a common suffix, check if remaining parts are integers with different lengths
+                    if (commonSuffixLength > 0) {
+                        String afterSuffix1 = startingSn.substring(0, startingSn.length() - commonSuffixLength);
+                        String afterSuffix2 = endingSn.substring(0, endingSn.length() - commonSuffixLength);
+
+                        if (StringHelper.isValidInteger(afterSuffix1) && StringHelper.isValidInteger(afterSuffix2)
+                            && afterSuffix1.length() != afterSuffix2.length()) {
+                            intRange = true;
+                            // Don't update startingSn/endingSn here, they're used for suffix detection later
+                        }
+                    }
+                }
+            }
+
+            // Only enforce same length requirement for non-integer serial numbers
+            if (!intRange && startingSn.length() != endingSn.length()) {
+                errMessage = "STARTING_AND_ENDING_SERIAL_NUMBERS_NEED_TO_BE_THE_SAME_LENGTH";
+                isSuccessful = false;
+                messageCode = 0;
+            } else {
+                // We need to figure out ending commonality and create a psuedo pattern to increment numeric
+                // Only do this if we haven't already detected and stripped suffix in early phase
+                if (patternEnd.length() == 0) {
+                    for ( int i = startingSn.length() - 1; i > 0; i-- ) {
+                        s = startingSn.charAt( i );
+                        if ( s == endingSn.charAt( i ) && !Character.isDigit( s ) ) {
+                            patternEnd.insert( 0, s );
+                        } else {
+                            break;
+                        }
+                    }
+
+                    if ( patternEnd.length() > 0 ) {
+                        startingSn = startingSn.substring( 0, ( startingSn.length() - patternEnd.length() ) );
+                    }
+                }
+
+                // Re-check intRange for cases where lengths are equal but became different after suffix removal
+                if (!intRange && StringHelper.isValidInteger(startingSn) && StringHelper.isValidInteger(endingSn) && startingSn.length() != endingSn.length()) {
+                    intRange = true;
+                }
+
+                serials = getSerialNumbers( startingSn, originalEndingSn, quantity, patternPrefix, patternEnd.toString(), intRange, requestDTO, session );
+
+                if (serials.isEmpty()) {
+                    isSuccessful = false;
+                    messageCode = 4;
+                    errMessage = "SERIAL_ALREADY_EXISTS";
+                    return serials;
+                }
+
+                String lastSn = serials.get(serials.size() - 1);
+                if (!isNullorEmpty(originalEndingSn) && !lastSn.equals(originalEndingSn)) {
+                    isSuccessful = false;
+                    if (serials.size() == 1000) {
+                        errMessage = "START_END_SERIAL_INVALID";
+                        messageCode = 0;
+                    } else {
+                        messageCode = 1;
+                        messageText = lastSn;
+                        errMessage = "Ending Serial Number does not match expected value of " + lastSn;
+                    }
+                    serials.clear();
+                }
             }
 
         }
