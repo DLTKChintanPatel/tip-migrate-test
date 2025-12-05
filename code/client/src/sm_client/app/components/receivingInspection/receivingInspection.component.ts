@@ -997,6 +997,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     }
                 }
             });
+        }).catch(error => {
+            this.domain.isInitiationCompleting = false;
         });
     }
 
