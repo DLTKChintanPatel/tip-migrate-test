@@ -2356,7 +2356,10 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Task Code"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectCode()));
         text = text.replace(generateKeyForFields("Task Description"), sanitizeString(isNull(caTaskPlan) ? "" : caTaskPlan.getCorrectLongDesc()));
         if (!isNull(caTaskPlan)) {
-            String memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn() ),caTaskPlan.getBusinessUnit()).getText();
+            String memoText = "";
+            if (caTaskPlan.getTaskPlanMtsn() != null && caTaskPlan.getTaskPlanMtsn() > 0) {
+                memoText = memoService.getMemoText(new MemoRequestDTO("CA", "A", caTaskPlan.getTaskPlanMtsn()), caTaskPlan.getBusinessUnit()).getText();
+            }
             text = text.replace(generateKeyForFields("CA/PA Description"), sanitizeString(memoText));
             text = text.replace(generateKeyForFields("Task Sequence"), sanitizeString(String.valueOf(caTaskPlan.getTaskSequence())));
             text = text.replace(generateKeyForFields("Task Assigned To"),

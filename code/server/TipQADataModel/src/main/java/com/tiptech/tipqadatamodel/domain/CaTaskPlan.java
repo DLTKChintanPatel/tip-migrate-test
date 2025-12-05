@@ -4,6 +4,12 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
+import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
 import java.util.Date;
 
@@ -28,15 +34,23 @@ public class CaTaskPlan  extends DomainBase {
      private String correctOrPrevent;
      private String assignTo;
      private Short daysRequired;
+     @JsonSerialize(using= JsonDateSerializer.class)
+     @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date dateActionDue;
+     @JsonSerialize(using= JsonDateSerializer.class)
+     @JsonDeserialize(using= JsonDateDeserializer.class)
      private Date dateExtended;
      private String extendedBy;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateVerified;
      private String verifiedBy;
      private Date nextEscDate;
      private String lastEscLoginid;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using= UTCDateSerializer.class)
+     @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date dateModified;
      private Long taskId;
      private Long predecessorId;
