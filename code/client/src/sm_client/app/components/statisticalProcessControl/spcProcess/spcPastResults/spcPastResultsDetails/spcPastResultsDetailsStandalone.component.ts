@@ -1,6 +1,6 @@
 // LINT_TAG E4A689A2C685E9FF21F61B5B4B4E08445CBAEB784A43760A0C69BE1D1590BB3F
 'use strict';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, viewChild } from '@angular/core';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -38,7 +38,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
      vari:any;
      tipSharedService: any;
      enums : Enums;
-    @ViewChild('standalonewSpcPartResultsDetails', { static: false }) standalonewSpcPartResultsDetails: ElementRef;
+    standalonewSpcPartResultsDetails = viewChild<ElementRef>('standalonewSpcPartResultsDetails');
    // @ViewChild(SpcPastResultsDetailsComponent) spcPastResultDetailsComponent: SpcPastResultsDetailsComponent;
     userData: any;
     setup: any;
@@ -87,14 +87,14 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     adaptiveLayoutXbarData: any;
     zoomAndPanXbar: any;
     adaptiveLayoutXbarDataExtended: any;
-    @ViewChild('xbarChart', { static: false }) xbarChartComponent: DxChartComponent;
-    @ViewChild('xbarChartExpanded', { static: false }) xbarChartExpandedComponent: DxChartComponent;
-    @ViewChild('histogramChart', { static: false }) histogramChartComponent: DxChartComponent;
-    @ViewChild('histogramChartExpanded', { static: false }) histogramChartExpandedComponent: DxChartComponent;
-    @ViewChild('rangeChart', { static: false }) rangeChartComponent: DxChartComponent;
-    @ViewChild('rangeChartExpanded', { static: false }) rangeChartExpandedComponent: DxChartComponent;
-    @ViewChild('runChart', { static: false }) runChartComponent: DxChartComponent;
-    @ViewChild('runChartExpanded', { static: false }) runChartExpandedComponent: DxChartComponent;
+    xbarChartComponent = viewChild<DxChartComponent>('xbarChart');
+    xbarChartExpandedComponent = viewChild<DxChartComponent>('xbarChartExpanded');
+    histogramChartComponent = viewChild<DxChartComponent>('histogramChart');
+    histogramChartExpandedComponent = viewChild<DxChartComponent>('histogramChartExpanded');
+    rangeChartComponent = viewChild<DxChartComponent>('rangeChart');
+    rangeChartExpandedComponent = viewChild<DxChartComponent>('rangeChartExpanded');
+    runChartComponent = viewChild<DxChartComponent>('runChart');
+    runChartExpandedComponent = viewChild<DxChartComponent>('runChartExpanded');
     commonSeriesSettingsHistogramBins: any;
     legendHistogramBins: any;
     seriesHistogramBins: any[];
@@ -588,8 +588,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         }
         this.adaptiveLayoutHistogramBinsExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.histogramChartComponent?.instance.render();
-            this.histogramChartExpandedComponent?.instance.render();
+            this.histogramChartComponent()?.instance.render();
+            this.histogramChartExpandedComponent()?.instance.render();
         }, 10);
     }
     isHistogramBinsEmpty () {
@@ -780,8 +780,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
 
         this.adaptiveLayoutRangeDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.rangeChartComponent?.instance.render();
-            this.rangeChartExpandedComponent?.instance.render();
+            this.rangeChartComponent()?.instance.render();
+            this.rangeChartExpandedComponent()?.instance.render();
         }, 10);
     }
 
@@ -886,8 +886,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         };
         this.adaptiveLayoutRunDataExpanded = { "width": 1000, "height": 600 };
         setTimeout(() => {
-            this.runChartComponent?.instance.render();
-            this.runChartExpandedComponent?.instance.render();
+            this.runChartComponent()?.instance.render();
+            this.runChartExpandedComponent()?.instance.render();
         }, 10);
     }
 
@@ -1072,8 +1072,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         this.adaptiveLayoutXbarDataExtended = { "width": 1000, "height": 600 };
 
         setTimeout(() => {
-            this.xbarChartComponent?.instance.render();
-            this.xbarChartExpandedComponent?.instance.render();
+            this.xbarChartComponent()?.instance.render();
+            this.xbarChartExpandedComponent()?.instance.render();
           }, 10);
      }
 
