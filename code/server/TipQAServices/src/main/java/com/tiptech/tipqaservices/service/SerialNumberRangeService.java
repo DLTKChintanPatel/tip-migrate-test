@@ -533,7 +533,10 @@ public class SerialNumberRangeService {
                         if (StringHelper.isValidInteger(afterSuffix1) && StringHelper.isValidInteger(afterSuffix2)
                             && afterSuffix1.length() != afterSuffix2.length()) {
                             intRange = true;
-                            // Don't update startingSn/endingSn here, they're used for suffix detection later
+                            // Build patternEnd from the detected suffix and update the serial numbers
+                            patternEnd.append(startingSn.substring(startingSn.length() - commonSuffixLength));
+                            startingSn = afterSuffix1;
+                            endingSn = afterSuffix2;
                         }
                     }
                 }
