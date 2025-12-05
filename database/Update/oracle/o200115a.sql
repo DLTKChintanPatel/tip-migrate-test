@@ -30,54 +30,78 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-BEGIN
-  Execute Immediate
-  'alter table G_MANUFACTURING_PLAN add MRP_ROUTE_REV varchar2(6 char)';
-EXCEPTION
-WHEN column_exists THEN
-  NULL;
-END;
+	  -- Conditional logic for renamed columns: ROUTE_REV → AUDIT_TRAIL_REVISION, MRP_ROUTE_REV → ROUTING_REVISION
+	  DECLARE
+	    v_use_new_names NUMBER := 0;
+	    v_col_count NUMBER := 0;
+	    v_db_field_value VARCHAR2(100);
+	  BEGIN
+	    SELECT COUNT(*) INTO v_use_new_names
+	    FROM user_tab_columns
+	    WHERE table_name = 'G_ROUTE_CODE' AND column_name = 'ROUTING_REVISION';
 
-BEGIN
-  Execute Immediate
-  'alter table G_MANUFACTURING_PLAN_AUDIT add MRP_ROUTE_REV varchar2(6 char)';
-EXCEPTION
-WHEN column_exists THEN
-   NULL;
-END;
+	    IF v_use_new_names > 0 THEN
+	      v_db_field_value := 'G_MANUFACTURING_PLAN.ROUTING_REVISION';
+	    ELSE
+	      v_db_field_value := 'G_MANUFACTURING_PLAN.MRP_ROUTE_REV';
+	    END IF;
 
-BEGIN
-  Execute Immediate
-  'alter table STG_WORK_ORDER add MRP_ROUTE_REV varchar2(6 char)';
-EXCEPTION
-WHEN column_exists THEN
-   NULL;
-END;
+	    -- Add columns only if neither old nor new name exists
+	    SELECT COUNT(*) INTO v_col_count
+	    FROM user_tab_columns
+	    WHERE table_name = 'G_MANUFACTURING_PLAN'
+	      AND (column_name = 'MRP_ROUTE_REV' OR column_name = 'ROUTING_REVISION');
+	    IF v_col_count = 0 THEN
+	      Execute Immediate
+	      'alter table G_MANUFACTURING_PLAN add MRP_ROUTE_REV varchar2(6 char)';
+	    END IF;
 
+	    SELECT COUNT(*) INTO v_col_count
+	    FROM user_tab_columns
+	    WHERE table_name = 'G_MANUFACTURING_PLAN_AUDIT'
+	      AND (column_name = 'MRP_ROUTE_REV' OR column_name = 'ROUTING_REVISION');
+	    IF v_col_count = 0 THEN
+	      Execute Immediate
+	      'alter table G_MANUFACTURING_PLAN_AUDIT add MRP_ROUTE_REV varchar2(6 char)';
+	    END IF;
 
-BEGIN
-  Execute Immediate
-  'alter table STG_WORK_ORDER add ALTERNATE varchar2(10 char)';
-EXCEPTION
-WHEN column_exists THEN
-   NULL;
-END;
+	    SELECT COUNT(*) INTO v_col_count
+	    FROM user_tab_columns
+	    WHERE table_name = 'STG_WORK_ORDER'
+	      AND (column_name = 'MRP_ROUTE_REV' OR column_name = 'ROUTING_REVISION');
+	    IF v_col_count = 0 THEN
+	      Execute Immediate
+	      'alter table STG_WORK_ORDER add MRP_ROUTE_REV varchar2(6 char)';
+	    END IF;
 
+	    SELECT COUNT(*) INTO v_col_count
+	    FROM user_tab_columns
+	    WHERE table_name = 'STG_WORK_ORDER' AND column_name = 'ALTERNATE';
+	    IF v_col_count = 0 THEN
+	      Execute Immediate
+	      'alter table STG_WORK_ORDER add ALTERNATE varchar2(10 char)';
+	    END IF;
 
-Execute Immediate
-'insert into Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) values(885, ''MRP_REVISION'', ''MANUFACTURING_PLAN_INFO_FIELDS'', ''text'', ''G_MANUFACTURING_PLAN.MRP_ROUTE_REV'', ''T'')';
+	    Execute Immediate
+	    'insert into Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) values(885, ''MRP_REVISION'', ''MANUFACTURING_PLAN_INFO_FIELDS'', ''text'', ''' || v_db_field_value || ''', ''T'')';
 
-Execute Immediate
-'insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) values(''MANUFAC_PLAN'', 885, 10, ''MANUFACTURING_PLAN_INFO_FIELDS'', ''text'')';
+	    Execute Immediate
+	    'insert into Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME) values(''MANUFAC_PLAN'', 885, 10, ''MANUFACTURING_PLAN_INFO_FIELDS'', ''text'')';
 
-Execute Immediate
-'insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER) values(''MANUFAC_PLAN'', 885, 10)';
+	    Execute Immediate
+	    'insert into Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER) values(''MANUFAC_PLAN'', 885, 10)';
 
-Execute Immediate
-'drop index G_ROUTE_CODE001';
+	    Execute Immediate
+	    'drop index G_ROUTE_CODE001';
 
-Execute Immediate
-'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV)';
+	    IF v_use_new_names > 0 THEN
+	      Execute Immediate
+	      'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, AUDIT_TRAIL_REVISION, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ROUTING_REVISION)';
+	    ELSE
+	      Execute Immediate
+	      'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV)';
+	    END IF;
+	  END;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
