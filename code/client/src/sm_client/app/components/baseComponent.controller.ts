@@ -935,7 +935,7 @@ class BaseComponentController {
 
     navigateToUnAuthorizedState(errorMsg) {
         let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
-        this.navigate(['/error'], { queryParams: { "data": message } });
+        this.navigate(['/error'], { "data": message } );
     }
 
     // Some screens are common in multiple module, e.g Operation Code, DM Task Plan Template,
@@ -1130,8 +1130,8 @@ class BaseComponentController {
 
         // DM-specific fix: If we're in a DM state and this is NOT a DM component (e.g., app.component),
         // let the DM component handle the logout exclusively
-        const currentState = this.uiRouter?.stateService?.current?.name || '';
-        const isDmState = currentState.includes('dmprocess') || currentState.includes('dm.');
+        const currentState = this.navigationService.getCurrentState.name || '';
+        const isDmState = currentState.includes('dmprocess') || currentState.includes('dm/');
         const isDmComponent = this.constructor.name.toLowerCase().includes('dm');
 
         if (isDmState && !isDmComponent) {
@@ -1969,10 +1969,10 @@ class BaseComponentController {
                 if (!isNullOrEmpty(sfeLoadUrl)) {
                     this.navigate([this.convertStateToRoute(sfeLoadUrl)]);
                 } else {
-                    this.navigate(['/app/shopfloorexecution/sfelist'], { queryParams: { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } });
+                    this.navigate(['/app/shopfloorexecution/sfelist'], { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } );
                 }
             } else {
-                this.navigate(['/app/dashboard'], { queryParams: { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } });
+                this.navigate(['/app/dashboard'], { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } );
             }
         }
 
