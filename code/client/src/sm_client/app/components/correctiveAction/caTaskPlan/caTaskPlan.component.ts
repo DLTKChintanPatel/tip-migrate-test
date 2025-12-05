@@ -401,7 +401,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             }
 			
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
-			if (dataGrid) {
+			if (dataGrid && this.mapSource) {
 				let filter = dataGrid.getCombinedFilter();
 				$log.info('filter', filter);
 				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -1370,6 +1370,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	updateDmWhereUsedList(): void {
 		let selectedTaskCode = this.getSelectedRow();
+		if (!selectedTaskCode) {
+			return;
+		}
         this.taskInsAttachment.settings.prevAttachGrp = this.taskInsAttachment.settings.attachmentGrp;
 		this.taskInsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, selectedTaskCode.correctCode,
 		 "Corrective Action/Preventive Action", this.domain.getCaRecord().casn);
@@ -1460,6 +1463,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	refreshMapsource() {
+		if (!this.caTaskPlanGridData) {
+			return;
+		}
 		this.mapSource = new DataSource({
             "store":    this.caTaskPlanGridData.slice(),
             "paginate": false

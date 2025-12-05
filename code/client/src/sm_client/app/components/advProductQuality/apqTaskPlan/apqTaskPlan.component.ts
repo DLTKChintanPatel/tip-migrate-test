@@ -1599,7 +1599,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let allDateFields = this.getTaskPlanDateFields();
             taskPlanList.forEach(taskPlan => {
                 allDateFields.forEach(dateField => {
-                    taskPlan[dateField] = taskPlan[dateField] ? moment(taskPlan[dateField]).format('MM/DD/YYYY hh:mm:ss') : null;
+                    taskPlan[dateField] = taskPlan[dateField] ? moment(taskPlan[dateField]).format('MM/DD/YYYY') : null;
                 });
             });
         }
@@ -1713,24 +1713,22 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     sendApqTaskPlanAssigneeEmail(): void {
-        console.log('🔔 sendApqTaskPlanAssigneeEmail CALLED', new Date().toISOString());
-        console.log('📍 Called from:', new Error().stack);
-        console.log('📊 Current grid data count:', this.apqTaskPlanGridData?.length);
-        console.log('📋 Tracking list count:', this.apqTaskPlanListBeforeSendingEmail?.length);
-
         const changedTaskPlans = this.apqTaskPlanGridData.filter(item1 => {
             const sameTaskCodes = this.apqTaskPlanListBeforeSendingEmail.find(item2 => item1.apqTaskPlanPk === item2.apqTaskPlanPk);
             return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
         });
 
-        console.log('✉️ Changed task plans count:', changedTaskPlans.length);
-        console.log('📝 Changed tasks:', changedTaskPlans.map(t => ({pk: t.apqTaskPlanPk, assignTo: t.assignTo, taskCode: t.taskCode})));
-
         this.apqTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.apqTaskPlanGridData);
 
         if(!isNullOrEmpty(changedTaskPlans)) {
+            // Clone the task plans to avoid modifying grid data
+            const clonedTaskPlans = lodash.cloneDeep(changedTaskPlans);
+
+            // Format dates to MM/DD/YYYY before sending email
+            this.formatDatesToStringTaskPlan(clonedTaskPlans);
+
             // Send complete task plan objects so the email template has all the data
-            this.assignToChangedTaskPlanList.apqTaskPlans = changedTaskPlans;
+            this.assignToChangedTaskPlanList.apqTaskPlans = clonedTaskPlans;
 
             this.apqTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
                 if (data.message) {
