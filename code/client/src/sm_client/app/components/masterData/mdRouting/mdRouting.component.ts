@@ -265,9 +265,9 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     isNavigationHidden(): boolean {
         const currentState = this.tipSharedService.stateInfoService.getCurrentState();
         // Hide navigation on list, query, and initial routing state
-        if (currentState === 'app.masterdata.mdrouting.mdroutinglist' ||
-            currentState === 'app.masterdata.mdrouting.mdroutingquery' ||
-            currentState === 'app.masterdata.mdrouting') {
+        if (currentState === '/app/masterdata/mdrouting/mdroutinglist' ||
+            currentState === '/app/masterdata/mdrouting/mdroutingquery' ||
+            currentState === '/app/masterdata/mdrouting') {
             return true;
         }
         return false;

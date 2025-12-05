@@ -172,7 +172,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain, 'SI_RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(),  {});
             this.activate();
         });
 
@@ -922,7 +922,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.saveInspectionRowRequestDTO.riCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
             console.log(param);
-            this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourcenccriteriaselect')], { queryParams: { "data": param } });
+            this.navigate(['/app/sourceinspection/sourcenccriteriaselect'], { "data": param });
         });
     }
 
@@ -2301,7 +2301,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
                 }
             } else if (data.messageType && data.messageType == "ERROR") {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { "data": data.message });
             } else {
                 //Do Nothing
             }
@@ -2666,7 +2666,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         defer.subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { "data": data.message });
             } else {
                 if (data) {
                     this.domain.setDomainData(data);
