@@ -177,7 +177,7 @@ public class PaginationUtilDAO extends BaseDAO {
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
             boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion")) || shouldSkipDateConversion;
-            String filterValue = getFilterValueWithParameterBinding(operator, filterOptions.get(2), skipDateConversion);
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
                         .append(" LOWER(").append(filterValue).append(") ");
