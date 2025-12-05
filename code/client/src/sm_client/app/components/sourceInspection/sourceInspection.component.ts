@@ -248,7 +248,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.siConfigData = data.riSetup;
                     this.domain.enablePurchaseDetail = this.siConfigData.activatePurchDetail === 'D' ? false : true;  //D-disabled;O-pptional;R-required
@@ -267,7 +267,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.setRiPwadmin(data.riPwAdmin);
                     this.canCreate = false;
@@ -775,7 +775,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                     var params = { "auditDTO": siRecord, "fromState": this.fromState };
                     this.setHeaderInfo(siRecord);
                     // TODO: Fix hlog usage - $log.info('navigateToAuditIdentification', params);
-                    this.router.navigate([this.convertStateToRoute('app.sourceinspection.sourceidentification')], { queryParams: params });
+                    this.navigate(['/app/sourceinspection/sourceidentification'], params);
                 }
             }
         });

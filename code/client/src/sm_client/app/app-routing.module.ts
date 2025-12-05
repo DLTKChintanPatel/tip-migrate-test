@@ -1915,6 +1915,18 @@ export const routes: Routes = [
         loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent),
         children: [
           {
+            path: 'sourceidentification',
+            loadComponent: () => import('./components/sourceInspection/sourceIdentification/sourceIdentification.component').then(m => m.SourceIdentificationComponent)
+          },
+          {
+            path: 'sourcelist',
+            loadComponent: () => import('./components/sourceInspection/sourceList/sourceList.component').then(m => m.SourceListComponent)
+          },
+          {
+            path: 'sourcecreate',
+            loadComponent: () => import('./components/sourceInspection/sourceCreate/sourceCreate.component').then(m => m.SourceCreateComponent)
+          },
+          {
             path: 'sourceresults',
             loadComponent: () => import('./components/sourceInspection/sourceResults/sourceResults.component').then(m => m.SourceResultsComponent)
           },
@@ -2425,6 +2437,18 @@ export const routes: Routes = [
         path: 'sourceinspection',
         loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent),
         children: [
+          {
+            path: 'sourceidentification',
+            loadComponent: () => import('./components/sourceInspection/sourceIdentification/sourceIdentification.component').then(m => m.SourceIdentificationComponent)
+          },
+          {
+            path: 'sourcelist',
+            loadComponent: () => import('./components/sourceInspection/sourceList/sourceList.component').then(m => m.SourceListComponent)
+          },
+          {
+            path: 'sourcecreate',
+            loadComponent: () => import('./components/sourceInspection/sourceCreate/sourceCreate.component').then(m => m.SourceCreateComponent)
+          },
           {
             path: 'sourceresults',
             loadComponent: () => import('./components/sourceInspection/sourceResults/sourceResults.component').then(m => m.SourceResultsComponent)
