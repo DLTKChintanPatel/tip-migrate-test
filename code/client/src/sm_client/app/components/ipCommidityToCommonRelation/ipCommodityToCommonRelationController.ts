@@ -1,21 +1,22 @@
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { Router } from '@angular/router';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { IpCommodityToCommonRelationDomain } from "./commodityToCommonRelation.domain";
-import {UIRouter} from '@uirouter/angular';
 import { firstValueFrom } from "../../utils/observableUtils";
 import { CommodityToCommonRelationService } from "./commodityToCommonRelation.service";
-import { IpCommodityToCommonCritRequestDTO } from "../../common/dataservice/dto/ipCommodityToCommonCritRequestDTO.model";
-
+import { IpCommodityToCommonCritRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipCommodityToCommonCritRequestDTO.model";
 
 export class IpCommodityToCommonRelationController extends BaseComponentController {
 
     domain: IpCommodityToCommonRelationDomain;
     ipCommodityToCommonRelationService: CommodityToCommonRelationService;
-    
 
-    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, angularDataService: AngularDataService, uiRouter: UIRouter, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService,    ) {
-        super(name, angularDataService, uiRouter, domain, tipSharedService);
+    constructor(name: string,ipCommodityToCommonRelationService: CommodityToCommonRelationService | null, angularDataService: AngularDataService, navigationService: NavigationService, domain: IpCommodityToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, domain, tipSharedService, router);
         this.ipCommodityToCommonRelationService = ipCommodityToCommonRelationService;
     }
 

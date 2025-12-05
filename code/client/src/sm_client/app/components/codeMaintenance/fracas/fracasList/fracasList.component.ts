@@ -1,31 +1,37 @@
-// LINT_TAG 7AF774D8028A0ADEBECC4A8A68444C1BF2B4940D97F3FDFD1250F4B2C2987440
 'use strict';
-import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
-import {UIRouter} from "@uirouter/angular";
-import {Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {FracasListService} from "./fracasList.service";
 import {FracasCommonController} from "../fracasCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'fracas-list',
     templateUrl: './fracasList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
-
 export class FracasList extends FracasCommonController implements OnInit, OnDestroy {
     fracasListService: FracasListService;
     angularDataService: AngularDataService;
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListGenericName: string;
@@ -36,8 +42,8 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(fracasListService: FracasListService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fracasList", angularDataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.fracasListService = fracasListService;
         this.domain = fracasDomain;
 
@@ -103,7 +109,6 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.fracasGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -117,14 +122,12 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
             this.fracasGridDataSource.storeState(e.component, this.domain.setFracasGridState.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

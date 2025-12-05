@@ -1,8 +1,9 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain'; 
+import { Router } from '@angular/router';import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain'; 
 import { LocationToWorkCenterRelationService } from '../locationToWorkCenterRelation.service';
 import { LocationToWorkCenterRelationCommonController } from '../locationToWorkCenterRelationCommon.component'; 
 import { LocationToWorkCenterRelationResultService } from './locationToWorkCenterRelationResult.service'; 
@@ -22,10 +23,19 @@ import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/domain/gLocationWorkCenterRel.model';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'location-to-work-center-relation-result',
-    templateUrl: './locationToWorkCenterRelationResult.html'
+    templateUrl: './locationToWorkCenterRelationResult.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxTextBoxModule,
+        GridComponent,
+        WorkCenterFindFormComponent
+    ],    
 })
 export class LocationToWorkCenterRelationResultComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     relationGridHelper: GridHelper;
@@ -48,8 +58,8 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     @ViewChild("relationGrid") relationGrid: GridComponent;
 
     constructor(public relationService: LocationToWorkCenterRelationResultService, locationToWorkCenterRelationService: LocationToWorkCenterRelationService, 
-        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToWorkCenterRelationResult', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService);
+        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToWorkCenterRelationResult', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -104,7 +114,6 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
 
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<LocationWorkCenterRelDTO, LocationWorkCenterRelDTO>) => {
-            $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             if (lodash.size(this.relationGridData)) {
@@ -119,7 +128,6 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         };
 
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<LocationWorkCenterRelDTO, LocationWorkCenterRelDTO>) => {
-            $log.info('onSelectionChanged', e);
             if (lodash.size(e.selectedRowsData)) {
                 if (!this.relationDataEdited) {
                     this.selectedRelationIndex = this.relationGridData.indexOf(e.selectedRowsData[0]);
@@ -150,7 +158,6 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         };
 
         gridConfig.onEditingStart = (e: EditingStartEvent<LocationWorkCenterRelDTO, LocationWorkCenterRelDTO>) => {
-            $log.info('onEditingStart', e);
             let index = this.relationGridData.indexOf(e.data);
             if (this.relationDataEdited && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -362,11 +369,11 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;

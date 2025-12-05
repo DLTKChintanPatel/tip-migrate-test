@@ -1,27 +1,26 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DesignAuthorityQueryModule } from './designAuthorityQuery/designAuthorityQuery.module';
 import { DesignAuthorityListModule } from './designAuthorityList/designAuthorityList.module';
 import { DesignAuthorityFormViewModule } from './designAuthorityFormView/designAuthorityFormView.module';
-import { designAuthorityState } from './designAuthority.state';
-import { DesignAuthority }  from './designAuthority.component';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { DesignAuthority } from './designAuthority.component';
 
 @NgModule({
     imports: [
         CommonModule,
-         UIRouterModule.forChild({
-            states: [
-              designAuthorityState
-            ]
-        }),      
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
         DesignAuthorityQueryModule,
         DesignAuthorityListModule,
         DesignAuthorityFormViewModule,
+        DesignAuthority
     ],
-    declarations: [ DesignAuthority ],
-    
 })
-class DesignAuthorityModule {};
+export class DesignAuthorityModule {}
 
-export { DesignAuthorityModule };

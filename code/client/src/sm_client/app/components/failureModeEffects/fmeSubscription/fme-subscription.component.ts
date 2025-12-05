@@ -1,16 +1,24 @@
 import { FmeSubscriptionDataSource, FmeSubscriptionParentInfo } from './fme-subscription-data-source';
 import { ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { Component, Input, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import  { Enums } from "../../common/enums-angular";;
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { FmePwadmin } from 'src/sm_client/app/common/dataservice/domain/fmePwadmin.model';
 
 @Component({
+    selector: "tip-fme-subscription",
     templateUrl: './fme-subscription.component.html',
-    selector: "tip-fme-subscription"
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipProcessSubscriptionComponent
+    ]
 })
 export class FmeSubscriptionComponent {
     enums = new Enums();
@@ -39,4 +47,4 @@ export class FmeSubscriptionComponent {
         this.parentInfo = params;
         this.processSubscriptionComponent.openSubscriptionPrompt(params);
     }
-}
+}// Missing CommonModule export

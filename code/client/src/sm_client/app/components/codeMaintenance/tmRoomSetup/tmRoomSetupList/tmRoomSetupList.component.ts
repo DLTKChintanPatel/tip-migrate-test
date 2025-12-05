@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmRoomSetupListService } from './tmRoomSetupList.service';
 import {TmRoomSetupDomain, TmRoomSetupDomainEventTypes} from '../tmRoomSetup.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { TmRoomSetup } from 'src/sm_client/app/common/dataservice/domain/TmRoomSetup.model';
-
+import { TmRoomSetup } from 'src/sm_client/app/common/dataservice/domain/tmRoomSetup.model';
 @Component({
 	selector: 'tm-room-setup-list',
-	templateUrl: './tmRoomSetupList.html'
-  })
+	templateUrl: './tmRoomSetupList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class TmRoomSetupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmRoomSetupListService: TmRoomSetupListService;
     domain: TmRoomSetupDomain;
@@ -29,8 +31,8 @@ export class TmRoomSetupList extends BaseComponentController implements OnInit, 
 
     constructor(tmRoomSetupListService: TmRoomSetupListService, angularDataService: AngularDataService,
         tmRoomSetupDomain: TmRoomSetupDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmRoomSetupList", angularDataService, uiRouter, tmRoomSetupDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmRoomSetupList", angularDataService, navigationService, tmRoomSetupDomain, tipSharedService, router);
 
         this.tmRoomSetupListService = tmRoomSetupListService;
 

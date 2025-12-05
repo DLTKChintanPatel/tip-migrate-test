@@ -1,55 +1,54 @@
-// LINT_TAG 992DD33CD5D7623C63690A83ED4B25DD752FA41B38D5EDBFECCCF62E3EA6F93E
 'use strict';
-import $log from 'hlog';
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { CriteriaClassificationListService } from './criteriaClassificationList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import { GClassCode } from '../../../../common/dataservice/domain/gClassCode.model';
-import lodash from "lodash"
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-
-
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'criteria-classification-list',
-	templateUrl: './criteriaClassificationList.html'
+	templateUrl: './criteriaClassificationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class CriteriaClassificationList extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
-   
     criteriaClassificationListService: CriteriaClassificationListService;
     criteriaClassificationGridContainer: string;
     criteriaClassificationListGridGenericName: string;
     criteriaClassificationListGridData: GClassCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     criteriaClassificationGridConfig: TipGridConfig<any>;
-    $state: any;
     criteriaClassificationGridHelper: GridHelper;
     domain: CriteriaClassificationDomain;
     criteriaClassificationGridDataSource: any;
     firstLoad: boolean;
-    
-   
-    constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-     
-        super('criteriaClassificationList', angularDataService, uiRouter, criteriaClassificationdomain, tipSharedService);
-     
-        this.criteriaClassificationListService = criteriaClassificationListService;
 
+    constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('criteriaClassificationList', angularDataService, navigationService, criteriaClassificationdomain, tipSharedService, router);
+        this.criteriaClassificationListService = criteriaClassificationListService;
         this.criteriaClassificationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CRITERIA_CLASSIFICATION_GRID_CONTAINER;
         this.criteriaClassificationListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CRITERIA_CLASSIFICATION_GRID_GENERIC_NAME;
-    
         this.criteriaClassificationListGridData = [];
-
-       
         this.domain.createMapSource();
     }
 
@@ -79,8 +78,6 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
         super.onDestroy();
     }
 
-
-
     loadData() {
         this.criteriaClassificationGridConfig = this.getListGridConfig(this);
     }
@@ -109,7 +106,6 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.criteriaClassificationGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -126,7 +122,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
+                    this.navToFormView();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();
@@ -135,7 +131,6 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
                 }
             }
         };
-
 
         gridConfig.stateStoring = this.criteriaClassificationGridHelper.initGridStateStoring()
         gridConfig.toolbar = this.criteriaClassificationGridHelper.getToolBarConfig(gridConfig.columns)

@@ -1,34 +1,44 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import {StandardClosureDomain} from './standardClosure.domain';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {StandardClosureDomain} from './standardClosure.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { StandardClosureService } from './standardClosure.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'standard-closure',
-    templateUrl: './standardClosure.html'
+    templateUrl: './standardClosure.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class StandardClosure extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
     vari: any[];
     domain: StandardClosureDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private standardClosureService: StandardClosureService, angularDataService: AngularDataService,
         standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardClosure", angularDataService, uiRouter, standardClosureDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardClosure", angularDataService, navigationService, standardClosureDomain, tipSharedService, router);
         this.domain = standardClosureDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -73,4 +83,4 @@ export class StandardClosure extends BaseComponentController implements OnInit, 
                 }
             });
     }
-}
+}// Missing CommonModule export

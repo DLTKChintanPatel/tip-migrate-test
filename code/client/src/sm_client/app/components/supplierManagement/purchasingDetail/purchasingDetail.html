@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.suppliermanagement.purchasingdetail.querybuild">{{vari[0].PURCHASING_DETAIL}}</a>
+            <a [routerLink]="['/app/suppliermanagement/purchasingdetail/querybuild']">{{vari[0].PURCHASING_DETAIL}}</a>
         </li>
     </ul>
 </div>
@@ -65,13 +65,13 @@
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li role="presentation" uiSrefActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy">
-                    <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab" [hidden]="tabInfo.name=='tabReceipts' && !hasOracleInterface">
+                <li role="presentation" routerLinkActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy">
+                    <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" [routerLink]="[tabInfo.url]" role="tab" [hidden]="tabInfo.name=='tabReceipts' && !hasOracleInterface">
                         {{vari[0][tabInfo.title]}}
                     </a>
                 </li>
             </ul>
-            <ui-view></ui-view>
+            <router-outlet></router-outlet>
         </div>
     </div>
 </div>

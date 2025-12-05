@@ -1,24 +1,33 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FederalSupplyCodeFormViewService } from './federalSupplyCodeFormView.service';
 import { FederalSupplyCodeDomain } from '../federalSupplyCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtFedSupplyCodeResponseDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'federal-supply-code-form-view',
-    templateUrl: './federalSupplyCodeFormView.html'
+    templateUrl: './federalSupplyCodeFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CapitalizeDirective
+  ]
 })
 export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: FederalSupplyCodeDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GtFedSupplyCodeResponseDTO;
     vari: any[];
     readOnly: boolean;
@@ -26,8 +35,8 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
 
     constructor(private federalSupplyCodeFormViewService: FederalSupplyCodeFormViewService, angularDataService: AngularDataService,
         federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyCodeFormView", angularDataService, uiRouter, federalSupplyCodeDomain, tipSharedService)
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("federalSupplyCodeFormView", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService, router);
 
         this.domain = federalSupplyCodeDomain;
         this.angularDataService = angularDataService;
@@ -66,7 +75,7 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
 
         this.federalSupplyCodeFormViewService.saveOrUpdateFederalSupplyCode(params)
             .subscribe(data => {
-                $log.info('saveUpdateFederalSupplyCode: ', data);
+                // TODO: Fix hlog usage - $log.info('saveUpdateFederalSupplyCode: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
@@ -84,11 +93,11 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,27 +1,27 @@
 import { CommonModule } from '@angular/common';
-import { UIRouterModule } from '@uirouter/angular';
+// MIGRATION: UI-Router disabled during Angular Router migration
+// 
 import { NgModule } from '@angular/core';
+import { RouterModule } from "@angular/router";
 
-import { FactoryCodeQueryModule } from './factoryCodeQuery/factoryCodeQuery.module';
+import { FactorycodequeryModule } from './factoryCodeQuery/factoryCodeQuery.module';
 import { FactoryCodeFormViewModule } from './factoryCodeFormView/factoryCodeFormView.module';
-import { FactoryCodeListModule } from './factoryCodeList/factoryCodeList.module';
+import { FactorycodelistModule } from './factoryCodeList/factoryCodeList.module';
 import { FactoryCode } from './factoryCode.component';
-import { factoryCodeState } from './factoryCode.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                factoryCodeState
-            ]
-        }),
-        FactoryCodeQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        FactorycodequeryModule,
         FactoryCodeFormViewModule,
-        FactoryCodeListModule
+        FactorycodelistModule,
+        FactoryCode
     ],
-    declarations: [FactoryCode],
-    
 })
 
 class FactoryCodeModule { }

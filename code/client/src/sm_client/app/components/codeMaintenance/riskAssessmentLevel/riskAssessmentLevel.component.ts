@@ -1,35 +1,41 @@
-// LINT_TAG BED71ABCC5CF789D5A99688C997395071E9326CA3B4086813A996650149D493C
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RiskAssessmentLevelDomain } from './riskAssessmentLevel.domain';
 import { RiskAssessmentLevelService } from './riskAssessmentLevel.service';
 import { RiskAssessmentLevelCommonController } from './riskAssessmentLevelCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'risk-assessment-level',
-    templateUrl: './riskAssessmentLevel.html'
-  })
+    templateUrl: './riskAssessmentLevel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelService: RiskAssessmentLevelService;
     dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
-    constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevel', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+    constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('riskAssessmentLevel', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService, router);
         this.riskAssessmentLevelService = riskAssessmentLevelService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmGRiskAssessmentLevel953.accessType == 'E' ? false : true;
         this.domain.businessUnit = this.userData.businessUnit;
@@ -61,7 +67,6 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
         params.reactivating = newStatus == "A" ? true : false;
         this.riskAssessmentLevelService.saveRiskAssessmentLevelData(params)
             .subscribe( data => {
-                $log.info("saveRiskAssessmentLevelData:", data);
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.getVariMessage(data.message);
@@ -105,9 +110,8 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     }
 
     createRecord() {
-        $log.info("createRecord");
         this.domain.createRecord();
-        this.uiRouter.stateService.go('app.mdriskassessmentlevel.mdriskassessmentlevelformview');
+        this.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevelformview']);
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 

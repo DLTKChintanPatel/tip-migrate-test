@@ -1,35 +1,41 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
-import {RiPriorityByInspectionService} from './riPriorityByInspection.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {RiPriorityByInspectionService} from './riPriorityByInspection.service';
 import {RiPriorityByInspectionDomain} from './riPriorityByInspection.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
-	selector: 'ri-priority-by-inspection',
-    templateUrl: './riPriorityByInspection.html'
-  })
+    selector: 'ri-priority-by-inspection',
+    templateUrl: './riPriorityByInspection.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class RiPriorityByInspection extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByInspectionService: RiPriorityByInspectionService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiPriorityByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     fromEscalation?: boolean = false;
     constructor(riPriorityByInspectionService: RiPriorityByInspectionService, angularDataService: AngularDataService,
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riPriorityByInspection", angularDataService, uiRouter, riPriorityByInspectionDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riPriorityByInspection", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService, router);
 
         this.domain = riPriorityByInspectionDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +43,7 @@ export class RiPriorityByInspection extends BaseComponentController implements O
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByInspectionService = riPriorityByInspectionService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -63,7 +69,6 @@ export class RiPriorityByInspection extends BaseComponentController implements O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

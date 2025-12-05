@@ -1,24 +1,22 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
-import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import * as lodash from 'lodash';
 import { InternalCustSerialNumRelUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
-
-
 
 export class SerialNumAssignmentsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     domain: SerialNumAssignmentsDomain;
 
-    constructor(public name: string, public serialNumAssignmentsService: SerialNumAssignmentsService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, serialNumAssignmentsDomain, tipSharedService);
+    constructor(public name: string, public serialNumAssignmentsService: SerialNumAssignmentsService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, serialNumAssignmentsDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = serialNumAssignmentsDomain;
     }
@@ -110,12 +108,12 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
                                 }
                                 this.domain.selectedListRow = null;
                                 this.domain.originalRecord = null;
-                                this.tipSharedService.uiRouter.stateService.go("app.serialnumassignments.serialnumassignmentslist", {},  { "reload": 'app.serialnumassignments.serialnumassignmentslist' });
+                                this.navigateWithReload("/app/serialnumassignments/serialnumassignmentslist", {});
                                 return;
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             if (!this.domain.serialNumAssignmentsGridData || this.domain.serialNumAssignmentsGridData.length == 0) {
-                                this.tipSharedService.uiRouter.stateService.go('app.serialnumassignments.serialnumassignmentsquery');
+                                this.navigate(['/app/serialnumassignments/serialnumassignmentsquery'], {});
                             }
                             return;
                         }

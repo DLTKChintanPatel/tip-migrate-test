@@ -1,7 +1,8 @@
-// LINT_TAG 1CBAE062DCCA4EEF95EFA82CE06E7497D6A4364F627B25AD52AC3CFD73800E32
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupNotificationService } from './ncTypeSetupNotification.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
@@ -9,10 +10,18 @@ import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from '../../ncTypeSetupCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'nc-type-setup-notifications-notification',
-	templateUrl: './ncTypeSetupNotification.html'
+	templateUrl: './ncTypeSetupNotification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipTrueFalseValueDirective
+    ],    
   })
 export class NcTypeSetupNotification extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;
@@ -21,9 +30,9 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
     moduleType: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 
-    constructor(public ncTypeSetupNotificationService: NcTypeSetupNotificationService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
-        super("ncTypeSetupNotification", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(public ncTypeSetupNotificationService: NcTypeSetupNotificationService, ncTypeSetupDomain: NcTypeSetupDomain,
+        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupNotification", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -98,12 +107,12 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -116,7 +125,7 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

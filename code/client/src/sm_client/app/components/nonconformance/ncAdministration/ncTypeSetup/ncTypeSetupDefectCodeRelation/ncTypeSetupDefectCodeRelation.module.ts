@@ -1,30 +1,33 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { DevExtremeModule } from "devextreme-angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { ModuleAccessGuard } from '../../../../../services/module-access.guard';
 
-import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.component';
-import { ncTypeSetupDefectCodeRelationState } from './ncTypeSetupDefectCodeRelation.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
+import { DevExtremeModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DefectCodeFindFormModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupDefectCodeRelationState
-      ]
-    }),
-  ],
-  declarations: [NcTypeSetupDefectCodeRelation],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DefectCodeFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class NcTypeSetupDefectCodeRelationModule { }
-
-export { NcTypeSetupDefectCodeRelationModule };
+export class NctypesetupdefectcoderelationModule {}

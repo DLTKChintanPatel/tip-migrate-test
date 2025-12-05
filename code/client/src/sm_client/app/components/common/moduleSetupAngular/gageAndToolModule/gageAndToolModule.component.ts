@@ -1,8 +1,10 @@
-// LINT_TAG A710EC41B9B764196A5A9085A945CE36963781CC35789F794D688CD64207FAE7
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GtPwadmin } from "src/sm_client/app/common/dataservice/domain/gtPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -56,10 +58,15 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
     stkRoomChecking?: boolean | string;
 }
 
-
 @Component({
     selector: 'gage-and-tool-module',
-    templateUrl: './gageAndToolModule.html'
+    templateUrl: './gageAndToolModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class GageAndToolModuleComponent {
     @Input() lang: any;
@@ -185,5 +192,4 @@ export class GageAndToolModuleComponent {
         this.initializeData();
     }
 }
-
 

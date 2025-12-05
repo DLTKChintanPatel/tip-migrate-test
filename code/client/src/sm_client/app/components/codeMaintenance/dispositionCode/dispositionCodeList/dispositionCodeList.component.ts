@@ -1,9 +1,9 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DispositionCodeListService } from './dispositionCodeList.service';
 import {DispositionCodeDomain, DispositionCodeDomainEventTypes} from '../dispositionCode.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -11,11 +11,17 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
-
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'disposition-code-list',
-	templateUrl: './dispositionCodeList.html'
-  })
+	templateUrl: './dispositionCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class DispositionCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dispositionCodeListService: DispositionCodeListService;
     domain: DispositionCodeDomain;
@@ -26,8 +32,8 @@ export class DispositionCodeList extends BaseComponentController implements OnIn
 
     constructor(dispositionCodeListService: DispositionCodeListService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dispositionCodeList", angularDataService, uiRouter, dispositionCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dispositionCodeList", angularDataService, navigationService, dispositionCodeDomain, tipSharedService, router);
 
         this.dispositionCodeListService = dispositionCodeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_DISPOSITION_CODE_GRID_CONTAINER;

@@ -37,7 +37,7 @@ import { Correct } from "../../common/dataservice/domain/correct.model";
     providedIn: "root"
 })
 export class ComplaintHandlingService {
-    constructor(private angularDataService: AngularDataService) {   
+    constructor(private angularDataService: AngularDataService) {
     }
 
     getChTypeList ( ) {
@@ -147,11 +147,11 @@ export class ComplaintHandlingService {
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {
         return this.angularDataService.getSupplierDefaultContacts(params).pipe(map(response => response.body));
     }
-    
+
     queryChList(params: QueryRequestDTO): Observable<ChListResponseDTO> {
         return this.angularDataService.queryChList(params).pipe(map(response => response.body));
     }
-    
+
     getCorrectRecord(params: CorrectiveActionRequestDTO, hideLoadPanel?: boolean): Observable<Correct> {
         return this.angularDataService.getCorrectRecord(params, hideLoadPanel).pipe(map(response => response.body));
     }
@@ -195,7 +195,7 @@ export class ComplaintHandlingService {
                     "dataSource":  subscriptionIdentifiers,
                     "valueExpr":   "subscriptionIdent",
                     "displayExpr": "subscriptionIdent"
-                },  
+                },
             },
             {
                 "alignment":    'center',
@@ -297,4 +297,4 @@ export class ComplaintHandlingService {
         ];
         return columns;
     }
-} 
+}

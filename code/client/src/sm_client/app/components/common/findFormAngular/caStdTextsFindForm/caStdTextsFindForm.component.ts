@@ -1,23 +1,32 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef} from '@angular/core';
-import { TipGridColumn} from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { StandardTextListRequestDTO } from "../../../../common/dataservice/dto/standardTextListRequestDTO.model";
-import { GStandardText } from "../../../../common/dataservice/domain/gStandardText.model";
-import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
+import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
+import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { Properties } from "devextreme/ui/html_editor";
 import { FindFormTextAttachmentUtils } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-ca-std-texts-find-form',
-  templateUrl: './caStdTextsFindForm.html'
+  templateUrl: './caStdTextsFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormTextAttachmentComponent,
+        FindFormGridComponent
+    ]
 })
-
 export class CaStdTextsFindFormComponent implements OnInit{
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GStandardText[]>();

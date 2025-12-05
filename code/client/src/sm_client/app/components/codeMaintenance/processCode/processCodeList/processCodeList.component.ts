@@ -1,24 +1,29 @@
-// LINT_TAG EBC1ACC2A7933655A106BA78713CFB679DF60A947FAA86DE45036F3DF704339E
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ProcessCodeDomain} from '../processCode.domain';
 import { ProcessCodeCommonController } from '../processCodeCommon.controller';
 import { ProcessCodeListService } from './processCodeList.service';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
     selector: 'process-code-list',
     templateUrl: './processCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class ProcessCodeList extends ProcessCodeCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -26,7 +31,7 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     processCodeGridContainer: string;
     processCodeGridGenericName: string;
@@ -37,14 +42,14 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(processCodeListService: ProcessCodeListService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('processCodeList', angularDataService, uiRouter, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('processCodeList', angularDataService, navigationService, processCodeDomain, tipSharedService, router);
         
         this.processCodeListService = processCodeListService;
         this.angularDataService = angularDataService;
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.processCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_CODE_GRID_CONTAINER;
@@ -129,7 +134,7 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -164,14 +169,14 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
         gridConfig.toolbar = this.processCodeGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navToFormViewTab();
@@ -207,4 +212,4 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
         }
         this.updateGridRow();
     }
-}
+}// Missing CommonModule export

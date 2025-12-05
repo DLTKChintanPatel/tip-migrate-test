@@ -1,38 +1,45 @@
-// LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
 'use strict';
-import $log from 'hlog';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ApprRejectFormViewService } from './apprRejectFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import {UIRouter} from '@uirouter/angular';
-import lodash from "lodash"
-import { GApprReject } from '../../../../common/dataservice/domain/gApprReject.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash'
+import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprReject.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'appr-reject-form-view',
-	templateUrl: './apprRejectFormView.html'
+	templateUrl: './apprRejectFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+    ]
 })
-
 export class ApprRejectFormView extends ApprRejectCommonController implements OnInit, OnDestroy {
 
     apprRejectFormViewService: ApprRejectFormViewService;
     domain: ApprRejectDomain;
     record: GApprReject;
     messageDialogBoxService: MessageDialogBoxService;
-    
 
-    constructor(apprRejectFormViewService: ApprRejectFormViewService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('apprRejectFormView', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(apprRejectFormViewService: ApprRejectFormViewService, apprRejectDomain: ApprRejectDomain,
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('apprRejectFormView', navigationService, apprRejectDomain, tipSharedService, router);
 
         this.apprRejectFormViewService = apprRejectFormViewService;
         this.domain = apprRejectDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -105,7 +112,6 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
 
     }
 
-
     dateToFrmtDateDetailedWithoutAmPm(date) {
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
@@ -119,10 +125,8 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             "isReactivating": false
         };
 
-
         this.apprRejectFormViewService.saveUpdateApprReject( params )
             .subscribe( data => {
-                $log.info( 'apprReject: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
@@ -146,13 +150,12 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             } );
     }
 
-  
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -167,8 +170,5 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
         return true;
     }
 
-
-
 }
-
 

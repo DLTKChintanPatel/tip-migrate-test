@@ -1,20 +1,27 @@
 'use strict';
-import $log from 'hlog';
 import { OnInit, Component, Input, ViewChild } from '@angular/core';
-import { SfeClockSubDTO } from 'src/sm_client/app/common/dataservice/domain/SfeClockSubDTO.model';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { SfeClockSubDTO } from 'src/sm_client/app/common/dataservice/domain/sfeClockSubDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../enums-angular';
 import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClockOffRequestDTO.model';
 
 @Component({
     selector: 'tip-sfe-multi-op-clock',
-    templateUrl: './tipSfeMultiOpClock.html'
-  })
+    templateUrl: './tipSfeMultiOpClock.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
+})
 export class TipSfeMultiOpClockComponent implements OnInit {
     @Input() parentScope: any;
     @Input() gridData: SfeClockSubDTO[];
@@ -32,7 +39,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
     ngOnInit(): void {
         this.multipleOperationClockOnWarningGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MULTIPLE_OPERATION_CLOCK_ON_WARNING_GRID_CONTAINER;
         this.multipleOperationClockOnWarningGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MULTIPLE_OPPERATION_CLOCK_ON_WARNING_GRID_GENERIC_NAME;
-        $log.info("SfeMultiOpClockController: ", this.parentScope);
+        // TODO: Fix hlog usage - $log.info("SfeMultiOpClockController: ", this.parentScope);
     }
 
     getMultipeOperationClockOnWarningGridConfig(): TipGridConfig<SfeClockSubDTO> {
@@ -139,7 +146,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
     }
 
     openMultiOpClockWarningModal(gridData): void {
-        $log.info("SOFT-UM-003 modal");
+        // TODO: Fix hlog usage - $log.info("SOFT-UM-003 modal");
         this.multipleOperationClockOnWarningGridData = gridData ? gridData : [];
         this.multipleOperationClockOnWarningGridConfig = this.getMultipeOperationClockOnWarningGridConfig();
         showModal('#multipleOperationClockOnWarning');

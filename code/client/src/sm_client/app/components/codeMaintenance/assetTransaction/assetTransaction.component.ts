@@ -1,10 +1,13 @@
 // LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import $log from 'hlog';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../utils/dateUtils';
 import { showModal } from '../../../utils/htmlComponentUtils';
@@ -16,23 +19,29 @@ import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav
 
 @Component({
 	selector: 'asset-transaction',
-    templateUrl: './assetTransaction.html'
+    templateUrl: './assetTransaction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class AssetTransactionComponent extends AssetTransactionCommonController implements OnInit, OnDestroy {
     domain: AssetTransactionDomain;
     angularDataService: AngularDataService;
     assetTransactionService: AssetTransactionService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("assetTransaction", angularDataService, uiRouter, assetTransactionDomain,  tipSharedService);
-        
+    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router){
+        super("assetTransaction", angularDataService, navigationService, assetTransactionDomain,  tipSharedService, router);
+
         this.domain = assetTransactionDomain;
-           this.angularDataService = angularDataService;
+        this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetTransactionService = assetTransactionService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (!this.vari) {
             this.initLanguage();
@@ -265,6 +274,18 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
         return this.domain.viewOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 
+    navToListTab() {
+        this.navigate(['/app/assettransaction/assettransactiongridview'], {});
+    }
+
+    navToQueryTab() {
+        this.navigate(['/app/assettransaction/assettransactionquery'], {});
+    }
+
+    navToFormViewTab() {
+        this.navigate(['/app/assettransaction/assettransactionformview'], {});
+    }
+
     convertCheckbox(value) {
         if (value == true) {
             return 'T';
@@ -283,16 +304,16 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
             let d = $.Deferred();
             d.resolve([]);
             return d.promise();
-        
+
        // return this.angularDataService.deleteAssetTransaction(params).then(result => result.data);
     }
 
     disabledSaveCancelButton() {
         return !this.domain.recordEdited || this.domain.viewOnly || (this.domain.newRecord == false && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
-    
+
     isNavigationButtonHidden(): boolean {
-        return this.tipSharedService.stateInfoService.getCurrentState() == "app.assettransaction.assettransactiongridview";
+        return this.tipSharedService.stateInfoService.getCurrentState() == "/app/assettransaction/assettransactiongridview";
     }
 
     setDataOnNavigation(data: TipNavigationEvent): void {
@@ -300,5 +321,4 @@ export class AssetTransactionComponent extends AssetTransactionCommonController 
         this.setRecord(assetTransactionrecord);
     }
 }
-
 

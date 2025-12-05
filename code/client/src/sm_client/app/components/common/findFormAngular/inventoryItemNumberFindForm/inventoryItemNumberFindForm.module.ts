@@ -1,7 +1,7 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { InventoryItemNumberFindFormComponent } from "./inventoryItemNumberFindForm.component";
@@ -10,16 +10,16 @@ import { PoNumberFindFormModule } from "../poNumberFindForm/poNumberFindForm.mod
 import { ReceiverFindFormModule } from "../receiverFindForm/receiverFindForm.module";
 import { WorkOrderFindFormModule } from "../workOrderFindForm/workOrderFindForm.module";
 import { PartNumberFindFormModule } from "../partNumberFindForm/partNumberFindForm.module";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetNumberFindFormModule } from "../assetNumberFindForm/assetNumberFindForm.module";
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
-        BrowserModule,
+        CommonModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         PoNumberFindFormModule,
@@ -28,14 +28,12 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         PartNumberFindFormModule,
         TipAttributeDirectivesModule,
         AssetNumberFindFormModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         InventoryItemNumberFindFormComponent
     ],
     exports: [
         InventoryItemNumberFindFormComponent
-    ]
+    ],
 })
 class InventoryItemNumberFindFormModule { }
 

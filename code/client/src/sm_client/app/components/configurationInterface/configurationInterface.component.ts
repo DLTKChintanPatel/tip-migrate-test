@@ -1,31 +1,39 @@
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { objectIsEmpty } from "../../utils/objectUtils";
+import { TipTrueFalseValueDirective } from "src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive";
+import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
-import $log from 'hlog';
-import lodash from "lodash";
-
-
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'configuration-interface',
-    templateUrl: './configurationInterface.html'
+    templateUrl: './configurationInterface.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        TipTrueFalseValueDirective
+    ],
 })
 export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     constructor(configurationInterfaceService: ConfigurationInterfaceService,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService) {
-        super("configurationInterface",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("configurationInterface",configurationInterfaceService,  domain, tipSharedService, router);
         
     }
     ngOnInit(): void {
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.configurationinterface") && this.name == 'configurationInterface') {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/configurationinterface") && this.name == 'configurationInterface') {
             this.domain.clear();
         } 
-        if (this.tipSharedService.uiRouter.globals.params.listData) {
-            this.domain.originalGridDataFromInterface = lodash.cloneDeep(this.tipSharedService.uiRouter.globals.params.listData);
+        if (this.tipSharedService.navigationService.getCurrentParams().listData) {
+            this.domain.originalGridDataFromInterface = lodash.cloneDeep(this.tipSharedService.navigationService.getCurrentParams().listData);
         } 
         super.onInit();
         super.activate();
@@ -46,11 +54,11 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

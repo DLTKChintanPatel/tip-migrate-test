@@ -1,10 +1,11 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcReportsHistoryService} from './ncReportsHistory.service';
 
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
@@ -28,16 +29,39 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncHistoryReportRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'nc-reports-history',
-    templateUrl: './ncReportsHistory.html'
+    templateUrl: './ncReportsHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        CommodityFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        DefectLocationFindFormComponent,
+        DepartmentFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        ReceiverFindFormComponent,
+        SupplierFindFormComponent,
+        WorkCenterFindFormComponent,
+        WorkOrderFindFormComponent
+    ],    
   })
 export class NcReportsHistory extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsHistoryService: NcReportsHistoryService;
@@ -45,7 +69,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     record: NcHistoryReportRequestDTO;
     partNumberMRUValues: string[];
@@ -139,8 +163,8 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
 
     constructor(ncReportsHistoryService: NcReportsHistoryService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncReportsHistory", ncReportsHistoryService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncReportsHistory", ncReportsHistoryService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
 
         this.domain = ncReportsDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -148,7 +172,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsHistoryService = ncReportsHistoryService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -507,7 +531,6 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
     defectLocationFindFormGridClickOK ( selectedRow : DefectLocationFindFormEvent ) {
         this.record.lineDefectLocation = selectedRow[0].defectLocation;
     }
-
 
     trackTabBy(obj: any) {
 		return obj.value;

@@ -1,31 +1,47 @@
-// LINT_TAG 6C4699CC0E4F1CF65AC3F90F97BA3BCB1D2BB411402318D6A851F4B243628794
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { RecordToolUsageService } from './recordToolUsage.service';
 import { RecordToolUsageDomain } from './recordToolUsage.domain';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { OperationFindFormComponent } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { StepOrderFindFormComponent, StepOrderFindFormEventType } from "../../../../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
-import { GOperation } from '../../../../../common/dataservice/domain/gOperation.model';
-import { isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { StepOrderFindFormComponent, StepOrderFindFormEventType } from "src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
+import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { listNullOrEmpty } from '../../../../../utils/listUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { WorkOrderRequestDTO } from '../../../../../common/dataservice/dto/workOrderRequestDTO.model';
-import { SaveUpdateRecordToolUsagesRequestDTO } from '../../../../../common/dataservice/dto/saveUpdateRecordToolUsagesRequestDTO.model';
+import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
+import { SaveUpdateRecordToolUsagesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateRecordToolUsagesRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
 	selector: 'record-tool-usage',
-	templateUrl: './recordToolUsage.html'
+	templateUrl: './recordToolUsage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        DxTextBoxModule,
+        WorkOrderFindFormComponent,
+        AssetNumberFindFormComponent,
+        OperationFindFormComponent,
+        StepOrderFindFormComponent
+    ],    
 })
 
 export class RecordToolUsage extends BaseComponentController implements OnInit, OnDestroy{
@@ -56,8 +72,8 @@ export class RecordToolUsage extends BaseComponentController implements OnInit, 
     @ViewChild(GridComponent) recordToolUsageDataGrid: GridComponent;
 
     constructor(recordToolUsageService: RecordToolUsageService, angularDataService: AngularDataService, recordToolUsageDomain: RecordToolUsageDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("recordToolUsage", angularDataService, uiRouter, recordToolUsageDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("recordToolUsage", angularDataService, navigationService, recordToolUsageDomain, tipSharedService, router);
         this.domain = recordToolUsageDomain;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;

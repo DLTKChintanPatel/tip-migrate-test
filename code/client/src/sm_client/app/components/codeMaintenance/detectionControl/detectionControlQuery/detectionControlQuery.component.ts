@@ -1,44 +1,49 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DetectionControlQueryService } from './detectionControlQuery.service';
 import {DetectionControlDomain} from '../detectionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'detection-control-query',
-	templateUrl: './detectionControlQuery.html'
-  })
-export class DetectionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './detectionControlQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
+export class DetectionControlQuery extends BaseComponentController {
     detectionControlQueryService: DetectionControlQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(detectionControlQueryService: DetectionControlQueryService, angularDataService: AngularDataService, 
-        detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControlQuery", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
+        detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("detectionControlQuery", angularDataService, navigationService, detectionControlDomain, tipSharedService, router);
         
         this.detectionControlQueryService = detectionControlQueryService;
         this.angularDataService = angularDataService;
         this.domain = detectionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
+    
     ngOnInit(): void {
         super.onInit();
     }
@@ -69,7 +74,6 @@ export class DetectionControlQuery extends BaseComponentController implements On
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             });
-
 
     }
 

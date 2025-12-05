@@ -1,9 +1,8 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { BrowserModule } from "@angular/platform-browser";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DevExtremeModule, DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { CopyMultiNcFormComponent } from "./copyMultiNcForm.component";
 import { LoginIdFindFormModule } from "../findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -23,13 +22,13 @@ import { ManufacturerFindFormModule } from "../findFormAngular/manufacturerFindF
 import { PartCriticalityFindFormModule } from "../findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
 import { PoNumberFindFormModule } from "../findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { BinLocationFindFormModule } from "../findFormAngular/binLocationFindForm/binLocationFindForm.module";
-import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
-        BrowserModule,
+        TipTrimSpaceModule,
         GridModule,
         DevExtremeModule,
         DxCheckBoxModule,
@@ -51,14 +50,12 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         PartCriticalityFindFormModule,
         PoNumberFindFormModule,
         BinLocationFindFormModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         CopyMultiNcFormComponent
     ],
     exports: [
         CopyMultiNcFormComponent
-    ]
+    ],
 })
 class CopyMultiNcFormModule { }
 

@@ -1,23 +1,31 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import DataSource from 'devextreme/data/data_source';
-import { TCMWORelationsRequestDTO } from './../../../../common/dataservice/dto/tCMWORelationsRequestDTO.model';
-import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
+import { TCMWORelationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWORelationsRequestDTO.model';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TcmWorkOrderRelationService } from './../tcmWorkOrderRelation.service';
 import { TipSharedService } from './../../../../sharedTools/tipSharedService.service';
 import { TcmWorkOrderRelationListService } from './tcmWorkOrderRelationList.service';
 import { TcmWorkOrderRelationDomain } from './../tcmWorkOrderRelation.domain';
 import { TcmWorkOrderRelationCommonController } from './../tcmWorkOrderRelationCommon.controller';
-import { TCMWORelationDTO } from './../../../../common/dataservice/dto/tCMWORelationDTO.model';
+import { TCMWORelationDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWORelationDTO.model';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GridHelper } from './../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from './../../../tipBasicComponents/grid/grid.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'tcm-work-order-relation-list',
-    templateUrl: './tcmWorkOrderRelationList.html' 
+    templateUrl: './tcmWorkOrderRelationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],     
 })
 
 export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -32,8 +40,8 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
     @ViewChild(GridComponent) tcmWorkOrderRelationListGrid: GridComponent;
 
     constructor(private tcmWorkOrderRelationListService: TcmWorkOrderRelationListService, public domain: TcmWorkOrderRelationDomain, 
-        public tipSharedService: TipSharedService, public tcmWorkOrderRelationService: TcmWorkOrderRelationService) {
-        super("tcmWorkOrderRelationList", domain, tipSharedService, tcmWorkOrderRelationService);
+        public tipSharedService: TipSharedService, public tcmWorkOrderRelationService: TcmWorkOrderRelationService, router: Router) {
+        super("tcmWorkOrderRelationList", domain, tipSharedService, tcmWorkOrderRelationService, router);
 
         this.mapSource = null;
         this.tcmWorkOrderGridData = [];
@@ -146,7 +154,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.tcmWorkOrderRelationListGrid.getGridInstance();
 
@@ -188,14 +196,14 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW || this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
                 e.component.selectRows([this.domain.currentSelectedRecord], false);
             }
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW || this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
                     return;
@@ -211,23 +219,23 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
                 }
 
                 if (gridDoubleClick(e)) {
-                    $log.info(e);
+                    // TODO: Fix hlog usage - $log.info(e);
                 }
             }
         };
 
         gridConfig.onRowInserted = (e) => {
             let newRowData = e.data;
-            $log.info(newRowData);
+            // TODO: Fix hlog usage - $log.info(newRowData);
         };
         gridConfig.onRowUpdated = (e) => {
-            $log.info("Row Updated", e);
+            // TODO: Fix hlog usage - $log.info("Row Updated", e);
         };
         gridConfig.onRowRemoved = (e) => {
-            $log.info("Row Deleted", e);
+            // TODO: Fix hlog usage - $log.info("Row Deleted", e);
         };
         gridConfig.onInitNewRow = (e) => {
-            $log.info('New row initiated');
+            // TODO: Fix hlog usage - $log.info('New row initiated');
         };
 
         gridConfig.stateStoring = this.tcmWorkOrderRelationListGridHelper.initGridStateStoring();

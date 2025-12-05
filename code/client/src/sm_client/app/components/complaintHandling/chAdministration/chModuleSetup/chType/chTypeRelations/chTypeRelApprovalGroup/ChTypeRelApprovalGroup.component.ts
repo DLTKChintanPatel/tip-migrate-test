@@ -1,8 +1,10 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelApprovalGroupService } from './ChTypeRelApprovalGroup.service';
 import { ChTypeService } from '../../chType.service';
@@ -19,7 +21,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import dxDataGrid, { CellClickEvent, EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { ChTypeToApprovalGroupDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupDTO.model';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ChTypeToApprovalGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupListRequestDTO.model';
 import { ChTypeToApprovalGroupSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupSaveUpdateRequestDTO.model';
 import { ChTypeToApprovalGroupDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupDeleteRequestDTO.model';
@@ -27,7 +28,14 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
     selector: 'ch-type-rel-approval-group',
-    templateUrl: './ChTypeRelApprovalGroup.html'
+    templateUrl: './ChTypeRelApprovalGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReassigneeFindFormComponent,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToApprovalGroupDTO, ChTypeDomain, ChTypeRelApprovalGroupService> {
@@ -56,8 +64,8 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
     }
 
     constructor(public relationService: ChTypeRelApprovalGroupService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelApprovalGroup", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelApprovalGroup", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -140,7 +148,7 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
             ChTypeDomain, ChTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e: CellClickEvent) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("groupId", "allowEditing", false);
@@ -162,7 +170,7 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -241,7 +249,7 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
     }
 
     onApprovalGroupValueChanged(e: ValueChangedEvent): void {
-        $log.info('onApprovalGroupValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onApprovalGroupValueChanged: ', e);
         this.selectedRelation.groupId = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

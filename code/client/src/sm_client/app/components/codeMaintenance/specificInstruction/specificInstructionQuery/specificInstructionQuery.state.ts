@@ -1,10 +1,13 @@
-// // LINT_TAG 310C0FC797D654905775EDC50F30E19BE801F7526ED4E733F0AA4454F17E28A2
-'use strict';
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
+// Original UI-Router state:
+/*
+// 'use strict';
+
 import { SpecificInstructionQueryComponent } from "./specificInstructionQuery.component";
 
-export const specificInstructionQueryState: Ng2StateDeclaration = { 
   name: "app.codemaintenance.specificinstruction.specificinstructionquery",
   url: "/specificinstructionquery",
   component: SpecificInstructionQueryComponent,
@@ -13,3 +16,21 @@ export const specificInstructionQueryState: Ng2StateDeclaration = {
   },
 };
 
+*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'specificinstructionquery',
+//   loadComponent: () => import('./specificinstructionquery.component').then(m => m.SpecificInstructionQueryComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/specificinstructionquery'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('specificInstructionQuery')])

@@ -1,45 +1,52 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { EventsQueryService } from './eventsQuery.service';
 import {EventsDomain} from '../events.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS} from '../../../common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import {EventsCommonController} from "../eventsCommon.controller";
-import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListRequestDTO.model";
-
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'events-query',
-    templateUrl: './eventsQuery.html'
+    templateUrl: './eventsQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
-export class EventsQueryComponent extends EventsCommonController implements OnInit, OnDestroy {
+export class EventsQueryComponent extends EventsCommonController {
     eventsQueryService: EventsQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(eventsQueryService: EventsQueryService,
-                eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsQuery", eventsDomain, tipSharedService);
-
+                eventsDomain: EventsDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, router: Router) {
+        super("eventsQuery", eventsDomain, tipSharedService, router);
+        
         this.eventsQueryService = eventsQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = eventsDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
 
+    
     ngOnInit(): void {
         super.onInit();
     }

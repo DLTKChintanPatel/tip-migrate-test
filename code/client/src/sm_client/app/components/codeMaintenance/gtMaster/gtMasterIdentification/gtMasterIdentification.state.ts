@@ -1,11 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterIdentificationComponent } from "./gtMasterIdentification.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterIdentificationComponent } from './gtMasterIdentification.component';
 
-export const gtMasterIdentificationState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmasteridentification',
-    url: '/gtmasteridentification',
-    component: GtMasterIdentificationComponent,
-    params:   {
-        "creationInitiated": false
-    }
-}
+export const gtMasterIdentificationRoute: Route = {
+  path: 'gtmasteridentification',
+  component: GtMasterIdentificationComponent
+};
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gtmaster.gtmasteridentification"
+UI-Router: url: "/gtmasteridentification"
+Angular Router: path: "gtmasteridentification"
+*/

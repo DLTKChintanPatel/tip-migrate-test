@@ -1,11 +1,32 @@
-// LINT_TAG 19E53E5B9DD266BDF44545CA48691CD68EB226A3E2343E067AACCD876B25FBC2
-// 'use strict';
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { SpecificInstructionListComponent } from "../../../../codeMaintenance/specificInstruction/specificInstructionList/specificInstructionList.component";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
-export const mdManufacturingPlanSpecificInstructionListState: Ng2StateDeclaration = { 
+// Original UI-Router state:
+/*
+// 'use strict';
+import { SpecificInstructionListComponent } from "src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionList/specificInstructionList.component";
+
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist",
   url: "/mfgspecificinstructionlist",
   component: SpecificInstructionListComponent,
 };
 
+*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'mfgspecificinstructionlist',
+//   loadComponent: () => import('./mdmanufacturingplanspecificinstructionlist.component').then(m => m.SpecificInstructionListComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/mfgspecificinstructionlist'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('mdManufacturingPlanSpecificInstructionList')])

@@ -15,7 +15,8 @@ public class SubtierSupplierAddDTO {
     private String businessUnit;
     private String siteCode;
     private String newSubtierNumber;
-    
+    private String newSubtierSiteCode;
+
     public SubtierSupplierAddDTO() {}
 
     public String getSupplierNumber() {
@@ -49,7 +50,15 @@ public class SubtierSupplierAddDTO {
     public void setNewSubtierNumber(String newSubtierNumber) {
         this.newSubtierNumber = newSubtierNumber;
     }
-    
+
+    public String getNewSubtierSiteCode() {
+        return newSubtierSiteCode;
+    }
+
+    public void setNewSubtierSiteCode(String newSubtierSiteCode) {
+        this.newSubtierSiteCode = newSubtierSiteCode;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getNewSubtierNumber() == null) {

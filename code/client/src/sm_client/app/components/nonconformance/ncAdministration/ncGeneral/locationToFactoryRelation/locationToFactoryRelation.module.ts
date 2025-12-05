@@ -1,28 +1,33 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
-import { locationToFactoryRelationState } from "./locationToFactoryRelation.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { LocationToFactoryRelationComponent } from "./locationToFactoryRelation.component";
 import { LocationToFactoryRelationQueryModule } from "./locationToFactoryRelationQuery/locationToFactoryRelationQuery.module";
 import { LocationToFactoryRelationListModule } from "./locationToFactoryRelationList/locationToFactoryRelationList.module";
 import { LocationToFactoryRelationResultModule } from "./locationToFactoryRelationResult/locationToFactoryRelationResult.module";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    LocationToFactoryRelationQueryModule,
-    LocationToFactoryRelationListModule,
-    LocationToFactoryRelationResultModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    UIRouterModule.forChild({
-      states: [locationToFactoryRelationState]
-    }),
-  ],
-  declarations: [LocationToFactoryRelationComponent],
+    imports: [
+        FormsModule,
+        LocationToFactoryRelationQueryModule,
+        LocationToFactoryRelationListModule,
+        LocationToFactoryRelationResultModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        LocationToFactoryRelationComponent
+    ],
 })
 export class LocationToFactoryRelationModule {}

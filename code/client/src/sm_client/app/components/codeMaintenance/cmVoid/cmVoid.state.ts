@@ -1,9 +1,17 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CmVoid} from './cmVoid.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CmVoid } from './cmVoid.component';
 
-export const cmVoidState: Ng2StateDeclaration = { 
-  name: "app.cmvoid",
-  url: "/cmvoid",
+export const cmVoidRoute: Route = {
+  path: 'cmvoid',
   component: CmVoid,
-  abstract: true
+  children: [] // Abstract state converted to parent route with children
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.cmvoid"
+UI-Router: url: "/cmvoid"
+UI-Router: abstract: true
+Angular Router: path: "cmvoid" with children array
+*/

@@ -1,15 +1,15 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from '../../baseComponent.controller';
-
-import { UIRouter } from "@uirouter/core";
 import { MachineCodeDomain } from './machineCode.domain'
 
 export class MachineCodeCommonController extends BaseComponentController {
     domain: MachineCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, machineCodeDomain: MachineCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, machineCodeDomain, tipSharedService);
-
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
+        machineCodeDomain: MachineCodeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, machineCodeDomain, tipSharedService, router);
         this.domain = machineCodeDomain;
     }
 

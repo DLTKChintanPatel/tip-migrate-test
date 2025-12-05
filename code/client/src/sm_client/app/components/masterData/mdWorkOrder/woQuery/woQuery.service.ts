@@ -3,7 +3,6 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 
-
 @Injectable({
     providedIn: 'root'
 })
@@ -27,6 +26,5 @@ export class WOQueryService {
             map(response => response.body)
         );
     }
-    
 
 }

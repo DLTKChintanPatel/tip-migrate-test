@@ -1,40 +1,20 @@
-import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { DxCheckBoxModule, DxTemplateModule } from "devextreme-angular";
-import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { ProjectFindFormModule } from "../common/findFormAngular/projectFindForm/projectFindForm.module";
-import { RouteCodeFindFormModule } from "../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
-import { WorkCenterFindFormModule } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
-import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { WorkOrderTraveller } from "./workOrderTraveller.component";
-import { workOrderTravellerState } from "./workOrderTraveller.state";
+// MIGRATION: UI-Router removed
 
+// MIGRATION: Replacing UI-Router with Angular Router
+//
+import { RouterModule } from "@angular/router";
+
+// MIGRATION: State files will be converted to Angular Router routes
+//
+// MIGRATION: Standalone components now import their own dependencies
 @NgModule({
     imports: [
-        CommonModule,
-        DxCheckBoxModule,
-        FormsModule,
-		TipTrimSpaceModule,
-        PartNumberFindFormModule,
-        WorkOrderFindFormModule,
-        ProjectFindFormModule,
-        WorkCenterFindFormModule,
-        RouteCodeFindFormModule,
-        DxTemplateModule,
-        TipDownloadFileModule,
-        UIRouterModule.forChild({
-            states: [
-                workOrderTravellerState
-            ]
-        }),
-    ],
-    declarations: [WorkOrderTraveller]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+   path: '',
+  }
+])],
 })
-
-class WorkOrderTravellerModule {  }
-
-export { WorkOrderTravellerModule };
+export class WorkordertravellerModule {}

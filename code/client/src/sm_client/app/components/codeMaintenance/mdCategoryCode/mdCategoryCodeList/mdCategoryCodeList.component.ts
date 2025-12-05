@@ -1,32 +1,32 @@
-// LINT_TAG 872CBAB336BC65EB168F025CFF5BF6CC13721FD4A5D0ABAE4774315A8F0107D7
 'use strict';
 
-
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {  GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
-import {UIRouter} from '@uirouter/angular';
-
-
+import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import $log from 'hlog';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
 import { MDCategoryCodeListService } from './mdCategoryCodeList.service';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import lodash from 'lodash';
-
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'md-category-code-list',
-	templateUrl: './mdCategoryCodeList.html'
-  })
+	templateUrl: './mdCategoryCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent
+    ]
+})
 export class MDCategoryCodeList extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeListService: MDCategoryCodeListService;
     mdCategoryCodeListGridContainer: string;
@@ -37,19 +37,18 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     mdCategoryCodeListGridConfig: TipGridConfig<any>;
     mdCategoryCodeGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(mdCategoryCodeListService: MDCategoryCodeListService, angularDataService: AngularDataService,
-        mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdCategoryCodeList", mdCategoryCodeListService,angularDataService, messageDialogBoxService,uiRouter, mdCategoryCodeDomain, tipSharedService);
+
+    constructor(mdCategoryCodeListService: MDCategoryCodeListService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("mdCategoryCodeList", mdCategoryCodeListService,angularDataService, messageDialogBoxService,navigationService, mdCategoryCodeDomain, tipSharedService, router);
         this.mdCategoryCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_CONTAINER;
         this.mdCategoryCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
         this.mdCategoryCodeListService = mdCategoryCodeListService;
         this.originalGridData = [];
         this.domain = mdCategoryCodeDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();
@@ -105,7 +104,6 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -121,16 +119,14 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
             this.originalGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
-        
         gridConfig.onSelectionChanged = (e) => {
             this.domain.deleteDisable = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.codemaintenance.mdcategorycode.mdcategorycodeformview");
+                    this.navigate(['/app/codemaintenance/mdcategorycode/mdcategorycodeformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

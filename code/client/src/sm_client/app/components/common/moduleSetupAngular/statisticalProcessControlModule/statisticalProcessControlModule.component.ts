@@ -1,6 +1,8 @@
-// LINT_TAG 333A08A1D6C935BFAA45DBF61AC8DD582B69693127F72AD6D851BBDA070B6C5F
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { StatisticalProcessControlModuleService } from "./statisticalProcessControlModule.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
@@ -12,7 +14,13 @@ import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
 
 @Component({
     selector: 'statistical-process-control-module',
-    templateUrl: './statisticalProcessControlModule.html'
+    templateUrl: './statisticalProcessControlModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 export class StatisticalProcessControlModuleComponent {
     @Input() lang: any;
@@ -25,7 +33,6 @@ export class StatisticalProcessControlModuleComponent {
     statisticalProcessControl: SpcPwadmin = {};
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('statisticalProcessControlModule') statisticalProcessControlModule: ElementRef;
-
 
     constructor(private statisticalProcessControlModuleService: StatisticalProcessControlModuleService, private tipSharedService: TipSharedService) {
         this.name = 'statisticalProcessControlModule';
@@ -98,4 +105,4 @@ export class StatisticalProcessControlModuleComponent {
 
 type CheckboxFieldsType = {
     modSpecificMotd?: boolean;
-}
+}// Missing CommonModule export

@@ -1,31 +1,41 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 // var template = require('./countryCodeFormView.html');
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CountryCodeFormViewService } from './countryCodeFormView.service';
 import { CountryCodeDomain } from '../countryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
-import { SaveCountryCodeRequestDTO } from '../../../../common/dataservice/dto/saveCountryCodeRequestDTO.model';
+import { SaveCountryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCountryCodeRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCountryCode.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'country-code-form-view',
-    templateUrl: './countryCodeFormView.html'
+    templateUrl: './countryCodeFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
-export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class CountryCodeFormView extends BaseComponentController {
     countryCodeFormViewService: CountryCodeFormViewService;
     angularDataService: AngularDataService;
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newCountryCodeRecord: any;
     record: any;
     vari: any[];
@@ -35,8 +45,8 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
 
     constructor(countryCodeFormViewService: CountryCodeFormViewService, angularDataService: AngularDataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("countryCodeFormView", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("countryCodeFormView", angularDataService, navigationService, countryCodeDomain, tipSharedService, router);
 
         this.countryCodeFormViewService = countryCodeFormViewService;
         this.domain = countryCodeDomain;
@@ -94,11 +104,11 @@ export class CountryCodeFormView extends BaseComponentController implements OnIn
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,45 +1,67 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SpecificCriteriaDomain} from './specificCriteria.domain';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { SpecificCriteriaService } from './specificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import lodash from 'lodash';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import * as lodash from 'lodash';
 import { SpecificCriteriaCommonController } from './specificCriteriaCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import $log from 'hlog';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
 import { IpCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaBaseRequestDTO.model';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { RouterLink, Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
-    templateUrl: './specificCriteria.html'
-  })
+    templateUrl: './specificCriteria.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        FormsModule,
+        CommonModule,
+        GridComponent,
+        RouterLink,
+        OperationFindFormComponent,
+        ProcessFindFormComponent,
+        CustomerFindFormComponent,
+        PartNumberFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
     vari: any[];
     domain: SpecificCriteriaDomain;
     specificCriteriaService: SpecificCriteriaService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
@@ -81,14 +103,14 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     tabUrlMap: Map<string, string> = new Map();
 
     constructor(specificCriteriaService: SpecificCriteriaService,
-        specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("specificCriteria", specificCriteriaDomain, tipSharedService, specificCriteriaService);
+        specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("specificCriteria", specificCriteriaDomain, tipSharedService, specificCriteriaService, router);
         this.domain = specificCriteriaDomain;
         this.specificCriteriaService = specificCriteriaService;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.specCritWizListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
         this.specCritWizListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
         this.newSpecCritGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
@@ -101,6 +123,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         super.onInit();
         this.domain.clear();
         this.domain.fromWorkInstruction = this.tipSharedService.stateInfoService.getCurrentState().includes('workinstruction');
+        this.domain.fromWorkInstructionRouting = this.tipSharedService.stateInfoService.getCurrentState().includes("/app/workinstruction/workinstructionsteprelation");
         this.domain.updateTabInfo();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.prevSpecCritList = [];
@@ -124,8 +147,8 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
     ngAfterViewInit(): void {
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.specificcriteria") 
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.workinstruction")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/specificcriteria") 
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/workinstruction")) {
             this.domain.ipSetup = null;
         }
         this.getIpPwAdmin();
@@ -159,7 +182,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     getIpPwAdmin () {
         if ( !this.domain.ipPwadmin) {
             this.specificCriteriaService.getIPPwAdmin().subscribe( data => {
-                $log.info( "getIpPwAdmin: ", data );
+                // TODO: Fix hlog usage - $log.info( "getIpPwAdmin: ", data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -318,7 +341,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         };
         gridConfig.height = window.innerHeight - 205;
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.selectedCritCopyFromList = e.selectedRowsData;
             this.prevSpecCritList = lodash.cloneDeep(e.selectedRowsData);
         };
@@ -649,14 +672,14 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     }
 
     updateNcTabUrls(fromSfe: boolean = false): void {
-        this.tabUrlMap.set("ncList", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenclist" : "app.nonconformance.nclist"); 
-        this.tabUrlMap.set("ncIdentification", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencidentification" : "app.nonconformance.ncidentification"); 
-        this.tabUrlMap.set("ncDiscrepancy", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy" : "app.nonconformance.ncdiscrepancy"); 
-        this.tabUrlMap.set("ncCauseCorrectiveAction", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction" : "app.nonconformance.nccausecorrectiveaction"); 
-        this.tabUrlMap.set("ncDisposition", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencdisposition" : "app.nonconformance.ncdisposition"); 
-        this.tabUrlMap.set("ncApprovals", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencapprovals" : "app.nonconformance.ncapprovals"); 
-        this.tabUrlMap.set("ncClosure", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencclosure" : "app.nonconformance.ncclosure"); 
-        this.tabUrlMap.set("ncActionHistory", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencactionhistory" : "app.nonconformance.ncactionhistory"); 
+        this.tabUrlMap.set("ncList", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfenclist" : "/app/nonconformance/nclist");
+        this.tabUrlMap.set("ncIdentification", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencidentification" : "/app/nonconformance/ncidentification");
+        this.tabUrlMap.set("ncDiscrepancy", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencdiscrepancy" : "/app/nonconformance/ncdiscrepancy");
+        this.tabUrlMap.set("ncCauseCorrectiveAction", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfenccausecorrectiveaction" : "/app/nonconformance/nccausecorrectiveaction");
+        this.tabUrlMap.set("ncDisposition", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencdisposition" : "/app/nonconformance/ncdisposition");
+        this.tabUrlMap.set("ncApprovals", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencapprovals" : "/app/nonconformance/ncapprovals");
+        this.tabUrlMap.set("ncClosure", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencclosure" : "/app/nonconformance/ncclosure");
+        this.tabUrlMap.set("ncActionHistory", fromSfe ? "/app/shopfloorexecution/sfenonconformance/sfencactionhistory" : "/app/nonconformance/ncactionhistory");
     }
 
 	reactivateSelectedRecord() {
@@ -673,4 +696,4 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
                 }
             });
     }
-}
+}// Missing CommonModule export

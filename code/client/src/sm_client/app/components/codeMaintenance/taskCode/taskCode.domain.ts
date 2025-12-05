@@ -1,10 +1,10 @@
-// LINT_TAG 286FD29A744B931374928EDF559692834747AD9E5EF125EC75B13585FC358BE0
 'use strict'
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
 import { isNull } from 'lodash';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type TaskCodeDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 
  | 'DELETE_DATA'
@@ -16,7 +16,6 @@ export type TaskCodeDomainEventTypes = 'SET_WARNING_MESS'
     providedIn: 'root'
 })   
 export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, any> implements DomainInterface {
-   
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
@@ -39,7 +38,6 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
       this.clear();
     }
 
-    
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
@@ -55,13 +53,12 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
         });
     }
 
-
     clear() {
         this.active = true;
         this.queryData = {
             "active": true,
             "usingChildren": false,
-        }
+        };
         this.currentSelectedRecord = {};
         this.recordEdited = false;
         this.newRecord = false;
@@ -88,7 +85,6 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
         this.newRecord = false;
         this.saveDataDisable = true;
     }
-
 
     public getTaskCodeGridState(): any {
         return this.taskCodeGridState;
@@ -135,7 +131,6 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
 
 }
 
-
 interface Query {
     active?: boolean; 
     usingChildren?: boolean;
@@ -143,5 +138,4 @@ interface Query {
     taskDesc?: string,
     skillLevel?: string,
 }
-
 

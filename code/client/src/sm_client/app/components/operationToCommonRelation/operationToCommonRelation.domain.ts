@@ -1,12 +1,11 @@
-// LINT_TAG 62BC6DB143CCDEDE3DB0E836C55DE44B4708509D5BE0A5ED1B7B703B020B159A
 'use strict';
-import $log from 'hlog';
 import {EventQueueService} from "../../appEvent/event.queue.service";
-import {GOperation} from "../../common/dataservice/domain/gOperation.model";
-import {OperationCodeQueryRequestDTO} from "../../common/dataservice/dto/operationCodeQueryRequestDTO.model";
-import {OperationCodeToCommonCriteriaResponseListDTO} from "../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseListDTO.model";
-import {OperationCodeToCommonCriteriaResponseDTO} from "../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
+import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import {OperationCodeQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/operationCodeQueryRequestDTO.model";
+import {OperationCodeToCommonCriteriaResponseListDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseListDTO.model";
+import {OperationCodeToCommonCriteriaResponseDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
 import {Injectable} from "@angular/core";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type OperationToCommonRelationDomainEventTypes = 'OPERATION_RECORD_CHANGED';
 @Injectable({
@@ -103,9 +102,5 @@ export class OperationToCommonRelationDomain extends EventQueueService<Operation
         this.operationToCriteriaCurrentIndex = index;
     }
 
-
-
 }
-
-
 

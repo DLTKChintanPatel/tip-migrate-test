@@ -1,18 +1,31 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GtInventoryListRequestDTO } from "../../../../common/dataservice/dto/gtInventoryListRequestDTO.model";
-import { GtInventory } from "../../../../common/dataservice/domain/gtInventory.model";
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { GtInventoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtInventoryListRequestDTO.model";
+import { GtInventory } from "src/sm_client/app/common/dataservice/domain/gtInventory.model";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-consumable-inventory-find-form',
-  templateUrl: './consumableInventoryFindForm.html'
+  templateUrl: './consumableInventoryFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        FormsModule
+    ]
 })
 
 export class ConsumableInventoryFindFormComponent implements OnInit {
@@ -152,4 +165,4 @@ type FindFormDataType = {
     qtyOnHand?: number;
     unitOfMeasure?: string;
     lastActivity?: Date;
-}
+}// Missing CommonModule export

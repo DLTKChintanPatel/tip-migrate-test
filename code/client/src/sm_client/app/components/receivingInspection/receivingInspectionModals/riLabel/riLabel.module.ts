@@ -1,23 +1,19 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { RiLabel } from "./riLabel.component";
 import { RiLabelService } from "./riLabel.service";
-import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+// import { TipDownloadFileModule } from './riLabel.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipDownloadFileModule
-],
-  declarations: [RiLabel],
-  
-  exports:[RiLabel],
-  providers: [RiLabelService],
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        RiLabel],
+    exports: [RiLabel],
+    providers: [RiLabelService],
 })
-export class RiLabelModule { }
-
+export class RiLabelModule {}
 

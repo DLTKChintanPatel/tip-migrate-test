@@ -1,8 +1,16 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { FindFormService } from '../findForm.service';
 
 @Component({
   selector: 'find-form-button-row',
-  templateUrl: './findFormButtonRow.html'
+  templateUrl: './findFormButtonRow.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class FindFormButtonRowComponent {
     @Input() lang: any;
@@ -14,9 +22,9 @@ export class FindFormButtonRowComponent {
     @Output() onClearClicked= new EventEmitter();
     @Output() onQueryClicked= new EventEmitter();
     @Output() onOkClicked= new EventEmitter();
-    
+
     constructor() {
-      
+
     }
 
     okClicked() {

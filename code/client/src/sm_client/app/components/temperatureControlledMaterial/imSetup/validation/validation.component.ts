@@ -1,24 +1,37 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupDomain} from '../imSetup.domain';
 import {ValueChangedEvent} from 'devextreme/ui/text_box';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
-import {
-    NotificationTemplateFindFormComponent
-} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { NotificationTemplateFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {LocationFindFormComponent} from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {ValidationService} from "./validation.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {isNullOrEmptyZeroAsNotNull} from "../../../../utils/objectUtils";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {isNullOrEmptyZeroAsNotNull} from "src/sm_client/app/utils/objectUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'imsetup-validation',
-    templateUrl: './validation.html'
+    templateUrl: './validation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        LocationFindFormComponent,
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class Validation extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain;
@@ -36,9 +49,8 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     selectMultipleLocation: boolean;
     moduleType: string;
 
-
-    notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
 
     @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(e: NotificationTemplateFindFormComponent) {
         this.notificationTemplateFindForm.componentSetter(e);
@@ -48,8 +60,8 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(validationService: ValidationService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super("validation", imSetupDomain, tipSharedService);
+    constructor(validationService: ValidationService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("validation", imSetupDomain, tipSharedService, router);
 
         this.domain = imSetupDomain;
         this.validationService = validationService;

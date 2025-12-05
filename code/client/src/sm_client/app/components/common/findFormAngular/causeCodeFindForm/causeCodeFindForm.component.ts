@@ -1,18 +1,29 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormCauseCodeRequestDTO } from '../../../../common/dataservice/dto/findFormCauseCodeRequestDTO.model';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { FindFormCauseCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormCauseCodeRequestDTO.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 
 @Component({
   selector: 'tip-cause-code-find-form',
-  templateUrl: './causeCodeFindForm.html'
+  templateUrl: './causeCodeFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent
+    ]
 })
 
 export class CauseCodeFindFormComponent implements OnInit {
@@ -84,9 +95,8 @@ export class CauseCodeFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'appliesToSampling',
                 caption:   this.lang.APPLIES_TO_AUTO,
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -154,4 +164,4 @@ type CauseCodeFindFormDataType = {
     description?: string;
 }
 
-export type CauseCodeFindFormEvent = GCauseCodes[];
+export type CauseCodeFindFormEvent = GCauseCodes[];// Missing CommonModule export

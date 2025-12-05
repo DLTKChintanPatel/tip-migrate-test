@@ -1,18 +1,29 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GetProcessCodesRequestDTO } from "../../../../common/dataservice/dto/getProcessCodesRequestDTO.model";
-import { GProcessCode } from "../../../../common/dataservice/domain/gProcessCode.model";
+import { GetProcessCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/getProcessCodesRequestDTO.model";
+import { GProcessCode } from "src/sm_client/app/common/dataservice/domain/gProcessCode.model";
 
 @Component({
   selector: 'tip-process-find-form',
-  templateUrl: './processFindForm.html'
+  templateUrl: './processFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent
+    ]
 })
 
 export class ProcessFindFormComponent implements OnInit {
@@ -151,8 +162,8 @@ export class ProcessFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESSS_UNIT,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -229,4 +240,4 @@ type FindFormDataType = {
     internalSpecificationRevision?: string;
 }
 
-export type ProcessFindFormEvent = GProcessCode[];
+export type ProcessFindFormEvent = GProcessCode[];// Missing CommonModule export

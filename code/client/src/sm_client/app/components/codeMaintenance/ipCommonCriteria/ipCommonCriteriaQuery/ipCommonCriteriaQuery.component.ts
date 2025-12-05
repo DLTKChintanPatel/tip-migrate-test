@@ -1,6 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
@@ -11,23 +15,36 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import { CommonCriteriaFindFormComponent } from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
-import { CriteriaClassCodeFindFormComponent } from "../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.component";
-import { DefectLocationFindFormComponent } from "../../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
-import { LoginIdFindFormComponent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { SkillLevelFindFormComponent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
+import { CommonCriteriaFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
+import { CriteriaClassCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.component";
+import { DefectLocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { SkillLevelFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { IpCommonCriteriaQueryService } from "./ipCommonCriteriaQuery.service";
-
-
-
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ip-common-criteria-query',
-    templateUrl: './ipCommonCriteriaQuery.html'
-  })
+    templateUrl: './ipCommonCriteriaQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        DefectLocationFindFormComponent,
+        LoginIdFindFormComponent,
+        SkillLevelFindFormComponent,
+        CommonCriteriaFindFormComponent,
+        CriteriaClassCodeFindFormComponent,
+        CapitalizeDirective
+    ]
+})
 export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     skillLevelMRUValues: string[];
@@ -63,11 +80,8 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
         this.criteriaClassCodeFindForm.componentSetter(element);
     }
 
-
-
-    constructor(ipCommonCriteriaQueryService: IpCommonCriteriaQueryService, angularDataService: AngularDataService,
-        uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaQuery", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+    constructor(ipCommonCriteriaQueryService: IpCommonCriteriaQueryService, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
+        super("ipCommonCriteriaQuery", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router); 
 
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
         this.ipCommonCriteriaQueryService = ipCommonCriteriaQueryService;
@@ -106,7 +120,7 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
                 this.ipCommonCriteriaDomain.setCurrentGridResults( lodash.cloneDeep(this.ipCommonCriteriaDomain.criteriaGridData) );
                 this.ipCommonCriteriaDomain.newQueryExecuted = true;
                 this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-                this.tipSharedService.uiRouter.stateService.go( 'app.ipcommoncriteria.ipcommoncriterialist' );
+                this.navigate(['/app/ipcommoncriteria/ipcommoncriterialist'], {});
             }
         } );
     }
@@ -198,8 +212,6 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
-
-
 
 }
 

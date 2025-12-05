@@ -1,13 +1,25 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'supplier-comm-admin-body-text',
-    templateUrl: './bodytext.html'
+    templateUrl: './bodytext.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class Bodytext extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
@@ -15,8 +27,8 @@ export class Bodytext extends SupplierCommAdminCommonController implements OnIni
     @ViewChild("trendsParagraphTextEditor") trendsParagraphTextEditor: DxHtmlEditorComponent;
     @ViewChild("goalsTextEditor") goalsTextEditor: DxHtmlEditorComponent;
 
-    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
-        super("commBody", supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("commBody", supplierCommAdminDomain, tipSharedService, router);
 
         this.domain = supplierCommAdminDomain;
     }

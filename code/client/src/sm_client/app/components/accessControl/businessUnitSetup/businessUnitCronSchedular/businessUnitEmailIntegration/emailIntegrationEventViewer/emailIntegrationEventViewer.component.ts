@@ -1,5 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { GEmailMsgWeb } from "src/sm_client/app/common/dataservice/domain/gEmailMsgWeb.model";
 import { TEmailOptions } from "src/sm_client/app/common/dataservice/domain/tEmailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
@@ -21,12 +24,19 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationEventViewerService } from "./emailIntegrationEventViewer.service";
-import $log from 'hlog';
-
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'email-integration-event-viewer',
     templateUrl: './emailIntegrationEventViewer.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipDateFieldModule
+    ],    
 })
 export class EmailIntegrationEventViewerComponent extends BusinessUnitEmailIntegrationCommonController
 implements OnInit, AfterViewInit, OnDestroy {
@@ -55,8 +65,8 @@ implements OnInit, AfterViewInit, OnDestroy {
 
     constructor(private emailIntegrationEventViewerService: EmailIntegrationEventViewerService, 
      public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
-     tipSharedService: TipSharedService) {
-        super("emailIntegrationEventViewer", domain, businessSetupDomain, tipSharedService);
+     tipSharedService: TipSharedService, router: Router) {
+        super("emailIntegrationEventViewer", domain, businessSetupDomain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -65,7 +75,6 @@ implements OnInit, AfterViewInit, OnDestroy {
         this.agentServerList = [];
         this.agentInfoListEmail = {};
         this.TEmailOptions = {};
-
 
         this.eventViewerEmailRecordGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER;
         this.eventViewerEmailRecordGenericName = GRID_CONTAINERS_GENERIC_NAMES.EVENT_VIEWER_EMAIL_RECORD_GENERIC_NAME;
@@ -81,7 +90,6 @@ implements OnInit, AfterViewInit, OnDestroy {
             this.getEmailMsg();
         });
 
-
         this.getAgentDetailForEmail();
         this.getAgentServerList();
         this.getEmailMsg();
@@ -92,7 +100,6 @@ implements OnInit, AfterViewInit, OnDestroy {
            this.eventViewerEmailRecordGenericName, this.gridComponent.getGridInstance() );
         this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig();
 
-        
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -203,8 +210,6 @@ implements OnInit, AfterViewInit, OnDestroy {
         return gridConfig;
     }
 
-   
-
     emailModalShow() {
         this.modalMessageText = (this.currentSelectedMsg.content ? this.currentSelectedMsg.content : '');
         showModal('#emailViewerModal')
@@ -249,11 +254,11 @@ implements OnInit, AfterViewInit, OnDestroy {
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -268,11 +273,9 @@ implements OnInit, AfterViewInit, OnDestroy {
         return true;
     }
 
-
 }
-
 
 interface GEmailMsgWebExt extends GEmailMsgWeb {
     createdDate?: string;
     sentMsgDate?: string;
-}
+}// Missing CommonModule export

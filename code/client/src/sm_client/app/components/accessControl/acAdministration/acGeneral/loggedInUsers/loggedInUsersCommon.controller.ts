@@ -1,17 +1,18 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
 import { LoggedInUsersDomain } from "./loggedInUsers.domain";
 
 export class LoggedInUsersCommonController extends BaseComponentController{
     domain: LoggedInUsersDomain;
 
-    constructor(name: string, loggedInUsersDomain:LoggedInUsersDomain , tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, loggedInUsersDomain, tipSharedService);
+    constructor(name: string, loggedInUsersDomain:LoggedInUsersDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, loggedInUsersDomain, tipSharedService, router);
         this.domain = loggedInUsersDomain;
     }
 
     navToTab(url: string): void {
-        this.uiRouter.stateService.go(url);
+        this.router.navigate([this.convertStateToRoute(url)]);
     }
 
     showWarningMessage(msg: string) {

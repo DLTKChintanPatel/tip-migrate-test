@@ -5,19 +5,27 @@ import { CommonCalibrationService } from './commonCalibration.svc';
 import { CommonCalibrationDomain } from './commonCalibration.domain';
 import { CommonCalibrationCommonController } from './commonCalibrationCommon.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
 import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router } from '@angular/router';
 @Component({
     selector: 'common-calibration',
-    templateUrl: './commonCalibration.html'
+    templateUrl: './commonCalibration.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
 })
 export class CommonCalibrationComponent extends CommonCalibrationCommonController  implements OnInit, OnDestroy {
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     
-    constructor(commonCalibrationService: CommonCalibrationService, domain: CommonCalibrationDomain, tipSharedService: TipSharedService) {
-        super('commonCalibration', domain, commonCalibrationService, tipSharedService);
+    constructor(commonCalibrationService: CommonCalibrationService, domain: CommonCalibrationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('commonCalibration', domain, commonCalibrationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

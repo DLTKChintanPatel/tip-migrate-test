@@ -1,8 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import CustomStore from "devextreme/data/custom_store";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -10,8 +13,7 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitAutoSamplingDomain } from "../businessUnitAutoSampling.domain";
 import { BusinessUnitAutoSamplingService } from "../businessUnitAutoSampling.service";
 import { AgentLogService } from "./agentLog.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { BusinessUnitAutoSamplingCommonController } from "../businessUnitAutoSamplingCommon.controller";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
@@ -28,7 +30,13 @@ const AGENT_STATUS_OPTIONS = {
 
 @Component({
     selector: 'agent-log',
-    templateUrl: "./agentLog.html"
+    templateUrl: "./agentLog.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController implements OnInit, AfterViewInit, OnDestroy {
 
@@ -43,8 +51,8 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
 
     constructor(private agentLogService: AgentLogService, businessUnitAutoSamplingService: BusinessUnitAutoSamplingService,
-    public domain: BusinessUnitAutoSamplingDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-        super("agentLog", businessUnitAutoSamplingService, domain, businessSetupDomain, tipSharedService);
+    public domain: BusinessUnitAutoSamplingDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super("agentLog", businessUnitAutoSamplingService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -132,13 +140,11 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
 
     }
 
-
     getGridConfigs(): TipGridConfig<AgentLogDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
         gridConfig.dataSource = this.customStore as any;
-        
-    
+
         gridConfig.remoteOperations = {
             "paging": true
         }; 
@@ -157,7 +163,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
         gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         return gridConfig;
@@ -222,9 +228,8 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
                 } else if (data.agentInfoList && data.agentInfoList.length) {
                     lodash.merge(this.domain.agentData, data.agentInfoList[0]);
                     // this.gridAgentLogConfig.dataSource.reload();
-                
-       
+
                 }
             });
     }
-}
+}// Missing CommonModule export

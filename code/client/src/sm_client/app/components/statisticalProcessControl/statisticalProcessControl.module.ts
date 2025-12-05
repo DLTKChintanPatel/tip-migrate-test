@@ -1,22 +1,24 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import {SpcParametersModule} from "./spcAdministration/spcModuleSetup/spcParameters/spcParameters.module";
 import { SpcPastResultsModule } from "./spcProcess/spcPastResults/spcPastResults.module";
-import { statisticalProcessControlState } from "./statisticalProcessControl.state";
-import { UIRouterModule } from "@uirouter/angular";
-import { StatisticalProcessControlComponent } from "./statisticalProcessControl.component";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { StatisticalProcessControlComponent  } from './statisticalProcessControl.component';
 
 @NgModule({
-  imports: [
-    SpcParametersModule,
-    SpcPastResultsModule,
-    UIRouterModule.forChild({
-      states: [
-        statisticalProcessControlState
-      ]
-  }),
-  ],
-  declarations: [StatisticalProcessControlComponent],
-  
+    imports: [
+        SpcParametersModule,
+        SpcPastResultsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        StatisticalProcessControlComponent
+    ],
 })
 class StatisticalProcessControlModule { }
 

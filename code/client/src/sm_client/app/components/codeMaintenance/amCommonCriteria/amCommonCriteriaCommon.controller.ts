@@ -1,19 +1,22 @@
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+
 import { BaseCommonCriteriaController } from "../../baseControllers/baseCommonCriteria.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { UIRouter } from "@uirouter/angular";
 import { AmCommonCriteriaDomain } from "./amCommonCriteria.domain";
 import { AmCommonCriteriaService } from "./amCommonCriteria.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { ExtendedAmCommCrit } from "src/sm_client/app/common/dataservice/domain/amCommCrit.model";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { GetAuditCommonCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model";
 
 export class AmCommonCriteriaCommonController extends BaseCommonCriteriaController {
-    constructor(moduleName: string, angularDataService: AngularDataService, uiRouter: UIRouter,
-        public domain: AmCommonCriteriaDomain, public tipSharedService: TipSharedService, public amCommonCriteriaService: AmCommonCriteriaService) {
-        super(moduleName, angularDataService, uiRouter, domain, tipSharedService);
+    constructor(moduleName: string, angularDataService: AngularDataService, navigationService: NavigationService,
+        public domain: AmCommonCriteriaDomain, public tipSharedService: TipSharedService, public amCommonCriteriaService: AmCommonCriteriaService, router: Router) {
+        super(moduleName, angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     getCommonCriteriaList(queryActiveInactive: boolean): Promise<ExtendedAmCommCrit[]> {

@@ -1,10 +1,17 @@
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FmeEscalation } from './fmeEscalation.component';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FmeEscalation} from './fmeEscalation.component';
-
-export const fmeEscalationState: Ng2StateDeclaration = { 
-  name: "app.fmeescalation",
-  url: "/fmeescalation",
+export const fmeEscalationRoute: Route = {
+  path: 'fmeescalation',
   component: FmeEscalation,
-  abstract: true
+  children: [] // Abstract state converted to parent route with children
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.fmeescalation"
+UI-Router: url: "/fmeescalation"
+UI-Router: abstract: true
+Angular Router: path: "fmeescalation" with children array
+*/

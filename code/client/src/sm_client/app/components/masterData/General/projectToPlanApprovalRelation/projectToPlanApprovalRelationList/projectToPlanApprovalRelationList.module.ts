@@ -1,22 +1,25 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
-import { projectToPlanApprovalRelationListState } from './projectToPlanApprovalRelationList.state';
-import { ProjectToPlanApprovalRelationList } from './projectToPlanApprovalRelationList.component';
-import {GenericCodeMaintenanceListModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        projectToPlanApprovalRelationListState
-      ]
-    }),
-  ],
-  declarations: [ProjectToPlanApprovalRelationList]
+    imports: [
+        GenericCodeMaintenanceListModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class ProjectToPlanApprovalRelationListModule { }
-
-export { ProjectToPlanApprovalRelationListModule };
+export class ProjecttoplanapprovalrelationlistModule {}

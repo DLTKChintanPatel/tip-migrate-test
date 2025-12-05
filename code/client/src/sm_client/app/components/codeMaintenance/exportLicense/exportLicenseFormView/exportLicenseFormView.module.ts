@@ -1,24 +1,30 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { exportLicenseFormViewState } from './exportLicenseFormView.state';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ExportLicenseFormView } from './exportLicenseFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
-import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
-import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
-import { ExportClassificationFindFormModule } from '../../../common/findFormAngular/exportClassificationFindForm/exportClassificationFindForm.module';
-import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { ExportClassificationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/exportClassificationFindForm/exportClassificationFindForm.module';
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-    declarations: [ExportLicenseFormView],
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         DxCheckBoxModule,
@@ -28,13 +34,11 @@ import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/t
         GridModule,
         ExportClassificationFindFormModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                exportLicenseFormViewState
-            ]
-        }),
-        TipInfoDrilldownModule
-    ]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TipInfoDrilldownModule,
+        ExportLicenseFormView
+    ],
 })
 class ExportLicenseFormViewModule { }
 

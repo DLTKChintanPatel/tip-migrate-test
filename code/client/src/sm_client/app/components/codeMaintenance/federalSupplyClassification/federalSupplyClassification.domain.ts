@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type FederalSupplyClassificationDomainEventTypes = DomainEventTypes;
 
@@ -21,7 +21,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData
+    queryData: FederalSupplyClassificationQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -40,7 +40,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.federalsupplyclassification", "FEDERAL_SUPPLY_CLASSIFICATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/federalsupplyclassification", "FEDERAL_SUPPLY_CLASSIFICATION");
         this.clear();
     }
 

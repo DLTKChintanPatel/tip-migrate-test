@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
 import { LocationToWorkCenterRelationDomain } from "../locationToWorkCenterRelation.domain";
 import { LocationToWorkCenterRelationService } from "../locationToWorkCenterRelation.service";
 import { LocationToWorkCenterRelationCommonController } from "../locationToWorkCenterRelationCommon.component"; 
@@ -9,18 +10,21 @@ import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/component
 import { DOMAIN_EVENT_TYPES } from "src/sm_client/app/components/common/enums-angular";
 import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLocationCodes.model";
-
 @Component({
     selector: 'location-to-work-center-relation-list',
-    templateUrl: './locationToWorkCenterRelationList.html'
+    templateUrl: './locationToWorkCenterRelationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
 })
 export class LocationToWorkCenterRelationListComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     gridInfo: CodeMaintenanceGridInfo<GLocationCodes> = {};
 
     constructor(public locationToWorkCenterRelationListService: LocationToWorkCenterRelationListService, locationToWorkCenterRelationService: LocationToWorkCenterRelationService, 
-        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToWorkCenterRelationList', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService);
+        locationToWorkCenterRelationDomain: LocationToWorkCenterRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToWorkCenterRelationList', locationToWorkCenterRelationDomain, locationToWorkCenterRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {

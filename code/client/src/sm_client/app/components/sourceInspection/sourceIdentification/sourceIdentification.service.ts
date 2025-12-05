@@ -6,7 +6,6 @@ import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice
 import { SiInitiateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siInitiateRequestDTO.model";
 import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
 
-
 @Injectable({
     providedIn: 'root'
 })

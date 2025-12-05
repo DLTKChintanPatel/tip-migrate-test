@@ -1,25 +1,38 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MassDocReassignmentQueryService } from './massDocReassignmentQuery.service';
-import {MassDocReassignmentDomain} from '../massDocReassignment.domain';
-import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
-import BaseComponentController from '../../../../../baseComponent.controller';
-import lodash from 'lodash';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import {MassDocReassignmentDomain} from 'src/sm_client/app/components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.domain';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import * as lodash from 'lodash';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { MassDocReassignQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massDocReassignQueryRequestDTO.model';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'mass-doc-reassignment-query',
-	templateUrl: './massDocReassignmentQuery.html'
+	templateUrl: './massDocReassignmentQuery.html',
+    standalone: true,
+    imports: [
+        LoginIdFindFormComponent,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        ReassigneeFindFormComponent
+    ],
+    
   })
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentQueryService: MassDocReassignmentQueryService;
@@ -27,7 +40,7 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     vari: any[];
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     moduleListForAssignedTo: any;
     moduleListForAuthor: any;
@@ -38,14 +51,14 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
     constructor(massDocReassignmentQueryService: MassDocReassignmentQueryService, angularDataService: AngularDataService, 
-        massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignmentQuery", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("massDocReassignmentQuery", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService, router);
         
         this.massDocReassignmentQueryService = massDocReassignmentQueryService;
         this.angularDataService = angularDataService;
         this.domain = massDocReassignmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.moduleListForAssignedTo = [

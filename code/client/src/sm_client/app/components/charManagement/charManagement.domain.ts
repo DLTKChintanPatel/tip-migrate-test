@@ -1,29 +1,28 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { GCharMngmntBubbles } from '../../common/dataservice/domain/gCharMngmntBubbles.model';
-import { GCharMngmntPartNumRel } from '../../common/dataservice/domain/gCharMngmntPartNumRel.model';
-import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
-import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
-import { CharManagementQueryRequestDTO } from '../../common/dataservice/dto/charManagementQueryRequestDTO.model';
-import { GCharMangMentQueryDTO } from '../../common/dataservice/dto/gCharMangMentQueryDTO.model';
+import { GCharMngmntBubbles } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntBubbles.model';
+import { GCharMngmntPartNumRel } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntPartNumRel.model';
+import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
+import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { CharManagementQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementQueryRequestDTO.model';
+import { GCharMangMentQueryDTO } from 'src/sm_client/app/common/dataservice/dto/gCharMangMentQueryDTO.model';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from '../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
-import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CharManagementFormView } from './charManagementFormView/charManagementFormView.component';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CharManagementDomainEventTypes = DomainEventTypes | 'SAVE_RECORD' | 'RECORD_CHANGED';
 
@@ -37,7 +36,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     currentSelectedRecord: GCharMangMentQueryDTO;
     originalGridData: (GCharMangMentQueryDTO) [];
     newRecord: boolean;
-    queryData: CharManagementQueryType; //Add properties, or create a separate type for queryData
+    queryData: CharManagementQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -74,19 +73,15 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     charManagementListGridData: any;
     formViewScope: CharManagementFormView;
 
-
     constructor () {
         super();
         
         this.buIndependent = false;
-        
-        
+
         this.menuAccessKey = 'IPfrmIpCharacteristicManagement4';
 
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.charmanagement", "CHARECTERISTICS");
-        this.queryData = {};
-        
-        
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/charmanagement", "CHARECTERISTICS");
+
         this.originalGridData = [];
         this.gridSettings = {};
         this.currentGridResults = [];

@@ -183,7 +183,7 @@ License: You must have a valid license purchased only from themeforest(the above
 						function success(result) {
 						  console.log('Response ',result);
 						  if(result.messageType == 'INFO'){
-							  window.location.replace("index.spa.html#!/app/transfer");
+							  window.location.replace("index.spa.html#/app/transfer");
 						  }else{
 								$("#login_error").show();
 								$("#login_error").html("Error: "+result.message);

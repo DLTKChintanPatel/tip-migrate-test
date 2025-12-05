@@ -1,18 +1,26 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {PmrCorrectiveActionService} from "./pmrCorrectiveAction.service";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
-import {SupplierCaTransaction} from "../../../common/dataservice/domain/supplierCaTransaction.model";
-
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {SupplierCaTransaction} from "src/sm_client/app/common/dataservice/domain/supplierCaTransaction.model";
 
 @Component({
     selector: 'pmr-corrective-action',
-    templateUrl: './pmrCorrectiveAction.html'
+    templateUrl: './pmrCorrectiveAction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;
@@ -25,8 +33,8 @@ export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController i
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(pmrCorrectiveActionService: PmrCorrectiveActionService, processMonthlyResultsDomain: ProcessMonthlyResultsDomain,
-                tipSharedService: TipSharedService) {
-        super("PmrCorrectiveAction", processMonthlyResultsDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("PmrCorrectiveAction", processMonthlyResultsDomain, tipSharedService, router);
         this.pmrCorrectiveActionService = pmrCorrectiveActionService;
         this.domain = processMonthlyResultsDomain;
     }

@@ -487,7 +487,7 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
             component.instance.option(key, editorConfig[key]);
         }
     }
-    
+
     // Apply Quill-specific optimizations when the editor is ready
     component.instance.on('contentReady', () => {
         if (component.instance) {
@@ -497,7 +497,7 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
                 if (quillInstance.options && quillInstance.options.modules && quillInstance.options.modules.keyboard) {
                     quillInstance.options.modules.keyboard.delay = 0;
                 }
-                
+
                 // Reduce history overhead during typing
                 if (quillInstance.history) {
                     quillInstance.history.delay = 1000;
@@ -506,7 +506,7 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
             }
         }
     });
-    
+
     component.instance.repaint();
 }
 
@@ -529,7 +529,7 @@ Basically, it overrides the font attribute of pasted html.
 export function removeFontOnPasteFromHtml(quillInstane: any){
     // Instead of using a costly deep clone on every operation,
     // make a more efficient copy only of the attributes object
-    quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => { 
+    quillInstane.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => {
         delta.ops = delta.ops.map(op => {
             // Don't deep clone the entire operation, which is expensive
             if (op.attributes) {
@@ -667,14 +667,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                     const heightInput = dialog.querySelector('input[placeholder*="Height" i], input[aria-label*="Height" i]') as HTMLInputElement;
                                     const altInput = dialog.querySelector('input[placeholder*="Alternate" i], input[aria-label*="Alternate" i], textarea[placeholder*="Alternate" i]') as HTMLInputElement;
 
-                                    console.log('TIP Debug: Dialog values:', {
-                                        url: urlInput?.value,
-                                        width: widthInput?.value,
-                                        height: heightInput?.value,
-                                        alt: altInput?.value
-                                    });
-
-                                    // Let the original handler run first
+                                                                        // Let the original handler run first
                                     if (originalClick) {
                                         originalClick.call(updateButton, event);
                                     }

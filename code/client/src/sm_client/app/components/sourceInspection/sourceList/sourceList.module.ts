@@ -1,15 +1,20 @@
 
 
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
-import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { SourceListComponent } from "./sourceList.component";
-import { sourceListState } from "./sourceList.state";
+import { PoNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -19,13 +24,13 @@ import { sourceListState } from "./sourceList.state";
         PoNumberFindFormModule,
         TipPivotGridModule,
         QueryBuilderModule,
-        UIRouterModule.forChild({
-            states: [
-                sourceListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ SourceListComponent ]
 })
+export class SourceListModule {}
 
-export class SourceListModule {};

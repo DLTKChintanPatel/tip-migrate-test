@@ -42,6 +42,5 @@ export interface SAPOptions {
     ActivateWOCustomer?: boolean;
     allowablePersonnelType?: string;
     sapAgentServiceNames?: SAPAgentServiceName;
-    
 
 }

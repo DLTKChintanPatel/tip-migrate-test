@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
 export interface GTaskPlanTemplateLower extends BaseInterface {
      templateLLSN?: number;
      businessUnit?: string;

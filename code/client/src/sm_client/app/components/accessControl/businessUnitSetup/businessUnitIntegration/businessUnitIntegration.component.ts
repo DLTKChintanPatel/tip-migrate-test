@@ -1,19 +1,32 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitIntegrationService } from "./businessUnitIntegration.service";
-import $log from 'hlog';
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'business-unit-integration',
     templateUrl: './businessUnitIntegration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormComponent,
+        SkillLevelFindFormComponent,
+        TipAttributeDirectivesModule
+    ],    
 })
 export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     
@@ -32,8 +45,8 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
     }
 
     constructor(private businessUnitIntegrationService: BusinessUnitIntegrationService, public domain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService, businessUnitSetpuService: BusinessUnitSetupService) {
-        super("businessUnitIntegration", domain, tipSharedService, businessUnitSetpuService);
+        tipSharedService: TipSharedService, businessUnitSetpuService: BusinessUnitSetupService, router: Router) {
+        super("businessUnitIntegration", domain, tipSharedService, businessUnitSetpuService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -67,7 +80,6 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
         } ];
         this.limitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
-
 
     loadData(): void {
         this.screenIsViewOnly = false;
@@ -152,11 +164,11 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -171,5 +183,4 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
         return true;
     }
 
-
-}
+}// Missing CommonModule export

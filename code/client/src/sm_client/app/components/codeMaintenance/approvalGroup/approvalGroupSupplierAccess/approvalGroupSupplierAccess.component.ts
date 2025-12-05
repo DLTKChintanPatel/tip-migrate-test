@@ -1,30 +1,37 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupSupplierAccessService } from "./approvalGroupSupplierAccess.service";
-import  $log from 'hlog';
 import { ApprovalGroupSuppRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ApprGrSuppRelAddDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGrSuppRelAddDeleteRequestDTO.model";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupSuppRelDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelDTO.model";
 import { ApprGrSuppRelRecordDTO } from "src/sm_client/app/common/dataservice/dto/apprGrSuppRelRecordDTO.model";
 
-
-
 @Component({
     selector: 'approval-group-supplier-access',
-	templateUrl: './approvalGroupSupplierAccess.html'
+	templateUrl: './approvalGroupSupplierAccess.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        SupplierFindFormComponent
+    ]
 })
 export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -42,7 +49,6 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
     supplierHistoryGridConfig: TipGridConfig<ApprovalGroupSuppRelDTO>;
     supplierAccessGridHelper: GridHelper;
     supplierHistoryGridHelper: GridHelper;
-    
 
     @ViewChild(GridComponent) supplierAccessGridComponent: GridComponent;
     @ViewChild(GridComponent) supplierHistoryGridComponent: GridComponent;
@@ -53,9 +59,8 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
     }
 
-
-    constructor(public approvalGroupSupplierAccessService: ApprovalGroupSupplierAccessService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("approvalgroupsupplieraccess", approvalGroupService, domain,tipSharedService );
+    constructor(public approvalGroupSupplierAccessService: ApprovalGroupSupplierAccessService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("approvalgroupsupplieraccess", approvalGroupService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
        super.onInit();
@@ -80,7 +85,6 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
         this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.supplierHistoryGridContainer, this.supplierHistoryGenericName, this.supplierHistoryGridComponent.getGridInstance());
 
-
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -99,7 +103,6 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T';
         this.loadApprovalGroupSupplierAccess();
 
-       
         this.mapSource = new DataSource({
             "store":    this.approvalGroupSupplierAccessGridData.slice(),
             "paginate": false
@@ -117,13 +120,13 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.supplierAccessGridComponent.getGridInstance();
 
             if (this.approvalGroupSupplierAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.currentSelectedSupplierAccessRecord;
@@ -146,7 +149,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.approvalGroupSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
                                 this.currentSelectedSupplierAccessRecord = this.approvalGroupSupplierAccessGridData[0];
@@ -160,7 +163,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.currentSelectedSupplierAccessRecord = e.data;
                 this.changeSelectedRow();
@@ -169,7 +172,6 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
 
         gridConfig.stateStoring = this.supplierAccessGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.supplierAccessGridHelper.getToolBarConfig(gridConfig.columns);
-       
 
         return gridConfig;
     }
@@ -280,7 +282,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
 
@@ -362,11 +364,11 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -382,5 +384,4 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
     }
 
 }
-
 

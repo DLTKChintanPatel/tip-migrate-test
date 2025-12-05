@@ -1,14 +1,18 @@
-// LINT_TAG 24EC2296AA17B358074A282758938609DDBF8A2C3E660B06384F5BBEA6E9E0BF
-
-import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { environment } from 'src/environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 
 @Component({
   selector: 'tip-help-modal',
-  templateUrl: './tipHelpModal.html'
+  templateUrl: './tipHelpModal.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class TipHelpModalComponent implements OnInit, OnDestroy {
     vari: any;
@@ -25,7 +29,7 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
 	}
 
     ngOnInit(): void {
-        $log.info('TipHelpModal On Init');
+        // TODO: Fix hlog usage - $log.info('TipHelpModal On Init');
         if (!this.userData) {
             this.userData = this.angularDataService.getUser().getUserData();
         }
@@ -35,7 +39,7 @@ export class TipHelpModalComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        $log.info('TipHelpModal On Destroy');
+        // TODO: Fix hlog usage - $log.info('TipHelpModal On Destroy');
         this.modalName = "";
         this.fileData = "";
         this.fileHelpPage="";

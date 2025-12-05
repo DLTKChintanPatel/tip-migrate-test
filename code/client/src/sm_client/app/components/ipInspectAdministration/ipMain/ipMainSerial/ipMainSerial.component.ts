@@ -1,8 +1,10 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import lodash from "lodash";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { Router } from '@angular/router';import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { IpMainDomain, SerialListType } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
@@ -12,8 +14,8 @@ import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
-import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "../../../common/tipTwoPaneForm/tipTwoPaneForm.component";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
+import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { SerialDispositionRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialDispositionRequestDTO.model";
@@ -21,12 +23,19 @@ import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { IPInspectRecord } from "src/sm_client/app/common/dataservice/dto/iPInspectRecord.model";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
-
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ip-main-serial',
-    templateUrl: './ipMainSerial.html'
+    templateUrl: './ipMainSerial.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipTwoPaneFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string;
@@ -53,11 +62,10 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     @ViewChild(GridComponent) traceBySerialGridComponent: GridComponent;
     @ViewChild(TipTwoPaneFormComponent) twoPanForm: TipTwoPaneFormComponent;
 
-
     constructor(private ipMainSerialService: IpMainSerialService,public domain: IpMainDomain, tipSharedService: TipSharedService
-        , ipMainService: IpMainService) {
+        , ipMainService: IpMainService, router: Router) {
 
-        super('ipMainSerial', ipMainService, domain, tipSharedService);
+        super('ipMainSerial', ipMainService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -68,27 +76,26 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
           this.serialGridComponent.getGridInstance() )
         this.ipMaintenanceSerialGridConfig = this.getSerialGridConfig();
 
-        
     }
     ngOnDestroy(): void {
        super.onDestroy();
     }
 
     onConstructor(): void {
-       
+
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_MAIN_SERIAL_GRID_CONTAINER;
         this.ipSerialGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_MAIN_SERIAL_GRID_GENERIC_NAME;
-    
+
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.activate();
-     
+
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_CANCEL', () => {
             this.cancelChanges();
         });
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_SAVE', () => {
             this.saveSerials();
         });
-       
+
     }
 
     activate(): void {
@@ -220,7 +227,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             "mode": 'cell'
         };
         gridConfig.height = 350;
-      
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -344,7 +351,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             this.numberOfSn = this.traceBySerialGridData.length;
             this.disOkRemoveSerialBtn = this.numberOfSn == 0;
             this.traceBySerialGridComponent.getGridInstance().refresh();
-        
+
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SELECT_THE_SERIAL_NUMBER"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -465,7 +472,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     }
 
     isReadOnly(): boolean {
-        return this.domain.inspectDetails.ipRec.rStatus == 'I'; 
+        return this.domain.inspectDetails.ipRec.rStatus == 'I';
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
@@ -487,7 +494,4 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         }
         return true;
     }
-
-
-
 }

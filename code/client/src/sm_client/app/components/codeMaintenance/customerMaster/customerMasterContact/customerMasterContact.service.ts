@@ -1,12 +1,12 @@
 'use strict';
 
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
-import {CustomerMasterDeleteContactRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeleteContactRequestDTO.model";
-import {CustomerMasterSaveContactRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveContactRequestDTO.model";
-import {CustomerSiteContactRequestDTO} from "../../../../common/dataservice/dto/customerSiteContactRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {CustomerMasterDeleteContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeleteContactRequestDTO.model";
+import {CustomerMasterSaveContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveContactRequestDTO.model";
+import {CustomerSiteContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerSiteContactRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

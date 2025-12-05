@@ -1,17 +1,25 @@
 'use strict';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersService} from './spcParameters.service';
 import {SpcParametersDomain} from './spcParameters.domain';
 import {SpcParametersCommonController} from "./spcParametersCommon.controller";
-import lodash from "lodash";
-import {SpcSetupSaveRequestDTO} from "../../../../../common/dataservice/dto/spcSetupSaveRequestDTO.model";
+import * as lodash from 'lodash';
+import {SpcSetupSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/spcSetupSaveRequestDTO.model";
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
-
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'spc-parameters',
-    templateUrl: './spcParameters.html'
+    templateUrl: './spcParameters.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceTabsComponent,
+        CommonModule,
+        DownloadModuleTypeSettingsComponent
+    ]
 })
 export class SpcParameters extends SpcParametersCommonController implements OnInit, OnDestroy {
     spcParametersService: SpcParametersService;
@@ -21,8 +29,8 @@ export class SpcParameters extends SpcParametersCommonController implements OnIn
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(spcParametersService: SpcParametersService, spcParametersDomain: SpcParametersDomain,
-                tipSharedService: TipSharedService) {
-        super("SpcParameters", spcParametersDomain, tipSharedService);
+                tipSharedService: TipSharedService, protected router: Router) {
+        super("SpcParameters", spcParametersDomain, tipSharedService, router);
 
         this.domain = spcParametersDomain;
         this.userData = this.angularDataService.getUser().getUserData();

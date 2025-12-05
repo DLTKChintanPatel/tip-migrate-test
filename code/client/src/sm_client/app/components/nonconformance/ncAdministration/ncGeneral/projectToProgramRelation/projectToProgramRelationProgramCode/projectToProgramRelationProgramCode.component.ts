@@ -1,15 +1,16 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProjectToProgramRelationProgramCodeService } from './projectToProgramRelationProgramCode.service';
 import { ProjectToProgramRelationDomain } from '../projectToProgramRelation.domain';
-import $log from 'hlog';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
@@ -22,6 +23,7 @@ import { ProjectProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/p
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
 import { ProjectProgramRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDeleteRequestDTO.model';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 interface ProgramCodeToSave extends GProgramCode {
     gprojectProgramRelPk?: number
@@ -29,14 +31,22 @@ interface ProgramCodeToSave extends GProgramCode {
 
 @Component({
     selector: 'project-to-program-relation-program-code',
-    templateUrl: './projectToProgramRelationProgramCode.html'
+    templateUrl: './projectToProgramRelationProgramCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        DxTextBoxModule,
+        ProgramFindFormComponent
+    ]   
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService;
     angularDataService: AngularDataService;
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     relationDataEdited: boolean = false;
     relationNewRecord: boolean = false;
@@ -58,11 +68,10 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
 
-    
     constructor(projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService, angularDataService: AngularDataService,
         projectToProgramRelationDomain: ProjectToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, projectToProgramRelationService: ProjectToProgramRelationService) {
-        super("projectToProgramRelationProgramCode", projectToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, projectToProgramRelationService: ProjectToProgramRelationService, router: Router) {
+        super("projectToProgramRelationProgramCode", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService, router);
 
         this.projectToProgramRelationProgramCodeService = projectToProgramRelationProgramCodeService;
         this.domain = projectToProgramRelationDomain;
@@ -105,7 +114,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
             });
     }
 
-
     loadGridConfigAndData() {
         this.projectToProgramRelGridConfig = this.getListGridConfigs();
         this.loadProjectToProgramData();
@@ -130,7 +138,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -154,7 +161,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -188,7 +194,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             if (this.relationDataEdited == true && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -220,7 +225,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
             }
         });
     }
-
 
     addProgramCodeRelation() {
         this.relationDataEdited = true;
@@ -278,7 +282,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         }
     }
 
-
     saveProjectToProgramRel(recordsToSave: ProgramCodeToSave[]) {
         let requestParams = this.prepareSaveRequestParams(recordsToSave);
         let params: ProjectProgramRelSaveRequestDTO = requestParams.params;
@@ -308,7 +311,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         }
     }
 
-    
     isNewProgramCodeAlreadyExists(newProgramCode: string) {
         let exists = false;
         for (let j = 0; j < this.projectToProgramRelationGridData.length; j++) {
@@ -407,7 +409,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         this.programFindFormComponent.showFindForm(findFormParams, false);
     }
 
-
     findFormOkClicked(data: ProgramFindFormEvent) {
         if (this.multiSelectProgramFindForm) {
             this.saveProjectToProgramRel(data);
@@ -475,13 +476,12 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         return this.relationDataEdited == false || this.domain.isViewOnly();
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

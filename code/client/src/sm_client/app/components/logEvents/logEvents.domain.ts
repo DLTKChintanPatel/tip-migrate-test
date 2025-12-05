@@ -1,21 +1,21 @@
-// LINT_TAG E2BB62C01B0E377DB4B37E481EBA3ED774789CFF07DFB6FF9F1207441413D53B
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-import { TempEmptyModel } from "../../common/dataservice/domain/tempEmptyModel.model";
+import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { CodeMaintenanceDomainInterface } from "../../interfaces/codeMaintenanceDomain.interface";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { DomainEventTypes, TabInfo } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceUtils } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {SnLogEventDTO} from "../../common/dataservice/dto/snLogEventDTO.model";
-import {SnLogEventSummaryDTO} from "../../common/dataservice/domain/snLogEventSummaryDTO.model";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {SnLogEventDTO} from "src/sm_client/app/common/dataservice/dto/snLogEventDTO.model";
+import {SnLogEventSummaryDTO} from "src/sm_client/app/common/dataservice/domain/snLogEventSummaryDTO.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LogEventsDomainEventTypes = DomainEventTypes
     | "SAVE_CONFIGURATION"
@@ -42,6 +42,10 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     originalGridData: (SnLogEventSummaryDTO) [];
     newRecord: boolean;
     queryData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
+        segment:string;
+        segmentResult:string;
+    };
+    userData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
         segment:string;
         segmentResult:string;
     };
@@ -98,12 +102,20 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
                 "name": "logEvents",
                 "url": "app.logevents.logeventslogevent",
                 "title": "LOG_EVENTS"
-            },
-        ]
+            }]
     }
 
     clear (): void {
         this.queryData = {
+            active: true,
+            partNumber:"",
+            serialNumber:"",
+            workOrder:"",
+            eventType:"",
+            segment:"",
+            segmentResult:"",
+        };
+        this.userData = {
             active: true,
             partNumber:"",
             serialNumber:"",
@@ -235,6 +247,15 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
             segment:"",
             segmentResult:"",
         };
+        this.userData = {
+            active: true,
+            partNumber:"",
+            serialNumber:"",
+            workOrder:"",
+            eventType:"",
+            segment:"",
+            segmentResult:"",
+        };
     }
 
     createRecord() {
@@ -262,7 +283,6 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     getUiConfig () {
         return this.uiConfig;
     }
-
 
     getOriginalLogEventGridData(): SnLogEventDTO[] {
         return this.originalLogEventGridData;
@@ -296,6 +316,4 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         this.currentLogEventIndex = value;
     }
 }
-
-
 

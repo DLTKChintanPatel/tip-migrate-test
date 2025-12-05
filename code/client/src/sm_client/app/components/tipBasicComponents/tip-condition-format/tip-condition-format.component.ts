@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef} from '@angular/core';
-import $log from 'hlog';
-import { map } from 'rxjs/operators';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { map } from 'rxjs/operators';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent } from './tip-condition-format.types';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
@@ -17,8 +17,14 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
   selector: 'tip-condition-format',
-  templateUrl: './tip-condition-format.html'
-})
+  templateUrl: './tip-condition-format.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipConditionFormatDetailComponent,
+        TipConditionFormatListComponent
+    ],})
 export class TipConditionFormatComponent implements AfterViewInit {
     @Input() lang: Map<string, string>;
     @Input() isQueryViewOnly: boolean;
@@ -135,7 +141,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         };
 
         this.tipSharedService.angularDataService.saveConditionalFormat(params).pipe(map(response => response.body)).subscribe(data => {
-            $log.info('saveConditionalFormat: ', data);
+            // TODO: Fix hlog usage - $log.info('saveConditionalFormat: ', data);
             if (data.message) {
                 this.showWarningModal(data.message);
             } else {
@@ -568,4 +574,4 @@ export class TipConditionFormatComponent implements AfterViewInit {
         this.warningMessage = this.lang[message] ? this.lang[message] : message;
         showModal("#cfWarningMess");
     }
-}
+}// Missing CommonModule export

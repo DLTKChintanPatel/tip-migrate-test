@@ -1,7 +1,7 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtEscalationQueryService } from './gtEscalationQuery.service';
 import {GtEscalationDomain} from '../gtEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,12 +11,23 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
 	selector: 'gt-escalation-query',
-	templateUrl: './gtEscalationQuery.html'
+	templateUrl: './gtEscalationQuery.html',
+    standalone: true,
+    imports: [
+    TipDateFieldModule,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    AssetNumberFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
+  ]
   })
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
@@ -26,8 +37,8 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
     constructor(private gtEscalationQueryService: GtEscalationQueryService, angularDataService: AngularDataService, 
-        gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtEscalationQuery", angularDataService, uiRouter, gtEscalationDomain, tipSharedService);
+        gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtEscalationQuery", angularDataService, navigationService, gtEscalationDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = gtEscalationDomain;
@@ -53,7 +64,7 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
         };
         this.gtEscalationQueryService.getGtEscalationResultList(params)
             .subscribe( data => {
-                $log.info( 'gtEscalationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'gtEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

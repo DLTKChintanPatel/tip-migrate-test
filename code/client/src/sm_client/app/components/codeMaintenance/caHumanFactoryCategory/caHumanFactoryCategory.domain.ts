@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CaHumanFactorCategory } from 'src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaHumanFactoryCategoryDomainEventTypes = DomainEventTypes;
 
@@ -22,7 +22,7 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
     currentSelectedRecord: CaHumanFactorCategory;
     originalGridData: (CaHumanFactorCategory) [];
     newRecord: boolean;
-    queryData: CaHumanFactoryCategoryQuery; 
+    queryData: CaHumanFactoryCategoryQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,7 +39,7 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
         this.buIndependent = false;
        
         this.menuAccessKey = 'CAfrmCaHumanFactorCategory168';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.cahumanfactorycategory", "HUMAN_FACTORY_CATEGORY");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/cahumanfactorycategory", "HUMAN_FACTORY_CATEGORY");
         this.clear();
     }
 

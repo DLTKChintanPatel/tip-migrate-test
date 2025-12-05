@@ -1,22 +1,30 @@
-// LINT_TAG E31B4367EF1907015F2870C4515DB1684151D660409FBF2B07C0C4F8B2291F44
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AssetRepairService} from './assetRepair.service';
 import {AssetRepairDomain} from './assetRepair.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { AssetRepairRequestDTO } from '../../../common/dataservice/dto/assetRepairRequestDTO.model';
-import { GtTypeGetRequestDTO } from '../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { AssetRepairRequestDTO } from 'src/sm_client/app/common/dataservice/dto/assetRepairRequestDTO.model';
+import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'asset-repair',
-    templateUrl: './assetRepair.html'
+    templateUrl: './assetRepair.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
 })
 
 export class AssetRepair extends BaseComponentController implements OnInit, OnDestroy{
@@ -25,20 +33,20 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: AssetRepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetRepairService: AssetRepairService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('assetRepair', angularDataService, uiRouter, assetRepairDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('assetRepair', angularDataService, navigationService, assetRepairDomain, tipSharedService, router);
         this.domain = assetRepairDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.assetRepairService = assetRepairService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.assetrepair")) {
+        this.navigationService = navigationService;
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/assetrepair")) {
             this.domain.clear();
         }
         super.activate();

@@ -1,8 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
-
-
 export interface NcTaskCode extends BaseInterface {
     ncTaskCodePk?: number;
     taskCode?: string;

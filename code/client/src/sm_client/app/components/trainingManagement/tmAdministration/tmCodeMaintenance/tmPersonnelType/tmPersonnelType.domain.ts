@@ -1,18 +1,16 @@
-// LINT_TAG 29016E4719CACF690F098736664F5522808F7F371D2D441198C84D00ADA7F453
 'use strict'
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
 import { isNull } from 'lodash';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmPersonnelTypeDomainEventTypes = 'SET_WARNING_MESS'
  | 'RECORD_CHANGED' 
  | 'DELETE_DATA'
   | 'SAVE_DATA' 
   | 'CANCEL_DATA'
    | 'CREATE_DATA';
-
-
 
 @Injectable({
     providedIn: 'root'
@@ -46,7 +44,7 @@ export class TmPersonnelTypeDomain extends EventQueueService<TmPersonnelTypeDoma
         this.queryData = {
             "active": true,
             "usingChildren": false
-        }
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -131,9 +129,7 @@ export class TmPersonnelTypeDomain extends EventQueueService<TmPersonnelTypeDoma
         this.currentRecordIndex = currentRecordIndex;
     }
 
-  
 }
-
 
 interface Query {
     active?: boolean; 

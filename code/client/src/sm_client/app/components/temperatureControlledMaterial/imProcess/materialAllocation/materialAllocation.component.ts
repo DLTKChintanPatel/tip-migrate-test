@@ -1,8 +1,7 @@
-import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
 import { MaterialAllocationService } from './materialAllocation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {
+import { Router } from '@angular/router';import {
     ExtdActiveWorkOrderResponseDTO,
     ExtdAddMaterialAllocationToGridResponseDTO,
     ExtdGetMaterialAllocationListResponseDTO,
@@ -11,16 +10,19 @@ import {
     MaterialAllocationDomain
 } from './materialAllocation.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
-import lodash from 'lodash';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import * as lodash from 'lodash';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TCMAllocationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmAllocationStatusListRequestDTO.model';
 import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatus.model';
 import { ActiveWorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/activeWorkOrderRequestDTO.model';
@@ -39,18 +41,34 @@ import { GSerialAssign } from 'src/sm_client/app/common/dataservice/domain/gSeri
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from '../../../common/tipTwoPaneForm/tipTwoPaneForm.component';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from 'src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TCMAllocationStatusReasonCode } from '../../../../common/dataservice/domain/tcmAllocationStatusReasonCode.model';
-import { TcmInventoryWorkOrderDataDTO } from '../../../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TCMAllocationStatusReasonCode } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatusReasonCode.model';
+import { TcmInventoryWorkOrderDataDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'material-allocation',
-    templateUrl: './materialAllocation.html'
+    templateUrl: './materialAllocation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        WorkOrderFindFormComponent,
+        TipDownloadFileComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        WorkOrderFindFormComponent,
+        InventoryItemNumberFindFormComponent,
+        TipTwoPaneFormComponent,
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule
+    ],    
 })
 export class MaterialAllocation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     upperGridContainer: string;
@@ -121,8 +139,8 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService) {
-        super('materialAllocation', tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(private materialAllocationService: MaterialAllocationService, public domain: MaterialAllocationDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('materialAllocation', tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
@@ -267,7 +285,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             if (this.domain.upperGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.domain.currentUpperSelectedRecord;
@@ -288,7 +306,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
             if (!isNullOrEmpty(this.domain.currentUpperSelectedRecord)) {
                 this.initWorkingQty();
@@ -330,7 +348,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             if (this.domain.lowerGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -352,7 +370,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.domain.currentLowerSelectedRecord = isNullOrUndefined(e.component.getSelectedRowsData()[0]) ? {} 
                                                     : e.component.getSelectedRowsData()[0];
             this.domain.currentLowerSelectedRecord.snBomLower = {};
@@ -786,7 +804,6 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 }
             }
 
-
             let params: SaveMaterialAllocationRequestDTO = {
                 "materialAllocationList":    newAllocList,
                 "partNumber":                this.domain.currentUpperSelectedRecord.partNumber,
@@ -907,7 +924,6 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             }
         })
     }
-
 
     readFromBarcode(barCodeString) {
         let inventoryItemNumberInput = document.getElementById('invItemNumberMaterialAllocation');
@@ -1095,7 +1111,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     twoPaneDone(): void {
-        $log.info("twoPaneDone");
+        // TODO: Fix hlog usage - $log.info("twoPaneDone");
         this.domain.assignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.assigned;
         this.domain.unassignedMap[this.domain.currentUpperSelectedRecord.workOrder] = this.unassigned;
         this.workingQty = this.assigned.length;
@@ -1111,7 +1127,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
 

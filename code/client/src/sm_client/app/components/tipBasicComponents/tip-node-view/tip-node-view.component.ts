@@ -27,7 +27,8 @@ export type IconClickEvent = {
 
 @Component({
 	selector: 'tip-node-view',
-	templateUrl: './tip-node-view.component.html'
+	templateUrl: './tip-node-view.component.html',
+  standalone: true
 })
 export class TipNodeViewComponent{
 	@Input() data: TipChartNode;
@@ -121,7 +122,7 @@ export class TipNodeViewComponent{
 			"parentNodeId": parentId,
 			"description": node.description
 		}
-		this.nodeList.push(chartNode)
+		this.nodeList.push(chartNode);
 		if(node.children && node.children.length > 0) {
 			for (let i = 0; i < node.children.length; i++) {
 				this.addNode(node.children[i], id+"-"+i.toString(), id);
@@ -134,4 +135,4 @@ export class TipNodeViewComponent{
 		return find ? find.description : null;
 	}
 }
-  
+  // Missing CommonModule export

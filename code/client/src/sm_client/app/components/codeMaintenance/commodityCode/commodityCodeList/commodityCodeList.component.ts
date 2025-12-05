@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CommodityCodeListService } from './commodityCodeList.service';
 import {CommodityCodeDomain, CommodityCodeDomainEventTypes} from '../commodityCode.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/GCommCode.model';
-
+import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 @Component({
 	selector: 'commodity-code-list',
-	templateUrl: './commodityCodeList.html'
-  })
+	templateUrl: './commodityCodeList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CommodityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     commodityCodeListService: CommodityCodeListService;
     domain: CommodityCodeDomain;
@@ -29,12 +31,11 @@ export class CommodityCodeList extends BaseComponentController implements OnInit
 
     constructor(commodityCodeListService: CommodityCodeListService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityCodeList", angularDataService, uiRouter, commodityCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("commodityCodeList", angularDataService, navigationService, commodityCodeDomain, tipSharedService, router);
 
         this.commodityCodeListService = commodityCodeListService;
 
-        // Add your grid container and generic name.
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.COMMODITY_CODE_LIST_GRID_GENERIC_NAME;
 

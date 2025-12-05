@@ -1,36 +1,37 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {TipGridColumn, TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
-import { Enums } from '../../common/enums-angular';
-import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
-import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
-import {NclineListDTO} from "../../../common/dataservice/dto/nclineListDTO.model";
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../services/navigation.service';
+import {TipGridColumn, TipGridConfig} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
+import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {NclineListDTO} from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
 import {map} from "rxjs/operators";
-import {NcCreateAndUpdateRequestDTO} from "../../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
+import {NcCreateAndUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {UIRouter} from "@uirouter/core";
-import {StateInfoService} from "../../../common/stateInfoService/stateInfoService.service";
-import {DmCustomDataGetRequestDTO} from "../../../common/dataservice/dto/dmCustomDataGetRequestDTO.model";
-import {RiCustomDataGetRequestDTO} from "../../../common/dataservice/dto/riCustomDataGetRequestDTO.model";
-import {ChCustomDataGetRequestDTO} from "../../../common/dataservice/dto/chCustomDataGetRequestDTO.model";
-import {NcTypeRequestDTO} from "../../../common/dataservice/dto/ncTypeRequestDTO.model";
-import {CustomElementGetRequestDTO} from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import {StateInfoService} from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
+import {DmCustomDataGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/dmCustomDataGetRequestDTO.model";
+import {RiCustomDataGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/riCustomDataGetRequestDTO.model";
+import {ChCustomDataGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/chCustomDataGetRequestDTO.model";
+import {NcTypeRequestDTO} from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
+import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import {firstValueFrom} from "../../../utils/observableUtils";
 import {hideModal, showModal} from "../../../utils/htmlComponentUtils";
 import {NcLineItem} from "../../nonconformance/nonconformanceCommon.controller";
-import {GtRepair} from "../../../common/dataservice/domain/gtRepair.model";
-import {NcTypeExtDTO} from "../../../common/dataservice/dto/ncTypeExtDTO.model";
-import {RICriteriaRecordDTO} from "../../../common/dataservice/dto/rICriteriaRecordDTO.model";
-import {RiTransactDTO} from "../../../common/dataservice/dto/riTransactDTO.model";
-import {SnTransactionsDTO} from "../../../common/dataservice/dto/snTransactionsDTO.model";
-import {CustomElementDTO} from "../../../common/dataservice/dto/customElementDTO.model";
-import {ChCustomData} from "../../../common/dataservice/domain/chCustomData.model";
-import {RiCustomData} from "../../../common/dataservice/domain/riCustomData.model";
-import {DmCustomData} from "../../../common/dataservice/domain/dmCustomData.model";
-import {Ncline} from "../../../common/dataservice/domain/ncline.model";
-import {AttachmentCopyRequestDTO} from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
-import $log from "hlog";
-import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
-import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
+import {GtRepair} from "src/sm_client/app/common/dataservice/domain/gtRepair.model";
+import {NcTypeExtDTO} from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
+import {RICriteriaRecordDTO} from "src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model";
+import {RiTransactDTO} from "src/sm_client/app/common/dataservice/dto/riTransactDTO.model";
+import {SnTransactionsDTO} from "src/sm_client/app/common/dataservice/dto/snTransactionsDTO.model";
+import {CustomElementDTO} from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import {ChCustomData} from "src/sm_client/app/common/dataservice/domain/chCustomData.model";
+import {RiCustomData} from "src/sm_client/app/common/dataservice/domain/riCustomData.model";
+import {DmCustomData} from "src/sm_client/app/common/dataservice/domain/dmCustomData.model";
+import {Ncline} from "src/sm_client/app/common/dataservice/domain/ncline.model";
+import {AttachmentCopyRequestDTO} from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import {Nonconform} from "src/sm_client/app/common/dataservice/domain/nonconform.model";
+import {ChSerialEvaluation} from "src/sm_client/app/common/dataservice/domain/chSerialEvaluation.model";
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -61,7 +62,6 @@ export type LinkedNcCreationParams = {
     inspOrigin?: string;
     ncType?: string;
 }
-
 
 export type LinkedNcCreationLetterTypeForCh = LinkedNcCreationLetterCommonType & ChEvaluationDTO & {
     processCode?: string,
@@ -120,7 +120,12 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
 
 @Component({
   selector: 'tip-linked-nc-creation-prompt',
-  templateUrl: './linkedNcCreationPrompt.html'
+  templateUrl: './linkedNcCreationPrompt.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent
+    ],
 })
 
 export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit {
@@ -131,7 +136,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     stateInfoService: StateInfoService;
     currentStateName: string;
 
@@ -180,13 +184,17 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     @ViewChild('letterDataGrid') letterDataGrid: GridComponent;
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
+    
+    router: Router;
+    navigationService: NavigationService;
 
-	constructor(tipSharedService: TipSharedService) {
+	constructor(tipSharedService: TipSharedService, router: Router, navigationService: NavigationService) {
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
         this.stateInfoService = tipSharedService.stateInfoService;
+        this.router = router;
+        this.navigationService = navigationService;
 	}
 
     ngOnInit(): void {
@@ -649,36 +657,31 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentModule == 'RI') {
             //For RI
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
             //For GT REPAIR
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "GT_REPAIR", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
             //For GT REPAIR
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "GT_PROCESS", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'DM') {
             //For DM
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "DM", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             //For SN
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "SN", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
             }, 0);
         } else  if (this.parentModule == 'CH') {
-            this.goToState('app.nonconformance.ncidentification', { 
-                ncType: ncType, 
-                stateToReturn: this.currentStateName, 
-                fromModule: "CH", 
-                ncDataInfo: ncDataInfo, 
-                isCreateFromOtherMod: true  
-            });
+            this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
+                ncType: ncType });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {
@@ -790,7 +793,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -798,10 +801,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(e.key, false);
                 if (gridDoubleClick(e)) {
@@ -897,12 +900,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         }
         secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
-    }
-
-    goToState(url: string, params) : void {
-        if (url) {
-            this.uiRouter.stateService.go(url, params);
-        }
     }
 
     showWarningMessage(msg) {

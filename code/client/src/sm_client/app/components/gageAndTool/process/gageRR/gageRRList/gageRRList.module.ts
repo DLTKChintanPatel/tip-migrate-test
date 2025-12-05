@@ -1,22 +1,24 @@
-import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { gageRRListState } from "./gageRRList.state";
-import { GageRRList } from "./gageRRList.component";
-import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
+import { CommonModule } from "@angular/common";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GageRRList } from "./gageRRList.component";
+import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                gageRRListState
-            ]
-        }),
-        GenericCodeMaintenanceListModule
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        GenericCodeMaintenanceListModule,
+        GageRRList
     ],
-    declarations: [ GageRRList ]
 })
 
 export class GageRRListModule {};

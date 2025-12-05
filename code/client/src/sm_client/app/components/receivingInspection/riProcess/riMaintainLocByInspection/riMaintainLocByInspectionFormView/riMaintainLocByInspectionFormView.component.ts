@@ -1,30 +1,41 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiMaintainLocByInspectionFormViewService } from './riMaintainLocByInspectionFormView.service';
 import { RiMaintainLocByInspectionDomain } from '../riMaintainLocByInspection.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
-import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {WarehouseFindFormComponent} from "../../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
-import {RiRecordLocationUpdateRequestDTO} from "../../../../../common/dataservice/dto/riRecordLocationUpdateRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import {RiRecordLocationUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/riRecordLocationUpdateRequestDTO.model";
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'ri-maintain-loc-by-inspection-form-view',
-    templateUrl: './riMaintainLocByInspectionFormView.html'
+    templateUrl: './riMaintainLocByInspectionFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        LocationFindFormComponent,
+        WarehouseFindFormComponent,
+        CapitalizeDirective
+    ]
 })
 export class RiMaintainLocByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService;
     angularDataService: AngularDataService;
     domain: RiMaintainLocByInspectionDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newRiMaintainLocByInspectionRecord: any;
     record: any;
     vari: any[];
@@ -39,8 +50,8 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
 
     constructor(riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService, angularDataService: AngularDataService,
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("riMaintainLocByInspectionFormView", angularDataService, uiRouter, riMaintainLocByInspectionDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riMaintainLocByInspectionFormView", angularDataService, navigationService, riMaintainLocByInspectionDomain, tipSharedService, router);
 
         this.riMaintainLocByInspectionFormViewService = riMaintainLocByInspectionFormViewService;
         this.domain = riMaintainLocByInspectionDomain;
@@ -89,7 +100,6 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
         }
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -100,13 +110,12 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
         return item.risn == record.risn;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

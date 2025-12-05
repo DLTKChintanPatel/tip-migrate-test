@@ -12,7 +12,7 @@ import { StandardToolUsedResponseList } from "src/sm_client/app/common/dataservi
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
 
@@ -94,8 +94,7 @@ export class GtResultsService {
             "dataType":           'date',
             "calculateCellValue": (data) => dateToFrmtDateDetailed(data.dateModified),
             "cssClass":           'readonly'
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -140,8 +139,7 @@ export class GtResultsService {
             "dataType":           'date',
             "calculateCellValue": (data) => dateToFrmtDateDetailed(data.dateModified),
             "cssClass":           'readonly'
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -213,8 +211,7 @@ export class GtResultsService {
             "dataField":    'pmLastIntervalCompleted',
             "caption":      lang['LAST_INTERVAL_COMPLETED'],
             "allowEditing": false,
-        },
-        ];
+        }];
         return columns;
     }
 }

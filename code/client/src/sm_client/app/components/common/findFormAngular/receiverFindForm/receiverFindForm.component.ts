@@ -1,27 +1,45 @@
 import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { FindFormReceiverRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormReceiverRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { PaginatedGridQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface FindFormReceiverReqDTOForPagination extends FindFormReceiverRequestDTO , PaginatedGridQueryType {}
 
 @Component({
   selector: 'tip-receiver-find-form',
-  templateUrl: './receiverFindForm.html'
+  templateUrl: './receiverFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 
 export class ReceiverFindFormComponent implements AfterViewInit {
@@ -443,7 +461,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     hideFindForm(): void {
         this.findFormComponent.hideFindForm();
         this.findFormLoaded = false;
-        
+
     }
 }
 

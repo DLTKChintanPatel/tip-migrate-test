@@ -1,22 +1,22 @@
 'use strict';
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
-import {CustomDataSaveRequestDTO} from "../../../../common/dataservice/dto/customDataSaveRequestDTO.model";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {CustomDataSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/customDataSaveRequestDTO.model";
 import {
     EnableCustomDataCaptureRequestDTO
-} from "../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import {GetIntervalControlRequestDTO} from "../../../../common/dataservice/dto/getIntervalControlRequestDTO.model";
-import {CustomElementGetRequestDTO} from "../../../../common/dataservice/dto/customElementGetRequestDTO.model";
-import {CustomDataGetRequestDTO} from "../../../../common/dataservice/dto/customDataGetRequestDTO.model";
-import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/validatePartNumberRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice/dto/getIntervalControlRequestDTO.model";
+import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import {CustomDataGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customDataGetRequestDTO.model";
+import {ValidatePartNumberRequestDTO} from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import {
     SaveUpdateIntervalControlRequestDTO
-} from "../../../../common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
-import {GetCommodityCodesRequestDTO} from "../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+} from "src/sm_client/app/common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
+import {GetCommodityCodesRequestDTO} from "src/sm_client/app/common/dataservice/dto/getCommodityCodesRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',

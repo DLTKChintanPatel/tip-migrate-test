@@ -1,55 +1,56 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterQueryService} from "./itemMasterQuery.service";
-import lodash from "lodash";
-import $log from "hlog";
+import * as lodash from 'lodash';
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
-import {dateToFrmtDate, frmtDateToDate} from "../../../../utils/dateUtils";
-import {GetItemMasterQueryRequestDTO} from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     PartNumberFindFormComponent
-} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import {
     PartGroupFindFormComponent
-} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
 import {
     RouteCodeFindFormComponent
-} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import {
     ProductGroupFindFormComponent
-} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
 import {
     ProductSubGroupFindFormComponent
-} from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import {FactoryFindFormComponent} from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import {FactoryFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import {
     CommodityFindFormComponent
-} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import {
     PartCriticalityFindFormComponent
-} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import {
     DataSegmentFindFormComponent
-} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
-import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import {TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiEvent} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+} from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import {TipUiSortableComponent, TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {StateInfoService} from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
+import {TipAdminUiDrawerComponent} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import {TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiEvent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
-import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
-import {SaveLayoutRequestDTO} from "../../../../common/dataservice/dto/saveLayoutRequestDTO.model";
-import {GetItemMasterQueryResponseDTO} from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
+import {LoadLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import {SaveLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import {GetItemMasterQueryResponseDTO} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseDTO.model";
 import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
 import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
-import CustomStore from 'devextreme/data/custom_store';
-import { firstValueFrom } from '../../../../utils/observableUtils';
-import { LoadOptions } from 'devextreme/data';
-import { isNullOrEmpty } from '../../../../utils/objectUtils';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 type cureType = {
     displayValue: string,
@@ -58,7 +59,28 @@ type cureType = {
 
 @Component({
     selector: 'item-master-query',
-    templateUrl: './itemMasterQuery.html'
+    templateUrl: './itemMasterQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        PartNumberFindFormComponent,
+        RouteCodeFindFormComponent,
+        PartGroupFindFormComponent,
+        FactoryFindFormComponent,
+        CommodityFindFormComponent,
+        PartCriticalityFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class ItemMasterQuery extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
@@ -108,7 +130,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     vari: any[];
     zoomElement: TipQaUiElement;
-    
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(e);
@@ -170,12 +191,11 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    constructor(itemMasterQueryService: ItemMasterQueryService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain) { /// inject uiMasterDomain and acsecuritydomain after migrate ac > security group
-        super("itemMasterQuery", itemMasterDomain, tipSharedService);
+    constructor(itemMasterQueryService: ItemMasterQueryService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain, router: Router) { /// inject uiMasterDomain and acsecuritydomain after migrate ac > security group
+        super("itemMasterQuery", itemMasterDomain, tipSharedService, router);
         this.itemMasterQueryService = itemMasterQueryService;
         this.domain = itemMasterDomain;
         this.stateInfoService = tipSharedService.stateInfoService;
-        this.uiRouter = tipSharedService.uiRouter;
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
         this.acsecuritygroupdomain = acsecuritygroupdomain;
     }
@@ -289,7 +309,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -300,7 +319,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     initializeVariables(): void {
         this.domain.queryData.activeDeactive = true;
-
         this.domain.queryData.partNumber = "";
         this.domain.queryData.partRevision = "";
         this.domain.queryData.partIsOnHold = undefined;
@@ -423,9 +441,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
 	performQuery() : void {
 		this.domain.initGridStateInfo();
-		
 		this.domain.gridStateInfo.listQueryInitiated = true;
-		this.navToTab('app.itemmaster.itemmasterlist');
+		this.navToTab('/app/itemmaster/itemmasterlist');
 	}
 
     clear() : void {
@@ -510,7 +527,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     updateViews() : void {
-        $log.info('updateViews');
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
         combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
@@ -521,7 +537,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView];
         uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
     }
-
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayoutForItemMasterQuery(): void {
@@ -544,8 +559,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
-
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.riPlanningView, uiLayoutObj.softwareTypeView, uiLayoutObj.itemTypeView, uiLayoutObj.prvntWoCloseView, uiLayoutObj.exportView, uiLayoutObj.snControlView, uiLayoutObj.adminDrawerView]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.riPlanningView, this.softwareTypeView, this.itemTypeView, this.prvntWoCloseView, this.exportView, this.snControlView, this.adminDrawerView]);
                         if (uiLayoutObj.generalView) {
@@ -1250,8 +1263,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
-            },
-        ];
+            }
+    ];
         this.durationView = [{
             "id": "durationOnlyLabel",
             "elementType": "label",
@@ -1346,8 +1359,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SHELF_LIFE_DAYS_WIP"
-            },
-        ];
+            }
+    ];
         this.temperatureControlView = [
             {
                 "id": "temperatureControlLabel",
@@ -1510,8 +1523,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
-            },
-        ];
+            }
+    ];
         this.revisionView = [{
             "id": "revisionLabel",
             "elementType": "label",
@@ -1564,8 +1577,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
         this.traceView = [{
             "id": "traceByLabel",
             "elementType": "label",
@@ -1768,8 +1781,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "INVENTORY_ITEM_NUMBER"
-            },
-        ];
+            }
+    ];
         this.extraView = [
             {
                 "id": "appliesToFracas",
@@ -1904,8 +1917,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SOFTWARE_REQUIRED"
-            },
-        ];
+            }
+    ];
         this.softwareTypeView = [{
             "id": "softwareTypeLabel",
             "elementType": "label",
@@ -1976,8 +1989,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SOFTWARE_TYPE"
-            },
-        ];
+            }
+    ];
         this.riPlanningView = [{
             "id": "riPlanningLabel",
             "elementType": "label",
@@ -2086,8 +2099,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "RI_PLANNING_GB"
-            },
-        ];
+            }
+    ];
         this.prvntWoCloseView = [{
             "id": "prvntWoCloseLabel",
             "elementType": "label",
@@ -2215,8 +2228,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "PREVENT_ASSOCIATED_WO_FROM"
-            },
-        ];
+            }
+    ];
         this.itemTypeView = [{
             "id": "itemTypeLabel",
             "elementType": "label",
@@ -2306,8 +2319,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "ITEM_TYPE_GB"
-            },
-        ];
+            }
+    ];
         this.exportView = [{
             "id": "exportControlLabel",
             "elementType": "label",
@@ -2400,8 +2413,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "DESIGN_AUTHORITY"
-            },
-        ];
+            }
+    ];
         this.snControlView = [{
             "id": "snControlLabel",
             "elementType": "label",
@@ -2766,8 +2779,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "ALLOW_SPECIAL_CHARACTER_IN_A_SERIAL_NUMBER"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromUIConfig && this.acsecuritygroupdomain) {
             [...this.generalView,
@@ -2940,8 +2953,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             {
                 "displayValue": this.getVariMessage('MULTIPLE_CURE'),
                 "displayKey": 'Multiple Cure'
-            },
-        ];
+            }
+    ];
     }
 
     drilldownPartBuyer(): void {
@@ -2971,11 +2984,11 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

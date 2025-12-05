@@ -1,13 +1,19 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { OutToTransferComponent } from "./outToTransfer.component";
-import { outToTransferState } from "./outToTransfer.state";
-import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -17,14 +23,10 @@ import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-f
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                outToTransferState,
-            ],
-        }),
-
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        OutToTransferComponent
     ],
-    declarations: [OutToTransferComponent]
 })
+export class OutToTransferModule {}
 
-export class OutToTransferModule {  }

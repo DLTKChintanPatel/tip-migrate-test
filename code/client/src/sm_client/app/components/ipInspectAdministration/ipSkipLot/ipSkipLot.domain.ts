@@ -1,9 +1,9 @@
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import $log from 'hlog';
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 import { Injectable } from "@angular/core";
 import { IpSkipLotListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type IpSkipLotDomainEventTypes =
     'UPDATE_LANG'
@@ -103,7 +103,6 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
         this.originalGridData = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
-        this.queryData = {};
         this.active = true;
         this.newRecord = false;
         this.ipGlobalSetup = {};
@@ -130,6 +129,6 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
     }
 
     dumpToLog() {
-        $log.info('ipSkipLotDomain ', AP.get(this));
+        // TODO: Fix hlog usage - $log.info('ipSkipLotDomain ', AP.get(this));
     }
 }

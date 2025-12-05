@@ -1,21 +1,28 @@
 import { Component, EventEmitter, OnInit, Output } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GtIntervalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtIntervalResultRequestDTO.model";
 import { SaveGtIntervalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveGtIntervalResultRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import $log from 'hlog';
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GtIntervalResult } from "src/sm_client/app/common/dataservice/domain/gtIntervalResult.model";
 import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model";
 
 @Component({
     selector: 'tip-maintenance-details',
-    templateUrl: './maintenanceDetails.html'
+    templateUrl: './maintenanceDetails.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
   })
 export class MaintenanceDetailsComponent implements OnInit {
     @Output() onSaveClicked = new EventEmitter<number>();
@@ -101,7 +108,7 @@ export class MaintenanceDetailsComponent implements OnInit {
                 "fromPreventiveMaintenance": this.fromPreventiveMaintenance ? true : false
             };
             this.angularDataService.saveOrUpdateGtIntervalResult(params).subscribe(data =>{
-                $log.info("saveOrUpdateGtIntervalResult results: ", data);
+                // TODO: Fix hlog usage - $log.info("saveOrUpdateGtIntervalResult results: ", data);
                 if (data.message) {
                     this.showOkWarningMessage(data.message);
                 } else {
@@ -126,13 +133,13 @@ export class MaintenanceDetailsComponent implements OnInit {
         gridConfig['height'] = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.maintenanceDetailsUpperGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.selectedRelationUpper;
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
-                    $log.info("Selecting First Row");
+                    // TODO: Fix hlog usage - $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes([0]);
                     this.selectedRelationUpper = e.component.getSelectedRowsData()[0];
                 } else {
@@ -142,11 +149,11 @@ export class MaintenanceDetailsComponent implements OnInit {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.dataField == "intervalsQtyToDate") {
                 e.editorOptions.onValueChanged = (args: { value: number; }) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.curInterval = args.value;
                     e.row.data.intervalsQtyToDate = this.curInterval;
                 };
@@ -164,13 +171,13 @@ export class MaintenanceDetailsComponent implements OnInit {
         gridConfig['height'] = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.maintenanceDetailsMiddleGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.selectedRelationMiddle;
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
-                    $log.info("Selecting First Row");
+                    // TODO: Fix hlog usage - $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes([0]);
                     this.selectedRelationMiddle = e.component.getSelectedRowsData()[0];
                 } else {
@@ -190,13 +197,13 @@ export class MaintenanceDetailsComponent implements OnInit {
         gridConfig['height'] = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.maintenanceDetailsLowerGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.selectedRelationLower;
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
-                    $log.info("Selecting First Row");
+                    // TODO: Fix hlog usage - $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes([0]);
                     this.selectedRelationLower = e.component.getSelectedRowsData()[0];
                 } else {

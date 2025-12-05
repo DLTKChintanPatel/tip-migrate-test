@@ -1,42 +1,42 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Component, ViewChild } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { CostWorkTypeQueryService } from './costWorkTypeQuery.service';
 import {CostWorkTypeDomain} from '../costWorkType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'cost-work-type-query',
-	templateUrl: './costWorkTypeQuery.html'
-  })
-export class CostWorkTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './costWorkTypeQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
+export class CostWorkTypeQuery extends BaseComponentController {
     costWorkTypeQueryService: CostWorkTypeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: CostWorkTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(costWorkTypeQueryService: CostWorkTypeQueryService, angularDataService: AngularDataService, 
-        costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("costWorkTypeQuery", angularDataService, uiRouter, costWorkTypeDomain, tipSharedService);
+        costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("costWorkTypeQuery", angularDataService, navigationService, costWorkTypeDomain, tipSharedService, router);
         
         this.costWorkTypeQueryService = costWorkTypeQueryService;
         this.angularDataService = angularDataService;
         this.domain = costWorkTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -49,7 +49,7 @@ export class CostWorkTypeQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "costWorkType": this.domain.queryData,
             "rStatus":      this.domain.queryData.active == true ? "A" : "I",
@@ -58,7 +58,7 @@ export class CostWorkTypeQuery extends BaseComponentController implements OnInit
         };
         this.costWorkTypeQueryService.getCostWorkTypeList(params)
             .subscribe( data => {
-                $log.info( 'actionList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -70,5 +70,4 @@ export class CostWorkTypeQuery extends BaseComponentController implements OnInit
                 }
             } );
     }
-
 }

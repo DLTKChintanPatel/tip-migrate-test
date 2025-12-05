@@ -1,10 +1,9 @@
-// LINT_TAG ACFEBCBE121D761866EBB4B2D92A37D645B231172FCC723FA60E4080B3600570
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 @Injectable({
@@ -192,8 +191,7 @@ export class TmPersonnelMasterListService {
                 "dataField": 'supplier',
                 "dataType":  'string',
                 "caption":   lang['Supplier']
-            },
-        ];
+            }];
         return columns;
     }
 

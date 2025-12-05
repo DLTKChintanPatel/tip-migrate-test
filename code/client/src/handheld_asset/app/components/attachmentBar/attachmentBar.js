@@ -10,7 +10,7 @@ import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 //import base64js from 'npm:base64-js@1.0.4/lib/b64.js';
-import RestServiceProvider from '../../common/dataservice/restServiceProvider';
+import RestServiceProvider from 'src/sm_client/app/common/dataservice/restServiceProvider';
 
 let attachmentBarModule = angular.module('attachmentBar', ['ui.router', 'ui.bootstrap', 'dmtemplatefindform']);
     

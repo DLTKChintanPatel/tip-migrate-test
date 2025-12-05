@@ -60,8 +60,7 @@ export class GtEscalationFormViewService {
                 "allowEditing": !readOnly,
                 "cellTemplate": "loginIdViewTemplate",
                 "editCellTemplate": "loginIdEditTemplate",
-            },
-        ];
+            }];
         return columns;
     }
 }

@@ -1,28 +1,31 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { riWarningRecipientState } from "./riWarningRecipient.state";
-import { RiWarningRecipient } from "./riWarningRecipient.component";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
-import { DxTextBoxModule } from "devextreme-angular";
- 
+import { RouterModule } from "@angular/router";
+import { DxTextBoxModule } from 'devextreme-angular';
+
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    LoginIdFindFormModule,
-    GridModule,
-    DxTextBoxModule,
-    UIRouterModule.forChild({
-      states: [
-        riWarningRecipientState
-      ]
-    }),
-  ],
-  declarations: [RiWarningRecipient]
+    imports: [
+        FormsModule,
+        CommonModule,
+        LoginIdFindFormModule,
+        GridModule,
+        DxTextBoxModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class RiWarningRecipientModule { }
- 
-export { RiWarningRecipientModule };
+export class RiwarningrecipientModule {}

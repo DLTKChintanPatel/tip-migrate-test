@@ -1,22 +1,35 @@
 import { Component, EventEmitter, Input, AfterViewInit, Output, ViewChild} from '@angular/core';
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
-import { GProject } from "../../../../common/dataservice/domain/gProject.model";
-import {FindFormProjectListRequestDTO} from "../../../../common/dataservice/dto/findFormProjectListRequestDTO.model";
+import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
+import {FindFormProjectListRequestDTO} from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
   selector: 'tip-project-find-form',
-  templateUrl: './projectFindForm.html'
+  templateUrl: './projectFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        DxCheckBoxModule,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent
+    ]
 })
 
 export class ProjectFindFormComponent implements AfterViewInit {
@@ -115,8 +128,8 @@ export class ProjectFindFormComponent implements AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
                 "caption":   this.lang.APPLIES_TO_FRACAS
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -229,4 +242,4 @@ type FindFormDataType = {
     fracas?: string;
 }
 
-export type ProjectFindFormEvent = GProject[]
+export type ProjectFindFormEvent = GProject[]// Missing CommonModule export

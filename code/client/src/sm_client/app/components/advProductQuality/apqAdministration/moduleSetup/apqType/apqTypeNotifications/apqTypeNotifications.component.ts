@@ -1,7 +1,9 @@
-// LINT_TAG 216F6CB1C1B47C7C8EE59CBF80557490509B51B9FB04AAE51E0659F68CE791E5
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeNotificationsService } from './apqTypeNotifications.service';
 import { ApqTypeService } from '../apqType.service';
@@ -10,7 +12,13 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 
 @Component({
 	selector: 'apq-type-notifications',
-	templateUrl: './apqTypeNotifications.html'
+	templateUrl: './apqTypeNotifications.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class ApqTypeNotifications extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeNotificationsService: ApqTypeNotificationsService;
@@ -18,8 +26,8 @@ export class ApqTypeNotifications extends ApqTypeCommonController implements OnI
     domain: ApqTypeDomain;
 
     constructor(apqTypeNotificationsService: ApqTypeNotificationsService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqTypeNotifications", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTypeNotifications", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.apqTypeNotificationsService = apqTypeNotificationsService;
         this.domain = apqTypeDomain;
     }
@@ -41,4 +49,4 @@ export class ApqTypeNotifications extends ApqTypeCommonController implements OnI
         }
         this.dataModified();
     }
-}
+}// Missing CommonModule export

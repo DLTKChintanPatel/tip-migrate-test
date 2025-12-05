@@ -4,12 +4,10 @@ import { AgGridModule } from 'ag-grid-angular';
 import { TipAgGridComponent } from './tip-ag-grid.component';
 
 @NgModule({
-    declarations: [
-        TipAgGridComponent
-    ],
     imports: [
         CommonModule,
-        AgGridModule
+        AgGridModule,
+        TipAgGridComponent
     ],
     exports: [
         TipAgGridComponent,

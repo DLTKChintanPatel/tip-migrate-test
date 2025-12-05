@@ -1,22 +1,30 @@
-// LINT_TAG DB5B0CF564A43CE8FE8F8A8BA5EA091383359118B70918101CA382481ADFB937
 'use strict';
-import $log from 'hlog';
 import Query from "devextreme/data/query"
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiNcHistoryService } from './RiNcHistory.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 
 @Component({
     selector: 'ri-nc-history-modal',
-    templateUrl: './RiNcHistory.html'
+    templateUrl: './RiNcHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     riHistoryListGridContainer: string;
@@ -29,10 +37,9 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
     @ViewChild('riNcHistoryModal', { static: false }) riNcHistoryModal: ElementRef;
     @ViewChild('riHistoryListGrid') riHistoryListGrid: GridComponent;
     @ViewChild('ncHistoryListGrid') ncHistoryListGrid: GridComponent;
-    constructor(public riNcHistoryService: RiNcHistoryService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super("RiNcHistory", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riNcHistoryService: RiNcHistoryService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+        super("RiNcHistory", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
 
-       
     }
     ngOnInit(): void {
         super.onInit();
@@ -88,16 +95,16 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         };
         gridConfig.height = 250;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
         };
         return gridConfig;
     }
@@ -111,16 +118,16 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         };
         gridConfig.height = 250;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
         };
         return gridConfig;
     }
@@ -143,7 +150,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         if (ncsn) {
             ($(this.riNcHistoryModal.nativeElement) as any).modal('hide');
             setTimeout(() => {
-                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
+                this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
             }, 0);
         }
     }

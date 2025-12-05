@@ -1,24 +1,31 @@
-import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmTypeIntegrationService } from './dmTypeIntegration.service';
 import { DmTypeService } from '../dmType.service';
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-type-integration',
-    templateUrl: './dmTypeIntegration.html'
-  })
+    templateUrl: './dmTypeIntegration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],  })
 export class DmTypeIntegration extends DmTypeCommonController implements OnInit, OnDestroy  {
     nmpOptions: string[];
     screenIsViewOnly: boolean;
 
    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-    private dmTypeIntegrationService: DmTypeIntegrationService, dmTypeService: DmTypeService) {
-        super("dmTypeIntegrationModule", domain, tipSharedService, dmTypeService);
+    private dmTypeIntegrationService: DmTypeIntegrationService, dmTypeService: DmTypeService, router: Router) {
+        super("dmTypeIntegrationModule", domain, tipSharedService, dmTypeService, router);
     }
 
     ngOnInit(): void {
@@ -51,11 +58,11 @@ export class DmTypeIntegration extends DmTypeCommonController implements OnInit,
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

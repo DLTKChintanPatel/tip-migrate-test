@@ -1,16 +1,18 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from './tmPersonnelType.domain'
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-
 
 export class TmPersonnelTypeCommonController extends BaseComponentController {
 
     domain: TmPersonnelTypeDomain;
 
-    constructor(name: string, uiRouter: UIRouter, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, tmPersonnelTypeDomain, tipSharedService);
+    constructor(name: string, navigationService: NavigationService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, tmPersonnelTypeDomain, tipSharedService, router);
         this.domain = tmPersonnelTypeDomain;
     }
 
@@ -66,19 +68,15 @@ export class TmPersonnelTypeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonneltype.tmpersonneltypelist');
+        this.navigate(['/app/trainingmanagement/tmpersonneltype/tmpersonneltypelist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonneltype.tmpersonneltypequery');
+        this.navigate(['/app/trainingmanagement/tmpersonneltype/tmpersonneltypequery']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.trainingmanagement.tmpersonneltype.tmpersonneltypeformview');
+        this.navigate(['/app/trainingmanagement/tmpersonneltype/tmpersonneltypeformview']);
     }
 
-
-
-   
-   
 }

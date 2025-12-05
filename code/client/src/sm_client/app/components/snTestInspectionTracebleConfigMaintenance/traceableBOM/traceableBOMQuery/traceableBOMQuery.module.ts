@@ -1,22 +1,27 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { DxCheckBoxModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { PartCriticalityFindFormModule } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
-import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { TraceableBOMQueryComponent } from "./traceableBOMQuery.component";
-import { traceableBOMQueryState } from "./traceableBOMQuery.state";
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+// MIGRATION: UI-Router removed
 
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { NgModule  } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { ModuleAccessGuard } from '../../../../services/module-access.guard';
+import { DxCheckBoxModule } from "devextreme-angular";
+import { PartCriticalityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         DxCheckBoxModule,
         PartNumberFindFormModule,
@@ -24,15 +29,14 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         PartCriticalityFindFormModule,
         TipAttributeDirectivesModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                traceableBOMQueryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [TraceableBOMQueryComponent]
 })
 
-class TraceableBOMQueryModule {};
+export class TraceableBOMQueryModule {}
 
-export { TraceableBOMQueryModule };

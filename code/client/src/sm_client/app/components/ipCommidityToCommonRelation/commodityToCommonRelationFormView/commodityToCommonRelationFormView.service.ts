@@ -1,11 +1,10 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpCommodityToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCommodityToCommonCritListRequestDTO.model';
 import { IpCommodityToCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCommodityToCommonCritRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -28,9 +27,6 @@ export class CommodityToCommonCriteriaService {
     deleteIpCommToCommonCriteria(params: IpCommodityToCommonCritRequestDTO) {
         return this.angularDataService.deleteIpCommToCommonCriteria(params);
     }
-
-  
-
 
     getListGridColumns(lang: Map<string, string>) {
         let columns:TipGridColumn[] = [
@@ -95,8 +91,7 @@ export class CommodityToCommonCriteriaService {
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT'],
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 }

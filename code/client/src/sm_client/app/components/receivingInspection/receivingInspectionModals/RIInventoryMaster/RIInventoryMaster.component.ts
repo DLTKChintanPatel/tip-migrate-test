@@ -1,21 +1,28 @@
-// LINT_TAG E687796F04F63DACE669DFA408C0AD34506222B9406D087FDCFD1D58A9F14B46
 'use strict';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { RIInventoryMasterService } from './RIInventoryMaster.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AssociatedInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { map } from 'rxjs/operators';
 
-
 @Component({
     selector: 'ri-inventory-master',
-    templateUrl: './RIInventoryMaster.html'
+    templateUrl: './RIInventoryMaster.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
     @Input() lang: any;
@@ -26,11 +33,9 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     riInventoryListGridData: AssociatedInventoryRecordDTO[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;
-    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService) {
-        super("RIInventoryMaster", tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-    
-       
-     
+    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+        super("RIInventoryMaster", tipSharedService.angularDataService, navigationService, domain, tipSharedService, router);
+
     }
     ngOnInit(): void {
         this.riInventoryListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_INVENTORY_LIST_GRID_CONTAINER;
@@ -101,7 +106,4 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
         ($(this.riinventorymastermodal.nativeElement) as any).modal('hide');
     }
 }
-
-
-
 

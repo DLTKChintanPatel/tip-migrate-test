@@ -1,7 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import $log from 'hlog';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { VmrQueryBuildService } from "./vmrQueryBuild.service";
@@ -15,17 +17,27 @@ import { ViewMonthlyResultsService } from "../viewMonthlyResults.service";
 import { SurveyApprovalFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/surveyApprovalFindForm/surveyApprovalFindForm.component";
 import { ViewMonthlyResults } from "../viewMonthlyResults.component";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'vmr-query-build',
     templateUrl: './vmrQueryBuild.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        SupplierFindFormComponent,
+        SurveyApprovalFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
     vmrQueryBuildService: VmrQueryBuildService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     vari: any[];
     partNumber: any;
     supplierCategoryList: SrCategoryDTO[];
@@ -44,15 +56,12 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         this.surveyApprovalFindForm.componentSetter(element);
     }
 
-    constructor(vmrQueryBuildService: VmrQueryBuildService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService, 
-                viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super(viewMonthlyResultsService, angularDataService, viewMonthlyResultsDomain, messageDialogBoxService, uiRouter, tipSharedService)
+    constructor(vmrQueryBuildService: VmrQueryBuildService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, protected router: Router) {
+        super(viewMonthlyResultsService, angularDataService, viewMonthlyResultsDomain, messageDialogBoxService, navigationService, tipSharedService, router)
         this.vmrQueryBuildService = vmrQueryBuildService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
 
@@ -61,7 +70,6 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         this.supplierCategoryList = [];
         this.supplierTypeList = [];
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
-
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.angularDataService.returnLanguage();
@@ -87,24 +95,20 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         let params1: SrCategoryListRequestDTO = this.getParamBase();
         this.vmrQueryBuildService.getSupplierList(params1)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message });
                 }
                 this.supplierCategoryList = data.srCategoryList;
-                $log.info('RESULTS: ', this.supplierCategoryList);
                 this.supplierCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });
         
         let params2: CodeRequestDTO = this.getParamBase();
         this.vmrQueryBuildService.getSupplierTypeList(params2)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message });
                 }
                 this.supplierTypeList = data.srVendorTypeList;
-                $log.info('RESULTS: ', this.supplierTypeList);
                 this.supplierTypeList.sort((a, b) => (a.vendorType > b.vendorType) ? 1 : -1);
             });
     }

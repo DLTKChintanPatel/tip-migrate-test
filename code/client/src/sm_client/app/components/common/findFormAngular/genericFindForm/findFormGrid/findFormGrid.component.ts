@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { GridComponent, TipGridDxTemplates } from '../../../../tipBasicComponents/grid/grid.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { GridComponent, TipGridDxTemplates } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { FindFormGridInfo } from '../findForm.types';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -7,7 +9,13 @@ import { FindFormService } from '../findForm.service';
 
 @Component({
 	selector: 'find-form-grid',
-	templateUrl: './findFormGrid.html'
+	templateUrl: './findFormGrid.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 export class FindFormGridComponent implements AfterViewInit {
     @Input() lang: any;
@@ -57,4 +65,4 @@ export class FindFormGridComponent implements AfterViewInit {
 			this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
 		}
     }
-}
+}// Missing CommonModule export

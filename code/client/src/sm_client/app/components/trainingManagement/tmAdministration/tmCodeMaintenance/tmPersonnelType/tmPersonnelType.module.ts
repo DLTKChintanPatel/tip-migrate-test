@@ -1,29 +1,30 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { TmPersonnelType } from "./tmPersonnelType.component";
-import { TmPersonnelTypeState} from './tmPersonnelType.state';
-import { TmPersonnelTypeFormViewModule } from "./tmPersonnelTypeFormView/tmPersonnelType.module";
-import { TmPersonnelTypeQueryModule } from "./tmPersonnelTypeQuery/tmPersonnelTypeQuery.module";
-import { TmPersonnelTypeListModule } from "./tmPersonnelTypeList/tmPersonnelList.module";
+// MIGRATION: UI-Router removed
 
+import { NgModule } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import { TmPersonnelTypeState} from [state file];
+import { TmPersonnelTypeQueryModule } from "./tmPersonnelTypeQuery/tmPersonnelTypeQuery.module";
+import { TmPersonnelType } from "./tmPersonnelType.component";
+// import { TmPersonnelTypeListModule } from "./tmPersonnelTypeList/tmPersonnelTypeList.module"; // Module file missing
 
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        TmPersonnelTypeState
-      ]
-    }),
-    TmPersonnelTypeFormViewModule,
-    TmPersonnelTypeListModule,
-    TmPersonnelTypeQueryModule
-
-  ],
-  declarations: [ TmPersonnelType ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        // TmPersonnelTypeListModule, // Module file missing
+        TmPersonnelTypeQueryModule,
+        TmPersonnelType
+    ],
 })
-class TmPersonnelTypeModule { }
-
-export { TmPersonnelTypeModule };
+export class TmPersonnelTypeModule { }

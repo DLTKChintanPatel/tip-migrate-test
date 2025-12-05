@@ -1,12 +1,12 @@
-import $log from 'hlog';
-import { IpType } from './../../common/dataservice/domain/ipType.model';
-import { FaiDTO } from './../../common/dataservice/dto/faiDTO.model';
+import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
+import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import DataSource from 'devextreme/data/data_source';
-import { IpPwadmin } from '../../common/dataservice/domain/ipPwadmin.model';
-import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
+import { IpPwadmin } from 'src/sm_client/app/common/dataservice/domain/ipPwadmin.model';
+import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type FaiDomainEventType = "FAI_RECORD_CHANGED" | "FAI_SAVE_RECORD" | "FAI_NEW_RECORD";
 type modifiedType = "reviewDate" | "firstDate" | "dateModified" | "dateCompleted" | "configEffectiveDate";
@@ -41,11 +41,10 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
     currentRecord: FaiDTOExtendedType;     
     gridResults: FaiDTO[];
     ipTypes: IpType[];     
-    allAttachmentBarComponents: TipAttachmentBarComponent[] = []
+    allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     allAttachmentBarSettings: TipAttachmentBarComponent[];    
     ipPwadmin: IpPwadmin;
     ipSetup: IpSetup;
-    queryData: any;
 
     lookUpParams: any = {
         appliesTo: ['APPLIES_TO_IP']
@@ -113,7 +112,7 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
     }
 
     setCurrentModified () {
-        $log.info( "setCurrentModified" );
+        // TODO: Fix hlog usage - $log.info( "setCurrentModified" );
         this.currentModified = true;
     }
 

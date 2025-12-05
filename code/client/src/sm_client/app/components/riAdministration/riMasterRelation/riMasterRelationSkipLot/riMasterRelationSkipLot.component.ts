@@ -1,28 +1,41 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { showModal } from './../../../../utils/htmlComponentUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
 import { RiMasterRelationSkipLotService } from './riMasterRelationSkipLot.service';
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RiSkipLotHist } from 'src/sm_client/app/common/dataservice/domain/riSkipLotHist.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
     selector: 'ri-master-relation-skip-lot',
-    templateUrl: './riMasterRelationSkipLot.html'
+    templateUrl: './riMasterRelationSkipLot.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        GridComponent,
+        TipTrueFalseValueDirective,
+        ValidateNumber
+    ]
 })
 export class RiMasterRelationSkipLot extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -32,11 +45,10 @@ export class RiMasterRelationSkipLot extends RiMasterRelationCommonController im
     auditRiMasterRelationListGridHelper: GridHelper;
     skipLotHistoryListGridConfig: TipGridConfig<RiSkipLotHist>;
     skipLotHistoryList: RiSkipLotHist[];
-    
 
     constructor(private riMasterRelationSkipLotService: RiMasterRelationSkipLotService, riMasterRelationDomain: RiMasterRelationDomain, 
-        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
-        super("riMasterRelationSkipLot", riMasterRelationDomain, tipSharedService, riMasterRelationService)
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService, router: Router) {
+        super("riMasterRelationSkipLot", riMasterRelationDomain, tipSharedService, riMasterRelationService, router)
 
         this.domain = riMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

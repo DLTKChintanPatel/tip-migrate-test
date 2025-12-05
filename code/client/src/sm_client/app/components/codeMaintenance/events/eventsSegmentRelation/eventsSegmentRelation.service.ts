@@ -1,15 +1,15 @@
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
 import {
     GetEventSegmentRelListRequestDTO
-} from "../../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
 import {
     SaveUpdateEventSegmentRelRequestDTO
-} from "../../../../common/dataservice/dto/saveUpdateEventSegmentRelRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveUpdateEventSegmentRelRequestDTO.model";
 import {
     GetEventSegmentRelPartsRequestDTO
-} from "../../../../common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

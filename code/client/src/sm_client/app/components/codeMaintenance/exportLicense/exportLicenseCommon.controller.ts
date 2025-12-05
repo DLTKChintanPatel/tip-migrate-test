@@ -1,20 +1,22 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { StateTransitionInfo } from '../../baseComponent.controller';
 import { ExportLicenseDomain } from './exportLicense.domain';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ExportLicenseGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetResponseDTO.model';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class ExportLicenseCommonController extends BaseComponentController {
@@ -24,8 +26,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
     dateTypes: string[];
     prevAttachGrp: number;
 
-    constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+    constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
         this.exportLicenseService = exportLicenseService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
@@ -78,7 +80,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
             return firstValueFrom(this.exportLicenseService.getExportLicenseData(params))
                     .then(resp => {
                         let data = resp as ExportLicenseGetResponseDTO;
-                        $log.info('getExportLicenseData: ', data);
+                        // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -107,7 +109,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
             };
             this.exportLicenseService.saveUpdateExportLicenseData(params)
                 .subscribe(data => {
-                    $log.info('saveUpdateExportLicense: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
                     let messages = ['RECORD_NOT_FOUND', 'EL_LOGIN_IDS_IS_INVALID', 'EL_PART_NUMBERS_IS_INVALID', 'EL_COUNTRY_CODES_IS_INVALID', 
                                     'INVALID_EXPORT_CLASSIFICATION_US', 'INVALID_EXPORT_CLASSIFICATION_UK'];
                     let replaceMessage = this.vari[0].EXPORT_LICENSE;
@@ -192,12 +194,12 @@ export class ExportLicenseCommonController extends BaseComponentController {
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && !(transitionInfo.leavingState.includes("exportlicensequery") || transitionInfo.leavingState.includes("exportlicenselist"))
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (this.domain.recordEdited && !(transitionInfo.leavingState.includes("/exportlicensequery") || transitionInfo.leavingState.includes("/exportlicenselist"))
                         && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

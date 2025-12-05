@@ -1,21 +1,22 @@
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replaced NavigationService with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { ViewAllocationsDomain } from "./viewAllocations.domain";
 import { ViewAllocationsService } from "./viewAllocations.service";
 
-
 export class ViewAllocationsCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     constructor(public name: string,
-        public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService,
+        public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService, router: Router,
         public viewAllocationsService: ViewAllocationsService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        this.navigationService = tipSharedService.navigationService;
         this.angularDataService = tipSharedService.angularDataService;
     }
     

@@ -1,34 +1,41 @@
-// LINT_TAG F6E1BCF5FD10823455AD0EB312B305D98BCFE1D58FA946061860B53BB7058E83
 'use strict';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SampleMethodToSampleSizeDomain } from './sampleMethodToSampleSize.domain';
 import { SampleMethodToSampleSizeService } from './sampleMethodToSampleSize.service';
 import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSampleSizeCommon.controller';
 
 @Component({
     selector: 'sample-method-to-sample-size',
-    templateUrl: './sampleMethodToSampleSize.html'
+    templateUrl: './sampleMethodToSampleSize.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;
     sampleMethodToSampleSizeService: SampleMethodToSampleSizeService;
 
     constructor(sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain,
-        tipSharedService: TipSharedService, sampleMethodToSampleSizeService: SampleMethodToSampleSizeService) {
-        super('sampleMethodToSampleSize', sampleMethodToSampleSizeDomain, tipSharedService);
+        tipSharedService: TipSharedService, sampleMethodToSampleSizeService: SampleMethodToSampleSizeService, router: Router) {
+        super('sampleMethodToSampleSize', sampleMethodToSampleSizeDomain, tipSharedService, router);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeService = sampleMethodToSampleSizeService;
 
     }
     ngOnInit(): void {
         super.onInit();
-        if(!this.tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.samplemethodtosamplesize')) {
+        if(!this.tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/samplemethodtosamplesize')) {
             this.domain.clear();
         }
 
@@ -118,12 +125,12 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.checkNavigationValidity() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

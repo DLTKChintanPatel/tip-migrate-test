@@ -1,28 +1,37 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { AutomaticSamplingService } from './automaticSampling.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { RiParametersDomain } from '../../riParameters.domain';
 import { RiParametersCommonController } from '../../riParametersCommon.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiParametersService } from '../../riParameters.service';
-
-
+import { NavigationService } from '../../../../../services/navigation.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ri-parameters-automatic-sampling',
-    templateUrl: './automaticSampling.html'
+    templateUrl: './automaticSampling.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
     automaticSamplingService: AutomaticSamplingService;
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     checkBoxes: string[];
     dispRiNcBthHstOptions: { option: string; label: string; }[];
@@ -34,8 +43,8 @@ export class AutomaticSampling extends RiParametersCommonController implements O
 
     constructor(automaticSamplingService: AutomaticSamplingService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
-        super("automaticSampling", riParametersService, riParametersDomain, tipSharedService);
+            riParametersService: RiParametersService, router: Router) {
+        super("automaticSampling", riParametersService, riParametersDomain, tipSharedService, router);
 
         this.automaticSamplingService = automaticSamplingService;
         this.domain = riParametersDomain;
@@ -64,15 +73,13 @@ export class AutomaticSampling extends RiParametersCommonController implements O
             'notifyFai',
             'deactivateFaiForCots',
             'labelPrompt',
-            'allowLblPrintingStarted',
-        ];
+            'allowLblPrintingStarted'
+    ];
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
 
     loadOptions() {
         this.riInitAutoLevelOptions = [];
@@ -99,7 +106,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
         //             "label": level.inspectionLevel + ' - ' + level.inspLevelName,
         //             "level": level.inspectionLevel
         //         };
-        //     }));
+        //     });
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03
         this.initMinorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
             .filter(level => level.planCode == '1916')

@@ -1,17 +1,20 @@
-'use strict';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';'use strict';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { Router } from '@angular/router';import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ExtendedRskRecord, RiskManagementDomain } from '../riskManagement.domian';
 import { RiskManagementService } from '../riskManagement.svc';
 import { RiskManagementCommonController } from '../riskManagementCommon.controller';
@@ -20,11 +23,20 @@ import { RskAging } from 'src/sm_client/app/common/dataservice/domain/rskAging.m
 import { RskActionHistoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskActionHistoryListRequestDTO.model';
 import { FindFormDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model';
 import { Properties } from 'devextreme/ui/html_editor';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'rsk-action-history',
-    templateUrl: './rskActionHistory.html'
+    templateUrl: './rskActionHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipInfoDrilldownComponent
+    ],
 })
 export class RskActionHistoryComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -44,8 +56,8 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
     }
 
     constructor(public rskActionHistoryService: RskActionHistoryService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super('rskActionHistory', domain, tipSharedService, notificationService, riskManagementService);
+        tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super('rskActionHistory', domain, tipSharedService, notificationService, riskManagementService, router);
     }
 
     ngOnInit(): void {
@@ -181,4 +193,4 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
         };
         setHtmlConfigToComponent(this.commentHtmlEditor, editorConfig);
     }
-}
+}// Missing CommonModule export

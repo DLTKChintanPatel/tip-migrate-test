@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChangeDispositionFormView} from './changeDispositionFormView.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChangeDispositionFormView } from './changeDispositionFormView.component';
 
-export const changeDispositionFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.changedisposition.changedispositionformview",
-  url: "/changedispositionformview",
+export const changeDispositionFormViewRoute: Route = {
+  path: 'changedispositionformview',
   component: ChangeDispositionFormView
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.changedisposition.changedispositionformview"
+UI-Router: url: "/changedispositionformview"
+Angular Router: path: "changedispositionformview"
+*/

@@ -1,12 +1,14 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { ViewDpmResultsDomain } from "../viewDpmResults.domain";
 import { ViewDpmResultsIpRecordService } from "./viewDpmResultsIpRecord.service";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -18,6 +20,12 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 @Component({
     selector: 'view-dpm-results-ip-record',
     templateUrl: './viewDpmResultsIpRecord.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class ViewDpmResultsIpRecord extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
@@ -25,7 +33,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     angularDataService: AngularDataService;
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     viewDpmResultsIpRecordGridContainer: string;
     viewDpmResultsIpRecordGenericName: string;
@@ -35,13 +43,13 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     gridHelper: GridHelper;
 
     constructor(viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService, angularDataService: AngularDataService, viewDpmResultsDomain: ViewDpmResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("viewDpmResultsIpRecord", angularDataService, uiRouter, viewDpmResultsDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("viewDpmResultsIpRecord", angularDataService, navigationService, viewDpmResultsDomain, tipSharedService, router);
         this.viewDpmResultsIpRecordService = viewDpmResultsIpRecordService;
         this.angularDataService = angularDataService;
         this.domain = viewDpmResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.viewDpmResultsIpRecordGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER;
         this.viewDpmResultsIpRecordGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME;
@@ -52,7 +60,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
         super.onInit();
         var self = this;
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("viewDpmResultsIpRecord tip:logout");
+            // TODO: Fix hlog usage - $log.info("viewDpmResultsIpRecord tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -130,7 +138,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();

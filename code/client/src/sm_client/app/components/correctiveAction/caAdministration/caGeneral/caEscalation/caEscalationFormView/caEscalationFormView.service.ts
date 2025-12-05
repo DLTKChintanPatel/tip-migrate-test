@@ -183,8 +183,7 @@ export class CaEscalationFormViewService {
                 "caption":      lang['IS_TEXT_REVISED'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 }

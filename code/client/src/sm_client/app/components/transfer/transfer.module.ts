@@ -1,27 +1,30 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
+import { RouterModule } from "@angular/router";
 import { TransferComponent } from "./transfer.component";
-import { BrowserModule } from "@angular/platform-browser";
+// BrowserModule removed - should only be used in app.module.ts
+// 
+// CIRCULAR DEPENDENCY FIX: ComponentModule removed - this module is imported BY ComponentModule
 // import { ComponentModule } from "../components.module";
 import { FormsModule } from "@angular/forms";
 import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
-import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { transferState } from "./transfer.state";
-import { UIRouterModule } from "@uirouter/angular";
-
-@NgModule({ 
-    declarations: [TransferComponent], 
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+// MIGRATION: Replacing UI-Router with Angular Router
+@NgModule({
     imports: [CommonModule,
-        BrowserModule,
+        // BrowserModule removed - CommonModule is sufficient for feature modules
         FormsModule,
         // ComponentModule,
         TipAttachmentBarModule,
         TipInfoDrilldownModule,
-        UIRouterModule.forChild({
-            states: [
-                transferState
-            ]
-        })], providers: [provideHttpClient(withInterceptorsFromDi())] })
-class TransferModule { }
-export { TransferModule };
+        RouterModule
+        // MIGRATION: Angular Router will be configured separately
+        , TransferComponent],
+})
+export class TransferModule { }

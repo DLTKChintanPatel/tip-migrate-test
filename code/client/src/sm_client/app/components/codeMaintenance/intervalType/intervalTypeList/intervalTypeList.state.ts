@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {IntervalTypeList} from './intervalTypeList.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { IntervalTypeList } from './intervalTypeList.component';
 
-export const intervalTypeListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.intervaltype.intervaltypelist",
-  url: "/intervaltypelist",
+export const intervalTypeListRoute: Route = {
+  path: 'intervaltypelist',
   component: IntervalTypeList
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.intervaltype.intervaltypelist"
+UI-Router: url: "/intervaltypelist"
+Angular Router: path: "intervaltypelist"
+*/

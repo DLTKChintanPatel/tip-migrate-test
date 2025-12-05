@@ -1,7 +1,10 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CAToCHRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cAToCHRelationRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -12,10 +15,21 @@ import { CaReportsDomain } from '../caReports.domain';
 import { CaReportsService } from '../caReports.service';
 import { CaReportsCommonController } from '../caReportsCommon.controller';
 import { CaReportsToChRelationService } from './caReportsToChRelation.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ca-reports-to-ch-relation',
-    templateUrl: './caReportsToChRelation.html'
+    templateUrl: './caReportsToChRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        LocationFindFormComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ],    
   })
 export class CaReportsToChRelation extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {
@@ -36,8 +50,8 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
     
     constructor(private caReportsToChRelationService: CaReportsToChRelationService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService, caReportsService: CaReportsService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caReportsToChRelation", caReportsService, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caReportsToChRelation", caReportsService, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService, router);
 
         this.domain = caReportsDomain;
     }

@@ -8,10 +8,10 @@ import { IPInspectRecord } from "src/sm_client/app/common/dataservice/dto/iPInsp
 import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { OperationCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/operationCodeResponseDTO.model";
 import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
-import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
-import {  TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import {  TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 type IpMainEventType = "PREP_QUERYBUILDER" | "IP_RECORD_CREATE"
                       | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE" | "IP_RECORD_CANCEL";

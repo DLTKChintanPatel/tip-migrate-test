@@ -14,7 +14,7 @@ import { Enums } from '../../components/common/enums-angular';
 export class InterceptorService implements HttpInterceptor {
     encryptDecryptService: EncryptDecryptService;
     tipSharedService: TipSharedService;
-    
+
     constructor(
         encryptDecryptService: EncryptDecryptService,
         tipSharedService: TipSharedService
@@ -38,7 +38,6 @@ export class InterceptorService implements HttpInterceptor {
         //All HTTP request except (sm/login and /api calls) are being intercepted for encryption
         //and responses are intercepted to be decrypted
 
-
         let excludedURL = this.ExcludeURLList.filter(element => {
             return request.url.includes(element);
         });
@@ -55,23 +54,23 @@ export class InterceptorService implements HttpInterceptor {
                 console.log('HTTP Error caught in interceptor:', error);
                 console.log('Error status:', error.status);
                 console.log('Error error object:', error.error);
-                
-                // Check for security violations first 
+
+                // Check for security violations first
                 // Code added for TFS-2407068: High Severity Security Finding
                 // nlp : Commented this block of code as we are in observation mode : 6/30/2025
-                // if (error.status === 401 && 
-                //     error.error && 
+                // if (error.status === 401 &&
+                //     error.error &&
                 //     error.error.code === 'SECURITY_VIOLATION') {
-                    
+
                 //     console.log('Security violation detected, showing user alert');
-                    
+
                 //     // Show security violation dialog using TipSharedService
                 //     this.tipSharedService.messageDialogBoxService.show(
-                //         "SECURITY_VIOLATION_MESSAGE", 
+                //         "SECURITY_VIOLATION_MESSAGE",
                 //         new Enums().MESSAGE_DIALOG_BOX.OK
                 //     );
                 // }
-                
+
                 // Handle other errors as before
                 let errorMsg = '';
                 if (error.error instanceof ErrorEvent) {
@@ -102,7 +101,7 @@ export class InterceptorService implements HttpInterceptor {
         // Bug 2416294: Removed manual setting of Access-Control-Request-Headers
         // This header is restricted by browsers and is set automatically during CORS preflight requests.
         // Manually setting it causes console error: "Refused to set unsafe header"
-       
+
 
         return newHeaders;
     }
@@ -119,12 +118,9 @@ export class InterceptorService implements HttpInterceptor {
         return newHeaders;
     }
 
-
     getUpdatedBodyAndHeader(request: HttpRequest<any>, headers: HttpHeaders, excludedURL : string[]){
         let body = request.body;
         let tempHeaders = headers;
-
-
 
         // if (!(excludedURL && excludedURL.length > 0)) {
         //             if (body && body.length > 0) {

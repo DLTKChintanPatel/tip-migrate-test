@@ -1,28 +1,31 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { SampleMethodToSampleSize } from "./sampleMethodToSampleSize.component";
-import { sampleMethodToSampleSizeState } from "./sampleMethodToSampleSize.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { SampleMethodToSampleSizeFormViewModule } from "./sampleMethodToSampleSizeFormView/sampleMethodToSampleSizeFormView.module";
-import { SampleMethodToSampleSizeListModule } from "./sampleMethodToSampleSizeList/sampleMethodToSampleSizeList.module";
-import { SampleMethodToSampleSizeQueryModule } from "./sampleMethodToSampleSizeQuery/sampleMethodToSampleSizeQuery.module";
+import { SamplemethodtosamplesizelistModule } from "./sampleMethodToSampleSizeList/sampleMethodToSampleSizeList.module";
+import { SamplemethodtosamplesizequeryModule } from './sampleMethodToSampleSizeQuery/sampleMethodToSampleSizeQuery.module';
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule,
+        // MIGRATION: Angular Router will be configured separately
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                sampleMethodToSampleSizeState
-            ]
-        }),
-        SampleMethodToSampleSizeQueryModule,
-        SampleMethodToSampleSizeListModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        SamplemethodtosamplesizequeryModule, SamplemethodtosamplesizelistModule,
         SampleMethodToSampleSizeFormViewModule,
+        SampleMethodToSampleSize
     ],
-    declarations: [SampleMethodToSampleSize]
 })
 
 class SampleMethodToSampleSizeModule {  }

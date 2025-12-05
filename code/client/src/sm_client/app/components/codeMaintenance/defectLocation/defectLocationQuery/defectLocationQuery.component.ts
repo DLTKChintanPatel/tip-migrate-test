@@ -1,39 +1,51 @@
-// LINT_TAG 6606E838657D2536F04A462B8A7A899D4FF59F2C2426849B70B3AB726CC0EF66
 'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DefectLocationQueryService } from './defectLocationQuery.service';
 import { DefectLocationDomain } from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { DefectLocationCommonController } from '../defectLocationCommon.controller';
-import { DefectLocationListRequestDTO } from '../../../../common/dataservice/dto/defectLocationListRequestDTO.model';
-import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import { DefectLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectLocationListRequestDTO.model';
+import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'defect-location-query',
-	templateUrl: './defectLocationQuery.html'
-  })
+	templateUrl: './defectLocationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class DefectLocationQuery extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationQueryService: DefectLocationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(defectLocationQueryService: DefectLocationQueryService, angularDataService: AngularDataService, 
-        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationQuery", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
+        defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectLocationQuery", angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
         
         this.defectLocationQueryService = defectLocationQueryService;
         this.angularDataService = angularDataService;
         this.domain = defectLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -46,7 +58,6 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.active = true;
         this.domain.queryData = {
             usingChildren: false
@@ -54,7 +65,6 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params: DefectLocationListRequestDTO = {
             "rStatus":        this.domain.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
@@ -71,7 +81,6 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
         };
         this.defectLocationQueryService.getDefectLocationList( params )
             .subscribe(data => {
-                $log.info( 'getDefectLocationList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

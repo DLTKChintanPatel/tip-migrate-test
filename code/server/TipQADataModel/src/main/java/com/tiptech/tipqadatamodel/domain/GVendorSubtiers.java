@@ -17,12 +17,20 @@ public class GVendorSubtiers extends DomainBase {
     private GVendorSubtiersId gVendorSubtiersId;
     private long GVendorSitesPk;
     private long GVendorPk;
+    private String subtierSiteCode;
 
     public GVendorSubtiers() {this.gVendorSubtiersId = new GVendorSubtiersId();}
 
     public GVendorSubtiers(long GVendorSitesPk, long GVendorPk) {
         this.GVendorPk = GVendorPk;
         this.GVendorSitesPk = GVendorSitesPk;
+        this.gVendorSubtiersId = new GVendorSubtiersId(this.getGVendorSitesPk(), this.getGVendorPk());
+    }
+
+    public GVendorSubtiers(long GVendorSitesPk, long GVendorPk, String subtierSiteCode) {
+        this.GVendorPk = GVendorPk;
+        this.GVendorSitesPk = GVendorSitesPk;
+        this.subtierSiteCode = subtierSiteCode;
         this.gVendorSubtiersId = new GVendorSubtiersId(this.getGVendorSitesPk(), this.getGVendorPk());
     }
 
@@ -52,6 +60,14 @@ public class GVendorSubtiers extends DomainBase {
         this.gVendorSubtiersId = gVendorSubtiersId;
         this.GVendorSitesPk = gVendorSubtiersId.getGVendorSites().getGVendorSitesPk();
         this.GVendorPk = gVendorSubtiersId.getGVendor().getGVendorPk();
+    }
+
+    public String getSubtierSiteCode() {
+        return subtierSiteCode;
+    }
+
+    public void setSubtierSiteCode(String subtierSiteCode) {
+        this.subtierSiteCode = subtierSiteCode;
     }
 
     @Override

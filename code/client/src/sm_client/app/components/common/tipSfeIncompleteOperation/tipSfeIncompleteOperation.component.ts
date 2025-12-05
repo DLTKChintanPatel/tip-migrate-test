@@ -1,16 +1,22 @@
-// LINT_TAG B789967B56596ED38DB6608575DD4B9CAA991CB11C4D8B4E8EC458DCFE604F1A
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Component({
   selector: 'tip-sfe-incomplete-operation',
-  templateUrl: './tipSfeIncompleteOperation.html'
+  templateUrl: './tipSfeIncompleteOperation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
@@ -53,7 +59,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
             "wordWrapEnabled": false,
             "columns":         this.getOpCodeFaildeGridColumns(),
             "onContentReady": (e) => {
-                $log.info("onContentReady up: ", e);
+                // TODO: Fix hlog usage - $log.info("onContentReady up: ", e);
                 // e.component.selectRows(self.userData.businessUnit);
             },
             "masterDetail": {
@@ -85,7 +91,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
                                 info.jQueryEvent.stopPropagation();
                             },
                             "onInitialized": (e) => {
-                                $log.info("onInitialized in: ", e);
+                                // TODO: Fix hlog usage - $log.info("onInitialized in: ", e);
                                 // e.component.selectRows(self.userData.businessUnit, false);
                             },
                             "columns": [ {

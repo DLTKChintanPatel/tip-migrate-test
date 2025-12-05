@@ -11,7 +11,7 @@ import { ProcessCapabilityUpdateRequestDTO } from 'src/sm_client/app/common/data
 import { ProcessCapabilityUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/processCapabilityUpdateResponseDTO.model';
 import { ProcessCodeListDTO } from 'src/sm_client/app/common/dataservice/dto/processCodeListDTO.model';
 import { SupplierProcessCapabilityListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierProcessCapabilityListResponseDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { SrPCodeStatus } from 'src/sm_client/app/common/dataservice/domain/srPCodeStatus.model';
 
 @Injectable({

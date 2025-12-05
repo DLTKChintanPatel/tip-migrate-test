@@ -1,31 +1,26 @@
 import {FormsModule} from '@angular/forms';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {spcParametersControlState} from './spcParametersControl.state';
-import {SpcParametersControl} from './spcParametersControl.component';
-import {
-    TipAttributeDirectivesModule
-} from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import {CommonModule} from "@angular/common";
-import {LoginIdFindFormModule} from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import {CommonModule} from '@angular/common';
+// MIGRATION: UI-Router removed
 
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {spcParametersControlState} from [state file];
+import {SpcParametersControl} from './spcParametersControl.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                spcParametersControlState
-            ]
-        }),
-        LoginIdFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        SpcParametersControl
     ],
-    declarations: [SpcParametersControl]
 })
-class SpcParametersControlModule {
-}
-
-export {SpcParametersControlModule};
+export class SpcParametersControlModule {}

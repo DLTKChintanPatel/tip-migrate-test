@@ -1,21 +1,21 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { ChangeManagementRequestDTO } from "../../common/dataservice/dto/changeManagementRequestDTO.model";
-import { CmCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
-import { CmProcessStatusRequestDTO } from "../../common/dataservice/dto/cmProcessStatusRequestDTO.model";
-import { CmReverseRequestDTO } from "../../common/dataservice/dto/cmReverseRequestDTO.model";
-import { CustomDataSaveRequestDTO } from "../../common/dataservice/dto/customDataSaveRequestDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { GenericCustomDataGetRequestDTO } from "../../common/dataservice/dto/genericCustomDataGetRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
-import { ReassignCmRequestDTO } from "../../common/dataservice/dto/reassignCmRequestDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { ChangeManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeManagementRequestDTO.model";
+import { CmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmCreateOrUpdateRequestDTO.model";
+import { CmProcessStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmProcessStatusRequestDTO.model";
+import { CmReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmReverseRequestDTO.model";
+import { CustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/customDataSaveRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { GenericCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/genericCustomDataGetRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
+import { ReassignCmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignCmRequestDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
 import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
 import { CmCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/cmCreateOrUpdateResponseDTO.model";
@@ -29,7 +29,7 @@ import { PartNumberResponseDTO } from "../../common/dataservice/dto/partNumberRe
 })
 export class ChangeManagementService {
     constructor ( private angularDataService: AngularDataService ) {
-        
+
     }
 
     getCmTypeListGridColumns(lang: Map<string, string> ) : TipGridColumn[] {
@@ -133,7 +133,7 @@ s
     recordLockStatus(request: RecordLockingRequestDTO): Observable<RecordLockStatusDTO> {
         return this.angularDataService.recordLockStatus(request).pipe(map(result => result.body));
     }
-    
+
     updateRecordLockWithNewSession(request: RecordLockingRequestDTO) {
         return this.angularDataService.updateRecordLockWithNewSession(request).pipe(map(result => result.body));
     }

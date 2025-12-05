@@ -1,6 +1,5 @@
 
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import { omit } from 'lodash';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
@@ -9,7 +8,8 @@ import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { RiFaiRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiRequestDTO.model';
 import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type RiFaiDomainEvents = "FAI_RECORD_CHANGED" | "FAI_NEW_RECORD" | "FAI_SAVE_RECORD";
 
@@ -58,6 +58,7 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
     opCodeRequired: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     queryData: QueryType;
+    userData: QueryType;
     riSetup: RiSetup;
     riPwAdmin: RiPwadmin;
     gridSettings: any;
@@ -66,7 +67,7 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
     constructor () {
         super();
         this.clear();
-        $log.info( "RiFaiDomain" );
+        // TODO: Fix hlog usage - $log.info( "RiFaiDomain" );
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -94,6 +95,8 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
 
         this.ipTypes = [];
         this.opCodeRequired = false;
+        this.userData = {};
+        this.queryData = {};
     }
 
     getUserCanEdit () {
@@ -104,9 +107,8 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
         return !this.getUserCanEdit();
     }
 
-    
     setCurrentModified () {
-        $log.info( "setCurrentModified" );
+        // TODO: Fix hlog usage - $log.info( "setCurrentModified" );
         this.currentModified = true;
     }
 
@@ -155,5 +157,4 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
         return this.gridSettings;
     }
 }
-
 

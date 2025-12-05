@@ -1,18 +1,19 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/IpCriteria.model';
-import lodash from 'lodash';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
+import * as lodash from 'lodash';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { IpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/ipCritRequiredTools.model';
 import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
 import { IpPwadmin } from 'src/sm_client/app/common/dataservice/domain/ipPwadmin.model';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SpecificCriteriaDomainEventTypes = DomainEventTypes | "COPY_HEADER";
 
@@ -28,6 +29,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     originalGridData: (IpCriteria) [];
     newRecord: boolean;
     queryData: SpecificCriteriaQueryData;
+    userData: SpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -60,6 +62,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     isCritCreated: boolean;
     newSpecCritList: IpCriteria[];
     fromWorkInstruction: boolean;
+    fromWorkInstructionRouting: boolean;
 
     constructor () {
         super();
@@ -70,7 +73,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
             this.menuAccessKey = 'IPfrmIpCriteria121';
         }
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.specificcriteria", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/specificcriteria", this.customTabSettings);
         this.clear();
     }
 
@@ -100,15 +103,18 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
                 title:  'CRITERIA_USAGE',
                 url:    'usage',
                 name:   'usage',
-            },
-        ]
+            }]
     }
     
     updateTabInfo() {
         if (this.fromWorkInstruction) {
-            this.tabInfoList = this.getTabInfoForWorkInstruction("app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccrit");
+            if (this.fromWorkInstructionRouting) {
+                this.tabInfoList = this.getTabInfoForWorkInstruction("/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccrit");
+            } else {
+                this.tabInfoList = this.getTabInfoForWorkInstruction("/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccrit");
+            }
         } else {
-            this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.specificcriteria", this.customTabSettings);
+            this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/specificcriteria", this.customTabSettings);
         }
     }
     
@@ -156,6 +162,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
         this.copyWizQuery = {};
         this.newHeaderObj = {};
         this.charDimProperties = {};
+        this.fromWorkInstructionRouting = false;
     }
 
     getOriginalGridData() {
@@ -319,6 +326,14 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            prvntIfPriorCritIncmp: undefined,
+            revisionRequired: undefined,
+            approved: undefined,
+            completed: undefined,
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             prvntIfPriorCritIncmp: undefined,

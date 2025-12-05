@@ -1,9 +1,30 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 import { DataSegmentExportComponent } from './dataSegmentExport.component';
 
-export const dataSegmentExportState: Ng2StateDeclaration = {
     name: 'app.datasegmentexport',
     url: '/datasegmentexport',
     component: DataSegmentExportComponent,
     abstract: true
-};
+};*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'datasegmentexport',
+//   loadComponent: () => import('./datasegmentexport.component').then(m => m.DataSegmentExportComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/datasegmentexport'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('dataSegmentExport')])

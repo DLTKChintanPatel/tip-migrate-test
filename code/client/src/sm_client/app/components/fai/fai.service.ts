@@ -1,6 +1,6 @@
-import { FaiDTO } from './../../common/dataservice/dto/faiDTO.model';
+import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
 
 @Injectable({

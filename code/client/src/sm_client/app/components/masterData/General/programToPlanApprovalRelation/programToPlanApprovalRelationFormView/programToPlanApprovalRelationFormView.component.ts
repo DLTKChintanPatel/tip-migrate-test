@@ -1,9 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -22,16 +24,25 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GdProgramToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'program-to-plan-approval-relation-form-view',
-    templateUrl: './programToPlanApprovalRelationFormView.html'
+    templateUrl: './programToPlanApprovalRelationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxTextBoxModule,
+        GridComponent,
+        LoginIdFindFormComponent
+    ]
 })
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
     domain: ProgramToPlanApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectFormViewFindForm: boolean;
     relationDataEdited: boolean;
@@ -53,8 +64,8 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
     constructor(programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService, angularDataService: AngularDataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelationFormView", angularDataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("programToPlanApprovalRelationFormView", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.programToPlanApprovalRelationFormViewService = programToPlanApprovalRelationFormViewService;
         this.domain = programToPlanApprovalRelationDomain;
@@ -128,7 +139,6 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.selectedRelation = e.data;
@@ -157,7 +167,6 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             if (this.relationDataEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -447,11 +456,11 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,8 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
-
-
 export interface GSerialAssign extends BaseInterface {
      GSerialAssignPk?: number;
      serialnum?: string;

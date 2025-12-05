@@ -8,7 +8,6 @@ import { Observable } from "rxjs";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterResponseDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model";
 
-
 @Injectable({
     providedIn: 'root',
   })

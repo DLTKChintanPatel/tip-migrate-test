@@ -1,15 +1,17 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import $log from 'hlog';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CaRelationDTO } from 'src/sm_client/app/common/dataservice/dto/caRelationDTO.model';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
@@ -20,10 +22,9 @@ import { NcCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { NcCustomData } from 'src/sm_client/app/common/dataservice/domain/ncCustomData.model';
 import { ChCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chCustomDataGetRequestDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { UIRouter } from '@uirouter/core';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { ExtendedCaRecord } from '../../correctiveAction/correctiveAction.domain';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
 import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStandardText.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
@@ -54,7 +55,6 @@ export type LinkedCaCreationParams = {
 	flowedOverCaValues?: ExtendedCaRecord;
 	stateToReturnFromParent?: string;
 }
-
 
 // TODO Migration: add other line item types when they are migrated (RSK, FME, CA); Remove properties added here if already included in other
 export type LinkedCaCreationLineLetterType = (NcLineItem | ChEvaluationDTO) & {
@@ -100,10 +100,15 @@ export type LinkedCaRecordCreateDataInfo = {
 	parentRecord: LinkedCaCreationParentRecordType;
 };
 
-
 @Component({
   selector: 'tip-linked-ca-creation-prompt',
-  templateUrl: './tip-linked-ca-creation-prompt.component.html'
+  templateUrl: './tip-linked-ca-creation-prompt.component.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ],    
 })
 export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit {
 
@@ -119,6 +124,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeGridContainerLinkedCa: string = "caTypeGridContainerLinkedCa";
 	letterDataGridContainer: string = "letterDataGridContainer";
 	userData: UserData;
+	router: Router;
 	caTypeDiscrepancyLoaded: boolean = false;
 	discrepancyAttachSettings: TipAttachmentSettings;
 	standardTextAttachSettings: TipAttachmentSettings;
@@ -136,8 +142,29 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	discrepSourceModule: string;
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
+	
+	protected convertStateToRoute(state: string): string {
+		if (!state) {
+			return '/app/corrective-action/identification'; // Default fallback
+		}
+		
+		// Convert corrective action states
+		const stateMap: { [key: string]: string } = {
+			'app.correctiveaction.caidentification': '/app/corrective-action/identification',
+			'app.correctiveaction.cacausecorrectiveaction': '/app/corrective-action/cause-corrective-action',
+			'app.correctiveaction.cadiscrepancy': '/app/corrective-action/discrepancy',
+			'app.correctiveaction.caapprovals': '/app/corrective-action/approvals',
+			'app.correctiveaction.caclosure': '/app/corrective-action/closure',
+			'app.correctiveaction.cataskplan': '/app/corrective-action/task-plan',
+			'app.correctiveaction.calist': '/app/corrective-action/list'
+		};
+		
+		// Return mapped route or convert dots to slashes as fallback
+		return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
+	}
 
-	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private uiRouter: UIRouter, private stateInfoService: StateInfoService) {
+	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private stateInfoService: StateInfoService, router: Router) {
+  		this.router = router;
   	}
 
 	ngOnInit(): void {
@@ -516,15 +543,15 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.uiRouter.stateService.go('app.correctiveaction.caidentification',
-			{ 	"caType": caType,
+		this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { 
+				"caType": caType, 
 				"caReturnState": this.params.stateToReturnFromParent || this.stateInfoService.getCurrentState(),
-				"fromModule": this.parentModule,
-				"caDataInfo": caDataInfo,
-				"isCreateFromOtherMod": true,
+				"fromModule": this.parentModule, 
+				"caDataInfo": caDataInfo, 
+				"isCreateFromOtherMod": true, 
 				"flowOverItemMasterDataSegments": true,
-				"stateToReturnFromParent": this.params.stateToReturnFromParent  }
-			);
+				"stateToReturnFromParent": this.params.stateToReturnFromParent
+			}});
 
 	}
 
@@ -622,7 +649,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		};
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
-			$log.info('onContentReady');
+			// TODO: Fix hlog usage - $log.info('onContentReady');
 			superOnContentReady(e);
 			var keys = e.component.getSelectedRowKeys();
 			if (keys.length == 0) {
@@ -630,10 +657,10 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			}
 		};
 		gridConfig.onSelectionChanged = (e) => {
-			$log.info('onSelectionChanged', e);
+			// TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
 		};
 		gridConfig.onRowClick = (e) => {
-			$log.info('onRowClick', e);
+			// TODO: Fix hlog usage - $log.info('onRowClick', e);
 			if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
 				e.component.selectRows(e.key, false);
 				if (gridDoubleClick(e)) {

@@ -1,28 +1,37 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmTypeCATypeRelationService } from './amTypeCATypeRelation.service';
 import { AmTypeService } from './../../amType.service';
 import { AmTypeDomain } from './../../amType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { CaTypeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/CaTypeRelationDTO.model';
+import { CaTypeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRelationDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { AmTypeCommonController } from './../../amTypeCommon.controller';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { UpdateAmTypeToCaTypeRequestDTO } from './../../../../../common/dataservice/dto/updateAmTypeToCaTypeRequestDTO.model';
-import { CaTypeRequestDTO } from './../../../../../common/dataservice/dto/caTypeRequestDTO.model';
-import { AmTypeToCaTypeListRequestDTO } from './../../../../../common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
+import { UpdateAmTypeToCaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateAmTypeToCaTypeRequestDTO.model';
+import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
+import { AmTypeToCaTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from './../../../../baseComponent.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'am-type-ca-type-relation',
-    templateUrl: './amTypeCATypeRelation.html'
+    templateUrl: './amTypeCATypeRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class AmTypeCATypeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeRelationDTO, AmTypeDomain, AmTypeCATypeRelationService> {
@@ -45,8 +54,8 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
     @ViewChild("amTypeCATypeRelationGrid") dataGrid: GridComponent;
 
     constructor(relationService: AmTypeCATypeRelationService, amTypeDomain: AmTypeDomain,
-        AmTypeService: AmTypeService, tipSharedService: TipSharedService) {
-        super("amTypeCATypeRelation", amTypeDomain, tipSharedService, AmTypeService);
+        AmTypeService: AmTypeService, tipSharedService: TipSharedService, navigationService: NavigationService, router: Router) {
+        super("amTypeCATypeRelation", amTypeDomain, tipSharedService, AmTypeService, navigationService, router);
         this.relationService = relationService;
         this.domain = amTypeDomain;
     }
@@ -135,7 +144,7 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'caType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.caType = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -256,12 +265,12 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.relationDataEdited ) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -276,7 +285,7 @@ export class AmTypeCATypeRelationComponent extends AmTypeCommonController implem
                 break;
             case "tip:logout":
                 super.cleanup(eventType); 
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }

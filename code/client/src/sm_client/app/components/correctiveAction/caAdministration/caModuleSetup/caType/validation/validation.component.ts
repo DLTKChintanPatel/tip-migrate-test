@@ -1,18 +1,26 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeValidationService } from './validation.service';
 
-
 @Component({
 	selector: 'validation',
-	templateUrl: './validation.html'
+	templateUrl: './validation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ],    
   })
 export class CaTypeValidation extends CaTypeCommonController implements OnInit, OnDestroy {
     caTypeValidationService: CaTypeValidationService;
@@ -23,8 +31,8 @@ export class CaTypeValidation extends CaTypeCommonController implements OnInit, 
 	vari: any;
 
     constructor(caTypeValidationService: CaTypeValidationService, 
-        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("validation", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("validation", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.caTypeValidationService = caTypeValidationService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;

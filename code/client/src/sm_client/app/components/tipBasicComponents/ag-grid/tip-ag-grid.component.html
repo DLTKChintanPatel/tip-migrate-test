@@ -1,10 +1,9 @@
 <div class="tip-ag-grid-container" [attr.id]="gridContainer">
     <!-- Debug: columnDefs length = {{columnDefs?.length}}, rowData length = {{rowData?.length}} -->
     <ag-grid-angular
-        *ngIf="columnDefs && columnDefs.length > 0"
         [class]="'ag-theme-balham ' + (gridContainer || '')"
         [style.width]="gridConfig?.width || '100%'"
-        [style.height]="gridConfig?.height + 'px' || '500px'"
+        [style.height]="(gridConfig?.height || 500) + 'px'"
 
         theme="legacy"
         [enableCellSpan]="true"

@@ -1,7 +1,10 @@
-// LINT_TAG DF59E0DDD5AA98D7997C7ACB48AD754CA31A41A3F23C0EC8ADD7E1F341B4F340
 'use strict';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ViewTransactionsDomain } from './viewTransactions.domain';
@@ -10,15 +13,21 @@ import { ViewTransactionsCommonController } from './viewTransactionsCommon.contr
 
 @Component({
     selector: 'view-transactions',
-    templateUrl: './viewTransactions.html'
+    templateUrl: './viewTransactions.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
 })
 export class ViewTransactionsComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     
     constructor(public domain: ViewTransactionsDomain,
-        public uiRouter: UIRouter, public tipSharedService: TipSharedService,
-        public viewTransactionsService: ViewTransactionsService) {
-        super("viewTransactions", uiRouter, domain, tipSharedService, viewTransactionsService);
+        public navigationService: NavigationService, public tipSharedService: TipSharedService,
+        public viewTransactionsService: ViewTransactionsService, router: Router) {
+        super("viewTransactions", navigationService, domain, tipSharedService, viewTransactionsService, router);
 
         this.screenIsViewOnly = true;
         if (this.userData.menuAccessMap.TCMfrmViewTransactions998 && this.userData.menuAccessMap.TCMfrmViewTransactions998.accessType == 'E') {

@@ -1,26 +1,36 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterContactService} from "./customerMasterContact.service";
-import lodash from "lodash";
-import {CustomerMasterDeleteContactRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeleteContactRequestDTO.model";
-import {CustomerMasterSaveContactRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveContactRequestDTO.model";
-import {CustomerSiteContactRequestDTO} from "../../../../common/dataservice/dto/customerSiteContactRequestDTO.model";
-import {GCustomerSiteContacts} from "../../../../common/dataservice/domain/gCustomerSiteContacts.model";
-import {GCustomerSites} from "../../../../common/dataservice/domain/gCustomerSites.model";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import $log from "hlog";
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import * as lodash from 'lodash';
+import {CustomerMasterDeleteContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeleteContactRequestDTO.model";
+import {CustomerMasterSaveContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveContactRequestDTO.model";
+import {CustomerSiteContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerSiteContactRequestDTO.model";
+import {GCustomerSiteContacts} from "src/sm_client/app/common/dataservice/domain/gCustomerSiteContacts.model";
+import {GCustomerSites} from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-contact',
-    templateUrl: './customerMasterContact.html'
+    templateUrl: './customerMasterContact.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipTrimSpaceModule
+    ]
 })
 export class CustomerMasterContact extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: CustomerMasterDomain;
@@ -45,8 +55,8 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     gridListConfig: TipGridConfig<GCustomerSites>
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(customerMasterContactService: CustomerMasterContactService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterContact", customerMasterDomain, tipSharedService);
+    constructor(customerMasterContactService: CustomerMasterContactService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterContact", customerMasterDomain, tipSharedService, router);
         this.customerMasterContactService = customerMasterContactService;
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -318,11 +328,11 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     }
 
     cleanup(eventType, transitionInfo?) : boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.contactDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

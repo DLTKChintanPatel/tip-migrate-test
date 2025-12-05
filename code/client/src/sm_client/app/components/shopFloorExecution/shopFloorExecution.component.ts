@@ -1,12 +1,17 @@
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
 import {TcDetailService} from '../traceableConfiguration/tcDetail/tcDetail.service';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
-import { TipQaUiElement, TipQaUiElementId } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiElement, TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
 import { generateRecordLockInfoMessage, createRecordLockSubscriptionTopic, RecordLockInfo } from "../../utils/recordLockUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
@@ -14,156 +19,190 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { copyProperties, isMapNullOrUndefinedOrEmpty, isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { BasicDropdownElement, TipBooleanType } from "../../types/tipBasicTypes";
 import { GROUP_MANAGEMENT_VALIDATION, QEBase, softwareTypes, WORK_ORDER_FIND_FORM_CONTEXT } from "./shopFloorExecution.enums"
-import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { SfeGridInfo, SfeInstructionData, SfeCustomElementsInfo, SfeSnCustomElementDataDTO, SfeTipQaUiElement, ShopFloorWorkOrderItem, ShopFloorWorkOrderStep, ToolNumberEntryType, GroupManagementCompletionStatus, ValidationFailObj, DataSegmentListingValidationObj, OpStepObj, ShopFloorOperationInfo, TcLowerLevel, SetWorkingQuantityParam, IssuedQuantityMapEntry, ProductIdentReportType, OpCritRequiredToolsExtended, TcmInventoryDTO } from './shopFloorExecution.types';
-import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent, WorkOrderFindFormListEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { TcCreateRequestDTO } from '../../common/dataservice/dto/tcCreateRequestDTO.model';
-import { UserSettingsRequestDTO } from '../../common/dataservice/dto/userSettingsRequestDTO.model';
-import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { SfePwadmin } from '../../common/dataservice/domain/sfePwadmin.model';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent, WorkOrderFindFormListEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { TcCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model';
+import { UserSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GridComponent, gridDoubleClick} from '../tipBasicComponents/grid/grid.component';
-import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
-import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
-import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from '../common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { MaterialExpirationWarningMessagesComponent } from 'src/sm_client/app/components/common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
-import { ReassigneeFindFormComponent } from '../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { UserSkillLevelAccessInfo } from '../../common/dataservice/dto/userSkillLevelAccessInfo.model';
-import { SupervisorAuthenticateRequestDTO } from '../../common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { UserSkillLevelAccessInfo } from 'src/sm_client/app/common/dataservice/dto/userSkillLevelAccessInfo.model';
+import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
-import { SkillLevelOverrideDTO } from '../../common/dataservice/dto/skillLevelOverrideDTO.model';
-import { MaterialExpirSupOverrideDTO } from '../../common/dataservice/dto/materialExpirSupOverrideDTO.model';
-import { AssignedSerialNumberForWorkOrderDTO } from '../../common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
-import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
-import { TCMInventoryFindFormQueryRequestDTO } from '../../common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model';
-import { TCMInventoryListFindFormRecordDTO } from '../../common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
-import { CustomElementGetSaveDataRequestDTO } from '../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
-import { SfeBatchRecords } from '../../common/dataservice/domain/sfeBatchRecords.model';
-import { SnCustomData } from '../../common/dataservice/domain/snCustomData.model';
+import { SkillLevelOverrideDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelOverrideDTO.model';
+import { MaterialExpirSupOverrideDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideDTO.model';
+import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
+import { SfeClock } from 'src/sm_client/app/common/dataservice/domain/sfeClock.model';
+import { TCMInventoryFindFormQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model';
+import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
+import { CustomElementGetSaveDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
+import { SfeBatchRecords } from 'src/sm_client/app/common/dataservice/domain/sfeBatchRecords.model';
+import { SnCustomData } from 'src/sm_client/app/common/dataservice/domain/snCustomData.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from '../../utils/dateUtils';
-import { DataSegmentOverrideRequestDTO } from '../../common/dataservice/dto/dataSegmentOverrideRequestDTO.model';
-import { MaterialExpirSupOverrideRequestDTO } from '../../common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
-import { DataSegmentSupOverride } from '../../common/dataservice/domain/dataSegmentSupOverride.model';
-import { MaterialExpirSupOverride } from '../../common/dataservice/domain/materialExpirSupOverride.model';
+import { DataSegmentOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dataSegmentOverrideRequestDTO.model';
+import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
+import { DataSegmentSupOverride } from 'src/sm_client/app/common/dataservice/domain/dataSegmentSupOverride.model';
+import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import DataSource from 'devextreme/data/data_source';
-import { DeletePieceDataRequestDTO } from '../../common/dataservice/dto/deletePieceDataRequestDTO.model';
-import { SnCustomElementDataDTO } from '../../common/dataservice/dto/snCustomElementDataDTO.model';
-import { CustomElementSaveResponseDTO } from '../../common/dataservice/dto/customElementSaveResponseDTO.model';
+import { DeletePieceDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deletePieceDataRequestDTO.model';
+import { SnCustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/snCustomElementDataDTO.model';
+import { CustomElementSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/customElementSaveResponseDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../utils/dateUtils';
-import { CureMaterialAllocationRecordRequestDTO } from '../../common/dataservice/dto/cureMaterialAllocationRecordRequestDTO.model';
-import { CustomElementDataDTO } from '../../common/dataservice/dto/customElementDataDTO.model';
-import { OperationStepBatchDTO } from '../../common/dataservice/dto/operationStepBatchDTO.model';
-import { CustomElementSaveRequestDto } from '../../common/dataservice/dto/customElementSaveRequestDto.model';
-import { SfeBatchRecordsDTO } from '../../common/dataservice/dto/sfeBatchRecordsDTO.model';
-import { SfeWorkOrderGroups } from '../../common/dataservice/domain/sfeWorkOrderGroups.model';
-import { CustomElementGetResponseDTO } from '../../common/dataservice/dto/customElementGetResponseDTO.model';
-import { SaveCustomDataCalcRunTimeForSnRequestDTO } from '../../common/dataservice/dto/saveCustomDataCalcRunTimeForSnRequestDTO.model';
-import { SfeInstructionDataForGroupManagementRequestDTO } from '../../common/dataservice/dto/sfeInstructionDataForGroupManagementRequestDTO.model';
-import { SFEInstructionDataRequestDTO } from '../../common/dataservice/dto/sFEInstructionDataRequestDTO.model';
-import { SfeSetWorkingQuantityRequestDTO } from '../../common/dataservice/dto/sfeSetWorkingQuantityRequestDTO.model';
-import { SfeSetWorkingQuantityBatchCreateInfoDTO } from '../../common/dataservice/dto/sfeSetWorkingQuantityBatchCreateInfoDTO.model';
-import { GetSfeBatchesByPksRequestDTO } from '../../common/dataservice/dto/getSfeBatchesByPksRequestDTO.model';
-import { CustomElementsSaveInBatchRequestDTO } from '../../common/dataservice/dto/customElementsSaveInBatchRequestDTO.model';
-import { CustomElementDTO } from '../../common/dataservice/dto/customElementDTO.model';
-import { SfeWorkOrderGroupDeleteRequestDTO } from '../../common/dataservice/dto/sfeWorkOrderGroupDeleteRequestDTO.model';
-import { SfeWorkOrderGroupsCreateRequestDTO } from '../../common/dataservice/dto/sfeWorkOrderGroupsCreateRequestDTO.model';
-import { SfeGroupCreateDTO } from '../../common/dataservice/dto/sfeGroupCreateDTO.model';
-import { GetGroupManagementWoListRequestDTO } from '../../common/dataservice/dto/getGroupManagementWoListRequestDTO.model';
-import { CustomElementGetSaveDataForMultipleStepsRequestDTO } from '../../common/dataservice/dto/customElementGetSaveDataForMultipleStepsRequestDTO.model';
-import { TimeLapseOperationDataRequestDTO } from '../../common/dataservice/dto/timeLapseOperationDataRequestDTO.model';
-import { TCMInventorySaveOrUpdateRequestDTO } from '../../common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
-import { SaveSfeGroupNotesRequestDTO } from '../../common/dataservice/dto/saveSfeGroupNotesRequestDTO.model';
-import { GetOpStepsInfoListForGroupCreationRequestDTO } from '../../common/dataservice/dto/getOpStepsInfoListForGroupCreationRequestDTO.model';
-import { GetOpStepsInfoListForGroupCreationResponseDTO } from '../../common/dataservice/dto/getOpStepsInfoListForGroupCreationResponseDTO.model';
-import { OpCodeSpecificSerializedGroupCreateInfoDTO } from '../../common/dataservice/dto/opCodeSpecificSerializedGroupCreateInfoDTO.model';
-import { GWorkOrderOperationSteps } from '../../common/dataservice/domain/gWorkOrderOperationSteps.model';
-import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
-import { GOperation } from '../../common/dataservice/domain/gOperation.model';
+import { CureMaterialAllocationRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cureMaterialAllocationRecordRequestDTO.model';
+import { CustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDataDTO.model';
+import { OperationStepBatchDTO } from 'src/sm_client/app/common/dataservice/dto/operationStepBatchDTO.model';
+import { CustomElementSaveRequestDto } from 'src/sm_client/app/common/dataservice/dto/customElementSaveRequestDto.model';
+import { SfeBatchRecordsDTO } from 'src/sm_client/app/common/dataservice/dto/sfeBatchRecordsDTO.model';
+import { SfeWorkOrderGroups } from 'src/sm_client/app/common/dataservice/domain/sfeWorkOrderGroups.model';
+import { CustomElementGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetResponseDTO.model';
+import { SaveCustomDataCalcRunTimeForSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCustomDataCalcRunTimeForSnRequestDTO.model';
+import { SfeInstructionDataForGroupManagementRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeInstructionDataForGroupManagementRequestDTO.model';
+import { SFEInstructionDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model';
+import { SfeSetWorkingQuantityRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSetWorkingQuantityRequestDTO.model';
+import { SfeSetWorkingQuantityBatchCreateInfoDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSetWorkingQuantityBatchCreateInfoDTO.model';
+import { GetSfeBatchesByPksRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getSfeBatchesByPksRequestDTO.model';
+import { CustomElementsSaveInBatchRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementsSaveInBatchRequestDTO.model';
+import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
+import { SfeWorkOrderGroupDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderGroupDeleteRequestDTO.model';
+import { SfeWorkOrderGroupsCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderGroupsCreateRequestDTO.model';
+import { SfeGroupCreateDTO } from 'src/sm_client/app/common/dataservice/dto/sfeGroupCreateDTO.model';
+import { GetGroupManagementWoListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getGroupManagementWoListRequestDTO.model';
+import { CustomElementGetSaveDataForMultipleStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataForMultipleStepsRequestDTO.model';
+import { TimeLapseOperationDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/timeLapseOperationDataRequestDTO.model';
+import { TCMInventorySaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model';
+import { SaveSfeGroupNotesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveSfeGroupNotesRequestDTO.model';
+import { GetOpStepsInfoListForGroupCreationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getOpStepsInfoListForGroupCreationRequestDTO.model';
+import { GetOpStepsInfoListForGroupCreationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/getOpStepsInfoListForGroupCreationResponseDTO.model';
+import { OpCodeSpecificSerializedGroupCreateInfoDTO } from 'src/sm_client/app/common/dataservice/dto/opCodeSpecificSerializedGroupCreateInfoDTO.model';
+import { GWorkOrderOperationSteps } from 'src/sm_client/app/common/dataservice/domain/gWorkOrderOperationSteps.model';
+import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
+import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 import dxDataGrid, { Column, EditingStartEvent, ColumnEditCellTemplateData, RowUpdatingEvent } from 'devextreme/ui/data_grid';
-import { WoBOMRequestDTO } from '../../common/dataservice/dto/woBOMRequestDTO.model';
-import { SnBomLower } from '../../common/dataservice/domain/snBomLower.model';
-import { BaseRequestDTO } from '../../common/dataservice/dto/baseRequestDTO.model';
-import { OperationCodeRequestDTO } from '../../common/dataservice/dto/operationCodeRequestDTO.model';
-import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { ActionItemSaveUpdateRequestDTO } from '../../common/dataservice/dto/actionItemSaveUpdateRequestDTO.model';
-import { ActionItem } from '../../common/dataservice/domain/actionItem.model';
-import { ActionItemHistoryRequestDTO } from '../../common/dataservice/domain/actionItemHistoryRequestDTO.model';
-import { MDCategoryCodeQueryRequestDTO } from '../../common/dataservice/dto/mdCategoryCodeQueryRequestDTO.model';
-import { SFEToolUsageDTO } from '../../common/dataservice/dto/sFEToolUsageDTO.model';
-import { TCMAllocationStatusDTO } from '../../common/dataservice/dto/tcmAllocationStatusDTO.model';
-import { ItemMasterRequestDTO } from '../../common/dataservice/dto/itemMasterRequestDTO.model';
-import { ItemMasterDTO } from '../../common/dataservice/dto/itemMasterDTO.model';
-import { UpdateGWorkOrdersPickListRequestDTO } from '../../common/dataservice/dto/updateGWorkOrdersPickListRequestDTO.model';
-import { UpdateLotTransactionRecordRequestDTO } from '../../common/dataservice/dto/updateLotTransactionRecordRequestDTO.model';
-import { UpdateSnTransactionRecordRequestDTO } from '../../common/dataservice/dto/updateSnTransactionRecordRequestDTO.model';
-import { OutboundRecordCreationNonTcmReqDTO } from '../../common/dataservice/dto/outboundRecordCreationNonTcmReqDTO.model';
-import { MaterialAllocationDTO } from '../../common/dataservice/dto/materialAllocationDTO.model';
-import { ValidateInventoryForSingleUseItemNumberRequestDTO } from '../../common/dataservice/dto/validateInventoryForSingleUseItemNumberRequestDTO.model';
-import { DuplicateInventoryForSingleUseItemNumberResultDTO } from '../../common/dataservice/dto/duplicateInventoryForSingleUseItemNumberResultDTO.model';
-import { TraceableConfigurationLotCodeRequestDTO } from '../../common/dataservice/dto/traceableConfigurationLotCodeRequestDTO.model';
-import { TcListRequestDTO } from '../../common/dataservice/dto/tcListRequestDTO.model';
-import { SnSetupDTO } from '../../common/dataservice/dto/snSetupDTO.model';
-import { SfeWorkOrderDTO } from '../../common/dataservice/dto/sfeWorkOrderDTO.model';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipRiTraceSelectComponent } from '../common/tipRiTraceSelect/tipRiTraceSelect.component';
-import { LoadLayoutRequestDTO } from '../../common/dataservice/dto/loadLayoutRequestDTO.model';
-import { CustomElementGetRequestDTO } from '../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { WorkOrderQueryRequestDTO } from '../../common/dataservice/dto/workOrderQueryRequestDTO.model';
-import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
-import { TcBOMUpperResponseDTO } from '../../common/dataservice/dto/tcBOMUpperResponseDTO.model';
-import { UpperLowerPartRevResponseDTO } from '../../common/dataservice/dto/upperLowerPartRevResponseDTO.model';
-import { UpperLowerPartRevRequestDTO } from '../../common/dataservice/dto/upperLowerPartRevRequestDTO.model';
-import { SnBomUpper } from '../../common/dataservice/domain/snBomUpper.model';
-import { TraceableCustomData } from '../../common/dataservice/domain/traceableCustomData.model';
+import { WoBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/woBOMRequestDTO.model';
+import { SnBomLower } from 'src/sm_client/app/common/dataservice/domain/snBomLower.model';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { OperationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { ActionItemSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionItemSaveUpdateRequestDTO.model';
+import { ActionItem } from 'src/sm_client/app/common/dataservice/domain/actionItem.model';
+import { ActionItemHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/domain/actionItemHistoryRequestDTO.model';
+import { MDCategoryCodeQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdCategoryCodeQueryRequestDTO.model';
+import { SFEToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model';
+import { TCMAllocationStatusDTO } from 'src/sm_client/app/common/dataservice/dto/tcmAllocationStatusDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
+import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
+import { UpdateGWorkOrdersPickListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateGWorkOrdersPickListRequestDTO.model';
+import { UpdateLotTransactionRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateLotTransactionRecordRequestDTO.model';
+import { UpdateSnTransactionRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateSnTransactionRecordRequestDTO.model';
+import { OutboundRecordCreationNonTcmReqDTO } from 'src/sm_client/app/common/dataservice/dto/outboundRecordCreationNonTcmReqDTO.model';
+import { MaterialAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/materialAllocationDTO.model';
+import { ValidateInventoryForSingleUseItemNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateInventoryForSingleUseItemNumberRequestDTO.model';
+import { DuplicateInventoryForSingleUseItemNumberResultDTO } from 'src/sm_client/app/common/dataservice/dto/duplicateInventoryForSingleUseItemNumberResultDTO.model';
+import { TraceableConfigurationLotCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationLotCodeRequestDTO.model';
+import { TcListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcListRequestDTO.model';
+import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
+import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipRiTraceSelectComponent } from 'src/sm_client/app/components/common/tipRiTraceSelect/tipRiTraceSelect.component';
+import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
+import { TcBOMUpperResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcBOMUpperResponseDTO.model';
+import { UpperLowerPartRevResponseDTO } from 'src/sm_client/app/common/dataservice/dto/upperLowerPartRevResponseDTO.model';
+import { UpperLowerPartRevRequestDTO } from 'src/sm_client/app/common/dataservice/dto/upperLowerPartRevRequestDTO.model';
+import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
+import { TraceableCustomData } from 'src/sm_client/app/common/dataservice/domain/traceableCustomData.model';
 import { getAdditionalDmWhereUsedData, getToFixedOrIntegerValue } from '../../utils/tipUtils';
-import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { SFEWitnessTransRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransRequestDTO.model';
-import { SFEWitnessTransSaveRequestDTO } from '../../common/dataservice/dto/sFEWitnessTransSaveRequestDTO.model';
-import { TestInspectListRequestDTO } from '../../common/dataservice/dto/testInspectListRequestDTO.model';
-import { SfeWitnessTrans } from '../../common/dataservice/domain/sfeWitnessTrans.model';
-import { SpcSessionUpdateRequestDTO } from '../../common/dataservice/dto/spcSessionUpdateRequestDTO.model';
-import { TcCreateResponseDTO } from '../../common/dataservice/dto/tcCreateResponseDTO.model';
-import { SFEInstructionDataResponseDTO } from '../../common/dataservice/dto/sFEInstructionDataResponseDTO.model';
-import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
-import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
-import { SpcNumResultRegisterRequestDTO } from '../../common/dataservice/dto/spcNumResultRegisterRequestDTO.model';
-import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from '../../common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model';
-import { LoginIdQueryRequestDTO } from '../../common/dataservice/dto/loginIdQueryRequestDTO.model';
+import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { SFEWitnessTransRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEWitnessTransRequestDTO.model';
+import { SFEWitnessTransSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEWitnessTransSaveRequestDTO.model';
+import { TestInspectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model';
+import { SfeWitnessTrans } from 'src/sm_client/app/common/dataservice/domain/sfeWitnessTrans.model';
+import { SpcSessionUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcSessionUpdateRequestDTO.model';
+import { TcCreateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateResponseDTO.model';
+import { SFEInstructionDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sFEInstructionDataResponseDTO.model';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
+import { SpcNumResultRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultRegisterRequestDTO.model';
+import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model';
+import { LoginIdQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model';
 import { SpecInstComponent } from '../tipCommonComponents/specInstComponent/specInstComponent.component';
-import { NotificationService } from '../../common/notification/notification.service';
-import { TipSfeMultiOpClockComponent } from '../common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { TipSfeMultiOpClockComponent } from 'src/sm_client/app/components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import {
     TraceableConfigurationUpdateLowerLevelRequestDTO
-} from "../../common/dataservice/dto/traceableConfigurationUpdateLowerLevelRequestDTO.model";
-import {LowerConfigurationDTO} from "../../common/dataservice/dto/lowerConfigurationDTO.model";
-import { SfeBatchDataLabelRequestDTO } from '../../common/dataservice/dto/sfeBatchDataLabelRequestDTO.model';
-import { TcmInventoryWorkOrderDataDTO } from '../../common/dataservice/dto/TcmInventoryWorkOrderDataDTO.model';
+} from "src/sm_client/app/common/dataservice/dto/traceableConfigurationUpdateLowerLevelRequestDTO.model";
+import {LowerConfigurationDTO} from "src/sm_client/app/common/dataservice/dto/lowerConfigurationDTO.model";
+import { SfeBatchDataLabelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeBatchDataLabelRequestDTO.model';
+import { TcmInventoryWorkOrderDataDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model';
 import { isValueInList } from '../../utils/listUtils';
 import { removeTrailingZeros } from '../../utils/numberUtils';
-import { TcFilterRequestDTO } from '../../common/dataservice/dto/tcFilterRequestDTO.model';
-import { GManufacturingPlan } from '../../common/dataservice/domain/gManufacturingPlan.model';
-import { SplitterSettingsDTO } from '../../common/dataservice/dto/splitterSettingsDTO.model';
+import { TcFilterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterRequestDTO.model';
+import { GManufacturingPlan } from 'src/sm_client/app/common/dataservice/domain/gManufacturingPlan.model';
+import { SplitterSettingsDTO } from 'src/sm_client/app/common/dataservice/dto/splitterSettingsDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { SerialNumberByStepRequestDTO } from '../../common/dataservice/dto/serialNumberByStepRequestDTO.model';
-import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
-
+import { SerialNumberByStepRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialNumberByStepRequestDTO.model';
+import { TcmInventory } from 'src/sm_client/app/common/dataservice/domain/tcmInventory.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { AngularSplitModule } from 'angular-split';
+import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 
 @Component({
     selector: 'shop-floor-execution',
-    templateUrl: './shopFloorExecution.html'
+    templateUrl: './shopFloorExecution.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        TipAttachmentBarComponent,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        AngularSplitModule,
+        TipZoomMemoFormComponent,
+        TipDownloadFileComponent,
+        PartNumberFindFormComponent,
+        ProjectFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderFindFormComponent,
+        WorkCenterFindFormComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        AssetNumberFindFormComponent,
+        ItemMasterControlFindFormComponent,
+        InventoryItemNumberFindFormComponent,
+        TipSfeClockComponent,
+        SpecInstComponent,
+        TipSfeIncompleteOperationComponent,
+        TipQaUiComponent,
+        TipRiTraceSelectComponent,
+        MaterialExpirationWarningMessagesComponent,
+        NcWorkFlowHoldStatusPromptComponent,
+        TipSfeMultiOpClockComponent
+    ]
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ShopFloorExecutionDomain;
@@ -584,7 +623,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.tipRiTraceSelectComponent.componentSetter(element);
     }
 
-
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFindFormInit(element: ItemMasterControlFindFormComponent) {
         this.domain.itemMasterControlFindFormComponent.componentSetter(element);
     }
@@ -645,9 +683,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.tipSfeMultiOpClockComponent.componentSetter(element);
     }
 
-    constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService,
-                tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService) {
-        super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService);
+    constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService, router: Router) {
+        super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopfloorexecutiondomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain.serialNumbers = null;
@@ -714,7 +751,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.woNotes = "";
     }
 
-
     ngOnInit(): void {
         super.onInit();
         this.domain.parentScope = this;
@@ -731,7 +767,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.clockOnActive = false;
             }
         }
-        this.sfeEntryStateParams = this.tipSharedService.uiRouter.globals.params.data;
+        this.sfeEntryStateParams = this.tipSharedService.navigationService.getCurrentParams().data;
         this.disableTraceabilityModalDragging();
         this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
@@ -843,7 +879,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.userData = this.angularDataService.getUser().getUserData();
         });
 
-
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER', () => {
             let woOperationStepRecord = lodash.get(this.domain, 'currentOperationInfo.woOperationStepRecord');
             this.takeConfirmationToCloseWO(woOperationStepRecord);
@@ -896,7 +931,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             super.doFocus("qeInput");
         })
 
-        if (this.currentStateName.includes("app.shopfloorexecution.sfeinstructions")) {
+        if (this.currentStateName.includes("/app/shopfloorexecution/sfeinstructions")) {
             this.domain.fromSfeInstruction = true;
         } else {
             this.domain.fromSfeInstruction = false;
@@ -910,7 +945,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         $("#stickySidebar").show();
         $("#shopFloorUiTop").show();
         $('#pageContent').removeClass("no-margin");
-        if (!this.currentStateName.includes("app.shopfloorexecution.sfelist") && !this.currentStateName.includes("app.shopfloorexecution.sfeoperations")) {
+        if (!this.currentStateName.includes("/app/shopfloorexecution/sfelist") && !this.currentStateName.includes("/app/shopfloorexecution/sfeoperations")) {
             this.showFirstPane();
             // TODO Migration: Need to test
             // showFirstPane("ShopFloorSplitter");
@@ -973,6 +1008,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.highestChangeEvent = 0;
         this.workOrderStatus = '';
     }
+
 
     shopDataModalOnScroll(): void {
         // TODO Migration need to retest;
@@ -1090,7 +1126,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else if (this.domain.woIsActive && data.workOrder) {
             if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
                 && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
-                && this.currentStateName.includes("app.shopfloorexecution")) {
+                && this.currentStateName.includes("/app/shopfloorexecution")) {
                 let previousPlanApprovalStatus = this.domain.selectedWorkOrderData.planApprovalStatus;
                 this.processWOAfterNotification(data);
 
@@ -1155,7 +1191,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         }
                     }
                 }
-            } else if (this.currentStateName.includes("app.shopfloorexecution")) {
+            } else if (this.currentStateName.includes("/app/shopfloorexecution")) {
                 this.processWOAfterNotification(data);
             }
         }
@@ -1186,10 +1222,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             case "stateChange": {
                 const goingToState = transitionInfo.goingToState;
                 const goingToStateParams = transitionInfo.goingToStateParams;
-                if (!goingToState.startsWith('app.shopfloorexecution')) {
+                if (!goingToState.startsWith('/app/shopfloorexecution')) {
                     this.domain.clockMode = null;
                     if (!this.domain.sfeClockWarningShownOnStateChange
-                        && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")
+                        && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "/app/testinspect/testinspectcreate")
                         && !this.isSfeViewOnlyInMenuItemAccess()) {
                         this.domain.stateChangeGoingState = goingToState;
                         this.domain.stateChangeParam = goingToStateParams;
@@ -1998,7 +2034,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return gridConfig;
     }
 
-
     //Show View Clocked Time model
     getViewTimeData(): void {
         this.viewTimeGridConfig = this.getViewTimeGridConfig();
@@ -2679,7 +2714,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             $("#stickySidebar").show();
             $("#shopFloorUiTop").show();
             $('#pageContent').removeClass("no-margin");
-            if (!this.currentStateName.includes("app.shopfloorexecution.sfelist") && !this.currentStateName.includes("app.shopfloorexecution.sfeoperations")) {
+            if (!this.currentStateName.includes("/app/shopfloorexecution/sfelist") && !this.currentStateName.includes("/app/shopfloorexecution/sfeoperations")) {
                 this.showFirstPane();
             }
         } else {
@@ -2842,8 +2877,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.hideSideBar();
         }
     }
-
-
 
     OperationQuickGetGridConfig(): TipGridConfig<ShopFloorWorkOrderStep> {
         let gridConfig =  GridComponent.getGridDefaultConfig(this.domain.sfeOperationQuickGridContainer); //Load default config from Grid Component
@@ -3093,7 +3126,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.manageAssignedUnassignedSerials(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts);
         }
     }
-
 
     snCompletionLeft(): void {
         let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option:selected');
@@ -4405,8 +4437,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return firstValueFrom(this.shopFloorExecutionService.saveMaterialAllocationListForDataSegment(params))
             .then(data => {
                 if (data.message) {
-                    // TODO:
-                } else {
+                                    } else {
                     this.deletedMaterialAllocation.set(element.id as number, []);
                 }
             });
@@ -4496,7 +4527,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         return gridConfig;
     }
-
 
     loadPartNumberRecord(groupManagementInfo?: OperationStepBatchDTO): Promise<void> {
         let partNumber = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.partNumber : this.domain.selectedWorkOrderData.partNumber;
@@ -4865,7 +4895,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             e.component.endUpdate();
         };
-
 
         gridConfig.onCellPrepared = (e) => {
             if(e.rowType == "data") {
@@ -5639,7 +5668,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin
         };
-        this.uiRouter.stateService.go('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params);
+        this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);
     }
 
     clickConfiguration(): void {
@@ -6199,7 +6228,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         hideModal('#timeLapseWarningModal');
         this.domain.timeLapseWarningResolveFunc();
     }
-
 
     cancelCustomDataChanges(customCalcElement: SfeTipQaUiElement): void {
         this.customDataCalcGridData.set(customCalcElement.id as number, lodash.cloneDeep(this.currentCustomGrid.get(customCalcElement.id)));
@@ -9648,7 +9676,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             hideModal('#sfeGroupManagement');
             this.clearGroupManagementInfo();
-            this.uiRouter.stateService.go("app.shopfloorexecution.sfelist");
+            this.navigate(['/app/shopfloorexecution/sfelist'], {});
             this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
         }
     }
@@ -9656,7 +9684,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     groupManagementCancelClicked(): void {
         this.clearGroupManagementInfo();
         //Need to refresh data to reflect changes made in group management
-        this.uiRouter.stateService.go("app.shopfloorexecution.sfelist");
+        this.navigate(['/app/shopfloorexecution/sfelist'], {});
         this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
     }
 
@@ -10279,7 +10307,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             currentSerializedRowIndex > 0 ? gridData[currentSerializedRowIndex - 1].dataSegments : null).then(validationResult => {
             if (validationResult.success) {
                 this.groupManagementGridInfo.selectedRow.dataSegments = validationResult.dataSegments;
-                return null
+                return null;
             } else {
                 return validationResult.message;
             }
@@ -11152,11 +11180,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.angularDataService.setOriginalOperationGridData(this.domain.originalOperationGridData);
         this.angularDataService.setSelectedWorkOrderData(null);
         this.angularDataService.setCurrentOperationInfo(null);
-        let goToState = 'app.shopfloorexecution.sfelist';
+        let goToState = '/app/shopfloorexecution/sfelist';
         if (this.currentStateName == goToState) {
-            this.uiRouter.stateService.go(goToState, { 'reload': goToState });
+            this.navigateWithReload(goToState, {});
         } else {
-            this.uiRouter.stateService.go(goToState);
+            this.navigate([goToState], {});
         }
     }
 
@@ -11376,7 +11404,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.reverseOperationStatus(message);
         }
     }
-
 
     getCachedCurrentStepOrderOnlySelectedValue(): boolean {
         let dataKey = 'viewTimeIsCurrentStepOrderOnly_' + this.userData.loginId;
@@ -12550,7 +12577,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.tipDownloadFileComponent.downloadFileFromServer({method: 'PUT', name: 'printLabelForBatchData', fields: params});
     }
 
-
     checkStepQtyDifferent() {
         return this.domain.selectedWorkOrderData && this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord &&
                 this.domain.currentOperationInfo.woOperationStepRecord.stepQty != this.domain.selectedWorkOrderData.orderQty;
@@ -12736,4 +12762,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.initiateShopData(groupManagementInfo);
         });
     }
+
+    navigateToSfeTcListWithState() {
+        this.showFirstPane();
+        this.router.navigate(
+            ['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist'],
+            { state: { accessType: this.domain.sfeViewOnly ? 'V' : 'E' } }
+        );
+  }
 }

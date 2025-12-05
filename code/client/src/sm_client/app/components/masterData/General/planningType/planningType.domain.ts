@@ -1,15 +1,14 @@
-// LINT_TAG 7DACEFDD6BEE16C786AD89CF8D0B74AECC660D05860D27E8F871B59AFFA26B86
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { GPlanningType } from '../../../../common/dataservice/domain/gPlanningType.model';
+import { GPlanningType } from 'src/sm_client/app/common/dataservice/domain/gPlanningType.model';
 import {EventQueueService} from '../../../../appEvent/event.queue.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 export type PlanningTypeDomainEventTypes = 'CREATE_RECORD' |
     'PLANNING_TYPE_RECORD_CHANGED' |
     'CANCEL_DATA' |
     'SAVE_PLANNING_TYPE_CHANGES';
-
 
 @Injectable({
     providedIn: 'root',

@@ -1,12 +1,11 @@
-// LINT_TAG 40A1F853AD2AFEBE10D03F11384D5997FCCAF38492E247C04DAA82A521AED9D3
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type WorkCenterDomainEventTypes = 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA' | 'CREATE_DATA' | 'DELETE_DATA';
-const AP = new WeakMap();
 
 @Injectable({
     providedIn: 'root',
@@ -58,13 +57,12 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
     }
 
     clear () {
-        AP.set( this, {} );
         this.active = true;
         this.queryData = {
             usingChildren: false,
             workCenter: null,
             wcDesc: null,
-        }
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

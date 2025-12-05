@@ -1,31 +1,33 @@
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmAssociatedDocumentsService } from "./smAssociatedDocuments.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { ReceiverFindFormComponent, ReceiverFindFormEvent } from '../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { DmDocumentFindFormComponent } from '../../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { DmDocumentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { DmCreateAttachmentWithoutContentDTO } from 'src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model';
 import { DmDocumentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model';
 import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
 import { DmDocumentSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentSaveRequestDTO.model';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
-import dxDataGrid, { ContentReadyEvent, InitNewRowEvent, Row, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowPreparedEvent, RowRemovingEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
+import dxDataGrid, { ContentReadyEvent, InitNewRowEvent, Row, RowClickEvent, RowInsertedEvent, RowInsertingEvent, RowPreparedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 import moment from 'moment';
 
@@ -36,7 +38,17 @@ export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
 
 @Component({
     selector: 'sm-associated-documents',
-    templateUrl: './smAssociatedDocuments.html'
+    templateUrl: './smAssociatedDocuments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipDownloadFileComponent,
+        PoNumberFindFormComponent,
+        ReceiverFindFormComponent,
+        DmDocumentFindFormComponent
+    ]
 })
 export class SmAssociatedDocumentsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smAssociatedDocumentsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -87,9 +99,8 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     @ViewChild('smAssociatedDocumentsGrid') smAssociatedDocumentsGrid: GridComponent;
     @ViewChild('smDocumentsSubmittalGrid') smDocumentsSubmittalGrid: GridComponent;
     
-    constructor(public smAssociatedDocumentsService: SmAssociatedDocumentsService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
-        super("smAssociatedDocuments", domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public smAssociatedDocumentsService: SmAssociatedDocumentsService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
+        super("smAssociatedDocuments", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
@@ -110,7 +121,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsAssocDox7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -125,13 +136,13 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
                 this.isSmAssocViewOnly = !this.userCanEdit;
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
             }
             this.loadSMAssociatedDocumentsGrid();
@@ -142,13 +153,13 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
                 this.isSmAssocViewOnly = !this.userCanEdit;
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
             }
             this.loadSMAssociatedDocumentsGrid();
@@ -187,7 +198,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             "siteCode":       this.domain.getCurrentSiteCode()
         };
         this.smAssociatedDocumentsService.getDmDocumentList(associatedDocumentsRequestDTO).subscribe(data => {
-            $log.info('Received: ', data);
             if (data.message) {
                 if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                     this.warningMessage =this.vari[0][data.message];
@@ -196,7 +206,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                         this.clickedOk();
                     });
                 } else {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message });
                 }
             } else {
                 this.smAssociatedDocumentsGridData = [];
@@ -231,7 +241,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         gridConfig.scrolling.mode = 'standard';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
             let keys: DmDocumentResultDTO[] = e.component.getSelectedRowKeys();
@@ -240,12 +249,9 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             }
         };
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
-            $log.info('onSelectionChanged', e);
             this.smRowData = e.selectedRowsData[0];
         };
         gridConfig.onRowClick = (e: RowClickEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
-            $log.info('onRowClick', e);
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (e.data.dmsn === undefined) {
                     return;
@@ -256,7 +262,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             }
         };
         gridConfig.onRowPrepared = (e: RowPreparedEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
-            $log.info('onRowPrepared', e);
             if (e.rowType == 'data') {
                 if (e.data.dmStatus != 'REL') {
                     $(e.rowElement).addClass('tip-gray-background');
@@ -264,7 +269,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             }
         };
         gridConfig.onInitNewRow = (e: InitNewRowEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
-            $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.docAuthor = this.userData.loginId;
             e.data.owner = this.userData.loginId;
@@ -274,7 +278,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             e.component.saveEditData();
         };
         gridConfig.onRowInserting = (e: RowInsertingEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
-            $log.info('onRowInserting', e);
             if (e.data.dmsn === undefined) {
                 this.showMessageBox("Invalid DMSN", MESSAGE_DIALOG_BOX.OK);
                 e.cancel = true;
@@ -283,7 +286,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             }
         };
         gridConfig.onRowInserted = (e: RowInsertedEvent<DmDocumentResultDTO, DmDocumentResultDTO>) => {
-            $log.info('onRowInserted', e);
             this.loadSMAssociatedDocumentsGrid();
         };
         
@@ -298,7 +300,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             "dmType":       e.data.dmTypeCode
         };
         this.smAssociatedDocumentsService.getDmType(params).subscribe(data => {
-            $log.info('DMType Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -334,11 +335,9 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             "dmsn":         dmsn
         };
         this.smAssociatedDocumentsService.getDmDocument(associatedDocumentsRequestDTO).subscribe(data => {
-            $log.info('Received: ', data);
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigate(['/error'], { "data": data.message });
             } else {
-                $log.info("validated dmsn:" + dmsn + ' -- ' + data);
                 if (!data.success) {
                     this.showMessageBox("Invalid DMSN", MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -358,16 +357,13 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             "dateModified": moment(new Date()).format("MM/DD/YYYY HH:mm:ss")
         };
         this.smAssociatedDocumentsService.addGDmVendorRel(associatedDocumentsRequestDTO).subscribe(data => {
-            $log.info('Received: ', data);
             if (data.message) {
                 if (data.message == "DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER") {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message });
                 }
-            } else {
-                $log.info("created associated document for dmsn:" + dmsn);
-            }
+            } else {}
             this.loadSMAssociatedDocumentsGrid();
         });
     }
@@ -385,7 +381,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     clickDelete(): void {
-        $log.info('clickDelete');
         this.showMessageBox('DELETE_RECORD_CONFIRM', MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 let dataGrid: dxDataGrid = this.smAssociatedDocumentsGrid.getGridInstance();
@@ -402,11 +397,9 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                     };
         
                     this.smAssociatedDocumentsService.deleteGDmVendorRel(dmDocumentSaveRequestDTO).subscribe(data => {
-                        $log.info('Received: ', data);
                         if (data.message) {
-                            this.uiRouter.stateService.go('error', { "data": data.message });
+                            this.navigate(['/error'], { "data": data.message });
                         }
-                        $log.info('row deleted');
                     });
                 });
             }
@@ -428,7 +421,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         };
 
         this.smAssociatedDocumentsService.getDmTypeList(params).subscribe(data => {
-            $log.info('dmTypeList: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -449,7 +441,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             "pageSize": 10
         };
         gridConfig.onContentReady = (e: ContentReadyEvent<smDocumentDTO, smDocumentDTO>) => {
-            $log.info('submittalList onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('submittalList onContentReady', e);
         };
         return gridConfig;
     }
@@ -464,7 +456,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             };
 
             this.smAssociatedDocumentsService.getDmType(params).subscribe(data => {
-                $log.info('dmTypeList: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -573,7 +564,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     fileCheckDone(): void {
-        $log.info("fileCheckDone: ", this.attachedDocuments);
         this.smDocumentsSubmittalGridData = this.attachedDocuments;
         setTimeout(() => {
             this.smDocumentsSubmittalGrid.getGridInstance().clearSorting();
@@ -607,7 +597,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 params.supplier = this.domain.currentSupplierNumber;
                 params.siteCode = this.domain.currentSiteCode ? this.domain.currentSiteCode : (this.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? this.userData.businessUnitObj.defaultSiteCode : "");
                 this.smAssociatedDocumentsService.addDmDocument(params).subscribe(data => {
-                    $log.info('attachmentDocs: ', data);
                     if (data.message) {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                         if (data.message == "PO_SET_VALID_REQUIRED") {
@@ -654,4 +643,4 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     disableDeleteButton(): boolean {
         return !(this.smAssociatedDocumentsGridData && this.smAssociatedDocumentsGridData.length > 0) || (this.smRowData && this.domain.currentSupplierNumber != this.smRowData.associatedSupplier && this.smRowData.allowViewFromPortal === 'T');
     }
-}
+}// Missing CommonModule export

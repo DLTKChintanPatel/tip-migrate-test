@@ -1,19 +1,32 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GRepairOrders } from "../../../../common/dataservice/domain/gRepairOrders.model";
-import { FindFormRepairOrderRequestDTO } from "../../../../common/dataservice/dto/findFormRepairOrderRequestDTO.model";
+import { GRepairOrders } from "src/sm_client/app/common/dataservice/domain/gRepairOrders.model";
+import { FindFormRepairOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormRepairOrderRequestDTO.model";
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-repair-order-find-form',
-  templateUrl: './repairOrderFindForm.html'
+  templateUrl: './repairOrderFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        TipDateFieldModule,        
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 
 export class RepairOrderFindFormComponent implements OnInit {
@@ -155,9 +168,8 @@ export class RepairOrderFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   this.lang.WHO_MODIFIED,
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -244,4 +256,4 @@ type FindFormDataType = {
     qtyReceived?: number;
     qtyShipped?: number;
     qtyInWip?: number;
-}
+}// Missing CommonModule export

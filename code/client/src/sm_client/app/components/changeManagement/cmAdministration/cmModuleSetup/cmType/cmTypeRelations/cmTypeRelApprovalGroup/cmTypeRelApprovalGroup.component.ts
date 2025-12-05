@@ -1,13 +1,13 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeRelApprovalGroupService } from './cmTypeRelApprovalGroup.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { CmTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/CmTypeApprGroupRelDTO.model';
+import { CmTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/cmTypeApprGroupRelDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -24,10 +24,21 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { Router } from '@angular/router';
+import { DxTextBoxModule } from "devextreme-angular";
 
 @Component({
     selector: 'cm-type-rel-approval-group',
-    templateUrl: './cmTypeRelApprovalGroup.html'
+    templateUrl: './cmTypeRelApprovalGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DxTextBoxModule,
+        LocationFindFormComponent,
+        ReassigneeFindFormComponent
+    ],    
 })
 export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit, 
     RelationTabInterface<CmTypeApprGroupRelDTO, CmTypeDomain, CmTypeRelApprovalGroupService> {
@@ -56,8 +67,8 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
     }
     @ViewChild("cmTypeRelApprovalGroupGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: CmTypeRelApprovalGroupService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeRelApprovalGroup", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public relationService: CmTypeRelApprovalGroupService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeRelApprovalGroup", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -155,7 +166,7 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -351,11 +362,11 @@ export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController impl
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

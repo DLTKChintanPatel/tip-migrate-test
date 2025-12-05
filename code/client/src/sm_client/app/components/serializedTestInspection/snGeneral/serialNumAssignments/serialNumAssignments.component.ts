@@ -1,28 +1,39 @@
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import $log from 'hlog';
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import lodash from "lodash";
-import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
-import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { InternalCustSerialNumRelUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import * as lodash from 'lodash';
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ModifyKeyDataSnAssignmentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/modifyKeyDataSnAssignmentsRequestDTO.model";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsCommon.controller";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'serial-num-assignments',
-    templateUrl: './serialNumAssignments.html'
-  })
+    templateUrl: './serialNumAssignments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class SerialNumAssignments extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
     valueChanged: boolean;
     partNumberMRUValues: string[];
@@ -32,7 +43,6 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     newWo: string;
     modifyComment: string;
 
-    
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.domain.partNumberFindForm.componentSetter(element);
     }
@@ -41,9 +51,8 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
     @ViewChild(DxHtmlEditorComponent) modifyKeyDataComment: DxHtmlEditorComponent;
 
-    constructor(serialNumAssignmentsService: SerialNumAssignmentsService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
-            super("serialNumAssignments", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
+    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, router: Router) {
+            super("serialNumAssignments", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -83,7 +92,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
             };
             this.serialNumAssignmentsService.getSnPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('getSnPwAdmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('getSnPwAdmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -99,7 +108,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
 
     // Navigation
     prevRecord(): void {
-        $log.info('prevRecord');
+        // TODO: Fix hlog usage - $log.info('prevRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSerialNumAssignmentsRecordIndex > 0) {
                 this.domain.currentSerialNumAssignmentsRecordIndex--;
@@ -109,7 +118,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
 
     nextRecord(): void {
-        $log.info('nextRecord');
+        // TODO: Fix hlog usage - $log.info('nextRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSerialNumAssignmentsRecordIndex < this.domain.currentGridResults.length - 1) {
                 this.domain.currentSerialNumAssignmentsRecordIndex++;
@@ -119,7 +128,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
 
     firstRecord(): void {
-        $log.info('firstRecord');
+        // TODO: Fix hlog usage - $log.info('firstRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentSerialNumAssignmentsRecordIndex = 0;
@@ -129,7 +138,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
 
     lastRecord(): void {
-        $log.info('lastRecord');
+        // TODO: Fix hlog usage - $log.info('lastRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.length - 1;
@@ -198,7 +207,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         this.domain.selectedListRow.commentsText = "";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-        this.tipSharedService.uiRouter.stateService.go("app.serialnumassignments.serialnumassignmentsformview", {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' });
+        this.navigate(['/app/serialnumassignments/serialnumassignmentsformview'], {});
         this.domain.dataChanged = true;
     }
 

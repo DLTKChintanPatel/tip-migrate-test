@@ -1,28 +1,33 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { warehousePartNumberState } from "./warehousePartNumber.state";
-import { WarehousePartNumber } from "./warehousePartNumber.component";
+import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { DxCheckBoxModule } from "devextreme-angular";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
+import { DxCheckBoxModule } from 'devextreme-angular';
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         DxCheckBoxModule,
-        UIRouterModule.forChild({
-            states: [
-                warehousePartNumberState
-            ]
-        })
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
-    declarations: [ WarehousePartNumber ]
 })
-
-export class WarehousePartNumberModule {};
+export class WarehousepartnumberModule {}

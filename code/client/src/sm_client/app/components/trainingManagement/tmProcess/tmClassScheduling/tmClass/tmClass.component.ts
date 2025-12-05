@@ -1,7 +1,10 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, QueryList, ViewChildren } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmClassSchedulingDomain, TmTrainingClassRecord } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
@@ -34,10 +37,25 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'tm-class',
-    templateUrl: './tmClass.html'
+    templateUrl: './tmClass.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        SkillLevelFindFormComponent,
+        CourseTemplateFindFormComponent,
+        PersonnelIdFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule
+    ],
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
     record: TmTrainingClassRecord;
@@ -72,8 +90,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     @ViewChild("instructorCommentsContainer") instructorCommentsContainer: DxHtmlEditorComponent;
     @ViewChild("instructorCommentsAttachment") instructorCommentsAttachment: TipAttachmentBarComponent;
     
-    constructor(public tmClassService: TmClassService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
-        super('tmClass', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService);
+    constructor(public tmClassService: TmClassService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super('tmClass', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService, router);
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -189,7 +207,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
             params.businessUnit = this.userData.businessUnit;
 
             this.angularDataService.getInspectionSkillLevelList(params).subscribe(data => {
-                $log.info("getSkillLevelList result: ", data);
+                // TODO: Fix hlog usage - $log.info("getSkillLevelList, result: ", data);
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -237,7 +255,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -254,7 +272,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -316,7 +334,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     classPurposeAttachmentSaveEvent(attachmentGrp: number): void {
-        $log.info("classPurposeAttachments: ", attachmentGrp);
+        //, TODO: Fix hlog usage - $log.info("classPurposeAttachments: ", attachmentGrp);
         this.record.attachmentGrp = attachmentGrp;
         this.classPurposeAttachSettings.attachmentGrp = attachmentGrp;
         this.valChanged();
@@ -328,7 +346,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     instructorCommentsAttachmentSaveEvent(attachmentGrp: number): void {
-        $log.info("instructorCommentsAttachments: ", attachmentGrp);
+        //, TODO: Fix hlog usage - $log.info("instructorCommentsAttachments: ", attachmentGrp);
         this.record.attachmentGrp2 = attachmentGrp;
         this.instructorCommentsAttachSettings.attachmentGrp = attachmentGrp;
         this.valChanged();
@@ -670,11 +688,11 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
                     return false;

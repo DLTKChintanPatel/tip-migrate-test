@@ -1,10 +1,10 @@
-// LINT_TAG ACB20ECAD048A14D009AF7F21BDBF6801BF1F22BA7052DD25F7FF626894B9BC
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
 import { GOperationStatusHist } from 'src/sm_client/app/common/dataservice/domain/gOperationStatusHist.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type CriteriaStatusDomainEventTypes = 
     'CRITERIA_STATUS_RECORD_CHANGED' |
@@ -25,7 +25,7 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
         active: boolean;
         usingChildren : boolean;
         [key: string]: any;
-    }
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;

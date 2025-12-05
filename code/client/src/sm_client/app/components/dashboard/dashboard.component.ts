@@ -1,4 +1,3 @@
-// LINT_TAG 35E96FEA13C4152125E802E6467576D3926CD29B973F018B8316C02607E565DE
 "use strict";
 
 import * as Globalize from "jquery/globalize";
@@ -6,7 +5,6 @@ import * as Globalize from "jquery/globalize";
 import Chart from "devextreme/viz/chart";
 import CircularGauge from "devextreme/viz/circular_gauge";
 
-import $log from "hlog";
 import lodash, { isNull } from "lodash";
 import moment from "moment";
 import BaseComponentController from "../baseComponent.controller";
@@ -20,48 +18,70 @@ import {
     ViewChild,
     ViewChildren,
 } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { DxCircularGaugeModule } from 'devextreme-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DashboardDomain } from "./dashboard.domain";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import {
     TipGridColumn,
     TipGridConfig,
-} from "../tipBasicComponents/grid/grid.types";
+} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { dateToFrmtDateDetailed } from "../../utils/dateUtils";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {
     hideModal,
     openTabFunction,
     showModal,
 } from "../../utils/htmlComponentUtils";
 import { DashboardService } from "./dashboard.service";
-import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { isNullOrUndefined } from "../../utils/objectUtils";
+import { TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { SfeDashboard } from "src/sm_client/app/components/sfeDashboard/sfeDashboard.component";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { MdPwadminResponseDTO } from "../../common/dataservice/dto/mdPwadminResponseDTO.model";
-import { DashboardQueryDTO } from "../../common/dataservice/dto/dashboardQueryDTO.model";
-import { SaveChartOrdersInGDashboardUserWebRequestDTO } from "../../common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model";
-import { DashboardCountRequestDTO } from "../../common/dataservice/dto/dashboardCountRequestDTO.model";
-import { DashboardUserTrendDeleteRequestDTO } from "../../common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model";
-import { ReorderDashboardTrendRequestDTO } from "../../common/dataservice/dto/reorderDashboardTrendRequestDTO.model";
-import { SupervisedLoginIdRequestDTO } from "../../common/dataservice/dto/supervisedLoginIdRequestDTO.model";
-import { DashboardSummaryBySupplierDTO } from "../../common/dataservice/dto/dashboardSummaryBySupplierDTO.model";
-import { DashboardActionCountDTO } from "../../common/dataservice/dto/dashboardActionCountDTO.model";
-import { DashboardApprGrpCountDTO } from "../../common/dataservice/dto/dashboardApprGrpCountDTO.model";
-import { DashboardCallBoardCountDTO } from "../../common/dataservice/dto/dashboardCallBoardCountDTO.model";
-import { DashboardTrendDataDTO } from "../../common/dataservice/dto/dashboardTrendDataDTO.model";
-import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/gDashboardConfigListForCreateDTO.model";
-import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
+import { map } from "rxjs/operators";
+import { MdPwadminResponseDTO } from "src/sm_client/app/common/dataservice/dto/mdPwadminResponseDTO.model";
+import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
+import { SaveChartOrdersInGDashboardUserWebRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model";
+import { DashboardCountRequestDTO } from "src/sm_client/app/common/dataservice/dto/dashboardCountRequestDTO.model";
+import { DashboardUserTrendDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model";
+import { ReorderDashboardTrendRequestDTO } from "src/sm_client/app/common/dataservice/dto/reorderDashboardTrendRequestDTO.model";
+import { SupervisedLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisedLoginIdRequestDTO.model";
+import { DashboardSummaryBySupplierDTO } from "src/sm_client/app/common/dataservice/dto/dashboardSummaryBySupplierDTO.model";
+import { DashboardActionCountDTO } from "src/sm_client/app/common/dataservice/dto/dashboardActionCountDTO.model";
+import { DashboardApprGrpCountDTO } from "src/sm_client/app/common/dataservice/dto/dashboardApprGrpCountDTO.model";
+import { DashboardCallBoardCountDTO } from "src/sm_client/app/common/dataservice/dto/dashboardCallBoardCountDTO.model";
+import { DashboardTrendDataDTO } from "src/sm_client/app/common/dataservice/dto/dashboardTrendDataDTO.model";
+import { GDashboardConfigListForCreateDTO } from "src/sm_client/app/common/dataservice/dto/gDashboardConfigListForCreateDTO.model";
+import { MdPwadmin } from "src/sm_client/app/common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: "dashboard",
     templateUrl: "./dashboard.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxChartModule,
+        DxCircularGaugeModule,
+        GridComponent,
+        FormsModule,
+        TipUiSortableComponent,
+        SfeDashboard,
+        LoginIdFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class DashboardComponent
     extends BaseComponentController
@@ -178,17 +198,14 @@ export class DashboardComponent
     lastClickedChart: any;
     miniChartOptions: any = {};
     
-    constructor(
-        public domain: DashboardDomain,
-        public tipSharedService: TipSharedService,
-        public dashboardService: DashboardService
-    ) {
+    constructor(public domain: DashboardDomain, public tipSharedService: TipSharedService, public dashboardService: DashboardService, router: Router) {
         super(
             "dashboard",
             tipSharedService.angularDataService,
-            tipSharedService.uiRouter,
+            tipSharedService.navigationService,
             domain,
-            tipSharedService
+            tipSharedService,
+            router
         );
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -199,7 +216,7 @@ export class DashboardComponent
     ngOnInit(): void {
         super.onInit();
 
-        $log.info("DashboardController")
+        // TODO: Fix hlog usage - $log.info("DashboardController")
         // this.$localStorage = $localStorage;
         super.activate();
         $("#dashboard").addClass("active");
@@ -209,12 +226,10 @@ export class DashboardComponent
         this.domain.allowDashboardConfig =
             this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T";
 
-        $log.info("LoggedIn UserId", this.userData.loginId);
+        // TODO: Fix hlog usage - $log.info("LoggedIn UserId", this.userData.loginId);
 
         this.previousStateName =
             this.tipSharedService.stateInfoService.getPreviousState();
-
-       
 
         if (!this.vari) {
             this.initLanguage();
@@ -315,14 +330,7 @@ export class DashboardComponent
             this.actionCountGrid.getGridInstance()
         );
 
-        if (this.shouldLoadSfeGrid()) {
-            this.sfeDashboardGridHelper = new GridHelper(
-                this.angularDataService,
-                this.sfeDashboardGridContainer,
-                this.sfeDashboardGridGenericName,
-                this.sfeDashboardGrid.getGridInstance()
-            );
-        }
+        // SFE grid helper initialization moved to prepareGridConfigs() when language is ready
 
         this.approvalGroupAssginedGridHelper = new GridHelper(
             this.angularDataService,
@@ -348,8 +356,8 @@ export class DashboardComponent
         this.getAllCharts();
         this.fetchDashboardPreferences(this.currentUserType).then(() => {
             if (
-                this.previousStateName.includes("app.dashboarddataManager") ||
-                this.previousStateName.includes("app.dashboardchartWizard")
+                this.previousStateName.includes("/app/dashboarddatamanager") ||
+                this.previousStateName.includes("/app/dashboardchartwizard")
             ) {
                 let element: HTMLElement = document.getElementById(
                     "dashboardChartingTab"
@@ -374,7 +382,6 @@ export class DashboardComponent
         this.refreshTrendData();
         this.initUiSortableOptions();
         this.getSupervisedLoginIdList();
-        
 
         if (this.vari) {
             this.prepareGridConfigs();
@@ -386,13 +393,19 @@ export class DashboardComponent
     }
 
     shouldLoadSfeGrid() {
-        return this.vari[0].DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
+        return this.vari?.[0]?.DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
         && this.userData.moduleId == this.enums.MODULE_NAME.SFE;
     }
 
     prepareGridConfigs() {
         if (this.shouldLoadSfeGrid()) {
             this.sfeDashboardGridConfig = this.opListGetGridConfig();
+            this.sfeDashboardGridHelper = new GridHelper(
+                this.angularDataService,
+                this.sfeDashboardGridContainer,
+                this.sfeDashboardGridGenericName,
+                this.sfeDashboardGrid.getGridInstance()
+            );
         }
         this.actionCountGridConfig = this.actionCountGetGridConfig();
         this.approvalGroupAssginedGridConfig =
@@ -419,18 +432,15 @@ export class DashboardComponent
     onWorkOrderClick(data) {
         // if(this.mdSetup.alwEditWorkOrder == 'T'){
         // pwadmin param is not needed, screen should decide if needed based on access params
-        this.uiRouter.stateService.go(
-            "app.workinstruction.workinstructionquery",
-            { data: data }
-        );
+        this.navigate(['/app/workinstruction/workinstructionquery'], { data: data });
     }
     getDashBoardMappingValue() {
         //map module and screenName to column datafiled.
         let mappingValue = new Map([
             [
                 "workOrderCount",
-                { module: "SFE", key: "SFEfrmSfeWorkInstructions822" },
-            ],
+                { module: "SFE", key: "SFEfrmSfeWorkInstructions822" }
+    ],
             ["ncAssignedCount", { module: "NC", key: "NCfrmNcProcess65" }],
             ["ncApprCount", { module: "NC", key: "NCfrmNcProcess65" }],
             ["ncTaskCount", { module: "NC", key: "NCfrmNcProcess65" }],
@@ -445,24 +455,24 @@ export class DashboardComponent
             ["dmTaskCount", { module: "DM", key: "DMfrmDmProcess646" }],
             [
                 "manufacturingPlanCount",
-                { module: "SFE", key: "SFEfrmManufacturingPlan822" },
-            ],
+                { module: "SFE", key: "SFEfrmManufacturingPlan822" }
+    ],
             [
                 "apqAssignedCount",
-                { module: "APQ", key: "APQfrmApqProcess1075" },
-            ],
+                { module: "APQ", key: "APQfrmApqProcess1075" }
+    ],
             ["apqApprCount", { module: "APQ", key: "APQfrmApqProcess1075" }],
             ["apqTaskCount", { module: "APQ", key: "APQfrmApqProcess1075" }],
             [
                 "rskAssignedCount",
-                { module: "RSK", key: "RSKfrmRskProcess1114" },
-            ],
+                { module: "RSK", key: "RSKfrmRskProcess1114" }
+    ],
             ["rskApprCount", { module: "RSK", key: "RSKfrmRskProcess1114" }],
             ["rskTaskCount", { module: "RSK", key: "RSKfrmRskProcess1114" }],
             [
                 "fmeAssignedCount",
-                { module: "FME", key: "FMEfrmFmeProcess1098" },
-            ],
+                { module: "FME", key: "FMEfrmFmeProcess1098" }
+    ],
             ["fmeApprCount", { module: "FME", key: "FMEfrmFmeProcess1098" }],
             ["fmeTaskCount", { module: "FME", key: "FMEfrmFmeProcess1098" }],
             ["cmAssignedCount", { module: "CM", key: "CMfrmCmProcess1130" }],
@@ -470,8 +480,8 @@ export class DashboardComponent
             ["cmTaskCount", { module: "CM", key: "CMfrmCmProcess1130" }],
             [
                 "sfeActionItemCount",
-                { module: "SFE", key: "SFEfrmSfeProcess822" },
-            ],
+                { module: "SFE", key: "SFEfrmSfeProcess822" }
+    ],
             /*[ "businessUnit", { "module": "AC", "key": "ACfrmAcBum332" } ],
             [ "approvalGroup", { "module": "AC", "key": "ACfrmGApprGroups330" } ],
             [ "groupName", { "module": "AC", "key": "ACfrmGApprGroups330" } ],*/
@@ -482,9 +492,9 @@ export class DashboardComponent
             ["sfeWitnessCount", { module: "SFE", key: "SFEfrmSfeProcess822" }],
             [
                 "sfeInspectionCount",
-                { module: "SFE", key: "SFEfrmSfeProcess822" },
-            ],
-        ]);
+                { module: "SFE", key: "SFEfrmSfeProcess822" }
+    ]
+    ]);
         return mappingValue;
     }
     getMdSetup() {
@@ -549,7 +559,7 @@ export class DashboardComponent
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
             superOnContentReady(e);
             let columnChooserView = (e.component as any).getView(
                 "columnChooserView"
@@ -800,10 +810,7 @@ export class DashboardComponent
             ncsn: ncsn,
             ncType: null,
         };
-        this.uiRouter.stateService.go(
-            "app.nonconformance.ncidentification",
-            params
-        );
+        this.navigate(['/app/nonconformance/ncidentification'], params);
     }
 
     getAllCharts() {
@@ -892,7 +899,7 @@ export class DashboardComponent
             userType: this.getCurrentView(),
         };
         return firstValueFrom(this.dashboardService.addChartToDashboard(params)).then((data) => {
-            $log.info("addChartToDashboard saved successfully");
+            // TODO: Fix hlog usage - $log.info("addChartToDashboard saved successfully");
         });
 
     }
@@ -918,7 +925,7 @@ export class DashboardComponent
             .dashboardService
             .updateDashboardPrefs(params)
             .then(data => {
-                $log.info('Dashboard pref saved successfully');
+                // TODO: Fix hlog usage - $log.info('Dashboard pref saved successfully');
             });
     }
     */
@@ -960,11 +967,13 @@ export class DashboardComponent
         // }
 
         return firstValueFrom(this.dashboardService
-            .getDashboardPreferences({ userType: userType }))
-            .then((data) => {
-                this.initDashboardView(data);
-                return;
-            });
+            .getDashboardPreferences({ userType: userType })
+            .pipe(
+                map((data) => {
+                    this.initDashboardView(data);
+                    return;
+                })
+            ));
     }
 
     initDashboardView(dashboardPrefs) {
@@ -1186,8 +1195,8 @@ export class DashboardComponent
                         startValue: chartDetails.alarmHigh,
                         endValue: endValue,
                         color: "rgb(187, 98, 106)",
-                    },
-                ],
+                    }
+    ],
             },
             title: {
                 text: chartDetails.chartName || "CHART",
@@ -1260,13 +1269,13 @@ export class DashboardComponent
                         gDashboardConfigWebPk: dcdata.key,
                     })
                     .subscribe((data) => {
-                        $log.info("getDrillDownData: ", data);
+                        // TODO: Fix hlog usage - $log.info("getDrillDownData: ", data);
                         self.drilldownTable.headerFieldNames = data.headers;
                         self.drilldownTable.headerDisplayKeys =
                             data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
-                        if (data.queryData) {
-                            let queryObj = JSON.parse(data.queryData);
+                        if (data.userData) {
+                            let queryObj = JSON.parse(data.userData);
                             self.drilldownTable.executeBusinessUnit =
                                 queryObj.executeBusinessUnit;
                             self.drilldownTable.moduleName = queryObj.queryType;
@@ -1318,21 +1327,21 @@ export class DashboardComponent
             ncsn?: number;
             casn?: number;
         } = {};
-        $log.info(this);
+        // TODO: Fix hlog usage - $log.info(this);
         let moduleName = this.drilldownTable.moduleName;
         let stateToGo = "";
         switch (moduleName) {
             case "AM":
                 {
                     (params.amsn = uniqueSn.SEQUENCE_NUMBER),
-                        (stateToGo = "app.auditprocess.auditidentification");
+                        (stateToGo = "/app/auditprocess/auditidentification");
                 }
                 break;
             case "NC": {
                 {
                     let ncsn = uniqueSn.NC_NUMBER.substring(2);
                     (params.ncsn = parseInt(ncsn)),
-                        (stateToGo = "app.nonconformance.ncidentification");
+                        (stateToGo = "/app/nonconformance/ncidentification");
                 }
                 break;
             }
@@ -1340,7 +1349,7 @@ export class DashboardComponent
                 {
                     let casn = uniqueSn.CA_NUMBER.substring(2);
                     (params.casn = parseInt(casn)),
-                        (stateToGo = "app.correctiveaction.caidentification");
+                        (stateToGo = "/app/correctiveaction/caidentification");
                 }
                 break;
             }
@@ -1354,7 +1363,7 @@ export class DashboardComponent
         }
 
         hideModal(this.drillDownModal.nativeElement);
-        this.uiRouter.stateService.go(stateToGo, params);
+        this.navigate([stateToGo], params);
     }
 
     sortDrillDownTable(index) {
@@ -1717,13 +1726,11 @@ export class DashboardComponent
     } */
 
     navToDataManager() {
-        let params = {};
-        this.uiRouter.stateService.go("app.dashboarddataManager", params);
+        this.navigate(['/app/dashboarddatamanager'], {});
     }
 
     navToChartWizard() {
-        let params = {};
-        this.uiRouter.stateService.go("app.dashboardchartWizard", params);
+        this.navigate(['/app/dashboardchartwizard'], {});
     }
 
     showDataForCurrentUser() {
@@ -1814,7 +1821,7 @@ export class DashboardComponent
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
             superOnContentReady(e);
         };
         gridConfig.onRowClick = (e) => { };
@@ -1843,7 +1850,7 @@ export class DashboardComponent
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
             superOnContentReady(e);
         };
         gridConfig.stateStoring =
@@ -1936,7 +1943,7 @@ export class DashboardComponent
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
             superOnContentReady(e);
         };
         gridConfig.height = 200;
@@ -2055,8 +2062,8 @@ export class DashboardComponent
                         self.trendGridData = data.trendDataList;
                         dataGrid = self.trendGrid.getGridInstance();
                         dataGrid.selectRowsByIndexes([
-                            self.trendGridData.length - 1,
-                        ]);
+                            self.trendGridData.length - 1
+    ]);
                     }
                 });
         }
@@ -2083,7 +2090,7 @@ export class DashboardComponent
         gridConfig.columns = columns;
         gridConfig.height = 400;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
         };
         return gridConfig;
     }
@@ -2214,10 +2221,10 @@ export class DashboardComponent
                                 criteriaValue: [
                                     options.data[
                                     uniqueColumnNavigateInfo.displayKey
-                                    ],
-                                ],
-                            },
-                        ],
+                                    ]
+    ],
+                            }
+    ],
                     };
                     params["conditions"] = JSON.stringify(cond);
                     params["menuAccessMap"] =
@@ -2351,4 +2358,5 @@ export class DashboardComponent
             this.loadApprovalGroupGridData();
         });
     }
+
 }

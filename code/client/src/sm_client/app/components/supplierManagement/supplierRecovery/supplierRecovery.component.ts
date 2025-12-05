@@ -1,35 +1,51 @@
-// LINT_TAG 96E5190860FC0FE408D9D30BB88271429981BFFE1F1AD04E6646BAB6DCC2FF54
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { StateParams, UIRouter } from '@uirouter/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, ActivatedRoute, RouterModule } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { InfoDrillDownType } from '../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import BaseComponentController from '../../baseComponent.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { CorrectiveActionFindFormComponent } from '../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
-import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import {SupplierMasterDomainNew} from '../../supplierMaster/supplierMasterNew.domain';
-import { getAllSortOptions, GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { getAllSortOptions, GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { SupplierRecoveryDomain } from './supplierRecovery.domain';
 import { SupplierRecoveryService } from './supplierRecovery.service';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { SupplierRecoveryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryRequestDTO.model';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'supplier-recovery',
-    templateUrl: './supplierRecovery.html'
+    templateUrl: './supplierRecovery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent,
+        CorrectiveActionFindFormComponent,
+        SupplierFindFormComponent,
+        TipTrimSpaceModule
+    ]
 })
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: SupplierRecoveryDomain;
@@ -62,9 +78,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     currentRecordIndex: number;
     currentSelectedRecord: any;
     mapSource: DataSource<any, any>;
-    uiRouter: UIRouter;
     gridListHelper: GridHelper;
-    stateParams: StateParams;
     menuAccessKey: string;
     @ViewChild('gridDataComponent') gridDataComponent: GridComponent;
     @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
@@ -75,15 +89,17 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
     @ViewChild('specRemarkTextContainer') specRemarkTextContainer: DxHtmlEditorComponent;
 
-    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, supplierMasterDomain: SupplierMasterDomainNew){
-        super("supplierRecovery", angularDataService, uiRouter, supplierRecoveryDomain,  tipSharedService);
+    constructor(supplierRecoveryService: SupplierRecoveryService, supplierRecoveryDomain: SupplierRecoveryDomain,
+        navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService,
+        supplierMasterDomain: SupplierMasterDomainNew, router: Router, activatedRoute: ActivatedRoute) {
+
+        super("supplierRecovery", angularDataService, navigationService, supplierRecoveryDomain,  tipSharedService, router);
         this.domain = supplierRecoveryDomain;
         this.supplierMasterDomain = supplierMasterDomain;
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
         this.supplierRecoveryService = supplierRecoveryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.returnLanguage();
         this.supplier = "";
         this.canumber = "";
@@ -100,34 +116,32 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.initializeGridData();
         this.activate();
 
-        
         this.gridcanedit = false;
         this.delimiter = this.supplierRecoveryService.getDelimiter();
         this.specificRemarksAttachSettings = {};
         this.initAttachmentBar();
         this.menuAccessKey = "SRfrmSrSupplierRecovery3";
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        if (lodash.size(this.stateParams.menuAccessKey)) {
-            this.menuAccessKey = this.stateParams.menuAccessKey;
+        const routeParams = activatedRoute.snapshot.params;
+        if (lodash.size(routeParams.menuAccessKey)) {
+            this.menuAccessKey = routeParams.menuAccessKey;
         }
 
         if (!this.userData?.menuAccessMap || !this.userData.menuAccessMap[this.menuAccessKey]) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Supplier Recovery";
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap[this.menuAccessKey].accessType == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
-        $log.info(this.menuAccessKey + ": " + this.userData.menuAccessMap[this.menuAccessKey].accessType);
 
         if (this.userData.restrictSupplier) {
             this.userCanEdit = false;
         }
 
         //If user open screen from supplier master then hide header and query fields
-        if (this.uiRouter.globals.current.name === "app.suppliermaster.smsupplierrecovery") {
+        if (this.tipSharedService.stateInfoService.getCurrentState() === "/app/suppliermaster/smsupplierrecovery") {
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
             // this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED', () => {
@@ -142,9 +156,8 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
                 "businessUnit": this.userData.businessUnit
             };
             this.supplierRecoveryService.getSupplierRecoveryDocumentTypeList(params).subscribe(data => {
-                $log.info('Received: ', data);
                 if (data && data.length > 0 && data[0].message) {
-                    this.uiRouter.stateService.go('error', { "data": data[0].message });
+                    this.navigate(['/error'], { "data": data[0].message });
                 }
                 this.availableDocTypes.push("");
                 for (var i = 0; i < data.length; i++) {
@@ -246,7 +259,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             if (self.originalGridData.length > 0) {
@@ -274,7 +286,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
                     self.mapSourceGridData = self.mapSource.store()._array.slice();
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
                             self.mapSourceGridData = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -287,7 +298,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.currentSelectedRecord = e.selectedRowsData[0];
                 self.currentRecordIndex = self.mapSourceGridData.indexOf(e.selectedRowsData[0]);
@@ -298,7 +308,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.currentSelectedRecord = e.data;
                 self.currentRecordIndex = self.mapSourceGridData.indexOf(e.data);
@@ -339,12 +348,10 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.lineRemarks = '';
         this.supplierRecoveryService.getSpecificRemarks(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message });
                 }
                 this.lineRemarks = data.text;
-                $log.info('RESULTS: ', this.lineRemarks);
             });
     }
 
@@ -367,9 +374,8 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
         this.supplierRecoveryService.getSQMData(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message });
                 } else {
                     this.sqmData = data.supplierRecovery;
                     this.originalGridData = data.supplierRecovery;
@@ -385,12 +391,10 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         let params = this.getParamBase();
         let haveSupplier = false;
         let bu = this.supplierMasterDomain.getSupplierBusinessUnit();
-        $log.info("createParamsAndLoadData-bu: " + bu);
         if ( bu ) {
             params.businessUnit = bu;
         }
         let supplier = this.supplierMasterDomain.getCurrentSupplierNumber();
-        $log.info("createParamsAndLoadData-supplier: " + supplier);
         let smRecord = this.supplierMasterDomain.getSmRecord();
         if ( supplier ) {
             params.supplierList = [ supplier ];
@@ -416,15 +420,14 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     loadData(params) {
         this.supplierRecoveryService.getSQMData(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (isNullOrEmpty(this.supplierMasterDomain.getCurrentSiteCode())) {
                     this.warningMessage =this.vari[0]["PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING"];
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.uiRouter.stateService.go('app.suppliermaster.smaddress');
+                        this.navigate(['/app/suppliermaster/smaddress']);
                     });
                 }
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigate(['/error'], { "data": data.message });
                 }
                 this.sqmData = data.supplierRecovery;
                 this.originalGridData = data.supplierRecovery;

@@ -1,23 +1,27 @@
-// LINT_TAG 506CDD127BD4BF0E4A97BA82EBC0B025210DDCE37D0F39933AEEB28306A17058
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from './apqVoid.domain';
 import {ApqVoidService} from './apqVoid.service';
 import { ApqVoidCommonController } from './apqVoidCommon.controller';
-import $log from 'hlog';
-import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
 
 @Component({
 	selector: 'apq-void',
-    templateUrl: './apqVoid.html'
-  })
+    templateUrl: './apqVoid.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 
   export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidService: ApqVoidService;
@@ -25,12 +29,13 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
+
     constructor(apqVoidService: ApqVoidService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqVoid", apqVoidService,angularDataService,messageDialogBoxService, uiRouter, apqVoidDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqVoid", apqVoidService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -45,6 +50,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
@@ -52,7 +58,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
             this.vari = this.angularDataService.returnLanguage();
         });
     }
-
 
     allowPrev() {
         return (this.domain.originalGridData && this.domain.originalGridData.length > 0

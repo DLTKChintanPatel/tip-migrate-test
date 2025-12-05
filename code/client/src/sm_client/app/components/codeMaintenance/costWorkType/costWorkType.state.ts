@@ -1,9 +1,17 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CostWorkType} from './costWorkType.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CostWorkType } from './costWorkType.component';
 
-export const costWorkTypeState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.costworktype",
-  url: "/costworktype",
+export const costWorkTypeRoute: Route = {
+  path: 'costworktype',
   component: CostWorkType,
-  abstract: true
+  children: [] // Abstract state converted to parent route with children
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.costworktype"
+UI-Router: url: "/costworktype"
+UI-Router: abstract: true
+Angular Router: path: "costworktype" with children array
+*/

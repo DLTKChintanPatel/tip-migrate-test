@@ -1,26 +1,32 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { MdRoutingListComponent } from "./mdRoutingList.component";
-import { mdRoutingListState } from "./mdRoutingList.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      UIRouterModule.forChild({
-        states: [
-            mdRoutingListState
-        ]
-      }),
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [MdRoutingListComponent]
-  })
+})
 
 class MdRoutingListModule { }
 

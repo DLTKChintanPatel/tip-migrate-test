@@ -1,22 +1,30 @@
-// LINT_TAG 7D3A0766FB98020A49EE36FED2969B89F93F4DD7E47142BC6DBD1E4380FF41DD
 'use strict';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpTypeParamsCodeUsageService } from './ipTypeParamsCodeUsage.service';
+import { Router } from '@angular/router';import { IpTypeParamsCodeUsageService } from './ipTypeParamsCodeUsage.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ip-type-params-code-usage',
-	templateUrl: './ipTypeParamsCodeUsage.html'
+	templateUrl: './ipTypeParamsCodeUsage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
   })
 export class IpTypeParamsCodeUsage extends IpTypeParamsCommonController implements OnInit, OnDestroy {
 
     constructor(ipTypeParamsCodeUsageService: IpTypeParamsCodeUsageService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService) {
-        super("ipTypeParamsCodeUsage", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
+        ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService, router: Router) {
+        super("ipTypeParamsCodeUsage", ipTypeParamsService, ipTypeParamsDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {

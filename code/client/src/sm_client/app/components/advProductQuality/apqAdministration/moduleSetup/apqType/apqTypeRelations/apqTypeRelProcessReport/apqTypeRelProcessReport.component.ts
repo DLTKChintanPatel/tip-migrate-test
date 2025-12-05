@@ -1,9 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeRelProcessReportService } from './apqTypeRelProcessReport.service';
 import { ApqTypeService } from '../../apqType.service';
@@ -17,10 +17,17 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from '../../../../../../../services/navigation.service';
 
 @Component({
     selector: 'apq-type-rel-process-report',
-    templateUrl: './apqTypeRelProcessReport.html'
+    templateUrl: './apqTypeRelProcessReport.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class ApqTypeRelProcessReport extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeRptTypeRel, ApqTypeDomain, ApqTypeRelProcessReportService> {
@@ -43,8 +50,8 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
     @ViewChild("apqTypeRelProcessReportGrid") dataGrid: GridComponent;
 
     constructor(relationService: ApqTypeRelProcessReportService, apqTypeDomain: ApqTypeDomain,
-        apqTypeService: ApqTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("apqTypeRelProcessReport", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqTypeRelProcessReport", apqTypeService, apqTypeDomain, navigationService, tipSharedService, router);
         this.relationService = relationService;
         this.domain = apqTypeDomain;
     }
@@ -150,10 +157,10 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'apqRptType') {
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.apqRptType = args.value;
                     self.domain.relationDataEdited = true;
                 };

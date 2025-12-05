@@ -1,26 +1,31 @@
-// LINT_TAG 914BF7B959D5DC06AFD6B1D6EFCE57E1754B669D1709B98C27DB3C209F83967C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LogEventsDomain, LogEventsDomainEventTypes } from '../logEvents.domain';
 import { LogEventsListService } from './logEventsList.service';
 import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
-import {isNullOrEmpty} from "../../../utils/objectUtils";
-import {SnLogEventSummaryDTO} from "../../../common/dataservice/domain/snLogEventSummaryDTO.model";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-
+import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import {SnLogEventSummaryDTO} from "src/sm_client/app/common/dataservice/domain/snLogEventSummaryDTO.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'log-events-list',
-	templateUrl: './logEventsList.html'
-  })
-
+	templateUrl: './logEventsList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceListComponent,
+        TipInfoDrilldownComponent
+    ]
+})
 export class LogEventsList extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
 
     logEventsListService : LogEventsListService;
@@ -36,8 +41,8 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
         this.infoDrillDown.componentSetter(e);
     }
 
-    constructor(logEventsListService : LogEventsListService, logEventsDomain : LogEventsDomain,tipSharedService: TipSharedService){
-        super("logEventsList", logEventsDomain, tipSharedService )
+    constructor(logEventsListService : LogEventsListService, logEventsDomain : LogEventsDomain, tipSharedService: TipSharedService, protected router: Router){
+        super("logEventsList", logEventsDomain, tipSharedService, router)
 
         this.logEventsListService = logEventsListService;
         this.domain = logEventsDomain;

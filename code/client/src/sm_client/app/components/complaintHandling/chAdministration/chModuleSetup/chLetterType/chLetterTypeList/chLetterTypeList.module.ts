@@ -1,22 +1,25 @@
-import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { chLetterTypeListState } from "./chLetterTypeList.state";
-import { ChLetterTypeList } from "./chLetterTypeList.component";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
+import { CommonModule } from "@angular/common";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         CommonModule,
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                chLetterTypeListState
-            ]
-        })
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ ChLetterTypeList ]
 })
-
-export class ChLetterTypeListModule {};
+export class ChlettertypelistModule {}

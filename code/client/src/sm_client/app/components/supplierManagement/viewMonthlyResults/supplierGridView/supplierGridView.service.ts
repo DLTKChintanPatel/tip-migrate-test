@@ -1,3 +1,4 @@
+import { NavigationService } from "../../../../services/navigation.service";
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -55,8 +56,7 @@ export class SupplierGridViewService {
                 "alignment": 'center',
                 "dataField": 'surveyApprovalClass',
                 "caption":   lang.SURVEY_APPROVAL_CLASS,
-            },
-        ];
+            }];
         return columns;
     }
 

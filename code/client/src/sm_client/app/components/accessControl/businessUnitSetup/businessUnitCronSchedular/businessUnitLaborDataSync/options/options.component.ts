@@ -1,5 +1,8 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -14,7 +17,12 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 
 @Component({
     selector: 'options',
-    templateUrl: "./options.html"
+    templateUrl: "./options.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, OnDestroy {
 
@@ -22,8 +30,8 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
     interfaceAgentOptionsData?: any;
 
     constructor(private optionsService: OptionsService, businessUnitLaborDataSyncService: BusinessUnitLaborDataSyncService,
-        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("options", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitLaborDataSyncDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("options", businessUnitLaborDataSyncService, domain, businessSetupDomain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -82,5 +90,4 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
             });
     }
 
-    
-}
+}// Missing CommonModule export

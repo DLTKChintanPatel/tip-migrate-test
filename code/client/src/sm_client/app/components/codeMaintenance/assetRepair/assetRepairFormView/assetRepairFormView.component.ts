@@ -1,35 +1,58 @@
-// LINT_TAG 552FCC53B32DCA7A6310B0E435ED10A1145DE48B317086B539FF113C38076C07
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import { AssetRepairFormViewService } from './assetRepairFormView.service';
 import { AssetRepairDomain } from '../assetRepair.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component"
-import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component"
+import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent,TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDate, frmtDateToDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { CategoryCodeFindFormComponent } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component'
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { CategoryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component'
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { AssetRepairRequestDTO } from '../../../../common/dataservice/dto/assetRepairRequestDTO.model';
-import { GtRepairCdRequestDTO } from '../../../../common/dataservice/dto/gtRepairCdRequestDTO.model';
+import { AssetRepairRequestDTO } from 'src/sm_client/app/common/dataservice/dto/assetRepairRequestDTO.model';
+import { GtRepairCdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtRepairCdRequestDTO.model';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'asset-repair-form-view',
-    templateUrl: './assetRepairFormView.html'
+    templateUrl: './assetRepairFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    TipAttributeDirectivesModule,
+    TipAttachmentBarComponent,
+    LoginIdFindFormComponent,
+    WorkOrderFindFormComponent,
+    AssetNumberFindFormComponent,
+    PoNumberFindFormComponent,
+    CategoryCodeFindFormComponent,
+    TipLinkedNcCreationPromptComponent,
+    DxHtmlEditorModule
+  ]
 })
 
 export class AssetRepairFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -52,9 +75,8 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipLinkedNcCreationPromptComponent) linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
 
-    constructor(assetRepairFormViewService: AssetRepairFormViewService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetRepairFormView", angularDataService, uiRouter, assetRepairDomain, tipSharedService);
+    constructor(assetRepairFormViewService: AssetRepairFormViewService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetRepairFormView", angularDataService, navigationService, assetRepairDomain, tipSharedService, router);
         this.assetRepairFormViewService = assetRepairFormViewService;
         this.domain = assetRepairDomain;
         this.angularDataService = angularDataService;
@@ -89,18 +111,18 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             this.updateDateFormat(this);
         }
 
-        if (this.domain.recordEdited && !this.uiRouter.globals.params.ncsn) {
+        if (this.domain.recordEdited && !this.navigationService.getCurrentParams().ncsn) {
             this.record = {
                 "businessUnit": this.userData.businessUnit,
                 "gtype":        this.userData.gtData.gtype
             };
         }
 
-        if (this.uiRouter.globals.params.ncsn) {
+        if (this.navigationService.getCurrentParams().ncsn) {
             if (this.domain.recordEdited) {
                 this.record = this.domain.recordToSave;
             }
-            this.updateRecordAndSave(this.uiRouter.globals.params.ncsn);
+            this.updateRecordAndSave(this.navigationService.getCurrentParams().ncsn);
         }
 
         if (this.userData.gtData.gtAccessMap.GTfrmGtRepair233.accessType == "E") {
@@ -468,7 +490,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     navigateToNc (record) {
         if (record && record.ncsn) {
-            this.uiRouter.stateService.go("app.nonconformance.ncidentification", { "ncsn": record.ncsn, "stateToReturn": this.uiRouter.globals.current.name });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": record.ncsn, "stateToReturn": this.navigationService.getCurrentState().name });
         }
     }
 

@@ -1,12 +1,21 @@
 import { Component, Input, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmSubscriptionDataSource, DmSubscriptionParentInfo } from "./dm-subscription-data-source";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 import { TipProcessSubscriptionComponent } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
+
 @Component({
+    selector: "tip-dm-subscription",
     templateUrl: './dm-subscription.component.html',
-    selector: "tip-dm-subscription"
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipProcessSubscriptionComponent
+    ]
 })
 export class DmSubscriptionComponent {
     dmSubscriptionGridContainer: string;
@@ -30,4 +39,4 @@ export class DmSubscriptionComponent {
         this.parentInfo = params;
         this.processSubscriptionComponent.openSubscriptionPrompt(params);
     }
-}
+}// Missing CommonModule export

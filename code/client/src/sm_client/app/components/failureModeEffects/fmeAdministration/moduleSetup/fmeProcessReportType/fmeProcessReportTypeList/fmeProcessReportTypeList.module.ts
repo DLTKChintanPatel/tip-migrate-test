@@ -1,21 +1,22 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
-import { fmeProcessReportTypeListState } from './fmeProcessReportTypeList.state';
-import { FmeProcessReportTypeList } from './fmeProcessReportTypeList.component';
-import {GridModule} from "../../../../../tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    UIRouterModule.forChild({
-      states: [
-        fmeProcessReportTypeListState
-      ]
-    }),
-  ],
-  declarations: [FmeProcessReportTypeList]
+    imports: [
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class FmeProcessReportTypeListModule { }
-
-export { FmeProcessReportTypeListModule };
+export class FmeprocessreporttypelistModule {}

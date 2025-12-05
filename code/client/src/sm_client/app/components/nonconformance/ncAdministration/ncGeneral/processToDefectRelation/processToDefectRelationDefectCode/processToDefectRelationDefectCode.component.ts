@@ -1,10 +1,11 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProcessToDefectRelationDefectCodeService } from './processToDefectRelationDefectCode.service';
 import { ProcessToDefectRelationDomain } from '../processToDefectRelation.domain';
-import $log from 'hlog';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -15,26 +16,35 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ProcessDefectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processDefectRelDeleteRequestDTO.model';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 import { ProcessDefectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processDefectRelSaveRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DxTextBoxModule } from 'devextreme-angular';
 interface DefectCodeToSave extends GDefectCodes {
     gprocessToDefectRelPk?: number
 };
 
 @Component({
     selector: 'process-to-defect-relation-defect-code',
-    templateUrl: './processToDefectRelationDefectCode.html'
+    templateUrl: './processToDefectRelationDefectCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxTextBoxModule,
+        GridComponent,
+        FormsModule,
+        DefectCodeFindFormComponent
+    ]
 })
 export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService;
     angularDataService: AngularDataService;
     domain: ProcessToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     gridListContainer: string;
@@ -59,9 +69,9 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
     constructor(processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService, angularDataService: AngularDataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, processToDefectRelationService: ProcessToDefectRelationService, router: Router) {
         super("processToDefectRelationDefectCode", processToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, processToDefectRelationDomain, tipSharedService);
+            navigationService, processToDefectRelationDomain, tipSharedService, router);
 
         this.processToDefectRelationDefectCodeService = processToDefectRelationDefectCodeService;
         this.domain = processToDefectRelationDomain;
@@ -121,7 +131,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -145,7 +154,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationIndex = this.processToDefectRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.processToDefectRelationGridData[this.selectedRelationIndex];
@@ -175,7 +183,6 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             let index = this.processToDefectRelationGridData.indexOf(e.data);
             if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -446,11 +453,11 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

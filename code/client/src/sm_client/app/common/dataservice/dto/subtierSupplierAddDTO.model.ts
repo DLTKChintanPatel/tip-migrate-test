@@ -4,4 +4,5 @@ export interface SubtierSupplierAddDTO {
     businessUnit?: string;
     siteCode?: string;
     newSubtierNumber?: string;
+    newSubtierSiteCode?: string;
 }

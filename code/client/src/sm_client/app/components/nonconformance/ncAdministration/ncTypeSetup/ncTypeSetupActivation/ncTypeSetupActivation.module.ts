@@ -1,28 +1,29 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
 import { NcTypeSetupActivation }  from './ncTypeSetupActivation.component';
-import { ncTypeSetupActivationState } from './ncTypeSetupActivation.state';
-import { NcTypeSetupActivationGeneralModule } from "./ncTypeSetupActivationGeneral/ncTypeSetupActivationGeneral.module";
-import { NcTypeSetupActivationAutoAssignModule } from "./ncTypeSetupActivationAutoAssign/ncTypeSetupActivationAutoAssign.module";
-
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { NctypesetupactivationgeneralModule } from "./ncTypeSetupActivationGeneral/ncTypeSetupActivationGeneral.module";
+import { NctypesetupactivationautoassignModule } from "./ncTypeSetupActivationAutoAssign/ncTypeSetupActivationAutoAssign.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupActivationState
-      ]
-    }),
-    NcTypeSetupActivationGeneralModule,
-    NcTypeSetupActivationAutoAssignModule,
-  ],
-  declarations: [ NcTypeSetupActivation ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        NctypesetupactivationgeneralModule,
+        NctypesetupactivationautoassignModule,
+        NcTypeSetupActivation
+    ],
 })
 class NcTypeSetupActivationModule { }
 
