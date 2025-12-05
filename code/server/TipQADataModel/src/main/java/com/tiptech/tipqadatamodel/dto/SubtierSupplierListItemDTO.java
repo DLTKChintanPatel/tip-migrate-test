@@ -31,7 +31,8 @@ public class SubtierSupplierListItemDTO {
     private String issuingAgencyCode;
     private String enterpriseIdentifier;
     private long gVendorPk;
-    
+    private String siteCode;
+
     public SubtierSupplierListItemDTO() {};
     
     public SubtierSupplierListItemDTO(Object[] queryResult, String level) {
@@ -52,11 +53,16 @@ public class SubtierSupplierListItemDTO {
         if (!isNull(queryResult[13])) {
             this.gVendorPk = ((BigDecimal)queryResult[13]).longValue();
         }
+        this.siteCode = (String)queryResult[14];
     };
 
     @Override
     public int hashCode() {
-        return super.hashCode();
+        int result = super.hashCode();
+        result = 31 * result + (supplierNumber != null ? supplierNumber.hashCode() : 0);
+        result = 31 * result + (siteCode != null ? siteCode.hashCode() : 0);
+        result = 31 * result + (int) (gVendorPk ^ (gVendorPk >>> 32));
+        return result;
     }
     
     @Override
@@ -105,6 +111,9 @@ public class SubtierSupplierListItemDTO {
             return false;
         }
         if ( this.gVendorPk != (dto.getgVendorPk()) ) {
+            return false;
+        }
+        if ( ! StringHelper.areEqual(this.siteCode, dto.getSiteCode()) ) {
             return false;
         }
         return true;
@@ -229,6 +238,14 @@ public class SubtierSupplierListItemDTO {
     public void setgVendorPk(long gVendorPk) {
         this.gVendorPk = gVendorPk;
     }
-    
+
+    public String getSiteCode() {
+        return siteCode;
+    }
+
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
 
 }

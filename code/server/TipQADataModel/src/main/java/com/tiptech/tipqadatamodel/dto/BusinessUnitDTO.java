@@ -211,6 +211,7 @@ public class BusinessUnitDTO{
     private String enableEmailAgent;
     private String suppHostOrderForWip;
     private String suppHostOrderForCompleted;
+    private String createOutboundHostRoutingRecords;
      
      // Non db field for tree list AC
      private String parentId;
@@ -1708,6 +1709,14 @@ public class BusinessUnitDTO{
 
     public void setSuppHostOrderForCompleted(String suppHostOrderForCompleted) {
         this.suppHostOrderForCompleted = suppHostOrderForCompleted;
+    }
+
+    public String getCreateOutboundHostRoutingRecords() {
+        return createOutboundHostRoutingRecords;
+    }
+
+    public void setCreateOutboundHostRoutingRecords(String createOutboundHostRoutingRecords) {
+        this.createOutboundHostRoutingRecords = createOutboundHostRoutingRecords;
     }
 
     @Override

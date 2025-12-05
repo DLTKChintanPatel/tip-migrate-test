@@ -42,6 +42,7 @@ public class GRouteCode  extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
+     private String hostManaged;
      private String routeType;
      private String routeReleased;
      private long routeNumber;
@@ -274,6 +275,13 @@ public class GRouteCode  extends DomainBase {
     public void setHostLastImportDate(Date hostLastImportDate) {
         this.hostLastImportDate = hostLastImportDate;
     }
+    public String getHostManaged() {
+        return this.hostManaged;
+    }
+
+    public void setHostManaged(String hostManaged) {
+        this.hostManaged = hostManaged;
+    }
     public String getRouteType() {
         return this.routeType;
     }
@@ -352,7 +360,7 @@ public class GRouteCode  extends DomainBase {
 
     @Override
     public String toString() {
-        return "GRouteCode{" + "GRouteCodePk=" + GRouteCodePk + ", routeCode=" + routeCode + ", routeDesc=" + routeDesc + ", auditTrailRevision=" + auditTrailRevision + ", RStatus=" + RStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", ncnumber=" + ncnumber + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", origRouteCode=" + origRouteCode + ", workOrder=" + workOrder + ", routingRevision=" + routingRevision + ", supersedePrev=" + supersedePrev + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", routeType=" + routeType + ", routeReleased=" + routeReleased + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", alternate=" + alternate + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus + ", approvalMtsn=" + approvalMtsn + ", attachGrpAppr=" + attachGrpAppr + '}';
+        return "GRouteCode{" + "GRouteCodePk=" + GRouteCodePk + ", routeCode=" + routeCode + ", routeDesc=" + routeDesc + ", auditTrailRevision=" + auditTrailRevision + ", RStatus=" + RStatus + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", ncsn=" + ncsn + ", ncnumber=" + ncnumber + ", ncLetter=" + ncLetter + ", lineNumber=" + lineNumber + ", origRouteCode=" + origRouteCode + ", workOrder=" + workOrder + ", routingRevision=" + routingRevision + ", supersedePrev=" + supersedePrev + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", hostManaged=" + hostManaged + ", routeType=" + routeType + ", routeReleased=" + routeReleased + ", routeNumber=" + routeNumber + ", routingSequenceId=" + routingSequenceId + ", alternate=" + alternate + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", planApprovalStatus=" + planApprovalStatus + ", approvalMtsn=" + approvalMtsn + ", attachGrpAppr=" + attachGrpAppr + '}';
     }
     
 }

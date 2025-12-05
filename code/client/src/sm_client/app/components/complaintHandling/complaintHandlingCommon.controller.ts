@@ -686,6 +686,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     chDataWasSaved() {
         this.resetEditFlags();
+        this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         if (this.domain.chData?.chRecord?.chsn) {
             this.unlockCh(this.domain.chData.chRecord.chsn);
         }

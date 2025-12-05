@@ -34,4 +34,6 @@ export interface StgRouting extends StgMasterBase {
     stepOrderSub?: number;
     routeNumber?: number;
     operationHours?: number;
+    startDate?: Date;
+    endDate?: Date;
 }

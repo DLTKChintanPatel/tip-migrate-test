@@ -41,6 +41,7 @@ public class RoutingListDTO {
      private String supersedePrev;
      private String hostMrpType;
      private String hostOrganization;
+     private String hostManaged;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
@@ -103,7 +104,8 @@ public class RoutingListDTO {
          this.planNumber = queryResult[i] == null ? 0L : ((Number) queryResult[i++]).longValue();
          this.planRevision = queryResult[i] == null ? 0L : ((Number) queryResult[i++]).longValue();
          this.partNumber = (String)queryResult[i++];
-         this.partRevision = (String)queryResult[i];
+         this.partRevision = (String)queryResult[i++];
+         this.hostManaged = (String)queryResult[i];
      }
 
     public String getWorkCenter() {
@@ -264,6 +266,14 @@ public class RoutingListDTO {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public String getHostManaged() {
+        return hostManaged;
+    }
+
+    public void setHostManaged(String hostManaged) {
+        this.hostManaged = hostManaged;
     }
 
     public Date getHostLastImportDate() {

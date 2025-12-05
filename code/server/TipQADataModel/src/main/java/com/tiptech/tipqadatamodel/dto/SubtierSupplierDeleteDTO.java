@@ -14,7 +14,8 @@ public class SubtierSupplierDeleteDTO {
     private String businessUnit;
     private String siteCode;
     private String delSubtierNumber;
-    
+    private String delSubtierSiteCode;
+
     public SubtierSupplierDeleteDTO() {}
 
     public String getSupplierNumber() {
@@ -48,7 +49,15 @@ public class SubtierSupplierDeleteDTO {
     public void setDelSubtierNumber(String delSubtierNumber) {
         this.delSubtierNumber = delSubtierNumber;
     }
-    
+
+    public String getDelSubtierSiteCode() {
+        return delSubtierSiteCode;
+    }
+
+    public void setDelSubtierSiteCode(String delSubtierSiteCode) {
+        this.delSubtierSiteCode = delSubtierSiteCode;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null || this.getDelSubtierNumber() == null) {

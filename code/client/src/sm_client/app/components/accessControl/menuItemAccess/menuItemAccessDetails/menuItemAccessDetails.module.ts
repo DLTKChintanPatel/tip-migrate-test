@@ -3,12 +3,12 @@ import { CommonModule } from "@angular/common";
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// 
+//
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { MenuItemAccessDetails }  from './menuItemAccessDetails.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// 
+//
 // MIGRATION: State import disabled
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";

@@ -95,6 +95,7 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     lockedByOther: boolean;
     recordLockStatusMessage: string;
     caData: CaData;
+    caDataCopy: CaData;
     currentTab: string;
     processEnabled: boolean;
     userHasEditAccess: boolean;
@@ -218,6 +219,14 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
 
     getCaData () {
         return this.caData;
+    }
+
+    setCaDataCopy ( caDataCopy ) {
+        this.caDataCopy = caDataCopy;
+    }
+
+    getCaDataCopy () {
+        return this.caDataCopy;
     }
 
     setCaRecord ( caRecord ) {

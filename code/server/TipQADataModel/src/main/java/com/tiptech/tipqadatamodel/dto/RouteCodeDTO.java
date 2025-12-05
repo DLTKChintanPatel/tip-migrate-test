@@ -45,7 +45,8 @@ public class RouteCodeDTO extends BaseDTO{
     private String planApprovalStatus;
     private Long approvalMtsn;
     private Long attachGrpAppr;
-     
+    private String hostManaged;
+
     //non db fields
     private String partNumber;
     private String partRevision;
@@ -95,8 +96,9 @@ public class RouteCodeDTO extends BaseDTO{
         this.planApprovalStatus = (String)queryResult[26];
         this.approvalMtsn = queryResult[27] == null ? null : ((Number) queryResult[27]).longValue();
         this.attachGrpAppr = queryResult[28] == null ? null : ((Number) queryResult[28]).longValue();
-        this.partNumber = (String)queryResult[29];
-        this.partRevision = (String)queryResult[30];
+        this.hostManaged = (String)queryResult[29];
+        this.partNumber = (String)queryResult[30];
+        this.partRevision = (String)queryResult[31];
     }
     
     public long getGRouteCodePk() {
@@ -345,5 +347,13 @@ public class RouteCodeDTO extends BaseDTO{
 
     public void setPartRevision(String partRevision) {
         this.partRevision = partRevision;
+    }
+
+    public String getHostManaged() {
+        return hostManaged;
+    }
+
+    public void setHostManaged(String hostManaged) {
+        this.hostManaged = hostManaged;
     }
 }

@@ -2,6 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
+import { MdPwadmin } from '../../../common/dataservice/domain/mdPwadmin.model';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
 import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 export type MdRoutingDomainEventType = "ROUTING_CHANGED" |
@@ -31,6 +32,7 @@ export class MdRoutingDomain extends PaginatedGridDomain<RoutingListDTO, MdRouti
     newRecord: boolean;
     routingData: any;
     sfeSetup: SfePwadmin;
+    mdSetup: MdPwadmin;
     applyOrCancelShow: boolean;
     isRouteReadOnly: boolean;
     isNew: boolean;

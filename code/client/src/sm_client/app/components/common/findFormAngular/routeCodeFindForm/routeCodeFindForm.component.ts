@@ -161,6 +161,15 @@ export class RouteCodeFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'partRevision',
                 caption:   this.lang.PART_REVISION,
+            },
+            {
+                alignment: 'center',
+                dataField: 'hostManaged',
+                caption:   this.lang.HOST_MANAGED,
+                dataType: 'boolean',
+                calculateCellValue: function (data) {
+                    return (data.hostManaged == 'T' || data.hostManaged == true) ? true : false;
+                }
             }
 
         ];
@@ -269,6 +278,7 @@ export class RouteCodeFindFormComponent implements OnInit {
             ncNumber:           this.findFormData.ncNumber,
             routingType:        this.findFormData.routingType,
             routingReleased:    this.findFormData.routingReleased == true ? 'T' : (this.findFormData.routingReleased == false ? 'F' : this.findFormData.routingReleased),
+            hostManaged:        this.findFormData.hostManaged === true ? 'T' : this.findFormData.hostManaged === false ? 'F' : '',
             businessUnit:       this.userData.businessUnit,
             planNumber:         this.findFormData.planNumber,
             planRevision:       this.findFormData.planRevision,
@@ -457,6 +467,7 @@ type FindFormDataType = {
     ncNumber?: string;
     routingType?: string;
     routingReleased?: boolean;
+    hostManaged?: any;
     businessUnit?: string;
     planNumber?: number;
     planRevision?: number;
