@@ -1,6 +1,6 @@
 'use strict';
 
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,11 +21,12 @@ import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model
     selector: 'imsetup-revision-history',
     templateUrl: './revisionHistory.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule
-    ],    
+    ],
 })
 export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     revisionHistoryService: RevisionHistoryService;
@@ -33,13 +34,13 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
     gridData: any[];
     gridContainer: string;
     gridGenericName: string;
-    gridConfig: TipGridConfig<ImSetup>;
+    gridConfig = signal<TipGridConfig<ImSetup> | null>(null);
     gridDataSource: TipGridDataSource<ImSetup>;
     gridHelper: GridHelper;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild<GridComponent>(GridComponent);
 
     constructor(revisionHistoryService: RevisionHistoryService, imSetupDomain: ImSetupDomain,
-                tipSharedService: TipSharedService, protected router: Router) {
+                tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
         super("revisionHistory", imSetupDomain, tipSharedService, router);
 
         this.revisionHistoryService = revisionHistoryService;
@@ -66,8 +67,11 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
     }
 
     setupGrid() {
-        this.domain.dataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
+        const gridComponent = this.dataGrid();
+        if (!gridComponent) return;
+
+        this.domain.dataGrid = gridComponent;
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, gridComponent.getGridInstance());
         this.gridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentGridResults.bind(this.domain),
@@ -84,7 +88,8 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
         if (this.domain.originalGridData.length == 0) {
             this.domain.originalGridData = [];
         }
-        this.gridConfig = this.getListGridConfig();
+        this.gridConfig.set(this.getListGridConfig());
+        this.cdr.markForCheck();
     }
 
     getListGridConfig() {
@@ -139,10 +144,14 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
     }
 
     changeSelectedRow() {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
+        const gridComponent = this.dataGrid();
+        if (!gridComponent) return;
+
+        let dataGrid = gridComponent.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
         this.domain.activeSelectedRevision = this.domain.currentSelectedRecord.revision;
+        this.cdr.markForCheck();
     }
 
     loadData() {
@@ -164,6 +173,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
                 this.domain.gridSettings = {};
                 this.getLatestRevisionSn();
                 this.setupGrid();
+                this.cdr.markForCheck();
             }
         });
     }

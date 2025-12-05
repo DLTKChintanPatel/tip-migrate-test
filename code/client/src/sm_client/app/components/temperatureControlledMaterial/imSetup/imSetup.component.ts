@@ -1,5 +1,5 @@
 'use strict';
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupService} from './imSetup.service';
@@ -16,23 +16,23 @@ import { CommonModule } from '@angular/common';
     selector: 'imsetup',
     templateUrl: './imSetup.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericCodeMaintenanceTabsComponent,
         CommonModule,
         DownloadModuleTypeSettingsComponent
     ],
-    
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {
     imSetupService: ImSetupService;
     domain: ImSetupDomain;
     tipSharedService: TipSharedService;
-    validStockRoomTypeCombination: boolean;
-    
-    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    validStockRoomTypeCombination = signal<boolean>(true);
+
+    downloadModuleTypeSettingsComponent = viewChild<DownloadModuleTypeSettingsComponent>(DownloadModuleTypeSettingsComponent);
 
     constructor(imSetupService: ImSetupService, imSetupDomain: ImSetupDomain,
-                tipSharedService: TipSharedService, protected router: Router) {
+                tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
         super("imSetup", imSetupDomain, tipSharedService, router);
 
         this.domain = imSetupDomain;
@@ -144,6 +144,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
             this.domain.actualCommentsText = "";
             this.domain.commentsTextUpdated = false;
             this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
+            this.cdr.markForCheck();
         });
     }
 
@@ -172,8 +173,8 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
 
     validateCombination() {
         return new Promise((resolve, reject) => {
-            this.validStockRoomTypeCombination = this.validateStockRoomTypeCombination();
-            if (this.validStockRoomTypeCombination == false || this.noNeedStockRoomTypeValidation()) {
+            this.validStockRoomTypeCombination.set(this.validateStockRoomTypeCombination());
+            if (this.validStockRoomTypeCombination() == false || this.noNeedStockRoomTypeValidation()) {
                 resolve(true);
             } else {
                 let params: any = {
@@ -183,14 +184,16 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                 this.tipSharedService.angularDataService.getGTTypeList(params)
                     .subscribe((data) => {
                         if (!data.gtTypeList || !data.gtTypeList.length) {
-                            this.validStockRoomTypeCombination = false;
+                            this.validStockRoomTypeCombination.set(false);
+                            this.cdr.markForCheck();
                             resolve(true);
                         } else {
                             params.stockRoom = this.domain.currentSelectedRecord.stockRoom;
                             this.tipSharedService.angularDataService.listStockRoom(params)
                                 .subscribe((dataStockRoom) => {
                                     if (!dataStockRoom.gtStockRoomList || !dataStockRoom.gtStockRoomList.length) {
-                                        this.validStockRoomTypeCombination = false;
+                                        this.validStockRoomTypeCombination.set(false);
+                                        this.cdr.markForCheck();
                                         resolve(true);
                                     } else {
                                         resolve(true);
@@ -204,7 +207,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
 
     saveChanges() {
         this.validateCombination().then(() => {
-            if (!this.validStockRoomTypeCombination) {
+            if (!this.validStockRoomTypeCombination()) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLS_ENTER_A_VALID_ASSET_TYPE_STOCK_ROOM_COMBINATION"),
                     this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.setFocusForAssetNumberOrStockRoomComb();
@@ -242,6 +245,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                             });
                             this.domain.activeSelectedRevision = this.domain.currentSelectedRecord.revision;
                             this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
+                            this.cdr.markForCheck();
                         }
                     });
                 });
@@ -250,7 +254,10 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     }
 
     openDownloadModuleTypeSettingsModal(): void {
-        this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal("TCM", this.domain.currentSelectedRecord.businessUnit);
+        const component = this.downloadModuleTypeSettingsComponent();
+        if (component) {
+            component.showDownloadModuleTypeSettingsModal("TCM", this.domain.currentSelectedRecord.businessUnit);
+        }
     }
 
     updateDmWhereUsedList(): void {
