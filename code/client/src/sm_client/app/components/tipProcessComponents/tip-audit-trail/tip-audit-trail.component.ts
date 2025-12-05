@@ -29,6 +29,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/genericCustomDataGetRequestDTO.model';
 import { RiAuditTrailService } from '../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.service';
+import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
@@ -92,6 +93,17 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   expandedRows: Map<object, boolean>;
   @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
 
+  // Criteria navigation properties
+  criteriaCodesList: any[] = [];
+  currentCriteriaIndex: number = -1;
+  currentCriteriaCode: string = '';
+  currentCriteriaDesc: string = '';
+  moduleParam: any; // Store the original module parameter
+
+  // Cache for all criteria audit trail data (for local filtering)
+  allCriteriaAuditData: any[] = [];
+  originalCriteriaAuditData: any[] = [];
+
   constructor(private readonly tipSharedService: TipSharedService, private readonly riAuditTrailService: RiAuditTrailService) {
     this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
   }
@@ -141,6 +153,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     this.allAuditTrails = [];
     this.expandedRows = new Map();
     this.originalModuleName = moduleName;  // TFS-2506375: Store original module name before conversion
+    this.moduleParam = moduleParam; // Store for criteria navigation
     switch(moduleName) {
       case "GT_CAL_RESULT":
         this.auditTrailModule = "GT";
@@ -179,6 +192,12 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       this.currentResultRemarkMemoText = "";
       this.editReversalCommentMemoText = "";
       this.auditCustomElementListByAuditIndex.clear();
+
+      // Load criteria codes for RI audit trail
+      if (this.auditTrailModule === 'RI') {
+        const risn = typeof moduleParam === 'number' ? moduleParam : parseInt(moduleParam as string, 10);
+        this.loadCriteriaCodesList(businessUnit, risn);
+      }
     });
   }
   closeAuditTrail() {
@@ -222,6 +241,13 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       showModal(modalElement);
 
       this.allAuditTrails = response.auditTrailRecords;
+      if (this.allAuditTrails && moduleName === 'RI') {
+        const criteriaAuditIndex = this.getCriteriaAuditTrailIndex();
+        if (criteriaAuditIndex >= 0 && this.allAuditTrails[criteriaAuditIndex]) {
+          this.allCriteriaAuditData = [...(this.allAuditTrails[criteriaAuditIndex].rowData || [])];
+          this.originalCriteriaAuditData = [...this.allCriteriaAuditData];
+        }
+      }
 
       if (this.allAuditTrails && moduleName === 'CA') {
         for (let auditTrail of this.allAuditTrails) {
@@ -241,15 +267,14 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       }
 
       if (this.allAuditTrails && moduleName === 'RI' && this.allAuditTrails.length > 0) {
-        // Rename the first audit trail section to have a more descriptive name
-        this.allAuditTrails[0].tableName = 'Receiving Inspection Identification Audit Trail';
+        this.allAuditTrails[0].tableName = 'RI Identification Audit Trail';
         // Rename the second audit trail section
         if (this.allAuditTrails.length > 1) {
-          this.allAuditTrails[1].tableName = 'Receiving Inspection Result Audit Trail';
+          this.allAuditTrails[1].tableName = 'RI Result Audit Trail';
         }
         // Rename the third audit trail section
         if (this.allAuditTrails.length > 2) {
-          this.allAuditTrails[2].tableName = 'Receiving Inspection Criteria Audit Trail';
+          this.allAuditTrails[2].tableName = 'RI Criteria Audit Trail';
         }
       }
     });
@@ -257,13 +282,18 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   private initAuditTrailGridHeader() {
     this.auditTrailGridHeaders = [];
     this.auditTrailGridHeaderStrings = {};
+    if (!this.allAuditTrails || this.allAuditTrails.length === 0) {
+      console.warn('allAuditTrails is null or empty, skipping grid header initialization');
+      return;
+    }
+
     for (let i = 0; i < this.allAuditTrails.length; i++) {
       const tableName = this.allAuditTrails[i].tableName;
       this.auditTrailGridHeaders[i] = tableName ? tableName.toUpperCase() : '';
 
-      if (tableName === 'Receiving Inspection Identification Audit Trail' ||
-          tableName === 'Receiving Inspection Result Audit Trail' ||
-          tableName === 'Receiving Inspection Criteria Audit Trail') {
+      if (tableName === 'RI Identification Audit Trail' ||
+          tableName === 'RI Result Audit Trail' ||
+          tableName === 'RI Criteria Audit Trail') {
         this.auditTrailGridHeaderStrings[i] = tableName;
       }
     }
@@ -272,7 +302,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   private initAuditTrailGridContainers() {
     this.auditTrailGridContainers = [];
     for (let i = 0; i < this.allAuditTrails.length; i++) {
-      this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName;
+      this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName.replace(/\s+/g, '').replace(/[^a-zA-Z0-9]/g, '');
     }
   }
 
@@ -701,6 +731,160 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       return firstValueFrom(this.tipSharedService.angularDataService.getMemoText(params).pipe(map(response => response.body))).then(data => {
         return data ?? {};
       });
+  }
+  loadCriteriaCodesList(businessUnit: string, risn?: number) {
+    if (this.auditTrailModule === 'RI' && risn) {
+      let params: RICriteriaRequestDTO = {
+        "businessUnit": businessUnit,
+        "risn": risn,
+        "initialize": false
+      };
+
+      firstValueFrom(this.tipSharedService.angularDataService.getRiCriteriaList(params).pipe(
+        map(response => response.body)
+      )).then(data => {
+       if (data.message) {
+          this.criteriaCodesList = [];
+          this.currentCriteriaIndex = -1;
+          this.currentCriteriaCode = '';
+          this.currentCriteriaDesc = '';
+        } else if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
+          data.riCriteriaRecords.forEach((criteria, index) => {
+            console.log(`[${index}] critCode: "${criteria.critCode}", critDesc: "${criteria.critDesc}", critType: "${criteria.critType}"`);
+          });
+
+          // Map the actual criteria data - take all criteria that have a criteria code
+          this.criteriaCodesList = data.riCriteriaRecords
+            .filter(criteria => criteria.critCode && criteria.critCode.trim() !== '')
+            .map(criteria => ({
+              code: criteria.critCode,
+              description: criteria.critDesc || 'No Description',
+              critType: criteria.critType,
+              critSn: criteria.critSn,
+              critRev: criteria.critRev || 1
+            }));
+          if (this.criteriaCodesList.length > 0) {
+            this.currentCriteriaIndex = 0;
+            this.updateCurrentCriteriaDisplay();
+            setTimeout(() => {
+              this.filterCriteriaAuditDataLocally();
+              this.updateCriteriaAuditGrid();
+            }, 800);
+          } else {
+            this.criteriaCodesList = [];
+            this.currentCriteriaIndex = -1;
+            this.currentCriteriaCode = '';
+            this.currentCriteriaDesc = '';
+          }
+        } else {
+          this.criteriaCodesList = [];
+          this.currentCriteriaIndex = -1;
+          this.currentCriteriaCode = '';
+          this.currentCriteriaDesc = '';
+        }
+      }).catch(error => {
+        this.criteriaCodesList = [];
+        this.currentCriteriaIndex = -1;
+        this.currentCriteriaCode = '';
+        this.currentCriteriaDesc = '';
+      });
+    }
+  }
+
+
+  updateCurrentCriteriaDisplay() {
+    if (this.criteriaCodesList.length > 0 && this.currentCriteriaIndex >= 0 && this.currentCriteriaIndex < this.criteriaCodesList.length) {
+      this.currentCriteriaCode = this.criteriaCodesList[this.currentCriteriaIndex].code;
+      this.currentCriteriaDesc = this.criteriaCodesList[this.currentCriteriaIndex].description;
+    }
+  }
+
+  private getCriteriaAuditTrailIndex(): number {
+    if (!this.allAuditTrails) return -1;
+
+    return this.allAuditTrails.findIndex(trail =>
+      trail.tableName && (
+        trail.tableName.includes('Criteria') ||
+        trail.tableName.includes('RiResultAudit') ||
+        trail.tableName.includes('RiSrcResultAudit')
+      )
+    );
+  }
+  private filterCriteriaAuditDataLocally() {
+    if (!this.originalCriteriaAuditData || this.originalCriteriaAuditData.length === 0) {
+      return;
+    }
+
+    if (this.criteriaCodesList.length === 0 || this.currentCriteriaIndex < 0) {
+      this.allCriteriaAuditData = [...this.originalCriteriaAuditData];
+      return;
+    }
+
+    const currentCriteria = this.criteriaCodesList[this.currentCriteriaIndex];
+    this.allCriteriaAuditData = this.originalCriteriaAuditData.filter(record => {
+      return record.critCode === currentCriteria.code &&
+             record.critSn === currentCriteria.critSn &&
+             record.critRev === currentCriteria.critRev;
+    });
+  }
+
+  private updateCriteriaAuditGrid() {
+    const criteriaIndex = this.getCriteriaAuditTrailIndex();
+    if (criteriaIndex >= 0 && this.allAuditTrails[criteriaIndex]) {
+      this.auditTrailGridData[criteriaIndex] = this.allCriteriaAuditData;
+      this.allAuditTrails[criteriaIndex].rowData = this.allCriteriaAuditData;
+      if (this.auditGridComponents && this.auditGridComponents.toArray()[criteriaIndex]) {
+        const gridComponent = this.auditGridComponents.toArray()[criteriaIndex];
+        setTimeout(() => {
+          gridComponent.getGridInstance().refresh();
+          gridComponent.getGridInstance().repaint();
+        }, 100);
+      }
+    }
+  }
+
+  navigateToFirstCriteria() {
+    if (this.criteriaCodesList.length > 0) {
+      this.currentCriteriaIndex = 0;
+      this.updateCurrentCriteriaDisplay();
+      this.filterCriteriaAuditDataLocally();
+      this.updateCriteriaAuditGrid();
+    }
+  }
+
+  navigateToPreviousCriteria() {
+    if (this.criteriaCodesList.length > 0 && this.currentCriteriaIndex > 0) {
+      this.currentCriteriaIndex--;
+      this.updateCurrentCriteriaDisplay();
+      this.filterCriteriaAuditDataLocally();
+      this.updateCriteriaAuditGrid();
+    }
+  }
+
+  navigateToNextCriteria() {
+    if (this.criteriaCodesList.length > 0 && this.currentCriteriaIndex < this.criteriaCodesList.length - 1) {
+      this.currentCriteriaIndex++;
+      this.updateCurrentCriteriaDisplay();
+      this.filterCriteriaAuditDataLocally();
+      this.updateCriteriaAuditGrid();
+    }
+  }
+
+  navigateToLastCriteria() {
+    if (this.criteriaCodesList.length > 0) {
+      this.currentCriteriaIndex = this.criteriaCodesList.length - 1;
+      this.updateCurrentCriteriaDisplay();
+      this.filterCriteriaAuditDataLocally();
+      this.updateCriteriaAuditGrid();
+    }
+  }
+
+  isFirstCriteria(): boolean {
+    return this.currentCriteriaIndex <= 0;
+  }
+
+  isLastCriteria(): boolean {
+    return this.currentCriteriaIndex >= this.criteriaCodesList.length - 1;
   }
 }
 

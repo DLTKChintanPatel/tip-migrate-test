@@ -14,6 +14,7 @@ public class GVendorSubtiersHist extends DomainBase {
     private long GVendorSubtiersHistPk;
     private String RStatus;
     private long siteSupplierRevision;
+    private String subtierSiteCode;
 
     public GVendorSubtiersHist() {
         this.gVendor = new GVendor();
@@ -78,5 +79,13 @@ public class GVendorSubtiersHist extends DomainBase {
 
     public void setSiteSupplierRevision(long siteSupplierRevision) {
         this.siteSupplierRevision = siteSupplierRevision;
+    }
+
+    public String getSubtierSiteCode() {
+        return subtierSiteCode;
+    }
+
+    public void setSubtierSiteCode(String subtierSiteCode) {
+        this.subtierSiteCode = subtierSiteCode;
     }
 }

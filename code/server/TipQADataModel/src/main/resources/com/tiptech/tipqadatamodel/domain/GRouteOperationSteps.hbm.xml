@@ -159,11 +159,23 @@
         <comment>The Business Unit Operation Code originates from.</comment>
       </column>
     </property>
+
+      <property name="startDate" type="timestamp">
+          <column name="START_DATE" length="7">
+              <comment>Date when operation step becomes effective</comment>
+          </column>
+      </property>
+
+      <property name="endDate" type="timestamp">
+          <column name="END_DATE" length="7">
+              <comment>Date when operation step expires (NULL = permanent)</comment>
+          </column>
+      </property>
   </class>
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_ROUTE_OPERATION_STEPS_PK" ON "G_ROUTE_OPERATION_STEPS" ("G_ROUTE_OPERATION_STEPS_PK") 
+      CREATE UNIQUE INDEX "G_ROUTE_OPERATION_STEPS_PK" ON "G_ROUTE_OPERATION_STEPS" ("G_ROUTE_OPERATION_STEPS_PK")
     </create>
     <drop></drop>
   </database-object>
@@ -171,7 +183,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "G_ROUTE_OPERATION_STEPS002" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "AUDIT_TRAIL_REVISION", "OPERATION_CODE", "BUSINESS_UNIT") 
+      CREATE INDEX "G_ROUTE_OPERATION_STEPS002" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "AUDIT_TRAIL_REVISION", "OPERATION_CODE", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -179,7 +191,7 @@
 
   <database-object>
     <create>
-      CREATE INDEX "G_ROUTE_OPERATION_STEPS003" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "AUDIT_TRAIL_REVISION", "STEP_ORDER", "HOST_ITEMID", "BUSINESS_UNIT") 
+      CREATE INDEX "G_ROUTE_OPERATION_STEPS003" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "AUDIT_TRAIL_REVISION", "STEP_ORDER", "HOST_ITEMID", "BUSINESS_UNIT")
     </create>
     <drop></drop>
   </database-object>
@@ -196,7 +208,7 @@
 
   <database-object>
     <create>
-      CREATE SEQUENCE  "G_ROUTE_OPERATION_STEPS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+      CREATE SEQUENCE  "G_ROUTE_OPERATION_STEPS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
@@ -205,12 +217,12 @@
 
   <database-object>
     <create>
-      
-        CREATE OR REPLACE TRIGGER "G_ROUTE_OPERATION_STEPS_TRG" 
+
+        CREATE OR REPLACE TRIGGER "G_ROUTE_OPERATION_STEPS_TRG"
       BEFORE INSERT ON G_ROUTE_OPERATION_STEPS
-      FOR EACH ROW 
+      FOR EACH ROW
        WHEN ((NEW.G_ROUTE_OPERATION_STEPS_PK IS NULL) OR (NEW.G_ROUTE_OPERATION_STEPS_PK &lt; 1)) BEGIN
-        :NEW.G_ROUTE_OPERATION_STEPS_PK := G_ROUTE_OPERATION_STEPS_SEQ.NEXTVAL; 
+        :NEW.G_ROUTE_OPERATION_STEPS_PK := G_ROUTE_OPERATION_STEPS_SEQ.NEXTVAL;
       END;
     </create>
     <drop></drop>

@@ -269,6 +269,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
             "mrpDispositionCode":          'Accept',
             "purgeDbRecordsOlderThan":     0,
             "timeZoneInfo":                record.timeZoneInfo,
+            "createOutboundHostRoutingRecords": "F",
             "gBusinessUnitExt":            {
                 "sendLaborChargingDataExt":   'F',
                 "hostMatConsumption":         'T',

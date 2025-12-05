@@ -1,4 +1,5 @@
 'use strict';
+import $log from 'hlog';
 import lodash, { isEmpty } from 'lodash';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
@@ -39,6 +40,7 @@ import { InProcessInspectionModuleComponent } from 'src/sm_client/app/components
 import { NonConformanceModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/nonConformanceModule/nonConformanceModule.component';
 import { SerialNumberModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/serialNumberModule/serialNumberModule.component';
 import { ReceivingInspectionModuleComponent } from 'src/sm_client/app/components/common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.component';
+import { MasterDataModuleComponent } from '../../../common/moduleSetupAngular/masterDataModule/masterDataModule.component';
 
 export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     level?: number;
@@ -53,7 +55,7 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
         GridComponent,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ],
   })
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultAccessType: string;
@@ -153,6 +155,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     inProcessInspectionModule = new LazyLoadedChildHelper<InProcessInspectionModuleComponent>();
     @ViewChild(InProcessInspectionModuleComponent) set inProcessInspectionModuleInit(element: InProcessInspectionModuleComponent) {
         this.inProcessInspectionModule.componentSetter(element);
+    }
+
+    masterDataModule = new LazyLoadedChildHelper<MasterDataModuleComponent>();
+    @ViewChild(MasterDataModuleComponent) set masterDataModuleInit(element: MasterDataModuleComponent) {
+        this.masterDataModule.componentSetter(element);
     }
 
     nonConformanceModule = new LazyLoadedChildHelper<NonConformanceModuleComponent>();
@@ -774,11 +781,17 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         });
     }
 
+    loadMasterDataModule(){
+        this.masterDataModule.loadComponent().then(element => {
+            element.openMasterDataModule(this);
+        });
+    }
+
     loadNonConformanceModule(){
         this.nonConformanceModule.loadComponent().then(element => {
             element.openNonConformanceModule(this);
         });
-    } 
+    }
 
     loadSerialNumberModule(){
         this.serialNumberModule.loadComponent().then(element => {
@@ -819,19 +832,22 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 break;
             case "DM":
                 this.loadDocumentManagementModule();
-                break;    
+                break;
             case "IP":
                 this.loadInProcessInspectionModule();
                 break;
             case "SN":
                 this.loadSerialNumberModule();
                 break;
-        
+
             case "GT":
                 this.loadGageAndToolModule();
                 break;
             case "SFE":
                 this.loadShopFloorExecutionModul();
+                break;
+            case "MD":
+                this.loadMasterDataModule();
                 break;
             case "APQ":
                 this.loadAdvProductQualityModule();

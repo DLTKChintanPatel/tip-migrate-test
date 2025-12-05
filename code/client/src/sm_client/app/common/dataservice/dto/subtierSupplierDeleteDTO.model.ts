@@ -4,4 +4,5 @@ export interface SubtierSupplierDeleteDTO {
     businessUnit?: string;
     siteCode?: string;
     delSubtierNumber?: string;
+    delSubtierSiteCode?: string;
 }

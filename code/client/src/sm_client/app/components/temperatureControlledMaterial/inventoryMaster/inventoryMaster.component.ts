@@ -1684,8 +1684,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     /**
-     * Handles refresh icon click with SOFT-UM-0001 prompt (JMW-0001.17, JMW-0001.18)
-     * Shows SOFT-UM-0001: "Do you wish to recalculate new values on the form based updated values provided?"
+     * Handles refresh icon click with ROUTING_REV_MISMATCH_WITH_MFG_PLAN_HEADER prompt (JMW-0001.17, JMW-0001.18)
+     * Shows ROUTING_REV_MISMATCH_WITH_MFG_PLAN_HEADER: "Do you wish to recalculate new values on the form based updated values provided?"
      */
     public refreshValues(): void {
         this.tipSharedService.messageDialogBoxService.show(
@@ -1747,7 +1747,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     /**
      * Handles refresh icon click for Date of Inv./Manufacture/Receipt/Shipped field
-     * Shows SOFT-UM-0001 prompt and updates "New Shelf Life Expiration Date" when 'Yes' is selected
+     * Shows ROUTING_REV_MISMATCH_WITH_MFG_PLAN_HEADER prompt and updates "New Shelf Life Expiration Date" when 'Yes' is selected
      */
     public refreshDateOfInvManRecShi(): void {
         this.tipSharedService.messageDialogBoxService.show(

@@ -1345,6 +1345,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 										// this.saveCustomElementsData();
 										// let dataSegmentSaved = this.saveCustomElementsData();
 										this.saveCustomElementsData().then(() => {
+											// Update the data copy after ALL data updates complete
+											this.caDataWasSaved();
 											this.updateViews();
 										});
 										this.saveCustomDataFromOtherModule = false;
@@ -1370,6 +1372,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 										// let dataSegmentSaved = this.saveCustomElementsData();
 
 										this.saveCustomElementsData().then(() => {
+											// Update the data copy after ALL data updates complete
+											this.caDataWasSaved();
 											this.updateViews();
 											this.setIsStatusViewOnly(false);
 
