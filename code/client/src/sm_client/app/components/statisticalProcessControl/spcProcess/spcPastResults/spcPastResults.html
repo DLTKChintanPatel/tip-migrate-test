@@ -42,9 +42,11 @@
                     <div class="equal-margin has-feedback">
                         <div class="input-group add-on" style="width: 100%;">
                             <input id='spcPastResults10' type="text" class="form-control input" [(ngModel)]="domain.currentSelectedRecord.modLinkSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_SN, 'Inspection_SN', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
-                            <span *ngIf="domain.currentSelectedRecord.modLinkSn" class="form-control-feedback">
-                                <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(domain.currentSelectedRecord)"></i>
-                            </span>
+                            @if (domain.currentSelectedRecord.modLinkSn) {
+                                <span class="form-control-feedback">
+                                    <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(domain.currentSelectedRecord)"></i>
+                                </span>
+                            }
                         </div>
                     </div>
                 </div>
@@ -92,7 +94,7 @@
             <div class="row" style="margin-top: 5px;">
                 <div class="col-sm-12">
                     <div class="pull-right">
-                        <button id='spcPastResultsButton5' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="domain.caPwadmin.allowDocumentCreation != 'T' || !domain.sessionAvailable || domain.readOnly">{{vari[0].CREATE_CA}}</button>
+                        <button id='spcPastResultsButton5' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="createCaButtonDisabled()">{{vari[0].CREATE_CA}}</button>
                     </div>
                 </div>
             </div>
@@ -142,9 +144,9 @@
             <div class="modal-body">
                 <div class='col-sm-12'>
                 <tip-grid #spcPartResultGridComponent
-                    [gridContainer]="spcPartResultsCaTypeGridContainer" 
-                    [gridConfig]="caTypeListGridConfig" 
-                    [results]="caTypeListGridData">
+                    [gridContainer]="spcPartResultsCaTypeGridContainer"
+                    [gridConfig]="caTypeListGridConfig()"
+                    [results]="caTypeListGridData()">
                 </tip-grid> 
                 </div>
                 <div style="clear: both;"></div>

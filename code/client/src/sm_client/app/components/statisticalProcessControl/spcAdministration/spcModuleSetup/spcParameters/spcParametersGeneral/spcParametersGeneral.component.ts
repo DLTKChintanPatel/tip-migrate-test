@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'spc-parameters-general',
     templateUrl: './spcParametersGeneral.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -41,6 +42,24 @@ export class SpcParametersGeneral extends SpcParametersCommonController implemen
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    // Helper functions for signal-based updates
+    updateFormProperty(property: string, value: any): void {
+        this.domain.currentSelectedRecord[property] = value;
+        this.domain.recordEdited = true;
+    }
+
+    onCheckboxChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
+    }
+
+    onTextInputChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
+    }
+
+    onSelectChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
     }
 }
 
