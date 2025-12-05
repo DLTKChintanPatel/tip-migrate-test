@@ -35,7 +35,7 @@
                                             (click)="addLocationCode()">
                                         <i class="glyphicon glyphicon-plus noMargin"></i>
                                     </button>
-                                    <button id='validationButton3' class="btn" [disabled]="isFieldReadOnly() || !allSelectedLocation.length"
+                                    <button id='validationButton3' class="btn" [disabled]="isFieldReadOnly() || !allSelectedLocation().length"
                                             (click)="deleteLocationCode()">
                                         <i class="glyphicon glyphicon-minus noMargin"></i>
                                     </button>
@@ -46,7 +46,7 @@
                             <div class='col-md-12'>
                                 <tip-grid
                                     [gridContainer]="gridContainer"
-                                    [gridConfig]="gridConfig"
+                                    [gridConfig]="gridConfig()"
                                     [results]="domain.excludedLocationGridData"
                                     [lang]="vari[0]"
                                     [stateGenericName]="genericName"
@@ -63,29 +63,42 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <label>{{vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
-                                <select id='validationDropdown1' [(ngModel)]="domain.currentSelectedRecord.toolNumValidate" class="form-control"
+                                <select id='validationDropdown1'
+                                        [ngModel]="domain.currentSelectedRecord.toolNumValidate"
+                                        (ngModelChange)="onSelectChange('toolNumValidate', $event)"
+                                        class="form-control"
                                         [disabled]="isFieldReadOnly()"
                                         (focus)="helpModalListener(vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:4')">
-                                    <option *ngFor="let temp of olnvOptions" value="{{temp}}">{{temp}}</option>
+                                    @for (temp of olnvOptions; track temp) {
+                                        <option value="{{temp}}">{{temp}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <label>{{vari[0].LOCATION_CODE}}</label>
-                                <select id='validationDropdown2' [(ngModel)]="domain.currentSelectedRecord.locateCodeValidate"
+                                <select id='validationDropdown2'
+                                        [ngModel]="domain.currentSelectedRecord.locateCodeValidate"
+                                        (ngModelChange)="onSelectChange('locateCodeValidate', $event)"
                                         class="form-control" [disabled]="isFieldReadOnly()"
                                         (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:5')">
-                                    <option *ngFor="let temp of olnvOptions" value="{{temp}}">{{temp}}</option>
+                                    @for (temp of olnvOptions; track temp) {
+                                        <option value="{{temp}}">{{temp}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <label>{{vari[0].STOCK_ROOM_LOCATION}}</label>
-                                <select id='validationDropdown3' [(ngModel)]="domain.currentSelectedRecord.stockRoomLocationValidate"
+                                <select id='validationDropdown3'
+                                        [ngModel]="domain.currentSelectedRecord.stockRoomLocationValidate"
+                                        (ngModelChange)="onSelectChange('stockRoomLocationValidate', $event)"
                                         class="form-control" [disabled]="isFieldReadOnly()">
-                                    <option *ngFor="let temp of olnvOptions" value="{{temp}}">{{temp}}</option>
+                                    @for (temp of olnvOptions; track temp) {
+                                        <option value="{{temp}}">{{temp}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
@@ -99,7 +112,8 @@
             <div class="row">
                 <label>
                     <input id='validation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
-                           [(ngModel)]="domain.currentSelectedRecord.reqToolNum"
+                           [ngModel]="domain.currentSelectedRecord.reqToolNum"
+                           (ngModelChange)="onCheckboxChange('reqToolNum', $event)"
                            (focus)="helpModalListener(vari[0].REQUIRE_AN_INVENTORY_MASTER_STORAGE_LOCATION_ASSET_NUMBER, 'Require_An_Inventory_Master_Storage_Location', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:6')"
                     >
                     {{vari[0].REQUIRE_AN_INVENTORY_MASTER_STORAGE_LOCATION_ASSET_NUMBER}}
@@ -108,7 +122,8 @@
             <div class="row">
                 <label>
                     <input id='validation2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
-                           [(ngModel)]="domain.currentSelectedRecord.matlAllocProjectValidate"
+                           [ngModel]="domain.currentSelectedRecord.matlAllocProjectValidate"
+                           (ngModelChange)="onCheckboxChange('matlAllocProjectValidate', $event)"
                            (focus)="helpModalListener(vari[0].ACTIVATE_MATERIAL_ALLOCATION_PROJECT_VALIDATION, 'Activate_Material_Allocation_Project_Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:7')">
                     {{vari[0].ACTIVATE_MATERIAL_ALLOCATION_PROJECT_VALIDATION}}
                 </label>
@@ -122,13 +137,17 @@
                 <div class="col-sm-6">
 					<span>
 						<input id='validation3' type="text" class="form-control" [disabled]="isFieldReadOnly()"
-                               [(ngModel)]="domain.currentSelectedRecord.matlOverConsNotifTemplate" name="none"
+                               [ngModel]="domain.currentSelectedRecord.matlOverConsNotifTemplate"
+                               (ngModelChange)="onTextInputChange('matlOverConsNotifTemplate', $event)"
+                               name="none"
                                autocomplete="off"
                                maxlength="100"
                                (focus)="helpModalListener(vari[0].MATERIAL_OVER_CONSUMPTION_NOTIFICATION_TEMPLATE, 'Material_Over_Consumption_Notification_Template')">
-						<span *ngIf="!isFieldReadOnly()" (click)="openNotificationTemplateFindForm()"
-                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                              class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+						@if (!isFieldReadOnly()) {
+                            <span (click)="openNotificationTemplateFindForm()"
+                                  style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                  class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        }
 					</span>
                 </div>
             </div>
@@ -146,10 +165,11 @@
 <ng-template #locationCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="!isFieldReadOnly()"
-           class="fa fa-ellipsis-v absolute-icon-middle-right"
-           (click)="insertSingleLocationCode(options.rowIndex)">
-        </i>
+        @if (!isFieldReadOnly()) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+               (click)="insertSingleLocationCode(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
@@ -159,21 +179,26 @@
                      [inputAttr]="{'style': 'text-transform: uppercase'}"
                      (onValueChanged)="onLocationCodeValueChanged($event, options.row.rowIndex)">
         </dx-text-box>
-        <i *ngIf="!isFieldReadOnly()"
-           class="fa fa-ellipsis-v absolute-icon-middle-right"
-           (click)="insertSingleLocationCode(options.rowIndex)">
-        </i>
+        @if (!isFieldReadOnly()) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+               (click)="insertSingleLocationCode(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
 <!-- find forms-->
-<tip-notification-template-find-form
-    [lang]="vari[0]" *ngIf="notificationTemplateFindForm.componentLoaded"
-    [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)">
-</tip-notification-template-find-form>
-<tip-location-find-form
-    [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded"
-    (onOkClicked)="locationFindFormGridClickOK($event)">
-</tip-location-find-form>
+@if (notificationTemplateFindForm.componentLoaded) {
+    <tip-notification-template-find-form
+        [lang]="vari[0]"
+        [moduleType]="moduleType" (onOkClicked)="notificationTemplateGridClickOK($event)">
+    </tip-notification-template-find-form>
+}
+@if (locationFindForm.componentLoaded) {
+    <tip-location-find-form
+        [lang]="vari[0]"
+        (onOkClicked)="locationFindFormGridClickOK($event)">
+    </tip-location-find-form>
+}
 
 

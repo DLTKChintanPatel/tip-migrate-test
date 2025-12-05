@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -23,6 +23,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     selector: 'imsetup-validation',
     templateUrl: './validation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxCheckBoxModule,
@@ -38,29 +39,25 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     validationService: ValidationService;
 
     olnvOptions = ['O', 'L', 'N', 'V'];
-    updatingIndex = -1;
-    allSelectedLocation = [];
+    updatingIndex = signal<number>(-1);
+    allSelectedLocation = signal<any[]>([]);
     gridContainer: string;
     genericName: string;
-    gridConfig: TipGridConfig<string>;
+    gridConfig = signal<TipGridConfig<string> | null>(null);
     gridDataSource: TipGridDataSource<string>;
     gridHelper: GridHelper;
     excludeLocationDataGrid: GridComponent;
-    selectMultipleLocation: boolean;
+    selectMultipleLocation = signal<boolean>(false);
     moduleType: string;
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
 
-    @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(e: NotificationTemplateFindFormComponent) {
-        this.notificationTemplateFindForm.componentSetter(e);
-    }
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(e);
-    }
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    notificationTemplateFindFormChild = viewChild<NotificationTemplateFindFormComponent>(NotificationTemplateFindFormComponent);
+    locationFindFormChild = viewChild<LocationFindFormComponent>(LocationFindFormComponent);
+    dataGrid = viewChild<GridComponent>(GridComponent);
 
-    constructor(validationService: ValidationService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(validationService: ValidationService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
         super("validation", imSetupDomain, tipSharedService, router);
 
         this.domain = imSetupDomain;
@@ -85,9 +82,13 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
 
     setupGrid() {
-        this.excludeLocationDataGrid = this.dataGrid;
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.genericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.getGridConfig();
+        const gridComponent = this.dataGrid();
+        if (!gridComponent) return;
+
+        this.excludeLocationDataGrid = gridComponent;
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.genericName, gridComponent.getGridInstance());
+        this.gridConfig.set(this.getGridConfig());
+        this.cdr.markForCheck();
     }
 
     getGridConfig() {
@@ -105,8 +106,11 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            let dataGrid = this.dataGrid.getGridInstance();
-            this.allSelectedLocation = dataGrid.getSelectedRowsData();
+            const gridComponent = this.dataGrid();
+            if (!gridComponent) return;
+            let dataGrid = gridComponent.getGridInstance();
+            this.allSelectedLocation.set(dataGrid.getSelectedRowsData());
+            this.cdr.markForCheck();
         };
 
         gridConfig.onCellClick = (e) => {
@@ -135,7 +139,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
 
     deleteLocationCode() {
-        this.allSelectedLocation.forEach(row => {
+        this.allSelectedLocation().forEach(row => {
             let index = this.domain.excludedLocationGridData.findIndex(item => item === row);
             if (this.domain.isAddingNewLocateCode && index == this.domain.excludedLocationGridData.length - 1) {
                 this.domain.isAddingNewLocateCode = false;
@@ -146,6 +150,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         if (this.domain.excludedLocationGridData.length > 0) {
             this.selectRow(0);
         }
+        this.cdr.markForCheck();
     }
 
     addLocationCode() {
@@ -158,17 +163,17 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
 
     insertMultipleLocationCode() {
-        this.selectMultipleLocation = true;
+        this.selectMultipleLocation.set(true);
         let findFormParams = {};
-        this.openLocationFindForm(findFormParams, this.selectMultipleLocation);
+        this.openLocationFindForm(findFormParams, this.selectMultipleLocation());
     }
 
     insertSingleLocationCode(index) {
         this.selectRow(index);
-        this.selectMultipleLocation = false;
-        this.updatingIndex = index;
+        this.selectMultipleLocation.set(false);
+        this.updatingIndex.set(index);
         let findFormParams = {};
-        this.openLocationFindForm(findFormParams, this.selectMultipleLocation);
+        this.openLocationFindForm(findFormParams, this.selectMultipleLocation());
     }
 
     openLocationFindForm(findFormParams, muttipleSelect) {
@@ -183,9 +188,9 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
 
         if (hasDuplicate) {
             this.showWarningMessage(this.vari[0].DUPLICATE_LOCATION_CODE);
-        } else if (this.selectMultipleLocation == false) {
-            this.domain.excludedLocationGridData[this.updatingIndex] = selectedRows[0];
-            if (this.domain.isAddingNewLocateCode && this.updatingIndex == this.domain.excludedLocationGridData.length - 1) {
+        } else if (this.selectMultipleLocation() == false) {
+            this.domain.excludedLocationGridData[this.updatingIndex()] = selectedRows[0];
+            if (this.domain.isAddingNewLocateCode && this.updatingIndex() == this.domain.excludedLocationGridData.length - 1) {
                 this.domain.isAddingNewLocateCode = false;
             }
         } else {
@@ -193,6 +198,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
                 this.domain.excludedLocationGridData.push(row);
             });
         }
+        this.cdr.markForCheck();
     }
 
     notificationTemplateGridClickOK(rows) {
@@ -210,9 +216,30 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     }
 
     selectRow(index) {
-        let dataGrid = this.dataGrid.getGridInstance();
+        const gridComponent = this.dataGrid();
+        if (!gridComponent) return;
+        let dataGrid = gridComponent.getGridInstance();
         dataGrid.selectRowsByIndexes([index]);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+    }
+
+    // Helper functions for signal-based updates
+    updateFormProperty(property: string, value: any): void {
+        this.domain.currentSelectedRecord[property] = value;
+        this.domain.recordEdited = true;
+        this.cdr.markForCheck();
+    }
+
+    onCheckboxChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
+    }
+
+    onTextInputChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
+    }
+
+    onSelectChange(property: string, event: any): void {
+        this.updateFormProperty(property, event);
     }
 
 }

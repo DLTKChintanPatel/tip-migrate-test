@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -18,23 +18,24 @@ import {CommentsService} from "./comments.service";
     selector: 'imsetup-comments',
     templateUrl: './comments.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         FormsModule
-    ],    
+    ],
 })
 export class Comments extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ImSetupDomain;
-    commentsAttachSettings: TipAttachmentSettings;
+    commentsAttachSettings = signal<TipAttachmentSettings | null>(null);
     commentsService: CommentsService;
-    memoLoading: boolean;
+    memoLoading = signal<boolean>(false);
 
-    @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
-    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    commentsTextEditor = viewChild<DxHtmlEditorComponent>("commentsTextEditor");
+    commentsAttachmentBar = viewChild<TipAttachmentBarComponent>("commentsAttachment");
 
-    constructor(commentsService: CommentsService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(commentsService: CommentsService, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
         super("comments", imSetupDomain, tipSharedService, router);
 
         this.commentsService = commentsService;
@@ -43,7 +44,7 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
 
     ngOnInit(): void {
         super.onInit();
-        this.memoLoading = false;
+        this.memoLoading.set(false);
         this.loadMemoText(this.domain.currentSelectedRecord.commentsMtsn);
 
         this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
@@ -63,7 +64,7 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
     }
 
     setCommentsAttachSettings() {
-        this.commentsAttachSettings = {
+        const settings: TipAttachmentSettings = {
             "isViewOnly": this.isFieldReadOnly(),
             "moduleType": "TCM",
             "canInsertAttachment": true,
@@ -74,8 +75,13 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
             "attachmentGrp": this.domain.currentSelectedRecord.commentsAttachmentGrp,
             "viewingDoc": false,
         };
-        this.setupAttachBars(this.commentsAttachSettings);
-        this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar];
+        this.commentsAttachSettings.set(settings);
+        this.setupAttachBars(settings);
+        const attachmentBar = this.commentsAttachmentBar();
+        if (attachmentBar) {
+            this.domain.allAttachmentBarComponents = [attachmentBar];
+        }
+        this.cdr.markForCheck();
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {
@@ -84,13 +90,16 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
     }
 
     updateTcmParamsCommentsText() {
-        if (!this.memoLoading && this.domain.actualCommentsText != this.domain.commentsText) {
+        if (!this.memoLoading() && this.domain.actualCommentsText != this.domain.commentsText) {
             this.domain.commentsTextUpdated = true;
             this.domain.recordEdited = true;
         }
     }
 
     setCommentsTextEditor() {
+        const editor = this.commentsTextEditor();
+        if (!editor) return;
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.onContentReady = (e) => {
@@ -103,7 +112,7 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
+        setHtmlConfigToComponent(editor, editorConfig);
     }
 
     loadMemoText(mtsn) {
@@ -136,12 +145,25 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
 
     setMemoText(mtsn, text) {
         if (mtsn == this.domain.currentSelectedRecord.commentsMtsn) {
-            this.memoLoading = true;
+            this.memoLoading.set(true);
             setTimeout(() => {
                 this.domain.commentsText = text;
                 this.domain.actualCommentsText = text;
-                this.memoLoading = false;
+                this.memoLoading.set(false);
+                this.cdr.markForCheck();
             }, 0);
         }
+    }
+
+    // Helper functions for signal-based updates
+    onCommentsTextChange(value: any): void {
+        this.domain.commentsText = value;
+        this.updateTcmParamsCommentsText();
+        this.cdr.markForCheck();
+    }
+
+    onSettingsChange(settings: TipAttachmentSettings): void {
+        this.commentsAttachSettings.set(settings);
+        this.cdr.markForCheck();
     }
 }
