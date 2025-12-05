@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtEscalationFormView} from './gtEscalationFormView.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtEscalationFormView } from './gtEscalationFormView.component';
 
-export const gtEscalationFormViewState: Ng2StateDeclaration = { 
-  name: "app.gtescalation.gtescalationformview",
-  url: "/gtescalationformview",
+export const gtEscalationFormViewRoute: Route = {
+  path: 'gtescalationformview',
   component: GtEscalationFormView
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gtescalation.gtescalationformview"
+UI-Router: url: "/gtescalationformview"
+Angular Router: path: "gtescalationformview"
+*/

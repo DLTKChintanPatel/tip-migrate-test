@@ -1,21 +1,30 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { GtTypeCommonController } from "../gtTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtTypeDomain } from "../gtType.domain";
 import { GtTypeActivationService } from "./gtTypeActivation.service";
-import { frequencyTypeList } from "../../../common/enums-angular";
+import { frequencyTypeList } from "src/sm_client/app/components/common/enums-angular";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
-import $log from 'hlog';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
 import { GtTypeService } from "../gtType.service";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-type-activation',
-    templateUrl: './gtTypeActivation.html'
-  })
+    templateUrl: './gtTypeActivation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
+    ],  })
 export class GtTypeActivation extends GtTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];
@@ -31,8 +40,8 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
     }
 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeActivationService: GtTypeActivationService, gtTypeService: GtTypeService) {
-        super("gtType", domain, tipSharedService, gtTypeService);
+        private gtTypeActivationService: GtTypeActivationService, gtTypeService: GtTypeService, router: Router) {
+        super("gtType", domain, tipSharedService, gtTypeService, router);
 		
         this.frequencyNumberStatus = true;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -89,11 +98,11 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -103,4 +112,4 @@ export class GtTypeActivation extends GtTypeCommonController implements OnInit, 
         }
         return true;
     }
-}
+}// Missing CommonModule export

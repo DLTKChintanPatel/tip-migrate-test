@@ -1,21 +1,37 @@
-// LINT_TAG F5747BCAF8F63889CDB288A11CC82E5273E649524267F583A4C5EE6B2E995D82
 'use strict';
-import $log from 'hlog';import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
+import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
+import { Router } from '@angular/router';
 import { LetterDistributionQueryService } from './letterDistributionQuery.svc';
 import { LetterDistributionService } from '../letterDistribution.svc';
 import { LetterDistributionDomain } from '../letterDistribution.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { SrLetterDistributionListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srLetterDistributionListRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
     selector: 'letter-distribution-query',
-    templateUrl: './letterDistributionQuery.html'
+    templateUrl: './letterDistributionQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        SupplierFindFormComponent
+    ]
 })
 export class LetterDistributionQueryComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
@@ -25,8 +41,8 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     letterDistributionQueryService: LetterDistributionQueryService;
 
-    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionQueryService: LetterDistributionQueryService, tipSharedService: TipSharedService) {
-        super("letterdistributionquery", letterDistributionDomain, letterDistributionService, tipSharedService);
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionQueryService: LetterDistributionQueryService, tipSharedService: TipSharedService, router: Router) {
+        super("letterdistributionquery", letterDistributionDomain, letterDistributionService, tipSharedService, router);
         this.letterDistributionQueryService = letterDistributionQueryService;
     }
 
@@ -40,7 +56,6 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     }
 
     queryData() {
-        $log.info('queryData');
         let params: SrLetterDistributionListRequestDTO = {
             "rStatus":              this.domain.queryData.active ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
@@ -59,7 +74,6 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
         };
         this.letterDistributionQueryService.getLetterDistributionList(params)
             .subscribe(data => {
-                $log.info('letterDistributionList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

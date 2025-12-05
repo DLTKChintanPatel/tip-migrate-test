@@ -1,11 +1,11 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import {Injectable} from '@angular/core';
-import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {DomainEventTypes, TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {SrVendorLetter} from "../../../common/dataservice/domain/srVendorLetter.model";
+import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {DomainEventTypes, TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {CustomTabInfoListSettings} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {SrVendorLetter} from "src/sm_client/app/common/dataservice/domain/srVendorLetter.model";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SupplierCommAdminDomainEventTypes = DomainEventTypes;
 
@@ -54,32 +54,32 @@ export class SupplierCommAdminDomain implements DomainInterface {
         return [
             {
                 "name": "letterlist",
-                "url": "app.suppliermanagement.suppliercommadmin.letterlist",
+                "url": "/app/suppliermanagement/suppliercommadmin/letterlist",
                 "title": "LETTER_LIST"
             },
             {
                 "name": "header",
-                "url": "app.suppliermanagement.suppliercommadmin.header",
+                "url": "/app/suppliermanagement/suppliercommadmin/header",
                 "title": "HEADER"
             },
             {
                 "name": "introduction",
-                "url": "app.suppliermanagement.suppliercommadmin.introduction",
+                "url": "/app/suppliermanagement/suppliercommadmin/introduction",
                 "title": "INTRODUCTION"
             },
             {
                 "name": "bodytext",
-                "url": "app.suppliermanagement.suppliercommadmin.bodytext",
+                "url": "/app/suppliermanagement/suppliercommadmin/bodytext",
                 "title": "BODY"
             },
             {
                 "name": "chart",
-                "url": "app.suppliermanagement.suppliercommadmin.chart",
+                "url": "/app/suppliermanagement/suppliercommadmin/chart",
                 "title": "CHART"
             },
             {
                 "name": "closing",
-                "url": "app.suppliermanagement.suppliercommadmin.closing",
+                "url": "/app/suppliermanagement/suppliercommadmin/closing",
                 "title": "CLOSING"
             }
         ]

@@ -1,23 +1,29 @@
-// LINT_TAG CD7194E0B4A1C67BB1EA8A7BAB96EAB385DCBBAD16B1F3DA0465A8495B4CA07B
 'use strict';
-import $log from 'hlog';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../baseComponent.controller";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {RiPartGroupListService} from "./riPartGroupList.service";
-import {GRiPartGroupList} from "../../../../common/dataservice/dto/GRiPartGroup.model";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
+import {GRiPartGroupList} from "src/sm_client/app/common/dataservice/dto/GRiPartGroup.model";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
-
 
 @Component({
     selector: 'ri-part-group-list',
-    templateUrl: './riPartGroupList.html'
+    templateUrl: './riPartGroupList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class RiPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -31,8 +37,8 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
     riPartGroupListGridConfig: TipGridConfig<any>;
     riPartGroupGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(riPartGroupListService: RiPartGroupListService, riPartGroupToCommonRelationDomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super('riPartGroupList', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, riPartGroupToCommonRelationDomain, tipSharedService);
+    constructor(riPartGroupListService: RiPartGroupListService, riPartGroupToCommonRelationDomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('riPartGroupList', tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, riPartGroupToCommonRelationDomain, tipSharedService, router);
         super.activate();
         this.angularDataService = tipSharedService.tipHelpModalService.angularDataService;
         this.riPartGroupListService = riPartGroupListService;
@@ -100,28 +106,27 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
 
-
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.domain.setCurrentPartGroupData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.changeState();
             }
         };
         gridConfig['onDisposing'] = (e) => {
             this.domain.partGroupGridState = e.component.state() ;
-            $log.info('onDisposing', e);
+            // TODO: Fix hlog usage - $log.info('onDisposing', e);
         };
         return gridConfig;
     }
 
     changeState() {
-        this.uiRouter.stateService.go('app.ripartgrouptocommonrelation.ripartgrouptocommoncrit');
+        this.router.navigate(['/app/ripartgrouptocommonrelation/ripartgrouptocommoncrit']);
     }
 
     updateHeaderInfo(data) {

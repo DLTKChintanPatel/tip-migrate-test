@@ -1,7 +1,7 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { AuditFindFormComponent } from "./auditFindForm.component";
@@ -16,14 +16,14 @@ import { PartGroupFindFormModule } from '../partGroupFindForm/partGroupFindForm.
 import { SupplierFindFormModule } from '../supplierFindForm/supplierFindForm.module';
 import { PartNumberFindFormModule } from '../partNumberFindForm/partNumberFindForm.module';
 import { CommodityFindFormModule } from '../commodityFindForm/commodityFindForm.module';
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
-        BrowserModule,
+        CommonModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         LocationFindFormModule,
@@ -35,14 +35,12 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         SupplierFindFormModule,
         PartNumberFindFormModule,
         CommodityFindFormModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         AuditFindFormComponent
     ],
     exports: [
         AuditFindFormComponent
-    ]
+    ],
 })
 class AuditFindFormModule { }
 

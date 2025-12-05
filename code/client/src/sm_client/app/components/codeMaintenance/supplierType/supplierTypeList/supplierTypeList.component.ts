@@ -1,24 +1,29 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SupplierTypeListService } from './supplierTypeList.service';
 import {SupplierTypeDomain, SupplierTypeDomainEventTypes} from '../supplierType.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/SrVendorType.model';
+import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'supplier-type-list',
-	templateUrl: './supplierTypeList.html'
-  })
+	templateUrl: './supplierTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class SupplierTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     supplierTypeListService: SupplierTypeListService;
     domain: SupplierTypeDomain;
@@ -29,8 +34,8 @@ export class SupplierTypeList extends BaseComponentController implements OnInit,
 
     constructor(supplierTypeListService: SupplierTypeListService, angularDataService: AngularDataService,
         supplierTypeDomain: SupplierTypeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierTypeList", angularDataService, uiRouter, supplierTypeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("supplierTypeList", angularDataService, navigationService, supplierTypeDomain, tipSharedService, router);
 
         this.supplierTypeListService = supplierTypeListService;
 

@@ -1,19 +1,32 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from "../../../../utils/dxUtils/dxCheckboxUtils";
-import { WorkOrderTypeListRequestDTO } from "../../../../common/dataservice/dto/workOrderTypeListRequestDTO.model";
-import {GWorkOrderType} from "../../../../common/dataservice/domain/gWorkOrderType.model";
+import { WorkOrderTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderTypeListRequestDTO.model";
+import {GWorkOrderType} from "src/sm_client/app/common/dataservice/domain/gWorkOrderType.model";
 
 @Component({
   selector: 'tip-work-order-type-find-form',
-  templateUrl: './workOrderTypeFindForm.html'
+  templateUrl: './workOrderTypeFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        DxCheckBoxModule,        
+        FormsModule
+    ]
 })
 
 export class WorkOrderTypeFindFormComponent implements OnInit {
@@ -157,4 +170,4 @@ type FindFormDataType = {
     autoAssignSerialNumbers?: boolean;
     suppressAutoCreateTc?: boolean;
     updateUidOnReassign?: boolean;
-}
+}// Missing CommonModule export

@@ -1,20 +1,23 @@
 'use strict';
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
@@ -26,7 +29,7 @@ import { RskRecord } from 'src/sm_client/app/common/dataservice/domain/rskRecord
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
 import { RskTypeDomain } from '../rskAdministration/rskModuleSetup/rskType/rskType.domain';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
@@ -38,7 +41,20 @@ interface RskProcessingRecord extends ExtendedRskRecord {
 
 @Component({
     selector: 'rsk-processing',
-    templateUrl: './rskProcessing.html'
+    templateUrl: './rskProcessing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DataSegmentFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent
+    ],
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskProcessingRecord;
@@ -69,9 +85,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
-    constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
-        riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService);
+    constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain, riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService, router);
     }
 
     ngOnInit(): void {
@@ -79,7 +94,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
 
-        if (this.uiRouter.globals.current.name?.includes('rsktypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('rsktypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
@@ -258,12 +273,12 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -304,7 +319,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage: string = this.getVariMessage("ERROR_SAVING_UI_LAYOUT") + result.message;
@@ -408,7 +423,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.formatDatesToString(rskRecordParams.rskRecord);
 
         this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message: string = data?.message;
             if (message) {
                 if (data?.validationFailed) {
@@ -632,8 +647,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         ];
 
         if (this.isFromUIConfig && this.rskTypeDomain) {
-            [ ...this.standardView,
-            ]
+            [ ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;
@@ -664,7 +679,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openTaskPlanning(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.riskmanagement.rsktaskplan');
+        this.navigate(['/app/riskmanagement/rsktaskplan']);
     }
 
     disableTaskPlanButton(): boolean {
@@ -695,4 +710,4 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

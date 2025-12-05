@@ -1,10 +1,8 @@
-// LINT_TAG 8D4F3D3ECF40EFA828CB3654207CE4E4ABA19037B6790196F676974BFBB336CE
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { IpRecordRequestDTO } from '../../../../common/dataservice/dto/ipRecordRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { IpRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipRecordRequestDTO.model';
 import { map } from 'rxjs/operators';
-
 
 @Injectable({
   providedIn: 'root'

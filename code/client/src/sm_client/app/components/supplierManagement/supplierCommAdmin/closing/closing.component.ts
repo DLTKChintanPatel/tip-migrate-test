@@ -1,21 +1,34 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'supplier-comm-admin-closing',
-    templateUrl: './closing.html'
+    templateUrl: './closing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class Closing extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
 
     @ViewChild("closingTextEditor") closingTextEditor: DxHtmlEditorComponent;
 
-    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
-        super("commClosing", supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("commClosing", supplierCommAdminDomain, tipSharedService, router);
 
         this.domain = supplierCommAdminDomain;
     }

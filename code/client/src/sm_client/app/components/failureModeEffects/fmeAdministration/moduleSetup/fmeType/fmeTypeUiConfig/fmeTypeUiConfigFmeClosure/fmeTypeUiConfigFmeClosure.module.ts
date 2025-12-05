@@ -1,21 +1,20 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { fmeTypeUiConfigFmeClosureState } from './fmeTypeUiConfigFmeClosure.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        fmeTypeUiConfigFmeClosureState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([])  // No component found
   ],
-  
+  declarations: [],
 })
-class FmeTypeUiConfigFmeClosureModule { }
-
-export { FmeTypeUiConfigFmeClosureModule };
+export class FmeTypeUiConfigFmeClosureModule {}

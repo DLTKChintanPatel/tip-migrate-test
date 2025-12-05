@@ -1,7 +1,11 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -9,10 +13,18 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
 
-
 @Component({
   selector: 'tip-security-group-find-form',
-  templateUrl: './securityGroupFindForm.html'
+  templateUrl: './securityGroupFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        DxCheckBoxModule,        
+        FormsModule
+    ]
 })
 
 export class SecurityGroupFindFormComponent implements OnInit {
@@ -67,8 +79,8 @@ export class SecurityGroupFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'licForViewOnlyAccess',
                 "caption":   this.lang.LICENSED_FOR_VIEW_ONLY_ACCESS,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -125,4 +137,4 @@ type FindFormDataType = {
     licForViewOnlyAccess?: string;
 }
 
-export type SecurityGroupFindFormEvent = AcSecurityGroupDTO[];
+export type SecurityGroupFindFormEvent = AcSecurityGroupDTO[];// Missing CommonModule export

@@ -1,8 +1,15 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { queryBuildState } from "./queryBuild.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { QueryBuild } from "./queryBuild.component";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -13,20 +20,15 @@ import { FormsModule } from "@angular/forms";
 import { PartFamilyFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
 import { PartFamilyFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
-
+import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [TipTrimSpaceModule, CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                queryBuildState
-            ]
-        }),
-        PartNumberFindFormModule,
-        SupplierFindFormModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        PartNumberFindFormModule, SupplierFindFormModule,
         CommodityFindFormModule,
         PartGroupFindFormModule,
         PartCriticalityFindFormModule,
@@ -35,9 +37,7 @@ import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCo
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         DxCheckBoxModule,
-        RouteCodeFindFormModule
-    ],
-    declarations: [ QueryBuild ]
+        RouteCodeFindFormModule, QueryBuild],
 })
 
 export class QueryBuildModule {};

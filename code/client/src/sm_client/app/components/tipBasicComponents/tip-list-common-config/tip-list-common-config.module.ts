@@ -3,18 +3,17 @@ import { CommonModule } from '@angular/common';
 import { TipListCommonConfigComponent } from './tip-list-common-config.component';
 import { FormsModule } from '@angular/forms';
 
-
-
 @NgModule({
-  declarations: [
-    TipListCommonConfigComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule
-  ],
-  exports: [
-    TipListCommonConfigComponent
-  ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipListCommonConfigComponent  // Import standalone component instead of declaring
+    ],
+    declarations: [
+        // TipListCommonConfigComponent removed - standalone components cannot be declared
+    ],
+    exports: [
+        TipListCommonConfigComponent
+    ]
 })
 export class TipListCommonConfigModule { }

@@ -474,7 +474,6 @@ angular.module('ui.sortable', [])
                 });
             });
 
-
             wrappers.helper = function (inner) {
               if (inner && typeof inner === 'function') {
                 return function (e, item) {

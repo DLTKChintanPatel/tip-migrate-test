@@ -1,28 +1,38 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
-import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { FindFormPartCriticalityResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormPartCriticalityResponseDTO.model";
 import { TcBOMUpperQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpperQueryRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-import { PartCriticalityFindFormComponent } from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
-import { PartNumberFindFormComponent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { PartCriticalityFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMQueryService } from "./traceableBOMQuery.service";
-
-
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'traceableBOM-query',
-    templateUrl: './traceableBOMQuery.html'
-    
+    templateUrl: './traceableBOMQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        PartCriticalityFindFormComponent
+    ] 
 })
 export  class TraceableBOMQueryComponent extends TraceableBOMCommonController implements OnInit, OnDestroy {
 
@@ -47,32 +57,22 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         this.partCriticalityFindForm.componentSetter(element);
     }
 
-    constructor(traceableBOMQueryService: TraceableBOMQueryService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService ) {
-        super("traceableBOM", traceableBOMService, domain, tipSharedService);
-
+    constructor(traceableBOMQueryService: TraceableBOMQueryService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService, router: Router) {
+        super("traceableBOM", traceableBOMService, domain, tipSharedService, router);
 
         this.traceableBOMQueryService = traceableBOMQueryService;
         this.domain = domain;
         super.activate();
-
     }
-
-
-
 
     ngOnInit(): void {
         super.onInit();
-
         this.setState(true, false, false);
-        
-        
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
-
 
     performQuery() {
         if (this.domain.query.ulWorkOrder) {
@@ -115,7 +115,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
                 this.domain.ulCommentsAttachSettings.attachmentGrp = 0;
                 this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                 this.domain.lowerLevelGridSettings = {};
-                this.tipSharedService.uiRouter.stateService.go('app.traceablebom.traceablebomupperlist');
+                this.navigate(['/app/traceablebom/traceablebomupperlist']);
                 this.loadTraceableConfiguration();
             }
         });
@@ -132,7 +132,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
             'llTraceByLotCode',
             'llTraceByUid',
             'llExternallyManaged',
-            'ulExternallyManaged',
+            'ulExternallyManaged'
         ];
 
         traceCodeStates.forEach(traceCodeState => {
@@ -153,13 +153,11 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
 
     updateSoftwareTypes() {
         const softwareTypeList = [ 'N', 'C', 'I' ];
-
         this.domain.query.llSoftwareType = softwareTypeList.filter(type => this.softwareTypes[type]);
     }
 
     updateItemTypes() {
         const itemTypeList = [ 'E', 'M', 'P' ];
-
         this.domain.query.llItemType = itemTypeList.filter(type => this.itemTypes[type]);
     }
 
@@ -171,8 +169,6 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         })
     }
 
-  
-
     partNumberFindFormGridClickOK( row: GItemMaster[] ) {
         this.domain.query[this.domain.queryPartNumberSelector] = row[0].partNumber;
         if (this.domain.queryPartCriticalitySelector) {
@@ -181,7 +177,6 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
     }
 
     openUlWorkOrderFind() {
-
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
@@ -192,13 +187,11 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
     }
 
     openPartCriticalityFindForm(partCritSelector: string) {
-      
         this.domain.queryPartCriticalitySelector = partCritSelector;
         this.partCriticalityFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
     }
-
 
     partCriticalityFindFormGridClickOK (row: FindFormPartCriticalityResponseDTO[]) {
         this.domain.query[this.domain.queryPartCriticalitySelector] = row[0].partCriticalityCode;

@@ -1,6 +1,4 @@
-// LINT_TAG 2E09543D8DEBBD111778F51C68DC793330C0478F92B073B5A96ABC373845EE04
 'use strict';
-import $log from 'hlog';
 import { ChActionHistoryService } from './chActionHistory.service';
 import { ComplaintHandlingDomain } from '../complaintHandling.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -8,29 +6,40 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { ChTypeDomain } from '../chAdministration/chModuleSetup/chType/chType.domain';
 import { ComplaintHandlingService } from '../complaintHandling.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { ChAging } from 'src/sm_client/app/common/dataservice/domain/chAging.model';
 import { ComplaintHandlingCommonController } from '../complaintHandlingCommon.controller';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
-import { TipAttachmentSettings, TipAttachmentBarSaveAttachmentGrpEvent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings, TipAttachmentBarSaveAttachmentGrpEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ch-action-history',
-    templateUrl: './chActionHistory.html'
+    templateUrl: './chActionHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericHistory,
+        DxHtmlEditorModule
+    ]
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
@@ -42,19 +51,18 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     count: number;
     currentActionHistoryComments: string;
     screenIsViewOnly: boolean;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     chActionHistoryGridConfig: TipGridConfig<ChAging>;
     chActionHistoryGridHelper: TipPivotGridHelper;
     commentsAttachSettings: TipAttachmentSettings;
     @ViewChild(GridComponent) chActionHistoryDataGrid: GridComponent;
     @ViewChild('instructionsMemo') htmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
-    constructor ( public chActionHistoryService: ChActionHistoryService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,
-        public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService ) {
-        super( 'chActionHistory', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain );
+    constructor(public chActionHistoryService: ChActionHistoryService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complaintHandlingService: ComplaintHandlingService, router: Router) {
+        super( 'chActionHistory', domain, tipSharedService, notificationService, complaintHandlingService, chTypeDomain, router);
 
         /* $scope.$on('tip:logout', () => {
-            $log.info("chActionHistory tip:logout");
+            // TODO: Fix hlog usage - $log.info("chActionHistory tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (angular.isUndefined(doLogout)) {
@@ -79,13 +87,13 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
 
         this.count = 0;
         this.currentActionHistoryComments='';
-        this.uiRouter = this.tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
 
         this.domain.sName = this.lastDotName(this.currentStateName);
 
         this.screenIsViewOnly = true;
         if ( !isNullOrEmptyZeroAsNotNull(this.userData.suppliers) && lodash.size(this.userData.suppliers) > 0 ) {
-            this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
+            this.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getPreviousState())]);
         } else {
         //if((this.userData.menuAccessMap.CHfrmChProcess65 && this.userData.menuAccessMap.CHfrmChProcess65!='N')){
             if ( this.vari ) {
@@ -97,7 +105,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 } );
             }
             this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-                this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName } );
+                this.navigateWithReload(this.router.url);
             });
         }
     }
@@ -118,7 +126,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             } );
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName } );
+            this.navigateWithReload(this.router.url);
         });
         this.loadData();
     }
@@ -162,7 +170,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             "mode": "standard"
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.getActionHistoryComments(e.data);
                 this.getActionHistoryAttachmentSetting(e.data);
@@ -216,12 +224,12 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout: boolean = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
                 if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) 
                     || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) 
@@ -265,3 +273,5 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         this.domain.isChUpdating = true;
     }
 }
+
+export { ChActionHistoryComponent as ChActionHistory };

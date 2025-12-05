@@ -1,7 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
-
 export interface TmTrainingMethod extends BaseInterface {
      tmTrainingMethodPk?: number;
      trainingMethod?: string;

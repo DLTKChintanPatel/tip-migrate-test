@@ -4,7 +4,7 @@ import { CriteriaBaseRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { RiCriteriaReqToolListRequestDTO } from "src/sm_client/app/common/dataservice/dto/riCriteriaReqToolListRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { Injectable } from "@angular/core";
 

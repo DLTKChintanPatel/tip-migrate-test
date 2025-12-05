@@ -1,18 +1,27 @@
-import $log from 'hlog';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeEscalationService } from './gtTypeEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GtTypeService } from '../gtType.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-type-escalation',
-    templateUrl: './gtTypeEscalation.html'
-  })
+    templateUrl: './gtTypeEscalation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
+    ],  })
 export class GtTypeEscalation extends GtTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;
@@ -25,8 +34,8 @@ export class GtTypeEscalation extends GtTypeCommonController implements OnInit, 
     }
 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeEscalationService: GtTypeEscalationService, gtTypeService: GtTypeService) {
-        super("gtTypeEscalation", domain, tipSharedService, gtTypeService);
+        private gtTypeEscalationService: GtTypeEscalationService, gtTypeService: GtTypeService, router: Router) {
+        super("gtTypeEscalation", domain, tipSharedService, gtTypeService, router);
         
     }
     ngOnInit(): void {
@@ -70,11 +79,11 @@ export class GtTypeEscalation extends GtTypeCommonController implements OnInit, 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

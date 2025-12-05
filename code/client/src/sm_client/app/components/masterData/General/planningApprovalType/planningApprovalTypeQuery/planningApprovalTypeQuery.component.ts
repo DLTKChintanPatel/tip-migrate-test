@@ -1,24 +1,35 @@
-// LINT_TAG C80852FC967359A08749C38B8B614BD8CBBF183C75133EBE19A573F11E744008
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { PlanningApprovalTypeDomain } from '../planningApprovalType.domain';
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { PlanningApprovalTypeQueryService } from './planningApprovalTypeQuery.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
     selector: "planning-approval-type-query",
-    templateUrl: './planningApprovalTypeQuery.html'
+    templateUrl: './planningApprovalTypeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy {
-    constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService,
-        planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        uiRouter: UIRouter, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super("planningApprovalTypeQuery", uiRouter, planningApprovalTypeDomain, tipSharedService);
-
+    constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
+        private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, protected router: Router) {
+        super("planningApprovalTypeQuery", tipSharedService.navigationService, planningApprovalTypeDomain, tipSharedService, router);
         this.domain.setQueryModeBtnState();
     }
 
@@ -72,7 +83,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
 
                     //Move to list
                     this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
-                    this.uiRouter.stateService.go('app.planningapprovaltype.planningapprovaltypelist');
+                    this.navToListTab();
                 }
             });
     }

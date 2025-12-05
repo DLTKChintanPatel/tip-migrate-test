@@ -1,9 +1,8 @@
 import { QueryList } from '@angular/core';
-import lodash from 'lodash'
+import * as lodash from 'lodash';
 import { TipAttachmentBarComponent } from '../components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiComponent } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { TipQaUiElement, TipQaUiElementId } from '../components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import $log from 'hlog';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import clone from 'clone';
@@ -82,9 +81,8 @@ class UiLayoutUtils {
         return receiving;
     }
 
-
     /** Create ui layout string to store into database */
-    generateUiLayoutString(allSections: Map<string, TipQaUiElement[]>) {
+    generateUiLayoutString(allSections: Map<string, TipQaUiElement[]>): string {
         let uiLayout = {};
         allSections.forEach((value: TipQaUiElement[], key: string) => {
             uiLayout[key] = this.getViewWithoutDataSources(value, true);
@@ -207,7 +205,7 @@ class UiLayoutUtils {
         return lookUpMap;
     }
 
-    addViewDataIntoLookUpMap(lookUpMap: Map<string|number, TipQaUiElement>, views: TipQaUiElement[]) {
+    addViewDataIntoLookUpMap(lookUpMap: Map<string|number, TipQaUiElement>, views: TipQaUiElement[]): void {
         if (views) {
             views.forEach(element => {
                 lookUpMap.set(element.id, element);
@@ -261,12 +259,12 @@ class UiLayoutUtils {
      * 
      * Instead of this now use setEmptyDataSourceIfNullAndDefaultValues
      */
-    assignUILayoutDataSources(elements) {
-        throw "assignUILayoutDataSources is removed, instead use setEmptyDataSourceIfNullAndDefaultValues"
+    assignUILayoutDataSources(elements: any): void {
+        throw "assignUILayoutDataSources is removed, instead use setEmptyDataSourceIfNullAndDefaultValues";
     }
 
     /** Set the typeCodeChage event*/
-    assignTypeCodeChangeEvent(combinedArrayOfAllSection, typeCodeValueChangeEvent) {
+    assignTypeCodeChangeEvent(combinedArrayOfAllSection: any, typeCodeValueChangeEvent: any): void {
         let tempLayoutArray = combinedArrayOfAllSection;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
@@ -321,12 +319,12 @@ class UiLayoutUtils {
         if (dataSource) {
             element.dataSource = dataSource;
         } else {
-            $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
+            // TODO: Fix hlog usage - $log.info('assignUILayoutDataBindSource has missing dataSource. ', element);
         }
     }
 
     /** getMultiPartObjectFromThis dynamically references an object with multiple levels. ex.  this['auditIdentification']['amRecord'] */
-    getMultiPartObjectFromThis(referenceString, scope: any): any {
+    getMultiPartObjectFromThis(referenceString: string, scope: any): any {
         let obj = scope;
         if (referenceString) {
             let names = referenceString.split(".");
@@ -334,7 +332,7 @@ class UiLayoutUtils {
                 obj = obj[name];
             });
         } else {
-            $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
+            // TODO: Fix hlog usage - $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
         }
         return obj;
     }
@@ -346,7 +344,7 @@ class UiLayoutUtils {
     }
 
     /** set validationType off for all of the AdminDrawer elements **/
-    setValidationTypeOffForAdminDrawerElements(adminDrawerView: TipQaUiElement[], lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>) {
+    setValidationTypeOffForAdminDrawerElements(adminDrawerView: TipQaUiElement[], lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>): void {
         adminDrawerView.forEach(element => {
             lookUpUIElementById.get(element.id).validationType = 'O';
             lookUpUIElementById.get(element.id).forceRequired = false;
@@ -354,7 +352,7 @@ class UiLayoutUtils {
     }
 
     /** set validationIcon disable for all of the AdminDrawer elements and enable for other Views**/
-    setValidationIconDisableForAdminDrawerAndEnableForOtherViews(drawerView, otherViews) {
+    setValidationIconDisableForAdminDrawerAndEnableForOtherViews(drawerView: any, otherViews: any): void {
         if (!isNullOrUndefined(drawerView)) {
             this.disableValidationIcons(drawerView);
             this.disableFlowOverIcon(drawerView);
@@ -367,7 +365,7 @@ class UiLayoutUtils {
         }
     }
 
-    updateVlidationIconAndFlowOverIconStatus(elementView: TipQaUiElement, isAdminDrowerElement: boolean ){
+    updateVlidationIconAndFlowOverIconStatus(elementView: TipQaUiElement, isAdminDrowerElement: boolean): void {
         if(!isNullOrUndefined(elementView)){
             if(isAdminDrowerElement){
                 elementView.isValidationIconDisabled = true;
@@ -380,7 +378,6 @@ class UiLayoutUtils {
             }
         }
     }
-
 
 }
 

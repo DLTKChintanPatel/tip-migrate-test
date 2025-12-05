@@ -1,21 +1,30 @@
-// LINT_TAG DBF2F4A51E624D9658B5DAFFABF59873D22AD8CC30A63CA07463077202634747
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { IpTypeParamsActivationService } from './ipTypeParamsActivation.service';
+import { Router } from '@angular/router';import { IpTypeParamsActivationService } from './ipTypeParamsActivation.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
 import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'ip-type-params-activation',
-	templateUrl: './ipTypeParamsActivation.html'
+	templateUrl: './ipTypeParamsActivation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormComponent
+    ],
   })
 export class IpTypeParamsActivation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
@@ -31,8 +40,8 @@ export class IpTypeParamsActivation extends IpTypeParamsCommonController impleme
     }
 
     constructor(ipTypeParamsActivationService: IpTypeParamsActivationService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService) {
-        super("ipTypeParamsActivation", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
+        ipTypeParamsService: IpTypeParamsService,  public tipSharedService: TipSharedService, router: Router) {
+        super("ipTypeParamsActivation", ipTypeParamsService, ipTypeParamsDomain, tipSharedService, router);
         this.domain = ipTypeParamsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;

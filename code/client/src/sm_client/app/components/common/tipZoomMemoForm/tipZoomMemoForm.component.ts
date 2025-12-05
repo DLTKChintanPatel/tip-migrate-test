@@ -1,18 +1,25 @@
-// LINT_TAG EE230621882B0AA9A1C7F5E2AD47C665B547CCB6DC0260EA012EFCAF7E4AF00E
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
   selector: 'tip-zoom-memo-form',
-  templateUrl: './tipZoomMemoForm.html'
+  templateUrl: './tipZoomMemoForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,        
+        FormsModule
+    ]
 })
 export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
@@ -95,7 +102,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         this.header = header;
         this.zoomMemoTextValue = this.zoomElement.dataSource[this.zoomElement.bindValue];
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
-        $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
+        // TODO: Fix hlog usage - $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
     }
 
     setEditorConfig() {
@@ -138,7 +145,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     }
 
     openZoomMemoForm(zoomElement: ZoomElementDataType, header?: string) {
-        $log.info( "openTipZoomMemoForm" );
+        // TODO: Fix hlog usage - $log.info( "openTipZoomMemoForm" );
         this.textChanged = false;
         showModal(this.zoomMemoComponent.nativeElement);
         this.setElement( zoomElement, header );

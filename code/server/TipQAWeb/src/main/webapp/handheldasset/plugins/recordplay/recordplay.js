@@ -62,7 +62,6 @@
                 recordingIndex = currIdx;
             }
         }
-        
 
         for(var idx in oneRecording.eventList) {
             var thisEvent = oneRecording.eventList[idx];
@@ -112,7 +111,6 @@
     var recordingId;
     var recordingName;
 
-
     var leadingZeros = function(number, digits) { // because this thing doesn't have string.format (or does it?)
         var recurseLeadingZeros = function(number, digitsLeft) {
             if(digitsLeft > 0) {
@@ -123,7 +121,6 @@
         };
         return recurseLeadingZeros(number, digits - String(number).length);
     };
-    
 
     var generateRecordingName = function() {
         return "axRecording" + leadingZeros(recordingIndex, 4);
@@ -149,7 +146,6 @@
 
     var bulkEventElement;
     var lastBulkEvent;
-
 
     $axure.messageCenter.addMessageListener(function(message, eventData) {
         var lastEvent, lastBulkData;
@@ -223,8 +219,7 @@
         }
 
     });
-    
-    
+
     var _recordClick = function(event) {
         $('#recordButton').addClass('recordPlayButtonSelected');
         recordingIndex++;
@@ -418,7 +413,6 @@
 
     var _triggerEvent = function(axRecording, timeStamp) {
         //            $axure.messageCenter.postMessage('triggerEvent', false);
-
 
         for(var axRecordingIdx in axRecordingList) {
             if(axRecordingList[axRecordingIdx].recordingId === axRecording) {

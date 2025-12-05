@@ -1,14 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainEventTypes } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import DataSource from 'devextreme/data/data_source';
 import { RiParameters } from './riParameters.component';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
 import { ActivationService } from './activation/activation.service';
-import { CodeusageService } from './codeUsage/codeusage.service';
+import { CodeusageService } from './codeUsage/codeUsage.service';
 import { CommentsService } from './comments/comments.service';
 import { CriteriaService } from './criteria/criteria.service';
 import { DefaultService } from './default/default.service';
@@ -21,9 +20,9 @@ import { SkipLotService } from './skipLot/skipLot.service';
 import { ValidationService } from './validation/validation.service';
 import { RiParametersService } from './riParameters.service';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
@@ -159,11 +158,9 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
 
 export type AllRiParametersServiceTypes = RiParametersService | ActivationService | CodeusageService | CommentsService |  CriteriaService |  DefaultService |  IntegrationService | ReportSetupService | RevisionHistoryService | GeneralService | AutomaticSamplingService | SkipLotService | ValidationService;
 
-
 export interface ExtendedRiSetup extends RiSetup  {
     commentsText?: string,
     pageHeaderText?: string,
     pageFooterText?: string
 };
-
 

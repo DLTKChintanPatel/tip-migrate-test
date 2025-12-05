@@ -6,7 +6,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { TcFilterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcFilterRequestDTO.model';
 import { TraceableConfigurationUpdateLowerLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationUpdateLowerLevelRequestDTO.model';
 import { TraceableIndenturedViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 @Injectable({
     providedIn: 'root' 
 })
@@ -271,7 +271,5 @@ export class MassEntryDataService {
         return columns;
     }
 
-   
 }
-
 

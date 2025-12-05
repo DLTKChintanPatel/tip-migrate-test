@@ -1,9 +1,7 @@
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import BaseComponentController from "../baseComponent.controller";
+import { Router } from '@angular/router';import BaseComponentController from "../baseComponent.controller";
 import { SourceInspectionDomain } from "./sourceInspection.domain";
 import { SourceInspectionService } from "./sourceInspection.service";
-import $log from 'hlog';
-
 
 export class SourceInspectionCommonController extends BaseComponentController {
    
@@ -15,12 +13,9 @@ export class SourceInspectionCommonController extends BaseComponentController {
     risn: any;
     businessUnit: string;
 
-
-
     constructor(name: string,public sourceInspectionService: SourceInspectionService,public domain: SourceInspectionDomain,
-        tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
-
+        tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
     }
 
@@ -43,7 +38,4 @@ export class SourceInspectionCommonController extends BaseComponentController {
         this.businessUnit = rowData.businessUnit;
     }
 
-
-
-   
 }

@@ -1,42 +1,45 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { CaReports }  from './caReports.component';
-import { caReportsState } from './caReports.state';
-import { CaReportsActionPendingModule } from "./caReportsActionPending/caReportsActionPending.module";
-import { CaReportsAgingModule } from "./caReportsAging/caReportsAging.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { CareportsagingModule } from "./caReportsAging/caReportsAging.module";
 import { CaResponsePendingModule } from "./caReportsCaResponsePending/caResponsePending.module";
-import { CaReportsLateLetterModule } from "./caReportsLateLetter/caReportsLateLetter.module";
-import { CaReportsToAmRelationModule } from "./caReportsToAmRelation/caReportsToAmRelation.module";
-import { CaReportsToChRelationModule } from "./caReportsToChRelation/caReportsToChRelation.module";
-import { CaReportsHistoryModule } from "./caReportsHistory/caReportsHistory.module";
-import { CaReportsToNcRelationModule } from "./caReportsToNcRelation/caReportsToNcRelation.module";
-import { CaReportsListingModule } from "./caReportsListing/caReportsListing.module";
-import { CaReportsParetoModule } from "./caReportsPareto/caReportsPareto.module";
+import { CareportslateletterModule } from "./caReportsLateLetter/caReportsLateLetter.module";
+import { CareportstoamrelationModule } from "./caReportsToAmRelation/caReportsToAmRelation.module";
+import { CareportstochrelationModule } from "./caReportsToChRelation/caReportsToChRelation.module";
+import { CareportshistoryModule } from "./caReportsHistory/caReportsHistory.module";
+import { CareportstoncrelationModule } from "./caReportsToNcRelation/caReportsToNcRelation.module";
+import { CareportslistingModule } from "./caReportsListing/caReportsListing.module";
+// CaReportsParetoModule import removed - was an empty class, not a real NgModule
 
 @NgModule({
-  imports: [
-    CommonModule,
-    CaReportsActionPendingModule,
-    CaReportsHistoryModule,
-    CaReportsToNcRelationModule,
-    CaReportsListingModule,
-    FormsModule,
-    CaReportsAgingModule,
-    CaReportsLateLetterModule,
-    CaReportsToChRelationModule,
-    CaReportsToAmRelationModule,
-    CaResponsePendingModule,
-    CaReportsParetoModule,
-    UIRouterModule.forChild({
-      states: [
-        caReportsState
-      ]
-    })
-  ],
-  declarations: [ CaReports ],
-  
+    imports: [
+        CommonModule,
+        CareportshistoryModule,
+        CareportstoncrelationModule,
+        CareportslistingModule,
+        FormsModule,
+        CareportsagingModule,
+        CareportslateletterModule,
+        CareportstochrelationModule,
+        CareportstoamrelationModule,
+        CaResponsePendingModule,
+        // CaReportsParetoModule removed - was an empty class, not a real NgModule
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+])
+    ],
 })
 class CaReportsModule { }
 

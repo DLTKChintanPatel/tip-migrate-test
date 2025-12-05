@@ -1,4 +1,4 @@
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types"
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types"
 
 export type FindFormGridInfo<TRowData> = {
     gridConfig?: TipGridConfig<TRowData>;

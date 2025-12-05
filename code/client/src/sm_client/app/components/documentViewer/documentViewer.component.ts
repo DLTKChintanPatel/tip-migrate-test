@@ -1,20 +1,24 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import $log from 'hlog';
-import {UIRouter} from '@uirouter/angular';
-import {DocumentViewerService} from './documentViewer.service';
-import {DocumentViewerDomain} from './documentViewer.domain';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from '../../services/navigation.service';
+import { Router } from '@angular/router';
+import { DocumentViewerService } from './documentViewer.service';
+import { DocumentViewerDomain } from './documentViewer.domain';
 import BaseComponentController from '../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
-
+import * as lodash from 'lodash';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'document-viewer',
-    templateUrl: './documentViewer.html'
+    templateUrl: './documentViewer.html',
+    standalone: true,
+    imports: [CommonModule, GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
+    
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
     documentViewerService: DocumentViewerService;
@@ -22,13 +26,13 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
     vari: any[];
     domain: DocumentViewerDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(documentViewerService: DocumentViewerService,
-        documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewer", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+        documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService, router: Router) {
+        super("documentViewer", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService, router);
 
         this.domain = documentViewerDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -37,7 +41,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
         if(lodash.isEmpty(this.vari)) {
             this.initLanguage();
         }
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
 
     }
 
@@ -72,7 +76,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
 
             this.documentViewerService.getDmPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {

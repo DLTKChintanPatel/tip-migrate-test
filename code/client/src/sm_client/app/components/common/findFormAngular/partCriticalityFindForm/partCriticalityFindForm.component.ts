@@ -1,18 +1,29 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormPartCriticalityRequestDTO } from '../../../../common/dataservice/dto/findFormPartCriticalityRequestDTO.model';
+import { FindFormPartCriticalityRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormPartCriticalityRequestDTO.model';
 import { FindFormPartCriticalityResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findFormPartCriticalityResponseDTO.model';
 
 @Component({
   selector: 'tip-part-criticality-find-form',
-  templateUrl: './partCriticalityFindForm.html'
+  templateUrl: './partCriticalityFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 
 export class PartCriticalityFindFormComponent implements OnInit {
@@ -125,4 +136,4 @@ type PartCriticalityFindFormDataType = {
     description?: string;
 }
 
-export type PartCriticalityFindFormEvent = FindFormPartCriticalityResponseDTO[];
+export type PartCriticalityFindFormEvent = FindFormPartCriticalityResponseDTO[];// Missing CommonModule export

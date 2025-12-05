@@ -1,16 +1,17 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import $log from 'hlog';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {ExtendedRiSetup, RiParametersDomain} from './riParameters.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { RISetupVersionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupVersionRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
@@ -21,21 +22,20 @@ export class RiParametersCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     hasSavedAttachmentBars: boolean;
     dfltCritStatusOptions: any;
     confirmMessage: string;
-	
 
-    constructor(name: string,riParametersService: RiParametersService,  riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+    constructor(name: string,riParametersService: RiParametersService,  riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
 
         this.domain = riParametersDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riParametersService = riParametersService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.domain.allAttachmentBar = [];
         this.hasSavedAttachmentBars = false;
 
@@ -47,7 +47,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.getRiPwadmin();
         }
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.riparameters")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/riparameters")) {
             this.domain.clear();
         }
         super.activate();
@@ -225,11 +225,11 @@ export class RiParametersCommonController extends BaseComponentController {
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordIsEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

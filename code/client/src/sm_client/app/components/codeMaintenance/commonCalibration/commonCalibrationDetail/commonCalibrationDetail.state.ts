@@ -1,8 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { CommonCalibrationDetailComponent } from "./commonCalibrationDetail.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CommonCalibrationDetailComponent } from './commonCalibrationDetail.component';
 
-export const commonCalibrationDetailState: Ng2StateDeclaration = { 
-  name: "app.commoncalibration.commoncalibrationdetail",
-  url: "/commoncalibrationdetail",
+export const commonCalibrationDetailRoute: Route = {
+  path: 'commoncalibrationdetail',
   component: CommonCalibrationDetailComponent
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.commoncalibration.commoncalibrationdetail"
+UI-Router: url: "/commoncalibrationdetail"
+Angular Router: path: "commoncalibrationdetail"
+*/

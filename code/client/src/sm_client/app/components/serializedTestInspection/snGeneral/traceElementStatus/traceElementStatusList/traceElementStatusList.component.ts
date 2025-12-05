@@ -1,8 +1,10 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
 import { TraceElementStatusListService } from './traceElementStatusList.service';
 import {TraceElementStatusDomain, TraceElementStatusDomainEventTypes} from '../traceElementStatus.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -12,11 +14,16 @@ import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMainte
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TraceElementQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElementQueryResponseObj.model';
-
 @Component({
 	selector: 'trace-element-status-list',
-	templateUrl: './traceElementStatusList.html'
-  })
+	templateUrl: './traceElementStatusList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class TraceElementStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusListService: TraceElementStatusListService;
     domain: TraceElementStatusDomain;
@@ -26,8 +33,8 @@ export class TraceElementStatusList extends BaseComponentController implements O
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(traceElementStatusListService: TraceElementStatusListService, 
-            traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatusList", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+            traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService, router: Router) {
+        super("traceElementStatusList", tipSharedService.angularDataService, tipSharedService.navigationService, traceElementStatusDomain, tipSharedService, router);
 
         this.traceElementStatusListService = traceElementStatusListService;
 

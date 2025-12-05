@@ -1,29 +1,30 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { Router } from '@angular/router';
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
-import { StateParams } from "@uirouter/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { CharManagementDomain } from './charManagement.domain';
 import BaseComponentController from '../baseComponent.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
-import lodash from 'lodash';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty } from '../../utils/objectUtils';
-import { GCharMangMentQueryDTO } from '../../common/dataservice/dto/gCharMangMentQueryDTO.model';
-import { CustomerFindFormEvent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormEvent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProcessFindFormEvent } from '../common/findFormAngular/processFindForm/processFindForm.component';
-import { SupplierFindFormEvent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GCharMangMentQueryDTO } from 'src/sm_client/app/common/dataservice/dto/gCharMangMentQueryDTO.model';
+import { CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { map } from 'rxjs/operators';
 import { CharManagementService } from './charManagement.service';
 import { firstValueFrom } from '../../utils/observableUtils';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
-import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
-import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
-import { GCharMngmntPartNumRel } from '../../common/dataservice/domain/gCharMngmntPartNumRel.model';
+import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
+import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { GCharMngmntPartNumRel } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntPartNumRel.model';
 
 export class CharManagementCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -33,11 +34,12 @@ export class CharManagementCommonController extends BaseComponentController {
     completedDrawingDeleteOrReactivate: boolean;
     inputElem: HTMLElement;
     fromModule: string;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     activeBubbleColor: string;
 
-    constructor(name: string,charManagementService: CharManagementService, uiRouter : UIRouter, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, null, tipSharedService);
+    constructor(name: string, charManagementService: CharManagementService, navigationService : NavigationService, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
         this.charManagementService = charManagementService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = charManagementDomain;
@@ -45,7 +47,7 @@ export class CharManagementCommonController extends BaseComponentController {
 
     onInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.CHAR_MANAGEMENT_LIST_CONTAINER;
 
         if ( this.stateParams) {
@@ -172,21 +174,21 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     navigateToFormView (alternateBroadcastMessage = null) : void {
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes('app.charmanagement.charmanagementformview')) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes('/app/charmanagement/charmanagementformview')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.uiRouter.stateService.go('app.charmanagement.charmanagementformview');
+            this.navigate(['/app/charmanagement/charmanagementformview'], {});
         }
     }
 
     navigateToList () : void {
-        this.uiRouter.stateService.go('app.charmanagement.charmanagementlist');
+        this.navigate(['/app/charmanagement/charmanagementlist'], {});
     }
 
     navigateToQuery () : void {
-        this.uiRouter.stateService.go('app.charmanagement.charmanagementquery');
+        this.navigate(['/app/charmanagement/charmanagementquery'], {});
     }
 
     allowPrev() {
@@ -401,10 +403,10 @@ export class CharManagementCommonController extends BaseComponentController {
                 ));
             }
         } else {
-            lodash.remove(lodash.get(this, "domain.originalGridData", []),
-                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
-            lodash.remove(lodash.get(this, "domain.charManagementListGridData", []),
-                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk) as GCharMangMentQueryDTO[];
+            lodash.remove(lodash.get(this, "domain.originalGridData", []) as GCharMangMentQueryDTO[],
+                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk);
+            lodash.remove(lodash.get(this, "domain.charManagementListGridData", []) as GCharMangMentQueryDTO[],
+                a => a.gCharManagementPk == charManagementRecord.gCharManagementPk);
             lodash.forEach(partNumberRelList, rec => {
                 let clonedRecord = lodash.cloneDeep(charManagementRecord);
                 clonedRecord.partNumber = rec.partNumber;

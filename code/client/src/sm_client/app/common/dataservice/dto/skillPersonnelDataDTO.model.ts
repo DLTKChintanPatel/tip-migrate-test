@@ -1,7 +1,5 @@
 import { BaseDTO } from "../dto/baseDTO.model";
 
-
-
 export interface SkillPersonnelDataDTO extends BaseDTO {
      loginId?: string;
      skillLevel?: string;

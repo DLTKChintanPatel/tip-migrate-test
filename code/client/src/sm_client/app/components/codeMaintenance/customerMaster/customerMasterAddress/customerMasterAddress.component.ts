@@ -1,27 +1,37 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterAddressService} from "./customerMasterAddress.service";
-import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
-import lodash from "lodash";
-import {GCustomerSites} from "../../../../common/dataservice/domain/gCustomerSites.model";
-import {CustomerMasterDeleteAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeleteAddressRequestDTO.model";
-import {CustomerMasterSaveAddressRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveAddressRequestDTO.model";
-import $log from "hlog";
+import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angular";
+import * as lodash from 'lodash';
+import {GCustomerSites} from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
+import {CustomerMasterDeleteAddressRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeleteAddressRequestDTO.model";
+import {CustomerMasterSaveAddressRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveAddressRequestDTO.model";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'customer-master-address',
-    templateUrl: './customerMasterAddress.html'
+    templateUrl: './customerMasterAddress.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class CustomerMasterAddress extends CustomerMasterCommonController implements OnInit, OnDestroy {
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     customerMasterAddressService: CustomerMasterAddressService;
-
     addressDataEdited: boolean;
     accessType: string;
     selectedAddressIndex: number;
@@ -30,8 +40,9 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     selectedAddressCopy: GCustomerSites;
     addressNewRecord: boolean;
     currentScreenViewOnly: boolean;
-    constructor(customerMasterAddressService: CustomerMasterAddressService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterAddress", customerMasterDomain, tipSharedService);
+
+    constructor(customerMasterAddressService: CustomerMasterAddressService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterAddress", customerMasterDomain, tipSharedService, router);
         this.customerMasterAddressService = customerMasterAddressService;
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -247,11 +258,11 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
 	}
 
     cleanup(eventType, transitionInfo?) : boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.addressDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

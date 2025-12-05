@@ -1,23 +1,33 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { NcAging } from "src/sm_client/app/common/dataservice/domain/ncAging.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GenericHistory } from "../../tipTypeParameterComponents/genericHistory/genericHistory.component";
 import NonconformanceDomain from "../nonconformance.domain";
 import NonconformanceService from "../nonconformance.service";
 import { ExtendedNonconform, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import { NcActionHistoryService } from "./ncActionHistory.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarSaveAttachmentGrpEvent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 
 @Component({
     selector: 'nc-action-history',
     templateUrl: './ncActionHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericHistory
+    ],    
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -32,13 +42,9 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     latestActionHistoryRecord: NcAging;
     canEditActionHistory: boolean = false;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, 
-        public nonconformanceService: NonconformanceService, 
-        private ncActionHistoryService: NcActionHistoryService) {
-		super('ncActionHistory', domain, tipSharedService, notificationService, nonconformanceService);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncActionHistoryService: NcActionHistoryService, router: Router) {
+        super('ncActionHistory', domain, tipSharedService, notificationService, nonconformanceService, router);
 
-        
         this.ncActionHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
         this.ncActionHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
         this.ncActionHistoryData = [];
@@ -81,7 +87,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         });
 
         if (!listNullOrEmpty(this.userData.suppliers)) {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
+            this.navigate(['/app/nonconformance/nclist']);
         }
     }
 
@@ -223,8 +229,8 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -291,4 +297,4 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     dataModified(): void {
         this.domain.isNcUpdating = true;
     }
-}
+}// Missing CommonModule export

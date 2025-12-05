@@ -1,37 +1,45 @@
-// LINT_TAG DEA2F6410E0880C8C3A033AF3ADE39AE4B357863C529A0A939ECF3A16CCD455E
 //import 'html2pdf';
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { ViewTransactionDTO } from './../../../../common/dataservice/dto/viewTransactionDTO.model';
-import { GridComponent } from './../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from './../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
+import { ViewTransactionDTO } from 'src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ViewTransactionsDomain } from './../viewTransactions.domain';
+import { Router } from '@angular/router';import { ViewTransactionsDomain } from './../viewTransactions.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { ViewTransactionsCommonController } from './../viewTransactionsCommon.controller';
-import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { ViewTransactionsListService } from "./viewTransactionsList.service";
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipAttachmentSettings } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ViewTransactionsService } from "../viewTransactions.service";
 import moment from 'moment';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
-import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
-import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'view-transactions-list',
-    templateUrl: './viewTransactionsList.html' 
+    templateUrl: './viewTransactionsList.html',
+    standalone: true,
+    imports: [
+    QueryBuilderComponent,
+    GridComponent,
+    TipConditionFormatComponent,
+    TipAttachmentBarComponent,
+    TipDownloadFileComponent
+  ],
+     
 })
 
 export class ViewTransactionsListComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -54,8 +62,8 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
     
     constructor(private viewTransactionsListService: ViewTransactionsListService, public domain: ViewTransactionsDomain, 
-        public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService) {
-        super("viewTransactionsList", tipSharedService.uiRouter, domain, tipSharedService, viewTransactionsService);
+        public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService, router: Router) {
+        super("viewTransactionsList", tipSharedService.navigationService, domain, tipSharedService, viewTransactionsService, router);
         this.angularDataService = tipSharedService.angularDataService;
         this.domain.clear();
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
@@ -203,7 +211,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         gridConfig.height = 500;
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superContentReady(e);
             this.viewTransactionMapSource.initializeSelectionOnContentReady(e.component, {
@@ -254,10 +262,10 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
         params.businessUnit = this.userData.businessUnit;
         params.rStatus = null;
-        $log.info('queryData: ', params);
+        // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.domain.lastQuery = lodash.cloneDeep(params);
         this.viewTransactionsListService.getViewTransactionQueryList(params).subscribe(data => {
-            $log.info('getViewTransactionQueryList: ', data);
+            // TODO: Fix hlog usage - $log.info('getViewTransactionQueryList: ', data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -329,7 +337,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         gridConfig.height = 200;
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let veiwOverrideGridData = e.component.getVisibleRows().map(row => row.data);
             if (veiwOverrideGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();

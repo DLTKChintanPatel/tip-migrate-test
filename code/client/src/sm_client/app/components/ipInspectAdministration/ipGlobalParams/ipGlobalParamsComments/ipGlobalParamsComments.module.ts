@@ -1,28 +1,29 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
-import { ipGlobalParamsCommentsState } from "./ipGlobalParamsComments.state";
+// MIGRATION: UI-Router removed
 
+import { NgModule  } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { DxHtmlEditorModule } from "devextreme-angular";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
-       CommonModule,
-       FormsModule,
-       TipAttachmentBarModule,
-       DxHtmlEditorModule,
-       UIRouterModule.forChild({
-        states: [
-            ipGlobalParamsCommentsState    
-        ]
-    })
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [IpGlobalParamsComments]
-   
 })
-class IpGlobalParamsCommentsModule {};
-
-export { IpGlobalParamsCommentsModule };
+export class IpglobalparamscommentsModule {}

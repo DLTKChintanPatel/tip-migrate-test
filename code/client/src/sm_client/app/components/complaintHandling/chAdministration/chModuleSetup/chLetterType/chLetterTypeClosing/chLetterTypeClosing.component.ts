@@ -1,9 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
 import { ChLetterTypeClosingService } from "./chLetterTypeClosing.service";
@@ -14,6 +18,12 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 @Component({
     selector: 'ch-letter-type-closing',
     templateUrl: './chLetterTypeClosing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,        FormsModule
+    ],    
 })
 
 export class ChLetterTypeClosing extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -21,7 +31,7 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
     angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     memoLoading: boolean;
     memoText: any;
@@ -29,16 +39,15 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
 
     constructor(chLetterTypeClosingService: ChLetterTypeClosingService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterTypeClosing", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chLetterTypeClosing", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
         this.chLetterTypeClosingService = chLetterTypeClosingService;
         this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
-        
         if (this.domain.loadClosingMemo) {
             this.loadAllMemoText();
         }
@@ -142,4 +151,4 @@ export class ChLetterTypeClosing extends ChLetterTypeCommonController implements
             }
         });
     }
-}
+}// Missing CommonModule export

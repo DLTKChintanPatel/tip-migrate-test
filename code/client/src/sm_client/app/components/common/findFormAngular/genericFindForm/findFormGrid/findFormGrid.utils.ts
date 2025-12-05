@@ -1,6 +1,6 @@
 import { HiddenEvent, ShownEvent } from "devextreme/ui/popup";
-import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { removeNegativeTabIndexFromExistingModals } from "src/sm_client/app/utils/htmlComponentUtils";
 import { calculateTimeDifferenceInSeconds } from "src/sm_client/app/utils/dateUtils";
 export class FindFormGridUtils {
@@ -29,10 +29,10 @@ export class FindFormGridUtils {
         gridConfig.onInitialized = (e) => {
 				const state = e.component?.state();
 				if (!state.pageSize) {
-					e.component?.pageSize(100); 
+					e.component?.pageSize(100);
 				}
 		}
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         let isRowSelectionInitialized: boolean = false;
         gridConfig.onContentReady = (e) => {
@@ -54,12 +54,12 @@ export class FindFormGridUtils {
                 headerFilterView._initializePopupContainer({});
                 headerFilterView.render();
             }
-            
+
             headerFilterView._popupContainer.on( "shown", ( f: ShownEvent ) => {
                 console.info( 'colum chooser open event' );
                 restoreTabIndex = removeNegativeTabIndexFromExistingModals();
             } );
-            
+
             headerFilterView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
                 console.info( 'colum chooser open event' );
                 if(restoreTabIndex) {
@@ -74,12 +74,12 @@ export class FindFormGridUtils {
                 columnChooserView._initializePopupContainer({});
                 columnChooserView.render();
             }
-            
+
             columnChooserView._popupContainer.on( "shown", ( f: ShownEvent ) => {
                 console.info( 'colum chooser open event' );
                 restoreTabIndexForColumnChooser = removeNegativeTabIndexFromExistingModals();
             } );
-            
+
             columnChooserView._popupContainer.on( "hidden", ( f: HiddenEvent ) => {
                 console.info( 'colum chooser open event' );
                 if(restoreTabIndexForColumnChooser) {
@@ -118,12 +118,12 @@ export class FindFormGridUtils {
     getDefaultFindFormGridConfig (gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, onRowSelected?: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);
         this.updateGridConfigForFindForm(gridConfig, columns, multiSelect, gridDoubleClickAction, onRowSelected);
-        
+
         return gridConfig;
     }
 
-    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams, 
-        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function, 
+    getDefaultGridConfigWithPagination <T> (gridComp: GridComponent, params: TipGridConfigPreparationParams,
+        columns: TipGridColumn[], multiSelect?: boolean, gridDoubleClickAction?: Function,
         onRowSelected?: Function): TipGridConfig<T> {
         const config = gridComp.getDefaultGridConfigWithPagination(params);
         this.updateGridConfigForFindForm(config, columns, multiSelect, gridDoubleClickAction, onRowSelected);
@@ -131,7 +131,7 @@ export class FindFormGridUtils {
 		const superOnSelectionChanged = config.onSelectionChanged
 		config.onSelectionChanged = (e) => {
 			e.component.option('pager.infoText', gridComp.getGridFooterInfoText(e.selectedRowKeys.length));
-			
+
 			if (superOnSelectionChanged) {
 				superOnSelectionChanged(e);
 			}

@@ -1,25 +1,43 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import moment from "moment";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdQueryService } from "./loginIdQuery.service";
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'login-id-query',
-    templateUrl: './loginIdQuery.html'
+    templateUrl: './loginIdQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        CountryCodeFindFormComponent,
+        CustomerFindFormComponent,
+        DepartmentFindFormComponent,
+        ProjectFindFormComponent,
+        SecurityGroupFindFormComponent,
+        SupplierFindFormComponent
+    ],
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
       
@@ -56,18 +74,16 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.projectFindForm.componentSetter(element);
     }
 
-
-    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("loginIdQuery", loginIdService, domain, tipSharedService);
+    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("loginIdQuery", loginIdService, domain, tipSharedService, router);
 
         super.activate();
     }
 
-    
     ngOnInit(): void {
         super.onInit();
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.loginid")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/accesscontrol/loginid")) {
             this.initializeVariables();
         }
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
@@ -140,13 +156,11 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
 		this.domain.gridStateInfo.listQueryInitiated = true;
         console.log('LOGIN ID: Query initialized with composite key');
         if (this.domain.gridRefreshClicked) {
-            this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist', {}, { "reload":'app.accesscontrol.loginid.loginidlist' });
+            this.navigate(['/app/accesscontrol/loginid/loginidlist']);
         } else {
-            this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginidlist");
+            this.navigate(['/app/accesscontrol/loginid/loginidlist']);
         }
     }
-
-   
 
     dateChanged(dateField: string) {
         if (this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {
@@ -235,6 +249,4 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         }
     }
 
-    
-
-}
+}// Missing CommonModule export

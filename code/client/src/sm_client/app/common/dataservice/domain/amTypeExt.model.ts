@@ -10,5 +10,6 @@ export interface AmTypeExt extends BaseInterface {
     notiTempltAssigned?: string;
     notiTempltAudited?: string;
     notiTempltEscalation?: string;
+    useAmTypePassFailCodeRel?: string;
     amType?: AmType;
 }

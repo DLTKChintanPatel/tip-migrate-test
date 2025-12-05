@@ -1,19 +1,27 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {NcProcessReportTypeService} from './ncProcessReportType.service';
 import {NcProcessReportTypeDomain} from './ncProcessReportType.domain';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
 import {NcProcessReportTypeCommonController} from "./ncProcessReportTypeCommon.controller";
-import {NcProcessReportTypeRequestDTO} from "../../../../common/dataservice/dto/ncProcessReportTypeRequestDTO.model";
+import {NcProcessReportTypeRequestDTO} from "src/sm_client/app/common/dataservice/dto/ncProcessReportTypeRequestDTO.model";
 
 @Component({
 	selector: 'nc-process-report-type',
-    templateUrl: './ncProcessReportType.html'
+    templateUrl: './ncProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
 export class NcProcessReportType extends NcProcessReportTypeCommonController implements OnInit, OnDestroy{
     ncProcessReportTypeService: NcProcessReportTypeService;
@@ -21,12 +29,12 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
     vari: any[];
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(ncProcessReportTypeService: NcProcessReportTypeService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncProcessReportType", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncProcessReportType", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = ncProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -34,7 +42,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncProcessReportTypeService = ncProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -137,7 +145,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
         this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -1,26 +1,31 @@
+import { Router } from '@angular/router';
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
 import { TmCourseTemplateListSerivce } from "./tmCourseTemplateList.service";
-import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import DataSource from 'devextreme/data/data_source';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TmCourseTemplateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateResponseDTO.model';
 import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'tm-course-template-list',
-    templateUrl: './tmCourseTemplateList.html'
+    templateUrl: './tmCourseTemplateList.html',
+    standalone: true,
+    imports: [QueryBuilderComponent, GridComponent],
+    
 })
 
 export class TmCourseTemplateList extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -32,10 +37,8 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     tmCourseTemplateRowData: TmCourseTemplates;
     @ViewChild(GridComponent) tmCourseTemplateListGrid: GridComponent;
 
-    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, 
-        public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
-        public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateList", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: TmCourseTemplateDomain, public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService, router: Router) {
+        super("tmCourseTemplateList", navigationService, domain, tipSharedService, tmCourseTemplateService, router);
         
          this.angularDataService = angularDataService;
         this.tmCourseTemplateGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER;
@@ -93,7 +96,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         params.rStatus = this.domain.activeRecords.active.val ? 'A' : 'I';
 
         this.tmCourseTemplateListService.queryTmCourseTemplate(params).subscribe( data => {
-            $log.info("queryTMCourseTempList result: ", data);
+            // TODO: Fix hlog usage - $log.info("queryTMCourseTempList, result: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -136,12 +139,12 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
             if (this.domain.tmCourseTemplateListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                //, TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRecord;
@@ -170,7 +173,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentTmCourseTemplateGridResults = items;
                             if (!this.domain.firstLoad) {
                                 this.domain.currentRecordIndex = 0;
@@ -189,7 +192,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.tmcoursetemplate.tmcoursetemplatecourse');
+                    this.navigate(['/app/trainingmanagement/tmcoursetemplate/tmcoursetemplatecourse']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.tmCourseTemplateListData.indexOf(e.data);

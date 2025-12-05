@@ -1,4 +1,4 @@
-import { AssetRepairResponseDTO } from './AssetRepairResponseDTO.model';
+import { AssetRepairResponseDTO } from './assetRepairResponseDTO.model';
 import {BaseDTO} from './baseDTO.model';
 
 export interface AssetRepairResponseListDTO extends BaseDTO {

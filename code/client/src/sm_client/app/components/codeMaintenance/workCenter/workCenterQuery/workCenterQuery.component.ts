@@ -1,43 +1,52 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { WorkCenterDomain } from '../workCenter.domain';
 import { WorkCenterCommonController } from '../workCenterCommon.controller';
 import { WorkCenterQueryService } from './workCenterQuery.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'work-center-query',
-    templateUrl: './workCenterQuery.html'
-  })
+    templateUrl: './workCenterQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterQueryService: WorkCenterQueryService;
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     workCenterMRUValues: any;
 
     constructor(workCenterQueryService: WorkCenterQueryService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenterQuery', angularDataService, uiRouter, workCenterDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('workCenterQuery', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterQueryService = workCenterQueryService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
-        });
     }
  
     ngOnDestroy(): void {
@@ -45,7 +54,6 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {
             usingChildren: false,
             workCenter: null,
@@ -55,7 +63,6 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
     }
 
     queryData() {
-        $log.info( 'queryData' );
         if (this.domain.queryData.workCenter) {
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
@@ -68,7 +75,6 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
         };
         this.workCenterQueryService.findWorkCenterList( params ).toPromise()
             .then( data => {
-                $log.info( 'getWorkCenterList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

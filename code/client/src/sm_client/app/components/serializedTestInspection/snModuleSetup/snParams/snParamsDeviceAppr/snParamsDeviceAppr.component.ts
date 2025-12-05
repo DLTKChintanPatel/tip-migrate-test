@@ -1,6 +1,8 @@
-import $log from 'hlog';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { Router } from '@angular/router';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -8,11 +10,21 @@ import { SnParamsService } from '../snParams.service';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { SnParamsDeviceApprService } from './snParamsDeviceAppr.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'sn-params-device-appr',
-    templateUrl: './snParamsDeviceAppr.html'
-  })
+    templateUrl: './snParamsDeviceAppr.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CapitalizeDirective,
+        TipTrueFalseValueDirective,
+        SkillLevelFindFormComponent
+    ]
+})
 export class SnParamsDeviceAppr extends SnParamsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;
@@ -26,8 +38,8 @@ export class SnParamsDeviceAppr extends SnParamsCommonController implements OnIn
     }
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsDeviceApprService: SnParamsDeviceApprService, snParamsService: SnParamsService) {
-        super("snParamsDeviceAppr", domain, tipSharedService, snParamsService);
+        private snParamsDeviceApprService: SnParamsDeviceApprService, snParamsService: SnParamsService, router: Router) {
+        super("snParamsDeviceAppr", domain, tipSharedService, snParamsService, router);
         
     }
     ngOnInit(): void {
@@ -62,11 +74,11 @@ export class SnParamsDeviceAppr extends SnParamsCommonController implements OnIn
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if(!this.allowStateChange(transitionInfo.goingToState)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

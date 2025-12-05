@@ -2,24 +2,18 @@ import {NgModule} from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {FormsModule} from "@angular/forms";
 import {CommonModule} from "@angular/common";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {UIRouterModule} from "@uirouter/angular";
-import {productSubgroupFormViewState} from "./productSubgroupFormView.state";
-import {ProductSubgroupFormView} from "./productSubgroupFormView.component";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: State import disabled
+// import {productSubgroupFormViewState} from [state file];
+import {ProductSubgroupFormView} from './productSubgroupFormView.component';
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                productSubgroupFormViewState
-            ]
-        }),
-    ],
-    declarations: [ProductSubgroupFormView]
+        ProductSubgroupFormView],
 })
 class ProductSubgroupFormViewModule { }
 

@@ -24,7 +24,7 @@
                 [(list)]="criticalView"
                 [options]="sortableOptionsCriticalView"
                 *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
-                <div *ngFor="let element of criticalView"
+                <div *ngFor="let element of criticalView; trackBy: trackByElementId"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
@@ -37,7 +37,7 @@
                 [(list)]="partView"
                 [options]="sortableOptionsPartView"
                 *ngIf="isFromUIConfig || (partView && partView.length > 0)">
-                <div *ngFor="let element of partView"
+                <div *ngFor="let element of partView; trackBy: trackByElementId"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
@@ -50,7 +50,7 @@
                 [(list)]="standardView"
                 [options]="sortableOptionsStandardView"
                 *ngIf="isFromUIConfig || (standardView && standardView.length > 0)">
-                <div *ngFor="let element of standardView"
+                <div *ngFor="let element of standardView; trackBy: trackByElementId"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>

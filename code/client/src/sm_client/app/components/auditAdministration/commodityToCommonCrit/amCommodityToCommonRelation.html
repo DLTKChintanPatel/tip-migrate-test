@@ -30,25 +30,25 @@
     </div>
     <div class="Header-drawable-wrapper white-bk">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="commonCriteriaRelation" role="presentation" uiSrefActive="active" style="max-width:6em">
-                <a id="tab_0" attr.title="" class="inner_tab wrap-lablel" uiSref="app.amcommoditytocommonrelation.amcommodityquery"
+            <li id="commonCriteriaRelation" role="presentation" routerLinkActive="active" style="max-width:6em">
+                <a id="tab_0" attr.title="" class="inner_tab wrap-lablel" routerLink="/app/amcommoditytocommonrelation/amcommodityquery"
                     aria-controls="" role="tab">
                     Query
                 </a>
             </li>
-            <li id="query" role="presentation" uiSrefActive="active" style="max-width:14em">
-                <a id="tab_1" attr.title="" class="inner_tab wrap-lablel" uiSref="app.amcommoditytocommonrelation.amcommoditycodelist"
+            <li id="query" role="presentation" routerLinkActive="active" style="max-width:14em">
+                <a id="tab_1" attr.title="" class="inner_tab wrap-lablel" routerLink="/app/amcommoditytocommonrelation/amcommoditycodelist"
                     aria-controls="" role="tab">
                         Commodity Code List
                     </a>
             </li>
-            <li id="comodityCodeList" role="presentation" uiSrefActive="active" style="max-width:15em">
-                <a id="tab_2" attr.title="" class="inner_tab wrap-lablel" uiSref="app.amcommoditytocommonrelation.amcommoditytocommoncrit"
+            <li id="comodityCodeList" role="presentation" routerLinkActive="active" style="max-width:15em">
+                <a id="tab_2" attr.title="" class="inner_tab wrap-lablel" routerLink="/app/amcommoditytocommonrelation/amcommoditytocommoncrit"
                     aria-controls="" role="tab">
                         Common Criteria Relation
                     </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

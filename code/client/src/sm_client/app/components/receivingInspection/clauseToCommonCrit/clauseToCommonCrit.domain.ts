@@ -1,15 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { RiClauseToCommonCrit } from 'src/sm_client/app/common/dataservice/dto/riClauseToCommonCrit.model';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ClauseToCommonCritDomainEventTypes = DomainEventTypes;
 
@@ -23,7 +22,7 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
     currentSelectedRecord: GClauseCode;
     originalGridData: (GClauseCode) [];
     newRecord: boolean;
-    queryData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData
+    queryData: RiClauseCodeToCommCritQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,28 +43,28 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.riclausetocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/riclausetocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.riclausetocommonrelation.riclausetocritclausequery",
+                "url":      "/app/riclausetocommonrelation/riclausetocritclausequery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.riclausetocommonrelation.riclauseidlist",
+                "url":      "/app/riclausetocommonrelation/riclauseidlist",
                 "title":    "LIST"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      "app.riclausetocommonrelation.riclausetocommoncrit",
+                "url":      "/app/riclausetocommonrelation/riclausetocommoncrit",
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]

@@ -1,33 +1,46 @@
-// LINT_TAG B4F528567738F48E5A0EE356B20DF5856AA42E38A3C86263FDC03A476767E967
 'use strict';
-import $log from 'hlog';
-import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DefectCodeQueryService } from './defectCodeQuery.service';
 import { DefectCodeDomain } from '../defectCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
-import { DefectCodeFindFormRequestDTO } from '../../../../common/dataservice/dto/defectCodeFindFormRequestDTO.model';
+import { DefectCodeFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeFindFormRequestDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
 	selector: 'defect-code-query',
-	templateUrl: './defectCodeQuery.html'
-  })
+	templateUrl: './defectCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DefectCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(defectCodeQueryService: DefectCodeQueryService, angularDataService: AngularDataService, 
         defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectCodeQuery", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectCodeQuery", angularDataService, navigationService, defectCodeDomain, tipSharedService, router);
 
         this.defectCodeQueryService = defectCodeQueryService;
         this.domain = defectCodeDomain;
@@ -43,7 +56,6 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
     }
 
     clearQuery(): void {
-        $log.info( 'clearQuery' );
         this.domain.active = true;
         this.domain.queryData = {
             "usingChildren": false
@@ -51,7 +63,6 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
     }
 
     queryData(): void {
-        $log.info( 'queryData' );
         let params : DefectCodeFindFormRequestDTO = {
             "rStatus":                  this.domain.active == true ? "A" : "I",
             "defectCode":               this.domain.queryData.defectCode,
@@ -78,7 +89,6 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
         };
         this.defectCodeQueryService.getDefectCodesList( params )
             .subscribe(data => {
-                $log.info( 'getDefectCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

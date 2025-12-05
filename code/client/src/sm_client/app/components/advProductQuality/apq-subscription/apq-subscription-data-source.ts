@@ -5,7 +5,7 @@ import { ApqSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/datase
 import { ApqSubscriptionInfoDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionInfoDTO.model";
 import { ApqSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqSubscriptionListRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipProcessSubscriptionDataSource } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription-data-source";
 import { SubscriptionParentInfo } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 export interface ApqSubscriptionParentInfo extends SubscriptionParentInfo {

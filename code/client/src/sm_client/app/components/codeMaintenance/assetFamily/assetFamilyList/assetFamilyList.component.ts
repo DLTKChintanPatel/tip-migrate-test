@@ -1,24 +1,30 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetFamilyListService } from './assetFamilyList.service';
 import {AssetFamilyDomain, AssetFamilyDomainEventTypes} from '../assetFamily.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GtToolFamilyResponseDTO } from '../../../../common/dataservice/dto/gtToolFamilyResponseDTO.model';
-
+import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyResponseDTO.model';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'asset-family-list',
-	templateUrl: './assetFamilyList.html'
-  })
+	templateUrl: './assetFamilyList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class AssetFamilyList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetFamilyListService: AssetFamilyListService;
     domain: AssetFamilyDomain;
@@ -29,8 +35,8 @@ export class AssetFamilyList extends BaseComponentController implements OnInit, 
 
     constructor(assetFamilyListService: AssetFamilyListService, angularDataService: AngularDataService,
         assetFamilyDomain: AssetFamilyDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("assetFamilyList", angularDataService, uiRouter, assetFamilyDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetFamilyList", angularDataService, navigationService, assetFamilyDomain, tipSharedService, router);
 
         this.assetFamilyListService = assetFamilyListService;
 

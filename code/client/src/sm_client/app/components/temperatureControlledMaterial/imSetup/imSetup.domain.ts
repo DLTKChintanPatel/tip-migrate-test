@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import {Injectable} from '@angular/core';
-import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {ImSetup} from "../../../common/dataservice/domain/imSetup.model";
-import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {CustomTabInfoListSettings} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ImSetupDomainEventTypes = 'IM_REVISION_HISTORY_RECORD_CHANGED';
 
@@ -62,22 +62,22 @@ export class ImSetupDomain extends EventQueueService<ImSetupDomainEventTypes, an
         return [
             {
                 "name": "revisionhistory",
-                "url": "app.imsetup.revisionhistory",
+                "url": "/app/imsetup/revisionhistory",
                 "title": "LIST"
             },
             {
                 "name": "activation",
-                "url": "app.imsetup.activation",
+                "url": "/app/imsetup/activation",
                 "title": "ACTIVATION"
             },
             {
                 "name": "validation",
-                "url": "app.imsetup.validation",
+                "url": "/app/imsetup/validation",
                 "title": "VALIDATION"
             },
             {
                 "name": "comments",
-                "url": "app.imsetup.comments",
+                "url": "/app/imsetup/comments",
                 "title": "COMMENTS"
             }
         ]

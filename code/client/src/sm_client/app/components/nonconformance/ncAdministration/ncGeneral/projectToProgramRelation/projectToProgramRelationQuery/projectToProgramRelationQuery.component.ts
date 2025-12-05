@@ -1,48 +1,56 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProjectToProgramRelationQueryService } from './projectToProgramRelationQuery.service';
 import {ProjectToProgramRelationDomain} from '../projectToProgramRelation.domain';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import {GenericCodeMaintenanceQueryComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
+import {GenericCodeMaintenanceQueryComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import { ProjectToProgramRelationCommonController } from '../projectToProgramRelationCommon.controller';
 import { ProjectToProgramRelationService } from '../projectToProgramRelation.service';
 import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
-import lodash from 'lodash';
-import $log from 'hlog'
+import * as lodash from 'lodash';
 import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
-
+import { FormsModule } from '@angular/forms';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'project-to-program-relation-query',
-	templateUrl: './projectToProgramRelationQuery.html'
-  })
+	templateUrl: './projectToProgramRelationQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceQueryComponent,
+        ProjectFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationQueryService: ProjectToProgramRelationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
 
     constructor(projectToProgramRelationQueryService: ProjectToProgramRelationQueryService, angularDataService: AngularDataService, projectToProgramRelationService: ProjectToProgramRelationService,
-        projectToProgramRelationDomain: ProjectToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("projectToProgramRelationQuery", projectToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, projectToProgramRelationDomain, tipSharedService);
+        projectToProgramRelationDomain: ProjectToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("projectToProgramRelationQuery", projectToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, projectToProgramRelationDomain, tipSharedService, router);
 
         this.projectToProgramRelationQueryService = projectToProgramRelationQueryService;
         this.angularDataService = angularDataService;
         this.domain = projectToProgramRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -71,7 +79,6 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
         };
         this.projectToProgramRelationQueryService.getNCProjectList(params)
             .subscribe(data => {
-                $log.info('ProjectList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

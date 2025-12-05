@@ -1,10 +1,14 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import {  StateParams } from "@uirouter/core";
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ChProductComplaintDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../../common/enums-angular";
-import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "src/sm_client/app/components/common/enums-angular";
+import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { ComplaintHandlingDomain, WarningMessageType } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
@@ -15,27 +19,27 @@ import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
 import { ChSerialMaster } from "src/sm_client/app/common/dataservice/domain/chSerialMaster.model";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { LocationFindFormComponent, LocationFindFormEvent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { hideModal, openTabFunction, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChComplaintDTO } from "src/sm_client/app/common/dataservice/dto/chComplaintDTO.model";
 import { GComplaintCode } from "src/sm_client/app/common/dataservice/domain/gComplaintCode.model";
 import { ChEnvironment } from "src/sm_client/app/common/dataservice/domain/chEnvironment.model";
@@ -67,13 +71,13 @@ import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/i
 import { ImCustomData } from "src/sm_client/app/common/dataservice/domain/imCustomData.model";
 import { ChLetterListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model";
 import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListRequestDTO.model";
-import { StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { StandardTextFindFormOkClickEvent } from "src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { ValueChangedEvent } from "devextreme/ui/html_editor";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { ChClosure } from "src/sm_client/app/common/dataservice/domain/chClosure.model";
 import { map } from "rxjs";
@@ -108,7 +112,7 @@ export type ChProductDateKeys = "dateActualReturn" | "dateExpectReturn";
 export interface ChProductExtendedDTO extends Omit<ChProductDTO, ChProductDateKeys> {
     processCode?: string;
     disposition?: string;
-    causeCode?: string; 
+    causeCode?: string;
     dateActualReturn?: Date | String;
     dateExpectReturn?: Date | String;
     priorityRating?: string;
@@ -119,15 +123,36 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
     product?: ChProductExtendedDTO;
 }
 
-
 @Component({
     selector: 'ch-product-complaint',
-    templateUrl: './chProductComplaint.html'
+    templateUrl: './chProductComplaint.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        WorkOrderFindFormComponent,
+        TipUiSortableComponent,
+        PartNumberFindFormComponent,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        CorrectiveActionFindFormComponent,
+        DataSegmentFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        AlternatePartFindFormComponent,
+        ProgramFindFormComponent,
+        ManufacturerFindFormComponent
+    ],
 })
 export class ChProductComplaintComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     stateName: string;
-    stateParams: StateParams;
+    stateParams: any;
     siState: string;
     complaintVisible: boolean;
 
@@ -210,10 +235,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     letterListGridData: ChLetterListResponseDTO[];
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
-
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-
 
     addedNewLine: boolean;
     moduleName: string;
@@ -227,7 +250,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     commentAttachSettings: TipAttachmentSettings;
     problemAttachSettings: TipAttachmentSettings;
-
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
     fiveWhyPopUpTitle: string;
@@ -298,9 +320,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     prevClsAttachGrp: number;
     chClosure: ChClosure = {};
 
-    constructor(public chProductComplaintService: ChProductComplaintService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService,
-        public notificationService: NotificationService, public tipSharedService: TipSharedService, public chTypeDomain: ChTypeDomain) {
-            super('chProductComplaint', domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
+    constructor(public chProductComplaintService: ChProductComplaintService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public chTypeDomain: ChTypeDomain, router: Router) {
+        super('chProductComplaint', domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -309,7 +330,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.chRecord = {};
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.previousStateName = this.tipSharedService.stateInfoService.getPreviousState();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if ( this.domain.getSiStateData() ) {
             this.siState = this.domain.getSiStateData();
         } else {
@@ -344,15 +365,15 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.domain.setChType(lodash.get(this, "chTypeDomain.currentSelectedRecord.chType", ""));
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
         }
         this.creatingCH = false;
@@ -366,13 +387,13 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.textLoadedSet = new Set();
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
-        
-        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
+
+        if ( this.siState == "/app/source-inspection/sourcenccriteriaselect" || this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate" ) {
             this.domain.setChData( this.tipSharedService.angularDataService.getChData() );
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSiStateData( this.siState );
             let chRecord: ChIdentification = !lodash.isEmpty(this.tipSharedService.angularDataService.getChData()) ? this.tipSharedService.angularDataService.getChData().chRecord
-                : undefined; 
+                : undefined;
             if(!lodash.isUndefined(chRecord)) {
                 this.domain.chData.chRecord.isChViewOnly = false;
             }
@@ -402,21 +423,19 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // } );
         let self = this;
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of CH Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_MODIFY_KEY_DATA_UPDATED", () => {
             this.getAllocatedBasedOnLetterForProduct();
         });
-
-
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
@@ -465,13 +484,13 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.moduleName = "CH";
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
         });
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
-        
+
     }
 
     initiateGridContainerAndGenericNames(): void {
@@ -506,7 +525,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.setEditorConfigClosureComments();
     }
 
-
     initGridHelpers(): void {
         this.assignGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.assignGridContainer, this.assignGridGenericName, this.assignDataGrid.getGridInstance());
         this.traceGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceGridContainer, this.traceGridGenericName, this.traceDataGrid.getGridInstance());
@@ -515,8 +533,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.letterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.letterListGridContainer, this.letterListGridGenericName, this.letterListDataGrid.getGridInstance());
     }
 
-
-    
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
@@ -574,7 +590,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     clickOkWarnModal (): void {
         hideModal('#warningMessChDiscrep');
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.$state.go('app.complainthandling.chidentification');
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus(this.focusId);
@@ -602,7 +617,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.sortableOptionsProductCommentView = this.getSortableOptionsProperties(this.productCommentView, this.updateChType.bind(this));
         this.sortableOptionsProblemDescriptionView = this.getSortableOptionsProperties(this.problemDescriptionView, this.updateChType.bind(this));
 
-        if ( !this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' 
+        if ( !this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E'
             || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
                 "disabled": true
@@ -680,7 +695,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.setupAttachBars( this.closureAttachmentSettings )
     }
 
-    setEmptyDataSourceIfNullAndDefaultValues ( generalView: TipQaUiElement[], complaintView: TipQaUiElement[], productInfoView: TipQaUiElement[], productCommentView: TipQaUiElement[], 
+    setEmptyDataSourceIfNullAndDefaultValues ( generalView: TipQaUiElement[], complaintView: TipQaUiElement[], productInfoView: TipQaUiElement[], productCommentView: TipQaUiElement[],
         problemDescriptionView: TipQaUiElement[], CHDrawerView: TipQaUiElement[] ): void {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( generalView );
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( complaintView );
@@ -720,12 +735,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         });
     }
 
-
     isElementValid(element: TipQaUiElement): void {
         $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || isNullOrEmpty(this.customElementData[element.bindValue]))) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -765,8 +779,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.problemDescriptionView.forEach( (element) => {
             this.isElementValid(element);
         });
-        
-
 
         if (!this.validData) {
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
@@ -839,8 +851,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "QUANTITY"
-            },
-        ];
+            }
+    ];
 
         this.productInfoView = [
             {
@@ -1368,8 +1380,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "zoomMemoEvent":           this.openZoomMemoForChProduct.bind(this),
                 "drawRedBorder":           false,
                 "helpdoc_key":             "CLOSURE_COMMENTS"
-            },
-        ];
+            }
+    ];
 
         this.problemDescriptionView = [
             {
@@ -1394,8 +1406,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "EVENT_PROBLEM_DESCRIPTION"
-            },
-        ];
+            }
+    ];
 
         this.complaintView = [
             {
@@ -1626,8 +1638,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
         if ( !this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.generalView);
             uiLayoutUtils.disableValidationIcons(this.productInfoView);
@@ -2164,7 +2176,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 }
             }
 
-
             if ( this.lookUpUIElementById.get("eventProblemDescription").isVisible ) {
                 if ( this.isRequired( "eventProblemDescription", this.chProductComplaint.complaint.eventProblemDescription, this.vari[0].CH_EVENT_PROBLEM_DESC_REQUIRED ) ) {
                     reject( "chProductComplaint validation failed" );
@@ -2309,12 +2320,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     checkFromState (): void {
-        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
-        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
-        } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+        if ( this.siState == "/app/sourceinspection/sourcenccriteriaselect" ) {
+            this.navigate(['/app/sourceinspection/sourceresults']);
+        } else if ( this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate" ) {
+            this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
+        } else if ( this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult" ) {
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectresult']);
         }
     }
 
@@ -2422,7 +2433,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     // this.eraseRedBorders();
                                     this.userAcceptedAllWarnings = false;
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
-                                        // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
                                         let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && self.chRecord.chStatus == 'WPD' && this.chTypeObject.typeCompPopup == 83) : false;
                                         super.navigateToPage('chproductcomplaint', { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
                                     } else {
@@ -2513,18 +2523,14 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     changeState (): void {
         $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
-            // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyEvalPop == 'T' && this.chTypeObject.typeEvalPopup == 83) : false;
             super.navigateToPage('chevaluation', { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WCA' ) {
-            // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.$state.go('app.complainthandling.chproductcomplaint', {}, {reload: true});
             super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
-            // this.$state.go('app.complainthandling.chclosure');
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
@@ -2774,7 +2780,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.updateViews();
         this.addedNewLine = false;
     }
-
 
     // checkModifyChProductComplaint(): void {
     //     if (this.chProductComplaint) {
@@ -3114,7 +3119,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     let isScreenViewOnly = !userCanEdit || !this.canEditThisStatus || ( this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH ) );
                     if (isScreenViewOnly) {
                         this.setScreenViewOnly();
-                    } 
+                    }
                     if (this.stateParams.autoDisplayPopup83) {
                         this.openPopup83(isScreenViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T') ? true : false, this.chProductComplaint.product.chLetter);
                     }
@@ -3638,14 +3643,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     this.chData.chRecord = data.chRecord;
                     this.chRecord = data.chRecord;
                     super.setHeaderInfo( this.chRecord);
-                    this.tipSharedService.uiRouter.stateService.go('app.complainthandling.chapprovals', {}, { "reload": 'app.complainthandling.chapprovals' });
+                    super.navigateToPage( 'chapprovals', {}, true );
                 }
             } );
         }
     }
 
-
-    
     openZoomMemoForChProduct (event: any,  element: TipQaUiElement ): void {
         this.zoomElement = element;
         this.zoomMemoFormComponent.loadComponent().then(zoomMemoFindFrom => {
@@ -4070,7 +4073,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltCompPop === 'T'), this.chProductComplaint.product.chLetter);
         }
     }
-    
+
 	getAllAttachments() {
         this.commentAttachSettings.attachmentGrp = this.chProductComplaint.product.attachmentGrp;
         this.problemAttachSettings.attachmentGrp = this.chProductComplaint.complaint.attachmentGrp;
@@ -4211,7 +4214,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else { 
+                } else {
                     this.updateDMwhereUsedForClsComments();
                     if(data.chClosures) {
                         this.chData.chClosures = data.chClosures;
@@ -4280,3 +4283,5 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         TipAttachmentBarComponent.updateDmWhereUsedList([this.closureAttachmentBarComponent]);
     }
 }
+
+export { ChProductComplaintComponent as ChProductComplaint };

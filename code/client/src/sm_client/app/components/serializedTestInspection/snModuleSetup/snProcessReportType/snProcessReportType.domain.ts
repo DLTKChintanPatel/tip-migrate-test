@@ -1,9 +1,10 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../appEvent/event.queue.service";
-import {SnDevHistRpt} from "../../../../common/dataservice/domain/snDevHistRpt.model";
+import {SnDevHistRpt} from "src/sm_client/app/common/dataservice/domain/snDevHistRpt.model";
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 
 export type SnProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;

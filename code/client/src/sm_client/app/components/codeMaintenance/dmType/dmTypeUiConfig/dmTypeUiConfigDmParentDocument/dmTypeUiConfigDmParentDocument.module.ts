@@ -1,21 +1,17 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: This module is no longer needed as routing is handled in parent dmTypeUiConfig.route.ts
+// The DmParentDocumentComponent is loaded directly from documentManagement module
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-
-import { dmTypeUiConfigDmParentDocumentState } from './dmTypeUiConfigDmParentDocument.state';
+import { RouterModule } from "@angular/router";
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        dmTypeUiConfigDmParentDocumentState
-      ]
-    }),
+    RouterModule.forChild([])  // Routes now defined in parent dmTypeUiConfig.route.ts
   ],
+  declarations: [],
 })
-class DmTypeUiConfigDmParentDocumentModule { }
-
-export { DmTypeUiConfigDmParentDocumentModule };
+export class DmTypeUiConfigDmParentDocumentModule {}

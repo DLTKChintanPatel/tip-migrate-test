@@ -18,7 +18,6 @@ export const softwareTypes: {ID: string, Name: string, SOFTREQ: TipBooleanType}[
     { "ID": 'I', "Name": "CSCI", "SOFTREQ": 'T' }
 ];
 
-
 export const QEBase: TipLanguageElementType[] = [
     {
         "key":     "WO",
@@ -61,9 +60,7 @@ export const QEBase: TipLanguageElementType[] = [
     }, {
         "key":     "PLC",
         "display": "PLANNER_CODE"
-    },
-  ];
-
+    }];
 
 export enum GROUP_MANAGEMENT_VALIDATION {
     NOT_STARTED = "not started",

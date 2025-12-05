@@ -1,27 +1,31 @@
 import { FormsModule } from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { actionFormViewState } from './actionFormView.state';
+import { NgModule  } from "@angular/core";
+import { RouterModule } from "@angular/router";
 import { ActionFormView } from './actionFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    UIRouterModule.forChild({
-      states: [
-        actionFormViewState
-      ]
-    }),
-  ],
-  declarations: [ActionFormView]
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        ActionFormView
+    ],
 })
 class ActionFormViewModule { }
 

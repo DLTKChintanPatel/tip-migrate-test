@@ -1,42 +1,45 @@
+import { Router, RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
-import $log from 'hlog';
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { NotificationService } from "../../common/notification/notification.service";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from '../../services/navigation.service';
+import * as lodash from 'lodash';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent, gridDoubleClick } from "../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "./advProductQuality.domain";
 import { AdvProductQualityService } from "./advProductQuality.svc";
 import { AdvProductQualityCommonController } from "./advProductQualityCommon.controller";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { ApqSubscriptionComponent } from "./apq-subscription/apq-subscription.component";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { ApqProcessStatusRequestDTO } from "../../common/dataservice/dto/apqProcessStatusRequestDTO.model";
-import { ApqReverseRequestDTO } from "../../common/dataservice/dto/apqReverseRequestDTO.model";
-import { ReassignApqRequestDTO } from "../../common/dataservice/dto/reassignApqRequestDTO.model";
-import { ApqTaskPlanListRequestDTO } from "../../common/dataservice/dto/apqTaskPlanListRequestDTO.model";
-import { ApqProcessReport } from "../../common/dataservice/domain/apqProcessReport.model";
-import { ApqTypeRptTypeRel } from "../../common/dataservice/domain/apqTypeRptTypeRel.model";
-import { ApqType } from "../../common/dataservice/domain/apqType.model";
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { ApqListResultDTO } from "../../common/dataservice/dto/apqListResultDTO.model";
-import { ApqReportRequestDTO } from "../../common/dataservice/dto/apqReportRequestDTO.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { ApqProcessStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqProcessStatusRequestDTO.model";
+import { ApqReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqReverseRequestDTO.model";
+import { ReassignApqRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignApqRequestDTO.model";
+import { ApqTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTaskPlanListRequestDTO.model";
+import { ApqProcessReport } from "src/sm_client/app/common/dataservice/domain/apqProcessReport.model";
+import { ApqTypeRptTypeRel } from "src/sm_client/app/common/dataservice/domain/apqTypeRptTypeRel.model";
+import { ApqType } from "src/sm_client/app/common/dataservice/domain/apqType.model";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { ApqListResultDTO } from "src/sm_client/app/common/dataservice/dto/apqListResultDTO.model";
+import { ApqReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqReportRequestDTO.model";
 import { map } from "rxjs/operators";
-import { ApqDeleteRequestDTO } from "../../common/dataservice/dto/apqDeleteRequestDTO.model";
+import { ApqDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqDeleteRequestDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { ApqStatusPresentationModalComponent } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { ApqTaskPlan } from "../../common/dataservice/domain/apqTaskPlan.model";
+import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -48,7 +51,21 @@ type ProcessReportOption = {
 }
 @Component({
     selector: 'adv-product-quality',
-    templateUrl: './advProductQuality.html'
+    templateUrl: './advProductQuality.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
+        TipAuditTrailComponent,
+        ApqSubscriptionComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        ApqStatusPresentationModalComponent
+    ]
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     nextTaskAfterApprovalGroupFindFormClickOk: string;
@@ -105,11 +122,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         parentType?: any;
     } = {}
     thisContext: any;
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService) {
-        super('advproductquality', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, router: Router) {
+        super('advproductquality', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.thisContext = this;
         this.domain.setUserData(this.userData);
         this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class
@@ -123,7 +137,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.uiRouter.globals.current.name.includes("uiconfig")) {
+        if (!this.navigationService.getCurrentState().name.includes("uiconfig")) {
             this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
                 this.updateTaskPlanData();
             });
@@ -140,7 +154,21 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     ngAfterViewInit(): void {
         this.apqTypeListGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
-        this.apqTypeListGridConfig = this.getApqTypeListGrid();
+        
+        // Check if vari exists before using it in grid configuration
+        if (this.vari) {
+            this.apqTypeListGridConfig = this.getApqTypeListGrid();
+        } else {
+            // Wait for language to be ready, then initialize
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
+                const gridConfig = this.getApqTypeListGrid();
+                if (gridConfig) {
+                    this.apqTypeListGridConfig = gridConfig;
+                }
+            });
+        }
+        
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
     }
@@ -195,22 +223,28 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     canProcessApqRecord() {
+        const record = this.getApqRecordToRead();
         return !this.isEditingRecord() &&
             !this.isScreenReadOnly() &&
+            record &&
             (
                 (this.domain.currentTab == "apqProcessing" && this.canProcessApqRecordOnProcessingTab()) ||
-                (this.domain.currentTab == "apqApproval" && this.getApqRecordToRead().apqStatus == "WA") ||
+                (this.domain.currentTab == "apqApproval" && record.apqStatus == "WA") ||
                 (this.domain.currentTab == "apqClosure" && this.canProcessApqRecordOnClosureTab())
             );
     }
 
     canProcessApqRecordOnProcessingTab() {
-        return (this.getApqRecordToRead().apqStatus == "NEW" && lodash.get(this, "domain.apqPwadmin.allowProcNew", "F") == "T")
-            || (this.getApqRecordToRead().apqStatus == "WP" && lodash.get(this, "domain.apqPwadmin.allowProcWp", "F") == "T");
+        const record = this.getApqRecordToRead();
+        return record && (
+            (record.apqStatus == "NEW" && lodash.get(this, "domain.apqPwadmin.allowProcNew", "F") == "T") ||
+            (record.apqStatus == "WP" && lodash.get(this, "domain.apqPwadmin.allowProcWp", "F") == "T")
+        );
     }
 
     canProcessApqRecordOnClosureTab() {
-        return (this.getApqRecordToRead().apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(this.getApqRecordToRead(), this.domain.getApqType()));
+        const record = this.getApqRecordToRead();
+        return record && (record.apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(record, this.domain.getApqType()));
     }
 
     saveOrCancelEnabled() {
@@ -250,13 +284,20 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     getApqTypeListGrid() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqTypeListGridContainer);
+        
+        // Safety check to prevent errors if vari is not yet loaded
+        if (!this.vari || !this.vari[0]) {
+            console.warn('Language variables not loaded yet for APQ Type List Grid');
+            return null;
+        }
+        
         gridConfig.columns = this.advProductQualityService.getApqTypeListGridColumns(this.vari[0]);
         gridConfig.editing = {
             "mode": 'row'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
@@ -267,7 +308,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.currentSelectedRowKeys.length > 0) {
                 this.apqTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -280,7 +321,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.apqTypeSelectOKClick();
@@ -370,7 +411,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]);
                 } else {
                     this.domain.currentApqRecordIndex = 0;
-                    this.uiRouter.stateService.go("app.advproductquality.apqlist");
+                    this.navigate(['/app/advproductquality/apqlist']);
                 }
             }
         });
@@ -389,7 +430,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setApqDataInScreen(this.getEmptyApqData());
-                this.uiRouter.stateService.go('app.advproductquality.apqlist');
+                this.navigate(['/app/advproductquality/apqlist']);
             }
         });
     }
@@ -514,7 +555,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         return params;
     }
 
-    navigateApqRecord(indexMove: number) {
+    navigateApqRecord(indexMove: number): void {
         if (this.domain.currentGridResults) {
             if (indexMove == 0) {
                 this.selectApqGridRow(0);
@@ -642,9 +683,10 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     navigateToTabBasedOnStatus() {
-        if (this.getApqRecordToRead().apqStatus == "WA") {
+        const record = this.getApqRecordToRead();
+        if (record && record.apqStatus == "WA") {
             this.navigateToApproval();
-        } else if (this.getApqRecordToRead().apqStatus == "WCL") {
+        } else if (record && record.apqStatus == "WCL") {
             this.navigateToClosure();
         }
     }
@@ -692,7 +734,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     checkCurrentPage(list) {
         let response = false;
         list.forEach(pageName => {
-            if (this.uiRouter.globals.current.name.includes(pageName)) {
+            if (this.navigationService.getCurrentState().name.includes(pageName)) {
                 response = true;
             }
         });
@@ -891,7 +933,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         };
         this.advProductQualityService.getApqTaskPlanList(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -943,7 +985,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         };
         this.angularDataService.getApqTaskPlanList( params ).pipe( map( result => result.body ))
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

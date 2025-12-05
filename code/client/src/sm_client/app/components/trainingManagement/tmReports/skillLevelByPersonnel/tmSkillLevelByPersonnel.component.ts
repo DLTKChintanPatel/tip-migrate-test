@@ -1,35 +1,50 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmSkillLevelByPersonnelService } from './tmSkillLevelByPersonnel.service';
 import {TmReportsDomain} from '../tmReports.domain';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from '../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TmReportsCommonController } from '../tmReportsCommon.controller';
 import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
 	selector: 'tm-skill-level-by-personnel',
-	templateUrl: './tmSkillLevelByPersonnel.html'
+	templateUrl: './tmSkillLevelByPersonnel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        SkillLevelFindFormComponent,
+        PersonnelIdFindFormComponent,
+        LoginIdFindFormComponent
+    ],    
   })
 export class TmSkillLevelByPersonnel extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: TmReportsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     screenIsViewOnly: boolean;
     queryActive: any; 
-    
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
@@ -40,8 +55,8 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     isSupervisorFindForm: boolean;
 
     constructor(tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService,
-        tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
+        tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService, router);
         
         this.tmSkillLevelByPersonnelService = tmSkillLevelByPersonnelService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -71,7 +86,6 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     initRecord() {
         if (this.domain.tmPwadmin.personnelAccess == 0) {

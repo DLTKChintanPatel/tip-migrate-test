@@ -1,12 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { WONotesComponent } from "./woNotes.component";
-import { woNotesState } from "./woNotes.state";
+// MIGRATION: UI-Router removed
 
+import { NgModule  } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { WONotesComponent } from "./woNotes.component";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -14,18 +20,10 @@ import { woNotesState } from "./woNotes.state";
         FormsModule,
         GridModule,
         TipAttachmentBarModule,
-        UIRouterModule.forChild({
-            states: [
-                woNotesState
-              ]
-        })
-
-    ],
-    declarations: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         WONotesComponent
     ],
-    
 })
-class WONotesModule {};
+export class WONotesModule {}
 
-export { WONotesModule };

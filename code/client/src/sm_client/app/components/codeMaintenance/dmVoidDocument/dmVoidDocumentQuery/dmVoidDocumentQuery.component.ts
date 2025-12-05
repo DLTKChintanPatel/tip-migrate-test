@@ -1,29 +1,47 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmVoidDocumentQueryService } from './dmVoidDocumentQuery.service';
 import {DmVoidDocumentDomain} from '../dmVoidDocument.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { DmTypeListRequestDTO } from '../../../../common/dataservice/dto/dmTypeListRequestDTO.model';
-import $log from 'hlog';
+import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { DmNumberFindFormComponent } from '../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
-import { DmCategoryFindFormComponent } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
-import { GEscalationDocumentQueryRequestDTO } from '../../../../common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DepartmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { DmNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
+import { DmCategoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
+import { GEscalationDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-void-document-query',
-	templateUrl: './dmVoidDocumentQuery.html'
+	templateUrl: './dmVoidDocumentQuery.html',
+    standalone: true,
+    imports: [
+    LoginIdFindFormModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    ReassigneeFindFormComponent,
+    LoginIdFindFormComponent,
+    DepartmentFindFormComponent,
+    DmNumberFindFormComponent,
+    DmCategoryFindFormComponent,
+    TipAttributeDirectivesModule
+  ]
   })
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentQueryService: DmVoidDocumentQueryService;
@@ -31,11 +49,10 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     vari: any[];
     domain: DmVoidDocumentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     assigned: string;
     
     dmNumberMRUValues: string[];
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
@@ -45,14 +62,14 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     @ViewChild(DmCategoryFindFormComponent) dmCategoryFindForm: DmCategoryFindFormComponent;
 
     constructor(dmVoidDocumentQueryService: DmVoidDocumentQueryService, angularDataService: AngularDataService, 
-        dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentQuery", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmVoidDocumentQuery", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService, router);
         
         this.dmVoidDocumentQueryService = dmVoidDocumentQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmVoidDocumentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
@@ -94,7 +111,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
             };
             this.dmVoidDocumentQueryService.fetchDmVoidDocumentList(params)
                 .subscribe(data => {
-                    $log.info('getDmVoidDocumentList: ', data);
+                    // TODO: Fix hlog usage - $log.info('getDmVoidDocumentList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -179,7 +196,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
         this.departmentFindForm.showFindForm();
     }
 
-    departmentFindFormClickOk(data) {   
+    departmentFindFormClickOk(data) {
         this.domain.queryData.deptNumber = data[0].deptNumber;
     }
 

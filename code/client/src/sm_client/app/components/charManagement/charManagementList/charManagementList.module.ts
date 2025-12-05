@@ -1,20 +1,18 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { charManagementListState } from './charManagementList.state';
-import { CharManagementList } from './charManagementList.component';
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { CharManagementList } from './charManagementList.component';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    UIRouterModule.forChild({
-      states: [
-        charManagementListState
-      ]
-    }),
-  ],
-  declarations: [CharManagementList]
+    imports: [
+        GridModule
+        // CharManagementList removed - component is now standalone
+    ],
 })
 class CharManagementListModule { }
 

@@ -1,4 +1,4 @@
-    export function convertPartialDisplayValueToDbValues(filterValue: string, operation: string, lang: any, statusMappings:any): string[] {
+    export function convertPartialDisplayValueToDbValues(filterValue: string, operation: string, lang: any, statusMappings: any): string[] {
 
         const matchingValues: string[] = [];
         const lowerFilterValue = filterValue.toLowerCase();
@@ -20,8 +20,7 @@
                 case 'endswith':
                     matches = lowerDisplayValue.endsWith(lowerFilterValue);
                     break;
-                default:
-                    matches = mapping.display === filterValue;
+    default: matches = mapping.display === filterValue;
             }
 
             if (matches) {

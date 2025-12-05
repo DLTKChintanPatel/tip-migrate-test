@@ -1,21 +1,35 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtReprintReceiptsService} from './gtReprintReceipts.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GtReprintReceiptsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtReprintReceiptsRequestDTO.model';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-reprint-receipts',
-    templateUrl: './gtReprintReceipts.html'
-  })
+    templateUrl: './gtReprintReceipts.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        LoginIdFindFormComponent,
+        AssetNumberFindFormComponent,
+        LoginIdFindFormModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class GtReprintReceipts extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         loginId?: boolean;
@@ -43,8 +57,9 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
     }
     
     constructor(private gtReprintReceiptsService: GtReprintReceiptsService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtReprintReceipts", angularDataService, uiRouter, null, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtReprintReceipts", angularDataService, navigationService, null, tipSharedService, router);
+        this.record = {};
     }
 
     ngOnInit(): void {

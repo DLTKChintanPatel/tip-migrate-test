@@ -1,16 +1,19 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { RiCommonCritQueryRequestDTO } from "../../../../common/dataservice/dto/riCommonCritQueryRequestDTO.model";
-import { FindFormCommonCriteriaRequestDTO } from "../../../../common/dataservice/dto/findFormCommonCriteriaRequestDTO.model";
-import { FindFormIpCommonCriteriaRequestDTO } from "../../../../common/dataservice/dto/findFormIpCommonCriteriaRequestDTO.model";
-import { GtCommCritRequestDTO } from "../../../../common/dataservice/dto/gtCommCritRequestDTO.model";
+import { RiCommonCritQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model";
+import { FindFormCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormCommonCriteriaRequestDTO.model";
+import { FindFormIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormIpCommonCriteriaRequestDTO.model";
+import { GtCommCritRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model";
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
@@ -18,7 +21,15 @@ import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCr
 
 @Component({
   selector: 'tip-common-criteria-find-form',
-  templateUrl: './commonCriteriaFindForm.html'
+  templateUrl: './commonCriteriaFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent
+    ]
 })
 
 export class CommonCriteriaFindFormComponent implements OnInit {
@@ -91,8 +102,8 @@ export class CommonCriteriaFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESS_UNIT,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -209,4 +220,4 @@ type FindFormDataType = {
     classification?: string;
 }
 
-export type CommonCriteriaFindFormEvent = RiCommCrit[] | AmCommCrit[] | IpCommCrit[] | GtCommCrit[];
+export type CommonCriteriaFindFormEvent = RiCommCrit[] | AmCommCrit[] | IpCommCrit[] | GtCommCrit[];// Missing CommonModule export

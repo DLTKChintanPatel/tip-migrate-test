@@ -1,19 +1,29 @@
-// LINT_TAG 95607DA97819BB11415EE4B6C3F11D8DDCC73E55AC0042933AEC8A536441CCAF
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
 import { LoggedInUsersDomain } from '../loggedInUsers.domain';
 import { LoggedInUsersCommonController } from '../loggedInUsersCommon.controller';
 import { LoggedInUsersChartService } from './loggedInUsersChart.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { LoggedInUserHistObjDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUserHistObjDTO.model';
-
+import { CommonModule } from '@angular/common';
+import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
+import { DxChartModule } from 'devextreme-angular/ui/chart';
 @Component({
     selector: 'logged-in-users-chart',
-    templateUrl: './loggedInUsersChart.html'
+    templateUrl: './loggedInUsersChart.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    DxRadioGroupModule,
+    DxChartModule
+  ],
+    
 })
 
 export class LoggedInUsersChartComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {
@@ -33,9 +43,9 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
 
     constructor(loggedInUsersChartService: LoggedInUsersChartService,
         loggedInUsersDomain: LoggedInUsersDomain,
-        tipSharedService: TipSharedService) {
+        tipSharedService: TipSharedService, router: Router) {
 
-        super("loggedInUsersChart", loggedInUsersDomain, tipSharedService)
+        super("loggedInUsersChart", loggedInUsersDomain, tipSharedService, router)
         this.loggedInUsersChartService = loggedInUsersChartService;
         this.domain = loggedInUsersDomain;
         this.vari = tipSharedService.angularDataService.languageObject;
@@ -71,8 +81,8 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
             {
                 "id": "R",
                 "name": this.vari[0].READ_ONLY
-            },
-        ]
+            }
+    ]
         this.chartSeries = [
             { "valueField": "peak", "name": this.vari[0].PEAK },
             { "valueField": "avg", "name": this.vari[0].AVERAGE }

@@ -1,28 +1,36 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DetectionControlFormViewService } from './detectionControlFormView.service';
 import { DetectionControlDomain } from '../detectionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
-import { objectIsEmpty } from '../../../../utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { Router } from '@angular/router';
 @Component({
     selector: 'detection-control-form-view',
-    templateUrl: './detectionControlFormView.html'
+    templateUrl: './detectionControlFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceFormViewComponent,
+        CapitalizeDirective
+    ]
 })
 export class DetectionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
     detectionControlFormViewService: DetectionControlFormViewService;
     angularDataService: AngularDataService;
     domain: DetectionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDetectionControlRecord: any;
     record: any;
     vari: any[];
@@ -32,8 +40,8 @@ export class DetectionControlFormView extends BaseComponentController implements
 
     constructor(detectionControlFormViewService: DetectionControlFormViewService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("detectionControlFormView", angularDataService, uiRouter, detectionControlDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("detectionControlFormView", angularDataService, navigationService, detectionControlDomain, tipSharedService, router);
 
         this.detectionControlFormViewService = detectionControlFormViewService;
         this.domain = detectionControlDomain;
@@ -88,7 +96,7 @@ export class DetectionControlFormView extends BaseComponentController implements
 
             this.detectionControlFormViewService.saveUpdateDetectionControl(params)
                 .subscribe(data => {
-                    $log.info('detectionControl: ', data);
+                    // TODO: Fix hlog usage - $log.info('detectionControl: ', data);
                     if (data?.message) {
                         if (data.message.includes("DUPLICATE")) {
                             let warningMessage = this.getVariMessage(data.message);
@@ -135,11 +143,11 @@ export class DetectionControlFormView extends BaseComponentController implements
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,6 +1,8 @@
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ViewMonthlyResultsDomainEventTypes = DomainEventTypes | 'SELECTED_SUPPLIER_CHANGED';
 
@@ -23,27 +25,27 @@ export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResul
         return [
             {
                 name:   "vmrQueryBuild",
-                url:    "app.suppliermanagement.viewmonthlyresults.vmrquerybuild",
+                url:    "/app/suppliermanagement/viewmonthlyresults/vmrquerybuild",
                 title:  "QUERY"
             },
             {
                 name:   "supplierGridView",
-                url:    "app.suppliermanagement.viewmonthlyresults.suppliergridview",
+                url:    "/app/suppliermanagement/viewmonthlyresults/suppliergridview",
                 title:  "SUPPLIER_LIST"
             },
             {
                 name:   "bySupplier",
-                url:    "app.suppliermanagement.viewmonthlyresults.bysupplier",
+                url:    "/app/suppliermanagement/viewmonthlyresults/bysupplier",
                 title:  "BY_SUPPLIER"
             },
             {
                 name:   "byPartNumber",
-                url:    "app.suppliermanagement.viewmonthlyresults.bypartnumber",
+                url:    "/app/suppliermanagement/viewmonthlyresults/bypartnumber",
                 title:  "BY_PART_NUMBER"
             },
             {
                 name:   "byCommodityCode",
-                url:    "app.suppliermanagement.viewmonthlyresults.bycommoditycode",
+                url:    "/app/suppliermanagement/viewmonthlyresults/bycommoditycode",
                 title:  "BY_COMMODITY_CODE"
             }
          ];

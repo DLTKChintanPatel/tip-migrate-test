@@ -1,6 +1,9 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelCaTypeService } from './rskTypeRelCaType.service';
 import { RskTypeService } from '../../rskType.svc';
@@ -8,7 +11,7 @@ import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { RskTypeCaTypeRel } from 'src/sm_client/app/common/dataservice/domain/RskTypeCaTypeRel.model';
+import { RskTypeCaTypeRel } from 'src/sm_client/app/common/dataservice/domain/rskTypeCaTypeRel.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -25,7 +28,13 @@ interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
 
 @Component({
     selector: 'rsk-type-rel-ca-type',
-    templateUrl: './rskTypeRelCaType.html'
+    templateUrl: './rskTypeRelCaType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class RskTypeRelCaType extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ExtendedRskTypeCaTypeRel, RskTypeDomain, RskTypeRelCaTypeService> {
@@ -46,9 +55,8 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
     caTypeList: CaType[];
     @ViewChild("rskTypeRelCaTypeGrid") dataGrid: GridComponent;
 
-
-    constructor(public relationService: RskTypeRelCaTypeService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeRelCaType", domain, RskTypeService, tipSharedService);
+    constructor(public relationService: RskTypeRelCaTypeService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelCaType", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {

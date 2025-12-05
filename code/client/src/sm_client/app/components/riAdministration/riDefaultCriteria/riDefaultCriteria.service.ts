@@ -1,4 +1,3 @@
-// LINT_TAG 2B9F502D916A3E358FC1366E0AE244A5579667D7305ED9C55FEBF4AF9315216E
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
@@ -8,8 +7,8 @@ import { GetDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { RiSpecificCriteriaHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
 import { RiUpdateDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riUpdateDefaultCritRequestDTO.model';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
   providedIn: 'root',
@@ -355,8 +354,7 @@ export class RiDefaultCriteriaService {
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]
-        },
-        ];
+        }];
         return columns;
     }
 

@@ -1,26 +1,26 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
-import { ReassignRskRequestDTO } from "../../common/dataservice/dto/reassignRskRequestDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { RiskManagementRequestDTO } from "../../common/dataservice/dto/riskManagementRequestDTO.model";
-import { RskCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
-import { RskCustomDataGetRequestDTO } from "../../common/dataservice/dto/rskCustomDataGetRequestDTO.model";
-import { RskCustomDataSaveRequestDTO } from "../../common/dataservice/dto/rskCustomDataSaveRequestDTO.model";
-import { RskDeleteRequestDTO } from "../../common/dataservice/dto/rskDeleteRequestDTO.model";
-import { RskProcessStatusRequestDTO } from "../../common/dataservice/dto/rskProcessStatusRequestDTO.model";
-import { RskReverseRequestDTO } from "../../common/dataservice/dto/rskReverseRequestDTO.model";
-import { RskTaskPlanListRequestDTO } from "../../common/dataservice/dto/rskTaskPlanListRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
+import { ReassignRskRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignRskRequestDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { RiskManagementRequestDTO } from "src/sm_client/app/common/dataservice/dto/riskManagementRequestDTO.model";
+import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
+import { RskCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCustomDataGetRequestDTO.model";
+import { RskCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCustomDataSaveRequestDTO.model";
+import { RskDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskDeleteRequestDTO.model";
+import { RskProcessStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskProcessStatusRequestDTO.model";
+import { RskReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskReverseRequestDTO.model";
+import { RskTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTaskPlanListRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
 import { HttpResponse } from "@angular/common/http";
-import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
+import { RecordLockingResponseDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model";
 
 @Injectable({
     providedIn: "root"

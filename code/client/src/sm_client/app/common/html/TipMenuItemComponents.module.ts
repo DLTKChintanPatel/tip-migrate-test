@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { BrowserModule } from '@angular/platform-browser';
 import { ChangeLanguageComponent } from "./admin/userpref/changeLanguage.component";
 import { EnableLanguageComponent } from "./admin/userpref/enableLanguage.component";
 import { BusinessUnitComponent } from './admin/businessUnit.component';
@@ -16,45 +15,20 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
 import { GridModule } from "../../components/tipBasicComponents/grid/grid.module";
-import { EnabledModulesComponent } from "./admin/userpref/enabledModules.component";
+import { EnabledModulesComponent  } from './admin/userpref/enabledModules.component';
 
 @NgModule({
     imports: [
-        BrowserModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,
         GridModule
     ],
     declarations: [
-        ChangeLanguageComponent,
-        EnableLanguageComponent,
-        BusinessUnitComponent,
-        PasswordMgmtComponent,
-        SessionTimeoutAndLogoutComponent,
-        AboutComponent,
-        UserPreferenceComponent,
-        NewUserDetectAndLogoutComponent,
-        WarningMessageComponent,
-        LicenseVerificationComponent,
-        ClockONOFFhandlerComponent,
-        EnabledModulesComponent
     ],
     exports: [
-        ChangeLanguageComponent,
-        EnableLanguageComponent,
-        BusinessUnitComponent,
-        PasswordMgmtComponent,
-        SessionTimeoutAndLogoutComponent,
-        AboutComponent,
-        UserPreferenceComponent,
-        NewUserDetectAndLogoutComponent,
-        WarningMessageComponent,
-        LicenseVerificationComponent,
-        ClockONOFFhandlerComponent,
-        EnabledModulesComponent
-    ]
+    ],
 })
 class TipMenuItemComponentsModule { }
 

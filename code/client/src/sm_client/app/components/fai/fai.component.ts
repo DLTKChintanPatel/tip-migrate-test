@@ -1,22 +1,32 @@
-import $log from "hlog";
-import { NotificationService } from '../../common/notification/notification.service';
+import { RouterModule, Router } from '@angular/router';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { FaiDomain } from './fai.domain';
 import { FaiService } from './fai.service';
 import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { FaiCommonController } from './faiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { isNullOrUndefined } from '../../utils/objectUtils';
-import { IpFaiReportRequestDTO } from "../../common/dataservice/dto/ipFaiReportRequestDTO.model";
-import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { IpFaiReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipFaiReportRequestDTO.model";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'fai',
-    templateUrl: './fai.html'
-})
+    templateUrl: './fai.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RouterModule,
+        TipAuditTrailComponent,
+        TipDownloadFileComponent
+    ],})
 export class FaiComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     faiWarningMessage: string;
     faiYN: string;
@@ -27,12 +37,8 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
     @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
     
-    constructor(public faiService: FaiService, 
-        public domain: FaiDomain, 
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService
-    ) {
-        super('fai', faiService, domain, tipSharedService, notificationService);
+    constructor(public faiService: FaiService, public domain: FaiDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router, public angularDataService: AngularDataService) {
+        super('fai', faiService, domain, tipSharedService, notificationService, router);
         this.domain.setUserData(this.userData);
     }
 
@@ -49,7 +55,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     activate () {
-        $log.info( "FaiController activate" );
+        // TODO: Fix hlog usage - $log.info( "FaiController activate" );
         super.activate();
     }
 
@@ -110,7 +116,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canDeleteFai () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && this.domain.userCanEdit &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && this.domain.userCanEdit &&
                 this.domain.selectedRow && !this.domain.isNewRecord && !this.domain.currentModified ) {
             return true;
         } else {
@@ -119,7 +125,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canSaveFai () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() == 'app.fai.faiinspect' && this.domain.getUserCanEdit() &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() == '/app/fai/faiinspect' && this.domain.getUserCanEdit() &&
                 this.domain.currentRecord && this.domain.currentModified ) {
             return true;
         } else {
@@ -128,7 +134,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canCancelFai () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() == 'app.fai.faiinspect' && this.domain.getUserCanEdit() &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() == '/app/fai/faiinspect' && this.domain.getUserCanEdit() &&
                 this.domain.currentRecord &&
                 ( this.domain.currentModified || this.domain.isNewRecord ) ) {
             return true;
@@ -138,7 +144,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canViewAudits () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && this.domain.selectedRow &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && this.domain.selectedRow &&
                 !this.domain.currentModified && !this.domain.isNewRecord ) {
             return true;
         } else {
@@ -147,7 +153,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     canDownload () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && this.domain.selectedRow &&
+        if ( this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && this.domain.selectedRow &&
                 !this.domain.currentModified && !this.domain.isNewRecord ) {
             return true;
         } else {
@@ -157,7 +163,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
 
     allowPrevFai () {
         if ( this.domain.gridResults.length > 0 && this.domain.faiListIdx > 0 &&
-                this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && !this.domain.currentModified &&
+                this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && !this.domain.currentModified &&
                 !this.domain.isNewRecord ) {
             return true;
         } else {
@@ -168,7 +174,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     allowNextFai () {
         if ( this.domain.gridResults.length > 0 &&
                 this.domain.faiListIdx < this.domain.gridResults.length - 1 &&
-                this.tipSharedService.stateInfoService.getCurrentState() != 'app.fai.faiquery' && !this.domain.currentModified &&
+                this.tipSharedService.stateInfoService.getCurrentState() != '/app/fai/faiquery' && !this.domain.currentModified &&
                 !this.domain.isNewRecord ) {
             return true;
         } else {
@@ -178,11 +184,11 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
 
     cancelFaiChanges () {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            $log.info( "cancelFaiChanges" );
+            // TODO: Fix hlog usage - $log.info( "cancelFaiChanges" );
             if ( !this.domain.selectedRow ) {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
-                this.tipSharedService.uiRouter.stateService.go('app.fai.faiquery');
+                this.navigate(['/app/fai/faiquery']);
             } else {
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
             }
@@ -190,7 +196,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     createFaiButton () {
-        if ( this.tipSharedService.stateInfoService.getCurrentState() == 'app.fai.faiinspect' ) {
+        if ( this.tipSharedService.stateInfoService.getCurrentState() == '/app/fai/faiinspect' ) {
             if ( this.domain.currentModified ) {
                 this.faiYN = "createRecord";
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
@@ -205,7 +211,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
             }
         } else {
             this.domain.isNewRecord = true;
-            this.tipSharedService.uiRouter.stateService.go('app.fai.faiinspect');
+            this.navigate(['/app/fai/faiinspect']);
         }
     }
 
@@ -222,7 +228,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     deleteRecord () {
-        $log.info( "deleteRecord" );
+        // TODO: Fix hlog usage - $log.info( "deleteRecord" );
         this.faiService.deleteFirstReceipt(this.domain.selectedRow).subscribe(data => {
             if ( data.message ) {
                 if ( this.vari[0][data.message] ) {
@@ -242,9 +248,9 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
                         this.domain.faiListIdx = -1;
                         this.domain.selectedRow = null;
                         if ( this.domain.faiListData.length > 0 ) {
-                            this.tipSharedService.uiRouter.stateService.go( 'app.fai.failist' );
+                            this.navigate(['/app/fai/failist']);
                         } else {
-                            this.tipSharedService.uiRouter.stateService.go( 'app.fai.faiquery' );
+                            this.navigate(['/app/fai/faiquery']);
                         }
                     }
                 } else {
@@ -261,7 +267,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     downloadReport () {
-        $log.info( "downloadReport" );
+        // TODO: Fix hlog usage - $log.info( "downloadReport" );
     }
 
     firstFai () {
@@ -294,4 +300,4 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
                 element.showAuditTrail('FAI', this.domain.selectedRow.ipFirstRecptId, this.domain.selectedRow.businessUnit);
             })
     }
-}
+}// Missing CommonModule export

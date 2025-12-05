@@ -1,12 +1,12 @@
 'use strict';
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
-import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {CustomerMasterSavePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
-import {CustomerMasterDeletePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
-import {SerialNumberRangeRequestDTO} from "../../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import {CustomerMasterSavePartNumberRelRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
+import {CustomerMasterDeletePartNumberRelRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
+import {SerialNumberRangeRequestDTO} from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

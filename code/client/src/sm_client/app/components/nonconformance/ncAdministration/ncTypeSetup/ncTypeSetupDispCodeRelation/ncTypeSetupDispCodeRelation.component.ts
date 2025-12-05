@@ -1,16 +1,16 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NcTypeSetupDispCodeRelationService } from './ncTypeSetupDispCodeRelation.service';
+import { Router } from '@angular/router';import { NcTypeSetupDispCodeRelationService } from './ncTypeSetupDispCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
 import { NcTypeSetupCommonController } from 'src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCommonController';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { NcTypDisCdRel } from 'src/sm_client/app/common/dataservice/domain/NcTypDisCdRel.model';
+import { NcTypDisCdRel } from 'src/sm_client/app/common/dataservice/domain/ncTypDisCdRel.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -22,7 +22,14 @@ import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/
 
 @Component({
     selector: 'nc-type-setup-disp-code-relation',
-    templateUrl: './ncTypeSetupDispCodeRelation.html'
+    templateUrl: './ncTypeSetupDispCodeRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DispositionCodeFindFormComponent
+    ],    
 })
 export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDisCdRel, NcTypeSetupDomain, NcTypeSetupDispCodeRelationService> {
@@ -45,8 +52,8 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
 
     constructor(relationService: NcTypeSetupDispCodeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
-        super("ncTypeSetupDispCodeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupDispCodeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
     }
@@ -167,7 +174,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'disCode') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.maxLength = 3;
                     e.row.data.disCode = args.value;
@@ -332,12 +339,12 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -350,7 +357,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { NcVoidDTO } from '../../common/dataservice/dto/ncVoidDTO.model';
-import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
+import { NcVoidDTO } from 'src/sm_client/app/common/dataservice/dto/ncVoidDTO.model';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type NcVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 
@@ -22,7 +22,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     currentSelectedRecord: NcVoidDTO;
     originalGridData: (NcVoidDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,7 +37,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
         this.buIndependent = true;
         this.menuAccessKey = 'NCfrmNcVoid199';
         this.customTabSettings = this.setCustomTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.ncvoid", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/ncvoid", this.customTabSettings);
         this.clear();
     }
 
@@ -54,8 +54,8 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
                 "title":    "LIST"
             },
             {
-                "name":     "form",
-                "url":      "form",
+                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url":      "formview",
                 "title":    "VOID_NONCONFORMANCE"
             }
         ]

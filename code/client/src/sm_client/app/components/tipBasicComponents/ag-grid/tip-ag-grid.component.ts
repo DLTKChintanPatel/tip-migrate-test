@@ -65,6 +65,8 @@ LicenseManager.setLicenseKey(
     selector: "tip-ag-grid",
     templateUrl: "./tip-ag-grid.component.html",
     styleUrls: ["./tip-ag-grid.component.css"],
+    standalone: true,
+    imports: [AgGridAngular],
 })
 export class TipAgGridComponent implements OnInit, OnChanges {
     @Input() rowData: any[];

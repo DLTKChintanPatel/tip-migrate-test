@@ -1,10 +1,11 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SnParamsService } from "./snParams.service";
 import { ExtendedSnSetupDTO, SnParamsDomain } from "./snParams.domain";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import BaseComponentController, { StateTransitionInfo } from "../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 export class SnParamsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -12,8 +13,8 @@ export class SnParamsCommonController extends BaseComponentController {
     snParamsService: SnParamsService;
 
     constructor(public name: string, domain: SnParamsDomain, public tipSharedService: TipSharedService,
-            snParamsService: SnParamsService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+            snParamsService: SnParamsService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.domain = domain;
         this.snParamsService = snParamsService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -24,8 +25,8 @@ export class SnParamsCommonController extends BaseComponentController {
     }
 
     allowStateChange(goingToState: string): boolean {
-        let notAllowedStateWithoutSave = ["app.snparams.snparamshistlist", "app.snparams.snparamsuiconfig.tcdetail"];
-        return this.domain.saveDataDisable || (goingToState.includes("app.snparams") && !notAllowedStateWithoutSave.includes(goingToState));
+        let notAllowedStateWithoutSave = ["/app/snparams/snparamshistlist", "/app/snparams/snparamsuiconfig/tcdetail"];
+        return this.domain.saveDataDisable || (goingToState.includes("/app/snparams") && !notAllowedStateWithoutSave.includes(goingToState));
     }
 
     dataChanged(): void {

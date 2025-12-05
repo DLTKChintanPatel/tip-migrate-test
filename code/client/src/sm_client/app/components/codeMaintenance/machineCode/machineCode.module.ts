@@ -1,27 +1,27 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
-import { MachineCodeQueryModule } from './machineCodeQuery/machineCodeQuery.module';
+import { MachinecodequeryModule } from './machineCodeQuery/machineCodeQuery.module';
 import { MachineCodeFormViewModule } from './machineCodeFormView/machineCodeFormView.module';
-import { MachineCodeListModule } from './machineCodeList/machineCodeList.module';
+import { MachinecodelistModule } from './machineCodeList/machineCodeList.module';
 import { MachineCode } from './machineCode.component';
-import { machineCodeState } from './machineCode.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                machineCodeState
-            ]
-        }),
-        MachineCodeQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        MachinecodequeryModule,
         MachineCodeFormViewModule,
-        MachineCodeListModule,
+        MachinecodelistModule,
+        MachineCode
     ],
-    declarations: [ MachineCode ],
-    
 })
 
 class MachineCodeModule { }

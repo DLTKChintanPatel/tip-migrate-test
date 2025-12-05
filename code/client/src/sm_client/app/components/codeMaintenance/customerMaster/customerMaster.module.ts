@@ -1,9 +1,15 @@
 import {CommonModule} from "@angular/common";
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
+import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
 import {CustomerMaster} from "./customerMaster.component";
-import {CustomerMasterState} from "./customerMaster.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {CustomerMasterState} from [state file];
 import {CustomerMasterQueryModule} from "./customerMasterQuery/customerMasterQuery.module";
 import {CustomerMasterAddressModule} from "./customerMasterAddress/customerMasterAddress.module";
 import {CustomerMasterListModule} from "./customerMasterList/customerMasterList.module";
@@ -17,11 +23,8 @@ import {GenericCodeMaintenanceModule} from "../genericCodeMaintenance/genericCod
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                CustomerMasterState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
         CustomerMasterQueryModule,
         CustomerMasterAddressModule,
         CustomerMasterListModule,
@@ -31,9 +34,8 @@ import {GenericCodeMaintenanceModule} from "../genericCodeMaintenance/genericCod
         GenericCodeMaintenanceTabsModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceModule,
+        CustomerMaster
     ],
-    declarations: [CustomerMaster],
-    
 })
 class CustomerMasterModule {
 }

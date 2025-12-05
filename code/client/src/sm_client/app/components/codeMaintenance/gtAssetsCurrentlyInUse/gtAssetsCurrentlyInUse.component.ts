@@ -1,33 +1,55 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtAssetsCurrentlyInUseService} from './gtAssetsCurrentlyInUse.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
-import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GtToolCurrentlyInUseReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCurrentlyInUseReportRequestDTO.model';
 import { SupplierSiteCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-assets-currently-in-use',
-    templateUrl: './gtAssetsCurrentlyInUse.html'
-  })
+    templateUrl: './gtAssetsCurrentlyInUse.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        TipAttributeDirectivesModule,
+        LocationFindFormComponent,
+        AssetNumberFindFormComponent,
+        StockRoomLocFindFormComponent,
+        LoginIdFindFormComponent,
+        FactoryFindFormComponent,
+        WorkCenterFindFormComponent,
+        SupplierFindFormComponent,
+        ToolTypeFindFormComponent,
+        StockRoomFindFormComponent
+    ]
+})
 export class GtAssetsCurrentlyInUse extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;
@@ -120,8 +142,8 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
     
     constructor(private gtAssetsCurrentlyInUseService: GtAssetsCurrentlyInUseService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("gtAssetsCurrentlyInUse", angularDataService, uiRouter, null, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gtAssetsCurrentlyInUse", angularDataService, navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -442,4 +464,4 @@ interface QueryValues{
     shipperNumber?: string;
     groupByFactoryCode?: boolean;
     showQuery?: boolean;
-}
+}// Missing CommonModule export

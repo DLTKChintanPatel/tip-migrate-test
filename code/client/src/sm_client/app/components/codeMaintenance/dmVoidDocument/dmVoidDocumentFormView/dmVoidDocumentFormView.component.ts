@@ -1,33 +1,41 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmVoidDocumentFormViewService } from './dmVoidDocumentFormView.service';
 import { DmVoidDocumentDomain } from '../dmVoidDocument.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { DmDocument } from '../../../../common/dataservice/domain/dmDocument.model';
-import { TipAttachmentSettings, TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import lodash from 'lodash';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
+import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'dm-void-document-form-view',
-    templateUrl: './dmVoidDocumentFormView.html'
+    templateUrl: './dmVoidDocumentFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    TipAttachmentBarComponent,
+    TipInfoDrilldownComponent,
+    TipAttributeDirectivesModule
+  ]
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentFormViewService: DmVoidDocumentFormViewService;
     angularDataService: AngularDataService;
     domain: DmVoidDocumentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newDmVoidDocumentRecord: any;
     record: any;
     vari: any[];
@@ -42,8 +50,8 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
 
     constructor(dmVoidDocumentFormViewService: DmVoidDocumentFormViewService, angularDataService: AngularDataService,
         dmVoidDocumentDomain: DmVoidDocumentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmVoidDocumentFormView", angularDataService, uiRouter, dmVoidDocumentDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmVoidDocumentFormView", angularDataService, navigationService, dmVoidDocumentDomain, tipSharedService, router);
 
         this.dmVoidDocumentFormViewService = dmVoidDocumentFormViewService;
         this.domain = dmVoidDocumentDomain;
@@ -194,11 +202,11 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                super.cleanup();
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { map } from "rxjs/operators";
 import { GetInventoryRecordListForTransactionRequestDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model";
@@ -185,8 +185,7 @@ export class TcmTransactionInService {
                 "dataField":    'remainingHandlingLifeMinutes',
                 "allowEditing": false,
                 "caption":      lang.REMAINING_HANDLING_LIFE_MINUTES
-            },
-        ];
+            }];
         return columns;
     }
 

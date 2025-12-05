@@ -1,18 +1,28 @@
-// LINT_TAG B11B4344C7F47BE76FB24A958682BF46907B877BDBBD8BCDF97063359E66EEE
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { Router } from '@angular/router';
 import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiSelectSIService } from './riSelectSI.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
 
 @Component({
     selector: 'ri-select-si-modal',
-    templateUrl: './riSelectSI.html'
+    templateUrl: './riSelectSI.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        TipTrimSpaceDirective
+    ]
 })
 
 export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -28,8 +38,8 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     selectedReceiverNum: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riselectsimodal', { static: false }) riselectsimodal: ElementRef;
-    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService ) {
-        super("riSelectSI", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public router: Router ) {
+        super("riSelectSI", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
      
     }
 
@@ -154,6 +164,4 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     }
 
 }
-
-
 

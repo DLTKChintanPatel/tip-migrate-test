@@ -1,19 +1,21 @@
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmPartStatusService } from "./smPartStatus.service";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, STATUS_CODE_TYPE } from '../../common/enums-angular';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { SelectionConfig, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, STATUS_CODE_TYPE } from 'src/sm_client/app/components/common/enums-angular';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { SelectionConfig, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import dxDataGrid, { CellClickEvent, ContentReadyEvent, InitNewRowEvent, RowInsertedEvent, RowInsertingEvent, RowUpdatedEvent, RowUpdatingEvent } from 'devextreme/ui/data_grid';
 import { GVendorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
@@ -25,19 +27,27 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GBusinessUnit } from 'src/sm_client/app/common/dataservice/domain/gBusinessUnit.model';
 import { SrSetup } from 'src/sm_client/app/common/dataservice/domain/srSetup.model';
 import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srValidStatus.model';
-import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { PartStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusResponseDTO.model';
 import { PartStatusSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partStatusSaveResponseDTO.model';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { DmVendorRelValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmVendorRelValidationRequestDTO.model';
 import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
 import { GDmVendorRel } from 'src/sm_client/app/common/dataservice/domain/gDmVendorRel.model';
-import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/GDmVendorRelRequestFromSmDTO.model';
+import { GDmVendorRelRequestFromSmDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestFromSmDTO.model';
 import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelRequestDTO.model';
 
 @Component({
     selector: 'sm-part-status',
-    templateUrl: './smPartStatus.html'
+    templateUrl: './smPartStatus.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        PartNumberFindFormComponent,
+        TipInfoDrilldownComponent,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class SmPartStatusComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -74,9 +84,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     @ViewChild('smPartStatusGrid') smPartStatusGrid: GridComponent;
     @ViewChild('dmDocumentGrid') dmDocumentGrid: GridComponent;
 
-    constructor(public smPartStatusService: SmPartStatusService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
-        super("smPartStatus", domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public smPartStatusService: SmPartStatusService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
+        super("smPartStatus", domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
@@ -91,13 +100,12 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPartStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
-        $log.info("tsPartStatus7: " + this.domain.accessMap.tsPartStatus7);
 
         this.isSmPartStatusViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmPartStatusViewOnly;
@@ -116,7 +124,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
             this.loadSMPartStatusGrid();
@@ -135,7 +143,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
             this.loadSMPartStatusGrid();
@@ -194,7 +202,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         };
         
         this.smPartStatusService.getPartStatusList(partStatusRequestDTO).subscribe(data => {
-            $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
@@ -214,7 +221,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             "businessUnit": this.domain.supplierBusinessUnit
         };
         const data = await firstValueFrom(this.smPartStatusService.getGVendor(gVendorRequestDto));
-        $log.info("loadGVendor received: " + data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -232,7 +238,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             "RStatus":        'A'
         };
         const data = await firstValueFrom(this.smPartStatusService.getSupplierStatusList(codeRequestDTO));
-        $log.info('Received: ', data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -248,7 +253,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smPartStatusService.getHostOrganizationList(codeRequestDTO));
-        $log.info('Received: ', data);
         if (data.message) {
             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -286,7 +290,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: PartStatusResponseDTO[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -295,15 +298,12 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         };
 
         gridConfig.onCellClick = (e: CellClickEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            $log.info('onCellClick', e);
             if (e.column && (e.column.dataField == "partNumber" || e.column.dataField == "supplierStatus" || e.column.dataField == "hostOrganization" || e.column.dataField == "effectiveFrom" || e.column.dataField == "effectiveTo")) {
                 e.component.selectRows([e.key], false);
             }
         };
 
         gridConfig.onInitNewRow = (e: InitNewRowEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            $log.info('onInitNewRow', e);
-            $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.whoModified = this.userData.loginId;
             e.data.supplierNumber = this.domain.currentSupplierNumber;
@@ -318,20 +318,17 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         };
 
         gridConfig.onRowInserting = (e: RowInsertingEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            $log.info('onRowInserting', e);
             let defer = $.Deferred();
             this.validateNewRow(e, defer);
             e.cancel = defer.promise();
         };
 
         gridConfig.onRowInserted = (e: RowInsertedEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            $log.info('onRowInserted', e);
             e.component.columnOption("partNumber", "allowEditing", false);
             this.dataModified();
         };
 
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            $log.info('onRowUpdating', e);
             e.cancel = true;
             if ((e.oldData.partNumber != e.newData.partNumber) && e.newData.partNumber) {
                 let params: ValidatePartNumberRequestDTO = {
@@ -357,7 +354,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         };
 
         gridConfig.onRowUpdated = (e: RowUpdatedEvent<PartStatusResponseDTO, PartStatusResponseDTO>) => {
-            $log.info('onRowUpdated', e);
             this.domain.dataEdited = true;
         };
 
@@ -528,7 +524,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     deleteRows(rowKeys: PartStatusResponseDTO[]): void {
         rowKeys.forEach(row => {
-            $log.info('clickDelete row', row);
             let index: number = this.smPartStatusGridData.indexOf(row);
             this.smPartStatusGridData.splice(index, 1);
             this.deleteRow(row);
@@ -547,7 +542,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             "hostOrganization": row.hostOrganization
         };
         this.smPartStatusService.deletePartStatus(partStatusDeleteRequestDTO).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
         });
     }
 
@@ -566,7 +561,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     clickAdd(): void {
-        $log.info('clickAdd');
         this.smPartStatusGrid.getGridInstance().addRow();
     }
 

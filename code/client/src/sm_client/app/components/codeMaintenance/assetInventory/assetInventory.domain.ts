@@ -4,6 +4,7 @@ import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { Injectable } from '@angular/core';
 import { AssetInventoryDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryDTO.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AssetInventoryEventType = "TOOL_ENTERED" | "CREATE_DATA"
     | "DELETE_DATA"
@@ -32,7 +33,7 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     userData: any;
     queryData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string};
     mapSource: DataSource;
-    
+
     constructor () {
         super();
         this.active = true;

@@ -1,49 +1,49 @@
-// LINT_TAG C6719B3170EA871576A27F1AF343A8465D5EE669E9FF4E7367073F71B9C2D149
 'use strict';
-import $log from 'hlog';
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ProductGroupListService } from './productGroupList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import { ChProductGroup } from '../../../../common/dataservice/domain/chProductGroup.model';
-import lodash from "lodash"
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'product-group-list',
-	templateUrl: './productGroupList.html'
+	templateUrl: './productGroupList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 export class ProductGroupList extends ProductGroupCommonController implements OnInit, OnDestroy {
-
     productGroupListService: ProductGroupListService;
     productGroupGridContainer: string;
     productGroupListGridGenericName: string;
     productGroupListGridData: ChProductGroup[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     productGroupGridConfig: TipGridConfig<any>;
-    $state: any;
     productGroupGridHelper: GridHelper;
     domain: ProductGroupDomain;
     productGroupGridDataSource: any;
     firstLoad: boolean;
-    
-    
 
-    constructor(productGroupListService: ProductGroupListService, angularDataService: AngularDataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
+    constructor(productGroupListService: ProductGroupListService, angularDataService: AngularDataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         
-        super('productGroupList', angularDataService, uiRouter, productgroupdomain, tipSharedService);
+        super('productGroupList', angularDataService, navigationService, productgroupdomain, tipSharedService, router);
         
         this.productGroupListService = productGroupListService;
-
         this.domain = productgroupdomain;
         this.productGroupListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PRODUCT_GROUP_LIST_GRID_CONTAINER;
         this.productGroupGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PRODUCT_GROUP_LIST_GRID_GENERIC_NAME;
@@ -118,7 +118,6 @@ export class ProductGroupList extends ProductGroupCommonController implements On
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.productGroupGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -135,7 +134,7 @@ export class ProductGroupList extends ProductGroupCommonController implements On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.productgroup.productgroupformview');
+                    this.navToFormViewTab();
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

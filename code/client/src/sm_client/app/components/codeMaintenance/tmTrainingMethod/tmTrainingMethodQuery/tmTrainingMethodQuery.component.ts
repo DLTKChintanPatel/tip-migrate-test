@@ -1,54 +1,50 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { TmTrainingMethodQueryService } from './tmTrainingMethodQuery.service';
+import { Component, ViewChild} from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { TmTrainingMethodQueryService } from './tmTrainingMethodQuery.service';
 import {TmTrainingMethodDomain} from '../tmTrainingMethod.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'tm-training-method-query',
-	templateUrl: './tmTrainingMethodQuery.html'
-  })
-export class TmTrainingMethodQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './tmTrainingMethodQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule, 
+        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CommonModule
+    ]
+})
+export class TmTrainingMethodQuery extends BaseComponentController {
     tmTrainingMethodQueryService: TmTrainingMethodQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: TmTrainingMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmTrainingMethodQueryService: TmTrainingMethodQueryService, angularDataService: AngularDataService, 
-        tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmTrainingMethodQuery", angularDataService, uiRouter, tmTrainingMethodDomain, tipSharedService);
+        tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmTrainingMethodQuery", angularDataService, navigationService, tmTrainingMethodDomain, tipSharedService, router);
         
         this.tmTrainingMethodQueryService = tmTrainingMethodQueryService;
         this.angularDataService = angularDataService;
         this.domain = tmTrainingMethodDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
+    queryData() {
 
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        
         let params = {
             "trainingMethod":     this.domain.queryData.trainingMethod,
             "trainingMethodDesc": this.domain.queryData.trainingMethodDesc,
@@ -71,5 +67,4 @@ export class TmTrainingMethodQuery extends BaseComponentController implements On
                 }
             } );
     }
-
 }

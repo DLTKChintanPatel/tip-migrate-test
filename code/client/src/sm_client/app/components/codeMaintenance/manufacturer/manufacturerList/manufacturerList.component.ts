@@ -1,24 +1,29 @@
-// LINT_TAG 65B9179F1F1439BB4F2AA170DE1D8A5942CA14FE912F17FA65D925BC0D1E72BB
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ManufacturerDomain} from '../manufacturer.domain';
 import { ManufacturerCommonController } from '../manufacturerCommon.controller';
 import { ManufacturerListService } from './manufacturerList.service';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
     selector: 'manufacturer-list',
     templateUrl: './manufacturerList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class ManufacturerList extends ManufacturerCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -26,7 +31,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
     angularDataService: AngularDataService;
     domain: ManufacturerDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     manufacturerGridContainer: string;
     manufacturerGridGenericName: string;
@@ -37,14 +42,14 @@ export class ManufacturerList extends ManufacturerCommonController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(manufacturerListService: ManufacturerListService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('manufacturerList', angularDataService, uiRouter, manufacturerDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('manufacturerList', angularDataService, navigationService, manufacturerDomain, tipSharedService, router);
         
         this.manufacturerListService = manufacturerListService;
         this.angularDataService = angularDataService;
         this.domain = manufacturerDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.manufacturerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURER_GRID_CONTAINER;
@@ -113,7 +118,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -132,7 +137,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
 
             //     let lastSelectedRow = this.domain.currentSelectedRecord;
             //     let keys = dataGrid.getSelectedRowKeys();
-            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}) {
             //         e.component.selectRowsByIndexes(0);
             //         this.manufacturerRowData = e.component.getSelectedRowsData(0)[0];
             //         if (this.manufacturerRowData) {

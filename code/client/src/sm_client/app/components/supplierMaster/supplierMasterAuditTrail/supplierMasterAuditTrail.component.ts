@@ -1,22 +1,24 @@
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { showModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 import { map } from 'rxjs/operators';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SrCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import dxDataGrid, { Column, Row } from 'devextreme/ui/data_grid';
 import { BaseSupplierHistoryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierHistoryListResponseDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { BaseSupplierChildHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierChildHistoryRequestDTO.model';
 import { BaseSupplierHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseSupplierHistoryRequestDTO.model';
 import { SupplierHistoryResponseInt } from 'src/sm_client/app/common/dataservice/dto/supplierHistoryResponseInt.model';
@@ -35,7 +37,6 @@ import { SubtierSupplierHistory } from 'src/sm_client/app/common/dataservice/dto
 import { SupplierSurveyResultsHistory } from 'src/sm_client/app/common/dataservice/dto/supplierSurveyResultsHistory.model';
 import { SupplierHistory } from 'src/sm_client/app/common/dataservice/dto/supplierHistory.model';
 import { SrPnCertParamsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srPnCertParamsResponseDTO.model';
-
 
 export type Tab = {
     name?: string;
@@ -68,7 +69,15 @@ const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER: string = 'N/
 
 @Component({
     selector: 'tip-supplier-master-audit-trail',
-    templateUrl: './supplierMasterAuditTrail.html'
+    templateUrl: './supplierMasterAuditTrail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,        
+        FormsModule,
+        GridComponent,
+        TipDownloadFileComponent
+    ]
 })
 export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit {
     @Input() vari: any;
@@ -138,8 +147,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         this.subtierOptions = [
             { "id": 'P', "value": "Primary" },
             { "id": 'S', "value": "Sub-tier" },
-            { "id": 'B', "value": "Both" },
-        ];
+            { "id": 'B', "value": "Both" }
+    ];
         this.alertUseRateOptions = [ {
             "id":   "O01",
             "name": this.vari[0].OVERALL_1_MONTH
@@ -271,8 +280,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "labelKey":             "SM_STATUS_UPDATE",
             "hasMemoAndAttachment": false,
             "columns":              this.getColumns(TAB_NAME.STATUS_UPDATE),
-        },
-        ];
+        }
+    ];
     }
 
     getUpperListGridConfig(): TipGridConfig<upperListDTO> {
@@ -291,7 +300,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.supplierRevision != this.currentSelectedUpperRow.supplierRevision) {
                 this.currentSelectedUpperRow = e.data;
                 this.loadDataForLowerGrid(this.currentActiveTab.name);
@@ -322,7 +331,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.mainRecordIdentity != this.currentSelectedLowerRow.mainRecordIdentity) {
                 this.currentSelectedLowerRow = e.data;
                 this.loadMemoAndAttachmentForLowerRecord();
@@ -659,8 +668,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang['SM_DATE_SUPPLIER_LAST_LOGGED_IN']
-        },
-        ];
+        }
+    ];
     }
 
     getReportSetupTabColumns(): TipGridColumn[] {
@@ -725,8 +734,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "caption":   lang['SEND_RATING_ALERT_NOTIFICATION'],
             "dataField": "alertRatingPercnt",
-        },
-        ];
+        }
+    ];
     }
 
     getCurrentRatingColumns(): TipGridColumn[] {
@@ -835,8 +844,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "caption":   lang['PCT_IMPROVEMENT'],
             "dataField": "vpercentGoal",
-        },
-        ];
+        }
+    ];
     }
 
     getSurveyTabColumns(): TipGridColumn[] {
@@ -900,8 +909,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "caption":   lang['PERCENT_QUANTITY_PASSED'],
             "dataField": "pcntPassed",
-        },
-        ];
+        }
+    ];
     }
 
     getAddressTabColumns(): TipGridColumn[] {
@@ -1050,8 +1059,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": "center",
             "caption":   lang['USE_FOR_REPORTS'],
             "dataField": "useForReports",
-        },
-        ];
+        }
+    ];
     }
 
     getProcessCapabilitiesColumns(): TipGridColumn[] {
@@ -1122,8 +1131,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'hostOrganization',
             "caption":   lang['HOST_ORGANIZATION']
-        },
-        ];
+        }
+    ];
     }
 
     getPnCertificationColumns(): TipGridColumn[] {
@@ -1180,8 +1189,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
-        },
-        ];
+        }
+    ];
     }
 
     getPartStatusColumns(): TipGridColumn[] {
@@ -1251,8 +1260,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'usesSubTierSuppliers',
             "caption":   lang['USES_SUB_TIER_SUPPLIERS'],
-        },
-        ];
+        }
+    ];
     }
 
     getCommodityColumns(): TipGridColumn[] {
@@ -1288,8 +1297,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
-        },
-        ];
+        }
+    ];
     }
 
     getAssociatedDocColumns(): TipGridColumn[] {
@@ -1358,8 +1367,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang['DATE_PERIODIC_REVIEW_DUE']
-        },
-        ];
+        }
+    ];
     }
 
     getAssociatedSubtiersColumns(): TipGridColumn[] {
@@ -1423,8 +1432,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'supplierType',
             "caption":   lang['SUPPLIER_TYPE']
-        },
-        ];
+        }
+    ];
     }
 
     getStatusUpdateColumns(): TipGridColumn[] {
@@ -1469,8 +1478,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
-        },
-        ];
+        }
+    ];
     }
 
     getUpperGridColumns(): TipGridColumn[] {
@@ -1491,8 +1500,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'whoModified',
             "caption":   lang['REVISED_BY']
-        },
-        ];
+        }
+    ];
     }
 
     showDocumentByRowIndex(rowIndex: number): void {
@@ -1531,4 +1540,4 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             .then(success => success ? this.getPnCertParams() : Promise.resolve(false))
             .then(success => success && this.loadTab(this.tabs[0], true));
     }
-}
+}// Missing CommonModule export

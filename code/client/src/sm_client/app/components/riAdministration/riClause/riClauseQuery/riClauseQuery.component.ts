@@ -1,45 +1,55 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Component, ViewChild} from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { RiClauseQueryService } from './riClauseQuery.service';
 import {RiClauseDomain} from '../riClause.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
-import {ClauseCodeListRequestDTO} from "../../../../common/dataservice/dto/clauseCodeListRequestDTO.model";
+import {ClauseCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import {GenericCodeMaintenanceQueryComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
-
+import {GenericCodeMaintenanceQueryComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'ri-clause-query',
-	templateUrl: './riClauseQuery.html'
-  })
-export class RiClauseQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './riClauseQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
+export class RiClauseQuery extends BaseComponentController {
     riClauseQueryService: RiClauseQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiClauseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
+    
     constructor(riClauseQueryService: RiClauseQueryService, angularDataService: AngularDataService, 
-        riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riClauseQuery", angularDataService, uiRouter, riClauseDomain, tipSharedService);
+        riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riClauseQuery", angularDataService, navigationService, riClauseDomain, tipSharedService, router);
         
         this.riClauseQueryService = riClauseQueryService;
         this.angularDataService = angularDataService;
         this.domain = riClauseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
+    
+    
     ngOnInit(): void {
         super.onInit();
     }

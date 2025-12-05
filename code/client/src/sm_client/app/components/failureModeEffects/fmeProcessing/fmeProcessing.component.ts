@@ -1,7 +1,10 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
@@ -9,30 +12,46 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { FmeTypeDomain } from "../fmeAdministration/moduleSetup/fmeType/fmeType.domain";
 import { FmeProcessingService } from "./fmeProcessing.service";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement, TipQaUiElementId } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiElement, TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { FmeTaskPlanListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model';
 import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
-import { DataSegmentFindFormComponent } from './../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { FmeCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
+import { Subscription } from 'rxjs';
+import { FmeTaskPlanComponent } from '../fmeTaskPlan/fmeTaskPlan.component';
 
 @Component({
     selector: 'fme-processing',
-    templateUrl: './fmeProcessing.html'
+    templateUrl: './fmeProcessing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent,
+        TipValidationTypeInfoComponent,
+        ReassigneeFindFormComponent,
+        FmeTaskPlanComponent
+    ]
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeRecord: ExtendedFmeRecord;
@@ -42,6 +61,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     standardView: TipQaUiElement[];
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
+    private routerSubscription: Subscription;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -59,8 +79,9 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         public failureModeEffectsService: FailureModeEffectsService,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public fmeTypeDomain: FmeTypeDomain) {
-        super('fmeProcessing', failureModeEffectsService, domain, tipSharedService, notificationService);
+        public fmeTypeDomain: FmeTypeDomain,
+        public router: Router) {
+        super('fmeProcessing', failureModeEffectsService, domain, tipSharedService, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -114,16 +135,20 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         });
 
         // Handle return from CA creation - reload FME record to refresh task plan grid with CA numbers
-        this.tipSharedService.uiRouter.transitionService.onSuccess({}, (transition) => {
-            const toState = transition.to();
-            const fromState = transition.from();
+        this.routerSubscription = this.router.events.pipe(
+            filter(event => event instanceof NavigationEnd)
+        ).subscribe((event: NavigationEnd) => {
+            const currentUrl = event.urlAfterRedirects;
 
-            // If returning from CA creation to FME Processing
-            if ((toState.name === 'app.failuremodeeffects.fmetaskplan' ||
-                 toState.name === 'app.failuremodeeffects.fmeprocessing') &&
-                (fromState.name && fromState.name.startsWith('app.correctiveaction'))) {
-                // Trigger FME_RECORD_CHANGED broadcast to reload all child components including task plan grid
-                this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
+            // If navigating to FME Processing or Task Plan
+            if (currentUrl.includes('/failuremodeeffects/fmetaskplan') ||
+                currentUrl.includes('/failuremodeeffects/fmeprocessing')) {
+                // Check if we came from CA (stored in navigation history)
+                const previousUrl = this.tipSharedService.stateInfoService.getPreviousState();
+                if (previousUrl && previousUrl.includes('/correctiveaction')) {
+                    // Trigger FME_RECORD_CHANGED broadcast to reload all child components including task plan grid
+                    this.domain.dispatchEvent(this.BROADCAST_MESSAGES.FME_RECORD_CHANGED);
+                }
             }
         });
 
@@ -135,6 +160,9 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     ngOnDestroy(): void {
+        if (this.routerSubscription) {
+            this.routerSubscription.unsubscribe();
+        }
         super.onDestroy();
     }
 
@@ -284,12 +312,12 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         this.domain.uiLayout = result;
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                 });
@@ -328,7 +356,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -443,7 +471,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
         this.failureModeEffectsService.saveOrUpdateFmeRecord(fmeRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -726,8 +754,8 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         }
 
         if (this.isFromUIConfig && this.fmeTypeDomain) {
-            [ ...this.standardView,
-            ]
+            [ ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;
@@ -758,7 +786,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     openTaskPlanning() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmetaskplan');
+        this.navigate(['/app/failuremodeeffects/fmetaskplan']);
     }
 
     disableAllValidationIcons() {
@@ -777,4 +805,4 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

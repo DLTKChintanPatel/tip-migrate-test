@@ -1,9 +1,9 @@
-// LINT_TAG 7AD01FEB9BE5F4EBCC22E3B22AE2AF702347920B8626C86834F6EEB0DF4FEE0E
-
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { map } from 'rxjs/operators'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
@@ -28,8 +28,16 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
 
 @Component({
     selector: 'tip-mass-reass-comm-for-nc-ca',
-    templateUrl: './massReassCommForNcCa.html'
-  })
+    templateUrl: './massReassCommForNcCa.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        ReassigneeFindFormComponent
+    ]
+})
 export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<any[]>();
@@ -156,7 +164,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         gridConfig['height'] = 275;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let keys = this.documentsListGrid.getGridInstance().getSelectedRowKeys();
             if (keys.length == 0) {
@@ -169,7 +177,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         };
         
         gridConfig.onRowUpdating = (e: RowUpdatingEvent<MassReassCommNcCaRequestObj, MassReassCommNcCaRequestObj>) => {
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             if ((this.moduleType == "NC" && isNullOrEmpty(e.newData.ncWhoResp)) || (this.moduleType == "CA" && isNullOrEmpty(e.newData.caWhoResp))) {
                 this.warningMessage = this.lang.ENTER_VALID_LOGINID_OR_APPROVAL_GROUP;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -394,7 +402,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.approvalLoginIdsListGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -404,7 +412,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.assigneeRowData = e.data;
             }
@@ -453,8 +461,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -526,7 +534,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             "mode": "none"
         };
         gridConfig.onEditingStart = (e: EditingStartEvent<ExtendedValidationReportDTO, ExtendedValidationReportDTO>) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (!e.data.takeConfirmation) {
                 e.cancel = true;
             }
@@ -600,4 +608,4 @@ export interface ExtendedValidationReportDTO extends ValidationReportDTO {
     continue?: boolean;
 }
 
-export type MassReassCommForNcCaEvent = NonconformanceDTO[];
+export type MassReassCommForNcCaEvent = NonconformanceDTO[];// Missing CommonModule export

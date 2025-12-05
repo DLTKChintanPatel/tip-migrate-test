@@ -1,28 +1,29 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../baseComponent.controller";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {SnProcessReportTypeDomain} from "./snProcessReportType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-import $log from "hlog";
-import lodash from "lodash";
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import * as lodash from 'lodash';
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class SnProcessReportTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
     vari: any[];
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, snProcessReportTypeDomain: SnProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, snProcessReportTypeDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, snProcessReportTypeDomain, tipSharedService, router);
 
         this.domain = snProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     setAccess() {
@@ -45,15 +46,15 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.snprocreporttype.snprocreporttypelist');
+        this.navigate(['/app/snprocreporttype/snprocreporttypelist'], {});
     }
 
     navToGeneralTab() {
-        this.uiRouter.stateService.go('app.snprocreporttype.snprocreporttypegeneral');
+        this.navigate(['/app/snprocreporttype/snprocreporttypegeneral'], {});
     }
 
     navToBodyAndClosingTab() {
-        this.uiRouter.stateService.go('app.snprocreporttype.snprocreporttypebody');
+        this.navigate(['/app/snprocreporttype/snprocreporttypebody'], {});
     }
 
     loadSnProcessReportTypeMemoText(memoType, mtsn) {
@@ -94,11 +95,11 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -116,8 +117,8 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.snprocreporttype.snprocreporttypegeneral',
-            'app.snprocreporttype.snprocreporttypebody'
+            '/app/snprocreporttype/snprocreporttypegeneral',
+            '/app/snprocreporttype/snprocreporttypebody'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

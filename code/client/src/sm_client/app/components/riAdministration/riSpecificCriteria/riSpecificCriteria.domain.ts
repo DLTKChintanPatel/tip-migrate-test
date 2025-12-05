@@ -1,19 +1,20 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/RiCriteria.model';
-import lodash from 'lodash';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
+import * as lodash from 'lodash';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/RiCritRequiredTools.model';
+import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { UserData } from 'src/sm_client/app/common/user/user';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes | "COPY_HEADER";
 
@@ -29,6 +30,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     originalGridData: (RiCriteria) [];
     newRecord: boolean;
     queryData: RiSpecificCriteriaQueryData;
+    userData: RiSpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -71,7 +73,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
         this.buIndependent = false;
         this.menuAccessKey = 'RIfrmRICriteria70';
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("app.rispecificcriteria", this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList("/app/rispecificcriteria", this.customTabSettings);
         this.clear();
     }
 
@@ -101,8 +103,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
                 title:  'CRITERIA_USAGE',
                 url:    'usage',
                 name:   'usage',
-            },
-        ]
+            }]
     }
 
     onBusinessUnitUpdated(userData: UserData) {

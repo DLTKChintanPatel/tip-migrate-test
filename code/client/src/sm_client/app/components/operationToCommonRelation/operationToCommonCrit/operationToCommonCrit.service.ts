@@ -1,12 +1,10 @@
-// LINT_TAG C94DCF172FC4D893FADA6552EA38C94545234B0C71B9B51095D8BE703A8F4C72
 'use strict';
-import $log from 'hlog';
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {map} from "rxjs/operators";
-import {OperationToCommonCriteriaRequestDTO} from "../../../common/dataservice/dto/OperationToCommonCriteriaRequestDTO.model";
-import {OperationToCommonCriteriaListRequestDTO} from "../../../common/dataservice/dto/OperationToCommonCriteriaListRequestDTO.model";
-import {OperationCodeRequestDTO} from "../../../common/dataservice/dto/operationCodeRequestDTO.model";
+import {OperationToCommonCriteriaRequestDTO} from "src/sm_client/app/common/dataservice/dto/OperationToCommonCriteriaRequestDTO.model";
+import {OperationToCommonCriteriaListRequestDTO} from "src/sm_client/app/common/dataservice/dto/OperationToCommonCriteriaListRequestDTO.model";
+import {OperationCodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model";
 import {Injectable} from "@angular/core";
 @Injectable({
     providedIn: 'root',

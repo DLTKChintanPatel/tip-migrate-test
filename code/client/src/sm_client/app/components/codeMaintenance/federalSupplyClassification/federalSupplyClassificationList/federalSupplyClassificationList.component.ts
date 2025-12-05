@@ -1,12 +1,11 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FederalSupplyClassificationListService } from './federalSupplyClassificationList.service';
 import {FederalSupplyClassificationDomain, FederalSupplyClassificationDomainEventTypes} from '../federalSupplyClassification.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -14,11 +13,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
 @Component({
 	selector: 'federal-supply-classification-list',
-	templateUrl: './federalSupplyClassificationList.html'
-  })
+	templateUrl: './federalSupplyClassificationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class FederalSupplyClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     federalSupplyClassificationListService: FederalSupplyClassificationListService;
     domain: FederalSupplyClassificationDomain;
@@ -29,8 +31,8 @@ export class FederalSupplyClassificationList extends BaseComponentController imp
 
     constructor(federalSupplyClassificationListService: FederalSupplyClassificationListService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("federalSupplyClassificationList", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("federalSupplyClassificationList", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService, router);
 
         this.federalSupplyClassificationListService = federalSupplyClassificationListService;
 

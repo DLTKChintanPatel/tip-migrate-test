@@ -1,34 +1,41 @@
-// LINT_TAG 885D1B5605DE1E7E618ADFEF66C9ED2E010EA1EC55275DCB8A0888CDF10BEB1D
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
+import { Router } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from './tmJobType.domain';
 import {TmJobTypeService} from './tmJobType.service';
 import { TmJobTypeCommonController } from './tmJobTypeCommon.controller';
-import $log from 'hlog';
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
-
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
 	selector: 'tm-job-type',
-    templateUrl: './tmJobType.html'
+    templateUrl: './tmJobType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],    
   })
   export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeService: TmJobTypeService;
     vari: any[];
     domain: TmJobTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(tmJobTypeService: TmJobTypeService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobType", tmJobTypeService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmJobType", tmJobTypeService,messageDialogBoxService, navigationService, tmJobTypeDomain, tipSharedService, router);
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -47,7 +54,6 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
             this.vari = this.angularDataService.returnLanguage();
         });
     }
-
 
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
@@ -95,7 +101,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
         params.jobTypeRecord.RStatus = (isReactivating) ? "A" : "I";
         this.tmJobTypeService.saveUpdateTmJobCode( params )
             .subscribe( data => {
-                $log.info( 'tmJobCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'tmJobCode: ', data );
                 if ( data.message ) {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);

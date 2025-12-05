@@ -1,10 +1,11 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmTaskPlanTemplateQueryService } from './dmTaskPlanTemplateQuery.service';
 import {DmTaskPlanTemplateDomain} from '../dmTaskPlanTemplate.domain';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
@@ -12,11 +13,23 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
 	selector: 'dm-task-plan-template-query',
-	templateUrl: './dmTaskPlanTemplateQuery.html'
-  })
+	templateUrl: './dmTaskPlanTemplateQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;
@@ -28,8 +41,8 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
 
     constructor(dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("dmTaskPlanTemplateQuery", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super("dmTaskPlanTemplateQuery", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
         this.dmTaskPlanTemplateQueryService = dmTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmTaskPlanTemplateDomain;

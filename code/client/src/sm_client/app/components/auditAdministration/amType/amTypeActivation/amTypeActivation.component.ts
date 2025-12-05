@@ -3,15 +3,30 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-activation',
-    templateUrl: './amTypeActivation.html' 
+    templateUrl: './amTypeActivation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent,
+        LoginIdFindFormComponent
+    ]
 })
 export class AmTypeActivationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     frequencyTypeList: string[];
@@ -28,8 +43,8 @@ export class AmTypeActivationComponent extends AmTypeCommonController implements
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super("amTypeActivation", domain, tipSharedService, amTypeService);
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, public router: Router) {
+        super("amTypeActivation", domain, tipSharedService, amTypeService, navigationService, router);
     }
     
     ngOnInit(): void {
@@ -66,4 +81,4 @@ export class AmTypeActivationComponent extends AmTypeCommonController implements
         this.domain.currentSelectedRecord.typeAdmin = rows[0].loginId;
         this.dataChanged();
     }
-}
+}// Missing CommonModule export

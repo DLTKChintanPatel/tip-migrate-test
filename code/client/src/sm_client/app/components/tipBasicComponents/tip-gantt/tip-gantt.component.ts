@@ -1,19 +1,24 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { DxGanttComponent } from 'devextreme-angular';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GanttChartDataDTO } from 'src/sm_client/app/common/dataservice/dto/ganttChartDataDTO.model';
 import { GanttChartExportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ganttChartExportRequestDTO.model';
 import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
 import { TipGanttConfig, TipGanttDefaultConfigOptions, TipGanttDependency, TipGanttExportConfig, TipGanttId, TipGanttTask } from './tip-gantt.types';
-
+import { CommonModule } from '@angular/common';
+import { DxGanttModule } from 'devextreme-angular/ui/gantt';
 
 @Component({
   selector: 'tip-gantt',
   templateUrl: './tip-gantt.component.html',
-  styleUrls: ['./tip-gantt.component.scss']
+  styleUrls: ['./tip-gantt.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxGanttModule
+  ]
 })
 export class TipGanttComponent implements OnInit {
   static APPEND_SPACE = " ";
@@ -144,7 +149,7 @@ export class TipGanttComponent implements OnInit {
       tasks = ganttComponent.getGanttTasks();
     }
     if (angularDataService != null) {
-      $log.info(tasks, exportConfig);
+      // TODO: Fix hlog usage - $log.info(tasks, exportConfig);
       let taskListWithUniqueTaskTitle = TipGanttComponent.appendSpaceToMakeUniqueTaskTitle(tasks);
       let params = TipGanttComponent.getRequestParamsForExport(taskListWithUniqueTaskTitle, exportConfig.headerFields, exportConfig.footerFields);
       angularDataService.exportGanttChart(params).subscribe(result => {
@@ -159,7 +164,7 @@ export class TipGanttComponent implements OnInit {
         document.body.removeChild(dllink);
       });
     } else {
-      $log.info("Report cannot be exported. No angular data service found.");
+      // TODO: Fix hlog usage - $log.info("Report cannot be exported. No angular data service found.");
     }
   }
 
@@ -177,7 +182,6 @@ export class TipGanttComponent implements OnInit {
     });
     return taskListWithUniqueTaskTitle;
   }
-
 
   /**
    *

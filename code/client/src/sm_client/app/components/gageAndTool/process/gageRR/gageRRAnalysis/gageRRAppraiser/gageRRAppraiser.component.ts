@@ -1,9 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { GageRRAppraiserService } from "./gageRRAppraiser.service";
 import { GageRRCommonController } from "../../gageRRCommon.controller";
 import { GageRRDomain } from "../../gageRR.domain";
@@ -13,12 +15,19 @@ import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/fi
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 
 @Component({
     selector: 'gage-rr-appraiser',
     templateUrl: './gageRRAppraiser.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent
+    ],
 })
 
 export class GageRRAppraiser extends GageRRCommonController implements OnInit, OnDestroy{
@@ -26,7 +35,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     angularDataService: AngularDataService;
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     idx: number;
 
@@ -41,13 +50,13 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     }
 
     constructor(gageRRAppraiserService: GageRRAppraiserService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gageRRAppraiser", angularDataService, uiRouter, gageRRDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gageRRAppraiser", angularDataService, navigationService, gageRRDomain, tipSharedService, router);
         this.gageRRAppraiserService = gageRRAppraiserService;
         this.angularDataService = angularDataService;
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, (event) => {
@@ -82,7 +91,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         params.gtrrsn = this.domain.currentSelectedRecord.gtrrsn;
         let self = this;
         this.gageRRAppraiserService.getGageRrDetailsResults(params).subscribe(data => {
-            $log.info("getGageRrDetailsResults", data);
+            // TODO: Fix hlog usage - $log.info("getGageRrDetailsResults", data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -164,7 +173,7 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     }
 
     testChanged(arr) {
-        $log.info("testChanged:", arr);
+        // TODO: Fix hlog usage - $log.info("testChanged:", arr);
         // recompute visible
         let detail = this.domain.details[arr[0]];
         let trial = detail.trial[arr[1]];
@@ -204,11 +213,11 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
     }
 
     cleanup(eventType, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -222,4 +231,4 @@ export class GageRRAppraiser extends GageRRCommonController implements OnInit, O
         }
         return true;
     }
-}
+}// Missing CommonModule export

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { StateParams } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using Angular Router
+import { Router, ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ComponentRefDesFromBOMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/componentRefDesFromBOMRequestDTO.model';
@@ -14,27 +15,27 @@ import { WorkOrderSnOperationsListRequestDTO } from 'src/sm_client/app/common/da
 import { TestInspectValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectValidationRequestDTO.model';
 import { TestInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectSaveRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { SfeTestInspCreateSetup, ShopFloorWorkOrderStep } from '../../shopFloorExecution.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { WorkOrderOperationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderOperationRequestDTO.model';
 import { ValidatePNReqestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model';
 import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Injectable({
     providedIn: "root"
 })
 export class SfeTestInspectCreateService {
-    constructor(private angularDataService: AngularDataService) {}
+    constructor(private angularDataService: AngularDataService, router: Router, private activatedRoute: ActivatedRoute) {}
 
-    getTestInspectCreateSetup(domain: ShopFloorExecutionDomain, entryStateParams: StateParams, parms: TestInspectCreateSetupRequestDTO): Promise<SfeTestInspCreateSetup> {
+    getTestInspectCreateSetup(domain: ShopFloorExecutionDomain, entryStateParams: any, parms: TestInspectCreateSetupRequestDTO): Promise<SfeTestInspCreateSetup> {
         return new Promise(resolve => {
             let data = domain.getData();
             if (data && data.gWorkOrders) {
+                // MIGRATION: UI-Router StateParams replaced with Angular Router params
                 data.ncsn = entryStateParams ? entryStateParams.ncsn : '';
                 resolve(data);
             } else {
@@ -96,7 +97,6 @@ export class SfeTestInspectCreateService {
         })
     }
 
-  
     getStandardRemarkMemo(qryParms: { standardTextMtsn: any; businessUnit: any; }) {
         let parms: MemoRequestDTO = {
             "rStatus":      'A',
@@ -106,7 +106,6 @@ export class SfeTestInspectCreateService {
         };
         return this.angularDataService.getStandardRemarkMemo(parms);
     }
-    
 
     appendStandardRemarkModalValue(standardRemarkAttachSettings: TipAttachmentSettings, resultAttachSettings: TipAttachmentSettings, 
         standardTextAttachTemplate: number): void {
@@ -187,7 +186,6 @@ export class SfeTestInspectCreateService {
     checkPartNumber(params: ValidatePNReqestDTO) {
         return this.angularDataService.checkPartNumber(params).pipe(map(response => response.body));
     }
-    
 
     //******************************************************************************************************
     // misc functions from controller
@@ -213,7 +211,6 @@ export class SfeTestInspectCreateService {
         })
     }
 
-    
     // End controller init functions
     //******************************************************************************************
 

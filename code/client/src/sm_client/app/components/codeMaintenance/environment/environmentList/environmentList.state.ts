@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {EnvironmentList} from './environmentList.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EnvironmentList } from './environmentList.component';
 
-export const environmentListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.environment.environmentlist",
-  url: "/environmentlist",
+export const environmentListRoute: Route = {
+  path: 'environmentlist',
   component: EnvironmentList
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.environment.environmentlist"
+UI-Router: url: "/environmentlist"
+Angular Router: path: "environmentlist"
+*/

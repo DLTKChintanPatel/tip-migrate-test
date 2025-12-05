@@ -1,31 +1,34 @@
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
 import {FormsModule} from "@angular/forms";
-import {ItemMasterControlState} from "./itemMasterControl.state";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {ItemMasterControlState} from [state file];
 import {ItemMasterControl} from "./itemMasterControl.component";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
-import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipInfoDrilldownModule} from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
     imports: [
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                ItemMasterControlState
-            ]
-        }),
-        TipAttributeDirectivesModule,
-        TipAttachmentBarModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        TipAttributeDirectivesModule, TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
         CommonModule,
         TipInfoDrilldownModule,
+        ItemMasterControl
     ],
-    declarations: [ItemMasterControl]
 })
 class ItemMasterControlModule {
 }

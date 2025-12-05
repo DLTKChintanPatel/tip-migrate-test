@@ -1,12 +1,20 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { WorkInstructionListComponent } from "./workInstructionList.component";
-import { WorkInstructionListState } from "./workInstructionList.state"
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// import { WorkInstructionListState } from "./workInstructionList.component"; // State not exported from component
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
 @NgModule({
     imports: [
         CommonModule,
@@ -14,18 +22,12 @@ import { WorkInstructionListState } from "./workInstructionList.state"
         DxCheckBoxModule,
         GridModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                WorkInstructionListState
-              ]
-        })
-
-    ],
-    declarations: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         WorkInstructionListComponent
     ],
-    
+    declarations: [
+    ],
 })
-class WorkInstructionListModule {};
+export class WorkInstructionListModule {}
 
-export { WorkInstructionListModule };

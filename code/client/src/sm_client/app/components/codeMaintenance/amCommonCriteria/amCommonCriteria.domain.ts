@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { AmCommCrit } from '../../../common/dataservice/domain/AmCommCrit.model';
+import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AmCommonCriteriaDomainEventTypes = DomainEventTypes;
 
@@ -41,15 +41,14 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     ipDto: string;
     critCode: string;
     critDesc: string;
-   
 
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmCommCrit389';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.amcommoncriteria", "COMMON_CRITERIA");
-        this.tabInfoList[2].url = "app.amcommoncriteria.amcommoncriteriadetail";
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/amcommoncriteria", "COMMON_CRITERIA");
+        this.tabInfoList[2].url = "/app/amcommoncriteria/amcommoncriteriadetail";
         this.clear();
     }
 
@@ -133,15 +132,15 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
         this.histReactivate = 'F';
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         this.memoText = '';
         this.memoTextEdited = true;
         this.critCode = '';
         this.critDesc = '';
        
         return {
-            "whoModified": userData.loginId,
-            "businessUnit": userData.businessUnit,
+            "whoModified": queryData.loginId,
+            "businessUnit": queryData.businessUnit,
             "attachmentGrp": 0,
             "attachmentGrpTemplate": 0,
             "amCommCritPk": 0,
@@ -192,7 +191,6 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     }
 
 }
-
 
 interface QueryType {
     critCode?: string;

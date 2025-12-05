@@ -1,22 +1,25 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { FmeReports }  from './fmeReports.component';
-import { fmeReportsState } from './fmeReports.state';
-import { FmeTrackingReportModule } from "./fmeTrackingReport/fmeTrackingReport.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { FmeReports } from "./fmeReports.component";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FmeTrackingReportModule,
-    UIRouterModule.forChild({
-      states: [
-        fmeReportsState
-      ]
-    })
-  ],
-  declarations: [ FmeReports ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
+        FmeReports
+    ],
 })
 class FmeReportsModule { }
 

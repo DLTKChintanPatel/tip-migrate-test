@@ -1,11 +1,10 @@
-// LINT_TAG 62E8FE1C7B4E0811940288DB3DFBA7DD605A1B23B25A518A33249D7F30F19B2D
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { FindSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/findSupplierRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 @Injectable({
     providedIn: 'root',
 })
@@ -62,8 +61,7 @@ export class RIAssociatedSubTierSuppliersListingService {
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      ['SM_MRP_STATUS']
-            },
-        ];
+            }];
         return columns;
     }
    

@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, QueryList, ViewChildren } from "@angular/core";
+import { DxHtmlEditorModule, DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../../dmProcess.domain";
 import { DmProcessService } from "../../dmProcess.service";
@@ -19,7 +20,6 @@ import { FracasIdentifierFindFormComponent, fracasIdentifierFindFormEvent } from
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { DmTypeDomain } from "src/sm_client/app/components/codeMaintenance/dmType/dmType.domain";
 import { copyProperties, isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
-import { StateParams } from "@uirouter/core";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import lodash from "lodash";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -51,7 +51,7 @@ import { DocumentFamilyViewRequestDTO } from "src/sm_client/app/common/dataservi
 import { DocumentFamilyNodeView } from "src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model";
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableOptions, TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
@@ -61,7 +61,6 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 import { DmRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmRecordGetRequestDTO.model";
-import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { AuditFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.component";
@@ -76,18 +75,50 @@ import {
     TipLinkedNcCreationPromptComponent
 } from "../../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { FileFormComponent, FileFormParamsType, FileFormSubmitEvent } from "src/sm_client/app/components/common/findFormAngular/fileForm/fileForm.component";
-import { DmNotificationListRequestDTO } from "../../../../../common/dataservice/service/dmNotificationListRequestDTO.model";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { DmNotificationListRequestDTO } from "src/sm_client/app/common/dataservice/service/dmNotificationListRequestDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'dmParentDocument',
-    templateUrl: './dmParentDocument.html'
+    templateUrl: './dmParentDocument.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent,
+    FormsModule,
+    CommonModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+    TipAdminUiDrawerComponent,
+    TipUiSortableComponent,
+    TipQaUiComponent,
+    GridComponent,
+    TipNodeViewComponent,
+    TipZoomMemoFormComponent,
+    ProjectFindFormComponent,
+    ContractFindFormComponent,
+    ProgramFindFormComponent,
+    DepartmentFindFormComponent,
+    DmCategoryFindFormComponent,
+    ProductGroupFindFormComponent,
+    ProductSubGroupFindFormComponent,
+    KeywordFindFormComponent,
+    FactoryFindFormComponent,
+    FracasIdentifierFindFormComponent,
+    DataSegmentFindFormComponent,
+    TipLinkedNcCreationPromptComponent,
+    TipDownloadFileComponent,
+    FileFormComponent
+    ]
 })
 export class DmParentDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    
+
     @ViewChild('keyWordDmGrid') keyWordDmGrid: GridComponent;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -96,7 +127,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     angularDataService: AngularDataService;
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
         this.projectFindForm.componentSetter(element);
-    } 
+    }
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
         this.contractFindForm.componentSetter(element);
@@ -150,14 +181,14 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild('checkOutCommentsContainer') checkOutCommentsComponent: DxHtmlEditorComponent;
     @ViewChild('checkInCommentsContainer') checkInCommentsComponent: DxHtmlEditorComponent;
-    
+
 	criticalView: TipQaUiElement[] = [];
 	projectView: TipQaUiElement[] = [];
 	classificationView: TipQaUiElement[] = [];
 	linkView: TipQaUiElement[] = [];
 	confManagementView: TipQaUiElement[] = [];
 	nonconfomView: TipQaUiElement[] = [];
-    
+
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsProjectView: TipUiSortableOptions;
@@ -173,7 +204,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     showChartView: string = "true";
     dropAutoLink: boolean = false;
     keywordEditable: boolean = false;
-    stateParams: StateParams;
+    stateParams: any;
     dmsn: number;
     keywordDmGridConfig: TipGridConfig<DmDocumentToKeyword>;
     createdNcsn: number;
@@ -208,9 +239,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     displayCheckInModalResolve:(value: {success: boolean, comment: string}) => void;
     displayUndoCheckOutModalResolve:(value: boolean) => void;
 
-	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain,
-        public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService) {
-        super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService);
+	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain, public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService, protected router: Router) {
+        super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.notificationService = notificationService;
         this.angularDataService = angularDataService;
@@ -224,28 +254,28 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.initAttachmentBars();
         this.domain.updateDmType = this.updateDMType.bind(this);
         this.domain.openZoomMemoForm = this.openZoomMemoForm.bind(this);
-        
+
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "DM_PROCESS_SAVE", () => {
             this.process();
         });
-        
+
         this.subscribeToEventQueueService(this.dmTypeDomain, "RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
-        
+
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             if(!this.dmsn) {
-                this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+                this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
             }
         });
-        
+
         this.subscribeToEventQueueService(this.domain, "DM_SAVE_CHANGES", () => {
             this.saveData();
         });
-        
+
         this.subscribeToEventQueueService(this.domain, "DM_CANCEL_CHANGES", () => {
             this.cancelChanges();
         });
@@ -258,7 +288,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.subscribeToEventQueueService(this.dmTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (this.stateParams.ncsn) {
             this.createdNcsn = this.stateParams.ncsn;
             this.stateParams.ncsn = null;
@@ -345,7 +375,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.loadCommentData(this.domain.dmData.dmRecord);
             if (this.domain.dmData.keyword && this.domain.dmData.keyword.length > 0) {
                 this.dmDocumentToKeywordList = this.domain.dmData.keyword;
-            } 
+            }
         }
         this.recordLockCheck();
 
@@ -418,11 +448,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmapprovals");
+                        this.navigate(['/app/documentmanagement/dmprocess/dmapprovals']);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigate(['/app/documentmanagement/dmprocess/dmrelease']);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigate(['/app/documentmanagement/dmprocess/dmrelease']);
                     }
                 }
             });
@@ -791,7 +821,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         params.fromDmEvaluation = true;
 
         params.dmsn = params.dmsn ?? 0;
-        
+
         params.userAcceptedWarnings = this.userAcceptedAllWarnings;
         this.validateFields().then(success => {
             if (success) {
@@ -976,12 +1006,12 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
            });
           return;
         }
-        
+
         let promise2 = this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'dm/printReportHeader', fields: params}).then(() => this.downloadFile(this.domain.dmData.dmRecord));
         Promise.all( [ promise2 ] ).then( () => {
             this.refreshNotificationListAfterDownload(paramsNotification);
         });
-        
+
     }
 
     downloadFile(data: DmDocument): Promise<boolean> {
@@ -1007,7 +1037,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 this.showWarningMessage(data.message);
             }else{
                 this.domain.dmData.dmNotoficationsList = data.dmNotifications;
-            } 
+            }
         });
     }
 
@@ -1100,7 +1130,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         } else {
             this.messageDialogBoxService.show(this.getVariMessage('ENTER_FILE_STATUS_COMMENT'), MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.OK) {
-                    showModal("#checkOutModal")
+                    showModal("#checkOutModal");
                 }
             });
         }
@@ -1131,7 +1161,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         } else {
             this.messageDialogBoxService.show(this.getVariMessage('ENTER_FILE_STATUS_COMMENT'), MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.OK) {
-                    showModal("#checkInModal")
+                    showModal("#checkInModal");
                 }
             });
         }
@@ -1440,7 +1470,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.checkInFileChooser.addEventListener('change', (evt) => {
             let selectedFiles: FileList = (evt.target as HTMLInputElement).files;
             // this.handleFiles(selectedFiles);  METHOD not found
-            (evt.target as HTMLInputElement).value = null; 
+            (evt.target as HTMLInputElement).value = null;
         }, false);
         this.checkInFileChooser.click();
     }
@@ -1695,7 +1725,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     showTaskPlanning(): void {
         this.saveData(true);
-        this.uiRouter.stateService.go("app.documentmanagement.dmprocess.dmtaskplan");
+        this.navigate(['/app/documentmanagement/dmprocess/dmtaskplan']);
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -2017,9 +2047,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.dmTypeDomain.saveDataDisable = false;
             this.dmTypeDomain.edited = true;
 
-
             this.setIsRequireForOwnerAndAuthorBasedOnDrawerView();
-            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, 
+            uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView,
                 [this.criticalView, this.projectView, this.classificationView, this.linkView, this.confManagementView, this.nonconfomView]);
         }
     }
@@ -2709,8 +2738,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "TASK_PLAN_REQUIRED"
-            },
-        ];
+            }
+    ];
 
         this.projectView = [
             {
@@ -2838,8 +2867,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isValidationIconVisible": true,
                 "maxlength":               20,
                 "helpdoc_key":             "PROGRAM_CODE"
-            },
-        ];
+            }
+    ];
         this.classificationView = [
             {
                 "id":                      "dmTypeCode",
@@ -2912,8 +2941,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "CLOSURE_COMMENTS"
-            },
-        ];
+            }
+    ];
         this.linkView = [
             {
                 "id":                      "docLinkFrom",
@@ -3009,8 +3038,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RELINK_BUTTON"
-            },
-        ];
+            }
+    ];
         this.nonconfomView = [
             {
                 "id":                      "ncnumber",
@@ -3075,8 +3104,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_CLOSED"
-            },
-        ];
+            }
+    ];
         this.confManagementView = [
             {
                 "id":                      "cmNumber",
@@ -3141,8 +3170,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_CLOSED"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromUIConfiguration && this.dmTypeDomain) {
             [ ...this.criticalView,
@@ -3242,7 +3271,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                                 this.domain.saveDataDisable = true;
                                                 this.domain.resetDmData();
-                                                this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                                this.navigate([this.goingToStateWithoutSaving]);
                                             });
                                         }
                                     }
@@ -3252,8 +3281,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                 }
                 //this.domain.lockedByOther = false;

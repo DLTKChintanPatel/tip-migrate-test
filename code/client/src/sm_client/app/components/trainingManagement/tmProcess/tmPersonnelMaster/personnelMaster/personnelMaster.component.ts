@@ -1,17 +1,19 @@
-// LINT_TAG 38D28280486028296D0B842C264C944A4FFE9D719442FD1D92977F295F3FA90B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { PersonnelMasterService } from './personnelMaster.svc';
-import { LoginIdFindFormComponent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { PersonnelClassFindFormComponent } from '../../../../common/findFormAngular/personnelClassFindForm/personnelClassFindForm.component';
-import { PersonnelTypeFindFormComponent } from '../../../../common/findFormAngular/personnelTypeFindForm/personnelTypeFindForm.component';
-import { WorkCenterFindFormComponent } from '../../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { TipInfoDrilldownComponent } from '../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PersonnelClassFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelClassFindForm/personnelClassFindForm.component';
+import { PersonnelTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelTypeFindForm/personnelTypeFindForm.component';
+import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -24,10 +26,24 @@ import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCe
 import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'personnel-master',
-    templateUrl: './personnelMaster.html'
+    templateUrl: './personnelMaster.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        PersonnelClassFindFormComponent,
+        PersonnelTypeFindFormComponent,
+        WorkCenterFindFormComponent,
+        TipInfoDrilldownComponent
+    ],    
 })
 export class PersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -54,8 +70,8 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     personnelMasterService: PersonnelMasterService;
     workCenterMRUValues: string[];
     
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, personnelMasterService: PersonnelMasterService, tipSharedService: TipSharedService) {
-        super( 'personnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, personnelMasterService: PersonnelMasterService, tipSharedService: TipSharedService, router: Router) {
+        super( 'personnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService, router);
         this.domain = tmPersonnelMasterDomain;
         this.personnelMasterService = personnelMasterService;
     }
@@ -200,11 +216,11 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                super.cleanup();
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

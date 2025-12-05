@@ -1,24 +1,29 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { GAgentOverwriteSettings } from "src/sm_client/app/common/dataservice/domain/gAgentOverwriteSettings.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
 import { GetAgentOverwriteSettingsResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsResponseDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { overwriteSettingsService } from "./overwriteSettings.service";
 
-
-
 @Component({
     selector: 'over-write-settings',
-    templateUrl: './overwriteSettings.html'
-})
+    templateUrl: './overwriteSettings.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     gridAgentOverwriteSettingsContainer: string;
@@ -28,10 +33,9 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
     queryData: AgentInfoDTO;
 
     constructor(private overwriteSettingsService: overwriteSettingsService ,public domain: ConfigurationInterfaceDomain,
-        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService) {
-        super("overwriteSettings",configurationInterfaceService,  domain, tipSharedService);
+        tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, router: Router) {
+        super("overwriteSettings",configurationInterfaceService,  domain, tipSharedService, router);
     }
-
 
     ngOnInit(): void {
         super.onInit();
@@ -52,7 +56,7 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
         this.userData = this.angularDataService.getUser().getUserData();
         this.queryData = {};
         this.gridAgentOverwriteSettingsContainer = GRID_CONTAINERS_GENERIC_NAMES.GRID_AGENT_OVERWRITE_SETTINGS_CONTAINER;
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.agentData) {
             this.queryData = stateParams.agentData;
         } 
@@ -121,4 +125,4 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
             });
     }
 
-}
+}// Missing CommonModule export

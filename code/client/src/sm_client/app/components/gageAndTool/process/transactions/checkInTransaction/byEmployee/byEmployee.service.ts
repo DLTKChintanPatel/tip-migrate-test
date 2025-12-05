@@ -1,4 +1,3 @@
-// LINT_TAG DE27561635A60EAEE23A7D4825993C39F8FB7208982FB1CFF9CF1A7E0A9A52D7
 'use strict';
 
 import { Injectable } from "@angular/core";
@@ -9,7 +8,7 @@ import { GetAssetStatusListRequestDTO } from "src/sm_client/app/common/dataservi
 import { GetAssetStatusListResponseDTO } from "src/sm_client/app/common/dataservice/dto/getAssetStatusListResponseDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
-import { GtToolCriticalityRequestDTO } from "../../../../../../common/dataservice/dto/gtToolCriticalityRequestDTO.model";
+import { GtToolCriticalityRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtToolCriticalityRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -172,9 +171,7 @@ export class CheckInTransactionByEmployeeService {
                 alignment: 'center',
                 dataField: 'priority',
                 caption: lang["PRIORITY"]
-            },
-            
-        ];
+            }];
         return columns;
     }
 

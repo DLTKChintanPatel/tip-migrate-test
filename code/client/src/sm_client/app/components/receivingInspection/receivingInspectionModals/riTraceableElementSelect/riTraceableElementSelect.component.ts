@@ -1,9 +1,10 @@
-// LINT_TAG 352BB105376EADB7ABD55AFAF6098DD8345892D771219B4E74F0EAD7E07FEA37
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
 
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -11,17 +12,24 @@ import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { RiTracebleElementSelectService } from './riTraceableElementSelect.service';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RISerialNumber } from '../RISerialNumber/RISerialNumber.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
 
 @Component({
     selector: 'ri-traceable-element-select-modal',
-    templateUrl: './riTraceableElementSelect.html'
+    templateUrl: './riTraceableElementSelect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        RISerialNumber
+    ]
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
@@ -46,8 +54,8 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     currentScope: RiTraceableElementSelect;
 
     constructor(public domain: ReceivingInspectionDomain,  public riTraceableElementSelectService: RiTracebleElementSelectService,
-        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-		super('riTraceableElementSelect', receivingInspectionService, domain, notificationService, tipSharedService, false);
+        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
+		super('riTraceableElementSelect', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -69,7 +77,6 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
 
     loadTraceableElementGrid() {
         this.riTraceableElementSelectGridConfig = this.getTraceableElementGridConfig(this.vari[0]);
@@ -161,7 +168,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
-            $log.debug('onContentReady', e);
+            // TODO: Fix hlog usage - $log.debug('onContentReady', e);
             e.component.selectRowsByIndexes([0]);
             this.currentSelectedTraceableElement = e.component.getSelectedRowsData()[0] ? e.component.getSelectedRowsData()[0] : {};
             this.selectionChanged(this.currentSelectedTraceableElement);
@@ -208,5 +215,4 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
 
     }
 }
-
 

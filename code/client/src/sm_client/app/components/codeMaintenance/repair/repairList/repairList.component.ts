@@ -1,25 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RepairListService } from './repairList.service';
 import {RepairDomain, RepairDomainEventTypes} from '../repair.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GtRepairCdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtRepairCdResponseDTO.model';
-
-
 @Component({
 	selector: 'repair-list',
-	templateUrl: './repairList.html'
-  })
+	templateUrl: './repairList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class RepairList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     repairListService: RepairListService;
     domain: RepairDomain;
@@ -30,8 +31,8 @@ export class RepairList extends BaseComponentController implements OnInit, OnDes
 
     constructor(repairListService: RepairListService, angularDataService: AngularDataService,
         repairDomain: RepairDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("repairList", angularDataService, uiRouter, repairDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("repairList", angularDataService, navigationService, repairDomain, tipSharedService, router);
 
         this.repairListService = repairListService;
 

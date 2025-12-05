@@ -1,21 +1,24 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StandardDispositionListService } from './standardDispositionList.service';
 import {StandardDispositionDomain, StandardDispositionDomainEventTypes} from '../standardDisposition.domain';
-import {UIRouter} from '@uirouter/angular';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
-
 @Component({
 	selector: 'standard-disposition-list',
-	templateUrl: './standardDispositionList.html'
-  })
+	templateUrl: './standardDispositionList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class StandardDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardDispositionListService: StandardDispositionListService;
     domain: StandardDispositionDomain;
@@ -26,8 +29,8 @@ export class StandardDispositionList extends BaseComponentController implements 
 
     constructor(standardDispositionListService: StandardDispositionListService, angularDataService: AngularDataService,
         standardDispositionDomain: StandardDispositionDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("standardDispositionList", angularDataService, uiRouter, standardDispositionDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("standardDispositionList", angularDataService, navigationService, standardDispositionDomain, tipSharedService, router);
 
         this.standardDispositionListService = standardDispositionListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.STANDARD_DISPOSITION_LIST_GRID_CONTAINER;

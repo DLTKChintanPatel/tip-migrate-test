@@ -1,9 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -16,33 +17,54 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
 import { GTaskPlanTemplateLowerListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerListResponseDTO.model';
 import { GTaskPlanTemplateUpperResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model';
 import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { isNullOrEmpty } from './../../../../utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'dm-task-plan-template-form-view',
-    templateUrl: './dmTaskPlanTemplateFormView.html'
+    templateUrl: './dmTaskPlanTemplateFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        DxTextBoxModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        ReassigneeFindFormComponent,
+        DmTaskCodeFindFormComponent,
+        DxRadioGroupModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;
     angularDataService: AngularDataService;
     domain: DmTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     relationDataEdited: boolean;
     dmTaskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
@@ -79,8 +101,8 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmTaskPlanTemplateFormView", angularDataService, uiRouter, dmTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmTaskPlanTemplateFormView", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService, router);
 
         this.dmTaskPlanTemplateFormViewService = dmTaskPlanTemplateFormViewService;
         this.domain = dmTaskPlanTemplateDomain;
@@ -95,9 +117,21 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.dmTaskPlanTemplateLowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER;
         this.dmTaskPlanTemplateLowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME;
         this.relationNewRecord = false;
-        this.selectedRelation = null;
+        this.selectedRelation = {};
         this.record = {};
         this.multiSelectFormViewFindForm = false;
+
+        // Initialize objects to prevent undefined errors
+        this.instructionAttachmentSettings = {
+            isViewOnly: false,
+            moduleType: "G",
+            canInsertAttachment: true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
+            businessUnit: this.userData?.businessUnit || '',
+            attachmentGrp: 0
+        };
     }
 
     ngOnInit(): void {
@@ -295,7 +329,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             });
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.setRelationRecord(e.data);
@@ -313,7 +347,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
                 e.cancel = true;
             } else {
@@ -321,7 +355,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.dataField == "taskSequence") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.taskSequence = args.value;
@@ -821,7 +855,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             
             this.dmTaskPlanTemplateFormViewService.saveOrUpdateGTaskPlanTemplateUpper(params)
                 .subscribe(data => {
-                    $log.info('saveUpdateDmTaskPlanTemplate: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveUpdateDmTaskPlanTemplate: ', data);
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -844,11 +878,11 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

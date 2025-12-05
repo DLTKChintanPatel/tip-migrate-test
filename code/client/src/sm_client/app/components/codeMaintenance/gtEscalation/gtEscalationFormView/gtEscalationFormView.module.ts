@@ -1,8 +1,15 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { gtEscalationFormViewState } from './gtEscalationFormView.state';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GtEscalationFormView } from './gtEscalationFormView.component';
 import { DevExtremeModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
@@ -14,24 +21,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    CommonModule,
-    LoginIdFindFormModule,
-    TipInfoDrilldownModule,
-    TipDateFieldModule,
-    GridModule,
-    DevExtremeModule,
-    UIRouterModule.forChild({
-      states: [
-        gtEscalationFormViewState
-      ]
-    }),
-  ],
-  declarations: [GtEscalationFormView]
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        CommonModule,
+        LoginIdFindFormModule,
+        TipInfoDrilldownModule,
+        TipDateFieldModule,
+        GridModule,
+        DevExtremeModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        GtEscalationFormView
+    ],
 })
 class GtEscalationFormViewModule { }
 

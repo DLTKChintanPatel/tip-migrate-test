@@ -20,9 +20,9 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { ncPredispPopup4 } from './popup-list/ncPredispPopup4';
 import { ncPredispPopup1 } from './popup-list/ncPredispPopup1';
 import { ncGenPopup1 } from './popup-list/ncGenPopup1';
-import { MESSAGE_DIALOG_BOX, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ncPurchasingPopup1 } from './popup-list/ncPurchasingPopup1';
 import { ncDisPopup1 } from './popup-list/ncDisPopup1';
 import { ncPredispPopup3 } from './popup-list/ncPredispPopup3';

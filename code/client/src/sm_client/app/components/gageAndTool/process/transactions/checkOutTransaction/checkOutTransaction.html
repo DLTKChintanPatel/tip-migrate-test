@@ -61,36 +61,36 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutEmp233 || userData.gtData.gtAccessMap.GTfrmCheckOutEmp233.accessType != 'E'">
+            <li role="presentation" routerLinkActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutEmp233 || userData.gtData.gtAccessMap.GTfrmCheckOutEmp233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_2" attr.title="{{vari[0].OUT_BY_EMPLOYEE}}"
-                    class="inner_tab wrap-lablel" uiSref="app.gtcheckouttransaction.outbyemployee"
+                    class="inner_tab wrap-lablel" [routerLink]="['/app/gtcheckouttransaction/outbyemployee']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].OUT_BY_EMPLOYEE}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutSupplier233 || userData.gtData.gtAccessMap.GTfrmCheckOutSupplier233.accessType != 'E'">
+            <li role="presentation" routerLinkActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutSupplier233 || userData.gtData.gtAccessMap.GTfrmCheckOutSupplier233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_3" attr.title="{{vari[0].OUT_TO_SUPPLIER}}"
-                    class="inner_tab wrap-lablel" uiSref="app.gtcheckouttransaction.outtosupplier"
+                    class="inner_tab wrap-lablel" [routerLink]="['/app/gtcheckouttransaction/outtosupplier']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].OUT_TO_SUPPLIER}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233 || userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233.accessType != 'E'">
+            <li role="presentation" routerLinkActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233 || userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_1" attr.title="{{vari[0].OUT_TO_CUSTOMER}}"
-                    class="inner_tab wrap-lablel" uiSref="app.gtcheckouttransaction.outtocustomer"
+                    class="inner_tab wrap-lablel" [routerLink]="['/app/gtcheckouttransaction/outtocustomer']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].OUT_TO_CUSTOMER}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 || userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType != 'E'">
+            <li role="presentation" routerLinkActive="active" [hidden]="!userData.gtData || !userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 || userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_4" attr.title="{{vari[0].TRANSFER_OUT}}"
-                    class="inner_tab wrap-lablel" uiSref="app.gtcheckouttransaction.outtotransfer"
+                    class="inner_tab wrap-lablel" [routerLink]="['/app/gtcheckouttransaction/outtotransfer']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].TRANSFER_OUT}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>
 

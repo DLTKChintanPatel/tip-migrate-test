@@ -1,26 +1,30 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular";
 import { CmTypeRelTaskPlanTemplateComponent } from './cmTypeRelTaskPlanTemplate.component';
-import { cmTypeRelTaskPlanTemplateState } from './cmTypeRelTaskPlanTemplate.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TaskPlanTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.module";
+import { TaskPlanTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxTextBoxModule,
-    TaskPlanTemplateFindFormModule,
-    UIRouterModule.forChild({
-      states: [ cmTypeRelTaskPlanTemplateState ],
-    }),
-  ],
-  declarations: [CmTypeRelTaskPlanTemplateComponent],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxTextBoxModule,
+        TaskPlanTemplateFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        CmTypeRelTaskPlanTemplateComponent
+    ],
 })
 class CmTypeRelTaskPlanTemplateModule { }
 

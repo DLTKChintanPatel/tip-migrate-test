@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -11,10 +10,11 @@ import { TmSkillToPrereqSkill } from 'src/sm_client/app/common/dataservice/domai
 import { TmSkillToProc } from 'src/sm_client/app/common/dataservice/domain/tmSkillToProc.model';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
-import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { TM_SKILL_LEVEL_TABS } from '../../../common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { TM_SKILL_LEVEL_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmSkillLevelDomainEventTypes = DomainEventTypes | 'OPEN_AUDIT_TRAIL' | 'DATA_DELETED_OR_REACTIVATED';
 
@@ -79,7 +79,7 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'TMfrmGInspSkillLevel571';
-        this.tabInfoList = this.getDefaultTabInfoList("app.trainingmanagement.tmskilllevel", "detail", "training");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/trainingmanagement/tmskilllevel", "detail", "training");
         this.clear();
     }
 
@@ -225,27 +225,25 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     }
 
     getDefaultTabInfoList(baseUrl: string, skillLevelDetailUrl: string, skillLevelTrainingUrl: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
                 "name":     TM_SKILL_LEVEL_TABS.QUERY,
-                "url":      baseUrl + "query",
+                "url":      baseUrl + "/tmskilllevelquery",
                 "title":    "QUERY"
             },
             {
                 "name":     TM_SKILL_LEVEL_TABS.LIST,
-                "url":      baseUrl + "list",
+                "url":      baseUrl + "/tmskilllevellist",
                 "title":    "LIST"
             },
             {
                 "name":     TM_SKILL_LEVEL_TABS.FORM_VIEW,
-                "url":      baseUrl + skillLevelDetailUrl,
+                "url":      baseUrl + "/tmskilllevel" + skillLevelDetailUrl,
                 "title":    "SKILL_LEVEL"
             },
             {
                 "name":     TM_SKILL_LEVEL_TABS.TRAINING,
-                "url":      baseUrl + skillLevelTrainingUrl,
+                "url":      baseUrl + "/tmskilllevel" + skillLevelTrainingUrl,
                 "title":    "SKILL_TRAINING"
             }
         ]

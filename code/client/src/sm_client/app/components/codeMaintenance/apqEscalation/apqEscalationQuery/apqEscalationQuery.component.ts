@@ -1,47 +1,58 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { ApqEscalationQueryService } from './apqEscalationQuery.service';
 import {ApqEscalationDomain} from '../apqEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
-import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ApqListEscalationRequestDTO.model';
+import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqListEscalationRequestDTO.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'apq-escalation-query',
-	templateUrl: './apqEscalationQuery.html'
-  })
+	templateUrl: './apqEscalationQuery.html',
+    standalone: true,
+    imports: [
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationQueryService: ApqEscalationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     apqTypeList: ApqType[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(apqEscalationQueryService: ApqEscalationQueryService, angularDataService: AngularDataService, 
-        apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqEscalationQuery", angularDataService, uiRouter, apqEscalationDomain, tipSharedService);
+        apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("apqEscalationQuery", angularDataService, navigationService, apqEscalationDomain, tipSharedService, router);
         
         this.apqEscalationQueryService = apqEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = apqEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     
     }
@@ -62,7 +73,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
         };
         this.apqEscalationQueryService.getApqTypeListforCurrentBu(request)
             .subscribe(data => {
-                $log.info('Received: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -77,7 +87,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
                 }
             });
 
-        
     }
 
     queryData(){
@@ -93,7 +102,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
             };
             this.apqEscalationQueryService.getApqListForEscApq(params)
                 .subscribe(data => {
-                    $log.info('APQList: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -110,7 +118,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
         }
     }
 
-
     selectAllOpenStatus() {
         if (!this.domain.allOpenStatusSelected) {
             this.domain.queryData.selectedStatus = [ "NEW", "WA", "WP", "WCL" ];
@@ -125,6 +132,5 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     getButtonText() {
         return this.domain.allOpenStatusSelected == false ?  this.vari[0].ALL_OPEN : this.vari[0].CLEAR;
     }
-
 
 }

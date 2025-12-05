@@ -1,19 +1,23 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { ProgramToNotificationRelationListComponent } from "./programToNotificationRelationList.component";
-import { programToNotificationRelationListState } from "./programToNotificationRelationList.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
-        UIRouterModule.forChild({
-          states: [
-            programToNotificationRelationListState
-          ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
         GenericCodeMaintenanceListModule,
+        ProgramToNotificationRelationListComponent
     ],
-    declarations: [ ProgramToNotificationRelationListComponent ],
 })
 
 class ProgramToNotificationRelationListModule { }

@@ -1,33 +1,54 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmSpecificCriteriaQueryService } from './amSpecificCriteriaQuery.service';
 import {AmSpecificCriteriaDomain} from '../amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AuditTypeFindFormComponent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
-import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { AuditTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
+import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.controller';
-import { ProcessFindFormComponent, ProcessFindFormEvent } from '../../../common/findFormAngular/processFindForm/processFindForm.component';
+import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxCheckBoxModule } from 'devextreme-angular';
 @Component({
 	selector: 'am-specific-criteria-query',
-	templateUrl: './amSpecificCriteriaQuery.html'
+	templateUrl: './amSpecificCriteriaQuery.html',
+    standalone: true,
+    imports: [
+    FormsModule,
+    CommonModule,
+    TipTrimSpaceModule,
+    TipAttributeDirectivesModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    PartNumberFindFormComponent,
+    SupplierFindFormComponent,
+    LocationFindFormComponent,
+    AuditTypeFindFormComponent,
+    ProcessFindFormComponent
+  ]
   })
 export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];
     domain: AmSpecificCriteriaDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
 	@ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
@@ -40,12 +61,12 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     siteCodeList: string[];
 
     constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, angularDataService: AngularDataService, 
-        amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amSpecificCriteriaQuery", angularDataService, uiRouter, amSpecificCriteriaDomain, tipSharedService);
+        amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amSpecificCriteriaQuery", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService, router);
         
         this.angularDataService = angularDataService;
         this.domain = amSpecificCriteriaDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.siteCodeList = [];
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -63,7 +84,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         if (this.domain.queryData.partNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
@@ -92,7 +113,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
         };
         this.amSpecificCriteriaQueryService.queryAmSpecificCriteria(params)
             .subscribe( data => {
-                $log.info( 'amSpecificCriteriaList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'amSpecificCriteriaList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

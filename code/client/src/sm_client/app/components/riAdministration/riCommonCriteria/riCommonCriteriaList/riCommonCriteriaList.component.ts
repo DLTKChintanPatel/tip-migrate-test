@@ -1,22 +1,30 @@
-import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaListService } from './riCommonCriteriaList.service';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
-import lodash from 'lodash';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import * as lodash from 'lodash';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ri-common-criteria-list',
-	templateUrl: './riCommonCriteriaList.html'
-  })
+	templateUrl: './riCommonCriteriaList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class RiCommonCriteriaList extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
 	riCommonCriteriaListGridContainer: string;
 	riCommonCriteriaListGenericName: string;
@@ -30,9 +38,8 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     @ViewChild(GridComponent) riCommonCritGrid: GridComponent;
 	gridDataSource: TipGridDataSource<RiCommCrit>;
 
-	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-	public riCommonCriteriaListService: RiCommonCriteriaListService, public riCommonCriteriaService: RiCommonCriteriaService) {
-		super("riCommonCriteriaList", domain, tipSharedService, riCommonCriteriaService);
+	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaListService: RiCommonCriteriaListService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
+		super("riCommonCriteriaList", domain, tipSharedService, riCommonCriteriaService, router);
 
 		this.userData = this.angularDataService.getUser().getUserData();
     }
@@ -106,7 +113,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
 			this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true, // to enforce at least one record is selected in the grid
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
@@ -117,7 +124,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
                 this.domain.originalRecord = lodash.cloneDeep(e.selectedRowsData[0]);
@@ -160,6 +167,6 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     }
 
     navigateToDetailPage() {
-        this.uiRouter.stateService.go( 'app.ricommoncriteria.ricommoncriteriadetail' );
+        this.navigate(['/app/ricommoncriteria/ricommoncriteriadetail']);
     }
 }

@@ -1,42 +1,44 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { NotificationService } from "../../../common/notification/notification.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
-import { CaPwadmin } from "../../../common/dataservice/domain/caPwadmin.model";
+import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
 import { CaDiscrepancyService } from "./caDiscrepancy.service";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
-import { AcIds } from "src/sm_client/app/common/dataservice/domain/AcIds.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent,gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { AcIds } from "src/sm_client/app/common/dataservice/domain/acIds.model";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent,gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
-import { DxHtmlEditorComponent } from "devextreme-angular";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { DxHtmlEditorComponent, DxTextBoxModule } from "devextreme-angular";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { Ca6mPopUpComponent } from "../ca6mPopUp/ca6mPopUp.component";
 import { SupplierRecoveryDocTypeResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model";
@@ -45,16 +47,38 @@ import { CaTypeHist } from "src/sm_client/app/common/dataservice/domain/caTypeHi
 import { getAdditionalDmWhereUsedData, prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
-import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-
+import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
 @Component({
 	selector: 'ca-discrepancy',
 	templateUrl: './caDiscrepancy.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipZoomMemoFormComponent,
+        DataSegmentFindFormComponent,
+        ReassigneeFindFormComponent,
+        Ca6mPopUpComponent,
+        CaSupplierRecoveryPopUpComponent,
+        TipValidationTypeInfoComponent,
+		TipQaUiComponent,
+		TipUiSortableComponent,
+		TipValidationTypeInfoComponent,
+		TipAttachmentBarComponent,
+		DataSegmentFindFormComponent,
+		DxTextBoxModule
+    ]
 })
 export class CaDiscrepancyComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	caData: CaData;
 	caRecord: ExtendedCaRecord;
 	caPwadmin: CaPwadmin;
@@ -102,7 +126,6 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
 
-
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
 	@ViewChild('caTypeUpdateListGrid') caTypeUpdateListGrid: GridComponent;
@@ -125,11 +148,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 	@ViewChild(CaSupplierRecoveryPopUpComponent) caSupplierRecoveryPopUpComponent: CaSupplierRecoveryPopUpComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService,
-		private caDiscrepancyService: CaDiscrepancyService) {
-		super('caDiscrepancy', domain, tipSharedService, notificationService, correctiveActionService);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caDiscrepancyService: CaDiscrepancyService, router: Router) {
+        super('caDiscrepancy', domain, tipSharedService, notificationService, correctiveActionService, router);
 
 		this.caData = this.domain.getCaData();
         this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
@@ -146,7 +166,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	ngOnInit(): void {
 		super.onInit();
 		this.isFromCaUIConfig = false;
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.domain.sName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.setIsStatusViewOnly(false);
 		this.domain.addedNewLine = false;
@@ -167,7 +187,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+				this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -175,13 +195,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+				this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 			});
 		}
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
 			this.domain.clearMemoText();
-			this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
@@ -210,7 +230,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.domain.clearMemoText();
-			this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 	}
 
@@ -451,7 +471,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				if (result && lodash.isString(result.layoutObject)) {
 					let uiLayoutObj = JSON.parse(result.layoutObject);
 					if (uiLayoutObj) {
-						$log.info("Loading custom layout from server");
+						// TODO: Fix hlog usage - $log.info("Loading custom layout from server");
 						let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.responseActionView, uiLayoutObj.containmentActionView, uiLayoutObj.riskAssessmentView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
 						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView]);
 						if (uiLayoutObj.generalView) {
@@ -474,9 +494,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						}
 					}
 				} else {
-					$log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
+					// TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + caType);
 					if (result && result.message) {
-						$log.warn("Error from server on uiLoad: ", result.message);
+						// TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
 					}
 				}
 
@@ -561,7 +581,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	updateViews(): void {
-		$log.info('updateViews');
+		// TODO: Fix hlog usage - $log.info('updateViews');
 		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
 		this.loadCustomElementsData(this.caLineItem.caLetter);
 		this.forcedProcessCode();
@@ -582,12 +602,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	updateViewsSave(): void {
-		$log.info('updateViews');
-		this.domain.setIsCaCreating(false);
-		this.domain.setIsCaUpdating(false);
-		if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-			this.unlockCa(this.domain.getCaRecord().casn);
-		}
+		// TODO: Fix hlog usage - $log.info('updateViews');
+		this.caDataWasSaved();
 		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
 		this.forcedProcessCode();
 		this.formatDate();
@@ -866,8 +882,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isLookupIconVisible": false,
 				"isNullIconVisible": false,
 				"isValidationIconVisible": false
-			},
-		];
+			}
+    ];
 		this.containmentActionView = [
 			{
 				"id": "containmentText",
@@ -958,8 +974,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isNullIconVisible": false,
 				"isValidationIconVisible": false,
 				"helpdoc_key": "CONTAINMENT_IMPLEMENTED"
-			},
-		];
+			}
+    ];
 
 		this.riskAssessmentView = [
 			{
@@ -1054,8 +1070,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isNullIconVisible": false,
 				"isValidationIconVisible": false,
 				"helpdoc_key": "DATE_COMPLETED"
-			},
-		];
+			}
+    ];
 
 		if (this.isFromCaUIConfig && this.caTypeDomain) {
 			[...this.generalView,
@@ -1366,7 +1382,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			} else {
 				this.setScreenViewOnly();
 				this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-				this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+				this.navigate(['error'], { "data": this.warningMessage });
 			}
 		}
 	}
@@ -1635,7 +1651,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"loginId": this.userData.loginId,
 			"reassignTo": reassignTo,
 		};
-        $log.info( "processToWCA:params", params );
+        // TODO: Fix hlog usage - $log.info( "processToWCA:params", params );
         this.caDiscrepancyService.processCa( params ).subscribe( data => {
             let message = data.message;
             if ( message ) {
@@ -1656,11 +1672,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.setCurrentRecord( this.caData.caResults, true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
-							this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
+							this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
 						} else {
 							let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
 							params.autoDisplayPopup82 = isautoDisplayPopup82;
-							this.tipSharedService.uiRouter.stateService.go( 'app.correctiveaction.cacausecorrectiveaction', params );
+							this.navigate(['/app/correctiveaction/cacausecorrectiveaction'], params);
 						}
 					}
 				});
@@ -1700,7 +1716,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			"businessUnit": this.caType.businessUnit,
 			"layoutObject": uiLayoutString
 		};
-		$log.info("UI Layout save obj:", params);
+		// TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
 		super.saveUILayout(params).then(result => {
 			if (result.message) {
 				this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -1776,7 +1792,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					} else {
 						return firstValueFrom(this.caDiscrepancyService.saveCaDiscrepancy(params))
 							.then(data => {
-								$log.info('Received: ', data);
+								// TODO: Fix hlog usage - $log.info('Received: ', data);
 								let message = data.message;
 								if (message) {
 									if (message.indexOf("exception") >= 0) {
@@ -1807,11 +1823,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.domain.setHeaderInfo(this.caRecord);
 											this.domain.setCaRecord(this.caRecord);
 											this.domain.caData.caResults = this.caRecord;
-											this.domain.setIsCaUpdating(false);
-											this.tipSharedService.uiRouter.stateService.go("app.correctiveaction.caidentification", {});
+											this.navigate(['/app/correctiveaction/caidentification'], {});
+											this.caDataWasSaved();
+											// Navigation already handled by this.navigate() above
 										}
 									}
-									this.caDataCopy = lodash.cloneDeep(this.caData);
+									this.caDataWasSaved();
 									let isautoDisplayPopup82 = shouldCheckAutoDisplay && this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
 									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem.caLetter)) {
 										this.domain.firstLetterAdded = false;
@@ -1901,7 +1918,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         //showModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                this.navigate([this.goingToStateWithoutSaving], {});
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -1922,7 +1939,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		    this.caDiscrepancyService.getCaTypeCurrentList("T")
 		        .subscribe( data => {
-		            $log.info( 'Received: ', data );
+		            // TODO: Fix hlog usage - $log.info( 'Received: ', data );
 		            if ( data.message ) {
 						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 		            } else {
@@ -1982,7 +1999,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	clickPrevious(): void {
-		$log.info('clickPrevious');
+		// TODO: Fix hlog usage - $log.info('clickPrevious');
 		if (this.currentLetterScope.currentNumber <= 0) {
 			return;
 		}
@@ -2003,7 +2020,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	clickNext(): void {
-		$log.info('clickNext');
+		// TODO: Fix hlog usage - $log.info('clickNext');
 		if (this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber >= 701
 			|| this.currentLetterScope.currentNumber >= this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
 			return;
@@ -2026,7 +2043,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	clickFirst(): void {
-		$log.info('clickFirst');
+		// TODO: Fix hlog usage - $log.info('clickFirst');
 		if (this.currentLetterScope.currentNumber <= 0) {
 			return;
 		}
@@ -2047,7 +2064,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	clickLast(): void {
-		$log.info('clickLast');
+		// TODO: Fix hlog usage - $log.info('clickLast');
 		if (this.currentLetterScope.currentNumber < 0 || this.currentLetterScope.currentNumber == 701 || this.currentLetterScope.currentNumber == this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
 			return;
 		}
@@ -2057,7 +2074,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	clickAdd() {
-		$log.info('clickAdd');
+		// TODO: Fix hlog usage - $log.info('clickAdd');
 		if (this.currentLetterScope.letterHighest === 'ZZ') {
 			this.warningMessage = 'You have already created the maximum number of CA Lines. Please delete one and try again.';
 			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2138,7 +2155,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	clickDelete () {
-        $log.info( 'clickDelete' );
+        // TODO: Fix hlog usage - $log.info( 'clickDelete' );
         if ( this.currentLetterScope.currentNumber !== this.getNumberFromLetter( this.currentLetterScope.letterHighest ) ) {
 			const message = this.getVariMessage('DELETE_THE_NEXT_LETTER_BEFORE_CURRENT_LETTER_CA');
 			this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2173,7 +2190,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 
     clickCancel () {
-        $log.info( 'clickCancel' );
+        // TODO: Fix hlog usage - $log.info( 'clickCancel' );
         this.domain.clearMemoText();
         this.caLineItem = this.caDiscrepancyData.calineD[this.currentLetterScope.currentNumber] = jQuery.extend( true, {}, this.caLineItemOrig );
         this.updateViews();
@@ -2396,7 +2413,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	getStandardTextMemo(selectedRowData: GStandardText): Promise<void> {
-		$log.info('getStandardTextMemo()', JSON.stringify(selectedRowData));
+		// TODO: Fix hlog usage - $log.info('getStandardTextMemo()', JSON.stringify(selectedRowData));
 		let standardTextMemoReqDto: MemoRequestDTO = {
 			"moduleType": 	'G',
 			"rStatus": 	  	'A',
@@ -2453,7 +2470,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         gridConfig.columns = this.caDiscrepancyService.getStandardTextGridColumns( this.vari[0] );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
 			e.component.selectRowsByIndexes([0]);
             let keys = e.component.getSelectedRowKeys();
@@ -2465,7 +2482,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if ( typeof e === 'object' && e.selectedRowsData[0] ) {
                 this.getStandardTextMemo( e.selectedRowsData[0] );
             }
@@ -2623,9 +2640,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         };
         this.caDiscrepancyService.getCaClsLetter( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-					this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+					this.navigate(['error'], { "data": data.message });
                 } else {
                     if (data && data.calineCls) {
                         this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
@@ -2640,7 +2657,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                         if ( params1.mtsn != null && params1.mtsn != 0 ) {
                             this.caDiscrepancyService.getMemoText(params1).subscribe(data1 => {
                                 if ( data1.message ) {
-									this.tipSharedService.uiRouter.stateService.go('error', { "data": data1.message });
+									this.navigate(['error'], { "data": data1.message });
                                 } else {
                                     this.closureCommentsModel = data1.text;
                                 }
@@ -2675,9 +2692,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                 this.openCaSupplierRecoveryPopUp();
             } else if (this.caData.caTypes.typeDisPopup == 82) {
 				this.openPopup82(this.isStatusViewOnly, this.caRecord, (this.caType.frcCmpltDisPop === 'T') ? true : false, this.caLineItem.caLetter);
-	    } else {
-                this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
-            }
+			} else {
+					this.openCaPopup(this.caData.caTypes.typeDisPopup, !this.isPopupEditable("NEW", this.caData.caTypes.editPopupWoReverseDisc), this.caRecord, this.caData.caTypes.frcCmpltDisPop == 'T', this.caLineItem.caLetter);
+			}
         }
     }
 
@@ -2826,7 +2843,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 
 	cleanup(eventType, event) {
-		$log.info("cleanup eventType =" + eventType);
+		// TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
 		switch (eventType) {
 			case "stateChange":
 				if (event) {
@@ -2848,14 +2865,14 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					}
 				}
 				super.cleanup();
-				$log.info("goingtostate=", event.goingToState);
+				// TODO: Fix hlog usage - $log.info("goingtostate=", event.goingToState);
 				// this.saveData();
-				if ((!event.goingToState.includes("app.correctiveaction") || event.goingToState.includes("app.correctiveaction.calist")) && this.caRecord && this.caRecord.casn) {
+				if ((!event.goingToState.includes("/app/correctiveaction") || event.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord && this.caRecord.casn) {
 					super.unlockCa(this.caRecord.casn);
 				} else {
 					this.updateMemosTextForLetter();
 				}
-				if (!event.goingToState.includes("app.correctiveaction")) {
+				if (!event.goingToState.includes("/app/correctiveaction")) {
 					this.domain.setCaReturnState(null);
 					this.domain.clearPreviousStateData();
 				}
@@ -2905,4 +2922,5 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	canEditDateContainmentDue(): boolean {
 		return this.caRecord && this.caLineItem.containImplemented == 'F' && this.caRecord.caStatus == 'NEW' && this.caPwadmin?.allowDateContainEdit == "T";
 	}
+
 }

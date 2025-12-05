@@ -1,23 +1,23 @@
 'use strict';
 import { Injectable } from "@angular/core";
-import { SfeClock } from '../../common/dataservice/domain/sfeClock.model';
-import { NonconformanceDTO } from '../../common/dataservice/dto/nonconformanceDTO.model';
-import { NcPwadmin } from '../../common/dataservice/domain/ncPwadmin.model';
-import { SnUpperLevel } from '../../common/dataservice/domain/snUpperLevel.model';
-import { SnPwadmin } from '../../common/dataservice/domain/snPwadmin.model';
-import { NcSQMListDTO } from '../../common/dataservice/dto/ncSQMListDTO.model';
-import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query-builder.types';
-import { NcTypeExtDTO } from '../../common/dataservice/dto/ncTypeExtDTO.model';
-import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
-import { NcProcessReport } from '../../common/dataservice/domain/ncProcessReport.model';
-import { GetNcTypeToNcProcessReportTypeDTO } from '../../common/dataservice/dto/getNcTypeToNcProcessReportTypeDTO.model';
-import { Nonconform } from '../../common/dataservice/domain/nonconform.model';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { CaPwadmin } from '../../common/dataservice/domain/caPwadmin.model';
-import { NclineD } from '../../common/dataservice/domain/nclineD.model';
+import { SfeClock } from 'src/sm_client/app/common/dataservice/domain/sfeClock.model';
+import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
+import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
+import { SnUpperLevel } from 'src/sm_client/app/common/dataservice/domain/snUpperLevel.model';
+import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
+import { NcSQMListDTO } from 'src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model';
+import { QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
+import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model';
+import { GetNcTypeToNcProcessReportTypeDTO } from 'src/sm_client/app/common/dataservice/dto/getNcTypeToNcProcessReportTypeDTO.model';
+import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
+import { NclineD } from 'src/sm_client/app/common/dataservice/domain/nclineD.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { StepOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
 import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
@@ -31,8 +31,9 @@ import { SupplierContactDTO } from '../../common/dataservice/dto/supplierContact
 import { GManufacturer } from '../../common/dataservice/domain/gManufacturer.model';
 import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 import { NcTypeListModal } from '../common/ncTypeListModal/ncTypeListModal.component';
+import { DomainInterface } from "../../interfaces/domain.interface";
 
-export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED" 
+export type NcDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "SET_SCREEN_VIEW_ONLY" | "POP_UP_DATA_OK_CLICKED" | "RECORD_REFRESHED" | "POP_UP_DATA_CANCEL_CLICKED";
 
 export type CreateTcModalRecord = {
@@ -46,25 +47,25 @@ export type CreateTcModalRecord = {
 })
 export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
     private readonly KEY_NAME = 'compositeKey';
-    ncResults: NcSQMListDTO[]; 
+    ncResults: NcSQMListDTO[];
     ncData: ExtendedNonconformanceDTO;
     siState: string;
-    ncType: NcTypeExtDTO; 
+    ncType: NcTypeExtDTO;
     isNcNonTraceble: boolean;
     isNcLotControlled: boolean;
     isNcSerialized: boolean;
-    highestLetter: string; 
+    highestLetter: string;
     isStateFromNcUIConfig: boolean;
     currentNcRecordIndex: number;
-    currentGridResults: NcSQMListDTO[]; 
+    currentGridResults: NcSQMListDTO[];
     selectedListRow: NcSQMListDTO;
     pwAdmin: NcPwadmin = {};
     processEnabled: boolean;
     reassignEnabled: boolean;
     lockedNcsn: number;
     modLinkList: string[];
-    currentSelectedLetter: string; 
-    currentSelectedLine: number; 
+    currentSelectedLetter: string;
+    currentSelectedLine: number;
     ncTypeObject: NcTypeExtDTO;
     hasCaNumber: boolean;
     ncRecord: Nonconform;
@@ -92,7 +93,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     isNcCreateInit: boolean;
     ncTypeModified: boolean;
     recordLockStatusMessage: string;
-    externalDomain: ShopFloorExecutionDomain; 
+    externalDomain: ShopFloorExecutionDomain;
     dispositionManagerDispositionChanged: boolean;
     sfeWorkOrder: ShopFloorWorkOrderItem;
     sfeOperation: ShopFloorOperationInfo;
@@ -152,7 +153,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         "poNumber":     string;
         "partFamily":   string;
         "partRevision": string;
-        "lotResult":    string 
+        "lotResult":    string
     };
     headerInfo: {
         revision?: number;
@@ -187,7 +188,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     popupOkClickedData: popupOkClickType;
     defaultContacts: SupplierContactDTO[];
     isRecordRefreshing: boolean = false;
-    
+
     ncListForDownload: NcSQMListDTO[];
     copyNcTaskPlan: boolean = false;
     isFromChildNc: boolean;
@@ -214,14 +215,14 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         };
         this.clear();
     }
-    
+
     onBusinessUnitUpdated(userData: any): void {
         this.setUserData(userData)
     }
 
     setUserData(userData: any): void {
         this.userData = userData;
-    }   
+    }
 
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)

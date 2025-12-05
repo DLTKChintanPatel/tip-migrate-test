@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
 import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
 import { TipAttachmentBarService } from './tip-attachment-bar.service';
+import { CommonModule } from '@angular/common';
 
 export type TipAttachmentModuleType = "RI" | "G" | "AC" | "AM" | "CA" | "CH" | "DM" | "GT" | "IP" | "NC" | "SN" | "SPC" | "SR" | "TM" | "TCM" | "APQ" | "FME" | string;
 export interface TipAttachmentCoreSetting {
@@ -165,7 +166,11 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
 // This component is a wrapper to support changes in the reference of attachment settings
 @Component({
   selector: 'tip-attachment-bar',
-  templateUrl: './tip-attachment-bar.component.html'
+  templateUrl: './tip-attachment-bar.component.html',
+  standalone: true,
+  imports: [
+        CommonModule, TipAttachmentBarCoreComponent
+    ]
 })
 export class TipAttachmentBarComponent implements OnChanges {
     @Input() settings: TipAttachmentSettings;
@@ -261,6 +266,5 @@ export class TipAttachmentBarComponent implements OnChanges {
       }
     }
 }
-
 
 export type TipAttachmentBarSaveAttachmentGrpEvent = number;

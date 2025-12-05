@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChangeClassificationQuery} from './changeClassificationQuery.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChangeClassificationQuery } from './changeClassificationQuery.component';
 
-export const changeClassificationQueryState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.changeclassification.changeclassificationquery",
-  url: "/changeclassificationquery",
+export const changeClassificationQueryRoute: Route = {
+  path: 'changeclassificationquery',
   component: ChangeClassificationQuery
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.changeclassification.changeclassificationquery"
+UI-Router: url: "/changeclassificationquery"
+Angular Router: path: "changeclassificationquery"
+*/

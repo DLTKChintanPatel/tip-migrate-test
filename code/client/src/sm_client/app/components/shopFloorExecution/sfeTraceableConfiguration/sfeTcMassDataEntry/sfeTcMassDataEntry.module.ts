@@ -1,11 +1,17 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { sfeTcMassDataEntryState } from "./sfeTcMassDataEntry.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -14,11 +20,8 @@ import { sfeTcMassDataEntryState } from "./sfeTcMassDataEntry.state";
         GridModule,
         TipUiSortableModule,
         TipQaUiModule,
-        UIRouterModule.forChild({
-          states: [
-            sfeTcMassDataEntryState
-          ]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([])  // No component found
+    ]
 })
 export class SfeTcMassDataEntryModule {}

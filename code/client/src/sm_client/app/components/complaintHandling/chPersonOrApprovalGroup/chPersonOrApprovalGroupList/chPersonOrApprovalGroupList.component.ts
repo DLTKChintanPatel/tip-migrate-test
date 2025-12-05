@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChPersonOrApprovalGroupListService } from './chPersonOrApprovalGroupList.service';
 import {ChPersonOrApprovalGroupDomain, ChPersonOrApprovalGroupDomainEventTypes, RecordType} from '../chPersonOrApprovalGroup.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
-import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 @Component({
 	selector: 'ch-person-or-approval-group-list',
-	templateUrl: './chPersonOrApprovalGroupList.html'
-  })
+	templateUrl: './chPersonOrApprovalGroupList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class ChPersonOrApprovalGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService;
     domain: ChPersonOrApprovalGroupDomain;
@@ -29,8 +31,8 @@ export class ChPersonOrApprovalGroupList extends BaseComponentController impleme
 
     constructor(chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService, angularDataService: AngularDataService,
         chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chPersonOrApprovalGroupList", angularDataService, uiRouter, chPersonOrApprovalGroupDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chPersonOrApprovalGroupList", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService, router);
 
         this.chPersonOrApprovalGroupListService = chPersonOrApprovalGroupListService;
 

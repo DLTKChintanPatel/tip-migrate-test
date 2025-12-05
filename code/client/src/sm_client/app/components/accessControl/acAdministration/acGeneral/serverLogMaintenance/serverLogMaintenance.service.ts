@@ -9,7 +9,6 @@ import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/a
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { LOGGING_LEVEL } from 'src/sm_client/app/components/common/enums-angular';
 
-
 @Injectable({
     providedIn: 'root',
 })
@@ -41,8 +40,7 @@ export class ServerLogMaintenanceService {
                             { "key": LOGGING_LEVEL.DEBUG, "value": LOGGING_LEVEL.DEBUG },
                             { "key": LOGGING_LEVEL.INFO, "value": LOGGING_LEVEL.INFO },
                             { "key": LOGGING_LEVEL.ERROR, "value": LOGGING_LEVEL.ERROR },
-                            { "key": LOGGING_LEVEL.TRACE, "value": LOGGING_LEVEL.TRACE },
-                        ],
+                            { "key": LOGGING_LEVEL.TRACE, "value": LOGGING_LEVEL.TRACE }],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     },
@@ -59,8 +57,7 @@ export class ServerLogMaintenanceService {
                     "allowSorting":   false,
                     "allowFiltering": false,
                     "allowEditing":   false,
-                },
-        ]
+                }]
         return columns;
     }
 

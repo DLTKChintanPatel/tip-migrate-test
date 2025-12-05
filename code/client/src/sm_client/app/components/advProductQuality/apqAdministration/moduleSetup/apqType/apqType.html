@@ -67,46 +67,46 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_apq_type_list" attr.title="{{(domain.showHistory ? vari[0].HISTORY : vari[0].APQ_TYPE_LIST)}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypelist" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_apq_type_list" attr.title="{{(domain.showHistory ? vari[0].HISTORY : vari[0].APQ_TYPE_LIST)}}" class="inner_tab wrap-label" routerLink="/app/apqtype/apqtypelist" aria-controls="tab_disposition" role="tab">
                     {{domain.showHistory ? vari[0].HISTORY : vari[0].APQ_TYPE_LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypeactivation" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" routerLink="/app/apqtype/apqtypeactivation" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypevoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" routerLink="/app/apqtype/apqtypevoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
                     {{vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
-            <li role="presentation"  uiSrefActive="active">
-                <span uiSref="app.apqtype.apqtyperelations" style="display: none"></span>
-                <a id="nav_tab_apq_type_relations" attr.title="{{vari[0].APQ_TYPE_RELATIONS}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtyperelations.apqtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+            <li role="presentation"  routerLinkActive="active">
+                <span routerLink="/app/apqtype/apqtyperelations" style="display: none"></span>
+                <a id="nav_tab_apq_type_relations" attr.title="{{vari[0].APQ_TYPE_RELATIONS}}" class="inner_tab wrap-label" routerLink="/app/apqtype/apqtyperelations/apqtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
                     {{vari[0].APQ_TYPE_RELATIONS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" >
-                <span uiSref="app.apqtype.apqtypenotifications" style="display: none"></span>
-                <a id="nav_tab_apq_notifications" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypenotifications.apqnotification" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active" >
+                <span routerLink="/app/apqtype/apqtypenotifications" style="display: none"></span>
+                <a id="nav_tab_apq_notifications" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" routerLink="/app/apqtype/apqtypenotifications/apqnotification" aria-controls="tab_disposition" role="tab">
                     {{vari[0].NOTIFICATIONS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_apq_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" uiSref="app.apqtype.apqtypecomments" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_apq_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" routerLink="/app/apqtype/apqtypecomments" aria-controls="tab_disposition" role="tab">
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.apqtype.apqtypeuiconfig" style="display: none"></span>
+            <li role="presentation" routerLinkActive="active">
+                <span routerLink="/app/apqtype/apqtypeuiconfig" style="display: none"></span>
                 <a id="nav_tab_apq_type_uiConfiguration" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" 
-                    uiSref="app.apqtype.apqtypeuiconfig.apqidentification" aria-controls="tab_disposition" role="tab">
+                    routerLink="/app/apqtype/apqtypeuiconfig/apqidentification" aria-controls="tab_disposition" role="tab">
                     {{vari[0].UI_CONFIG}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

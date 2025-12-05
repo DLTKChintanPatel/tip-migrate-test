@@ -159,7 +159,6 @@ function openPreviousPage() {
             }
         });
 
-
         $('#searchBox').focusout();
     });
 
@@ -585,7 +584,6 @@ function openPreviousPage() {
                 }
             }
 
-            
             return false;
         });
 
@@ -659,7 +657,6 @@ function openPreviousPage() {
         pageNotesUi += "</div>";
         pageNotesUi += "</div>";
 
-
         pageNotesUi += "<div id='pageNotesScrollContainer'>";
         pageNotesUi += "<div id='pageNotesContainer'>";
         pageNotesUi += "<div id='pageNotesEmptyState' class='emptyStateContainer'><div class='emptyStateTitle'>No notes for this page.</div><div class='emptyStateContent'>Notes added in Axure RP will appear here.</div><div class='dottedDivider'></div></div>";
@@ -693,7 +690,6 @@ function openPreviousPage() {
 
         $('#variablesClearLink').click(clearvars_click);
         $('#traceClearLink').click(cleartrace_click);
-
 
         $(document).on('ContainerHeightChange', function () {
             updateContainerHeight();

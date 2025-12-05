@@ -1,7 +1,10 @@
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
@@ -12,19 +15,20 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { CopyWizardGtmasterRecordsSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GtTypeDomain } from '../gtType/gtType.domain';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
 import { TipEmailReportComponent } from '../../tipBasicComponents/tip-email-report/tip-email-report.component';
 import { TipNavigationEvent } from '../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { gtMasterGridViewState } from './gtMasterGridview/gtMasterGridview.state';
 import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipNavigationBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+
 
 type ProcessReportOption = {
     reportOption?: string;
@@ -33,7 +37,18 @@ type ProcessReportOption = {
 
 @Component({
     selector: 'gt-master',
-    templateUrl: './gtMaster.html'
+    templateUrl: './gtMaster.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        TipAuditTrailComponent,
+        TipDownloadFileComponent,
+        TipEmailReportComponent,
+        TipInfoDrilldownComponent,
+        TipNavigationBarComponent
+    ]
 })
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};
@@ -52,12 +67,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.domain.infoDrillDown.componentSetter(element);
     }
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    constructor(public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super('gtMaster', gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+    constructor(public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, router: Router) {
+        super('gtMaster', gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -210,7 +221,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     deleteSegment() {
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/gtmaster/gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
             toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
                 return gtMasterRecord.toolNum;
             });
@@ -239,12 +250,12 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     reloadScreenAfterDeleteOrReactivate() {
         this.domain.setDeletionPerformed(true, this.domain.headerToolNum);
-        this.uiRouter.stateService.go(gtMasterGridViewState.name, {}, {"reload": gtMasterGridViewState.name});
+        this.navigateWithReload('/app/gtmaster/gtmastergridview', {});
     }
 
     reactivateSegment() {
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/gtmaster/gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
             toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
                 return gtMasterRecord.toolNum;
             });
@@ -286,15 +297,15 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     areNavigationButtonsHidden(): boolean {
-       return this.tipSharedService.stateInfoService.getCurrentState() == "app.gtmaster.gtmastergridview";
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/gtmaster/gtmastergridview";
 	}
 
     navToListTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmastergridview');
+        this.navigate(['/app/gtmaster/gtmastergridview'], {});
     }
 
     navToQueryTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmastergridview');
+        this.navigate(['/app/gtmaster/gtmastergridview'], {});
     }
 
     convertCheckbox(value) {
@@ -316,10 +327,10 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     checkEnableLock () {
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.gtmaster.gtmastergridview") ||
-            this.tipSharedService.stateInfoService.getCurrentState().includes('app.gtmaster.gtmastertoolusage') ||
-            this.tipSharedService.stateInfoService.getCurrentState().includes('app.gtmaster.gtmasterviewtransaction') ||
-            this.tipSharedService.stateInfoService.getCurrentState().includes("app.gtmaster.gtmasterrevisionhistory")) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/gtmaster/gtmastergridview") ||
+            this.tipSharedService.stateInfoService.getCurrentState().includes('/app/gtmaster/gtmastertoolusage') ||
+            this.tipSharedService.stateInfoService.getCurrentState().includes('/app/gtmaster/gtmasterviewtransaction') ||
+            this.tipSharedService.stateInfoService.getCurrentState().includes("/app/gtmaster/gtmasterrevisionhistory")) {
             return false;
         } else {
             return true;
@@ -383,7 +394,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             newGtMasterRecord.toolLimitationMtsn = 0;
             newGtMasterRecord.toolLimitationAttachGrp = 0;
             //Clear description field that should not be copied
-            newGtMasterRecord.toolNumDesc = null; 
+            newGtMasterRecord.toolNumDesc = null;
             // Clear all calibration/inspection tab fields to prevent carryover
             newGtMasterRecord.commRefNum = null; //Procedure code
             newGtMasterRecord.calIntOrExt = null;
@@ -467,7 +478,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                             });
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
-                            this.tipSharedService.uiRouter.stateService.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
+                            this.navigate(['/app/gtmaster/gtmastergridview'], { "refreshData": true });
                         }
                     }
                 });
@@ -475,7 +486,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         });
     }
 
-    openReportModal() {
+    openReportModal(): void {
         this.processReport = {
             'reportOption':         'currentRecord',
             'showSqlQueryOnReport': false
@@ -487,7 +498,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.tipEmailReportComponent.openEmailReport({emailClass: "GtMasterReportRequestDTO", emailParams: this.prepParamsForReport(), listContainer: "toolNumList"});
     }
 
-    downloadReport() {
+    downloadReport(): void {
         if (this.validateRequestData()) {
             let params = this.prepParamsForReport();
             if (params && params.toolNumList && params.toolNumList.length) {
@@ -496,7 +507,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         }
     }
 
-    showAuditTrail() {
+    showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {
                 element.showAuditTrail("GT_MASTER", this.domain.currentSelectedRecord.toolNum, this.userData.businessUnit)
@@ -543,7 +554,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         return params;
     }
 
-    printLabel() {
+    printLabel(): void {
         this.domain.dispatchEvent('GT_MASTER_PRINT_LABELS');
     }
 }

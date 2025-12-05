@@ -1,12 +1,11 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaHumanFactoryCategoryListService } from './caHumanFactoryCategoryList.service';
 import {CaHumanFactoryCategoryDomain, CaHumanFactoryCategoryDomainEventTypes} from '../caHumanFactoryCategory.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -14,11 +13,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { CaHumanFactorCategory } from 'src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
 @Component({
 	selector: 'ca-human-factory-category-list',
-	templateUrl: './caHumanFactoryCategoryList.html'
-  })
+	templateUrl: './caHumanFactoryCategoryList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CaHumanFactoryCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService;
     domain: CaHumanFactoryCategoryDomain;
@@ -29,8 +31,8 @@ export class CaHumanFactoryCategoryList extends BaseComponentController implemen
 
     constructor(caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService, angularDataService: AngularDataService,
         caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caHumanFactoryCategoryList", angularDataService, uiRouter, caHumanFactoryCategoryDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caHumanFactoryCategoryList", angularDataService, navigationService, caHumanFactoryCategoryDomain, tipSharedService, router);
 
         this.caHumanFactoryCategoryListService = caHumanFactoryCategoryListService;
 

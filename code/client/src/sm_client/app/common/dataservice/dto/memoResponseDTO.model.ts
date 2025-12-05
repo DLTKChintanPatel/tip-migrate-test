@@ -1,4 +1,4 @@
-import { MemoRequestDTO } from './MemoRequestDTO.model';
+import { MemoRequestDTO } from './memoRequestDTO.model';
 
 export interface MemoResponseDTO extends MemoRequestDTO {
     text?: string;

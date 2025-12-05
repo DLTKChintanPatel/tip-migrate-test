@@ -1,4 +1,3 @@
-// LINT_TAG FCFE6BD9803867D1A422DB63C5D6ABD625C64BE9C2B6DFE66BD473F83378A8BA
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
@@ -7,16 +6,13 @@ import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { DeleteGtProcessRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGtProcessRowRequestDTO.model';
 import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
 import { SkillLevelListByLogInIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelListByLogInIdRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
-import { $injector } from '@uirouter/core';
-
-
-
+// MIGRATION: UI-Router removed, using Angular Router
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class GtProcessToolCriteriaService {
@@ -435,8 +431,8 @@ export class GtProcessToolCriteriaService {
             //     "caption":      lang["COMPONENT_PART_NUMBER_DESCRIPTION"],
             //     "allowEditing": false,
             //     "cssClass":     'readonly',
-            // },
-        ]
+            // }
+            ]
         return columns;
     }
 

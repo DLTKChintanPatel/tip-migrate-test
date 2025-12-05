@@ -6,7 +6,7 @@ import { TipQaUiElement, TipQaUiElementId } from "../components/tipBasicComponen
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm } from "./dateUtils";
 import { SupplierRestrictOptions } from "../components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 
-export function getVariMessage(vari, keyFori18nTranslation) {
+export function getVariMessage(vari: any, keyFori18nTranslation: string): string {
     /** Trim the key first and then
      * if it exists in property file return value  else return key
      **/
@@ -20,7 +20,7 @@ export function getVariMessage(vari, keyFori18nTranslation) {
     return translatedi18nPropertyValue;
 }
 
-export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean, 
+export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean,
     includeInternalContact: boolean, forceCloseWhenNoData: boolean): SupplierRestrictOptions {
     let supplierParamObj: SupplierRestrictOptions = {};
     if (!supplierRestricted) {
@@ -181,7 +181,7 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
     setter(dataGrid.state());
 }
 
-export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number, 
+export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number,
     attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
     let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
         paramTypeCode: paramTypeCode,
@@ -192,7 +192,6 @@ export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum
     };
     return additionalDmWhereUsedData;
 }
-
 
 export function isTraceableElement(element: string): boolean {
     if (element == TraceableElements.SERIAL_NUMBER || element == TraceableElements.HEAT_CODE || element == TraceableElements.TRACE_CODE

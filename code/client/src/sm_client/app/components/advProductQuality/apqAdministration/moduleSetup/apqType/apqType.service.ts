@@ -1,11 +1,10 @@
-// LINT_TAG 6B92DB77C1CCFAF84FB4FAB3CDF09E5B1FDA9E20CC403392F129D6F72BA24DDF
 'use strict';
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { ApqTypeSaveOrUpdateRequestDTO } from '../../../../../common/dataservice/dto/apqTypeSaveOrUpdateRequestDTO.model';
-import { ApqTypeRequestDTO } from '../../../../../common/dataservice/dto/apqTypeRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { ApqTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeSaveOrUpdateRequestDTO.model';
+import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

@@ -1,29 +1,32 @@
 'use strict';
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
 import { FaiInspectService } from './../faiInspect/faiInspect.service';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { TipQaUiComponent } from './../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
-import { TipAttachmentBarSaveAttachmentGrpEvent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
+import { TipAttachmentBarSaveAttachmentGrpEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from './../../baseComponent.controller';
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
@@ -34,9 +37,21 @@ import { GetTotalNcQtyForLinkedNCRequestDTO } from "src/sm_client/app/common/dat
 
 @Component({
     selector: 'fai-inspect',
-	templateUrl: './faiInspect.html'
+	templateUrl: './faiInspect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        FactoryFindFormComponent,
+        LoginIdFindFormComponent,
+        StandardTextFindFormComponent,
+        TipZoomMemoFormComponent
+    ]
 })
-
 export class FaiInspectComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     userCanEdit: boolean;
     userViewOnly: boolean;
@@ -83,12 +98,8 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 
-    constructor(public faiInspectService: FaiInspectService, 
-            public domain: FaiDomain, 
-            public faiService: FaiService,
-            public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
-        super('faiInspect', faiService, domain, tipSharedService, notificationService);
+    constructor(public faiInspectService: FaiInspectService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router, public angularDataService: AngularDataService) {
+        super('faiInspect', faiService, domain, tipSharedService, notificationService, router);
     }
 
     ngOnInit(): void {
@@ -761,7 +772,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "messageHandler":
@@ -786,7 +797,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     }
                 }
                 super.cleanup();
-                $log.info( "goingtostate=", goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", goingToState );
                 if ( !this.domain.isNewRecord ) {
                     //this.unlockAudit();
                 }
@@ -823,7 +834,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     saveFaiScopeAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ) {
-        $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
+        // TODO: Fix hlog usage - $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
         this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
@@ -861,7 +872,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 return;
             }
 
-            $log.info( "saveRecord" );
+            // TODO: Fix hlog usage - $log.info( "saveRecord" );
             // save
             if ( this.domain.isNewRecord ) {
                 let params: FaiDTO = {
@@ -874,7 +885,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 }
 
                 this.faiInspectService.saveFirstReceipt(params).subscribe( data => {
-                    $log.info( "saveRecord: ", data );
+                    // TODO: Fix hlog usage - $log.info( "saveRecord: ", data );
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
@@ -885,7 +896,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         this.domain.currentRecord = {};
                         this.domain.isNewRecord = false;
                         this.domain.currentModified = false;
-                        this.tipSharedService.uiRouter.stateService.go('app.fai.failist');
+                        this.navigate(['/app/fai/failist']);
                     }
                 } );
             } else {
@@ -928,7 +939,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     validateRecord () {
-        $log.info( "validateRecord" );
+        // TODO: Fix hlog usage - $log.info( "validateRecord" );
         let res = true;
 
         if ( !this.domain.currentRecord.partNumber ) {
@@ -1147,13 +1158,13 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.domain.currentModified = false;
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+                this.navigate([this.goingToStateWithoutSaving]);
             });
         }
     }
 
     doReview () {
-        $log.info( "doReview" );
+        // TODO: Fix hlog usage - $log.info( "doReview" );
         if ( this.domain.currentRecord.reviewedBy ) {
             this.warningMessage = this.vari[0].FAI_UNREVIEW_QUESTION;
             this.ynSelect = "clearReview";
@@ -1185,7 +1196,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     openStandardRemarks () {
-        $log.info( "openStandardRemarks" );
+        // TODO: Fix hlog usage - $log.info( "openStandardRemarks" );
     }
 
     partBlurred () {
@@ -1340,4 +1351,4 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.dmWhereUsedValueChanged = true;
         this.valChanged();
     }
-}
+}// Missing CommonModule export

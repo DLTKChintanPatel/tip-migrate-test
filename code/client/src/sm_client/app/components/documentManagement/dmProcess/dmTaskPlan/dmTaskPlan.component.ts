@@ -1,24 +1,27 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DmProcessCommonController, ExtendedDmData } from '../dmProcessCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmProcessService } from '../dmProcess.service';
 import { DmTaskPlanService } from './dmTaskPlan.service';
-import { TipQaUiElement, TipQaUiEvent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { TipQaUiElement, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DxHtmlEditorComponent, DxNumberBoxModule, DxTextBoxModule } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { GTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model';
 import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import $log from 'hlog';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ColumnEditCellTemplateData, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -36,11 +39,11 @@ import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/datas
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
 import { GTaskPLanTemplateListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
+import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from 'src/sm_client/app/utils/utilTypes';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
@@ -48,8 +51,20 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '
 
 @Component({
     selector: 'dm-task-plan',
-    templateUrl: './dmTaskPlan.html'
-})
+    templateUrl: './dmTaskPlan.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        DmTaskCodeFindFormComponent,
+        TipTaskPlanCommonComponent,
+        DxTextBoxModule,
+        DxNumberBoxModule
+    ],})
 export class DmTaskPlanComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	
 	@ViewChild('dmTaskPlanGrid') dmTaskPlanGrid: GridComponent;
@@ -126,9 +141,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
 
-	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
-            super("dmTaskPlan", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
+	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
+            super("dmTaskPlan", dmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
             this.domain = dmProcessDomain;
         this.notificationService = notificationService;
         
@@ -153,7 +167,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 		super.onInit();
         this.initAttachmentBars();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
-		let stateParams = this.tipSharedService.uiRouter.globals.params;
+		let stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.recordIsViewOnly = stateParams.recordIsViewOnly != null ? stateParams.recordIsViewOnly : true;
         this.gridCanEdit = !this.recordIsViewOnly;
 		this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED",() => {
@@ -322,7 +336,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         }
         
         gridConfig.onCellClick = (clickedCell) =>{
-            $log.info('onCellClick ', clickedCell);
+            // TODO: Fix hlog usage - $log.info('onCellClick ', clickedCell);
             if (clickedCell.columnIndex != 0) { //Exclude multi select checkbox
                 clickedCell.component.selectRows(clickedCell.key, false);
                 this.selectTask = true;
@@ -337,7 +351,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             const keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -347,7 +361,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
                 e,
                 (row) => this.isTaskCompleted(row),
@@ -363,13 +377,13 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
 
         gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoved', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoved', e);
             e.component.saveEditData();
             this.saveTaskPlans(true);
         };
 
         gridConfig.onRowUpdated = (e) =>{
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             e.component.saveEditData().then(() => {
                 this.isRowUpdated = true;
             });
@@ -377,7 +391,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
 
         gridConfig.onRowUpdating = (e) =>{
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
                 let params = {
                     "loginId":      e.newData.assignTo,
@@ -435,7 +449,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
         this.dmTaskPlanService.getGTaskPlanGridData(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let message = data.message;
                 if (message && data.messageType === 'ERROR') {
 					this.showWarningMessage(message);
@@ -465,7 +479,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     saveButtonClick(): void {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
-            this.uiRouter.stateService.go(this.fromState);
+            this.navigate([this.fromState]);
         }
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
@@ -490,7 +504,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     cancelAndNavBack(): void {
         this.isRowUpdated = false;
-        this.uiRouter.stateService.go(this.fromState);
+        this.navigate([this.fromState]);
     }
 
     closeAndNavBack(): void {
@@ -498,9 +512,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
-                this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmrelease');
+                this.navigate(['/app/documentmanagement/dmprocess/dmrelease']);
             } else {
-                this.uiRouter.stateService.go(this.fromState);
+                this.navigate([this.fromState]);
             }  
         }
     }
@@ -596,7 +610,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             if (isValid) {
                 this.isSaveButtonClicked = isSaveButtonClicked;
 
-                $log.info('saveTaskPlans');
+                // TODO: Fix hlog usage - $log.info('saveTaskPlans');
                 this.dmTaskPlanGridData.forEach(row => {
                     row.dateActionDue = dateToFrmtDateDetailed(row.dateActionDue);
                     row.dateExtended = dateToFrmtDateDetailed(row.dateExtended);
@@ -611,7 +625,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 };
                 firstValueFrom(this.dmTaskPlanService.saveGTaskPlans(request, hideLoadPanel))
                     .then(data => {
-                        $log.info('Received saveDmTaskPlans: ', data);
+                        // TODO: Fix hlog usage - $log.info('Received saveDmTaskPlans: ', data);
                         let message = data.message;
                         if (message) {
                             this.showWarningMessage(message);
@@ -716,7 +730,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
             this.dmRecordLocked = true;
         }
-        $log.info('updateTaskPlanText ');
+        // TODO: Fix hlog usage - $log.info('updateTaskPlanText ');
         let row = this.getSelectedRow();
         if (row != null) {
             row.isTaskPlanTextRevised = 'T';
@@ -730,7 +744,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
             this.dmRecordLocked = true;
         }
-        $log.info('updateResultText ');
+        // TODO: Fix hlog usage - $log.info('updateResultText ');
         let row = this.getSelectedRow();
         if (row != null) {
             row.isTaskResultTextRevised = 'T';
@@ -842,7 +856,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     insertTaskByDmTaskCodes(): void {
-        $log.info('insertTask');
+        // TODO: Fix hlog usage - $log.info('insertTask');
         super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         let dataGrid = this.dmTaskCodesGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
@@ -856,7 +870,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     insertTasksUsingTemplate(): void {
-        $log.info('insertTask Template');
+        // TODO: Fix hlog usage - $log.info('insertTask Template');
         super.lockDmRecord(this.domain.dmData.dmRecord.dmsn);
         hideModal('#taskPlanTemplateSelect');
         let lastSequence = 0;
@@ -972,19 +986,19 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dmTaskCodesGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
                 let dmTaskCodeRowData = e.component.getSelectedRowsData()[0];
-                $log.info('onContentRead getDmTaskCodesGridConfig', dmTaskCodeRowData);
+                // TODO: Fix hlog usage - $log.info('onContentRead getDmTaskCodesGridConfig', dmTaskCodeRowData);
                 this.dmTaskPlanCodeAttachSettings.attachmentGrp = dmTaskCodeRowData.attachGrpTaskPlan;
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRowsByIndexes([e.rowIndex]);
                 let dmTaskCodeRowData = e.data;
@@ -995,7 +1009,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "mode": "multiple"
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.loadDmTaskCodeMemoText(e);
         };
         return gridConfig;
@@ -1045,7 +1059,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
         this.dmTaskPlanService.getTaskPlanTemplate(request)
             .subscribe(data => {
-                $log.info('Received: taskPlanTemplates', data);
+                // TODO: Fix hlog usage - $log.info('Received: taskPlanTemplates', data);
                 if (data.message) {
 					this.showWarningMessage(data.message);
                 } else {
@@ -1059,7 +1073,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             let rows = e.component.getSelectedRowsData();
             this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
         };
@@ -1071,27 +1085,27 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         gridConfig.columns = this.dmTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
                 let dmTaskCodeRowData = e.component.getSelectedRowsData()[0];
-                $log.info('onContentRead Template', dmTaskCodeRowData);
+                // TODO: Fix hlog usage - $log.info('onContentRead Template', dmTaskCodeRowData);
                 if (dmTaskCodeRowData) {
                     this.dmTaskTemplateCodeAttachSettings.attachmentGrp = dmTaskCodeRowData.attachGrpTaskPlan;
                 }
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let dmTaskCodeRowData = e.data;
                 this.dmTaskTemplateCodeAttachSettings.attachmentGrp = dmTaskCodeRowData.attachGrpTaskPlan;
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged Template', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged Template', e);
             this.loadDmTaskTemplateCodeMemoText(e);
         };
 
@@ -1120,7 +1134,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
     
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -1135,7 +1149,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigate([this.goingToStateWithoutSaving]);
                                     }
                                 }
                             });
@@ -1148,8 +1162,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
-                if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                if (!transitionInfo.goingToState.includes("/dmprocess") || transitionInfo.goingToState.includes("/dmprocess/dmlist")) {
                     this.unlockDocument();
                     this.dmRecordLocked = false;
                 }
@@ -1305,7 +1319,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     }
 
     taskSequenceChanged(e: NumberBoxValueChangedEvent, options: ColumnEditCellTemplateData): void {
-        $log.info('taskSequenceChanged', e, options);
+        // TODO: Fix hlog usage - $log.info('taskSequenceChanged', e, options);
         if(this.validateTaskSequence(e, options)) {
             options.setValue(e.value);
             this.isRowUpdated = true;

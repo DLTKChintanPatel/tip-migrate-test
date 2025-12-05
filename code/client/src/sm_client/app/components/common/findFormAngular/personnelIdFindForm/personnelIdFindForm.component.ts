@@ -1,19 +1,30 @@
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model';
 
 @Component({
   selector: 'tip-personnel-id-find-form',
-  templateUrl: './personnelIdFindForm.html'
+  templateUrl: './personnelIdFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
 })
 
 export class PersonnelIdFindFormComponent implements OnInit {
@@ -188,7 +199,6 @@ export class PersonnelIdFindFormComponent implements OnInit {
             this.allowOnlyDepartment = moduleInfo.allowOnlyDepartment;
             this.findForm.deptNumber = moduleInfo.deptNumber;
         }
- 
 
     }
 
@@ -219,4 +229,4 @@ type ModuleInfo = {
     deptNumber: string;
 }
 
-export type PersonnelIdFindFormEvent = PersonnelIdResponseDTO[];
+export type PersonnelIdFindFormEvent = PersonnelIdResponseDTO[];// Missing CommonModule export

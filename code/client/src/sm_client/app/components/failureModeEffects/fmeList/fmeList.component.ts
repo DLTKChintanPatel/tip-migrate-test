@@ -1,25 +1,27 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { FmeListService } from "./fmeList.service";
 import { FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { Router } from '@angular/router';import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { Column } from 'devextreme/ui/data_grid';
 import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'fme-list',
-    templateUrl: './fmeList.html'
+    templateUrl: './fmeList.html',
+    standalone: true,
+    imports: [QueryBuilderComponent, GridComponent]
 })
 export class FmeListComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     passedQuery: any;
@@ -46,17 +48,17 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             public domain: FailureModeEffectsDomain, 
             public failureModeEffectsService: FailureModeEffectsService,
             public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
-        super('fmeList', failureModeEffectsService, domain, tipSharedService, notificationService);
+            public notificationService: NotificationService, router: Router) {
+        super('fmeList', failureModeEffectsService, domain, tipSharedService, notificationService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
 
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.data) {
             this.passedQuery = stateParams.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
         }
 
         this.fmeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILURE_MODE_EFFECTS_LIST_GRID_CONTAINER;
@@ -109,7 +111,6 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         }
         this.domain.currentTab = this.name;
 
-        
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
            this.refreshData();
         });
@@ -146,7 +147,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e );
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
            
             let dataGrid = this.fmeListGridComponent.getGridInstance();
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.firstLoad) {
@@ -179,7 +180,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                         if (newFilter || newSortOptions) {
                             this.fmeMapSource.load()
                                 .then((items) => {
-                                    $log.info('My filtered datasource', items);
+                                    // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.domain.currentGridResults = items;
                                     if (this.domain.selectedFmeListRow) {
                                         this.domain.currentFmeRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedFmeListRow);
@@ -236,7 +237,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 // Update grid selection immediately to match CA/NC behavior
                 // This clears previous selections and selects only the clicked row
@@ -251,17 +252,17 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
                 // Double Click
                 if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    $log.info("rowIndex: ", e.rowIndex);
+                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
                     this.getDataAndGo(e.data);
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
-                    $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
+                    // TODO: Fix hlog usage - $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
                     this.clickTimer = setTimeout(() => {
                         //single click
-                        $log.info("single");
+                        // TODO: Fix hlog usage - $log.info("single");
                         if (e.data) {
                             this.setCurrentRecord(e.data);
                             if (this.userData.restrictSupplier) {
@@ -274,7 +275,6 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             }
         };
 
-
         gridConfig.stateStoring = this.fmeListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.fmeListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
@@ -284,7 +284,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
     getDataAndGo(source: FmeListResultDTO) {
         this.getFmeData( source ).subscribe( data => {
-            $log.info( 'Received Selected Row Data: ', data );
+            // TODO: Fix hlog usage - $log.info( 'Received Selected Row Data: ', data );
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
@@ -312,11 +312,11 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.fmeListService.queryFmeList( params )
             .subscribe( data => {
-                $log.info( 'loadFmeList Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'loadFmeList Received: ', data );
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.showWarningMessage(data.message);
                 } else {
-                    $log.info( "loadFmeList.messageType: " + data.messageType );
+                    // TODO: Fix hlog usage - $log.info( "loadFmeList.messageType: " + data.messageType );
                     this.fmeListGridData = data.fmeResultDTOList ? data.fmeResultDTOList : [];
                     this.buildAdditionalGridColumns();
                     this.firstLoad = true;
@@ -413,4 +413,4 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                 return 'fme-schedule-status';
         }
     }
-}
+}// Missing CommonModule export

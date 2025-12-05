@@ -1,6 +1,5 @@
 import { BaseDTO } from "./baseDTO.model";
 
-
 export interface GetGridLayoutRequestDTO extends BaseDTO {
      loginId?: string;
      moduleId?: string;

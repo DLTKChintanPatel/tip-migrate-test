@@ -1,19 +1,19 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { GSecToApprGrp } from '../../../../../../common/dataservice/domain/gSecToApprGrp.model';
-import { SecGrpToApprRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToApprRelSaveRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GSecToApprGrp } from 'src/sm_client/app/common/dataservice/domain/gSecToApprGrp.model';
+import { SecGrpToApprRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToApprRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
-import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupApprovalRelService } from './acSecurityGroupApprovalRel.service';
@@ -21,10 +21,20 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { SecGrpToApprDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToApprDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'ac-security-group-approval-rel',
     templateUrl: './acSecurityGroupApprovalRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        ReassigneeFindFormComponent,
+        DxTextBoxModule
+    ],    
 })
 export class AcSecurityGroupApprovalRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
@@ -55,8 +65,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         this.reassigneeFindForm.componentSetter(element);
     }
     
-    constructor(acSecurityGroupApprovalRelService : AcSecurityGroupApprovalRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupApprovalRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupApprovalRelService : AcSecurityGroupApprovalRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupApprovalRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
 
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
@@ -126,7 +136,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         };
         this.angularDataService.getSecGrpToApprRelList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('secGrpToApprRelationGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('secGrpToApprRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -256,7 +266,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e );
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes([0]);
@@ -268,7 +278,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.secGrpToApprRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToApprRelationGridData[self.selectedRelationIndex];
@@ -282,7 +292,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -301,7 +311,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.secGrpToApprRelationGridData.indexOf(e.data);
             if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -322,14 +332,14 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
                         {
                             "type":    "required",
                             "message": self.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
-                        },
-                    ];
+                        }
+    ];
                 }
             });
         };
 
         gridConfig.onRowUpdating = ( e ) =>{
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             let d = $.Deferred();
             e.cancel = d.promise();
 
@@ -360,7 +370,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             // if (e.dataField == "approvalGroup") {
             //     e.editorOptions.onValueChanged = function (args) {
@@ -511,7 +521,7 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

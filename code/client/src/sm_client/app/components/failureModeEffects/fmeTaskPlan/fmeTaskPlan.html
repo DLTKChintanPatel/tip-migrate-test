@@ -18,8 +18,8 @@
             <label style="margin-left: 15px; display: inline-block; vertical-align: middle;">
                 <input type="checkbox"
                     [(ngModel)]="completeAllCheckbox"
-                    [disabled]="true"
-                    style="margin-right: 5px; vertical-align: middle;">
+                    (click)="$event.preventDefault()"
+                    style="margin-right: 5px; vertical-align: middle; pointer-events: none;">
                 <span style="vertical-align: middle;">Complete</span>
             </label>
             <label style="margin-left: 15px; display: inline-block; vertical-align: middle;">

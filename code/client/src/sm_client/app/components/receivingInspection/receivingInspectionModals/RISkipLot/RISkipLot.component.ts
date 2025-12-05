@@ -1,30 +1,43 @@
-// LINT_TAG 3A1CF03D6BFB0835D97028CEA562B2628ED63BA02A75467439B89668400ADA
 'use strict';
-import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ReceivingInspection } from '../../receivingInspection.component';
-import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RITransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model';
 import { RITraceability } from '../RITraceability/RITraceability.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'ri-skip-lot-modal',
-    templateUrl: './RISkipLot.html'
+    templateUrl: './RISkipLot.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipAttachmentBarComponent,
+        TipUiSortableComponent,
+        TipInfoDrilldownComponent,
+        RITraceability
+    ]
 })
 export class RISkipLot extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() fieldReadOnly: boolean;
@@ -50,8 +63,8 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
 
     constructor(public domain: ReceivingInspectionDomain,  
-        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, false);
+        public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
         
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -76,7 +89,6 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
             this.getDefaultUIConfig();
             this.assignUILayoutDataSources(this.criticalView);
         });
-        
 
     }
     
@@ -148,7 +160,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
             params.businessUnit = this.userData.businessUnit;
             this.tipSharedService.angularDataService.getRIIdent(params).pipe(map(response => response.body)).subscribe(data => {
                 
-                $log.info("getRIIdent results: ", data);
+                // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -333,8 +345,8 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
-            },
-        ];
+            }
+    ];
     }
 
     hideModal() {

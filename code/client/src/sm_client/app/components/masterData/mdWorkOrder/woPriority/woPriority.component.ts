@@ -1,5 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
 import { GetSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfePriorityRequestDTO.model";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
@@ -8,17 +11,26 @@ import { UpdateOrSaveSfePriorityRequestDTO } from "src/sm_client/app/common/data
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { WOPriorityService } from "./woPriority.service";
-
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
     selector: 'work-order-priority',
-    templateUrl: './woPriority.html'
-})
+    templateUrl: './woPriority.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CapitalizeDirective,
+        ValidateNumber,
+        ContractFindFormComponent,
+        ProjectFindFormComponent
+    ],})
 export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
     recordEdited: boolean;
@@ -38,8 +50,8 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
         this.contractFindForm.componentSetter(element);
     }
 
-    constructor(private woPriorityService: WOPriorityService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("woPriority", domain, tipSharedService)
+    constructor(private woPriorityService: WOPriorityService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("woPriority", domain, tipSharedService, router)
     }
     ngOnInit(): void {
         super.onInit();

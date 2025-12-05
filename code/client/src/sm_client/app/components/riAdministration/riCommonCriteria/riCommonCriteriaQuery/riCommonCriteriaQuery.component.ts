@@ -4,23 +4,40 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaQueryService } from './riCommonCriteriaQuery.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { StateParams } from '@uirouter/core';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { CriteriaClassCodeFindFormComponent } from '../../../common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { CriteriaClassCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/criteriaClassCodeFindForm/criteriaClassCodeFindForm.component';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'ri-common-criteria-query',
-	templateUrl: './riCommonCriteriaQuery.html'
-  })
+	templateUrl: './riCommonCriteriaQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        CommonCriteriaFindFormComponent,
+        LoginIdFindFormComponent,
+        SkillLevelFindFormComponent,
+        CriteriaClassCodeFindFormComponent
+    ]
+})
 export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	accountabilityArray: string[];
 	activeDeactive: boolean;
 	commonCriteriaFindFormComponent:  LazyLoadedChildHelper<CommonCriteriaFindFormComponent> = new LazyLoadedChildHelper();
@@ -44,14 +61,14 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
     }
 	
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-		public riCommonCriteriaQueryService: RiCommonCriteriaQueryService, public riCommonCriteriaService: RiCommonCriteriaService) {
-		super("riCommonCriteriaQuery", domain, tipSharedService, riCommonCriteriaService);
+		public riCommonCriteriaQueryService: RiCommonCriteriaQueryService, public riCommonCriteriaService: RiCommonCriteriaService, protected router: Router) {
+		super("riCommonCriteriaQuery", domain, tipSharedService, riCommonCriteriaService, router);
 
     }
 
 	ngOnInit(): void {
 		super.onInit();
-		this.stateParams = this.uiRouter.globals.params;
+		this.stateParams = this.navigationService.getCurrentParams();
 		this.domain.queryObject = this.domain.queryObject ? this.domain.queryObject : {};
         if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;

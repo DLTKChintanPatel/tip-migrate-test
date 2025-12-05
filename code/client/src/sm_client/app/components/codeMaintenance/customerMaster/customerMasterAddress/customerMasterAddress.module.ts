@@ -1,23 +1,26 @@
 import {NgModule} from "@angular/core";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {UIRouterModule} from "@uirouter/angular";
-import {FormsModule} from "@angular/forms";
-import {CustomerMasterAddressState} from "./customerMasterAddress.state";
-import {CustomerMasterAddress} from "./customerMasterAddress.component";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: UI-Router removed
 
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import {FormsModule} from "@angular/forms";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {CustomerMasterAddressState} from [state file];
+import {CustomerMasterAddress} from "./customerMasterAddress.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
-        UIRouterModule.forChild({
-            states: [
-                CustomerMasterAddressState
-            ]
-        }),
+        TipTrimSpaceModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipAttributeDirectivesModule,
+        CustomerMasterAddress
     ],
-    declarations: [CustomerMasterAddress]
 })
 class CustomerMasterAddressModule {
 }

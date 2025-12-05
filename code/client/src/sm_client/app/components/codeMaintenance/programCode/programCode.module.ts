@@ -1,26 +1,27 @@
 import {NgModule} from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
-import {UIRouterModule} from "@uirouter/angular";
-import {programCodeState} from "./programCode.state";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {programCodeState} from [state file];
 import {ProgramCode} from "./programCode.component";
-import {ProgramCodeQueryModule} from "./programCodeQuery/programCodeQuery.module";
+import {ProgramcodequeryModule} from "./programCodeQuery/programCodeQuery.module";
 import {ProgramCodeListModule} from "./programCodeList/programCodeList.module";
-import {ProgramCodeFormViewModule} from "./programCodeFormView/programCodeFormView.module";
+import {ProgramCodeFormViewModule} from './programCodeFormView/programCodeFormView.module';
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                programCodeState
-            ]
-        }),
-        ProgramCodeQueryModule,
-        ProgramCodeListModule,
-        ProgramCodeFormViewModule
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ProgramcodequeryModule, ProgramCodeListModule,
+        ProgramCodeFormViewModule,
+        ProgramCode
     ],
-    declarations: [ProgramCode],
-    
 })
 
 class ProgramCodeModule { }

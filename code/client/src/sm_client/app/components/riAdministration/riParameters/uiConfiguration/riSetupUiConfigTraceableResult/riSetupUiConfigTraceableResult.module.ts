@@ -1,19 +1,21 @@
 import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { riSetupUiConfigTraceableResultState } from "./riSetupUiConfigTraceableResult.state";
+// MIGRATION: UI-Router removed
 
+import { CommonModule } from "@angular/common";
+import { RouterModule } from "@angular/router";
+import { FormsModule } from '@angular/forms';
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        riSetupUiConfigTraceableResultState
-      ]
-    }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([])  // No component found
+  
   ],
 })
 class RiSetupUiConfigTraceableResultModule { }

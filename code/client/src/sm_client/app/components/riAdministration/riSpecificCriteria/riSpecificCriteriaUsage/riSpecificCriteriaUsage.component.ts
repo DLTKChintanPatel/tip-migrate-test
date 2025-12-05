@@ -1,22 +1,28 @@
 'use strict';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiSpecificCriteriaUsageService } from './riSpecificCriteriaUsage.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RiCriteriaUsageListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaUsageListRequestDTO.model';
 import { RiCriteriaUsageDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaUsageDTO.model';
-
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 @Component({
 	selector: 'specific-criteria-usage',
-	templateUrl: './riSpecificCriteriaUsage.html'
+	templateUrl: './riSpecificCriteriaUsage.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        GridComponent
+    ]
 })
 export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
     riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService;
@@ -29,8 +35,8 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
     riSpecificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     riSpecificCriteriaUsage: RiCriteriaUsageDTO[];
 
-    constructor(riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riSpecificCriteriaUsage", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaUsageService);
+    constructor(riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
+        super("riSpecificCriteriaUsage", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaUsageService, router);
         
         this.riSpecificCriteriaUsageService = riSpecificCriteriaUsageService;
         this.domain = riSpecificCriteriaDomain;

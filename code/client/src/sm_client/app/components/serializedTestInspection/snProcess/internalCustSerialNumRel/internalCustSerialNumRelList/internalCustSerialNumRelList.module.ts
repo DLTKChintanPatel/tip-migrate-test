@@ -1,26 +1,27 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipAttributeDirectivesModule} from "../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { RouterModule } from "@angular/router";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {InternalCustSerialNumRelList} from "./internalCustSerialNumRelList.component";
-import {internalCustSerialNumRelListState} from "./internalCustSerialNumRelList.state";
-import {GridModule} from "../../../../tipBasicComponents/grid/grid.module";
+// MIGRATION: State import disabled
+// import {internalCustSerialNumRelListState} from [state file];
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                internalCustSerialNumRelListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
-
+        InternalCustSerialNumRelList
     ],
-    declarations: [InternalCustSerialNumRelList]
 })
 class InternalCustSerialNumRelListModule { }
 

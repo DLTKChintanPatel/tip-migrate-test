@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.auditprocess.auditlist">{{vari[0].AUDIT_MANAGEMENT}}</a>
+            <a [routerLink]="['/app/auditprocess/auditlist']">{{vari[0].AUDIT_MANAGEMENT}}</a>
         </li>
     </ul>
 </div>
@@ -97,39 +97,27 @@
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <!-- UI Config was moved to Type -->
-        <!-- <li id="auditTypeList" role="presentation" *ngIf="userData.isWebAdmin" uiSref-active="active" style="max-width:14em">
-            <a id="uiConfig" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.audittypelist"
-                aria-controls="tab_disposition" role="tab">
-                        {{vari[0].UI_CONFIG}}
-                    </a>
-        </li> -->
-        <!--<li id="auditSchedulingQuery" *ngIf="!userData.restrictSupplier" role="presentation" uiSref-active="active" style="max-width:7em">
-                <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.auditschedulingquery" aria-controls="tab_disposition"
-                    role="tab">
-                        {{vari[0].QUERY}}
-                    </a>
-        </li> -->
-        <li id="auditList" role="presentation" uiSrefActive="active" style="max-width:7em">
-            <a id="audits" attr.title="{{vari[0].AUDITS}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.auditlist" aria-controls="tab_disposition"
+        <li id="auditList" role="presentation" routerLinkActive="active" style="max-width:7em">
+            <a id="audits" attr.title="{{vari[0].AUDITS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/auditprocess/auditlist']" aria-controls="tab_disposition"
                 role="tab" >
                     {{vari[0].AUDITS}}
                 </a>
         </li>
-        <li id="auditIdentification" role="presentation" uiSrefActive="active" style="max-width:16em">
-            <a id="tab_2" attr.title="{{vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.auditidentification"
+        <li id="auditIdentification" role="presentation" routerLinkActive="active" style="max-width:16em">
+            <a id="tab_2" attr.title="{{vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/auditprocess/auditidentification']"
                 aria-controls="tab_disposition" role="tab">
                     {{vari[0].AUDIT_IDENTIFICATION}}
                 </a>
         </li>
-        <li id="auditResults" role="presentation" uiSrefActive="active" style="max-width:12em">
-            <a id="tab_3" attr.title="{{vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.auditprocess.auditresult"
+        <li id="auditResults" role="presentation" routerLinkActive="active" style="max-width:12em">
+            <a id="tab_3" attr.title="{{vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/auditprocess/auditresult']"
                 aria-controls="tab_disposition" role="tab">
                     {{vari[0].AUDIT_RESULTS}}
                 </a>
         </li>
     </ul>
 
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
 </div>
 
 <!-- AM Type Select -->

@@ -1,15 +1,22 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { NcWorkflowHoldSerialsDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldSerialsDTO.model';
 import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { Router } from '@angular/router';import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Component({
   selector: 'nc-work-flow-hold-status-prompt',
-  templateUrl: './nc-work-flow-hold-status-prompt.component.html'
+  templateUrl: './nc-work-flow-hold-status-prompt.component.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController {
 	@Input() lang: Map<string, string>;
@@ -22,8 +29,8 @@ export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController
 	ncWorkflowHoldStatusGridConfig: TipGridConfig<NcWorkflowHoldSerialsDTO>; 
     @ViewChild('ncWorkflowHoldStatusGrid') ncWorkflowHoldStatusGrid: GridComponent;
 
-	constructor(public tipSharedService: TipSharedService) { 
-		super("ncWorkFlowHoldStatusPrompt", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+	constructor(public tipSharedService: TipSharedService, router: Router) { 
+		super("ncWorkFlowHoldStatusPrompt", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
 
 		this.userData = this.angularDataService.getUser().getUserData();
 		this.ncWorkflowHoldStatusGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NC_WORKFLOW_HOLD_STATUS_GRID_CONTAINER;

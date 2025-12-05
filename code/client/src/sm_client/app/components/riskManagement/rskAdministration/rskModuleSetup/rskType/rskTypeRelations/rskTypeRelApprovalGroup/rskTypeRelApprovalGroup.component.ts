@@ -1,7 +1,9 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelApprovalGroupService } from './rskTypeRelApprovalGroup.service';
 import { RskTypeService } from '../../rskType.svc';
@@ -9,7 +11,7 @@ import { RskTypeDomain } from '../../rskType.domain';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { RskTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/RskTypeApprGroupRelDTO.model';
+import { RskTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeApprGroupRelDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -21,10 +23,19 @@ import { RskTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskT
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'rsk-type-rel-approval-group',
-    templateUrl: './rskTypeRelApprovalGroup.html'
+    templateUrl: './rskTypeRelApprovalGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DxTextBoxModule,
+        ReassigneeFindFormComponent
+    ],    
 })
 export class RskTypeRelApprovalGroup extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeApprGroupRelDTO, RskTypeDomain, RskTypeRelApprovalGroupService> {
@@ -49,8 +60,8 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
     }
     @ViewChild("rskTypeRelApprovalGroupGrid") dataGrid: GridComponent;
 
-    constructor(public relationService: RskTypeRelApprovalGroupService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeRelApprovalGroup", domain, RskTypeService, tipSharedService);
+    constructor(public relationService: RskTypeRelApprovalGroupService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeRelApprovalGroup", domain, RskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -147,7 +158,7 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
         gridConfig.onEditorPreparing = (e) => {
             if (e.parentType == 'dataRow' && e.dataField == "asmntOrder") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;
                     this.domain.relationDataEdited = true;
                 };

@@ -1,28 +1,40 @@
 import { CommonModule } from "@angular/common";
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
-import { snParamsOperationRoutesState } from "./snParamsOperationRoutes.state";
-import { SnParamsOperationRoutes } from "./snParamsOperationRoutes.component";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
 
+// MIGRATION: SnParamsOperationRoutes is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      TipAttributeDirectivesModule,
-      OperationFindFormModule,
-      UIRouterModule.forChild({
-        states: [
-            snParamsOperationRoutesState
-        ]
-      })
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        OperationFindFormModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
+        // MIGRATION: SnParamsOperationRoutes is now standalone and loaded via routes
+        // SnParamsOperationRoutes removed from imports
     ],
-    declarations: [ SnParamsOperationRoutes ],
-  })
-  class SnParamsOperationRoutesModule { }
-  
-  export { SnParamsOperationRoutesModule };
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ]
+})
+export class SnparamsoperationroutesModule {}

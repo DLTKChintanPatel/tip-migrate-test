@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FmeEscalationQuery} from './fmeEscalationQuery.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FmeEscalationQuery } from './fmeEscalationQuery.component';
 
-export const fmeEscalationQueryState: Ng2StateDeclaration = { 
-  name: "app.fmeescalation.fmeescalationquery",
-  url: "/fmeescalationquery",
+export const fmeEscalationQueryRoute: Route = {
+  path: 'fmeescalationquery',
   component: FmeEscalationQuery
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.fmeescalation.fmeescalationquery"
+UI-Router: url: "/fmeescalationquery"
+Angular Router: path: "fmeescalationquery"
+*/

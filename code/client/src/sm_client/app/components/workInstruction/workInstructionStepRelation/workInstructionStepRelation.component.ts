@@ -1,19 +1,30 @@
-// LINT_TAG 23745852F837E28BCEAC3717C361377DE9047885ACAFAB4FF1D6878A47C02F4A
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import $log from 'hlog';
 import { Component, OnInit, ViewChild } from "@angular/core";
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { AngularSplitModule } from 'angular-split';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-
 
 @Component({
     selector: 'work-instruction-step-relation',
-    templateUrl: './workInstructionStepRelation.html'
+    templateUrl: './workInstructionStepRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,        GridComponent,
+        RouterOutlet,
+        RouterLink,
+        AngularSplitModule,
+        GridModule
+    ]
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 
@@ -25,8 +36,8 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
 
     @ViewChild('opListGridGrid') opListGridGrid : GridComponent
 
-    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super( 'workInstructionStepRelation', domain, tipSharedService );
+    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
+        super( 'workInstructionStepRelation', domain, tipSharedService, router );
 
         if ( !this.vari ) {
             this.initLanguage( );
@@ -78,7 +89,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && 
                 (!self.domain.workInstructions.selectedOperationStepIndex || self.domain.workInstructions.selectedOperationStepIndex == -1)) {
@@ -91,7 +102,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (self.opListGridData.length > 0) {
                 self.domain.workInstructions.selectedOperationStepIndex = self.domain.workInstructions.opListGridData.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[self.domain.workInstructions.selectedOperationStepIndex];
@@ -103,7 +114,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
@@ -271,8 +282,8 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
                 "caption":   lang.ROUTE_SEQ_ID
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -385,4 +396,4 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             }
         });
     }
-}
+}// Missing CommonModule export

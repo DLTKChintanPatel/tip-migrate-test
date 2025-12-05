@@ -1,6 +1,6 @@
 import { Injectable, ViewChild } from "@angular/core";
 import dxTreeList from "devextreme/ui/tree_list";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GtPreventMaintenanceRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller"
@@ -11,7 +11,7 @@ import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicCompo
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service"
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
+import { Router } from '@angular/router';import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { CheckInTransactionDomain, GridRecordInterface } from "./checkInTransaction.domain"
 import { CheckInTransactionService } from "./checkInTransaction.service";
@@ -30,8 +30,8 @@ export class CheckInTransactionCommonController extends BaseComponentController 
         this.assetNumberFindFormComponent.componentSetter(element);
     }
 
-    constructor(name: string, public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     onInit(): void {

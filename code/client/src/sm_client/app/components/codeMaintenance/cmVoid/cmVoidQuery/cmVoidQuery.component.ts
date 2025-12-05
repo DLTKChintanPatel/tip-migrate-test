@@ -1,26 +1,36 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmVoidQueryService } from './cmVoidQuery.service';
 import {CmVoidDomain} from '../cmVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import lodash from 'lodash';
-import $log from 'hlog';
-import { ChangeManagementFindFormComponent } from '../../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
-import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from '../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import * as lodash from 'lodash';
+import { ChangeManagementFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'cm-void-query',
-	templateUrl: './cmVoidQuery.html'
+	templateUrl: './cmVoidQuery.html',
+    standalone: true,
+    imports: [
+    CommonModule,
+    TipQaUiComponent,
+    GenericCodeMaintenanceQueryComponent,
+    ChangeManagementFindFormComponent,
+    PartNumberFindFormComponent,
+    PoNumberFindFormComponent
+  ]
   })
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidQueryService: CmVoidQueryService;
@@ -28,8 +38,6 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ChangeManagementFindFormComponent) changeManagementFindFormComponent : ChangeManagementFindFormComponent;
@@ -39,15 +47,13 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, 
-        cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmVoidQuery", angularDataService, uiRouter, cmVoidDomain, tipSharedService);
+    constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("cmVoidQuery", angularDataService, navigationService, cmVoidDomain, tipSharedService, router);
         
         this.cmVoidQueryService = cmVoidQueryService;
         this.angularDataService = angularDataService;
         this.domain = cmVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -65,14 +71,12 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
         super.onDestroy();
     }
 
-
     initializeUi() {
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.criticalView ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
     }
-
 
     buildStatusList() {
         let list = [
@@ -147,8 +151,8 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "bindValue":        "cmPo",
                 "ngClickEvent": this.lookupPoNumber.bind(this),
                 "helpdoc_key":      "PO_NUMBER"
-            },
-        ];
+            }
+    ];
     }
 
     runQuery() {
@@ -165,7 +169,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.domain.query = lodash.cloneDeep(this.query);
 
         this.cmVoidQueryService.runQuery(params).subscribe(data => {
-            $log.info("runQuery", data);
+            // TODO: Fix hlog usage - $log.info("runQuery", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -202,7 +206,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     lookupChangeManagement() {
-        $log.info("lookupChangeManagement");
+        // TODO: Fix hlog usage - $log.info("lookupChangeManagement");
         this.changeManagementFindFormComponent.showFindForm();
     }
 
@@ -213,7 +217,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     lookupPartNumber() {
-        $log.info("lookupPartNumber");
+        // TODO: Fix hlog usage - $log.info("lookupPartNumber");
         this.partNumberFindFormComponent.showFindForm();
     }
 
@@ -236,9 +240,9 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.cmvoid.' + pageName;
         if (reloadPage) {
-            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.uiRouter.stateService.go(pagePath, params);
+            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
         }
     }
 

@@ -1,32 +1,42 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChVoidComplaintFormViewService } from './chVoidComplaintFormView.service';
 import { ChVoidComplaintDomain } from '../chVoidComplaint.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
-import { TipAttachmentSettings, TipAttachmentBarComponent } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { VoidChIdentificationStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/voidChIdentificationStatusRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'ch-void-complaint-form-view',
-    templateUrl: './chVoidComplaintFormView.html'
+    templateUrl: './chVoidComplaintFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        TipAttachmentBarComponent
+    ]
 })
-export class ChVoidComplaintFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class ChVoidComplaintFormView extends BaseComponentController {
     chVoidComplaintFormViewService: ChVoidComplaintFormViewService;
     angularDataService: AngularDataService;
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newChVoidComplaintRecord: any;
     record: any;
     vari: any[];
@@ -41,8 +51,8 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
 
     constructor(chVoidComplaintFormViewService: ChVoidComplaintFormViewService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaintFormView", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chVoidComplaintFormView", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService, router);
 
         this.chVoidComplaintFormViewService = chVoidComplaintFormViewService;
         this.domain = chVoidComplaintDomain;
@@ -51,12 +61,8 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
         this.record = {};
     }
 
-    ngOnInit(): void {
+    onInit(): void {
         super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     clickVoidComplaint() {
@@ -134,11 +140,11 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

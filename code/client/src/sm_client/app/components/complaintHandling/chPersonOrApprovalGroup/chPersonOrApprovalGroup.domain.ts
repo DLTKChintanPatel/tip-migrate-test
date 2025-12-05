@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { ChPersonListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chPersonListResponseDTO.model';
 import { ChApprovalGroupListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChPersonOrApprovalGroupDomainEventTypes = DomainEventTypes;
 export type RecordType = ChPersonListResponseDTO | ChApprovalGroupListResponseDTO;
@@ -21,7 +21,8 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     recordEdited: boolean;
     currentSelectedRecord: RecordType;
     originalGridData: (RecordType) [];
-    queryData: QueryType; 
+    userData: QueryType; 
+    queryData: QueryType;
     businessUnit: string;
     newRecord: boolean;
     dataGrid: GridComponent;
@@ -51,6 +52,13 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     }
 
     clear () {
+        this.userData = {
+            "person": {
+                "orderBy": "department"
+            },
+            "approvalGroup": {},
+            "usingChildren": false
+        };
         this.queryData = {
             "person": {
                 "orderBy": "department"
@@ -159,6 +167,13 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     }
 
     clearQueryData(){
+        this.userData = {
+            "person": {
+                "orderBy": "department"
+            },
+            "approvalGroup": {},
+            "usingChildren": false
+        };
         this.queryData = {
             "person": {
                 "orderBy": "department"
@@ -170,7 +185,6 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     }
 
 }
-
 
 type PersonType = {
     loginId?: string,
@@ -184,7 +198,6 @@ type ApprovalGroupType = {
     approvalGroup?: string,
     description?: string
 }
-
 
 type QueryType = {
     person: PersonType,

@@ -1,20 +1,19 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { FactoryToOperationRelationOperationCodeService } from './factoryToOperationRelationOperationCode.service';
 import { FactoryToOperationRelationDomain } from '../factoryToOperationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -22,22 +21,30 @@ import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { FactoryOperationRelDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDTO.model';
 import { FactoryOperationRelDeleteRequest } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDeleteRequest.model';
 import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelSaveRequestDTO.model';
-
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'factory-to-operation-relation-operation-code',
-    templateUrl: './factoryToOperationRelationOperationCode.html'
+    templateUrl: './factoryToOperationRelationOperationCode.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule,
+        DxTextBoxModule,
+        GridComponent,
+        OperationFindFormComponent
+    ]
 })
 export class FactoryToOperationRelationOperationCode extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService;
     angularDataService: AngularDataService;
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newFactoryToOperationRelationRecord: FactoryOperationRelDTO;
     record: any;
     vari: any[];
     readOnly: boolean;
-
     gridListContainer: string;
     gridListGenericName: string;
     gridListConfig: TipGridConfig<FactoryOperationRelDTO>;
@@ -63,8 +70,8 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
 
     constructor(factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService, angularDataService: AngularDataService,
         factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("factoryToOperationRelationFormView", angularDataService, uiRouter, factoryToOperationRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("factoryToOperationRelationFormView", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService, router);
 
         this.factoryToOperationRelationOperationCodeService = factoryToOperationRelationOperationCodeService;
         this.domain = factoryToOperationRelationDomain;
@@ -327,7 +334,6 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         };
         this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params)
             .subscribe(data => {
-                $log.info('factoryOperationData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
@@ -353,7 +359,6 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (!this.factoryToOperationRelationGridData || this.factoryToOperationRelationGridData.length == 0) {
                 this.selectedRelation = null;
@@ -373,7 +378,6 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
             if (this.domain.recordEdited == false) {
                 this.selectedRelationIndex = this.factoryToOperationRelationGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.factoryToOperationRelationGridData[this.selectedRelationIndex];
@@ -408,7 +412,6 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             var index = this.factoryToOperationRelationGridData.indexOf(e.data);
             if (this.domain.recordEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -417,76 +420,15 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.factoryToOperationRelationGridData);
         };
 
-        // let superCustomizeColumns = gridConfig.customizeColumns;
-        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-        //     superCustomizeColumns(columns);
-        //     if (refreshColumnOnly) {
-        //         return;
-        //     }
-        //     $.each(columns, function (index, col) {
-        //         if (col.dataField === 'operationCode') {
-        //             col.cellTemplate = (container, options) => {
-        //                 if (options.data.operationCode) {
-        //                     container.append(`${options.data.operationCode} `);
-        //                 } else {
-        //                     container.append(`${""} `);
-        //                 }
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.readOnly) {
-        //                     container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridOperationFindForm(${options.rowIndex})"></i>`)(this.scope));
-        //                 }
-        //             };
-        //             col.editCellTemplate = (cellElement, options) => {
-        //                 $('<div>')
-        //                     .appendTo(cellElement)
-        //                     // .dxTextBox({
-        //                     //     "value":     options.data.operationCode,
-        //                     //     "inputAttr": {
-        //                     //         'style': "text-transform: uppercase"
-        //                     //     },
-        //                     //     "onValueChanged": (e) => {
-        //                     //         options.setValue(e.value ? e.value.toUpperCase() : '');
-        //                     //         this.setRelationEditedFlagValue(true);
-        //                     //     }
-        //                     // });
-        //                 if (options.data.businessUnit == this.userData.businessUnit && !this.readOnly) {
-        //                     let template = "";
-        //                     template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridOperationFindForm(${options.rowIndex})">`;
-        //                     template += `</i>`;
-        //                     cellElement.append(this.$compile(template)(this.scope));
-        //                 }
-        //             };
-        //             col.validationRules = [
-        //                 {
-        //                     "type":    "required",
-        //                     "message": this.vari[0].ENTER_VALID_OPERATION_CODE
-        //                 },
-        //             ];
-        //         }
-        //     });
-        // };
-
-        // gridConfig.onEditorPreparing = (e) => {
-        //     $log.info('onEditorPreparing', e);
-
-        //     // if (e.dataField == "operationCode") {
-        //     //     e.editorOptions.onValueChanged = function (args) {
-        //     //         $log.info('onValueChanged', args);
-        //     //         e.row.data.operationCode = args.value;
-        //     //         this.setRelationEditedFlagValue(true);
-        //     //     };
-        //     // }
-        // };
-
         return gridConfig;
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

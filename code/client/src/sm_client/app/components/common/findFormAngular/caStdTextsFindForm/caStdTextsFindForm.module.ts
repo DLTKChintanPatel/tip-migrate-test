@@ -1,28 +1,27 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { CaStdTextsFindFormComponent } from "./caStdTextsFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.module";
+import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.module';
 
 @NgModule({
     imports: [
         FormsModule,
         FindFormModule,
-        BrowserModule,
+        CommonModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        FindFormTextAttachmentModule
+        FindFormTextAttachmentModule,
+        CaStdTextsFindFormComponent  // Import standalone component
     ],
     declarations: [
-        CaStdTextsFindFormComponent
+        // CaStdTextsFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         CaStdTextsFindFormComponent
-    ]
+    ],
 })
-class CaStdTextsFindFormModule { }
-
-export { CaStdTextsFindFormModule };
+export class CaStdTextsFindFormModule {}

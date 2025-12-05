@@ -1,30 +1,39 @@
-// LINT_TAG 8D843CF539F8FF08D9921FBF1671631C0C7F2153DEFE0E482A4AFCCD2955A644
 'use strict';
-import $log from 'hlog';
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {  CriteriaClassificationQueryService } from './criteriaClassificationQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'criteria-classification-query',
-	templateUrl: './criteriaClassificationQuery.html'
+	templateUrl: './criteriaClassificationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    
     criteriaClassificationQueryService: CriteriaClassificationQueryService;
     domain: CriteriaClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-   
-   
-    constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {        
-        super("criteriaClassificationQuery", angularDataService, uiRouter, criteriaClassificationDomain, tipSharedService);
+
+    constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {        
+        super("criteriaClassificationQuery", angularDataService, navigationService, criteriaClassificationDomain, tipSharedService, router);
      
         this.criteriaClassificationQueryService = criteriaClassificationQueryService;
         this.domain = criteriaClassificationDomain;
@@ -40,7 +49,6 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
     }
 
     clearQuery() {
-        $log.info('clearQuery');
         this.domain.queryData = {
             "active":        true,
             "usingChildren": false
@@ -48,7 +56,6 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
     }
 
     queryData() {
-        $log.info('queryData');
         let params = {
             "classification":       this.domain.queryData.classification,
             "description":          this.domain.queryData.description,
@@ -59,9 +66,8 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
         };
         this.criteriaClassificationQueryService.getClassCodeList(params)
             .subscribe( data => {
-                $log.info( 'criteriaClassificationList: ', data );
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.classCodeList != null) {
@@ -72,7 +78,7 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.uiRouter.stateService.go('app.codemaintenance.criteriaclassification.criteriaclassificationlist');
+                    this.navToList();
                 }
             } );
     }

@@ -1,23 +1,23 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { FailureModeEffectsRequestDTO } from "../../common/dataservice/dto/failureModeEffectsRequestDTO.model";
-import { FmeCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model";
-import { FmeCustomDataGetRequestDTO } from "../../common/dataservice/dto/fmeCustomDataGetRequestDTO.model";
-import { FmeCustomDataSaveRequestDTO } from "../../common/dataservice/dto/fmeCustomDataSaveRequestDTO.model";
-import { FmeDeleteRequestDTO } from "../../common/dataservice/dto/fmeDeleteRequestDTO.model";
-import { FmeProcessStatusRequestDTO } from "../../common/dataservice/dto/fmeProcessStatusRequestDTO.model";
-import { FmeReverseRequestDTO } from "../../common/dataservice/dto/fmeReverseRequestDTO.model";
-import { FmeTypeRequestDTO } from "../../common/dataservice/dto/fmeTypeRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { ReassignFmeRequestDTO } from "../../common/dataservice/dto/reassignFmeRequestDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { FailureModeEffectsRequestDTO } from "src/sm_client/app/common/dataservice/dto/failureModeEffectsRequestDTO.model";
+import { FmeCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model";
+import { FmeCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeCustomDataGetRequestDTO.model";
+import { FmeCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeCustomDataSaveRequestDTO.model";
+import { FmeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeDeleteRequestDTO.model";
+import { FmeProcessStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeProcessStatusRequestDTO.model";
+import { FmeReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeReverseRequestDTO.model";
+import { FmeTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { ReassignFmeRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignFmeRequestDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

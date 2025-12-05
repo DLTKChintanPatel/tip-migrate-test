@@ -6,7 +6,7 @@ import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataserv
 import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { IPSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPSetupResponseDTO.model";
 import { Observable } from 'rxjs';
@@ -122,6 +122,5 @@ export class IpMainIdentService {
             map(response => response.body)
         );
     }
-
 
 }

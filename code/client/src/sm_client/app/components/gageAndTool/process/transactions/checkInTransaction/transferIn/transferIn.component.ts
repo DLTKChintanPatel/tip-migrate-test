@@ -1,11 +1,10 @@
-// LINT_TAG 490BA516F998592F015A124FDB7605063948D12DD654DC101C94D83506AA9D20
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
 import { CheckInTransactionTransferInService } from './transferIn.service';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { Router } from '@angular/router';import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
@@ -14,12 +13,24 @@ import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransac
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import dxTreeList from "devextreme/ui/tree_list";
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'check-in-transaction-transfer-in',
     templateUrl: './transferIn.html',
+    standalone: true,
+    imports: [
+    TipTreeListComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    StockRoomFindFormComponent
+  ],
+    
 })
-export class CheckInTranssactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class CheckInTransactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
     @ViewChild(StockRoomFindFormComponent) set stockRoomFindFormInit(element: StockRoomFindFormComponent) {
@@ -28,8 +39,8 @@ export class CheckInTranssactionTransferInComponent extends CheckInTransactionCo
     
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionTransferInService: CheckInTransactionTransferInService,
-            public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super("TransferIn", checkInTransactionService, domain, tipSharedService);
+            public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("TransferIn", checkInTransactionService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();

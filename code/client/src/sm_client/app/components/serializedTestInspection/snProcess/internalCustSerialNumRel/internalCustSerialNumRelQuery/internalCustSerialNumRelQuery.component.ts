@@ -1,26 +1,50 @@
-// LINT_TAG 75C341C45349941E286B02DD816D26C03808B686F4DA515D69CD1C9297ABA929
 'use strict';
-import $log from 'hlog';
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelQueryService} from "./internalCustSerialNumRelQuery.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
-import {InternalCustSerialNumRelQueryRequestDTO} from "../../../../../common/dataservice/dto/internalCustSerialNumRelQueryRequestDTO.model";
+import {InternalCustSerialNumRelQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../../sharedTools/LazyLoadedChildHelper";
-import {OperationFindFormComponent} from "../../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import {PartNumberFindFormComponent} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {WorkOrderFindFormComponent} from "../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import {ModelNumberFindFormComponent} from "../../../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
-import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {SerialAssignFindFormComponent} from "../../../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
-import {ProjectFindFormComponent} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import {ContractFindFormComponent} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import {CustomerFindFormComponent} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import {OperationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import {PartNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {WorkOrderFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import {ModelNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import {SerialAssignFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
+import {ProjectFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import {ContractFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import {CustomerFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import {dateToFrmtDate} from "../../../../../utils/dateUtils";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
     selector: 'internal-cust-serial-num-rel-query',
-    templateUrl: './internalCustSerialNumRelQuery.html'
+    templateUrl: './internalCustSerialNumRelQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldComponent,
+        TipTrimSpaceDirective,
+        CapitalizeDirective,
+        ValidateNumber,
+        FormsModule,
+        PartNumberFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderFindFormComponent,
+        ModelNumberFindFormComponent,
+        LocationFindFormComponent,
+        SerialAssignFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent
+    ]
 })
 export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService;
@@ -73,9 +97,8 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
         this.CustomerFindForm.componentSetter(e);
     }
 
-
-    constructor(internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService,  internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService ) {
-        super('internalCustSerialNumRelQuery', internalcustserialnumreldomain, tipSharedService );
+    constructor(internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, router: Router) {
+        super('internalCustSerialNumRelQuery', internalcustserialnumreldomain, tipSharedService, router );
 
         this.domain = internalcustserialnumreldomain;
         this.internalCustSerialNumRelQueryService = internalCustSerialNumRelQueryService;
@@ -159,7 +182,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             } else {
                 this.domain.clear();
                 this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.tipSharedService.uiRouter.stateService.go( 'app.internalcustserialnumrel.internalcustserialnumrellist' , {});
+                this.navigate(['/app/internalcustserialnumrel/internalcustserialnumrellist'], {});
             }
         });
     }
@@ -297,7 +320,6 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             this.domain.queryObject.customer = selectedRows[0].customer;
         }
     }
-
 
 }
 

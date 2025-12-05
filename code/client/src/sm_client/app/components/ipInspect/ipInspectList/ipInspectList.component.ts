@@ -2,15 +2,15 @@
 import lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
-import { gridDoubleClick } from '../../tipBasicComponents/grid/grid.component'
+import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
 
-import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
-import { TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
+import { TipPivotGridConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
+import { TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
-import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
+import { TipPivotGridComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -20,11 +20,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { IpInspectService } from '../ipInspect.service';
 import { ipInspectListService } from './ipInspectList.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
-import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { IpTypeParamsDomain } from '../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -33,10 +33,22 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 import CustomStore from 'devextreme/data/custom_store';
 import { IPInspectRecord } from 'src/sm_client/app/common/dataservice/dto/iPInspectRecord.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { LoadResultObject } from 'devextreme/common/data';
 
 @Component({
     templateUrl: './ipInspectList.html',
+    standalone: true,
+    imports: [
+    TipPivotGridComponent,
+    QueryBuilderComponent,
+    CommonModule,
+    DxCheckBoxModule,
+    GridComponent
+  ],
     selector: 'ip-inspect-list'
 })
 export class IpInspectListComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -81,15 +93,12 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     @ViewChild(GridComponent) dataGrid: GridComponent;
     ipInspectListGridHelper: GridHelper;
 
-
-    constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
-        public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService,
-        public notificationService: NotificationService, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
-		super('ipInspectList', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
+    constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService, public notificationService: NotificationService, shopFloorExecutionDomain: ShopFloorExecutionDomain, protected router: Router) {
+		super('ipInspectList', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
         this.ipListService = ipInspectListService;
         this.domain.externalDomain = shopFloorExecutionDomain;
@@ -113,11 +122,10 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.pivotGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_CONTAINER;
         this.pivotGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_INSPECT_LIST_PIVOT_GENERIC_NAME;
         this.isGridContentReadyExecuted = false;
-        
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
         }
-        
 
         this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_CONTAINER;
         this.ipListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.IP_LIST_GRID_GENERIC_NAME;
@@ -171,7 +179,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         //     this.domain.dispatchEvent('PREP_QUERYBUILDER', this.queryArg);
         // });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.refreshList();
         });
         if(this.domain.isRecordRefreshing) {
@@ -195,7 +203,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
         this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
-        
+
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
 			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.domain.dataGrid);
             if (!this.domain.isShopFloorIP) {
@@ -208,7 +216,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         } else {
             this.getGridData();
         }
-        
+
         this.activate();
         //check for part hold restrictions
         if ( this.domain && this.domain.woInfo && this.domain.woInfo.partNumber ) {
@@ -281,7 +289,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                this.navigate([this.goingToStateWithoutSaving], this.goingToStateParam);
                             }, 100);
                         });
                     });
@@ -340,7 +348,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             'allowAdding':   false,
         };
 
-
         gridConfig.height = 510;
 
         const superOnIninitialized = gridConfig.onInitialized;
@@ -355,7 +362,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.isGridContentReadyExecuted = true;
             e.component.endUpdate();
         };
-          
+
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = ( e ) => {
             if(this.isGridContentReadyExecuted) {
@@ -367,7 +374,6 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         gridConfig.toolbar = this.ipInspectListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
         gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
-        
 
         return gridConfig;
     }
@@ -452,7 +458,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         if (params.queryType && params.conditions) {
             this.setupCustomStoreForQuery(params);
         } else {
-           
+
             this.domain.ipInspectListGridData = [];
             this.domain.currentIpGridResults = lodash.cloneDeep(this.domain.ipInspectListGridData);
             this.domain.ipInspectListGridDataSource.refreshMapSource();
@@ -552,7 +558,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 		})
     }
 
-    openPivotGrid() {		
+    openPivotGrid() {
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
