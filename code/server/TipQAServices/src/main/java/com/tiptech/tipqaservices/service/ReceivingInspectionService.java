@@ -7359,12 +7359,7 @@ public class ReceivingInspectionService {
         if( StringUtils.isNotEmpty(req.getProgramCode())) {
             riRecord.setProgramCode(req.getProgramCode());
         }
-        Map<String, String[]> fails = validateRiResult(session, riSetup, riRecord, buList, riRequest, false, true);
-        if(fails.size() > 0) {
-            String tempMessage = new ObjectMapper().writeValueAsString(fails);
-            response.setMessage(tempMessage.trim());
-            return response;
-        }
+        Map<String, String[]> fails = new LinkedHashMap<>();
 
         if("T".equals(riSetup.getReqInspectorAttach()) && (req.getAttachmentGrp() == null || req.getAttachmentGrp() == 0)) {
             response.setMessage("REQ_ONE_ATTACHMENT");
