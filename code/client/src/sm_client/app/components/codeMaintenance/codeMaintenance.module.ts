@@ -69,7 +69,6 @@ import { IntervalTypeModule } from "./intervalType/intervalType.module";
 import { ProcedureCodeModule } from "./procedureCode/procedureCode.module";
 import { TmEscalationModule } from "./tmEscalation/tmEscalation.module";
 import { SfeWorkOrderPriorityModule } from "./sfeWorkOrderPriority/sfeWorkOrderPriority.module";
-import { PotentialAreasOfImpactModule } from "./potentialAreasOfImpact/potentialAreasOfImpact.module";
 import { CapabilityCodeModule } from "./capabilityCode/capabilityCode.module";
 import { QualitativeIndicatorModule } from "./qualitativeIndicator/qualitativeIndicator.module";
 import { SupplierTypeModule } from "./supplierType/supplierType.module";
@@ -205,7 +204,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         ProcedureCodeModule,
         TmEscalationModule,
         SfeWorkOrderPriorityModule,
-        PotentialAreasOfImpactModule,
         CapabilityCodeModule,
         QualitativeIndicatorModule,
         SupplierTypeModule,

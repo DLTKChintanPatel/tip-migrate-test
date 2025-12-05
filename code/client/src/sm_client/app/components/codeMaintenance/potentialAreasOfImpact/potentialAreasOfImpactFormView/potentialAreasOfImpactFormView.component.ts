@@ -1,9 +1,8 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed, Signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PotentialAreasOfImpactFormViewService } from './potentialAreasOfImpactFormView.service';
 import { PotentialAreasOfImpactDomain } from '../potentialAreasOfImpact.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -21,31 +20,28 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         GenericCodeMaintenanceFormViewComponent,
         TipTrimSpaceModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PotentialAreasOfImpactFormView extends BaseComponentController implements OnInit, OnDestroy {
-    potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService;
-    angularDataService: AngularDataService;
-    domain: PotentialAreasOfImpactDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     newPotentialAreasOfImpactRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    recordSignal = signal<any>({});
+    readOnlySignal = signal<boolean>(false);
 
-    constructor(potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService, angularDataService: AngularDataService,
-        potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("potentialAreasOfImpactFormView", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService, router);
+    isPotImpactFieldDisabled: Signal<boolean> = computed(() => {
+        const record = this.domain.currentSelectedRecordSignal();
+        return this.domain.viewOnlySignal() ||
+               (!objectIsEmpty(record) && !this.domain.newRecordSignal() &&
+                (record?.rstatus == 'I' || record?.businessUnit != this.userData.businessUnit));
+    });
 
-        this.potentialAreasOfImpactFormViewService = potentialAreasOfImpactFormViewService;
-        this.domain = potentialAreasOfImpactDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
+    codeMaintenanceFormViewComponent = viewChild(GenericCodeMaintenanceFormViewComponent);
+
+    constructor(readonly potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService, 
+        readonly angularDataService: AngularDataService, readonly domain: PotentialAreasOfImpactDomain, 
+        readonly navigationService: NavigationService, readonly tipSharedService: TipSharedService, router: Router) {
+        super("potentialAreasOfImpactFormView", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -57,9 +53,9 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     }
 
     validationCheck() {
-        if (!this.record.potAreaOfImpactName || this.record.potAreaOfImpactName === "") {
-            let warningMessage = this.vari[0].PLEASE_ENTER_POTENTIAL_AREA_OF_IMPACT;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then( () => {
+        const record = this.recordSignal();
+        if (!record.potAreaOfImpactName || record.potAreaOfImpactName === "") {
+            this.showMessageBox('PLEASE_ENTER_POTENTIAL_AREA_OF_IMPACT', MESSAGE_DIALOG_BOX.OK).then( () => {
                 this.doFocus('potAreaOfImpact');
             });
             return true;
@@ -72,7 +68,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
             return;
         }
         let params : PotentialAreasOfImpactSaveUpdateRequestDTO = {
-            "rskPotAreaOfImpact":   this.record,
+            "rskPotAreaOfImpact":   this.recordSignal(),
             "reactivate":           false,
             "businessUnit":         this.userData.businessUnit,
         };
@@ -81,13 +77,16 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].POTENTIAL_AREAS_OF_IMPACT);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                    this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.doFocus("potAreaOfImpact")
                     })
                 } else if (data.rskPotAreaOfImpact) {
                     let rskPotAreaOfImpactRecord = data.rskPotAreaOfImpact;
-                    this.codeMaintenanceFormViewComponent.updateRecordInGrid(rskPotAreaOfImpactRecord, this.filterBy.bind(this));
-                    this.codeMaintenanceFormViewComponent.changeRecordTo(rskPotAreaOfImpactRecord);
+                    const formViewComp = this.codeMaintenanceFormViewComponent();
+                    if (formViewComp) {
+                        formViewComp.updateRecordInGrid(rskPotAreaOfImpactRecord, this.filterBy.bind(this));
+                        formViewComp.changeRecordTo(rskPotAreaOfImpactRecord);
+                    }
                     this.domain.clearFlags();
                 }
             });
@@ -104,14 +103,11 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     }
 
     cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
@@ -123,13 +119,19 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
         return true;
     }
 
-    recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+    onRecordPropertyChange(property: string, value: any) {
+        this.recordSignal.update(r => {
+            r[property] = value;
+            return r;
+        });
+        const formViewComp = this.codeMaintenanceFormViewComponent();
+        if (formViewComp) {
+            formViewComp.recordIsEdited();
+        }
     }
 
-    isPotImpactFieldDisabled() {
-        return this.domain.isViewOnly() || (!objectIsEmpty(this.domain?.currentSelectedRecord) && !this.domain.isNewRecord() 
-                    && (this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain?.currentSelectedRecord?.businessUnit != this.userData.businessUnit ));
+    recordChanged(record: any) {
+        this.recordSignal.set(record);
+        this.readOnlySignal.set(this.domain.viewOnlySignal() || (objectIsEmpty(record) && !this.domain.newRecordSignal()));
     }
 }
