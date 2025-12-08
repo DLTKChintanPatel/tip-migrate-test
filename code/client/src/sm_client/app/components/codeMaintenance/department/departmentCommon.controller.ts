@@ -25,14 +25,14 @@ export class DepartmentCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.router.navigate(['/app/codemaintenance/department/departmentlist']);
+        this.navigate(['/app/codemaintenance/department/departmentlist']);
     }
 
     navToQueryTab() {
-        this.router.navigate(['/app/codemaintenance/department/departmentquery']);
+        this.navigate(['/app/codemaintenance/department/departmentquery']);
     }
 
     navToFormViewTab() {
-        this.router.navigate(['/app/codemaintenance/department/departmentformview']);
+        this.navigate(['/app/codemaintenance/department/departmentformview']);
     }
 }
