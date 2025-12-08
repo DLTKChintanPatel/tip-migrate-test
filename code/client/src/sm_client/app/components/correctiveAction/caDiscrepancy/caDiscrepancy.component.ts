@@ -1825,7 +1825,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.domain.caData.caResults = this.caRecord;
 											this.navigate(['/app/correctiveaction/caidentification'], {});
 											this.caDataWasSaved();
-											// Navigation already handled by this.navigate() above
+											this.navigate(["/app/correctiveaction/caidentification"], {});
 										}
 									}
 									this.caDataWasSaved();

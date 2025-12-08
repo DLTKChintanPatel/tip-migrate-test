@@ -113,7 +113,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.navigate(['/app/advproductquality/apqidentification'], { queryParams: stateParams });
+            this.navigate(['/app/advproductquality/apqidentification'], stateParams);
         }
     }
 
