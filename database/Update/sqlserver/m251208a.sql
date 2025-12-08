@@ -1,10 +1,10 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
-    mods by: Database Team
+    mods by: Enosis
        date: 12/08/2025
    versions: 10.20
-      issue:
+      issue: 2429381
        desc: Update STEP_ORDER column to NOT NULL with default value 0 in STG_WORK_ORDER_OPERATION_STEPS
 */
 
