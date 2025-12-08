@@ -573,8 +573,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     "commentsMtsn":                   0,
                     "rStatus":                        'A',
                     "businessUnit":                   this.userData.businessUnit,
-                    "attachmentGrp":                  this.domain.requalificationAttachmentGrp,
-                    ...this.mapEnhancedRequalificationFields()
+                    "attachmentGrp":                  this.domain.requalificationAttachmentGrp
                 },
                 "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDateReq),
                 "commentText":                   this.requalificationCommentText,
