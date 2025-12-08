@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
+import {Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -40,11 +40,42 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
     constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef) {
         super("activation", imSetupDomain, tipSharedService, router);
         this.domain = imSetupDomain;
+
+        // Connect viewChild signals to LazyLoadedChildHelper
+        effect(() => {
+            const toolTypeComponent = this.toolTypeFindFormChild();
+            if (toolTypeComponent) {
+                this.toolTypeFindForm.componentSetter(toolTypeComponent);
+            }
+        });
+
+        effect(() => {
+            const stockRoomComponent = this.stockRoomFindFormChild();
+            if (stockRoomComponent) {
+                this.stockRoomFindForm.componentSetter(stockRoomComponent);
+            }
+        });
     }
 
     ngOnInit(): void {
         super.onInit();
         this.getGtLocationsList();
+        // Update signal to ensure correct read-only state
+        // this.updateIsFieldReadOnlySignal();
+        // // Force immediate change detection to ensure edit mode state is applied
+        // this.cdr.detectChanges();
+
+        // Listen for domain state changes (e.g., when creating new record while already on this tab)
+        this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
+            this.updateIsFieldReadOnlySignal();
+            this.cdr.detectChanges();
+        });
+
+        // Additional delayed check to handle async initialization timing issues
+        // setTimeout(() => {
+        //     this.updateIsFieldReadOnlySignal();
+        //     this.cdr.detectChanges();
+        // }, 0);
     }
 
     ngOnDestroy(): void {
@@ -83,8 +114,11 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
 
     stockRoomFindFormGridClickOK(rows) {
         if (rows.length > 0) {
-            this.getGtLocationsList();
             this.domain.currentSelectedRecord.stockRoom = rows[0].stockRoom;
+            this.domain.recordEdited = true;
+            this.updateIsFieldReadOnlySignal();
+            this.getGtLocationsList();
+            this.cdr.markForCheck();
         }
     }
 
@@ -99,8 +133,10 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
     toolTypeFindFormGridClickOK(row) {
         if (row.length > 0) {
             this.domain.currentSelectedRecord.gtype = row[0].gtype;
+            this.domain.recordEdited = true;
+            this.updateIsFieldReadOnlySignal();
             this.getGtLocationsList();
-
+            this.cdr.markForCheck();
         }
     }
 
@@ -108,6 +144,7 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
     updateFormProperty(property: string, value: any): void {
         this.domain.currentSelectedRecord[property] = value;
         this.domain.recordEdited = true;
+        this.updateIsFieldReadOnlySignal();
         this.cdr.markForCheck();
     }
 
