@@ -187,7 +187,6 @@ function setDefaults(defaults, doc) {
 }
 exports.setDefaults = setDefaults;
 
-
 /***/ }),
 /* 1 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -342,7 +341,6 @@ function styles(styles) {
 }
 exports.styles = styles;
 
-
 /***/ }),
 /* 2 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -446,7 +444,6 @@ function getTheme(name) {
 }
 exports.getTheme = getTheme;
 
-
 /***/ }),
 /* 3 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -482,7 +479,6 @@ function assign(target) {
     return to;
 }
 exports.assign = assign;
-
 
 /***/ }),
 /* 4 */
@@ -608,7 +604,6 @@ jsPDF.API.autoTableAddPage = function () {
     this.addPage();
     return this;
 };
-
 
 /***/ }),
 /* 6 */
@@ -822,7 +817,6 @@ function nextPage(doc) {
     }
 }
 
-
 /***/ }),
 /* 7 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -1007,7 +1001,6 @@ function distributeWidth(autoColumns, diffWidth, wrappedAutoColumnsWidth) {
         }
     }
 }
-
 
 /***/ }),
 /* 8 */
@@ -1235,7 +1228,6 @@ function cellStyles(sectionName, dataKey, rowIndex) {
     return polyfills_1.assign.apply(void 0, [config_1.defaultStyles()].concat(otherStyles.concat([rowStyles, colStyles])));
 }
 
-
 /***/ }),
 /* 9 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -1412,7 +1404,6 @@ var Column = /** @class */ (function () {
 }());
 exports.Column = Column;
 
-
 /***/ }),
 /* 10 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -1467,7 +1458,6 @@ var CellHookData = /** @class */ (function (_super) {
 }(HookData));
 exports.CellHookData = CellHookData;
 
-
 /***/ }),
 /* 11 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -1478,7 +1468,6 @@ object-assign
 (c) Sindre Sorhus
 @license MIT
 */
-
 
 /* eslint-disable no-unused-vars */
 var getOwnPropertySymbols = Object.getOwnPropertySymbols;
@@ -1564,7 +1553,6 @@ module.exports = shouldUseNative() ? Object.assign : function (target, source) {
 	return to;
 };
 
-
 /***/ }),
 /* 12 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -1626,7 +1614,6 @@ function parseTableSection(window, sectionElement, includeHidden, useCss) {
     }
     return results;
 }
-
 
 /***/ }),
 /* 13 */
@@ -1719,7 +1706,6 @@ function parsePadding(val, fontSize, lineHeight, scaleFactor) {
     return padding;
 }
 
-
 /***/ }),
 /* 14 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -1811,7 +1797,6 @@ function checkStyles(styles) {
     }
 }
 
-
 /***/ }),
 /* 15 */
 /***/ (function(module, exports, __webpack_require__) {
@@ -1863,7 +1848,6 @@ jsPDF.API.autoTableText = function (text, x, y, styles) {
     }
     return this;
 };
-
 
 /***/ })
 /******/ ]);

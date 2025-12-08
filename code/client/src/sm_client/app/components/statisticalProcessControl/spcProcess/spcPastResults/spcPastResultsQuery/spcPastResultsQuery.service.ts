@@ -1,9 +1,8 @@
-// LINT_TAG 9F113B1506D504252D3EBAB52484CFD45C1D2E0AF590E2E7CA60D5EB9B4E9CB0
 'use strict';
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Injectable({
     providedIn: 'root',

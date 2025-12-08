@@ -1,21 +1,25 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RskTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../common/enums-angular';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
 import { ExtendedRskRecord, RiskManagementDomain } from '../riskManagement.domian';
 import { RiskManagementService } from '../riskManagement.svc';
@@ -46,7 +50,20 @@ export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
 
 @Component({
     selector: 'rsk-task-plan',
-    templateUrl: './rskTaskPlan.html'
+    templateUrl: './rskTaskPlan.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        TipLinkedCaCreationPromptComponent,
+        TipTaskPlanCommonComponent
+    ]
 })
 export class RskTaskPlanComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskTaskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -98,9 +115,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     @ViewChild('rskTaskPlanForCaGrid') rskTaskPlanForCaGrid: GridComponent;
     @ViewChild('taskDescHtmlEditor') taskDescHtmlEditor: DxHtmlEditorComponent;
 
-    constructor(public rskTaskPlanService: RskTaskPlanService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super("rskTaskPlan", domain, tipSharedService, notificationService, riskManagementService);
+    constructor(public rskTaskPlanService: RskTaskPlanService, domain: RiskManagementDomain, riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super("rskTaskPlan", domain, tipSharedService, notificationService, riskManagementService, router);
     }
 
     ngOnInit(): void {
@@ -259,7 +275,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
 
             if (e.data && this.isTaskCompleted(e.data)) {
                 e.cancel = true;
@@ -277,7 +293,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowKeys.length > 0) {
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
@@ -311,7 +327,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.onRowUpdating = ( e ) =>{
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             this.isModified = true;
             this.lockRskRecord(this.rskRecord.rsksn);
         };
@@ -342,7 +358,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
          };
 
          gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter' || e.event.key == 'Tab') {
                 e.handled = true;
                 this.saveButtonClick();
@@ -350,7 +366,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.onRowUpdated = ( e ) =>{
-            $log.info( 'onRowUpdated', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdated', e );
             this.isModified = true;
             this.lockRskRecord(this.rskRecord.rsksn);
         }
@@ -570,7 +586,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             ["caProgramCode", "rskProgramcode"],
             ["caSummary", "rskSummary"],
             ["caSupPn", "rskSupPn"],
-            ["mfgPartNumber", "mfgPartNumber",]
+            ["mfgPartNumber", "mfgPartNumber"
+    ]
         ]);
         let list: Promise<any>[] = this.rskTaskPlanForCaList.map(row => this.convertRowIntoLetter(row));
         let copiedRecord: LinkedCaCreationRskRecordType = lodash.cloneDeep(this.rskRecord);
@@ -622,8 +639,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             `<b>${this.getVariMessage('SEVERITY')}</b>`,
             row.severity && row.severity.trim() ? row.severity : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('LIKELIHOOD')}</b>`,
-            row.likelihood && row.likelihood.trim() ? row.likelihood : this.getVariMessage('NO_DATA'),
-        ];
+            row.likelihood && row.likelihood.trim() ? row.likelihood : this.getVariMessage('NO_DATA')
+    ];
         let text: string = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params: FmeSaveMemoRequestDTO = {
             "module":       'RSK',
@@ -868,9 +885,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             {
                 "fieldName": "likelihood",
                 "msgKey":    "ENTER_LIKELIHOOD_VALUE"
-            },
-
-        ];
+            }
+    ];
 
         fieldMap.forEach(item => {
             if (isNullOrEmptyString(taskPlan[item.fieldName]) && !fieldName) {
@@ -1080,7 +1096,6 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             taskObject[field] = null;
         });
 
-        
         if(this.rskTaskPlanGridData.length == 0 || this.selectedRskTaskPlanRowIndex < 0 || this.selectedRskTaskPlanRowIndex >= this.rskTaskPlanGridData.length) {
             this.rskTaskPlanGridData.push(taskObject);
             this.selectedRskTaskPlanRowIndex = this.rskTaskPlanGridData.length - 1;
@@ -1124,7 +1139,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     navBackToRskProcessing(): void {
-        this.uiRouter.stateService.go('app.riskmanagement.rskprocessing');
+        this.navigate(['/app/riskmanagement/rskprocessing']);
     }
 
     loadRskTaskPlanGrid(): Promise<any> {
@@ -1133,7 +1148,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             "rsksn":        this.rskRecord.rsksn
         };
         return firstValueFrom(this.rskTaskPlanService.getRskTaskPlanList(params)).then(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1221,7 +1236,6 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     }
 
-
     // Risk Comments Memo Section
     setEditorConfigTaskDescription(): void {
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
@@ -1283,11 +1297,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isModified) {
                     this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                     return false;

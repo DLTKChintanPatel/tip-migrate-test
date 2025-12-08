@@ -8,7 +8,7 @@ import { GVendorResultDTO } from "src/sm_client/app/common/dataservice/dto/gVend
 import { SmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/smCreateOrUpdateRequestDTO.model";
 import { SrQICRanksPreviewRequestDTO } from "src/sm_client/app/common/dataservice/dto/srQICRanksPreviewRequestDTO.model";
 import { SupplierListRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierListRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"

@@ -1,21 +1,29 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {CountryCodeService} from './countryCode.service';
 import {CountryCodeDomain} from './countryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { SaveCountryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCountryCodeRequestDTO.model';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'country-code',
-    templateUrl: './countryCode.html'
+    templateUrl: './countryCode.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;
@@ -23,13 +31,13 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
     vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(countryCodeService: CountryCodeService, angularDataService: AngularDataService,
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("countryCode", angularDataService, uiRouter, countryCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("countryCode", angularDataService, navigationService, countryCodeDomain, tipSharedService, router);
 
         this.domain = countryCodeDomain;
         this.angularDataService = angularDataService;
@@ -37,9 +45,9 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
         this.userData = this.angularDataService.getUser().getUserData();
         this.countryCodeService = countryCodeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.countrycode")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/countrycode")) {
             this.domain.clear();
         }
     }

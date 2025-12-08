@@ -1,6 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 import {CmEscalationDomain} from './cmEscalation.domain';
 import { CmEscalationService } from './cmEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -8,10 +10,18 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'cm-escalation',
-    templateUrl: './cmEscalation.html'
+    templateUrl: './cmEscalation.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ],
+    
   })
 export class CmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
@@ -21,8 +31,8 @@ export class CmEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor(private cmEscalationService: CmEscalationService, angularDataService: AngularDataService,
         cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmEscalation", angularDataService, uiRouter, cmEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("cmEscalation", angularDataService, navigationService, cmEscalationDomain, tipSharedService, router);
         this.domain = cmEscalationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -37,4 +47,4 @@ export class CmEscalation extends BaseComponentController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

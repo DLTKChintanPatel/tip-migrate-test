@@ -1,26 +1,28 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { UIRouterModule } from "@uirouter/angular";
-import { chLetterTypeGeneralState } from "./chLetterTypeGeneral.state";
-import { ChLetterTypeGeneral } from "./chLetterTypeGeneral.component";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                chLetterTypeGeneralState
-            ]
-        })
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ ChLetterTypeGeneral ]
 })
-
-export class ChLetterTypeGeneralModule {};
+export class ChlettertypegeneralModule {}

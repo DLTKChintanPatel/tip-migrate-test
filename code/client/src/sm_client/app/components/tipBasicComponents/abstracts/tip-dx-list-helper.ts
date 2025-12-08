@@ -1,12 +1,11 @@
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
-import $log from 'hlog'
 import dxDataGrid from 'devextreme/ui/data_grid';
-import CustomStore from "devextreme/data/custom_store"
+import CustomStore from "devextreme/data/custom_store";
 import dxSelectBox from "devextreme/ui/select_box";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import dxTreeList from "devextreme/ui/tree_list";
 import { DxoStateStoringComponent, DxoToolbarComponent } from "devextreme-angular/ui/nested";
-import lodash from 'lodash'
+import * as lodash from 'lodash';
 import dxPivotGrid from "devextreme/ui/pivot_grid";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -193,8 +192,7 @@ export class TipDxListHelper {
             },
             "addRowButton",
             "exportButton",
-            "columnChooserButton",
-        ];
+            "columnChooserButton"];
         return {
             items: toolbar
         }
@@ -235,7 +233,7 @@ export class TipDxListHelper {
             return;
         }
         if (this.selectedLayoutConfig && this.selectedLayoutConfig.configPk && !this.selectedLayoutConfig.canEdit && this.configList.length > 0) {
-            $log.warn('You can not delete this public config.');
+            // TODO: Fix hlog usage - $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
             showModal('#' + this.container + 'Warn');
             return;
@@ -476,7 +474,6 @@ export class TipDxListHelper {
             }
         });
     }
-    
 
     static getColumnIndex ( columns, dataIndex ) {
         for ( let i = 0; i < columns.length; i++ ) {

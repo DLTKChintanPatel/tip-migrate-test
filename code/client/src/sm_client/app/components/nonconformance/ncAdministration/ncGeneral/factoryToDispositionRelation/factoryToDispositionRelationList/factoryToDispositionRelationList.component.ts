@@ -1,20 +1,24 @@
-// LINT_TAG 66E769F4436E29C88DA7D83234A0204FFC73CEF1D4C323C6ECC6F86191CD292
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationListService } from './factoryToDispositionRelationList.svc';
 import { FactoryToDispositionRelationDomain, FactoryToDispositionRelationDomainEventTypes} from '../factoryToDispositionRelation.domain';
-import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
-
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'factory-to-disposition-relation-list',
-	templateUrl: './factoryToDispositionRelationList.html'
+	templateUrl: './factoryToDispositionRelationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceListComponent
+    ]
 })
 
 export class FactoryToDispositionRelationList extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -23,8 +27,8 @@ export class FactoryToDispositionRelationList extends FactoryToDispositionRelati
     domain: FactoryToDispositionRelationDomain;
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
 
-    constructor(factoryToDispositionRelationListService: FactoryToDispositionRelationListService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
-        super('factoryToDispositionRelationList', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService);
+    constructor(factoryToDispositionRelationListService: FactoryToDispositionRelationListService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService, router: Router) {
+        super('factoryToDispositionRelationList', factoryToDispositionRelationDomain, factoryToDispositionRelationService, tipSharedService, router);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationListService = factoryToDispositionRelationListService;
     }
@@ -45,4 +49,4 @@ export class FactoryToDispositionRelationList extends FactoryToDispositionRelati
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

@@ -1,25 +1,28 @@
 import {FormsModule} from '@angular/forms';
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {closingState} from './closing.state';
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {closingState} from [state file];
 import {Closing} from './closing.component';
-import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import {DxHtmlEditorModule} from "devextreme-angular";
+import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                closingState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         DxHtmlEditorModule,
+        Closing
     ],
-    declarations: [Closing]
 })
 class ClosingModule {
 }

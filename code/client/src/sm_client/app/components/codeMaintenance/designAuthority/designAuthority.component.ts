@@ -1,38 +1,44 @@
-// LINT_TAG A7781E596F0B9AC9688862D5EF9C98B81C4F1E5187C4D3428046FA57815CC974
 'use strict';
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { UIRouter } from "@uirouter/angular";
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DesignAuthorityCommonController } from './designAuthorityCommon.controller';
 import { DesignAuthorityService } from './designAuthority.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from './designAuthority.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { DesignAuthorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/designAuthorityUpdateRequestDTO.model';
 
 @Component({
     selector: 'design-authority',
-    templateUrl: './designAuthority.html'
+    templateUrl: './designAuthority.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class DesignAuthority extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityService: DesignAuthorityService;
     angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     userData: any;
 
-    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthority', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('designAuthority', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
         this.designAuthorityService = designAuthorityService;
         this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
 
@@ -47,7 +53,6 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
@@ -95,7 +100,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
 
         this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateDesignAuthority: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -123,7 +128,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
 
                     this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise()
                         .then( data => {
-                            $log.info( 'saveUpdateDesignAuthority: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                             if ( data.message ) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 params.designRecord.RStatus = "I";
@@ -193,10 +198,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthoritylist');
+        this.navigate(['/app/codemaintenance/designauthority/designauthoritylist']);
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthorityquery');
+        this.navigate(['/app/codemaintenance/designauthority/designauthorityquery']);
     }
 }

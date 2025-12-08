@@ -1,31 +1,29 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
+import { RouterModule } from "@angular/router";
 import {InternalCustSerialNumRel} from "./internalCustSerialNumRel.component";
-import {internalCustSerialNumRelState} from "./internalCustSerialNumRel.state";
+// MIGRATION: State import disabled
+// import {internalCustSerialNumRelState} from [state file];
 import {InternalCustSerialNumRelQueryModule} from "./internalCustSerialNumRelQuery/internalCustSerialNumRelQuery.module";
 import {InternalCustSerialNumRelListModule} from "./internalCustSerialNumRelList/internalCustSerialNumRelList.module";
-import {InternalCustSerialNumRelFormViewModule} from "./internalCustSerialNumRelFormView/internalCustSerialNumRelFormView.module";
-
-
+// import {InternalCustSerialNumRelFormViewModule} from './internalCustSerialNumRel.component';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                internalCustSerialNumRelState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         InternalCustSerialNumRelQueryModule,
         InternalCustSerialNumRelListModule,
-        InternalCustSerialNumRelFormViewModule
-    ],
-    declarations: [InternalCustSerialNumRel]
+        InternalCustSerialNumRel],
 })
 class InternalCustSerialNumRelModule { }
 

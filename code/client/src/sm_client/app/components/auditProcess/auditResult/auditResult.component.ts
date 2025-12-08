@@ -1,39 +1,43 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxNumberBoxModule } from 'devextreme-angular';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditResultService } from "./auditResult.service";
 import { AuditProcessService } from "../auditProcess.service";
 import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "../auditProcess.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeDomain } from '../../auditAdministration/amType/amType.domain';
-import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { dateToFrmtDate, frmtDateDetailedToDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { AmCustomData } from 'src/sm_client/app/common/dataservice/domain/amCustomData.model';
 import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/amCommCrit.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
-import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AuditIdentificationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model';
-import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SavedCriteriaListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListResponseDTO.model';
 import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
-import { StateParams } from '@uirouter/core';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import { UpdateCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateCriteriaRequestDTO.model';
 import { AmResult } from 'src/sm_client/app/common/dataservice/domain/amResult.model';
@@ -47,7 +51,7 @@ import { AmAuditToPgrpTabDTO } from 'src/sm_client/app/common/dataservice/dto/am
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { AmApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amApprovalRequestDTO.model';
 import { AuditResultAddRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditResultAddRequestDTO.model';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SavedCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -57,12 +61,14 @@ import { CreateLinkedCAFromAMRequestDTO } from 'src/sm_client/app/common/dataser
 import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { FindFormCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormCommonCriteriaRequestDTO.model';
 import { UpdateBlankResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateBlankResultRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -96,7 +102,25 @@ type CriteriaMemoType = {
 @Component({
     selector: 'audit-result',
     templateUrl: './auditResult.html',
-})
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        GridComponent,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxNumberBoxModule,
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent,
+        StandardTextFindFormComponent,
+        CommonCriteriaFindFormComponent,
+        ReassigneeFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiLabelComponent
+    ],})
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;
     generatingCaSelectListGridContainer: string;
@@ -108,7 +132,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     auditToCaListGridData: Correct[];
     params: any;
     hasRequiredSkill: boolean;
-    stateParams: StateParams;
+    stateParams: any;
     stateName: string;
     unsavedDataIsOk: boolean;
     dataChanged: boolean;
@@ -178,7 +202,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     pfCodeToStatus: Map<string, string>;
     standartTextAppliesTo: string;
 
-
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild('auditCriteriaGrid') auditCriteriaGridComponent: GridComponent;
@@ -207,13 +230,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
-    constructor(private auditResultService: AuditResultService, 
-        public auditProcessService: AuditProcessService, 
-        public domain: AuditProcessDomain,
-        public amTypeDomain: AmTypeDomain,
-        public tipSharedSevice: TipSharedService,
-        public notificationService: NotificationService) {
-        super('auditResult', auditProcessService, domain, tipSharedSevice, notificationService);
+    constructor(private auditResultService: AuditResultService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+        super('auditResult', auditProcessService, domain, tipSharedSevice, notificationService, router);
         
         this.name = 'auditResult';
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AUDIT_RESULT_GRID_CONTAINER;
@@ -225,10 +243,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         this.gridConfig = null;
     }
 
+    protected convertStateToRoute(stateName: string): string {
+        return stateName.replace(/\./g, '/');
+    }
+
     ngOnInit(): void {
         super.onInit();
         this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
-        $log.info("auditResult fromState:", this.fromState);
+        // TODO: Fix hlog usage - $log.info("auditResult fromState:", this.fromState);
         this.auditCriteriaGridData = [];
         this.auditToCaListGridData = [];
         this.params = this.domain.getAuditIdentificationParams() ?? {};
@@ -238,7 +260,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.params.isAuditViewOnly = true;
         }
         this.hasRequiredSkill = true;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.domain.defaultContacts = [];
         this.unsavedDataIsOk = false;
@@ -303,7 +325,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
@@ -390,7 +412,6 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
     }
 
-    
     reflectChangesInAmTypeRecord() {
         this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
         this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
@@ -406,14 +427,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     setAttachmentBars() {
-        $log.info('setAttachmentBars');
+        // TODO: Fix hlog usage - $log.info('setAttachmentBars');
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.auditorsRemarksAttachSettings);
     }
 
     loadDataBasedOnPreviousState() {
-        if (this.tipSharedService.stateInfoService.getPreviousState() == "app.auditprocess.auditresult") {
+        if (this.tipSharedService.stateInfoService.getPreviousState() == "/app/auditprocess/auditresult") {
             console.log("AmIdentification params from CA Info:", this.stateParams);
             this.domain.setAuditIdentificationParams(this.stateParams.amIdentificationPrams);
         }
@@ -485,7 +506,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         let superOnContentReady = this.gridConfig.onContentReady;
         this.gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             this.gridInstance = e.component;
             if ((!this.selRowKey || (this.selRowKey && !this.selRowData.amResult))  && this.auditCriteriaGridData && this.auditCriteriaGridData.length > 0) {
@@ -499,7 +520,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         };
         this.gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             let cont = true;
             let dataGrid = e.component;
             if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult) {
@@ -519,14 +540,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         };
         this.gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType == 'data') {
                 e.component.selectRows(e.key, true);
             }
         };
 
         this.gridConfig.onCellClick = (e) =>{
-            $log.info('onCellClick ', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick ', e);
             if ( e.data && e.rowType == 'data') {
                 this.selectedRows = e.key;
                 e.component.selectRows(e.key, false);
@@ -537,7 +558,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
 
         this.gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             //Need to check this.selectedRows == e.data because onEditingStart start called every row if boolean column exist in grid
             if (this.gridInstance && (!isNullOrUndefined(this.selectedRows) && this.selectedRows.amResult.amResultPk == e.data.amResult.amResultPk)) {
                 let rowData = e.data;
@@ -566,12 +587,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         };
         this.gridConfig.onRowUpdated = (e) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             //this.saveCriteriaRow(e.data.amResult, e.key.amResult, e.key);
             self1.isFirstLoad = false;
         };
         this.gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onRowPrepared', e);
             if (this.lookUpUIElementById) {
                 this.lookUpUIElementById.get("resultText").isReadOnly = this.domain.isAuditReadOnly;
                 this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly; 
@@ -579,24 +600,24 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
 
         this.gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = function (args) {
                     self1.recChanged();
                     if ( e.dataField == "amResult.pfCode" ) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data.amResult.pfCode = args.value;
                     }
                     if ( e.dataField == "amResult.caRequired" ) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data.amResult.caRequired = args.value;
                     }
                     if ( e.dataField == "amResult.operationStatus" ) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data.amResult.operationStatus = args.value;
                     }
                     if ( e.dataField == "amResult.operationStatus" ) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data.amResult.operationStatus = args.value;
                     }
                     e.component.selectRows(e.row.data, false);
@@ -623,7 +644,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "casn":                   rowData.casn,
                         "amIdentificationParams": this.params
                     };
-                    this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', params);
+                    this.navigate(['/app/correctiveaction/caidentification'], params);
                 }
             }
         };
@@ -639,7 +660,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "casn":                   this.auditToCaListGridData[i].casn,
                         "amIdentificationParams": this.params
                     };
-                    this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', params);
+                    this.navigate(['/app/correctiveaction/caidentification'], params);
                 }
             }
         }
@@ -784,8 +805,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "drilldownClickEvent":     this.drilldownStandalonePerfromedBy.bind(this),
                 "ngChangeEvent":           this.recChanged.bind(this),
                 "helpdoc_key":             "PERFORMED_BY"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromAmUIConfig && this.amTypeDomain) {
             [ ...this.criteriaSectionElements,
@@ -899,10 +920,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "siteCode": this.domain.getSelectedListRow().siteCode ? this.domain.getSelectedListRow().siteCode : this.userData.businessUnitObj.defaultSiteCode,
             "amsn": this.domain.getSelectedListRow().amsn,
             "readOnly": this.domain.getAmPwadmin().allowEditSupplierStatus != 'T' || this.domain.getSelectedListRow().auditStatus == 'C' || false,
-            "returnDest": "app.auditprocess.auditresult",
+            "returnDest": "/app/auditprocess/auditresult",
             "businessUnit": this.domain.getSelectedListRow().businessUnit
         };
-        this.tipSharedService.uiRouter.stateService.go('app.suppliermaster.smstatusupdate', { "data": { "params": params } });
+        this.navigate(['/app/suppliermaster/smstatusupdate'], params);
      }
 
     passFailWarnNo() {
@@ -991,7 +1012,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                     let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView ]);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         if (uiLayoutObj.criticalView) {
                             this.criteriaSectionElements = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criteriaSectionElements, allSavedElements, allDefaultElements);
                         }
@@ -1003,9 +1024,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 // this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView);
@@ -1179,7 +1200,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1265,9 +1286,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "siteCode":                   this.userData.businessUnitObj.defaultSiteCode,
             "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         this.auditResultService.reassignAudit(params).subscribe(data => {
-            $log.info(' this.auditResultService.reassignAudit data: ', data);
+            // TODO: Fix hlog usage - $log.info(' this.auditResultService.reassignAudit data: ', data);
             if (data.message) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + data.message;
                 showModal('#warningMessAm');
@@ -1295,10 +1316,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.domain.isAuditReadOnly = false;
             this.auditResultService.getCriteria(request)
                 .subscribe(data => {
-                    $log.info('Received getCriteria: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received getCriteria: ', data);
 
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['/error'], {"data": data.message});
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -1359,7 +1380,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     updateResultSection(auditRecord: AmRecordAndDescriptionDTOModified) {
-        $log.info('auditRecord: ', auditRecord);
+        // TODO: Fix hlog usage - $log.info('auditRecord: ', auditRecord);
         let auditorRemarksMemoReqDto = {
             "mtsn":         auditRecord.inspMtsn,
             "businessUnit": auditRecord.businessUnit
@@ -1582,7 +1603,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.lockAudit(request.amSn).then(data => {
                 if (request.amSn == this.domain.lockedSn ) {
                     this.auditResultService.getAuditIdentificationData(request).subscribe(data => {
-                        $log.info('Received: ', data);
+                        // TODO: Fix hlog usage - $log.info('Received: ', data);
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
                             showModal('#warningMessAm');
@@ -1798,12 +1819,12 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordChanged) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
                     return false;
@@ -1879,7 +1900,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.loadCriteriaIndexeddb(this.params);
             this.loadAuditIdentificationDataIndexeddb(this.params);
             $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
-            this.tipSharedService.uiRouter.stateService.go('app.auditprocess.offlineaudit');
+            this.navigate(['/app/auditprocess/offlineaudit']);
         }
     }
 
@@ -1895,9 +1916,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.auditResultService.getCriteria(request)
                 .subscribe(data => {
-                    $log.info('Criteria Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Criteria Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['/error'], {"data": data.message});
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -1987,9 +2008,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if (request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.auditResultService.getAuditIdentificationData(request)
                 .subscribe(data => {
-                    $log.info('Ident Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Ident Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['/error'], {"data": data.message});
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -2013,7 +2034,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         if (!window.indexedDB) {
             window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
         }
-        $log.info("criteria: " + criteria);
+        // TODO: Fix hlog usage - $log.info("criteria: " + criteria);
 
         var open = indexedDB.open(criteria.auditRecord.amsn, 1);
 
@@ -2123,7 +2144,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 data.criteriaDetailsResponseListDTO[i].memo.instructionText = instructionText;
 
                 var addMemo = store.put(data, "criteria");
-                $log.info("revised criteria: " + data);
+                // TODO: Fix hlog usage - $log.info("revised criteria: " + data);
             };
         };
     }
@@ -2146,7 +2167,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             var store = tx.objectStore("offlineAudit");
 
             var addName = store.add(params.amsn, params.amsn);
-            $log.info('storedbNames - params: ', params);
+            // TODO: Fix hlog usage - $log.info('storedbNames - params: ', params);
             //downloadlink
             addName.onsuccess = function () {
                 var pathname = window.location.pathname; // Returns path only
@@ -2235,7 +2256,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.generatingCaSelectListGridComponent.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -2244,7 +2265,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -2254,7 +2275,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             switch ( e.event.key ) {
                 case "Enter":
                     e.handled = true;
@@ -2308,7 +2329,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.caTypeListGridComponent.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -2317,7 +2338,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -2327,7 +2348,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             switch ( e.event.key ) {
                 case "Enter":
                     e.handled = true;
@@ -2562,7 +2583,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                                     "caParams":               data,
                                     "amIdentificationParams": this.params
                                 };
-                                this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', stateParams);
+                                this.navigate(['/app/correctiveaction/caidentification'], stateParams);
                             }
                         });
                     }
@@ -2587,7 +2608,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
-        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = [];
 
         for (let i = 0;i < criteriaList.length;i++) {
             let attachListToCombine: AttachmentRequestDTO[] = [];
@@ -2786,8 +2807,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "assignTo": toWho
                     };
                     this.auditResultService.reassignAudit(params).subscribe(data =>{
-                        $log.info("reassignAm: " + data);
-                        $log.info("message: " + data.message);
+                        // TODO: Fix hlog usage - $log.info("reassignAm: " + data);
+                        // TODO: Fix hlog usage - $log.info("message: " + data.message);
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message];
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2966,14 +2987,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     insertCriteriaType(common: boolean) {
-        $log.info("insertCriteriaType common: ", common);
+        // TODO: Fix hlog usage - $log.info("insertCriteriaType common: ", common);
         this.insertCriteriaObj = {};
         this.insertCriteriaObj.insertCommon = common;
         this.insertCriteriaObj.insertBlank = !common;
     }
 
     deleteCriteria() {
-        $log.info("deleteCriteria");
+        // TODO: Fix hlog usage - $log.info("deleteCriteria");
         if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult && this.selRowData.amResult.amResultPk && (this.selRowData.amResult.critType == 'X' || this.selRowData.amResult.critType == 'I')) {
             this.tipSharedService.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -2981,7 +3002,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "amResultPk": this.selRowData.amResult.amResultPk
                     };
                     this.auditResultService.deleteBlankResult(params).subscribe( data => {
-                        $log.info("deleteBlankResult: ", data);
+                        // TODO: Fix hlog usage - $log.info("deleteBlankResult: ", data);
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (data.success) {
@@ -3005,7 +3026,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     editCriteria(val: boolean) {
-        $log.info("editCriteria val: ", val);
+        // TODO: Fix hlog usage - $log.info("editCriteria val: ", val);
         this.insertCriteriaObj = {};
         if ( val == true ) {
             this.insertCriteriaObj.editBlank = true;
@@ -3025,11 +3046,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     changedMemotext() {
-        $log.info("changedMemotext");
+        // TODO: Fix hlog usage - $log.info("changedMemotext");
     }
 
     insertCriteriaDone() {
-        $log.info("insertCriteriaDone: ", this.insertCriteriaObj);
+        // TODO: Fix hlog usage - $log.info("insertCriteriaDone: ", this.insertCriteriaObj);
         if ( this.insertCriteriaObj.commonCriteria) {
             if (!this.insertCriteriaObj.crit || this.insertCriteriaObj.crit.critCode != this.insertCriteriaObj.commonCriteria) {
                 // get the common criteria
@@ -3038,7 +3059,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     "critCode":     this.insertCriteriaObj.commonCriteria
                 };
                 this.auditResultService.findCommonCriteriaAmList(params).subscribe( data => {
-                    $log.info("findCommonCriteriaAmList: ", data);
+                    // TODO: Fix hlog usage - $log.info("findCommonCriteriaAmList: ", data);
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.commonCriteriaList && data.commonCriteriaList.length > 0) {
@@ -3144,7 +3165,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     newRow(params: AuditResultAddRequestDTO) {
         this.auditResultService.addAuditResult( params ).subscribe( data => {
-            $log.info("addAuditResult: ", data);
+            // TODO: Fix hlog usage - $log.info("addAuditResult: ", data);
             let dto = data;
             let dataGrid = this.auditCriteriaGridComponent.getGridInstance();
             let selRowData = dataGrid.getSelectedRowsData();

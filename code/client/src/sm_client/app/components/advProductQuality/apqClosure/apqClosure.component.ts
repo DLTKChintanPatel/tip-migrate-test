@@ -1,10 +1,11 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
-import { UIRouter } from "@uirouter/core";
-import lodash from 'lodash';
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
@@ -12,24 +13,24 @@ import { ApqCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { AdvProductQualityDomain, ExtendedApqRecord } from '../advProductQuality.domain';
 import { AdvProductQualityService } from '../advProductQuality.svc';
 import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
 import { ApqTypeDomain } from '../apqAdministration/moduleSetup/apqType/apqType.domain';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-
+import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
     closureComment?: string,
@@ -37,7 +38,19 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
 
 @Component({
 	selector: 'apq-closure',
-	templateUrl: './apqClosure.html'
+	templateUrl: './apqClosure.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipUiSortableComponent,
+        TipInfoDrilldownComponent,
+        TipValidationTypeInfoComponent
+    ],    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqClosureApqRecord;
@@ -65,18 +78,18 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
     }
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain) {
-        super( 'apqClosure', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+        public advProductQualityService: AdvProductQualityService, public apqTypeDomain: ApqTypeDomain, public router: Router) {
+        super( 'apqClosure', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
     }
     
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('apqtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.apqRecord = {};
@@ -160,17 +173,12 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.dataModified();
     }
 
-
-
-
-
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
         }
     }
-    
 
     initializeUILayout(): void {
         this.loadUILayout().then(() => {
@@ -210,8 +218,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
-
-    
 
     initUISortingOptions(): void {
         this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
@@ -280,7 +286,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         };
     }
 
-
     loadUILayout(): Promise<LoadLayoutResponseDTO> {
         this.initAttachmentBars();
         this.defaultUiFields();
@@ -297,12 +302,12 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -419,7 +424,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.formatDatesToString(apqRecordParams.apqRecord);
 
         this.advProductQualityService.saveOrUpdateApqRecord(apqRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -461,7 +466,6 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     isApqStatusWCL() {
         return (this.domain.getApqRecord() && this.domain.getApqRecord().apqStatus == 'WCL');
     }
-
 
     defaultUiFields () {
         this.adminDrawerView = [];
@@ -543,8 +547,8 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {
-            [ ...this.generalView,
-            ]
+            [ ...this.generalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;

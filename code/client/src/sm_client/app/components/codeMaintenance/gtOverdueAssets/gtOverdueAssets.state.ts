@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtOverdueAssets} from './gtOverdueAssets.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtOverdueAssets } from './gtOverdueAssets.component';
 
-export const gtOverdueAssetsState: Ng2StateDeclaration = {
-  name: "app.codemaintenance.gtoverdueassets",
-  url: "/gtoverdueassets",
+export const gtOverdueAssetsRoute: Route = {
+  path: 'gtoverdueassets',
   component: GtOverdueAssets
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.gtoverdueassets"
+UI-Router: url: "/gtoverdueassets"
+Angular Router: path: "gtoverdueassets"
+*/

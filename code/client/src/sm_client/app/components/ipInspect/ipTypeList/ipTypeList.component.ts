@@ -1,28 +1,34 @@
 'use strict';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpTypeListService} from "./ipTypeList.service";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {NotificationService} from "../../../common/notification/notification.service";
+import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {IpType} from "../../../common/dataservice/domain/ipType.model";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {IpType} from "src/sm_client/app/common/dataservice/domain/ipType.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 @Component({
     selector: 'ip-type-list',
-    templateUrl: './ipTypeList.html'
-})
+    templateUrl: './ipTypeList.html',
+    standalone: true,
+    imports: [CommonModule,
+        FormsModule,
+        GridComponent],})
 export class IpTypeList extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     ipTypeListGridContainerUI:string;
     ipTypeListGridConfig:TipGridConfig<IpType>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor ( public ipTypeListService: IpTypeListService, public notificationService: NotificationService,
-                  public ipInspectService: IpInspectService, public ipinspectdomain: IpInspectDomain, tipSharedService: TipSharedService, public ipTypeParamsDomain: IpTypeParamsDomain) {
-        super( 'ipTypeList', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, );
+    constructor(public ipTypeListService: IpTypeListService, public notificationService: NotificationService, public ipInspectService: IpInspectService, public ipinspectdomain: IpInspectDomain, tipSharedService: TipSharedService, public ipTypeParamsDomain: IpTypeParamsDomain, protected router: Router) {
+        super( 'ipTypeList', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router );
 
         this.ipTypeListService = ipTypeListService;
 
@@ -47,7 +53,7 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
         if ( !this.domain.ipTypes ) {
             this.ipTypeListService.getIpTypeList().subscribe( data => {
                 if ( data.message ) {
-                    this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.ipTypes = data.types;
                 }
@@ -87,5 +93,4 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
         this.navigateToIdentTab();
     }
 }
-
 

@@ -1,16 +1,16 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
+import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import {GAutoLevelDTO} from "../../../common/dataservice/dto/gAutoLevelDTO.model";
-import {GSampleLevels} from "../../../common/dataservice/domain/gSampleLevels.model";
-import {GAqlSample} from "../../../common/dataservice/domain/gAqlSample.model";
+import {GAutoLevelDTO} from "src/sm_client/app/common/dataservice/dto/gAutoLevelDTO.model";
+import {GSampleLevels} from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
+import {GAqlSample} from "src/sm_client/app/common/dataservice/domain/gAqlSample.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SampleAdjustDomainEventTypes = DomainEventTypes;
 
@@ -24,7 +24,8 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
     currentSelectedRecord: GAutoLevelDTO;
     originalGridData: (GAutoLevelDTO) [];
     newRecord: boolean;
-    queryData: SampleAdjustQueryData
+    queryData: SampleAdjustQueryData;
+    userData: SampleAdjustQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,7 +45,7 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'MDfrmAdjustLevel953';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.sampleadjust", "FORM_VIEW");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/sampleadjust");
         this.clear();
     }
 
@@ -58,6 +59,12 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            businessUnit: this.businessUnit,
+            sampleType: "AUTO"
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             businessUnit: this.businessUnit,
@@ -171,6 +178,12 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            sampleType: "AUTO",
+            businessUnit: this.businessUnit
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             sampleType: "AUTO",

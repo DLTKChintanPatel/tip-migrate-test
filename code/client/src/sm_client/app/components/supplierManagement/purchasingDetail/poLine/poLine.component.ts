@@ -1,5 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import $log from 'hlog';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -22,24 +25,34 @@ import { PurchasingDetailClauseListResponseDTO } from "src/sm_client/app/common/
 
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import dxDataGrid, { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { PurchasingDetailRequestDTO } from "../../../../common/dataservice/dto/purchasingDetailRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { ClauseIdFindFormComponent } from "../../../common/findFormAngular/clause/clauseCodeFindForm.component";
-import { isNullOrUndefined } from "../../../../utils/objectUtils";
-import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-
-
+import { PurchasingDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { ClauseIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/clause/clauseCodeFindForm.component";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'po-line',
     templateUrl: './poLine.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        ClauseIdFindFormComponent,
+        RouteCodeFindFormComponent,
+        TipQaUiComponent,
+        TipZoomMemoFormComponent,
+        DxTextBoxModule
+    ]
 })
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     poLineService: PoLineService;
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    router: Router;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     poLineNoteAttachSettings: TipAttachmentSettings;
@@ -89,14 +102,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     constructor(poLineService: PoLineService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService,
+                messageDialogBoxService: MessageDialogBoxService, router: Router, navigationService: NavigationService, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
-        super("poLine", angularDataService, uiRouter, purchasingDetailDomain, tipSharedService, purchasingDetailService);
+        super("poLine", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService, router);
         this.poLineService = poLineService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.router = router;
         this.vari = this.angularDataService.languageObject;
         this.selectedClauseNote = {};
         this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
@@ -186,14 +199,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
                         }
                     ];
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+                this.navigate([this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
+
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.purchasePOLineGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.listGridConfig();
@@ -259,7 +272,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             "attachmentGrp":       this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.attachmentGrp : 0,
             "viewingDoc":          false
         };
-        
+
         this.clauseNotesAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "RI",
@@ -316,7 +329,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.purchasingDetailService.currentPOLine.clauses[this.selectedRelationIndex];
             } else {
-                e.component.selectRowsByIndexes([this.selectedRelationIndex]); 
+                e.component.selectRowsByIndexes([this.selectedRelationIndex]);
             }
             e.component.endUpdate();
 
@@ -434,7 +447,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             this.selectedClauseNote.descriptionText = "";
         }
     }
-  
+
     getCurrentPoLineRelatedNotes(rowData) {
         if (!this.objectIsEmpty(rowData)) {
            this.getPolineHeaderNote(rowData);
@@ -493,7 +506,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             $log.info('delete pk: ' + pk);
             // delete from db
             var params = self.purchasingDetailService.getParamBase();
-            params.riPoLineItemClausePk = pk; 
+            params.riPoLineItemClausePk = pk;
             $log.info("delete params: " + params);
             self.purchasingDetailService.deleteClause(params).subscribe(response => {
                 if (response != null) {
@@ -541,14 +554,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         let dataGrid: dxDataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
         }, 0);
-        
+
         this.openClauseCodeFindForm(this.selectedRelationIndex);
         this.purchasingDetailService.activeNew = false;
         this.purchasingDetailService.activeDelete = false;
         this.purchasingDetailService.activeSave = true;
         this.purchasingDetailService.activeCancel = true;
         this.relationNewRecord = true;
-        this.relationDataEdited = true; 
+        this.relationDataEdited = true;
     }
 
     selectClause(val, e) {

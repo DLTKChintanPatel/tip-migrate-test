@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
 import { GtPreventMaintenanceRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model";
 import { GtIntervalRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtIntervalRequestDTO.model";
@@ -12,7 +12,6 @@ import { GtIntervalResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 export class GtMasterPreventiveMaintenanceService {
     constructor(private angularDataService: AngularDataService) {}
 
-    
     getgtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
         return this.angularDataService.getgtMasterPreventiveMaintenance(params).pipe(
             map(res => res.body)

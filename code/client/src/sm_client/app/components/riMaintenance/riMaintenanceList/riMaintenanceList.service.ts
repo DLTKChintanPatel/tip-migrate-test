@@ -1,9 +1,8 @@
-// LINT_TAG 24EB9D4D7527AE6DD8BD2DC1E1933C85985307AF6951B7A5E41BE53562D0A1B0
 'use strict';
 import { Injectable } from "@angular/core";
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 @Injectable({
     providedIn: 'root',
 })
@@ -639,5 +638,4 @@ export class RiMaintenanceListService {
     // }
 
 }
-
 

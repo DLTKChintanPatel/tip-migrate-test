@@ -1,34 +1,34 @@
-// // // LINT_TAG C8C48B36947AB5B912D81DEF97B50EF95FBE68B01522D51F6DC4CB7386B47C1D
-'use strict';
+// // 'use strict';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular"; 
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { MdManufacturingPlanRoutingApprovalsComponent } from "./mdManufacturingPlanRoutingApprovals.component";
-import { mdManufacturingPlanRoutingApprovalsState } from "./mdManufacturingPlanRoutingApprovals.state";
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { GenericApprovalModule } from "../../../../common/genericApproval/genericApproval.module";
-
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      //child modules
-      GenericApprovalModule,
-      UIRouterModule.forChild({
-        states: [
-            mdManufacturingPlanRoutingApprovalsState
-        ]
-      }),
+        CommonModule,
+        FormsModule,
+        GridModule,
+        //child modules
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [MdManufacturingPlanRoutingApprovalsComponent]
-  })
+})
 
 class MdManufacturingPlanRoutingApprovalsModule { }
 
 export { MdManufacturingPlanRoutingApprovalsModule };
-
-
 

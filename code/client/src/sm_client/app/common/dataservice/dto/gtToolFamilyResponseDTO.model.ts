@@ -1,6 +1,5 @@
 import { BaseDTO } from './baseDTO.model';
 
-
 export interface GtToolFamilyResponseDTO extends BaseDTO {
     toolFamily?: string;
     toolFamilyDesc?: string;

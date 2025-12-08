@@ -88,9 +88,7 @@ export class PlanningApprovalTypeFormViewService {
                 "caption": lang.BUSINESS_UNIT,
                 "cssClass": 'readonly',
                 "allowEditing": false
-            },
-
-        ];
+            }];
         return columns;
     }
 }

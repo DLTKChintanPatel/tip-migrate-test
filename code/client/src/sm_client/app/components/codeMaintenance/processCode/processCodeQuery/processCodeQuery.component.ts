@@ -1,52 +1,60 @@
-// LINT_TAG 2AA6D71108BCCBE3CAC7C4D20532F929E38BF303EC94D42827EEB390D7A9BF78
 'use strict';
-import $log from 'hlog';
 import { ProcessCodeCommonController } from '../processCodeCommon.controller';
 import { ProcessCodeQueryService } from './processCodeQuery.service';
 import {ProcessCodeDomain} from '../processCode.domain';
-import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
+import { OnInit, OnDestroy, Component } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { UIRouter } from '@uirouter/core';
-import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { ProcessCodeListRequestDTO } from '../../../../common/dataservice/dto/processCodeListRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { ProcessCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/processCodeListRequestDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'process-code-query',
     templateUrl: './processCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class ProcessCodeQuery extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeQueryService: ProcessCodeQueryService;
     angularDataService: AngularDataService;
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
+
     constructor(processCodeQueryService: ProcessCodeQueryService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super('factoryCodeQuery', angularDataService, uiRouter, processCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super('factoryCodeQuery', angularDataService, navigationService, processCodeDomain, tipSharedService, router);
         
         this.processCodeQueryService = processCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = processCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.processcode')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/processcode')) {
             this.domain.clear();
         }
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            $log.info('recordChanged');
-        });
     }
 
     ngOnDestroy(): void {
@@ -58,7 +66,6 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData ={
             processCode: null,
             processDesc: null,
@@ -81,7 +88,6 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     }
 
     queryData() {
-        $log.info('queryData');
         let params : ProcessCodeListRequestDTO= {
             processCode:       this.domain.queryData.processCode,
             processDesc:       this.domain.queryData.processDesc,
@@ -104,7 +110,6 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
         };
         this.processCodeQueryService.getProcessCodeList(params)
             .subscribe(data => {
-                $log.info( 'getProcessCodeList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

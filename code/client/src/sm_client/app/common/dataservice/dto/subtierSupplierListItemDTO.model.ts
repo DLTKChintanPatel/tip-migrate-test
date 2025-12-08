@@ -15,4 +15,5 @@ export interface SubtierSupplierListItemDTO {
     issuingAgencyCode?: string;
     enterpriseIdentifier?: string;
     gVendorPk?: number;
+    siteCode?: string;
 }

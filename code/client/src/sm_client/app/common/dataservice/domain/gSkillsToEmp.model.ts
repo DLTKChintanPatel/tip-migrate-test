@@ -1,7 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
-
 export interface GSkillsToEmp extends BaseInterface {
      GSkillsToEmpPk?: number;
      gskillsToEmpPk?: number;

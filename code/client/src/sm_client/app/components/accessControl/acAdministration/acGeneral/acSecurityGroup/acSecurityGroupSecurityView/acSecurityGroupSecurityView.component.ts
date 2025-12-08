@@ -1,19 +1,30 @@
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupSecurityViewService } from "./acSecurityGroupSecurityView.service";
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
-import { GSetupDTO } from "../../../../../../common/dataservice/dto/gSetupDTO.model";
+import { GSetupDTO } from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'ac-security-group-security-view',
     templateUrl: './acSecurityGroupSecurityView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ],    
 })
 export class AcSecurityGroupSecurityViewComponent extends BaseComponentController implements OnInit, OnDestroy {
      angularDataService : AngularDataService;
@@ -22,10 +33,10 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
     gSetup: GSetupDTO;
     messageDialogBoxService: MessageDialogBoxService;
     acSecurityGroupComponent: AcSecurityGroupComponent;
-    uiRouter: UIRouter
+    navigationService: NavigationService
 
-    constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupSecurityView", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupSecurityView", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
   
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
@@ -34,7 +45,7 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
         this.gSetup = this.angularDataService.getGSetup();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.acSecurityGroupComponent = acSecurityGroupComponent;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         if (this.domain.recordEdited) {
             this.createRecord();
@@ -65,7 +76,6 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
     ngOnInit(): void {
         super.onInit();
     }
-
 
     createRecord() {
         this.domain.currentSelectedRecord = {};
@@ -112,7 +122,7 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

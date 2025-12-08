@@ -1,35 +1,38 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
-import { CaTypeUiConfig } from "./caTypeUiConfig.component";
-import { caTypeUiConfigState } from "./caTypeUiConfig.state";
-import { caTypeUiConfigCaIdentificationModule } from "./uiConfigCaIdentification/uiConfigCaIdentification.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { caTypeUiConfigCaDiscrepancyModule } from "./uiConfigCaDiscrepancy/uiConfigCaDiscrepancy.module";
 import { caTypeUiConfigCaCorrectiveActionModule } from "./uiConfigCaCauseCorrectiveAction/uiConfigCaCauseCorrectiveAction.module";
 import { caTypeUiConfigCaFollowUpModule } from "./uiConfigCaFollowUp/uiConfigCaFollowUp.module";
-import { caTypeUiConfigCaClosureModule } from "./uiConfigCaClosure/uiConfigCaClosure.module";
+// caTypeUiConfigCaClosureModule import removed - was empty class from component file
+import { CaTypeUiConfig } from "./caTypeUiConfig.component";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
-    caTypeUiConfigCaIdentificationModule,
-    caTypeUiConfigCaDiscrepancyModule,
-    caTypeUiConfigCaCorrectiveActionModule,
-    caTypeUiConfigCaFollowUpModule,
-    caTypeUiConfigCaClosureModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeUiConfigState
-      ]
-    })
-  ],
-  declarations: [ CaTypeUiConfig ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
+        caTypeUiConfigCaDiscrepancyModule,
+        caTypeUiConfigCaCorrectiveActionModule,
+        caTypeUiConfigCaFollowUpModule,
+        // caTypeUiConfigCaClosureModule removed - was empty class, not real NgModule
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
+        CaTypeUiConfig
+    ],
 })
-class CaTypeUiConfigModule { }
-
-export { CaTypeUiConfigModule };
+export class CaTypeUiConfigModule { }

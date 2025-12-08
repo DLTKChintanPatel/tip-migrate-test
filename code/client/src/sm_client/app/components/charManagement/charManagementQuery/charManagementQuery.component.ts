@@ -1,45 +1,52 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { CharManagementQueryService } from './charManagementQuery.service';
 import {CharManagementDomain} from '../charManagement.domain';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { CharManagementQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementQueryRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { CharManagementService } from '../charManagement.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-
-
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'char-management-query',
-	templateUrl: './charManagementQuery.html'
-  })
+	templateUrl: './charManagementQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class CharManagementQuery extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementQueryService: CharManagementQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     queryDropDown: QueryDropDownType;
 
     constructor(charManagementQueryService: CharManagementQueryService, charManagementService: CharManagementService,
-            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementQuery", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+            charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, router: Router) {
+        super("charManagementQuery", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService, router);
         
         this.charManagementQueryService = charManagementQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = charManagementDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 

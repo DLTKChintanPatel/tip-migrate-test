@@ -1,32 +1,39 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcProcessReportTypeListService } from './ncProcessReportTypeList.service';
 import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
-import {UIRouter} from '@uirouter/angular';
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
-import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../tipBasicComponents/grid/gridDataSource.util";
+import { NavigationService } from '../../../../../services/navigation.service';
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
-import {BaseRequestDTO} from "../../../../../common/dataservice/dto/baseRequestDTO.model";
-import lodash from "lodash";
+import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'nc-process-report-type-list',
-	templateUrl: './ncProcessReportTypeList.html'
+	templateUrl: './ncProcessReportTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
   })
 export class NcProcessReportTypeList extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeListService: NcProcessReportTypeListService;
     domain: NcProcessReportTypeDomain;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -38,14 +45,14 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
 
     constructor(ncProcessReportTypeListService: NcProcessReportTypeListService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncProcessReportTypeList", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncProcessReportTypeList", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.ncProcessReportTypeListService = ncProcessReportTypeListService;
         this.angularDataService = angularDataService;
         this.domain = ncProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
     
@@ -129,7 +136,7 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.ncProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -145,7 +152,7 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
             this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToGeneralTab();

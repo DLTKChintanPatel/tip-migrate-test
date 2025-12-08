@@ -1,21 +1,29 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { CaEscalationListService } from './caEscalationList.service';
 import {CaEscalationDomain, CaEscalationDomainEventTypes} from '../caEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { Correct } from 'src/sm_client/app/common/dataservice/domain/Correct.model';
+import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
 
 @Component({
 	selector: 'ca-escalation-list',
-	templateUrl: './caEscalationList.html'
-  })
+	templateUrl: './caEscalationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class CaEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caEscalationListService: CaEscalationListService;
     domain: CaEscalationDomain;
@@ -25,8 +33,8 @@ export class CaEscalationList extends BaseComponentController implements OnInit,
 
     constructor(caEscalationListService: CaEscalationListService,
         caEscalationDomain: CaEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caEscalationList", tipSharedService.angularDataService, uiRouter, caEscalationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caEscalationList", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
 
         this.caEscalationListService = caEscalationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_ESCALATION_GRID_CONTAINER;

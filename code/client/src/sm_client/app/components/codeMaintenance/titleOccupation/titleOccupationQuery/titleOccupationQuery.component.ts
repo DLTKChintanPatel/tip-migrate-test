@@ -1,31 +1,43 @@
-// LINT_TAG EEDDEF7EBFA2C3F750A2CB5627278A84B4D6708B8B766FB3C1868E3F17B8D5FF
 'use strict';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TitleOccupationQueryService } from './titleOccupationQuery.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
-import { TitleOccupationQueryRequestDTO } from '../../../../common/dataservice/dto/titleOccupationQueryRequestDTO.model';
+import { TitleOccupationQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/titleOccupationQueryRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
 @Component({
 	selector: 'title-occupation-query',
 	templateUrl: './titleOccupationQuery.html',
-  })
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        CapitalizeDirective
+    ]
+})
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationQueryService: TitleOccupationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: TitleOccupationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     titleOccupationQuery: any;
 
     constructor(titleOccupationQueryService: TitleOccupationQueryService, angularDataService: AngularDataService, 
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("titleOccupationQuery", angularDataService, uiRouter, titleOccupationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("titleOccupationQuery", angularDataService, navigationService, titleOccupationDomain, tipSharedService, router);
 
         this.titleOccupationQueryService = titleOccupationQueryService;
         this.domain = titleOccupationDomain;

@@ -1,8 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { ProgramToNotificationRelationQueryComponent } from "./programToNotificationRelationQuery.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ProgramToNotificationRelationQueryComponent } from './programToNotificationRelationQuery.component';
 
-export const programToNotificationRelationQueryState: Ng2StateDeclaration = {
-  name: "app.programtonotificationrelation.programtonotificationrelationquery",
-  url: "/programtonotificationrelationquery",
+export const programToNotificationRelationQueryRoute: Route = {
+  path: 'programtonotificationrelationquery',
   component: ProgramToNotificationRelationQueryComponent
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.programtonotificationrelation.programtonotificationrelationquery"
+UI-Router: url: "/programtonotificationrelationquery"
+Angular Router: path: "programtonotificationrelationquery"
+*/

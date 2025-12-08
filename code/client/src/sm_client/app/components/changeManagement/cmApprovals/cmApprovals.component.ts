@@ -1,17 +1,21 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { ChangeManagementDomain, CmData, ExtendedCmRecord } from '../changeManagement.domain';
 import { ChangeManagementService } from '../changeManagement.svc';
 import { ChangemanagementCommonController } from '../changeManagementCommon.controller';
 import { CmApprovalsService } from './cmApprovals.svc';
 import { CmAppr } from 'src/sm_client/app/common/dataservice/domain/cmAppr.model';
 import { CmPwadmin } from 'src/sm_client/app/common/dataservice/domain/cmPwadmin.model';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CmTypeHist } from 'src/sm_client/app/common/dataservice/domain/cmTypeHist.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
@@ -23,12 +27,12 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { CmRecord } from 'src/sm_client/app/common/dataservice/domain/cmRecord.model';
@@ -40,7 +44,17 @@ interface CmApprovalsData extends CmData {
 
 @Component({
     selector: 'cm-approvals',
-    templateUrl: './cmApprovals.html'
+    templateUrl: './cmApprovals.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent
+    ],    
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmData: CmApprovalsData;
@@ -63,7 +77,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     ApprUserName: string;
     ApprPassword: string;
     addApprovalGrp: boolean;
-    thisContext: CmApprovalsComponent = this;
+    thisContext: CmApprovalsComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -78,8 +92,9 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     @ViewChild('updateCommentsAttachment') updateCommentsAttachment: TipAttachmentBarComponent;
 
     constructor(public cmApprovalsService: CmApprovalsService, domain: ChangeManagementDomain, changeManagementService: ChangeManagementService, 
-        tipSharedService: TipSharedService, notificationService: NotificationService) {
-        super('cmApprovals', domain, tipSharedService, notificationService, changeManagementService);
+        tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
+        super('cmApprovals', domain, tipSharedService, notificationService, changeManagementService, router);
+        this.thisContext = this;
     }
 
     ngOnInit(): void {
@@ -579,4 +594,4 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
             null, "Approval Comments", this.cmRecord.cmsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
-}
+}// Missing CommonModule export

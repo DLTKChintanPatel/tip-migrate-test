@@ -1,10 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeEscalationQueryService } from './fmeEscalationQuery.service';
 import {FmeEscalationDomain} from '../fmeEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,36 +12,47 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import $log from 'hlog';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
-import lodash from 'lodash';
-
+import * as lodash from 'lodash';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'fme-escalation-query',
-	templateUrl: './fmeEscalationQuery.html'
-  })
-export class FmeEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './fmeEscalationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
+export class FmeEscalationQuery extends BaseComponentController {
     fmeEscalationQueryService: FmeEscalationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
     fmeTypeList?: FmeType[];
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(fmeEscalationQueryService: FmeEscalationQueryService, angularDataService: AngularDataService, 
-        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeEscalationQuery", angularDataService, uiRouter, fmeEscalationDomain, tipSharedService);
+        fmeEscalationDomain: FmeEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeEscalationQuery", angularDataService, navigationService, fmeEscalationDomain, tipSharedService, router);
         
         this.fmeEscalationQueryService = fmeEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = fmeEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -61,7 +72,7 @@ export class FmeEscalationQuery extends BaseComponentController implements OnIni
         };
         this.fmeEscalationQueryService.getFmeTypeListforCurrentBu(request)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -77,7 +88,6 @@ export class FmeEscalationQuery extends BaseComponentController implements OnIni
             });
     }
 
-
     queryData(){
         if (this.domain.queryData.selectedStatus) {
             this.domain.queriedData = lodash.cloneDeep(this.domain.queryData);
@@ -91,7 +101,7 @@ export class FmeEscalationQuery extends BaseComponentController implements OnIni
             };
             this.fmeEscalationQueryService.getFmeListForEscFme(params)
                 .subscribe(data => {
-                    $log.info('FMEList: ', data);
+                    // TODO: Fix hlog usage - $log.info('FMEList: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

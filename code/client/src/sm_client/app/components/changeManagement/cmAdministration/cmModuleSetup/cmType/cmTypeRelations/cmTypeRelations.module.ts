@@ -1,25 +1,27 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { CmTypeRelApprovalGroupModule } from "./cmTypeRelApprovalGroup/cmTypeRelApprovalGroup.module";
 import { CmTypeRelationsComponent } from './cmTypeRelations.component';
-import { cmTypeRelationsState } from './cmTypeRelations.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { CmTypeRelCaTypeModule } from "./cmTypeRelCaType/cmTypeRelCaType.module";
 import { CmTypeRelProcessReportModule } from "./cmTypeRelProcessReport/cmTypeRelProcessReport.module";
-import { CmTypeRelTaskPlanTemplateModule } from "./cmTypeRelTaskPlanTemplate/cmTypeRelTaskPlanTemplate.module";
+import { CmTypeRelTaskPlanTemplateModule } from './cmTypeRelTaskPlanTemplate/cmTypeRelTaskPlanTemplate.module';
 
 @NgModule({
-  imports: [
-    CmTypeRelApprovalGroupModule,
-    CmTypeRelTaskPlanTemplateModule,
-    CmTypeRelProcessReportModule,
-    CmTypeRelCaTypeModule,
-    UIRouterModule.forChild({
-      states: [ cmTypeRelationsState ],
-    }),
-  ],
-  declarations: [ CmTypeRelationsComponent ],
-  
+    imports: [
+        CmTypeRelApprovalGroupModule,
+        CmTypeRelTaskPlanTemplateModule,
+        CmTypeRelProcessReportModule,
+        CmTypeRelCaTypeModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        CmTypeRelationsComponent
+    ],
 })
-class CmTypeRelationsModule { }
-
-export { CmTypeRelationsModule };
+export class CmTypeRelationsModule { }

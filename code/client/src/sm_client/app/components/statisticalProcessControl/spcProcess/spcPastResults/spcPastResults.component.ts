@@ -1,31 +1,36 @@
-// LINT_TAG 14EBBEA048215895C277CB18CAF28471957D4B593E47F275529DC3C2E24AA1C
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { CaType } from '../../../../common/dataservice/domain/caType.model';
-import { CalineDListDTO } from '../../../../common/dataservice/dto/calineDListDTO.model';
-import { SpcPointDTO } from '../../../../common/dataservice/dto/spcPointDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
+import { CalineDListDTO } from 'src/sm_client/app/common/dataservice/dto/calineDListDTO.model';
+import { SpcPointDTO } from 'src/sm_client/app/common/dataservice/dto/spcPointDTO.model';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { SpcPastResultsDomain } from './spcPastResults.domain';
 import { SpcPastResultsService } from './spcPastResults.service';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'spc-past-results',
     templateUrl: './spcPastResults.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,        GridComponent,
+        FormsModule
+    ],    
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsService: SpcPastResultsService;
@@ -39,8 +44,8 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
     setup: any;
 
-    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResults", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router){
+        super("spcPastResults", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
         
         this.spcPastResultsService = spcPastResultsService;
         this.angularDataService = angularDataService;
@@ -51,7 +56,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         this.spcPartResultsCaTypeGridContainer = "spcPartResultsCaTypeGridContainer";
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        if (!this.angularDataService.getCaReturning() && !this.tipSharedService.stateInfoService.getPreviousState().includes("app.statisticalprocesscontrol.spcpastresults")) {
+        if (!this.angularDataService.getCaReturning() && !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/statisticalprocesscontrol/spcpastresults")) {
             this.domain.clear();
         }
         super.activate();
@@ -61,7 +66,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         }, 0);
 
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
-        $log.info("SpcPastResults:", this);
+        // TODO: Fix hlog usage - $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage();
         }
@@ -97,7 +102,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             "businessUnit": this.userData.businessUnit
         };
         this.spcPastResultsService.getCaPwAdmin(params).subscribe(data => {
-            $log.info('get pwadmin: ', data);
+            // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -166,7 +171,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             "businessUnit": this.userData.businessUnit,
         };
         this.spcPastResultsService.getCaTypesListForSpc(params).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -317,7 +322,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                $log.info('getCaRecord', data);
+                // TODO: Fix hlog usage - $log.info('getCaRecord', data);
                 let caRecord = data.caResults;
                 let violation = false;
                 if (this.setup.activateControlRules) {
@@ -387,7 +392,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     //               this.angularDataService.setCaData(data);
                     // this.angularDataService.setCaReturnState(this.$state.current.name);
                     this.angularDataService.saveCaDiscrepancy(params_).pipe(map(response => response.body )).subscribe(() => {
-                        this.uiRouter.stateService.go('app.correctiveaction.caidentification', { "caParams": data, "caReturnState": this.uiRouter.globals.current.name});
+                        this.navigate(['/app/correctiveaction/caidentification'], { "caParams": data, "caReturnState": this.navigationService.getCurrentState().name});
                     });
                 });
             }
@@ -404,7 +409,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -412,10 +417,10 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(e.key, false);
             }
@@ -426,24 +431,20 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.uiRouter.stateService.go(
-                    'app.ipinspect.ipinspectident', 
-                    { 
-                        "ipsn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/ipinspect/ipinspectident'], {
+                        "ipsn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 );
                 break;
             case "RI":
-                this.uiRouter.stateService.go(
-                    'app.receivinginspection.receivinginspectionidentification', 
-                    { 
-                        "risn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/receivinginspection/receivinginspectionidentification'], {
+                        "risn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 );
                 break;
             default:
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)

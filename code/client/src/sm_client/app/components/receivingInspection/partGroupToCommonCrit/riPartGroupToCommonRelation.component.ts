@@ -1,10 +1,14 @@
-// LINT_TAG AFE8BE37AB2F208FBCAC14EAEA4EDEFA5B2EE0F861730A25A124C449AB2BCA09
+import { Router, RouterModule } from '@angular/router';
 'use strict';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import { Component, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {RiPartGroupToCommonRelationService} from "./riPartGroupToCommonRelation.service";
 import {
     PartGroupToCommonRelationDomain,
@@ -13,7 +17,13 @@ import {
 
 @Component({
     selector: 'ri-part-group-to-common-relation',
-    templateUrl: './riPartGroupToCommonRelation.html'
+    templateUrl: './riPartGroupToCommonRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
@@ -21,8 +31,8 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
     angularDataService: AngularDataService;
     riPartGroupToCommmonRelationService: RiPartGroupToCommonRelationService;
     partGroupToCommonRelationDomainEventTypes: PartGroupToCommonRelationDomainEventTypes;
-    constructor ( angularDataService:AngularDataService,uiRouter:UIRouter, ripartgrouptocommonrelationdomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super( 'partGroupToCommonRelation', angularDataService,uiRouter, ripartgrouptocommonrelationdomain, tipSharedService);
+    constructor ( angularDataService:AngularDataService,navigationService:NavigationService, ripartgrouptocommonrelationdomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('partGroupToCommonRelation', angularDataService,navigationService, ripartgrouptocommonrelationdomain, tipSharedService, router);
         this.domain = ripartgrouptocommonrelationdomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -79,5 +89,4 @@ export class PartGroupToCommonRelation extends BaseComponentController implement
         return this.domain.partGroupList && this.domain.partGroupList.length && this.domain.currentRecordIndex < (this.domain.partGroupList.length - 1);
     }
 }
-
 

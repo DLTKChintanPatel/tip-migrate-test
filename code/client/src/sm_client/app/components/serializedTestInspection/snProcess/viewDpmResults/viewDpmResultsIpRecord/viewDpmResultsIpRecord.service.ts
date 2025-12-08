@@ -199,8 +199,7 @@ export class ViewDpmResultsIpRecordService {
                 alignment: 'center',
                 dataField: 'processCode',
                 caption: lang.PROCESS_CODE
-            },
-        ];
+            }];
         return columns;
     }
 }

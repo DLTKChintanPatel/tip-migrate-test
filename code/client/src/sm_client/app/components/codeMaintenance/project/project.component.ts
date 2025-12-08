@@ -1,33 +1,38 @@
-// LINT_TAG F9B2A055E96A8FB3BA25669921C9FEB40EB4BF04D4FA7FB96E7C83F74EF5D63D
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProjectDomain } from './project.domain';
 import {ProjectService} from './project.service';
 import { ProjectCommonController } from './projectCommon.controller';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'project',
-    templateUrl: './project.html'
-  })
-  export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
+    templateUrl: './project.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
+export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
     projectService: ProjectService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
-    constructor(projectService: ProjectService, angularDataService: AngularDataService,
-        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("project", projectService,angularDataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
+    constructor(projectService: ProjectService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+            super("project", projectService,angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService, router);
         this.domain = projectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -178,7 +183,7 @@ import $log from 'hlog';
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
-            this.uiRouter.stateService.go('app.codemaintenance.project.projectquery');
+            this.navigate(['/app/codemaintenance/project/projectquery']);
         }
     }
 
@@ -200,11 +205,11 @@ import $log from 'hlog';
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

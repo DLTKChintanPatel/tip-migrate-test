@@ -1,6 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import $log from 'hlog';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -15,12 +18,17 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
 @Component({
     selector: 'by-commodity-code',
     templateUrl: './byCommodityCode.html',
-})
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 export class ByCommodityCode extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     byCommodityCodeService: ByCommodityCodeService;
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService;
     gridContainer: string;
@@ -35,12 +43,12 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(byCommodityCodeService: ByCommodityCodeService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                uiRouter: UIRouter, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super("byCommodityCode", angularDataService, uiRouter, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, router: Router) {
+        super("byCommodityCode", angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService, router);
         this.byCommodityCodeService = byCommodityCodeService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridContainer = "byCommodityCodeGridView";
@@ -82,12 +90,12 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e); 
             e.component.selectRowsByIndexes([0])
         }
         gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if(e.selectedRowsData.length){
                 this.displayYear = e.selectedRowsData[0].ratingYear; 
                 this.displayMonth = e.selectedRowsData[0].ratingMonth; 
@@ -100,4 +108,4 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
 
         return gridConfig;
     }
-}
+}// Missing CommonModule export

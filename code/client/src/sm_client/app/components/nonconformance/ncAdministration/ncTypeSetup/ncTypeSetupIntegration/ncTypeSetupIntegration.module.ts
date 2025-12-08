@@ -1,27 +1,29 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
 import { NcTypeSetupIntegration }  from './ncTypeSetupIntegration.component';
-import { ncTypeSetupIntegrationState } from './ncTypeSetupIntegration.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { NcTypeSetupIntegrationModuleModule } from "./ncTypeSetupIntegrationModule/ncTypeSetupIntegrationModule.module";
 import { NcTypeSetupIntegrationTypeModule } from "./ncTypeSetupIntegrationType/ncTypeSetupIntegrationType.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        ncTypeSetupIntegrationState
-      ]
-    }),
-    NcTypeSetupIntegrationModuleModule,
-    NcTypeSetupIntegrationTypeModule,
-  ],
-  declarations: [ NcTypeSetupIntegration ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        NcTypeSetupIntegrationModuleModule,
+        NcTypeSetupIntegrationTypeModule,
+        NcTypeSetupIntegration
+    ],
 })
 class NcTypeSetupIntegrationModule { }
 

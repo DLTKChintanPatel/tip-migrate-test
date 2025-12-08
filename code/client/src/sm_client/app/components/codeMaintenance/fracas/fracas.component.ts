@@ -1,32 +1,39 @@
-// LINT_TAG 48242B530A2603C8ABD2BCDD4B21BD2BC9F88606F3503CCC569A2FE651271C8A
 'use strict';
-import $log from 'hlog';
+import { RouterModule, Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "./fracas.domain";
 import {FracasService} from "./fracas.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {FracasCommonController} from "./fracasCommon.controller";
-import {MESSAGE_DIALOG_BOX} from "../../common/enums-angular";
-import {FracasIdentifierRequestDTO} from "../../../common/dataservice/dto/fracasIdentifierRequestDTO.model";
+import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
+import {FracasIdentifierRequestDTO} from "src/sm_client/app/common/dataservice/dto/fracasIdentifierRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'fracas',
     templateUrl: './fracas.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
-
 export class Fracas extends FracasCommonController implements OnInit, OnDestroy {
     fracasService: FracasService;
     angularDataService: AngularDataService;
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
+
     constructor(fracasService: FracasService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fracas", angularDataService, uiRouter, fracasDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(angularDataService, navigationService, fracasDomain, messageDialogBoxService, tipSharedService, router);
         this.domain = fracasDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -69,7 +76,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
         this.fracasService.saveUpdateFracasIdentifier(params)
             .subscribe( data => {
-                $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
@@ -137,7 +143,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
         this.fracasService.saveUpdateFracasIdentifier( params )
             .subscribe( data => {
-                $log.info( 'saveFracasIdentifier: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("FRACAS_IDENTIFIER"));
@@ -165,7 +170,6 @@ export class Fracas extends FracasCommonController implements OnInit, OnDestroy 
 
                     this.fracasService.saveUpdateFracasIdentifier( params )
                         .subscribe( data => {
-                            $log.info( 'saveFracasIdentifier: ', data );
                             if ( data.message ) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 let warningMessage = this.getVariMessage(data.message);

@@ -1,6 +1,5 @@
 import {BaseRequestDTO} from "./baseRequestDTO.model";
 
-
 export interface InternalCustSerialNumRelQueryRequestDTO extends BaseRequestDTO {
       operator ?: string;
       internalSerialNumber ?: string;

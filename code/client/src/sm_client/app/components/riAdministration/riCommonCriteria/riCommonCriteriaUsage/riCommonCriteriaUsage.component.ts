@@ -1,22 +1,30 @@
-import { GridComponent } from './../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
-import $log from 'hlog';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { RiCommonCriteriaUsageService } from './riCommonCriteriaUsage.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCommonCritUsageResponse } from 'src/sm_client/app/common/dataservice/dto/riCommonCritUsageResponse.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
 	selector: 'ri-common-criteria-usage',
-	templateUrl: './riCommonCriteriaUsage.html'
-  })
+	templateUrl: './riCommonCriteriaUsage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     critRecord: RiCommCrit;
     noListExpanded: boolean;
@@ -44,8 +52,8 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
     @ViewChild(GridComponent) riCommonClauseUsageGrid: GridComponent;
 
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-			public riCommonCriteriaUsageService: RiCommonCriteriaUsageService,  public riCommonCriteriaService: RiCommonCriteriaService) {
-			super("riCommonCriteriaUsage", domain, tipSharedService, riCommonCriteriaService);
+			public riCommonCriteriaUsageService: RiCommonCriteriaUsageService,  public riCommonCriteriaService: RiCommonCriteriaService, protected router: Router) {
+			super("riCommonCriteriaUsage", domain, tipSharedService, riCommonCriteriaService, router);
     }
 
     ngOnInit(): void {
@@ -119,7 +127,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         gridConfig.columns = serviceFunctoinForColumns( this.vari[0] );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.stateStoring = gridHelper.initGridStateStoring();

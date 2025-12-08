@@ -1,28 +1,34 @@
-// LINT_TAG AE7381B36EE36EB0EF7AC67C5BA6CD83A968CB8254A500DF5B0BFE99A01956FA
 'use strict';
-import $log from 'hlog';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { ReceivingInspectionTraceableCodesService } from './riMaintenanceTraceableCodes.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ManufacturerFindFormComponent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { RiMaintenanceSerialNumber } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
-	templateUrl: './riMaintenanceTraceableCodes.html'
-  })
+	templateUrl: './riMaintenanceTraceableCodes.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
     fromState:string;
     riMaintenanceTraceableCodesListGridContainer: string;
@@ -55,10 +61,9 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     @ViewChild('deleteCommentsModel', { static: false }) deleteCommentsModel: ElementRef;
     @ViewChild('saveCommentsModel', { static: false }) saveCommentsModel: ElementRef;
     constructor(public riMaintenanceTraceableCodesService: ReceivingInspectionTraceableCodesService, public riMaintenanceDomain: RiMaintenanceDomain,
-         public riMaintenanceService: ReceivingMaintenanceService, public riParametersDomain: RiParametersDomain, public tipSharedService:TipSharedService) {
-        super("riMaintenanceTraceableCodes", riMaintenanceService, riMaintenanceDomain, tipSharedService);
-    
-       
+         public riMaintenanceService: ReceivingMaintenanceService, public riParametersDomain: RiParametersDomain, public tipSharedService:TipSharedService, router: Router) {
+        super("riMaintenanceTraceableCodes", riMaintenanceService, riMaintenanceDomain, tipSharedService, router);
+
         this.riMaintenanceTraceableCodesService = riMaintenanceTraceableCodesService;
         
         this.riMaintenanceService = riMaintenanceService;
@@ -66,7 +71,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.fromState = this.stateParams.fromState;
         this.firstLoad = false;
         this.qyeryButton = false;
@@ -212,7 +217,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         };
       
          gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if ((this.editedTraceableCode && e.key != this.editedTraceableCode) || e.key.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             } else if (!this.editedTraceableCode) {
@@ -233,7 +238,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
     
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -589,5 +594,4 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         this.valueChanged();
     }
 }
-
 

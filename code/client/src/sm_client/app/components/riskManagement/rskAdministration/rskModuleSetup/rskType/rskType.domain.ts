@@ -5,6 +5,7 @@ import { RskTypeHist } from 'src/sm_client/app/common/dataservice/domain/rskType
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "../../../../../interfaces/domain.interface";
 
 export type RskTypeDomainEventTypes = "RSK_TYPE_RECORD_CHANGED" | "RSK_SHOW_HISTORY_CHANGED" | "RSK_TYPE_RECORD_DELETED" | "UI_CONFIG_LANGUAGE_CHANGED";
 

@@ -1,16 +1,28 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { RouterModule } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
+import { Router } from '@angular/router';
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
 import { LoginIdCommonController } from "./loginIdCommon.controller";
 
-
 @Component({
     selector: 'login-id',
-    templateUrl: './loginId.html'
+    templateUrl: './loginId.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxCheckBoxModule,
+        FormsModule,
+        PersonnelIdFindFormComponent
+    ],    
 })
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 
@@ -19,8 +31,8 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
     this.personnelIdFindForm.componentSetter(element);
     }
 
-    constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService) {
-        super("loginId", loginIdService, domain, tipSharedService);
+    constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router) {
+        super("loginId", loginIdService, domain, tipSharedService, router);
         this.domain.setUserData(this.userData);
         super.activate();
 
@@ -69,5 +81,4 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
     }  , 200);
     }
 
-   
-}
+}// Missing CommonModule export

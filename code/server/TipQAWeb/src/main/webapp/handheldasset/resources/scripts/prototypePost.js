@@ -340,7 +340,6 @@ $axure.internal(function($ax) {
 
     var EVENT_NAMES = ['mouseenter', 'mouseleave', 'contextmenu', 'change', 'focus', 'blur'];
 
-
     // Tap, double tap, and touch move, or synthetic.
     if(!$ax.features.supports.mobile) {
         EVENT_NAMES[EVENT_NAMES.length] = 'click';
@@ -474,7 +473,6 @@ $axure.internal(function($ax) {
 
     //    return !$ax.public.fn.IsReferenceDiagramObject(type) && !$ax.public.fn.IsLayer(type);
     //}
-
 
     var _notAllowedInvisible = function (id) {
         var type = $ax.getTypeFromElementId(id);
@@ -759,7 +757,6 @@ $axure.internal(function($ax) {
         // Switch to using jquery if this is still needed. Really old legacy code, likely for a browser no longer supported. 
         //$ax.legacy.RefreshScreen();
     };
-
 
     var _shouldShowCaseDescriptions = function(axEventObject) {
         if($ax.document.configuration.linkStyle == "alwaysDisplayTargets") return true;
@@ -1316,7 +1313,6 @@ $axure.internal(function($ax) {
                 });
             };
 
-
             // Attach synthetic onSelectionChange event to droplist and listbox elements
             if ($ax.event.HasSelectionChanged(dObj)) {
                 $element.bind('change', function(e) {
@@ -1361,7 +1357,6 @@ $axure.internal(function($ax) {
             var hasMove = map && map.onMouseMove;
             _event.initMobileEvents(hasTap ? $element : $(),
                 hasMove ? $element : $(), elementId);
-
 
             //attach link alternate styles
             if(dObj.type == 'hyperlink') {
@@ -2110,7 +2105,6 @@ $axure.internal(function($ax) {
 
     })();
 
-
     var _pageLoad = function() {
 
         // Map of axure event names to pair of what it should attach to, and what the jquery event name is.
@@ -2162,7 +2156,6 @@ $axure.internal(function($ax) {
     };
     _event.pageLoad = _pageLoad;
 
-
 });
 //***** recording.js *****//
 // ******* Recording MANAGER ******** //
@@ -2188,7 +2181,6 @@ $axure.internal(function($ax) {
             eventInfo.inputValue = inputValue;
         }
 
-
         var scriptId = $ax.repeater.getScriptIdFromElementId(element);
         var diagramObjectPath = $ax.getPathFromScriptId(scriptId);
         var form = {
@@ -2209,10 +2201,8 @@ $axure.internal(function($ax) {
         $ax.messageCenter.postMessage('logEvent', form);
     };
 
-
     $ax.recording.maybeRecordEvent = function(element, eventInfo, axEventObject, timeStamp) {
     };
-
 
     $ax.recording.recordingId = "";
     $ax.recording.recordingName = "";
@@ -3385,7 +3375,6 @@ $axure.internal(function($ax) {
         return degreeDelta * ratio;
     }
 
-
     var _initRotateLayer = function(elementId, rotateInfo, rotateDegree, options, stop) {
         var layerDegree = $jobj(elementId).data('layerDegree');
         if (layerDegree === undefined) layerDegree = 0;
@@ -3676,7 +3665,6 @@ $axure.internal(function($ax) {
         var height = $ax.expr.evaluateExpr(resizeInfo.height, eventInfo);
         eventInfo.targetElement = oldTarget;
 
-
         // If either one is not a number, use the old value
         width = width != "" ? Number(width) : oldWidth;
         height = height != "" ? Number(height) : oldHeight;
@@ -3744,7 +3732,6 @@ $axure.internal(function($ax) {
         //use position relative to parents
         //var position = obj.generateCompound ? $ax.public.fn.getWidgetBoundingRect(elementId) : $ax.public.fn.getPositionRelativeToParent(elementId);
 
-
         var locationShift;
         switch(anchor) {
             case "top left":
@@ -3783,7 +3770,6 @@ $axure.internal(function($ax) {
 
         return css;
     };
-
 
     var _getCssForResizingLayerChild = function (elementId, anchor, layerBoundingRect, widthChangedPercent, heightChangedPercent, deltaLoc) {
         var boundingRect = $ax.public.fn.getWidgetBoundingRect(elementId);
@@ -4125,7 +4111,6 @@ $axure.internal(function($ax) {
 
         _dispatchAction(eventInfo, actions, index + 1);
     };
-
 
     _actionHandlers.enableDisableWidgets = function(eventInfo, actions, index) {
         var action = actions[index];
@@ -4874,7 +4859,6 @@ $axure.internal(function($ax) {
         return toString ? _exprFunctions.ToString(result) : result;
     };
 
-
 });
 //***** geometry.js *****//
 // ******* Region MANAGER ******** //
@@ -4917,8 +4901,6 @@ $axure.internal(function($ax) {
         return regionMap[label].info;
     };
     _geometry.getPolygonInfo = _getPolygonInfo;
-
-
 
     var _genRect = function(info, roundHalfPixel) {
         var x = info.pagex();
@@ -5800,14 +5782,12 @@ $axure.internal(function($ax) {
             _fixInputBackground();
         });
 
-
         _fixAllPngs();
         _applyIERotation();
         _applyBackground();
         _fixInputSize();
         _fixInputBackground();
     });
-
 
 });
 
@@ -5936,7 +5916,6 @@ $axure.internal(function($ax) {
         repeaterToActiveDataSet[repeaterId] = getActiveDataSet(repeaterId);
         repeaterToFilters[repeaterId] = [];
         repeaterToSorts[repeaterId] = [];
-
 
         // Not using this currently
         //        if(repeatersHaveNewDataSet.indexOf(repeaterId) == -1) repeatersHaveNewDataSet[repeatersHaveNewDataSet.length] = repeaterId;
@@ -6112,7 +6091,6 @@ $axure.internal(function($ax) {
                         if(oldName) radio.attr('name', oldName + '-' + itemId);
                     }
                 }
-                
 
                 copy.css({
                     'position': 'absolute',
@@ -7366,7 +7344,6 @@ $axure.internal(function($ax) {
         else stateChildrenQuery.children('.panel_state_content').css('margin-left', panelLeft - x + 'px');
     };
 
-
     _dynamicPanelManager.updateParentsOfNonDefaultFitPanels = function () {
         $ax('*').each(function (diagramObject, elementId) {
             if(!$ax.public.fn.IsDynamicPanel(diagramObject.type) || !diagramObject.fitToContent) return;
@@ -8100,7 +8077,6 @@ $axure.internal(function($ax) {
             retVal = isNaN(num.valueOf()) ? retVal : num;
         }
 
-
         return retVal;
     };
 
@@ -8283,8 +8259,6 @@ $axure.internal(function($ax) {
         return retval;
     };
 });
-
-
 
 // ******* Flow Shape Links ******** //
 $axure.internal(function($ax) {
@@ -8608,7 +8582,6 @@ $axure.internal(function($ax) {
         $ax.setjBrowserEvent(jQuery.Event(event));
 
         var tg;
-
 
         var movedownName = IE_10_AND_BELOW && $ax.features.supports.windowsMobile ?
             $ax.features.eventNames.mouseDownName : $ax.features.eventNames.mouseMoveName;
@@ -8940,7 +8913,6 @@ $axure.internal(function($ax) {
         //        moveInfo.options = options;
         //        widgetMoveInfo[id] = moveInfo;
 
-
     };
 
     _move.nopMove = function(id, options) {
@@ -8961,7 +8933,6 @@ $axure.internal(function($ax) {
 
     //rotationDegree: total degree to rotate
     //centerPoint: the center of the circular path
-
 
     var _noRotateOnlyMove = function (id, moveDelta, rotatableMove, fireAnimationQueue, easing, duration, completionCallback) {
         moveDelta.x += rotatableMove.x;
@@ -8986,7 +8957,6 @@ $axure.internal(function($ax) {
             });
         }
     }
-
 
     _move.circularMove = function (id, degreeDelta, centerPoint, moveDelta, rotatableMove, resizeOffset, options, fireAnimationQueue, completionCallback, willDoRotation) {
         var elem = $jobj(id);
@@ -9094,8 +9064,7 @@ $axure.internal(function($ax) {
         };
 
         var rotation = { degree: 0 };
-        
-        
+
         //if no animation, setting duration to 1, to prevent RangeError in rotation loops without animation
         if(!easing || easing === 'none' || duration <= 0) {
             stepFunc(degree);
@@ -10128,7 +10097,6 @@ $axure.internal(function($ax) {
             css.left = offset.left;
         }
 
-
         if(isFlip) {
             css.perspective = '800px';
             css.webkitPerspective = "800px";
@@ -10897,7 +10865,6 @@ $axure.internal(function($ax) {
     if (MouseDown) DO ComputeStateStyleForViewChain for object, mouseOver
     DO ComputeStateStyleForViewChain for object, style
 
-
     ComputeStateStyleForViewChain (object, STATE)
     FIRST STATE state style [UP] the chain OR default object STATE style
 
@@ -11223,7 +11190,6 @@ $axure.internal(function($ax) {
         relativeTop = height * topParam;
         var containerHeight = height * bottomParam - relativeTop;
 
-
         newLeft = paddingLeft + extraLeftPadding + width * leftParam;
 
         var newWidth = width * (rightParam - leftParam) - paddingLeft - paddingRight;
@@ -11472,8 +11438,6 @@ $axure.internal(function($ax) {
             if($ax.getParentRepeaterFromScriptId(scriptId) == repeaterId) delete _originalTextCache[elementId];
         }
     };
-
-
 
     $ax.style.prefetch = function() {
         var scriptIds = $ax.getAllScriptIds();
@@ -11881,8 +11845,6 @@ $axure.internal(function($ax) {
         return images;
     };
 
-
-
     $ax.adaptive.getImageForStateAndView = function(id, state) {
         var viewIdChain = _getAdaptiveIdChain($ax.adaptive.currentViewId);
         var diagramObject = $ax.getObjectFromElementId(id);
@@ -12273,7 +12235,6 @@ $axure.internal(function($ax) {
         if(!isMainFrame) _processTempInit();
     });
 
-
     var _processTempInit = function() {
         //var start = (new Date()).getTime();
         //var end = (new Date()).getTime();
@@ -12444,7 +12405,6 @@ var windowEvent;
 $axure.internal(function($ax) {
     var _legacy = {};
     $ax.legacy = _legacy;
-
 
     // ************************** GLOBAL VARS *********************************//
 
@@ -12621,7 +12581,6 @@ $axure.internal(function($ax) {
         }
     };
 
-
     $ax.legacy.GetScrollable = function(target) {
         var $target = $(target);
         var last = $target;
@@ -12642,8 +12601,6 @@ $axure.internal(function($ax) {
         if(IE_10_AND_BELOW) return window.document.documentElement;
         else return window.document.body;
     };
-
-
 
 });
 //***** viewer.js *****//
@@ -12800,7 +12757,6 @@ $axure.internal(function($ax) {
         };
     }
 
-
     $ax.public.fn.matrixMultiplyMatrix = function (matrix1, matrix2) {
         if (!matrix1.tx) matrix1.tx = 0;
         if (!matrix1.ty) matrix1.ty = 0;
@@ -12816,7 +12772,6 @@ $axure.internal(function($ax) {
             ty: matrix1.m22 * matrix2.ty + matrix1.m21 * matrix2.tx + matrix1.ty,
         };
     }
-
 
     $ax.public.fn.transformFromElement = function (element) {
         var st = window.getComputedStyle(element, null);
@@ -13053,7 +13008,6 @@ $axure.internal(function($ax) {
         for (var i = 0; i < displayChangedList.length; i++) displayChangedList[i].style.display = 'none';
     };
 
-
     var _isCompoundVectorHtml = $ax.public.fn.isCompoundVectorHtml = function(hElement) {
         return hElement.hasAttribute('compoundmode') && hElement.getAttribute('compoundmode') == "true";
     }
@@ -13089,7 +13043,6 @@ $axure.internal(function($ax) {
 
         if(!_isCompoundVectorHtml(jobj[0])) return;
 
-
         $('#' + widgetId).removeClass("compound");
         $('#' + widgetId + '_img').removeClass("singleImg");
         jobj[0].setAttribute('compoundmode', 'false');
@@ -13103,7 +13056,6 @@ $axure.internal(function($ax) {
         }
     }
 
-
     $ax.public.fn.getContainerDimensions = function(query) {
         // returns undefined if no containers found.
         var containerDimensions;
@@ -13115,7 +13067,6 @@ $axure.internal(function($ax) {
         }
         return containerDimensions;
     }
-
 
     $ax.public.fn.rotationMatrix = function (angleInDegrees) {
         var angleInRadians = angleInDegrees * (Math.PI / 180);
@@ -13130,7 +13081,6 @@ $axure.internal(function($ax) {
         if (!raw) raw = query.css(field);
         return Number(raw.replace('px', ''));
         }
-
 
     $ax.public.fn.setTransformHowever = function (transformString) {
         return {

@@ -1,5 +1,7 @@
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsTransactionsService } from "./serialNumAssignmentsTransactions.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
@@ -8,15 +10,23 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'serial-num-assignments-transactions',
-    templateUrl: './serialNumAssignmentsTransactions.html'
-    })
+    templateUrl: './serialNumAssignmentsTransactions.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     transGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -27,8 +37,8 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsTransactionsService: SerialNumAssignmentsTransactionsService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
-        super("serialNumAssignmentsTransactions", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
+        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("serialNumAssignmentsTransactions", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService, router);
 
     }
     
@@ -74,7 +84,7 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (!this.selectedGridRow || Object.keys(this.selectedGridRow).length === 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -83,7 +93,7 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData && e.selectedRowsData.length > 0) {
                 this.selectedGridRow = e.selectedRowsData[0];
             }
@@ -98,7 +108,6 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-
 
     loadData(): void {
         if (this.domain.selectedListRow && this.domain.selectedListRow.serialnum && this.domain.selectedListRow.partNumber) {

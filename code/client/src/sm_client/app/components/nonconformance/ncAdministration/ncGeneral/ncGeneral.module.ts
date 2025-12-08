@@ -1,18 +1,16 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 
 import { FactoryToOperationRelationModule } from "./factoryToOperationRelation/factoryToOperationRelation.module";
-import { DayOfWeekModule } from "./dayOfWeek/dayOfWeek.module";
-import { FactoryToDispositionRelationModule } from "./factoryToDispositionRelation/factoryToDispositionRelation.module"
+import { DayofweekModule } from "./dayOfWeek/dayOfWeek.module";
+import { FactoryToDispositionRelationModule } from './factoryToDispositionRelation/factoryToDispositionRelation.module';
 
 @NgModule({
     imports: [
-        BrowserModule,
-        DayOfWeekModule,
+        CommonModule,
+        DayofweekModule,
         FactoryToOperationRelationModule,
-        FactoryToDispositionRelationModule,
-
-    ],
+        FactoryToDispositionRelationModule],
     declarations: [],
 })
 

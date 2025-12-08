@@ -1,28 +1,41 @@
 'use strict';
-import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import lodash from "lodash";
-import { GModelToLoginidRel } from '../../../../common/dataservice/domain/gModelToLoginidRel.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
+import { GModelToLoginidRel } from 'src/sm_client/app/common/dataservice/domain/gModelToLoginidRel.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { EndUsePartModelLoginRelationDTO } from 'src/sm_client/app/common/dataservice/dto/endUsePartModelLoginRelationDTO.model';
-import { isNullOrEmpty } from '../../../../utils/objectUtils'
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils'
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'end-use-part-model-login-id-relation',
-	templateUrl: './endUsePartModelLoginIdRelation.html'
+	templateUrl: './endUsePartModelLoginIdRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormComponent
+    ]
 })
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService;
@@ -47,8 +60,8 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     }
 
     constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelLoginIdRelation", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("endUsePartModelLoginIdRelation", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService, router);
         
         this.endUsePartModelLoginIdRelationService = endUsePartModelLoginIdRelationService;
         this.domain = endUsePartModelDomain;
@@ -81,6 +94,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngAfterViewInit() {
         this.gridCanEdit = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.modelNumber && !this.domain.screenReadOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.loadEndUsePartModelLoginIdRelationList();
@@ -118,7 +132,6 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
             superOnContentReady( e );
             let selectedRows = e.component.getSelectedRowsData();
             if (this.newRelation) {
@@ -131,7 +144,6 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         };
         
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
             if ((this.domain.recordEdited && e.key != this.selectedRelationKey) 
                 || (this.selectedRelationKey && this.selectedRelationKey.businessUnit != this.userData.businessUnit) 
                 || (e.column.dataField == "loginId" && !this.newRelation)) {
@@ -148,7 +160,6 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
 		};
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
             if (!this.domain.recordEdited && key) {
                 this.setCurrentSelectedRecord(key);

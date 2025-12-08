@@ -1,25 +1,38 @@
 'use strict';
-import { SrValidStatus } from './../../../../common/dataservice/domain/srValidStatus.model';
-import { CodeRequestDTO } from './../../../../common/dataservice/dto/codeRequestDTO.model';
+import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/srValidStatus.model';
+import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { STATUS_CODE_TYPE } from './../../../common/enums-angular';
+import { STATUS_CODE_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeIntegrationService } from './amTypeIntegration.service';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'am-type-integration',
-    templateUrl: './amTypeIntegration.html' 
+    templateUrl: './amTypeIntegration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class AmTypeIntegrationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     statusCodeList: SrValidStatus[];
     nmpOptions: { id: string; name: string; }[];
 
     constructor(public domain: AmTypeDomain, 
-        public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super("amTypeIntegration", domain, tipSharedService, amTypeService);
+        public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, public router: Router) {
+        super("amTypeIntegration", domain, tipSharedService, amTypeService, navigationService, router);
     }
     
     ngOnInit(): void {
@@ -56,4 +69,4 @@ export class AmTypeIntegrationComponent extends AmTypeCommonController implement
             }
         });
     }
-}
+}// Missing CommonModule export

@@ -1,8 +1,10 @@
-// LINT_TAG 5C1927D7B7D3C1385AF9CAB292E486EAD30D01A3043D0107EBFE76E98A120752
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCommentsService } from './ncTypeSetupComments.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -16,7 +18,14 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
 @Component({
 	selector: 'nc-type-setup-comments',
-	templateUrl: './ncTypeSetupComments.html'
+	templateUrl: './ncTypeSetupComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        FormsModule
+    ],    
   })
 export class NcTypeSetupComments extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: NcTypeSetupDomain;
@@ -26,17 +35,17 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
     hasSavedAttachmentBars: boolean;
     commentAttachmentSetting: TipAttachmentSettings;
     commentsForType: string;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild("ncTypeCommentsEditor") ncTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ncTypeCommentsAttachments") ncTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 
-    constructor(public ncTypeSetupCommentsService: NcTypeSetupCommentsService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService,public tipSharedService: TipSharedService) {
-        super("ncTypeSetupComments", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
+    constructor(public ncTypeSetupCommentsService: NcTypeSetupCommentsService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, router: Router) {
+        super("ncTypeSetupComments", ncTypeSetupService, ncTypeSetupDomain, tipSharedService, router);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
+
 
     ngOnInit(): void {
         super.onInit();
@@ -160,12 +169,12 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -177,8 +186,8 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            // this.$state.go(goingToState, goingToStateParams);
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            // this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                            this.navigate([goingToState], goingToStateParams);
                         });
                         
                         doLogout = false;
@@ -195,7 +204,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

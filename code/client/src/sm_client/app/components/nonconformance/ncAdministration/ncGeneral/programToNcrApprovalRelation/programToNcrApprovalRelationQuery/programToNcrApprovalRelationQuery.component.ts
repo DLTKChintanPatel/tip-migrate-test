@@ -1,11 +1,11 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import {UIRouter} from '@uirouter/angular';
-import { ProgramToNcrApprovalRelationQueryService } from './programToNcrApprovalRelationQuery.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { ProgramToNcrApprovalRelationQueryService } from './programToNcrApprovalRelationQuery.service';
 import {ProgramToNcrApprovalRelationDomain} from '../programToNcrApprovalRelation.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -16,11 +16,22 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/ap
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programListRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
 	selector: 'program-to-ncr-approval-relation-query',
-	templateUrl: './programToNcrApprovalRelationQuery.html'
+	templateUrl: './programToNcrApprovalRelationQuery.html',
+    standalone: true,
+    imports: [
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    ProgramFindFormComponent
+  ],
+    
   })
 export class ProgramToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToNcrApprovalRelationQueryService: ProgramToNcrApprovalRelationQueryService;
@@ -28,7 +39,7 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
     vari: any[];
     domain: ProgramToNcrApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programCodeFindFormInit(element: ProgramFindFormComponent) {
@@ -37,8 +48,8 @@ export class ProgramToNcrApprovalRelationQuery extends BaseComponentController i
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(programToNcrApprovalRelationQueryService: ProgramToNcrApprovalRelationQueryService, 
-            programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("programToNcrApprovalRelationQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, programToNcrApprovalRelationDomain, tipSharedService);
+            programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super("programToNcrApprovalRelationQuery", tipSharedService.angularDataService, tipSharedService.navigationService, programToNcrApprovalRelationDomain, tipSharedService, router);
         
         this.programToNcrApprovalRelationQueryService = programToNcrApprovalRelationQueryService;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,35 +1,39 @@
 'use strict';
+import { Router, RouterModule } from '@angular/router';
 import $log from 'hlog';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
-import { NotificationService } from '../../common/notification/notification.service';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
 import lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
-import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { PartFamilyFindFormComponent } from '../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { UpdateAssociatedInventoriesRequestDTO } from '../../common/dataservice/dto/updateAssociatedInventoriesRequestDTO.model';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { PartFamilyFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { UpdateAssociatedInventoriesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateAssociatedInventoriesRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { RiTransactWithInventoriesDTO } from '../../common/dataservice/dto/riTransactWithInventoriesDTO.model';
-import { TipGridDataSource } from '../tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { RiTransactWithInventoriesDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactWithInventoriesDTO.model';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { RITransactListRequestDTO } from '../../common/dataservice/dto/rITransactListRequestDTO.model';
-import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
-import { DataSegmentFindFormComponent } from '../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { RITransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model';
+import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransactDTO.model';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
 import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
@@ -39,24 +43,53 @@ import { RIInventoryMaster } from './receivingInspectionModals/RIInventoryMaster
 import { RiSelectSI } from './receivingInspectionModals/riSelectSI/riSelectSI.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SourceCreateComponent } from '../sourceInspection/sourceCreate/sourceCreate.component';
-import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
+import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
 import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
 import {ValueChangedEvent} from "devextreme/ui/text_box";
-import { AgentsInfoRequestDTO } from '../../common/dataservice/dto/agentsInfoRequestDTO.model';
+import { AgentsInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
-import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaRequestDTO.model';
+import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { ReceivingInspectionListService } from './receivingInspectionList/receivingInspectionList.service';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { RiSkipLotRequestDTO } from '../../common/dataservice/dto/riSkipLotRequestDTO.model';
 import { SiCreateResponseDTO } from '../../common/dataservice/dto/siCreateResponseDTO.model';
 import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-
+import { TipNavigationBarComponent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 @Component({
     selector: 'receiving-inspection',
-    templateUrl: './receivinginspection.html'
+    templateUrl: './receivinginspection.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
+        PartNumberFindFormComponent,
+        WarehouseFindFormComponent,
+        PartGroupFindFormComponent,
+        CommodityFindFormComponent,
+        OperationFindFormComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent,
+        PartFamilyFindFormComponent,
+        TipEmailReportComponent,
+        RIInitiation,
+        RISerialNumber,
+        RITraceability,
+        RISkipLot,
+        RiNcHistory,
+        RIInventoryMaster,
+        RiSelectSI,
+        RiTraceableElementSelect,
+        TipNavigationBarComponent
+    ]
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     RIPurchasingDetailsGridContainer: string;
@@ -164,8 +197,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild("ClauseNoteEditor") clauseIdNotesHtmlEditorComponent: DxHtmlEditorComponent;   
-    @ViewChild("poLineTextEditor")poLineTextHtmlEditorComponent: DxHtmlEditorComponent;  
+    @ViewChild("ClauseNoteEditor") clauseIdNotesHtmlEditorComponent: DxHtmlEditorComponent;
+    @ViewChild("poLineTextEditor")poLineTextHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("poLineHeaderTextEditor") poLineHeaderTextHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ClauseIdNotesAttachmentbar") clauseIdNotesAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("poLineAttachmentbar") poLineAttachmentbarComponent: TipAttachmentBarComponent;
@@ -183,9 +216,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain,
         public notificationService: NotificationService, public tipShardService: TipSharedService,
-        public receivingInspectionListService: ReceivingInspectionListService) {
-        super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
+        public receivingInspectionListService: ReceivingInspectionListService, router: Router) {
+        super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false, router);
     }
+
 
     ngOnInit(): void {
         super.onInit();
@@ -219,7 +253,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             // resulting in missing 'initialize' and 'autoChangeStatusToStarted' parameters in the API call.
             // Reinforcing the flag here ensures it stays true throughout the criteria loading process.
             this.domain.isInitiationStarted = true;
-            
+
             this.updateIdentificationTabFieldsAndHideModal();
             this.previewCriteriaFields = lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord);
             this.handlePreviewCriteria();
@@ -270,7 +304,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let params: AgentsInfoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "serviceType": "DELTEK"
-            
+
         }
         firstValueFrom(this.receivingInspectionService.getAgentInfo(params)).then(data=>{
             if (data.message){
@@ -285,12 +319,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     disabledInitiate(){
-    return this.domain.isScreenReadOnly 
-        || this.domain.isIdentificationTabEdited 
-        || this.domain.readOnlyRiRecord 
-        || this.getInspStatus() != 'W' 
-        || this.domain.lockedByOther 
-        || this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist'
+    return this.domain.isScreenReadOnly
+        || this.domain.isIdentificationTabEdited
+        || this.domain.readOnlyRiRecord
+        || this.getInspStatus() != 'W'
+        || this.domain.lockedByOther
+        || this.tipSharedService.stateInfoService.getCurrentState() == '/app/receivinginspection/receivinginspectionlist'
         || this.domain.isInitiationStarted;
     }
 
@@ -314,11 +348,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     allowPrev() {
-        return !this.domain.recordIsEdited ; 
+        return !this.domain.recordIsEdited ;
     }
 
     allowNext() {
-        return !this.domain.recordIsEdited ; 
+        return !this.domain.recordIsEdited ;
     }
 
     canSave() {
@@ -336,13 +370,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     cancelChanges() {
         // Call domain's cancel changes first
         this.domain.cancelChanges();
-        
+
         // If the record status was changed to "S" during initiation, revert it back to "W"
         // This is especially important when cancelling from any tab after initialization
-        if ((this.domain.isInitiationCanceled || 
-            (this.domain.modifiedRiIdentRec?.riRecord?.inspStatus === "S" && 
-            (this.domain.isPendingInitialization))) && 
-            this.domain.modifiedRiIdentRec && 
+        if ((this.domain.isInitiationCanceled ||
+            (this.domain.modifiedRiIdentRec?.riRecord?.inspStatus === "S" &&
+            (this.domain.isPendingInitialization))) &&
+            this.domain.modifiedRiIdentRec &&
             this.domain.modifiedRiIdentRec.riRecord) {
             // Call the existing reverseRiRecord API
             let params = {
@@ -350,39 +384,38 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
-            
-            
+
             this.receivingInspectionService.riReverseRiRecord(params)
                 .subscribe(data => {
                     // Update client-side status directly in both places to ensure consistency
                     if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                         this.domain.modifiedRiIdentRec.riRecord.inspStatus = "W";
                     }
-                    
+
                     // Also update currentSelectedRI to keep them in sync
                     if (this.domain.currentSelectedRI) {
                         this.domain.currentSelectedRI.inspStatus = "W";
                     }
-                    
+
                     if (this.domain.riIdentRec && this.domain.riIdentRec.riRecord) {
                         this.domain.riIdentRec.riRecord.inspStatus = "W";
                     }
-                    
+
                     this.domain.recordIsEdited = false;  // Hide save/cancel buttons
                     this.domain.originalCriteriaGridData = [];  // Clear criteria data
                     this.domain.RICriteriaListData = [];
-                    
+
                     // Notify components that the record has changed
                     this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
-                    
+
                 });
         }
-        
+
         // Unlock the record
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
             this.unlockRecord(this.domain.currentSelectedRI.risn);
         }
-        
+
         // Notify UI that changes are canceled
         this.domain.dispatchEvent('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
@@ -419,7 +452,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.domain.riNcHistoryModal.loadComponent().then(element => {
                 element.openRiNcHistoryModal(true);
             })
-        }, 0);      
+        }, 0);
     }
 
     integrateInventory() {
@@ -531,7 +564,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         } else {
                             self.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(data.transactList);
                         }
-                        
+
                         self.resolveInventoryPromise();
                         self.hideRiInventoryMasterModal();
                     });
@@ -566,7 +599,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.domain.isScreenReadOnly = false;
             this.domain.recordIsEdited = false;
         }
-        
+
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             if (this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R") {
                 this.selectSI().then(() => {
@@ -604,7 +637,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.selectedSIRecord = null;
         this.autoFillWithSelectedSI = false;
     }
-    
+
     doInitiation(checkForAutomation: boolean = true): void {
         this.domain.suffixFocusId = 'Initiation';
         this.skipUsingSourceInspection = false;
@@ -671,13 +704,13 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     performTasksAfterInitiation(isFromSkipLot = false): void {
         this.hideRiInitiationModal();
-        
+
         // For any inspection with status "S", keep fields editable
         if (this.domain.modifiedRiIdentRec.riRecord.inspStatus === "S") {
-            this.domain.isScreenReadOnly = false;  // Make fields editable 
-            this.domain.recordIsEdited = false;   
+            this.domain.isScreenReadOnly = false;  // Make fields editable
+            this.domain.recordIsEdited = false;
         }
-        
+
         let promise = Promise.resolve();
         if (this.autoFillWithSelectedSI && this.selectedSIRecord) {
             promise = this.populateRiCriteriaFromSI();
@@ -697,7 +730,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                 if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
                     this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
-                    this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification'); 
+                    this.navigate(['/app/receivinginspection/receivinginspectionidentification']);
                 }
                 else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
                     // Only put into edit mode if it's not status "S"
@@ -719,12 +752,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     redirectAfterInitiation() {
         if(!this.domain.requireRiInspection || this.domain.requireRiInspection !== 'T') {
             if(this.isTraceControlled()) {
-                this.tipShardService.uiRouter.stateService.go('app.receivinginspection.traceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
+                this.navigateWithReload('/app/receivinginspection/traceableresult', { 'reload': true });
             } else {
-                this.tipShardService.uiRouter.stateService.go('app.receivinginspection.nontraceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
+                this.navigateWithReload('/app/receivinginspection/nontraceableresult', { 'reload': true });
             }
         } else {
-            this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+            this.navigateWithReload('/app/receivinginspection/receivinginspectioncriteria', {});
         }
     }
 
@@ -753,7 +786,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         row.failQty = row.sampleSize < qtys.failQty ? row.sampleSize : qtys.failQty;
                         row.attribute = qtys.attribute;
                         row.operationStatus = "SOURCE";
-                        // 2482386 - Added Measure and Defect Code Any other additions will require detailed requirments 
+                        // 2482386 - Added Measure and Defect Code Any other additions will require detailed requirments
                         row.measure = qtys.measure;
                         row.defectCode = qtys.defectCode;
                     }
@@ -859,8 +892,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
-                if (this.tipShardService.stateInfoService.stateInfo.currentState == "app.receivinginspection.receivinginspectionidentification") {
-                    this.tipSharedService.uiRouter.stateService.go("app.receivinginspection.receivinginspectionidentification", {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
+                if (this.tipShardService.stateInfoService.stateInfo.currentState == "/app/receivinginspection/receivinginspectionidentification") {
+                    this.navigate(['/app/receivinginspection/receivinginspectionidentification'], {});
                 }
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -914,11 +947,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             params.initialize = true;
             // Always enable auto status change (since riSetup doesn't have this flag yet)
             params.autoChangeStatusToStarted = true;
-            
+
             // When initializing, we also need to include the serialList from modifiedRiIdentRec
             if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList) {
                 params.serialList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-                
+
                 // Format dates properly for the server
                 params.serialList.forEach(item => {
                     if (item.dateTransact) {
@@ -932,9 +965,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         } else {
             params.preview = true;
         }
-        
+
         params.overwriteRiData = true;
-    
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
             if (data.message) {
@@ -954,38 +986,38 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     if (this.domain.currentSelectedRI) {
                         this.domain.currentSelectedRI.inspStatus = data.riRecord.inspStatus;
                     }
-                    
+
                     // If status is now "S", update UI for editing
                 }
-                
+
                 if (data.riRecord?.inspStatus === "S" && this.domain.isInitiationStarted) {
                     this.domain.isScreenReadOnly = false;
                     this.domain.setFlagChange(true); // Show save/cancel buttons
                     this.domain.isPendingInitialization = true; // Track initialization state across tab navigation
-                    
+
                     // Immediately notify identification component to update field readonly status
                     this.domain.dispatchEvent('REFRESH_UI_FIELD_STATES');
-                    
+
                     // Also force change detection to update button states immediately
                     setTimeout(() => {
                         // This ensures that the UI updates are reflected immediately
                         this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
                     }, 0);
                 }
-                
+
                 if (data.riCriteriaRecords && data.riCriteriaRecords.length > 0) {
                     this.domain.previewCriteria = !this.domain.isInitiationStarted ? true: this.domain.previewCriteria;
                     this.domain.previewCriteriaLoaded = this.domain.previewCriteria;
                     this.domain.originalCriteriaGridData = data.riCriteriaRecords;
                     this.domain.RICriteriaListData = lodash.cloneDeep(data.riCriteriaRecords);
-                    if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
+                    if (this.tipSharedService.stateInfoService.getCurrentState() == "/app/receivinginspection/receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
-                    } else if(!this.domain.isInitiationStarted) { 
-                        this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
+                    } else if(!this.domain.isInitiationStarted) {
+                        this.navigate(['/app/receivinginspection/receivinginspectioncriteria']);
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;
-                    this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                     if(res.OK){
                         this.warningClickOk();
                     }
@@ -1286,7 +1318,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (this.fromKeyData == true) {
             this.domain.currentSelectedKeyData.manufacturer = data[0].manufacturer;
             this.domain.currentSelectedKeyData.manufacturerDesc = data[0].manufacturerDesc;
-            
+
         } else {
             this.previewCriteriaFields.manufacturer = data[0].manufacturer;
         }
@@ -1344,7 +1376,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }, 0);
     }
 
-   
     // Purchasing Details
 
     canViewPurchasingDetails() {
@@ -1572,12 +1603,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         // Force component unload/reload to ensure fresh state
         this.sourceCreateModal.componentLoaded = false;
         this.domain.findFormLoaded.tipsourcecreate = false;
-        
+
         // Allow DOM to update before reloading
         setTimeout(() => {
             this.domain.findFormLoaded.tipsourcecreate = true;
             this.sourceCreateModal.componentLoaded = true;
-            
+
             // Additional timeout to ensure component initialization completes
             setTimeout(() => {
                 this.sourceCreateModal.loadComponent().then(element => {
@@ -1597,7 +1628,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         // Properly cleanup the source create modal after SI creation
         this.closeSourceCreateModal();
         this.domain.currentSelectedRI = siData;
-        
+
         if (objectIsEmpty(this.domain.lastQuery)) {
             // Set up open query for "Waiting Source Inspection"
             this.domain.queryCheckBoxData.waitingSourceInspection = true;
@@ -1620,8 +1651,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 businessUnit: this.userData.businessUnit
             };
         }
-        
-        this.uiRouter.stateService.reload();
+
+        this.navigateWithReload(this.navigationService.getCurrentState().name, {});
     }
 
     getEditorConfigClauseNote() {
@@ -1707,16 +1738,16 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     async loadListForRiReportDownload(params: QueryBuilderQueryType, qsource?: QuerySourceType, downloadReport?: boolean) {
         if (!isNullOrUndefined(qsource) && qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
-        } 
+        }
         this.domain.lastQuery = params;
-        if (params) {       
+        if (params) {
             if(!isNullOrUndefined(downloadReport) && downloadReport) {
                 params.exportingData = true;
             } else {
                 params.exportingData = false;
             }
             params.requireTotalCount = true;
-            
+
             return firstValueFrom(this.receivingInspectionListService.queryRIList(params)).then((response)=>{
                 if(response){
                     if (response.message && response.messageType != "INFO") {
@@ -1738,7 +1769,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         });
                     }
                 }
-            });         
+            });
         }
     }
 
@@ -1750,7 +1781,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (params.reportOption == "selectedCurRi") {
             params.risnList = [];
             params.risnList.push(this.domain.currentSelectedRI.risn);
-        } 
+        }
         return params;
     }
 
@@ -1758,8 +1789,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         const reportOption = this.processReport.reportOption;
         const isPrintCurrentRecord = reportOption == "selectedCurRi";
         const isPrintSelectedRecords = reportOption == "selectedRi";
-        const isPrintAllRecords = 
-            reportOption == "allRiInCurQuery" || 
+        const isPrintAllRecords =
+            reportOption == "allRiInCurQuery" ||
             reportOption == "listOfAllRi";
         const noCurrentRecord = !this.domain.currentSelectedRI?.risn;
         const selectedRows = this.domain.getAllSelectedListRows();
@@ -1887,7 +1918,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     getHeaderUOM() {
-        let uomValue = this.checkUOMForDeltekInterface() ? this.domain.modifiedRiIdentRec?.riRecord?.inventoryUom 
+        let uomValue = this.checkUOMForDeltekInterface() ? this.domain.modifiedRiIdentRec?.riRecord?.inventoryUom
             : this.domain.modifiedRiIdentRec?.riRecord?.purchasingUom;
         return uomValue ? uomValue : this.domain.modifiedRiIdentRec?.riRecord?.unitOfMeasure;
     }
@@ -1898,10 +1929,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     onDoneClick() {
         if (this.domain.stateToReturn) {
-            this.tipSharedService.uiRouter.stateService.go(
-                this.domain.stateToReturn, 
-                {"sessionSn": this.domain.sessionSn}
-            );
+            this.navigate([this.domain.stateToReturn], {"sessionSn": this.domain.sessionSn});
             this.domain.stateToReturn = null;
             this.domain.sessionSn = null;
         }
@@ -1995,7 +2023,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     this.validMatchingSiWithReceiver = false;
                     this.selectSIDeferResolve();
                 });
-            } 
+            }
         });
     }
 
@@ -2019,7 +2047,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
             // Handle traceability mismatch based on invokeTraceControl
             const invokeTraceControl = lodash.get(this.domain, 'riSetup.invokeTraceControl', 'N');
-            
+
             if (invokeTraceControl.toUpperCase() == 'N') {
                 // No validation required
                 resolve({isValid: true});

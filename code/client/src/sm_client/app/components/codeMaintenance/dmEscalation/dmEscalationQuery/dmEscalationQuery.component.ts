@@ -1,49 +1,63 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmEscalationQueryService } from './dmEscalationQuery.service';
 import {DmEscalationDomain} from '../dmEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
-import { DmNumberFindFormComponent } from '../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
-import { DmTypeFindFormComponent } from '../../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component';
+import { DmNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
+import { DmTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'dm-escalation-query',
-	templateUrl: './dmEscalationQuery.html'
-  })
-export class DmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './dmEscalationQuery.html',
+    standalone: true,
+    imports: [
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        DmNumberFindFormComponent,
+        DmTypeFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule
+    ]
+})
+export class DmEscalationQuery extends BaseComponentController {
     dmEscalationQueryService: DmEscalationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: DmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     dmNumberMRUValues: string[];
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(DmNumberFindFormComponent) dmNumberFindFormComponent: DmNumberFindFormComponent;
     @ViewChild(DmTypeFindFormComponent) dmTypeFindFormComponent: DmTypeFindFormComponent;
 
-
-
     constructor(dmEscalationQueryService: DmEscalationQueryService, angularDataService: AngularDataService, 
-        dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("dmEscalationQuery", angularDataService, uiRouter, dmEscalationDomain, tipSharedService);
+        dmEscalationDomain: DmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmEscalationQuery", angularDataService, navigationService, dmEscalationDomain, tipSharedService, router);
         
         this.dmEscalationQueryService = dmEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = dmEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.dmNumberMRUValues = this.dmEscalationQueryService.getMRUList("dmNumberMRU", angularDataService);
 

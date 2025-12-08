@@ -1,25 +1,26 @@
 import lodash from "lodash";
 import $log from 'hlog'
-import { NotificationService } from "../../common/notification/notification.service";
+import { Router } from '@angular/router';
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isNullOrEmptyString } from "../../utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { AttachmentModuleName } from "../baseComponent.controller";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { map } from "rxjs/operators";
 import { TipZoomMemoFormComponent } from "../common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
 import { CorrectiveActionService } from "./correctiveAction.service";
-import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
+import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
-import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
-import { CaCustomData } from "../../common/dataservice/domain/caCustomData.model";
+import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
+import { CaCustomData } from "src/sm_client/app/common/dataservice/domain/caCustomData.model";
 import { CaTypeDomain } from "./caAdministration/caModuleSetup/caType/caType.domain";
-import { DataSegmentFindFormComponent } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { CaTypeHist } from "../../common/dataservice/domain/caTypeHist.model";
 import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -36,19 +37,19 @@ import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
 import { hideModal } from "../../utils/htmlComponentUtils";
 import { tfToBoolean } from "../../utils/tipUtils";
 import { listNullOrEmpty } from "../../utils/listUtils";
-import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { MemoResponseDTO } from "../../common/dataservice/dto/memoResponseDTO.model";
-import { CalineD } from "../../common/dataservice/domain/calineD.model";
-import { CalineCaCo } from "../../common/dataservice/domain/calineCaCo.model";
-import { CalineCls } from "../../common/dataservice/domain/calineCls.model";
-import { GProcessCodes } from "../../common/dataservice/domain/gProcessCodes.model";
-import { GDefectLocation } from "../../common/dataservice/domain/gDefectLocation.model";
-import { GCategory } from "../../common/dataservice/domain/GCategory.model";
-import { AcIds } from "../../common/dataservice/domain/AcIds.model";
-import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent, SupplierRestrictOptions } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { GCauseCodes } from "../../common/dataservice/domain/gCauseCodes.model";
-import { GCaCode } from "../../common/dataservice/domain/gCaCode.model";
-import { CaHumanFactorCategory } from "../../common/dataservice/domain/caHumanFactorCategory.model";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
+import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import { CalineD } from "src/sm_client/app/common/dataservice/domain/calineD.model";
+import { CalineCaCo } from "src/sm_client/app/common/dataservice/domain/calineCaCo.model";
+import { CalineCls } from "src/sm_client/app/common/dataservice/domain/calineCls.model";
+import { GProcessCodes } from "src/sm_client/app/common/dataservice/domain/gProcessCodes.model";
+import { GDefectLocation } from "src/sm_client/app/common/dataservice/domain/gDefectLocation.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/gCategory.model";
+import { AcIds } from "src/sm_client/app/common/dataservice/domain/acIds.model";
+import { ReassignFindFormReassignEvent, ReassigneeFindFormComponent, SupplierRestrictOptions } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { GCauseCodes } from "src/sm_client/app/common/dataservice/domain/gCauseCodes.model";
+import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";
+import { CaHumanFactorCategory } from "src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model";
 import { uiLayoutUtils } from "../../utils/uiLayoutUtils";
 import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
@@ -89,7 +90,6 @@ export interface CaTaskPlanExtended extends CaTaskPlanDTO {
     isExpanded?: boolean;
     isDateExtendedUpdated?: boolean;
 }
-
 
 export class CorrectiveActionCommonController extends BaseComponentController {
     focusId: string;
@@ -144,10 +144,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     moduleName: string;
     recordLockIsProcessing: boolean = false;
 
-    constructor(public name: string,
-        public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAtsDiscrepancy336.accessType') == 'E';
     }
@@ -185,7 +183,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     if(!this.domain.allowPreviousModule){
                         this.domain.clearPreviousStateData();
                     }
-                    /* 
+                    /*
                     * If the record is being processed no need to fire "CA_RECORD_CANGED" event as the
                     * logic of this event will be handled regularly when the next state component loads.
                     */
@@ -220,7 +218,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.formatDatesUX(caData.caResults);
         // this.domain.setDomainData( data, scope );
         this.domain.setCaData(caData);
-        this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
+        // Initialize data copy in domain so all controller instances share it
+        this.domain.setCaDataCopy(lodash.cloneDeep(this.domain.getCaData()));
         this.domain.setHeaderInfo(caData.caResults);
     }
 
@@ -297,7 +296,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     saveAndCleanup(request: any, cleanup: boolean): void {
-        this.caDataWasSaved();
+        this.caDataWasSaved()
         this.tipSharedService.angularDataService.saveAndCleanupCa(request, cleanup);
     }
 
@@ -306,6 +305,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (this.domain.caData?.caResults?.casn) {
             this.unlockCa(this.domain.caData.caResults.casn);
         }
+        this.domain.setCaDataCopy(lodash.cloneDeep(this.domain.getCaData()));
     }
 
     /**Load custom element in screen */
@@ -495,7 +495,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             }
         }
     }
-    
+
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList?: any, shouldClearAllCsutomElements?: boolean) {
         elementIdList = [];
@@ -520,7 +520,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
-    
+
                                 this.customElementData[elementIdList[i]] = "";
                                 if (this.lookUpUIElementById.get(key).attachmentSettings) {
                                     this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
@@ -568,7 +568,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                     this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue? dataFromDb[i].textValue : this.lookUpUIElementById.get(dataFromDb[i].elementId).defaultSelectedOption;
                                     break;
                                 case 'textarea':
-                                case 'attachmentbarWithTextarea':  
+                                case 'attachmentbarWithTextarea':
                                     if ( dataFromDb[i].textMtsn ) {
                                         if (validationOnly) {
                                             customElementData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
@@ -1031,7 +1031,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     canEditThisRecord(record: ExtendedCaRecord): boolean{
         let setup = this.domain.getCaType();
         let currentLoginId = this.userData.loginId;
-        return !(record && setup && currentLoginId && record.caStatus == 'WCL' 
+        return !(record && setup && currentLoginId && record.caStatus == 'WCL'
                 && setup.restrictCls == 'T' && !this.isSameLoginIdOrValidApprGrpMember(currentLoginId, record.caWhoResp, this.enums.MODULE_NAME.CA));
     }
 
@@ -1515,7 +1515,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     navigateToIdentification () {
-        this.uiRouter.stateService.go( 'app.correctiveaction.caidentification', {} );
+        this.navigate(['/app/correctiveaction/caidentification'], {});
     }
 
     isEditingRecord() {
@@ -1523,15 +1523,15 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     navigateToIdentificationCreate () {
-        if (this.uiRouter.globals.current.name.includes('app.correctiveaction.caidentification')) {
+        if (this.navigationService.getCurrentState().name.includes('/app/correctiveaction/caidentification')) {
 			this.domain.dispatchEvent( 'CA_RECORD_CREATE' );
         } else {
-            this.uiRouter.stateService.go( 'app.correctiveaction.caidentification', {} );
+            this.navigate(['/app/correctiveaction/caidentification'], {});
         }
     }
 
     isGoingToIdentificationToCreate(goingToState) {
-        return goingToState.includes("app.correctiveaction.caidentification") && this.domain.getIsCaCreating();
+        return goingToState.includes("/app/correctiveaction/caidentification") && this.domain.getIsCaCreating();
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
@@ -1563,7 +1563,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
         return warningMess;
     }
-    
+
     getLoginIdGridConfig(container: string, gridComponent: GridComponent): TipGridConfig<AcIds> {
         let gridConfig = GridComponent.getGridDefaultConfig(container);//Load default config from Grid Component
         gridConfig.columns = this.getLoginIdGridColumns( this.vari[0] );
@@ -1650,7 +1650,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.assignToTemp = data.loginid;
         }
     }
-    
+
     isZeroNullOrEmpty ( field ) {
         if ( !field || field == '' || field == null || field == 0 ) {
             return true;
@@ -1662,12 +1662,12 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         let destination = this.domain.getCaReturnState();
         if (destination) {
             this.angularDataService.setCaReturning(true);
-            if (destination == "app.correctiveaction.caidentification") {
-                this.tipSharedService.uiRouter.stateService.go(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
+            if (destination == "/app/correctiveaction/caidentification") {
+                this.navigateWithReload(destination, { "casn": this.domain.caReturnStateCasn });
             } else if (!isNullOrEmptyString(this.domain.getStateToReturnFromParent())) {
-                this.tipSharedService.uiRouter.stateService.go(destination, {"stateToReturn": this.domain.getStateToReturnFromParent()});
+                this.navigate([destination], {"stateToReturn": this.domain.getStateToReturnFromParent()});
             } else {
-                this.tipSharedService.uiRouter.stateService.go(destination);
+                this.navigate([destination], {});
             }
             this.domain.setCaReturnState(null);
         }
@@ -1678,7 +1678,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             let params = {
                 "amIdentificationParams": this.domain.amIdentificationParams
             };
-            this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditresult', params);
+            this.navigate(['/app/auditprocess/auditresult'], params);
         }
         this.domain.clearPreviousStateData();
     }
@@ -1691,7 +1691,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     moduleSn : caRecord.casn,
                     letter : letter,
                     record : caRecord,
-                    isRequired : isRequired 
+                    isRequired : isRequired
                 };
                 this.moduleName = "CA";
                 element.openPopup5Why(params);
@@ -1725,8 +1725,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     isPopupEditable(popupModalStatus: string, editPopupWoReverseProperty: string): boolean {
-	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus 
-		    || (this.caRecord?.caStatus == 'CLS' && editPopupWoReverseProperty === 'T' 
+	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus
+		    || (this.caRecord?.caStatus == 'CLS' && editPopupWoReverseProperty === 'T'
 			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
 		    || (!['NEW','CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T'
 			    && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
@@ -1752,7 +1752,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
-        } 
+        }
         return true;
     }
 
@@ -1906,7 +1906,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
  //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
         let params = {
@@ -1936,15 +1936,34 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         }
 
         // Check if form data has been modified by comparing with original copy
-        if (this.domain.caData && this.caDataCopy) {
-            const hasDataChanges = !lodash.isEqual(this.domain.caData, this.caDataCopy);
+        // Use domain's shared caDataCopy so all controller instances see the same copy
+        const caDataCopy = this.domain.getCaDataCopy();
+        $log.info("CA data check - caData exists:", !!this.domain.caData, "caDataCopy exists:", !!caDataCopy);
+
+        if (this.domain.caData && caDataCopy) {
+            // Exclude auto-modified properties: dates (formatting changes) and UI-helper lists
+            const excludedResultsProps = [
+                'supplierList', 'factoryList', 'fracasIdentifierList', 'partCriticalityList',
+                'siteCodeList', 'locationCodeList',
+                'caDateCreat', 'dateModified', 'flwDateModified'
+            ];
+
+            // Create comparison copies without excluded properties
+            const currentData = lodash.cloneDeep(this.domain.caData);
+            const copyData = lodash.cloneDeep(caDataCopy);
+            if (currentData.caResults) {
+                currentData.caResults = lodash.omit(currentData.caResults, excludedResultsProps);
+            }
+            if (copyData.caResults) {
+                copyData.caResults = lodash.omit(copyData.caResults, excludedResultsProps);
+            }
+
+            const hasDataChanges = !lodash.isEqual(currentData, copyData);
             $log.info("CA data comparison - hasDataChanges:", hasDataChanges);
             if (hasDataChanges) {
                 $log.info("CA form has unsaved changes detected via data comparison");
                 return true;
             }
-        } else {
-            $log.info("CA data or caDataCopy is null - caData:", !!this.domain.caData, "caDataCopy:", !!this.caDataCopy);
         }
 
         return false;

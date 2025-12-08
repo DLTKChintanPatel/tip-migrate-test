@@ -1,11 +1,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type StandardDispositionDomainEventTypes = DomainEventTypes;
 
@@ -32,7 +33,7 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'NCfrmNcDispCmnts188';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.standarddisposition", "STANDARD_DISPOSITION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/standarddisposition", "STANDARD_DISPOSITION");
         this.clear();
     }
 

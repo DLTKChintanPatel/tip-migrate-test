@@ -1,17 +1,27 @@
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ExtendedGMotd } from '../motd.domain';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { showModal } from '../../../../../../utils/htmlComponentUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from 'devextreme-angular';
 import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'motd-popup',
-    templateUrl: './motdPopUp.html'
+    templateUrl: './motdPopUp.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        FormsModule,
+        DxHtmlEditorModule
+    ],    
 })
 export class MotdPopUp implements OnInit, AfterViewInit {
     motdList: ExtendedGMotd[];
@@ -25,7 +35,6 @@ export class MotdPopUp implements OnInit, AfterViewInit {
     motdAttachmentSettings: TipAttachmentSettings;
     @ViewChild("popMotdMemoContainer") popMotdHtmlEditorComponent: DxHtmlEditorComponent;
     tipSharedService: TipSharedService;
-    
 
     constructor(tipSharedService: TipSharedService) {
         this.angularDataService = tipSharedService.angularDataService;
@@ -73,7 +82,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
             };
 
             this.tipSharedService.angularDataService.getMemoText( motdTextParams )
-                .pipe(map(response => response.body)).subscribe( data => {
+                .pipe(map(response => (response as any).body)).subscribe( (data: any) => {
                     this.currMotdText = data.text;
                 } );
         }
@@ -152,4 +161,4 @@ export class MotdPopUp implements OnInit, AfterViewInit {
             this.initialize();
         }
     }
-}
+}// Missing CommonModule export

@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FederalSupplyClassificationFormView} from './federalSupplyClassificationFormView.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FederalSupplyClassificationFormView } from './federalSupplyClassificationFormView.component';
 
-export const federalSupplyClassificationFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationformview",
-  url: "/federalsupplyclassificationformview",
+export const federalSupplyClassificationFormViewRoute: Route = {
+  path: 'federalsupplyclassificationformview',
   component: FederalSupplyClassificationFormView
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.federalsupplyclassification.federalsupplyclassificationformview"
+UI-Router: url: "/federalsupplyclassificationformview"
+Angular Router: path: "federalsupplyclassificationformview"
+*/

@@ -1,7 +1,7 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TraceableElementTransactionsService} from './traceableElementTransactions.service';
 import {TraceableElementTransactionsDomain} from './traceableElementTransactions.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -11,25 +11,35 @@ import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/compon
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'traceable-element-transactions',
-    templateUrl: './traceableElementTransactions.html'
-  })
-export class TraceableElementTransactions extends BaseComponentController implements OnInit, OnDestroy{
+    templateUrl: './traceableElementTransactions.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RouterModule,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
+export class TraceableElementTransactions extends BaseComponentController {
     traceableElementTransactionsService: TraceableElementTransactionsService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(traceableElementTransactionsService: TraceableElementTransactionsService,
-        traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
-        super("traceableElementTransactions", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+    constructor(traceableElementTransactionsService: TraceableElementTransactionsService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("traceableElementTransactions", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService, router);
 
         this.domain = traceableElementTransactionsDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -37,7 +47,12 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.userData = this.angularDataService.getUser().getUserData();
         this.traceableElementTransactionsService = traceableElementTransactionsService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+
+        // Initialize objects to prevent undefined errors
+        if (!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -154,7 +169,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.domain.currentSelectedRecord.fromHost = "F";
         this.domain.currentSelectedRecord.reworkStep = "F";
         // this.domain.currentSelectedRecord.isCustSnTextRevised = "F";
-        this.uiRouter.stateService.go( "app.traceableelementtransactions.traceableelementtransactionsformview", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' } );
+        this.navigate(['/app/traceableelementtransactions/traceableelementtransactionsformview'], {});
     }
 
     cancelEdit() {
@@ -266,7 +281,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
                                 }
                                 this.domain.currentSelectedRecord = {};
                                 this.domain.originalRecord = {};
-                                this.uiRouter.stateService.go( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
+                                this.navigate(['/app/traceableelementtransactions/traceableelementtransactionslist'], {});
                                 return;
                             }
                             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
@@ -283,7 +298,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
                                 }
                             }
                             if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
-                                this.uiRouter.stateService.go( 'app.traceableelementtransactions.traceableelementtransactionsquery' );
+                                this.navigate(['/app/traceableelementtransactions/traceableelementtransactionsquery'], {});
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             return;

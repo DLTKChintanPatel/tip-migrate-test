@@ -1,5 +1,3 @@
-// LINT_TAG 90D67FF72FE2A910CE16027EEED93D4C4101AB38C36B7CFA633E82BA7D4566C6
-// LINT_TAG A84462B9AE645824D9279361D5DEFF11482A9C268053A6738CCE40298FBC36E2
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';
@@ -7,11 +5,11 @@ import { CheckInTransactionService } from '../checkInTransaction.service';
 import { CheckInTransactionFromSupplierService } from './fromSupplier.service';
 import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransaction.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { Router } from '@angular/router';import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import dxTreeList from 'devextreme/ui/tree_list';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -20,10 +18,24 @@ import moment, { DurationInputArg2 } from 'moment';
 import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'check-in-transaction-from-supplier',
     templateUrl: './fromSupplier.html',
+    standalone: true,
+    imports: [
+    TipTreeListComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    StockRoomFindFormComponent,
+    TipAttributeDirectivesModule
+  ],
+    
 })
 export class CheckInTransactionFromSupplierComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
@@ -34,8 +46,8 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
     }
     
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
-    constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionFromSupplierService: CheckInTransactionFromSupplierService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super("FromSupplier", checkInTransactionService, domain, tipSharedService);
+    constructor(public checkInTransactionService: CheckInTransactionService, public checkInTransactionFromSupplierService: CheckInTransactionFromSupplierService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService, router: Router) {
+        super("FromSupplier", checkInTransactionService, domain, tipSharedService, router);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = this.tipSharedService.angularDataService;
     }

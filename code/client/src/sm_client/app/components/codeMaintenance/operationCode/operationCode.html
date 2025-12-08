@@ -1,12 +1,12 @@
 <!-- --ignore-html-conversion --> 
-<div class="page-bar" *ngIf="queryState == 'app.operationcode.operationcodequery'">
+<div class="page-bar" *ngIf="queryState == '/app/operationcode/operationcodequery'">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a (click)="goToDashboard()">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="{{queryState}}">{{vari[0].OPERATION_CODE}}</a>
+            <a (click)="goToQuery()">{{vari[0].OPERATION_CODE}}</a>
         </li>
     </ul>
 </div>
@@ -161,50 +161,50 @@
 
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
-        <li id="query" role="presentation" uiSrefActive="active" style="max-width:6em">
-            <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="{{queryState}}"
+        <li id="query" routerLinkActive="active" role="presentation" style="max-width:6em">
+            <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="[queryState]"
                 aria-controls="" role="tab">
                     {{vari[0].QUERY}}
                 </a>
         </li>
-        <li id="list" role="presentation" uiSrefActive="active" style="max-width:6em">
-            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="{{listState}}"
+        <li id="list" routerLinkActive="active" role="presentation" style="max-width:6em">
+            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="[listState]"
                 aria-controls="" role="tab">
                     {{vari[0].LIST}}
                 </a>
         </li>
-        <li id="opeartionCode" role="presentation" uiSrefActive="active" style="max-width:12em">
-            <a id="tab_2" attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel" uiSref="{{codeDetailsState}}"
+        <li id="opeartionCode" routerLinkActive="active" role="presentation" style="max-width:12em">
+            <a id="tab_2" attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel" [routerLink]="[codeDetailsState]"
                 aria-controls="" role="tab">
                     {{vari[0].OPERATION_CODE}}
                 </a>
         </li>
-        <li id="dataCapture" role="presentation" uiSrefActive="active" style="max-width:12em">
-            <a id="tab_3" attr.title="{{vari[0].DATA_CAPTURE}}" class="inner_tab wrap-lablel" uiSref="{{dataCaptureState}}"
+        <li id="dataCapture" routerLinkActive="active" role="presentation" style="max-width:12em">
+            <a id="tab_3" attr.title="{{vari[0].DATA_CAPTURE}}" class="inner_tab wrap-lablel" [routerLink]="[dataCaptureState]"
                 aria-controls="" role="tab">
                     {{vari[0].DATA_CAPTURE}}
                 </a>
         </li>
-        <li id="skillLevelRelation" role="presentation" uiSrefActive="active" style="max-width:19em">
-            <a id="tab_4" attr.title="{{vari[0].SKILL_LEVEL_RELATION}}" class="inner_tab wrap-lablel" uiSref="{{skillLevelRelationState}}"
+        <li id="skillLevelRelation" routerLinkActive="active" role="presentation" style="max-width:19em">
+            <a id="tab_4" attr.title="{{vari[0].SKILL_LEVEL_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="[skillLevelRelationState]"
                 aria-controls="" role="tab">
                     {{vari[0].SKILL_LEVEL_RELATION}}
                 </a>
         </li>
-        <li id="defectCodeRelation" role="presentation" uiSrefActive="active"  style="max-width:19em">
-            <a id="tab_5" attr.title="{{vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" uiSref="{{defectCodeRelationState}}"
+        <li id="defectCodeRelation" routerLinkActive="active" role="presentation" style="max-width:19em">
+            <a id="tab_5" attr.title="{{vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="[defectCodeRelationState]"
                 aria-controls="" role="tab">
                     {{vari[0].DEFECT_CODE_RELATION}}
                 </a>
         </li>
-        <li id="approval" role="presentation" uiSrefActive="active"  style="max-width:19em">
-            <a id="tab_5" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" uiSref="{{approvalStateUrl}}"
+        <li id="approval" routerLinkActive="active" role="presentation" style="max-width:19em">
+            <a id="tab_5" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="[approvalStateUrl]"
                 aria-controls="" role="tab" [hidden] = "!isFromMfgPlan">
                     {{vari[0].APPROVALS}}
                 </a>
         </li>
     </ul>
-    <ui-view></ui-view>
+    <router-outlet></router-outlet>
 </div>
 <!-- Delete Warning Modal -->
 <div class="modal" id="operationCodeDeleteWarningModel" tabindex="-1" role="dialog" data-backdrop="static">

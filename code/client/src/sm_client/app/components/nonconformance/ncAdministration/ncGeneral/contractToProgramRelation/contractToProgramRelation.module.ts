@@ -1,33 +1,33 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { ContractToProgramRelationQueryModule } from './contractToProgramRelationQuery/contractToProgramRelationQuery.module';
-import { ContractToProgramRelationListModule } from './contractToProgramRelationList/contractToProgramRelationList.module';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+
+import { ContracttoprogramrelationqueryModule } from './contractToProgramRelationQuery/contractToProgramRelationQuery.module';
+import { ContracttoprogramrelationlistModule } from './contractToProgramRelationList/contractToProgramRelationList.module';
 import { ContractToProgramRelation }  from './contractToProgramRelation.component';
-import { contractToProgramRelationState } from './contractToProgramRelation.state';
-import {GenericCodeMaintenanceModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import {GenericCodeMaintenanceHeaderButtonRowModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import {GenericCodeMaintenanceTabsModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { ContractToProgramRelationProgramCodeModule } from "./contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import {GenericCodeMaintenanceModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import {GenericCodeMaintenanceHeaderButtonRowModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import {GenericCodeMaintenanceTabsModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        contractToProgramRelationState
-      ]
-    }),
-    ContractToProgramRelationQueryModule,
-    ContractToProgramRelationListModule,
-    ContractToProgramRelationProgramCodeModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ ContractToProgramRelation ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        ContracttoprogramrelationqueryModule,
+        ContracttoprogramrelationlistModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ContractToProgramRelation
+    ],
 })
 class ContractToProgramRelationModule { }
 

@@ -1,6 +1,5 @@
-import $log from 'hlog';
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 
@@ -28,13 +27,13 @@ export class GenericRelationTabUtils {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             if (component.gridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && (!component.selectedRelationIndex || component.selectedRelationIndex < 0)) {
-                    $log.info("Selecting First Row");
+                    // TODO: Fix hlog usage - $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes([0]);
                     component.selectedRelationIndex = 0;
                     component.selectedRelation = component.gridData[component.selectedRelationIndex];
@@ -48,7 +47,7 @@ export class GenericRelationTabUtils {
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (domain.relationDataEdited == false) {
                 component.selectedRelationIndex = component.gridData.indexOf(e.selectedRowsData[0]);
                 component.selectedRelation = component.gridData[component.selectedRelationIndex];
@@ -63,7 +62,7 @@ export class GenericRelationTabUtils {
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = component.gridData.indexOf(e.data);
             if (domain.relationDataEdited == true && index != component.selectedRelationIndex) {
                 e.cancel = true;

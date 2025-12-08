@@ -1,8 +1,9 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelProductSubgroupService } from './ChTypeRelProductSubGroup.service';
 import { ChTypeService } from '../../chType.service';
@@ -27,7 +28,14 @@ import { ChProductSubgroup } from 'src/sm_client/app/common/dataservice/domain/c
 
 @Component({
     selector: 'ch-type-rel-product-subgroup',
-    templateUrl: './ChTypeRelProductSubGroup.html'
+    templateUrl: './ChTypeRelProductSubGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        ProductSubGroupFindFormComponent
+    ],    
 })
 export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProductSubgroupDTO, ChTypeDomain, ChTypeRelProductSubgroupService> {
@@ -54,8 +62,8 @@ export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController im
     }
 
     constructor(public relationService: ChTypeRelProductSubgroupService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelProductSubgroup", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelProductSubgroup", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -136,7 +144,7 @@ export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController im
             ChTypeDomain, ChTypeRelProductSubgroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("productSubgroup", "allowEditing", false);
@@ -156,7 +164,7 @@ export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController im
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             if (e.dataField == 'productSubgroup') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.productSubgroup = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -234,7 +242,7 @@ export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController im
     }
 
     onProductSubgroupValueChanged(e: ValueChangedEvent): void {
-        $log.info('onProductSubgroupValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onProductSubgroupValueChanged: ', e);
         this.selectedRelation.productSubgroup = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

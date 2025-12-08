@@ -1,31 +1,35 @@
-// LINT_TAG 8DC2ED06BDC7D44DC4796E030BAA71C1E12301ADC00C600E1FC521533CF098DC
 'use strict';
-import $log from 'hlog';
 import {ComplaintCodeListService} from "./complaintCodeList.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
-import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'complaint-code-list',
-    templateUrl: './complaintCodeList.html'
+    templateUrl: './complaintCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent
+    ]
 })
-
 export class ComplaintCodeList extends ComplaintCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     complaintCodeListService: ComplaintCodeListService;
     angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[]
 
     gridListConfig: TipGridConfig<any>;
@@ -36,13 +40,13 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
     constructor(complaintCodeListService: ComplaintCodeListService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,) {
-        super("complaintCodeList", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("complaintCodeList", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.complaintCodeListService = complaintCodeListService;
         this.angularDataService = angularDataService;
         this.domain = complaintCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.gridListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_COMPLAINT_CODE_LIST_GENERIC_NAME;
@@ -105,7 +109,6 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.complaintCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -120,14 +123,12 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
             this.setAccess();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

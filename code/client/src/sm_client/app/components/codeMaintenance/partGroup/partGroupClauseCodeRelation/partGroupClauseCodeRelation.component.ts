@@ -1,20 +1,23 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { PartGroupDomain } from "../partGroup.domain";
 import { PartGroupClauseCodeRelationService } from "./partGroupClauseCodeRelation.service";
 import { PartGroupCommonController } from "../partGroupCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { PurchasingDetailClauseListRequestDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailClauseListRequestDTO.model";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import lodash from "lodash";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import * as lodash from 'lodash';
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { PartGroupClauseCodeRelationListRequestDTO } from "src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationListRequestDTO.model";
 import { ClauseCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/clauseCodeListRequestDTO.model";
 import { PartGroupClauseCodeRelationUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/partGroupClauseCodeRelationUpdateRequestDTO.model";
@@ -25,14 +28,21 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
 @Component({
     selector: 'part-group-clause-code-relation',
     templateUrl: './partGroupClauseCodeRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent
+    ]
 })
-
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
     partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;
     angularDataService: AngularDataService;
     domain: PartGroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     gridCanEdit: boolean;
     clauseCodeAttachmentSettings: TipAttachmentSettings;
@@ -59,13 +69,13 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     @ViewChild("clauseCodeNotesContainer") clauseCodeNotesContainer: DxHtmlEditorComponent;
 
     constructor(partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService, angularDataService: AngularDataService, partGroupDomain: PartGroupDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("partGroupClauseCodeRelation", angularDataService, uiRouter, partGroupDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("partGroupClauseCodeRelation", angularDataService, navigationService, partGroupDomain, tipSharedService, router);
         this.partGroupClauseCodeRelationService = partGroupClauseCodeRelationService;
         this.angularDataService = angularDataService;
         this.domain = partGroupDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.warningMessage = "";
         this.partGroupClauseCodeRelationListData = [];
@@ -173,7 +183,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.partGroupClauseCodeRelationDataGrid.getGridInstance(this.partGroupClauseCodeRelationListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -224,7 +233,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             });
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'clauseCode') {
                 e.editorOptions.maxLength = 20;
                 $(e.editorElement).addClass("uppercase");
@@ -242,9 +250,6 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
-            let index = this.partGroupClauseCodeRelationListData.indexOf(e.data);
-            console.log(`domain.recordEdited: ${JSON.stringify(this.domain.recordEdited)} e.key: ${JSON.stringify(e.key)} selectedRelationKey: ${JSON.stringify(this.selectedRelationKey)} e.key != selectedRelationKey: ${JSON.stringify(e.key != this.selectedRelationKey)}`);
             if ((this.domain.recordEdited && e.key != this.selectedRelationKey) || this.selectedRelationKey.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             }
@@ -258,11 +263,9 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             this.clauseCode = e.newData.clauseCode;
         };
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             if (e.selectedRowKeys.length > 0) {
                 if (!this.domain.recordEdited) {
                     this.selectedRelationKey = e.selectedRowKeys[0];
@@ -438,10 +441,8 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             let dataGrid = this.partGroupClauseCodeRelationDataGrid.getGridInstance(this.partGroupClauseCodeRelationListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
             if (selectedRows && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.partGroup) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 lodash.forEach( rowKeys, ( row, key ) => {
-                    $log.info( 'clickDelete row', row );
                     let rIndex = GridHelper.gridGetRowIndexByKey( dataGrid, row );
                     dataGrid.deleteRow(rIndex);
                 } );
@@ -537,11 +538,11 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
     }
     
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

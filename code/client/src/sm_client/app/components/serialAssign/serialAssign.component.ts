@@ -1,40 +1,57 @@
-// LINT_TAG 8CD0D691F13537CF248BD5E80EE449C49AF2396D4279BE147F9539CEABB7DED
 'use strict';
-import $log from 'hlog';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../baseComponent.controller';
 import { SerialAssignDomain } from './serialAssign.domain';
 import { SerialAssignService } from './serialAssign.service';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using Angular Router
+// MIGRATION: UI-Router removed, using Angular Router
+import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
-import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { GridComponent, gridDoubleClick, gridGetSelectedRowsDataAll } from '../tipBasicComponents/grid/grid.component';
-import lodash from 'lodash';
-import { GCustomerParts } from '../../common/dataservice/domain/gCustomerParts.model';
-import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
-import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { WorkOrderFindFormComponent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { isNullOrEmpty, isNullOrEmptyString } from '../../utils/objectUtils';
-import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { CustomerRequestDTO } from '../../common/dataservice/dto/customerRequestDTO.model';
-import { AssignedSerialNumberForWorkOrderDTO } from '../../common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
-import { SnBomUpper } from '../../common/dataservice/domain/snBomUpper.model';
-import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { GridComponent, gridDoubleClick, gridGetSelectedRowsDataAll } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import * as lodash from 'lodash';
+import { GCustomerParts } from 'src/sm_client/app/common/dataservice/domain/gCustomerParts.model';
+import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { CustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerRequestDTO.model';
+import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
+import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
+import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
+import { NavigationService } from '../../services/navigation.service';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
     selector: 'serial-assign',
     templateUrl: './serialAssign.html',
-})
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        RouterModule,
+        TipZoomMemoFormComponent,
+        PartNumberFindFormComponent,
+        ItemMasterControlFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderFindFormComponent,
+        CustomerFindFormComponent,
+        TipQaUiComponent
+    ],})
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
     serialAssignService: SerialAssignService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -49,7 +66,6 @@ export class SerialAssignComponent extends BaseComponentController implements On
     reassignCount: number;
     userCanEdit: boolean;
     canEditThisPage: boolean;
-    uiRouter: UIRouter;
     canCreateConfig: boolean;
     canAutoAssign: boolean;
     canUnAssign: boolean;
@@ -165,8 +181,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
     lookupParams: any;
     disOkRemoveSerialBtn: boolean;
    
-    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("serialAssign", angularDataService, uiRouter, serialAssignDomain,  tipSharedService);
+    constructor(serialAssignService : SerialAssignService, angularDataService: AngularDataService, serialAssignDomain: SerialAssignDomain, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router, private activatedRoute: ActivatedRoute){
+        super("serialAssign", angularDataService, navigationService, serialAssignDomain,  tipSharedService, router);
    
        // this.fromState = $stateParams.fromState;
         this.domain = serialAssignDomain;
@@ -178,8 +194,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         this.seeAutoCustAssign = false;
         this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
-        this.uiRouter = uiRouter;
-    
+        this.navigationService = navigationService;
 
         let sfeMenuAccess = this.userData && this.userData.menuAccessMap.SFEfrmGSerialAssignments822 ?
             this.userData.menuAccessMap.SFEfrmGSerialAssignments822.accessType : "N";
@@ -194,7 +209,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 this.reassignCount = 0;
                 if (this.accessType == "N") {
                     this.warningMessage = "You are not authorized to access serial assignment";
-                    this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+                    // MIGRATION: UI-Router stateService replaced with Angular Router
+                    this.navigate(['/error'], { data: this.warningMessage });
                 } else if (this.accessType == "E") {
                     this.viewOnly = false;
                 } else if (this.accessType == "V") {
@@ -320,7 +336,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     getSnSetup () {
         return firstValueFrom(this.angularDataService.getSnSetup().pipe(map(response => response.body)))
             .then( data => {
-                $log.info( 'get snSetup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'get snSetup: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage( data.message );
                     showModal("#warningMess");
@@ -340,7 +356,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         };
         return firstValueFrom(this.angularDataService.getSnPwAdmin( params ).pipe(map(response => response.body)))
             .then( data => {
-                $log.info( 'getSnPwAdmin: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getSnPwAdmin: ', data );
                 if ( data.message ) {
                     self.warningMessage = data.message;
                     showModal("#snAssignWarnModel");
@@ -388,7 +404,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             "serialAssignments": rows
         };
         this.serialAssignService.autoAssignCustSerialNumbers(params).subscribe(data => {
-            $log.info("autoAssignCustSerialNumbers result: ", data);
+            // TODO: Fix hlog usage - $log.info("autoAssignCustSerialNumbers result: ", data);
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -440,7 +456,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             self.canAutoCustAssign = ( self.canEditThisPage && !self.rejectedItemMasterControl && self.snPwadmin.allowAutoCustSnAssign == "T" && self.customerPart && self.customerPart.autoGenSerialNumber == 'S' && self.customerPart.autoAssignSerial != 'T' && selectedRows.selectedRowsData.length > 0 );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.openTcTraceability(e.data);
             }
@@ -458,7 +474,8 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 "accessType": this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType
             };
 
-            this.uiRouter.stateService.go( 'app.traceableconfiguration.tcdetail', params );
+            // MIGRATION: UI-Router stateService replaced with Angular Router
+            this.navigate(['/app/traceableconfiguration/tcdetail'], params);
         }
     }
 
@@ -490,7 +507,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
 
             this.disOkRemoveSerialBtn = e.component.getSelectedRowKeys().length == 0;
         };
@@ -511,30 +528,30 @@ export class SerialAssignComponent extends BaseComponentController implements On
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
         };
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
         };
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoving', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoving', e );
         };
         gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'onRowPrepared', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowPrepared', e );
         };
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
 
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoving', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoving', e );
             this.setReassignModified();
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' && e.dataField == 'serialNumber' ) {
                 e.editorElement.classList.add( "uppercase" );
                 e.editorOptions.maxLength = 40;
@@ -545,23 +562,23 @@ export class SerialAssignComponent extends BaseComponentController implements On
             }
         };
         gridConfig.onRowUpdating = ( e ) => {
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             let d = $.Deferred();
             this.validateReassignRow( e, d, e );
             e.cancel = d.promise();
         };
         gridConfig.onRowUpdated = ( e ) => {
-            $log.info( 'onRowUpdated', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdated', e );
             this.setReassignModified();
         };
         gridConfig.onRowInserting = ( e ) => {
-            $log.info( 'onRowInserting', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowInserting', e );
             let d = $.Deferred();
             this.validateReassignRow( e.data, d, e );
             e.cancel = d.promise();
         };
         gridConfig.onRowInserted = ( e ) => {
-            $log.info( 'onRowInserted', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowInserted', e );
             this.setReassignModified();
         };
 
@@ -589,11 +606,11 @@ export class SerialAssignComponent extends BaseComponentController implements On
         //     "dataSource": 'vm.results',
         // };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
 
             if ( e.dataField == "custSerialNumber" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.custSerialNumber = args.value;
                     // self.setHasChanged();
                     // self.recordEdited = true;
@@ -623,7 +640,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         //     "dataSource": 'vm.results',
         // };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( [0] );
@@ -634,7 +651,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.BOMPartRevRowSelectedData = e.data;
                 if ( this.multipleTCBom ) {
@@ -1174,7 +1191,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     woChanged () {
-        $log.info( "woChanged" );
+        // TODO: Fix hlog usage - $log.info( "woChanged" );
         if ( this.workOrderData && !isNullOrEmpty( this.workOrderData.workOrder ) && ( this.workOrderData.workOrder != this.currentWoNumber ) ) {
             var self = this;
             let params = {
@@ -1182,7 +1199,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 "businessUnit": this.userData.businessUnit
             };
             this.serialAssignService.getWorkOrderData( params ).subscribe( data => {
-                $log.info("getWorkOrderData data: ", data);
+                // TODO: Fix hlog usage - $log.info("getWorkOrderData data: ", data);
                 if ( data.message ) {
                     self.warningMessage = this.getVariMessage( data.message );
                     self.setActiveWorkOrder( {} );
@@ -1205,7 +1222,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     setActiveWorkOrder ( workOrderData ) {
-        $log.info( "setActiveWorkOrder: ", workOrderData );
+        // TODO: Fix hlog usage - $log.info( "setActiveWorkOrder: ", workOrderData );
         let self = this;
         if ( this.objectIsEmpty( workOrderData ) ) {
             this.currentWoNumber = "";
@@ -1236,7 +1253,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 "businessUnit":   this.userData.businessUnit
             };
             this.serialAssignService.getCustomerPartRel(params).subscribe( data => {
-                $log.info("getCustomerPartRel result: ", data);
+                // TODO: Fix hlog usage - $log.info("getCustomerPartRel result: ", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage( data.message );
                     showModal('#snAssignWarnModel');
@@ -1258,7 +1275,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 "businessUnit": this.userData.businessUnit
             };
             this.serialAssignService.getSerialAssign( params ).subscribe( data => {
-                $log.info( "loadSerialAssign: ", data );
+                // TODO: Fix hlog usage - $log.info( "loadSerialAssign: ", data );
                 if ( data.message ) {
                     self.warningMessage = this.getVariMessage( data.message );
                     showModal('#snAssignWarnModel');
@@ -1411,7 +1428,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 "ulPartNumber": this.origWoPartNumber
             };
             this.serialAssignService.getTraceableBOMLower( params ).subscribe ( ( data ) => {
-                $log.info("getTraceableBOMLower: ", data);
+                // TODO: Fix hlog usage - $log.info("getTraceableBOMLower: ", data);
                 if ( data.message ) {
                     self.warningMessage = self.getVariMessage(data.message);
                     showModal('#snAssignWarnModel');
@@ -1467,7 +1484,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         params.businessUnit = this.userData.businessUnit;
         var self = this;
         this.serialAssignService.getCustomerData( params ).subscribe( data => {
-            $log.info( "custChanged: ", data );
+            // TODO: Fix hlog usage - $log.info( "custChanged: ", data );
             if ( data.message ) {
                 if ( self.vari[0][data.message] ) {
                     self.warningMessage = self.vari[0][data.message];
@@ -1478,7 +1495,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
                 //angular.element( '#snAssignWarnModel' ).modal( 'show' );
             } else {
                 self.customerData = data.customer || {};
-                $log.info( "customerData: ", self.customerData );
+                // TODO: Fix hlog usage - $log.info( "customerData: ", self.customerData );
                 self.uidChange();
             }
         } );
@@ -1499,7 +1516,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     unassignSerials () {
-        $log.info( "unassignSerials" );
+        // TODO: Fix hlog usage - $log.info( "unassignSerials" );
 
        // let rowData = gridGetSelectedRowsDataAll( this.sfeSnAssignGridContainer );
         let rowData = this.sfeSnAssignGridComponent.getGridInstance().getSelectedRowsData();
@@ -1614,7 +1631,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     autoAssignSerials () {
-        $log.info( "autoAssignSerials" );
+        // TODO: Fix hlog usage - $log.info( "autoAssignSerials" );
         if (this.partIsOnHold) {
             this.warningMessage = this.vari[0].CANNOT_INITIATE_A_SERIAL_NUMBER_ASSIGNMENT_WHERE_THE_PART_NUMBER_IS_ON_HOLD_DO_YOU_WISH_TO_VIEW_HELD_DETAILS;
             this.attemptedToAssign = true;
@@ -1664,7 +1681,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     printSerialLabels () {
-        $log.info( "printSerialLabels" );
+        // TODO: Fix hlog usage - $log.info( "printSerialLabels" );
     }
 
     getSerialQtyToAssign () {
@@ -1983,7 +2000,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     serialRangeAddInit () {
-        $log.info( "serialRangeAdd" );
+        // TODO: Fix hlog usage - $log.info( "serialRangeAdd" );
         // snRangeGridData
         let self = this;
 
@@ -2031,7 +2048,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         };
 
         this.angularDataService.getSerialNumberRange( params ).pipe(map(response => response.body)).subscribe( data => {
-            $log.info( "getSerialNumberRange: ", data );
+            // TODO: Fix hlog usage - $log.info( "getSerialNumberRange: ", data );
             if ( data.message ) {
                 self.invalidSerialRange = true;
                 switch ( data.messageCode ) {
@@ -2489,12 +2506,12 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     createTCConfig () {
-        $log.info( "createTCConfig" );
+        // TODO: Fix hlog usage - $log.info( "createTCConfig" );
         this.createConfig();
     }
 
     createConfig ( useTraceableBomConfirmed? ) {
-        $log.info( "createConfig" );
+        // TODO: Fix hlog usage - $log.info( "createConfig" );
         //Ask user to use traceable config BOM
         if ( !useTraceableBomConfirmed ) {
             if ( this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T' ) {
@@ -2517,7 +2534,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
         params.businessUnit = this.userData.businessUnit;
         let self = this;
         this.serialAssignService.createTc( params ).subscribe ( ( data ) => {
-            $log.info( "createTc: ", data );
+            // TODO: Fix hlog usage - $log.info( "createTc: ", data );
             if ( data.message ) {
                 if ( data.message == "INVALID_OPERATION_CODE" ) {
                     if ( self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N' ) {
@@ -2601,13 +2618,13 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     setReassignModified () {
-        $log.info('setReassignModified');
+        // TODO: Fix hlog usage - $log.info('setReassignModified');
         this.reassignModified = ( this.reassignGridData.length > 0 );
         this.reassignCount = this.reassignGridData.length;
     }
 
     validateReassignRow ( row, defer, e ) {
-        $log.info( "validateReassignRow" );
+        // TODO: Fix hlog usage - $log.info( "validateReassignRow" );
         let self = this;
         row.serialNumber = row.serialNumber.toUpperCase();
         row.partNumber = row.partNumber.toUpperCase();
@@ -2737,6 +2754,4 @@ export class SerialAssignComponent extends BaseComponentController implements On
         openTabFunction(event, id, specificTab);
     }
 }
-
-
 

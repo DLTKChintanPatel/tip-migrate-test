@@ -1,18 +1,19 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { CommodityToCommonCriteriaService } from './commodityToCommonRelationFormView.service';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import lodash from 'lodash';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { CommonCriteriaFindFormComponent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import * as lodash from 'lodash';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { CommonCriteriaFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
@@ -22,16 +23,29 @@ import { IpCommodityToCommonCritResponseDTO } from 'src/sm_client/app/common/dat
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
 import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCrit.model';
 import { CommodityToCommonRelationService } from '../commodityToCommonRelation.service';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DxNumberBoxModule } from 'devextreme-angular/ui/number-box';
 
 @Component({
     selector: 'commodity-to-common-relation-form-view',
-    templateUrl: './commodityToCommonRelationFormView.html'
+    templateUrl: './commodityToCommonRelationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        OperationFindFormComponent,
+        WarehouseFindFormComponent,
+        CommonCriteriaFindFormComponent,
+        DxTextBoxModule,
+        DxNumberBoxModule
+    ],    
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonCriteriaService: CommodityToCommonCriteriaService;
     angularDataService: AngularDataService;
     domain: IpCommodityToCommonRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
     ipCommodityToCommonCriteriaGridData: IpCommodityToCommonCritResponseDTO[];
     selectedRelation: IpCommodityToCommonCritResponseDTO;
@@ -57,8 +71,8 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
     constructor(commodityToCommonCriteriaService: CommodityToCommonCriteriaService, angularDataService: AngularDataService,
         commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService) {
-        super("commodityToCommonRelationFormView", commodityToCommonRelationService, angularDataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService, router: Router) {
+        super("commodityToCommonRelationFormView", commodityToCommonRelationService, angularDataService, navigationService, commodityToCommonRelationDomain, tipSharedService, router);
         this.commodityToCommonCriteriaService = commodityToCommonCriteriaService;
         this.domain = commodityToCommonRelationDomain;
         this.angularDataService = angularDataService;
@@ -118,8 +132,6 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         }
     }
 
-   
-
     commodityToCommonCriteriaSetGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
@@ -140,7 +152,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -156,7 +168,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -204,7 +216,6 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         };
         return gridConfig;
     }
-    
 
     addCommodityCommonCrit() {
         const newCommodityToCommonCrit = {
@@ -247,7 +258,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         let warningMessage = "";
  
             this.commodityToCommonCriteriaService.saveOrUpdateIpCommToCommonCriteria(params).subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message == "RELATION_EXIST") {
                         warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
@@ -359,7 +370,6 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
 
     }
 
-
     openCommonCriteriaFindForm ( isSingleSelection: boolean, index?: number) {
         let clickedData = this.dataGrid.getGridInstance().getKeyByRowIndex(index);
         if (this.relationDataEdited && clickedData != this.selectedRelation) {
@@ -426,14 +436,12 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         this.relationDataEdited = true;
     }
 
-
-    
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})

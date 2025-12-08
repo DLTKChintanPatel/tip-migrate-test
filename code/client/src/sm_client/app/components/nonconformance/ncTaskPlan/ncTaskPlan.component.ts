@@ -1,20 +1,23 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcTaskPlanService } from "./ncTaskPlan.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
-import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { NonconformanceTaskLoadRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model";
-import $log from 'hlog';
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import lodash from 'lodash';
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import * as lodash from 'lodash';
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import config from "devextreme/core/config";
@@ -27,10 +30,9 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { NcTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateResponseDTO.model";
 import { NcTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateLower.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTaskCode } from "src/sm_client/app/common/dataservice/domain/ncTaskCode.model";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
@@ -40,11 +42,21 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import DataSource from "devextreme/data/data_source";
 import { NcTaskPlan } from "src/sm_client/app/common/dataservice/domain/ncTaskPlan.model";
-import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/TaskPlanEmailRequestDTO.model";
+import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dto/taskPlanEmailRequestDTO.model";
 
 @Component({
     selector: 'nc-task-plan',
     templateUrl: './ncTaskPlan.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReassigneeFindFormComponent,        
+        TipZoomMemoFormComponent,        
+        TipAttachmentBarComponent,        
+        DxHtmlEditorModule,        
+        FormsModule,
+        GridComponent
+    ]    
 })
 export class NcTaskPlanComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -88,7 +100,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer';
 	canCompleteReopen: boolean = true;
 	ncDomainData: ExtendedNonconformanceDTO;
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	recordIsViewOnly: boolean;
 	gridCanEdit: boolean;
 	isRowUpdated: boolean = false;
@@ -147,21 +160,19 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService,
-		public nonconformanceService: NonconformanceService,
-		private ncTaskPlanService: NcTaskPlanService) {
-		super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncTaskPlanService: NcTaskPlanService, router: Router) {
+        super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService, router);
 
             this.thisContext = this;
 	}
+
 
 	ngOnInit(): void {
 		super.onInit();
 		this.fromState = this.tipSharedService.stateInfoService.getPreviousState();
         this.ncDomainData = this.domain.getNcData();
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.recordIsViewOnly = this.stateParams.recordIsViewOnly != null ? this.stateParams.recordIsViewOnly : true;//fromState Params
         if (this.recordIsViewOnly == false && (this.ncDomainData.ncRecord.ncStatus == 'CLS' ||  this.ncDomainData.ncRecord.ncStatus == 'VD' || this.ncDomainData.ncRecord.ncStatus == 'WA')) { // Badri sent email to fix in NC and CA on WA status
             this.recordIsViewOnly = true;
@@ -279,7 +290,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.refreshMapsource();
         this.firstLoad = true;
     }
-
 
     clickOnTaskPlanOrResultText() {
         if (this.isRowUpdated) {
@@ -415,7 +425,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
-
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
@@ -662,7 +671,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let dataList: NcTaskPlanExtended[] = []
+                let dataList: NcTaskPlanExtended[] = [];
                 for (let i = 0; i < result.taskPlanData.length; i++) {
                     let taskPlan: NcTaskPlanExtended =  result.taskPlanData[i];
                     taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
@@ -691,7 +700,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 case 'b':
                     return true;
                 default:
-                    $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
+                    // TODO: Fix hlog usage - $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {
@@ -708,7 +717,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 case 'b':
                     return true;
                 default:
-                    $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
+                    // TODO: Fix hlog usage - $log.error('isInspectionCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
         } else {
@@ -768,7 +777,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 };
                 super.navigateToPage('ncclosure', params);
             } else {
-                if (this.fromState == "app.nonconformance.ncclosure") {
+                if (this.fromState == "/app/nonconformance/ncclosure") {
                     let params = {
                         "currentNumber":     this.currentNumber,
                         "validationMessage": this.validationMessage ? this.validationMessage : null
@@ -778,7 +787,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let params = {
                         "currentNumber": this.currentNumber,
                     };
-                    this.tipSharedService.uiRouter.stateService.go(this.fromState, params);
+                    this.navigate([this.fromState], params);
                 }
             }
 
@@ -788,7 +797,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.isRowUpdated = false;
-            this.tipSharedService.uiRouter.stateService.go(this.fromState);
+            this.navigate([this.fromState], {});
         });
     }
 
@@ -1582,15 +1591,15 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     }
-                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
-                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                    if ((!transitionInfo.goingToState.includes("/app/nonconformance") &&
+                         !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))) {
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     //this.domain.lockedByOther = false;
@@ -1623,7 +1632,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         }
         return true;
     }
-
 
     openZoomMemoFormTaskPlan: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
@@ -1972,7 +1980,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 return true;
             }
         }
-
 
         return false;
     }

@@ -1,23 +1,31 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GItemMasterHold } from 'src/sm_client/app/common/dataservice/domain/gItemMasterHold.model';
 import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils';
-import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { map } from 'rxjs/operators';
-import log from 'hlog';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-item-master-control-find-form',
   templateUrl: './itemMasterControlForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormTextAttachmentComponent,
+        TipInfoDrilldownComponent
+    ]
 })
-
 export class ItemMasterControlFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() loginId: string;
@@ -211,8 +219,8 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             case this.enums.ITEM_MASTER_HOLD.BEGINSFEOPERATION:
                 return ( this.itemMasterHoldData.holdBeginSfeOperation == 'T' );
             default:
-                log.error("Invalid ITEM_MASTER_HOLD enum ");
+                console.error("Invalid ITEM_MASTER_HOLD enum ");
                 return false;
         }
     }
-}
+}// Missing CommonModule export

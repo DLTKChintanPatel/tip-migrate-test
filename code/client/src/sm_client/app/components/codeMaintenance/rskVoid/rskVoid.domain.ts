@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { RskVoidDTO } from 'src/sm_client/app/common/dataservice/dto/rskVoidDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RskVoidDomainEventTypes = DomainEventTypes;
 
@@ -22,7 +22,7 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
     currentSelectedRecord: RskVoidDTO;
     originalGridData: (RskVoidDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean; usingChildren: boolean;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,12 +41,12 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.rskvoid", "FORM_VIEW");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/rskvoid", "FORM_VIEW");
         this.tabInfoList = this.tabInfoList.map(obj => {
             if (obj.name === CODE_MAINTENANCE_TABS.FORM_VIEW) {
-              return {...obj, url: 'app.rskvoid.rskvoidform'};
+              return {...obj, url: '/app/rskvoid/rskvoidform'};
             }
-          
+
             return obj;
           });
         this.clear();
@@ -61,10 +61,7 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
     }
 
     clear () {
-        this.queryData = {
-            active: true,
-            usingChildren: false
-        };
+        this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -173,5 +170,4 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
             usingChildren : false
         };
     }
-
 }

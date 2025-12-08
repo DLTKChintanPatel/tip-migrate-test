@@ -1,25 +1,33 @@
 'use strict';
-import $log from 'hlog';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AcSecurityGroupChTypeRelService } from './acSecurityGroupChTypeRel.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
-import lodash from 'lodash';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { SecGrpToChTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToChTypeRelSaveRequestDTO.model';
+import * as lodash from 'lodash';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { SecGrpToChTypeRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToChTypeRelSaveRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ac-security-group-ch-type-rel',
     templateUrl: './acSecurityGroupChTypeRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupChTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
@@ -45,8 +53,8 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
     selectedRelation: any;
     selectedRelationCopy: any;
 
-    constructor(acSecurityGroupChTypeRelService : AcSecurityGroupChTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupChTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupChTypeRelService : AcSecurityGroupChTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupChTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupChTypeRelService = acSecurityGroupChTypeRelService;
@@ -106,7 +114,6 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         super.onInit();
     }
 
-
     loadSecGrpToChTypeRelationGridData() {
         let params = {
             "businessUnit":  this.userData.businessUnit,
@@ -114,7 +121,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         };
         this.angularDataService.getSecGrpToChTypeRelList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('secGrpToChTypeRelationGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('secGrpToChTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -247,7 +254,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             e.component.beginUpdate();
             superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
@@ -261,7 +268,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.secGrpToChTypeRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToChTypeRelationGridData[self.selectedRelationIndex];
@@ -276,7 +283,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             this.secGrpToChTypeGridComponent.getGridInstance().repaint();
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -295,7 +302,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.secGrpToChTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
                 if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose') {
@@ -311,7 +318,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             // if (!e.row) {
             //     return;
             // }
@@ -321,7 +328,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
 
             if ( e.dataField == "chType" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.chType = args.value;
                     self.dataModified(true, true);
                     self.updateDesc(e.row.data);
@@ -340,7 +347,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             }
             if ( e.parentType == 'dataRow' && e.dataField == "allowCreate" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.allowCreate = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowCreate = e.row.data.allowCreate;
                     if (self.selectedRelation.allowCreate == 'T') {
@@ -352,7 +359,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             }
             if ( e.parentType == 'dataRow' && e.dataField == "allowEdit" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.allowEdit = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowEdit = e.row.data.allowEdit;
                     if (self.selectedRelation.allowCreate == 'T') {
@@ -364,7 +371,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             }
             if ( e.dataField == "allowView" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.allowView = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowView = e.row.data.allowView;
                     self.dataModified(true, false);
@@ -372,7 +379,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             }
             if ( e.dataField == "allowClose" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.allowClose = args.value == true ? 'T' : 'F';
                     self.selectedRelation.allowClose = e.row.data.allowClose;
                     self.dataModified(true, false);
@@ -500,7 +507,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         };
         return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
             .then( result => {
-                $log.info( 'Received: ', result );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -538,7 +545,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

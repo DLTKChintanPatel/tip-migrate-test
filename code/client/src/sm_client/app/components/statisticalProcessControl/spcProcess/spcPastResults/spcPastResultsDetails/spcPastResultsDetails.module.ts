@@ -1,32 +1,32 @@
-// LINT_TAG 595E7D36CC83A32F0DB955AC5D2DF5BA98223B5B66AC1E46767B50DC4320005F
-import { BrowserModule } from '@angular/platform-browser';
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { spcPastResultsDetailsState } from "./spcPastResultsDetails.state";
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../common/findFormAngular/genericFindForm/findForm.module";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { DxChartModule } from "devextreme-angular";
-import { SpcPastResultsDetailsComponent } from "./spcPastResultsDetails.component";
-
-
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      BrowserModule,
-      DxChartModule,
-      UIRouterModule.forChild({
-        states: [
-            spcPastResultsDetailsState
-        ]
-      }),
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        DxChartModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [SpcPastResultsDetailsComponent]
-  })
+})
 
 class SpcPastResultsDetailsModule { }
 

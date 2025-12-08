@@ -1,10 +1,12 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain, ExtendedDmType } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeCommentsService } from './dmTypeComments.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -12,8 +14,15 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-comments',
-    templateUrl: './dmTypeComments.html'
-  })
+    templateUrl: './dmTypeComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ]
+})
 export class DmTypeComments extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	hasSavedAttachmentBars: boolean;
     commentAttachmentSetting: TipAttachmentSettings;
@@ -24,10 +33,8 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
     @ViewChild("dmTypeCommentsAttachment") dmTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeCommentsService: DmTypeCommentsService, dmTypeService: DmTypeService) {
-		super("dmTypeComments", domain, tipSharedService, dmTypeService);
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeCommentsService: DmTypeCommentsService, dmTypeService: DmTypeService, router: Router) {
+		super("dmTypeComments", domain, tipSharedService, dmTypeService, router);
 			this.angularDataService = tipSharedService.angularDataService;
 			this.hasSavedAttachmentBars = false;
 			
@@ -71,7 +78,6 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
         this.setEditorConfig();
 		this.loadCommentData(this.domain.dmType);
 	}
-
 
     manageScreenAccess(): void {
         this.screenIsViewOnly = this.domain.screenIsViewOnly;
@@ -134,7 +140,6 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
         this.dataModified();
     }
 
-
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
@@ -152,11 +157,11 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -166,7 +171,7 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.navigate([goingToState], goingToStateParams);
                         });
                         return false;
                     }
@@ -176,4 +181,4 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
         }
         return true;
     }
-}
+}// Missing CommonModule export

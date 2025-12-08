@@ -1,21 +1,34 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../utils/dxUtils/dxHtmlUtils";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'supplier-comm-admin-header',
-    templateUrl: './header.html'
+    templateUrl: './header.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
 })
 export class Header extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
 
     @ViewChild("addressTextEditor") addressTextEditor: DxHtmlEditorComponent;
 
-    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService) {
-        super("commHeader", supplierCommAdminDomain, tipSharedService);
+    constructor(supplierCommAdminDomain: SupplierCommAdminDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("commHeader", supplierCommAdminDomain, tipSharedService, router);
         this.domain = supplierCommAdminDomain;
     }
 

@@ -1,14 +1,15 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcReportsParetoService} from './ncReportsPareto.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
-import $log from 'hlog';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -33,16 +34,44 @@ import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common
 import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { NcParetoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncParetoRequestDTO.model';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'nc-reports-pareto',
-    templateUrl: './ncReportsPareto.html'
+    templateUrl: './ncReportsPareto.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        ProgramFindFormComponent,
+        FactoryFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        WorkOrderFindFormComponent,
+        CommodityFindFormComponent,
+        ReceiverFindFormComponent,
+        DepartmentFindFormComponent,
+        PoNumberFindFormComponent,
+        ProcessFindFormComponent,
+        ComplaintCodeFindFormComponent,
+        CauseCodeFindFormComponent,
+        DispositionCodeFindFormComponent,
+        DefectLocationFindFormComponent,
+        DefectCodeFindFormComponent,
+        WorkCenterFindFormComponent,
+        OperationFindFormComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent
+    ],    
   })
 export class NcReportsPareto extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsParetoService: NcReportsParetoService;
@@ -50,7 +79,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
     vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	
     record: NcParetoRequestDTO;
     partNumberMRUValues: string[];
@@ -181,8 +210,8 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
 
     constructor(ncReportsParetoService: NcReportsParetoService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncReportsPareto", ncReportsParetoService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("ncReportsPareto", ncReportsParetoService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;
@@ -190,7 +219,7 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsParetoService = ncReportsParetoService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.record = {};
         this.messageDialogBoxService = messageDialogBoxService;
         this.setupReport();
@@ -331,7 +360,6 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
         return [{'value': 'NEW', 'text':this.vari[0].NEW_MULTI_SELECT},{'value': 'SPR', 'text':this.vari[0].SPR_STATUS_MULTI_SELECT},{'value': 'WCA', 'text':this.vari[0].WCA_MULTI_SELECT},{'value': 'WPD', 'text':this.vari[0].WPD_MULTI_SELECT},{'value': 'WD', 'text':this.vari[0].WD_MULTI_SELECT},{'value': 'WA', 'text':this.vari[0].WA_MULTI_SELECT},{'value': 'WCL', 'text':this.vari[0].WCL_MULTI_SELECT},{'value': 'CLS', 'text':this.vari[0].CLS_MULTI_SELECT},{'value': 'VD', 'text':this.vari[0].VD_MULTI_SELECT}];
     }
 
-
     resetFields() {
         this.record.ncNumber = null;
         this.record.ncPn = null;
@@ -390,8 +418,8 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
              'WPD' ,
              'WD' ,
              'WA' ,
-             'WCL' ,
-        ];
+             'WCL' 
+    ];
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
@@ -694,7 +722,8 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
                 'WPD', 
                 'WD', 
                 'WA', 
-                'WCL', ];
+                'WCL'
+    ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {

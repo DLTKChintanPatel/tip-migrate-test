@@ -1,27 +1,28 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { generalState } from './general.state';
-import { General } from './general.component';
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { CommonModule } from '@angular/common';
+import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-
-
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        generalState
-      ]
-    }),
-  ],
-  declarations: [General]
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        // Component is now loaded dynamically
+    ],
 })
-class GeneralModule { }
-
-export { GeneralModule };
+export class GeneralModule {}

@@ -1,19 +1,30 @@
-// LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
 'use strict';
-import $log from 'hlog';
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {  ApprRejectQueryService } from './apprRejectQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'appr-reject-query',
-	templateUrl: './apprRejectQuery.html'
+	templateUrl: './apprRejectQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+    ]
 })
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {
@@ -22,16 +33,16 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     domain: ApprRejectDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('apprRejectQuery', angularDataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(apprRejectQueryService:  ApprRejectQueryService, apprRejectDomain: ApprRejectDomain, navigationService: NavigationService,
+        tipSharedService: TipSharedService, router: Router) {
+        super('apprRejectQuery', navigationService, apprRejectDomain, tipSharedService, router);
 
         this.apprRejectQueryService = apprRejectQueryService;
         this.domain = apprRejectDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         } );
     }
 
@@ -44,7 +55,6 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         // this.domain.queryData = {};
         // this.domain.queryData.usingChildren = false;
         this.domain.active = true;
@@ -54,7 +64,6 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params = {
             "apprRejectQuery": {
                 "apprRejectReason": this.domain.queryData.apprRejectReason,
@@ -71,7 +80,6 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
         this.convertBooleanQueryDataToString(params.apprRejectQuery, this.domain.booleanFields);
         this.apprRejectQueryService.getApprRejectList( params )
             .subscribe( data => {
-                $log.info( 'apprRejectList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

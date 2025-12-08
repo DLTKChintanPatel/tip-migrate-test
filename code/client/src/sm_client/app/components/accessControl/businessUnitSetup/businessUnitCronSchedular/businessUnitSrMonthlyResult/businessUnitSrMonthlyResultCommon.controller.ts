@@ -3,10 +3,9 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSrMonthlyResultDomain } from "./businessUnitSrMonthlyResult.domain";
 import { BusinessUnitSrMonthlyResultService } from "./businessUnitSrMonthlyResult.service";
-import $log from 'hlog';
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
-
+import { Router } from '@angular/router';
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'SRMNTHRSLT';
@@ -21,11 +20,10 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
 
     constructor(name: string,public  businessUnitSrMonthlyResultService: BusinessUnitSrMonthlyResultService,
         public domain: BusinessUnitSrMonthlyResultDomain,public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.initializeComponent();
     }
-
 
     initializeComponent(): void {
         if (this.businessSetupDomain) {
@@ -102,11 +100,11 @@ export class BusinessUnitSrMonthlyResultCommonController extends BaseComponentCo
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

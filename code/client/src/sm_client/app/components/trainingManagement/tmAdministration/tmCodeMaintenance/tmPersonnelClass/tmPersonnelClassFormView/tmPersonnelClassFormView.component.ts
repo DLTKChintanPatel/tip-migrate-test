@@ -1,25 +1,32 @@
-// LINT_TAG D9654274E40177285C6B02E897F56097514008B4D166E4D71B4701F63DB3323
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmPersonnelClassFormViewService } from './tmPersonnelClassFormView.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'tm-personnel-class-form-view',
-	templateUrl: './tmPersonnelClassFormView.html'
+	templateUrl: './tmPersonnelClassFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;
     domain: TmPersonnelClassDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: TmPersonnelClass;
     vari: any[];
     readOnly: boolean;
@@ -28,8 +35,8 @@ export class TmPersonnelClassFormView extends TmPersonnelClassCommonController i
     dataChanged: boolean;
     constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService, router);
         this.tmPersonnelClassFormViewService = tmPersonnelClassFormViewService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmPersonnelClassDomain;

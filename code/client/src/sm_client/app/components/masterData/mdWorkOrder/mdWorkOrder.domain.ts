@@ -6,11 +6,12 @@ import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadm
 import { SfeWorkOrderPriority } from "src/sm_client/app/common/dataservice/domain/sfeWorkOrderPriority.model";
 import { WorkOrderNotesResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesResponseDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
-import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
+import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 type ApprovalGroupEventType = "WORK_ORDER_CREATE"
                               | "WORK_ORDER_SAVE"
@@ -43,7 +44,7 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
     sfeSetup: SfePwadmin;
     fromSfeWoPriorty: boolean;
     isReadOnlyFromSfeWoPriority: boolean;
-    queryData: QueryType;
+    userData: QueryType;
     isBUOracleERPIntegrated: boolean;
     workInstructions: any;
     businessUnit: string;
@@ -56,8 +57,7 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
         super();
         this.clear();
     }
-    
-    
+
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
     }
@@ -65,7 +65,6 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
     shouldClear(userData: any): boolean {
         return this.businessUnit && userData && this.businessUnit != userData.businessUnit;
     }
-    
 
     getSelectedListRow (): WorkOrderQueryResultMod {
         return this.selectedListRow;
@@ -141,13 +140,10 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
         this.initGridStateInfo();
     }
 
-
-
 }
 
 type dateField = "adddate" | "jobdate" | "schCompleteDate" 
            | "configEffDate" | "dateModifiedRouting" | "hostLastImportDate";
-
 
 export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, dateField> {
     prioritySn?: number;
@@ -165,12 +161,10 @@ export interface WorkOrderQueryResultMod extends Omit<WorkOrderQueryResult, date
 
 }
 
-
 type WoDataType = {
     isWoCreating?: boolean,
     isWoUpdating?: boolean,
 }
-
 
 export type QueryType = {
     mdWOStatus?: string[]

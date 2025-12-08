@@ -1,13 +1,16 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash, { isNull } from "lodash";
-import $log from 'hlog';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import lodash from "lodash";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -15,22 +18,22 @@ import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/l
 import { SmGeneralService } from "./smGeneral.svc";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { SubtierSupplierResponseDTO } from "src/sm_client/app/common/dataservice/dto/subtierSupplierResponseDTO.model";
 import { SupplierTypeListingResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierTypeListingResponseDTO.model";
 import { SrQICRanksPreviewRequestDTO } from "src/sm_client/app/common/dataservice/dto/srQICRanksPreviewRequestDTO.model";
 import { GVendorResultDTO } from "src/sm_client/app/common/dataservice/dto/gVendorResultDTO.model";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { SrQICRanksPreviewDTO } from "src/sm_client/app/common/dataservice/dto/srQICRanksPreviewDTO.model";
 import { SrSetup } from "src/sm_client/app/common/dataservice/domain/srSetup.model";
 import { SmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/smCreateOrUpdateRequestDTO.model";
@@ -41,12 +44,27 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import { SrQicRanks } from "src/sm_client/app/common/dataservice/domain/srQicRanks.model";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 
 @Component({
+    selector: 'sm-general',
     templateUrl: './smGeneral.html',
-    selector: 'sm-general'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        GridComponent,
+        TipAdminUiDrawerComponent,
+        SupplierFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipQaUiComponent,
+        TipValidationTypeInfoComponent
+    ]
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smGeneralData: SupplierListResultDTOExt;
@@ -93,15 +111,13 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
-        public supplierMasterService: SupplierMasterService, public smGeneralService: SmGeneralService) {
-		super('smGeneral', domain, tipSharedService, notificationService, supplierMasterService);
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smGeneralService: SmGeneralService, router: Router) {
+        super('smGeneral', domain, tipSharedService, notificationService, supplierMasterService, router);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
         this.isFromSupplierCategoryUIConfig = false;
 
         if (this.stateName.includes('suppliercategoryuiconfig')) {
@@ -116,12 +132,11 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             this.setLanguageFromUiConfiguration();
         }
 
-        $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
         if (!this.domain.accessMap.tsGeneralInfo7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsGeneralInfo7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -153,7 +168,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
         });
@@ -171,7 +186,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
                 }
             }
         });
@@ -357,9 +372,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
     }
 
-
     initAttachmentBars(): void {
-        $log.info("initAttachmentBars");
         this.commentsAttachSettings = {
             "isViewOnly":          this.isFromSupplierCategoryUIConfig,
             "moduleType":          "SR",
@@ -592,8 +605,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "dataSource":     this.smRecord,
                 "bindValue":      "hostLastImportDate",
                 "helpdoc_key":    "DATE_LAST_LOGGED_IN "
-            },
-        ];
+            }
+    ];
         this.quantityView = [
             {
                 "id":             "lastReceipt",
@@ -641,8 +654,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
             [ ...this.criticalView,
                 ...this.standardView,
-                ...this.quantityView,
-            ]
+                ...this.quantityView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -677,12 +690,11 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "drawRedBorder": false,
                 "isReadOnly": this.isFromSupplierCategoryUIConfig,
                 "ngChangeEvent": this.dataModified.bind(this),
-            },
-        ];
+            }
+    ];
     }
 
     loadSMGeneralData(): void {
-        $log.info("loadSMGeneralData");
         this.bindDataToScreen();
     }
 
@@ -831,7 +843,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.domain.setCurrentSiteCode('');
                 }
                 this.smGeneralService.saveSmGeneral(smRecordParms).subscribe(data => {
-                    $log.info('Received: ', data);
                     if (data.message) {
                         if (data.validationFailed) {
                             this.handleValidationErrors(data.message);
@@ -923,7 +934,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             isValid = isValid == true ? this.isElementValid(element, this.smRecord) : isValid;
         });
 
-        
         if (!isValid) {
             this.showMessageBox('ENTER_REQUIRED_FIELDS', MESSAGE_DIALOG_BOX.OK);
         }
@@ -1011,11 +1021,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "businessUnit": this.userData.businessUnit
             };
             return super.loadUILayout(params).then(result => {
-                $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj: Record<string, TipQaUiElement[]> = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
                         let allSavedElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements: Map<string|number, TipQaUiElement> = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -1033,9 +1041,9 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     }
                 } else {
                     this.defaultUiFields();
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
@@ -1166,7 +1174,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage: string = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -1268,17 +1275,17 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         gridConfig['columns'] = this.smGeneralService.getListGridColumns(this.vari[0]);
         let superOnContentReady: any = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig['onCellClick'] = (e) => {
-            $log.info('onCellClick ', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick ', e);
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig['onRowUpdated'] = (e) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
         };
         return gridConfig;
     }
@@ -1346,7 +1353,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     updateViews(): void {
-        $log.info('updateViews');
         this.formatDate();
         this.populateCodes();
         this.loadMemoText();
@@ -1354,7 +1360,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     loadMemoText(): void {
-        $log.info("loadMemoText: ", this.smRecord.supplierMtsn);
         let memoRequestDto: MemoRequestDTO = {
             "moduleType":   "G",
             "rStatus":      "A",
@@ -1364,7 +1369,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.supplierMasterService.getMemo(memoRequestDto).subscribe(data => {
                 this.smRecord.comments = data.text;
-                $log.info("memo:" + data.text);
             });
         } else {
             this.smRecord.comments = '';
@@ -1434,7 +1438,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         }
 
     assignDataTosmRecord(data: GVendorResultDTO): void {
-        $log.info("assignDataTosmRecord");
         this.smRecord.supplier = data.vnumber;
         this.smRecord.supplierName = data.vname;
 
@@ -1479,13 +1482,11 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     clickAdd(): void {
-        $log.info('clickAdd');
         this.domain.dataEdited = true;
         this.clearFields();
         this.loadUILayout();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
-        $log.info('clickAdd: ', this.commentsAttachSettings);
         $('#comments').attr('contenteditable', "true");
     }
 
@@ -1551,7 +1552,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         } else if (this.domain.currentSupplierNumber) {
             this.loadGVendor();
         } else {
-            this.uiRouter.stateService.go('app.suppliermaster.supplierquery');
+            this.navigate(['/app/suppliermaster/supplierquery']);
         }
         this.smRecord.isCommentsRevised = "F";
         this.domain.setCurrentSiteCode(this.tempCurrSiteCode);
@@ -1588,18 +1589,18 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataEdited) {
                     this.showMessageBox("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.uiRouter.stateService.go(transitionInfo.goingToState, {});
+                                this.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
                             });
                         }
                     });

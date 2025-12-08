@@ -1,10 +1,10 @@
-// LINT_TAG 4F3AED89A96C93EC597A69553D9F9652FBA7A4D5D4B27AFF188B562A08CED7AC
 'use strict';
 
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {GProgramCode} from "../../../common/dataservice/domain/gProgramCode.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GProgramCode} from "src/sm_client/app/common/dataservice/domain/gProgramCode.model";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ProgramCodeDomainEventTypes =
     'RECORD_CHANGED' |
@@ -17,7 +17,6 @@ export type ProgramCodeDomainEventTypes =
 @Injectable({
     providedIn: 'root',
 })
-
 export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventTypes, any> implements DomainInterface {
     active: boolean;
     queryData: {
@@ -35,6 +34,7 @@ export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventT
     businessUnit: string;
     viewOnly: boolean;
     dataGrid: GridComponent;
+
     constructor () {
         super();
         this.clear();
@@ -79,7 +79,6 @@ export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventT
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }
-
 
     getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;

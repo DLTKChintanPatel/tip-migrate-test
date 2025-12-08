@@ -1,10 +1,10 @@
-// LINT_TAG 7DACEFDD6BEE16C786AD89CF8D0B74AECC660D05860D27E8F871B59AFFA26B86
 'use strict';
 import { Injectable } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
+
 export type FindingCodeDomainEventTypes = 'CREATE_RECORD' |
     'FINDING_CODE_RECORD_CHANGED' |
     'CANCEL_DATA' |
@@ -34,22 +34,28 @@ export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventT
     dataGrid: GridComponent;
     gridSettings: any;
     newRecord?: boolean;
+
     constructor() {
         super();
         this.clear();
     }
+
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
+
     shouldClear(userData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
+
     getOriginalGridData() {
         return this.originalGridData;
     }
+
     getOriginalGridDataResults() {
         return this.originalGridDataResults;
     }
+
     getCurrentSelectedRecord() {
         return this.currentSelectedRecord;
     }
@@ -93,7 +99,6 @@ export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventT
             "active":       true,
             "includeChild": false
         };
-
     }
 
     getBooleanFields() {

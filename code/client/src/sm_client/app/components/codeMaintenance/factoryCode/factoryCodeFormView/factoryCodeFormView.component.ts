@@ -1,43 +1,52 @@
-// LINT_TAG C737BA7431D63B89DD93F8981E1FD1876B58535A697306CC4CA997EE14E861A0
 'use strict';
-import $log from 'hlog';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryCodeFormViewService } from './factoryCodeFormView.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
-import { FactoryCodeUpdateRequestDTO } from '../../../../common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
-import { GFactoryCode } from '../../../../common/dataservice/domain/gFactoryCode.model';
+import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'factory-code-form-view',
     templateUrl: './factoryCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class FactoryCodeFormView extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeFormViewService: FactoryCodeFormViewService;
     angularDataService: AngularDataService;
     domain: FactoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     record: any;
     warningMessOkClickAction: any;
+
     constructor(factoryCodeFormViewService: FactoryCodeFormViewService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService){
-        super("factoryCodeFormViewService", angularDataService, uiRouter, factoryCodeDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
+        super("factoryCodeFormViewService", angularDataService, navigationService, factoryCodeDomain, tipSharedService, router);
     
         this.factoryCodeFormViewService = factoryCodeFormViewService;
         this.angularDataService = angularDataService;
         this.domain = factoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         
         this.warningMessOkClickAction = null;
@@ -112,7 +121,6 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
 
         this.factoryCodeFormViewService.saveUpdateFactoryCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -151,11 +159,11 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

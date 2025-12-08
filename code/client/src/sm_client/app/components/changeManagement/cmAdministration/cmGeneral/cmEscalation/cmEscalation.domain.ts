@@ -6,7 +6,8 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { CmType } from './../../../../../common/dataservice/domain/cmType.model';
+import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CmEscalationDomainEventTypes = DomainEventTypes;
 

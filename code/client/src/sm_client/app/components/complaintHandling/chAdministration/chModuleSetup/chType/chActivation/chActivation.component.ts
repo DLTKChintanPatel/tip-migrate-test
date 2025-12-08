@@ -1,4 +1,3 @@
-// LINT_TAG F1DD6513FF2CCBF70B25DB7349713057EF8B3BDE088D69CCE839FC67C1F041A5
 'use strict';
 import { ChActivationService } from './chActivation.service';
 import { ChTypeDomain } from '../chType.domain';
@@ -6,13 +5,17 @@ import { ChTypeService } from '../chType.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ChTypeExt } from 'src/sm_client/app/common/dataservice/domain/chTypeExt.model';
@@ -27,10 +30,17 @@ interface ReassigneeFindFormSettings  {
 }
 @Component({
     selector: 'ch-activation',
-    templateUrl: './chActivation.html'
+    templateUrl: './chActivation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReassigneeFindFormComponent,
+        DxCheckBoxModule,
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        LoginIdFindFormComponent
+    ]
 })
-
-
 export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{
 
     messageDialogBoxService: MessageDialogBoxService;
@@ -54,8 +64,8 @@ export class ChActivationComponent extends ChTypeCommonController implements OnI
         this.notificationTemplateFindFormComponent.componentSetter(element);
     }
 
-    constructor(public chActivationService: ChActivationService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("chActivation", domain, tipSharedService);
+    constructor(public chActivationService: ChActivationService, public domain: ChTypeDomain, public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("chActivation", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
     ngOnInit(): void {

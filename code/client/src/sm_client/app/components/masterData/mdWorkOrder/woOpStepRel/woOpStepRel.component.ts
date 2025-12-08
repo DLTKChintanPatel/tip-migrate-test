@@ -1,26 +1,28 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOOpStepRelService } from "./woOpStepRel.service";
-import $log from 'hlog';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { ProcessFindFormComponent, ProcessFindFormEvent } from "../../../common/findFormAngular/processFindForm/processFindForm.component";
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
-import { OperationFindFormComponent, OperationFindFormEvent } from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { ProcessFindFormComponent, ProcessFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component";
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 import { WoOpStepResultTextDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
@@ -28,6 +30,8 @@ import NonconformanceService from "../../../nonconformance/nonconformance.servic
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 export type StepOrderStepOrderSubPair = {
     stepOrder?: number,
@@ -42,8 +46,22 @@ export type WoOpStepRelAuditParam = {
 
 @Component({
     selector: 'work-order-operation-step',
-    templateUrl: './woOpStepRel.html'
-})
+    templateUrl: './woOpStepRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        DepartmentFindFormComponent,
+        WorkCenterFindFormComponent,
+        ProcessFindFormComponent,
+        AssetNumberFindFormComponent,
+        SkillLevelFindFormComponent,
+        OperationFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ],})
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     isScreenReadOnly: boolean;;
@@ -111,9 +129,9 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.operationFindForm.componentSetter(element);
     }
     
-    constructor(public woOpStepRelService: WOOpStepRelService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
-                public nonconformanceService: NonconformanceService) {
-        super("woOpStepRel", domain, tipSharedService);
+    constructor(public woOpStepRelService: WOOpStepRelService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService,
+                public nonconformanceService: NonconformanceService, protected router: Router) {
+        super("woOpStepRel", domain, tipSharedService, router);
     }
  
     ngOnInit(): void {
@@ -138,7 +156,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.isScreenReadOnly = true;
         this.viewOnly = false;
         this.isApplied = true;
-      
 
         if (this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CMP'
                 && this.domain.selectedListRow.manufacturingPlanRequired != 'T'
@@ -150,9 +167,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             this.viewOnly = true;
         }
 
-    
-
-       
         this.stepOrderAttachSettings = {
             "isViewOnly":          this.domain.screenIsViewOnly || this.viewOnly,
             "moduleType":          "G",
@@ -168,8 +182,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.setupAttachBars(this.stepOrderAttachSettings);
         this.loadData();
     }
-
-
 
     loadData(): void {
         if (this.domain.selectedListRow) {
@@ -474,7 +486,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             };
             this.woOpStepRelService.saveOrUpdateWorkOrderData(params)
                 .subscribe(data => {
-                    $log.info('operationList: ', data);
+                    // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -568,7 +580,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             e.component.columnOption("operationCode", "allowEditing", false);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.opRecordedEdited == false) {
                 this.selectedStepIndex = this.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
@@ -578,11 +590,11 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onRowPrepared', e);
             if (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost) {
                 e.rowElement.classList.add('disabled-row')
             }
@@ -599,7 +611,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             e.data.mfgPercentageCmplt = 0;
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = this.opStepListGridData.indexOf(e.data);
             if ((this.opRecordedEdited == true && e.key != this.selectedStep) || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)) {
                 e.cancel = true;
@@ -614,13 +626,13 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         };
         
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.row) {
           
                 if (e.dataField == "priorityOverrideType") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged =  (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -630,7 +642,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "altOperation") {
                      e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -640,7 +652,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "operationHours") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -650,7 +662,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "reworkType") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -660,7 +672,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "reworkStep") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -671,7 +683,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "opControlOsp") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -681,7 +693,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "opControlManufacturing") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -691,7 +703,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "opControlInspection") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -700,7 +712,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     };
                 } else if (e.dataField == "qtyMfg") {
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -709,7 +721,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     };
                 } else if (e.dataField == "qtyNcr") {
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -718,7 +730,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     };
                 } else if (e.dataField == "qtyScrap") {
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -727,7 +739,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     };
                 } else if (e.dataField == "qtyAccepted") {
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -737,7 +749,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "launchExternalType") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -747,7 +759,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 } else if (e.dataField == "operationStatus") {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -756,7 +768,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     };
                 } else if (e.dataField == "stepOrderSub") {
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -765,7 +777,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     };
                 } else if (e.dataField == "stepOrderDesc") {
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -774,7 +786,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     };
                 } else if (e.dataField == "stepOrder") {
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -783,7 +795,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     };
                 } else if (e.dataField == "mfgPercentageCmplt") {
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (!this.opRecordedEdited) {
                             this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
                         }
@@ -868,7 +880,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
     }
 
-
     getRouteCodeData(isFromNavigation: boolean): void {
         if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.auditTrailRevision && this.auditTrailRouteRev != null) {
             let params: WoOpStepRelRequestDTO = {
@@ -879,7 +890,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
             this.woOpStepRelService.getWoOpStepRel(params)
                 .subscribe(data => {
-                    $log.info('operationList: ', data);
+                    // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -899,7 +910,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
     }
 
-
     onValueChanged(e: any, options: any): void {
 
         if (!this.opRecordedEdited) {
@@ -909,7 +919,6 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         options.data[column] = lodash.upperCase(e.value);
         this.opRecordedEdited = true;
     }
-
 
     showFindFormEllipses(options: any): boolean {
         return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly && this.auditTrailRouteRev == this.domain.selectedListRow.auditTrailRevision;
@@ -921,7 +930,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         };
 
         return firstValueFrom(this.woOpStepRelService.getAllRoutingOpCodes(params)).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -933,7 +942,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     getOperationNotesData(data: WoOpStepResultTextDTO): void {
     
-        $log.info("getOperationNotesData: ", data);
+        // TODO: Fix hlog usage - $log.info("getOperationNotesData: ", data);
 
         if (data) {
             this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly
@@ -1072,11 +1081,11 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     }
      
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.opRecordedEdited || !this.isApplied) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1155,6 +1164,5 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             element.showAuditTrail("WO_OP", JSON.stringify(params), this.domain.selectedListRow.businessUnit);
         });
     }
-
 
 }

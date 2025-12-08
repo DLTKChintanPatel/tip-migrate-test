@@ -1,7 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -12,7 +15,15 @@ import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
   selector: 'tip-ca-task-plan-template-find-form',
-  templateUrl: './caTaskPlanTemplateFindForm.html'
+  templateUrl: './caTaskPlanTemplateFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FindFormComponent,
+        FindFormGridComponent,
+        FormsModule
+    ]
 })
 
 export class CaTaskPlanTemplateFindFormComponent implements OnInit {
@@ -162,7 +173,6 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             });
     }
 
-
     caTaskPlanTemplateGridClickOK() {
         this.findFormComponent.hideFindForm();
         this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
@@ -193,4 +203,4 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
 type CaTaskPlanTemplateFindFormType = {
     templateName?: string;
     templateDesc?: string;
-}
+}// Missing CommonModule export

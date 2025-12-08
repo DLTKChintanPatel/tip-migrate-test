@@ -1,39 +1,44 @@
-// LINT_TAG 855F6574D051B2BE0C03C891FCCB4EF645D545AC8AC7F7EAC60F744FEF7B2BC
 'use strict';
-import $log from 'hlog';
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { RouterModule, Router } from '@angular/router';
+import {Component, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {ComplaintCodeService} from "./complaintCode.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "./complaintCode.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {ComplaintCodeCommonController} from "./complaintCodeCommon.controller";
-import {MESSAGE_DIALOG_BOX} from "../../common/enums-angular";
-import { ComplaintCodeUpdateRequestDTO } from "../../../common/dataservice/dto/complaintCodeUpdateRequestDTO.model";
+import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
+import { ComplaintCodeUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/complaintCodeUpdateRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'complaint-code',
     templateUrl: './complaintCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
-
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {
     complaintCodeService: ComplaintCodeService;
     angularDataService: AngularDataService;
     domain: ComplaintCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     constructor(complaintCodeService: ComplaintCodeService, angularDataService: AngularDataService,  complaintCodeDomain: ComplaintCodeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("complaintCode", angularDataService, uiRouter, complaintCodeDomain, messageDialogBoxService, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("complaintCode", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.domain = complaintCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.complaintCodeService = complaintCodeService;
         this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-
     }
 
     ngOnInit(): void {
@@ -96,7 +101,6 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
         this.complaintCodeService.saveUpdateComplaintCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
@@ -121,7 +125,6 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
             } );
     }
 
-
     deleteSegment() {
         let params: ComplaintCodeUpdateRequestDTO = {
             "isNew":           false,
@@ -133,7 +136,6 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
         this.complaintCodeService.saveUpdateComplaintCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
@@ -160,7 +162,6 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
                     this.complaintCodeService.saveUpdateComplaintCode( params )
                         .subscribe( data => {
-                            $log.info( 'saveUpdateComplaintCode: ', data );
                             if ( data.message ) {
                                 params.complaintRecord.RStatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);

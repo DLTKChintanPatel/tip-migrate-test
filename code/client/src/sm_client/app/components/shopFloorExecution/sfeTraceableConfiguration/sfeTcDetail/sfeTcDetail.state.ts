@@ -1,7 +1,11 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 import { TcDetail } from "../../../traceableConfiguration/tcDetail/tcDetail.component";
 
-export const sfeTcDetailState: Ng2StateDeclaration = {
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail',
   url:  '/sfetcdetail',
   component: TcDetail,
@@ -13,4 +17,21 @@ export const sfeTcDetailState: Ng2StateDeclaration = {
     "ulsn":       null,
     "accessType": null
    },
-};
+};*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'sfetcdetail',
+//   loadComponent: () => import('./sfetcdetail.component').then(m => m.TcDetail),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/sfetcdetail'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('sfeTcDetail')])

@@ -1,6 +1,9 @@
 import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { DxDataGridComponent } from 'devextreme-angular';
@@ -9,6 +12,12 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.component';
+import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
+import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
+import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
 
 interface TipQaUiState {
     elementValue: any;
@@ -19,19 +28,33 @@ interface TipQaUiState {
 @Component({
   selector: 'tip-qa-ui',
   templateUrl: './tip-qa-ui.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipAttributeDirectivesModule,
+        TipQaUiLabelComponent,
+        ValidationSetupComponent,
+        TipQaUiDropDownComponent,
+        TipQaUiCheckBoxComponent
+    ]
 })
 
 export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
     @Input() lang: Map<string, string>;
     name: string;
-    uniqueGroups: string[]; 
-    groupedSelectionOptions: GroupedSelectionOptions[]; 
+    uniqueGroups: string[];
+    groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
     vari: Array<Map<string, string>>
-    
+
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
 
@@ -42,7 +65,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         readOnlyState: null,
         attachmentLen: null
     };
-    
+
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
         this.vari = angularDataService.returnLanguage();
@@ -85,12 +108,12 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     private getElementCurrentValue(): any {
         if (!this.element) return null;
-        
+
         // Check the actual bound value in dataSource
         if (this.element.dataSource && this.element.bindValue) {
             return this.element.dataSource[this.element.bindValue];
         }
-        
+
         // Fallback to other possible value properties
         return this.element.defaultValue || this.element.inputBindValue || null;
     }
@@ -125,7 +148,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection;
+        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection as TipQaDropDownSelectOptions[];
     }
 
     getElementTypesWithTextArea(): string[] {
@@ -141,19 +164,19 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             if (quillInstane.options && quillInstane.options.modules && quillInstane.options.modules.keyboard) {
                 quillInstane.options.modules.keyboard.delay = 0;
             }
-            
-            // Reduce history overhead during typing  
+
+            // Reduce history overhead during typing
             if (quillInstane.history) {
                 quillInstane.history.delay = 1000;
                 quillInstane.history.maxStack = 50;
             }
-            
+
             // Disable spell checking to reduce overhead
             const container = quillInstane.container;
             if (container) {
                 container.setAttribute('spellcheck', 'false');
             }
-            
+
             // Use debounced change detection to reduce excessive calls
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {

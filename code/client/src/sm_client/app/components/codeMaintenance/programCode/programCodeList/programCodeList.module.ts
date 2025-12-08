@@ -1,19 +1,25 @@
-import {NgModule} from "@angular/core";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {UIRouterModule} from "@uirouter/angular";
-import {ProgramCodeList} from "./programCodeList.component";
-import {programCodeListState} from "./programCodeList.state";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { ProgramCodeList } from "./programCodeList.component";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
 
 @NgModule({
     imports: [
         GridModule,
-        UIRouterModule.forChild({
-            states: [
-                programCodeListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        ProgramCodeList
     ],
-    declarations: [ProgramCodeList]
 })
 class ProgramCodeListModule { }
 

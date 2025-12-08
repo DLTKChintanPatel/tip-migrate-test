@@ -1,27 +1,38 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, EventEmitter, Output } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AcWorkDayListService } from './acWorkDayList.service';
 import {AcWorkDayDomain, AcWorkDayDomainEventTypes} from '../acWorkDay.domain';
-import {UIRouter} from '@uirouter/angular';
-import $log from 'hlog';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CodeMaintenanceGridInfo } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { DateRangeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dateRangeRequestDTO.model';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'ac-work-day-list',
-	templateUrl: './acWorkDayList.html'
+	templateUrl: './acWorkDayList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceListComponent,
+        TipDateFieldModule
+    ],
+    
   })
 export class AcWorkDayList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     acWorkDayListService: AcWorkDayListService;
@@ -36,8 +47,8 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
 
     constructor(acWorkDayListService: AcWorkDayListService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("acWorkDayList", angularDataService, uiRouter, acWorkDayDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("acWorkDayList", angularDataService, navigationService, acWorkDayDomain, tipSharedService, router);
 
         this.acWorkDayListService = acWorkDayListService;
 
@@ -79,7 +90,7 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
             params.rangeEnd = dateToFrmtDate(this.dateEnd);
         }
         this.acWorkDayListService.getAcWorkDays(params).subscribe( data => {
-            $log.info("getWorkDays: ", data);
+            // TODO: Fix hlog usage - $log.info("getWorkDays: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

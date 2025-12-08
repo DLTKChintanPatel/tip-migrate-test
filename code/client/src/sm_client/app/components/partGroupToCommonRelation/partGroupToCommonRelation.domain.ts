@@ -3,10 +3,11 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
-import {GPartGroup} from "./../../common/dataservice/domain/gPartGroup.model";
-import { DomainEventTypes, TabInfo } from './../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {GPartGroup} from "src/sm_client/app/common/dataservice/domain/gPartGroup.model";
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type PartGroupToCommonRelDomainEventTypes = DomainEventTypes;
 
@@ -40,13 +41,13 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
         this.queryData = {partGroup : "", partGroupDesc : "", usingChildren: false};
         this.usingChildren = false;
         this.menuAccessKey = 'IPfrmIpPgrpToCrit121';
-        this.tabInfoList = this.getDefaultTabInfoList("app.partgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/partgrouptocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
    
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
         let baseScreenName = "partgrouptocommon";
-        baseUrl = baseUrl + "." + baseScreenName;
+        baseUrl = baseUrl + "/" + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,

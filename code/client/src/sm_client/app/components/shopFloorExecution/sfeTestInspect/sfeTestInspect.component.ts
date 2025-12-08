@@ -1,4 +1,8 @@
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
@@ -6,13 +10,19 @@ import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.
 
 @Component({
     selector: 'sfe-Test-Inspect',
-    templateUrl: './sfeTestInspect.html'
+    templateUrl: './sfeTestInspect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class SfeTestInspectComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy {
         constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
-            tipSharedService: TipSharedService ) {
+            tipSharedService: TipSharedService, router: Router ) {
 
-        super("sfeTestInspect", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService);
+        super("sfeTestInspect", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
     }
 
     ngOnInit(): void {
@@ -22,4 +32,4 @@ export class SfeTestInspectComponent extends ShopFloorExecutionCommonController 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

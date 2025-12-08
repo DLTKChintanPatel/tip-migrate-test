@@ -1,4 +1,3 @@
-// LINT_TAG 96B3639477B7E39E43375F2A12014BDE16186ED8AA407BB4EEAFE60DD5108875
 'use strict';
 
 import { Injectable } from "@angular/core";
@@ -37,8 +36,7 @@ export class ExportImportLogService {
                 "caption":        lang['LOG_TRACE'],
                 "allowSorting":   false,
                 "allowFiltering": false,
-            },
-        ];
+            }];
         return columns;
     }
 

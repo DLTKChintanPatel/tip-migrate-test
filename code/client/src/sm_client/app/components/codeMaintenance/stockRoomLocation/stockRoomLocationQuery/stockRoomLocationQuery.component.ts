@@ -1,45 +1,57 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import $log from 'hlog';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { StockRoomLocationQueryService } from './stockRoomLocationQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { StockRoomLocationQueryService } from './stockRoomLocationQuery.service';
 import {StockRoomLocationDomain} from '../stockRoomLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocationRequestDTO.model';
- 
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+
 @Component({
 	selector: 'stock-room-location-query',
-	templateUrl: './stockRoomLocationQuery.html'
-  })
+	templateUrl: './stockRoomLocationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        LoginIdFindFormModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        LoginIdFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationQueryService: StockRoomLocationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: StockRoomLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent : GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
     openedFindForm: string;
     constructor(stockRoomLocationQueryService: StockRoomLocationQueryService, angularDataService: AngularDataService, 
-        stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("stockRoomLocationQuery", angularDataService, uiRouter, stockRoomLocationDomain, tipSharedService);
+        stockRoomLocationDomain: StockRoomLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("stockRoomLocationQuery", angularDataService, navigationService, stockRoomLocationDomain, tipSharedService, router);
         
         this.stockRoomLocationQueryService = stockRoomLocationQueryService;
         this.angularDataService = angularDataService;
         this.domain = stockRoomLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -63,7 +75,7 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
                 this.openedFindForm = from;
                 break;
             default:
-                $log.info('openLoginIdFindForm invalid input from: ' + from);
+                // TODO: Fix hlog usage - $log.info('openLoginIdFindForm invalid input from: ' + from);
                 break;
         }
         this.loginIdFindForm.showFindForm();
@@ -98,7 +110,7 @@ export class StockRoomLocationQuery extends BaseComponentController implements O
         };
         this.stockRoomLocationQueryService.listStockRoomLocation(params)
             .subscribe(data => {
-                $log.info('listStockRoomLocation: ', data);
+                // TODO: Fix hlog usage - $log.info('listStockRoomLocation: ', data);
                 if (data?.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -46,8 +46,7 @@ import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
-            },
-        ];
+            }];
         return columns;
     }
 }

@@ -1,26 +1,27 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { IpGlobalParamsActivation } from "./ipGlobalParamsActivation.component";
-import { ipGlobalParamsActivationState } from "./ipGlobalParamsActivation.state";
-
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
-       CommonModule,
-       FormsModule,
-       TipAttributeDirectivesModule,
-       UIRouterModule.forChild({
-        states: [
-            ipGlobalParamsActivationState    
-        ]
-    })
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [IpGlobalParamsActivation]
-   
 })
-class IpGlobalParamsActivationModule {};
-
-export { IpGlobalParamsActivationModule };
+export class IpglobalparamsactivationModule {}

@@ -1,26 +1,26 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { tmPersonnelToSkillRelationState } from "./tmPersonnelToSkillRelation.state";
-import { TmPersonnelToSkillRelationComponent } from "./tmPersonnelToSkillRelation.component";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+//, MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { TmPersonnelToSkillRelationListModule } from "./tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList.module";
-import { TmSkillRelationListModule } from "./tmSkillRelationList/tmSkillRelationList.module";
-import { TipNavigationBarModule } from "../../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+import { TmSkillRelationListModule } from './tmSkillRelationList/tmSkillRelationList.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [tmPersonnelToSkillRelationState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TmPersonnelToSkillRelationListModule,
-        TmSkillRelationListModule,
-		TipNavigationBarModule
+        TmSkillRelationListModule
     ],
-    declarations: [TmPersonnelToSkillRelationComponent]
 })
 
-class TmPersonnelToSkillRelationModule {};
-export { TmPersonnelToSkillRelationModule }
+export class TmPersonnelToSkillRelationModule {}

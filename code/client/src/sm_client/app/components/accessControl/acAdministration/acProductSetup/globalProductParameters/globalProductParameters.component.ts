@@ -4,16 +4,24 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {GlobalProductParametersCommonController} from "./globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
 import {GlobalProductParametersService} from "./globalProductParameters.service";
-import {
-    TipAttachmentBarComponent
-} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
-import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import * as lodash from 'lodash';
+import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
-
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'global-product-parameters',
-    templateUrl: './globalProductParameters.html'
+    templateUrl: './globalProductParameters.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceTabsComponent,
+        FormsModule,
+        CommonModule,
+        DownloadModuleTypeSettingsComponent
+    ]
 })
 export class GlobalProductParametersComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     globalProductParametersService: GlobalProductParametersService;
@@ -23,8 +31,8 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(globalProductParametersService: GlobalProductParametersService,
-                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
-        super("globalProductParameters", globalProductParametersDomain, tipSharedService);
+                globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, router: Router) {
+        super("globalProductParameters", globalProductParametersDomain, tipSharedService, router);
 
         this.domain = globalProductParametersDomain;
         this.globalProductParametersService = globalProductParametersService;
@@ -127,11 +135,11 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     navToActivation() : void {
-        this.navToTab('app.accesscontrol.globalproductparameters.globalproductparametersactivation');
+        this.navToTab('/app/accesscontrol/globalproductparameters/globalproductparametersactivation');
     }
 
     navToHistory() : void {
-        this.navToTab('app.accesscontrol.globalproductparameters.globalproductparametershistory');
+        this.navToTab('/app/accesscontrol/globalproductparameters/globalproductparametershistory');
     }
 
     openDownloadModuleTypeSettingsModal(): void {

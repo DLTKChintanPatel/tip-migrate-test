@@ -10,8 +10,8 @@ import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUpload
 import { SaveIpCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveIpCriteriaRequestDTO.model';
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
 import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
   providedIn: 'root',
@@ -439,8 +439,7 @@ export class SpecificCriteriaService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
-            },
-        ];
+            }];
         return columns;
     }
 }

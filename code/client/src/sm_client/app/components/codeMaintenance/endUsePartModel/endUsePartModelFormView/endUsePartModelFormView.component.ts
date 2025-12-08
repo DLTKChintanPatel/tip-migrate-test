@@ -1,25 +1,39 @@
 'use strict';
-import $log from 'hlog';
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import { EndUsePartModelService } from '../endUsePartModel.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import lodash from "lodash";
-import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber.model';
-import { objectIsEmpty, isNullOrEmpty } from '../../../../utils/objectUtils'
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
+import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
+import { objectIsEmpty, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils'
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'end-use-part-model-form-view',
-	templateUrl: './endUsePartModelFormView.html'
+	templateUrl: './endUsePartModelFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelFormViewService: EndUsePartModelFormViewService;
@@ -35,8 +49,8 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     memoLoading: boolean;
 
     constructor(endUsePartModelFormViewService: EndUsePartModelFormViewService, endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("endUsePartModelFormView", angularDataService, uiRouter, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("endUsePartModelFormView", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService, router);
         
         this.domain = endUsePartModelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -106,7 +120,6 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     ngOnDestroy(): void {
         super.onDestroy();
     }
-    
 
     setMemoAndAttachment() {
         this.getCommentsMemoText();
@@ -267,11 +280,11 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

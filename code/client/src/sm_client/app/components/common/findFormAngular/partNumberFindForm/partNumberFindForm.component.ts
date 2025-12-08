@@ -1,14 +1,18 @@
 import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GItemMaster } from '../../../../common/dataservice/domain/gItemMaster.model';
+import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -16,7 +20,16 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
   selector: 'tip-part-number-find-form',
-  templateUrl: './partNumberFindForm.html'
+  templateUrl: './partNumberFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent
+    ]
 })
 
 export class PartNumberFindFormComponent implements AfterViewInit {
@@ -432,4 +445,4 @@ type FindFormDataType = {
     altMfgPart?: string;
 }
 
-export type PartNumberFindFormEvent = GItemMaster[];
+export type PartNumberFindFormEvent = GItemMaster[];// Missing CommonModule export

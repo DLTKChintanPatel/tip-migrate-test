@@ -6,6 +6,8 @@ import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 export type TipCameraAttachmentRef = {
   name: string,
@@ -23,7 +25,12 @@ type TipCameraBarState = {
 @Component({
   selector: 'tip-attachment-bar-camera',
   templateUrl: './tip-attachment-bar-camera.component.html',
-  styleUrls: ['./tip-attachment-bar-camera.component.scss']
+  styleUrls: ['./tip-attachment-bar-camera.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule
+  ]
 })
 export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
@@ -124,15 +131,15 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
   }
 
   startRecordByDevice() {
-    $log.info('clicked start record');
+    // TODO: Fix hlog usage - $log.info('clicked start record');
     if (!this.recorder) {
-      $log.info('starting record');
+      // TODO: Fix hlog usage - $log.info('starting record');
       this.recorder = new MediaRecorder(this.currentStream, { "mimeType": 'video/webm' });
       let data = [];
       let handleRecordStop = () => {
-        $log.info('handling record stop');
+        // TODO: Fix hlog usage - $log.info('handling record stop');
         if (this.recorder) {
-          $log.info('actually handling record stop');
+          // TODO: Fix hlog usage - $log.info('actually handling record stop');
           this.fileData = new Blob(data, { "type": 'video/webm' });
           if (this.recordedUrl) {
             URL.revokeObjectURL(this.recordedUrl);
@@ -159,18 +166,18 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
   }
 
   stopRecord() {
-    $log.info('clicked stop record');
+    // TODO: Fix hlog usage - $log.info('clicked stop record');
     if (this.recorder && this.recorder.state == 'recording') {
-      $log.info('stopping record');
+      // TODO: Fix hlog usage - $log.info('stopping record');
       this.recorder.stop();
     }
   }
 
   imageCapture() {
     let context = this.imageCanvas.getContext('2d');
-    $log.info('clicked capture');
+    // TODO: Fix hlog usage - $log.info('clicked capture');
     if (this.recorder && this.recorder.state == 'recording') {
-      $log.info('stopping preexisting record');
+      // TODO: Fix hlog usage - $log.info('stopping preexisting record');
       let oldRecorder = this.recorder;
       this.recorder = null;
       oldRecorder.stop();
@@ -199,14 +206,14 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
         navigator.mediaDevices
           .getUserMedia({ "video": { "deviceId": { "exact": this.selectedDevice.deviceId } } })
           .then((stream) => {
-            $log.info('got user media!');
+            // TODO: Fix hlog usage - $log.info('got user media!');
             this.previewVideo.srcObject = stream;
             this.currentStream = stream;
             this.previewVideo.onloadmetadata = (e) => {
               this.previewVideo.play();
             };
           }).catch((error) => {
-            $log.info('rejected', error);
+            // TODO: Fix hlog usage - $log.info('rejected', error);
           });
       });
     }

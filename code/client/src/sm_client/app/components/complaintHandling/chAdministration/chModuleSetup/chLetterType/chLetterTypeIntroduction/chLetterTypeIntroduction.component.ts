@@ -1,9 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { ChLetterTypeCommonController } from "../chLetterTypeCommon.controller";
 import { ChLetterTypeDomain } from "../chLetterType.domain";
 import { ChLetterTypeIntroductionService } from "./chLetterTypeIntroduction.service";
@@ -15,6 +19,12 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 @Component({
     selector: 'ch-letter-type-introduction',
     templateUrl: './chLetterTypeIntroduction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,        FormsModule
+    ],    
 })
 
 export class ChLetterTypeIntroduction extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -22,7 +32,7 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
     angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     memoLoading: boolean;
     memoText: string;
@@ -30,13 +40,13 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;
 
     constructor(chLetterTypeIntroductionService: ChLetterTypeIntroductionService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("chLetterTypeIntroduction", angularDataService, uiRouter, chLetterTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chLetterTypeIntroduction", angularDataService, navigationService, chLetterTypeDomain, tipSharedService, router);
         this.chLetterTypeIntroductionService = chLetterTypeIntroductionService;
         this.angularDataService = angularDataService;
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         
         if (this.domain.loadIntroductionMemo) {
@@ -134,4 +144,4 @@ export class ChLetterTypeIntroduction extends ChLetterTypeCommonController imple
             }
         });
     }
-}
+}// Missing CommonModule export

@@ -1,27 +1,31 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { dmVoidDocumentFormViewState } from './dmVoidDocumentFormView.state';
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { DmVoidDocumentFormView } from './dmVoidDocumentFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
-import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
-import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
-    TipAttachmentBarModule,
-    TipInfoDrilldownModule,
-    GenericCodeMaintenanceFormViewModule,
-    UIRouterModule.forChild({
-      states: [
-        dmVoidDocumentFormViewState
-      ]
-    }),
-  ],
-  declarations: [DmVoidDocumentFormView]
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule,
+        GenericCodeMaintenanceFormViewModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),  // Modal component - no routing needed
+        DmVoidDocumentFormView
+    ],
 })
 class DmVoidDocumentFormViewModule { }
 

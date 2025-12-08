@@ -1,7 +1,6 @@
 import { GtTypeExt } from "../domain/gtTypeExt.model";
 import { BaseRequestDTO } from "./baseRequestDTO.model";
 
-
 export interface GtTypeRequestDTO extends BaseRequestDTO {
      gtype?: string;
      gtypeDesc?: string;

@@ -1,11 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtTypeList } from "./gtTypeList.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtTypeList } from './gtTypeList.component';
 
-export const gtTypeListState: Ng2StateDeclaration = { 
-    name: "app.gttype.gttypelist",
-    url: "/gttypelist",
-    component: GtTypeList,
-    params: {
-        accessType : null,  
-    },
+export const gtTypeListRoute: Route = {
+  path: 'gttypelist',
+  component: GtTypeList
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gttype.gttypelist"
+UI-Router: url: "/gttypelist"
+Angular Router: path: "gttypelist"
+*/

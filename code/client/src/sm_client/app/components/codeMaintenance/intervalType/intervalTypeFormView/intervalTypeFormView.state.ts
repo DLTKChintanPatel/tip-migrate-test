@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {IntervalTypeFormView} from './intervalTypeFormView.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { IntervalTypeFormView } from './intervalTypeFormView.component';
 
-export const intervalTypeFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.intervaltype.intervaltypeformview",
-  url: "/intervaltypeformview",
+export const intervalTypeFormViewRoute: Route = {
+  path: 'intervaltypeformview',
   component: IntervalTypeFormView
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.intervaltype.intervaltypeformview"
+UI-Router: url: "/intervaltypeformview"
+Angular Router: path: "intervaltypeformview"
+*/

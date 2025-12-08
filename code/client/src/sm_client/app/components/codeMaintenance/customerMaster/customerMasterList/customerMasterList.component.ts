@@ -1,8 +1,11 @@
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import {CustomerMasterDomain} from "../customerMaster.domain";
 import {CustomerMasterListService} from "./customerMasterList.service";
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
@@ -12,10 +15,17 @@ import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import $log from "hlog";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'customer-master-list',
-    templateUrl: './customerMasterList.html'
+    templateUrl: './customerMasterList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class CustomerMasterList extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerMasterListService: CustomerMasterListService;
@@ -32,8 +42,8 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
     isSettingInitialSelection: boolean = false;
 
     constructor(customerMasterListService: CustomerMasterListService,
-                customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
-        super("customerMasterList", customerMasterDomain, tipSharedService);
+                customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, router: Router) {
+        super("customerMasterList", customerMasterDomain, tipSharedService, router);
 
         this.customerMasterListService = customerMasterListService;
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CUSTOMER_MASTER_GRID_CONTAINER;
@@ -126,7 +136,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
         };
 
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
-        
+
         // Override state restoration to ensure first record selection
         let originalStateStoring = gridConfig.stateStoring;
         if (originalStateStoring) {
@@ -175,7 +185,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
             const keyExpr = dataGrid.option('keyExpr') as string;
             const keyValue = this.domain.currentSelectedRecord[keyExpr];
             dataGrid.selectRows([keyValue], false);
-            
+
             // Scroll to the selected record after selection
             setTimeout(() => {
                 const selectedRowIndex = dataGrid.getRowIndexByKey(keyValue);

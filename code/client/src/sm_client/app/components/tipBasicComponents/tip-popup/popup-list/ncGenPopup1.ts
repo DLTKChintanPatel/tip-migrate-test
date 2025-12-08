@@ -1,4 +1,4 @@
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
@@ -22,8 +22,7 @@ export const ncGenPopup1: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-12 form-inline",
                 "subElements":          getTabsForNcGenPopup1(self),
-            },
-        ];
+            }];
     }
 }
 
@@ -55,8 +54,7 @@ function getTabsForNcGenPopup1(self: TipPopupComponent): TipQaUiElement[]{
             "ngClickEvent":             self.navigateToTab.bind(self, 2),
             "tabTitle":                 "FAILURE_DATA",
             "subElements":              getSubElementsForNcGenPopup1FailureTab(self),
-        },
-    ]
+        }]
 }
 
 function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiElement[] {
@@ -184,10 +182,8 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
             "cssClass":             "col-sm-6 form-control tip-pop-up-box-2",
             "cssClassLabel":        "col-sm-4",
             "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-        },
-    ]
+        }]
 }
-
 
 function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaUiElement[] {
     return [
@@ -355,7 +351,6 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
         }
     ]
 }
-
 
 function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaUiElement[] {
     return [
@@ -556,6 +551,5 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             "cssClass":             "col-sm-5 form-control",
             "cssClassLabel":        "col-sm-6",
             "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
-        },
-    ]
+        }]
 }

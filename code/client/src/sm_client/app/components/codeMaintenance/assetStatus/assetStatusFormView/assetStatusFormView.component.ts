@@ -1,29 +1,39 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetStatusFormViewService } from './assetStatusFormView.service';
 import { AssetStatusDomain } from '../assetStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import {AssetStatusRequestDTO} from "../../../../common/dataservice/dto/assetStatusRequestDTO.model";
-
+import {AssetStatusRequestDTO} from "src/sm_client/app/common/dataservice/dto/assetStatusRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 @Component({
     selector: 'asset-status-form-view',
-    templateUrl: './assetStatusFormView.html'
+    templateUrl: './assetStatusFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CapitalizeDirective,
+    TipTrueFalseValueDirective
+  ]
 })
 export class AssetStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetStatusFormViewService: AssetStatusFormViewService;
     angularDataService: AngularDataService;
     domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAssetStatusRecord: any;
     record: any;
     vari: any[];
@@ -33,8 +43,8 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
 
     constructor(assetStatusFormViewService: AssetStatusFormViewService, angularDataService: AngularDataService,
         assetStatusDomain: AssetStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetStatusFormView", angularDataService, uiRouter, assetStatusDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetStatusFormView", angularDataService, navigationService, assetStatusDomain, tipSharedService, router);
 
         this.assetStatusFormViewService = assetStatusFormViewService;
         this.domain = assetStatusDomain;
@@ -81,7 +91,7 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
 
         this.assetStatusFormViewService.saveUpdateAssetStatus( params )
             .subscribe( data => {
-                $log.info( 'saveUpdatecapabilityCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TOOLCONSUMABLE_STATUS);
@@ -95,7 +105,6 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
             } );
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -106,13 +115,12 @@ export class AssetStatusFormView extends BaseComponentController implements OnIn
         return item.gtStatusCode == record.gtStatusCode;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

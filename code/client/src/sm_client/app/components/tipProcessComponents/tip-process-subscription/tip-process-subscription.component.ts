@@ -1,15 +1,16 @@
 import { Component, Input, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
-import lodash from "lodash";
-import $log from 'hlog';
-import  { Enums } from "../../common/enums-angular";;
+import * as lodash from 'lodash';
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { getRestrictSupplierParamInfoObj, getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -29,8 +30,15 @@ export type SubscriptionParentInfo = {
     allowSubscribeOwnLogin?: string;
 }
 @Component({
+    selector: "tip-process-subscription",
     templateUrl: './tip-process-subscription.component.html',
-    selector: "tip-process-subscription"
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        LoginIdFindFormComponent
+    ]
 })
 export class TipProcessSubscriptionComponent implements OnInit {
     @Input() vari: any;
@@ -241,7 +249,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             if (this.processSubscriptionGridData && this.processSubscriptionGridData.length > 0) {
                 if (this.firstLoad) {
@@ -270,7 +278,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                         if (newFilter || newSortOptions) {
                             this.mapSource.load()
                                 .done( (items) => {
-                                    $log.info('My filtered datasource', items);
+                                    // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.currentGridResults = items;
                                     if (lastSelectedRow) {
                                         this.currentSubscriptionIndex = this.currentGridResults.findIndex(row => this.dataSource.areSameRecord(row, lastSelectedRow));
@@ -290,7 +298,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
                 if ( this.modified && !this.dataSource.areSameRecord(e.row.data, this.modifiedRow) ) {
                     e.editorOptions.disabled = true;
@@ -304,7 +312,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                     e.editorOptions.disabled = !this.allowEditingSubscriptionIdent();
                     e.editorOptions.maxLength = 30;
                     e.editorOptions.onValueChanged = (args) => {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         e.row.data['subscriptionIdent'] = args.value;
                         if (!this.modified && !this.savedRow) {
                             this.savedRow = lodash.cloneDeep(e.row.data);
@@ -319,7 +327,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.currentGridResults.findIndex(row => this.dataSource.areSameRecord(e.data, row));
             if (index != this.currentSubscriptionIndex) {
                 e.cancel = true;
@@ -327,7 +335,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (this.modified === false) {
                 if (!listNullOrEmpty(e.selectedRowsData)) {
                     this.currentSubscriptionIndex = this.currentGridResults.findIndex(row => this.dataSource.areSameRecord(e.selectedRowsData[0], row));
@@ -340,7 +348,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         };
 
         gridConfig.onCellClick = ( e ) => {
-            $log.info( 'onCellClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onCellClick', e );
             if (this.modified === false) {
                 let index = this.currentGridResults.findIndex(row => this.dataSource.areSameRecord(e.data, row));
                 this.savedRow = lodash.cloneDeep(e.data);
@@ -636,4 +644,4 @@ export class TipProcessSubscriptionComponent implements OnInit {
         this.configure();
         showModal('#processSubscriptionModal');
     }
-}
+}// Missing CommonModule export

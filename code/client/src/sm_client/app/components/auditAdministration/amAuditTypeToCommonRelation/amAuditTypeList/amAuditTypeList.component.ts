@@ -1,23 +1,24 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmAuditTypeListService } from './amAuditTypeList.service';
 import {AmAuditTypeToCommonRelationDomain, AmAuditTypeToCommonRelationDomainEventTypes} from '../amAuditTypeToCommonRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
-import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
-
 @Component({
 	selector: 'am-audit-type-to-common-relation-list',
-	templateUrl: './amAuditTypeList.html'
+	templateUrl: './amAuditTypeList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceListComponent]
   })
 export class AmAuditTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amAuditTypeListService: AmAuditTypeListService;
@@ -29,8 +30,8 @@ export class AmAuditTypeList extends BaseComponentController implements OnInit, 
 
     constructor(amAuditTypeListService: AmAuditTypeListService, angularDataService: AngularDataService,
         amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeList", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amAuditTypeList", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService, router);
 
         this.amAuditTypeListService = amAuditTypeListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_LIST_GRID_CONTAINER;

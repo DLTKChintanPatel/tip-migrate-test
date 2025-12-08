@@ -1,15 +1,17 @@
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GtTypeCommonController } from "./gtTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtTypeDomain, ExtendedGtType } from "./gtType.domain";
 import { GtTypeService } from "./gtType.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
-import $log from 'hlog';
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import * as lodash from 'lodash';
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { StateTransitionInfo } from "../../baseComponent.controller";
@@ -20,15 +22,20 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'gt-type',
-    templateUrl: './gtType.html'
-  })
+    templateUrl: './gtType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],  })
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
     gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     useHistory: boolean;
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService) {
-        super("gtType", domain, tipSharedService, gtTypeService);
+    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, router: Router) {
+        super("gtType", domain, tipSharedService, gtTypeService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -68,7 +75,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.gttype.gttypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/gttype/gttypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -80,7 +87,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
             rstatus:        "A",
         };
         this.gtTypeService.getToolFamilyList(params).subscribe( data => {
-            $log.info("getToolFamilyList result: ", data);
+            // TODO: Fix hlog usage - $log.info("getToolFamilyList result: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -226,10 +233,10 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.uiRouter.stateService.go('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
+        this.navigate(['/app/gttype/gttypeactivation'], { "focus": "gtTypeCode" });
     }
 
-    isDeleteDisable(){
+    isDeleteDisable(): boolean {
         return !this.domain.saveDataDisable || this.isLanguageEdited() || this.domain.deleteDisable || this.domain.gtTypeListGridData.length == 0 || this.domain.screenIsViewOnly || !this.domain.gtType || !(this.domain.gtType.gtTypePk >0);
     }
 
@@ -288,12 +295,12 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     removeHeadAndBodyTagsFromHTML(memoText: string): string {
         if (memoText) {
             let htmlText = memoText;
-            $log.info('Original text :' + htmlText);
+            // TODO: Fix hlog usage - $log.info('Original text :' + htmlText);
             let wrapped = $("<div>" + htmlText + "</div>");
             wrapped.find("meta").remove();
             wrapped.find("title").remove();
             memoText = wrapped.html();
-            $log.info('Modified text with Head and Body removed :' + memoText);
+            // TODO: Fix hlog usage - $log.info('Modified text with Head and Body removed :' + memoText);
             return memoText;
         } else {
             return memoText;
@@ -322,8 +329,8 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         let shouldPreventStateChange = false;
         let leavingState = transitionInfo.leavingState;
         let goingToState = transitionInfo.goingToState;
-        let allowedState = [ 'app.gttype.gttypeactivation', 'app.gttype.gttypecodeusage', 'app.gttype.gttypecomments', 'app.gttype.gttypeescalation', 'app.gttype.gttypeintegration', 'app.gttype.gttypevalidation', 'app.gttype.gttypevoidrevreassign' ];
-        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('app.gttype.gttypeuiconfig'));
+        let allowedState = [ '/app/gttype/gttypeactivation', '/app/gttype/gttypecodeusage', '/app/gttype/gttypecomments', '/app/gttype/gttypeescalation', '/app/gttype/gttypeintegration', '/app/gttype/gttypevalidation', '/app/gttype/gttypevoidrevreassign' ];
+        shouldPreventStateChange = (this.domain.edited || !this.domain.saveDataDisable || this.isLanguageEdited()) && (!allowedState.includes(goingToState) || leavingState.startsWith('/app/gttype/gttypeuiconfig'));
         return shouldPreventStateChange;
     }
 
@@ -336,4 +343,4 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
-}
+}// Missing CommonModule export

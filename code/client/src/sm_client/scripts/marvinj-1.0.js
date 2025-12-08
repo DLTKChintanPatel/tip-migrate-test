@@ -69,8 +69,7 @@ MarvinColorModelConverter.rgbToHsv = function(rgbArray){
 		} else{
 			h = 0;
 		}
-		
-		
+
 		// V
 		v = max;
 		
@@ -174,8 +173,7 @@ MarvinImage.prototype.callbackImageLoaded = function(marvinImage){
 	marvinImage.canvas = document.createElement('canvas');
 	marvinImage.canvas.width = marvinImage.image.width;
 	marvinImage.canvas.height = marvinImage.image.height;
-	
-	
+
 	marvinImage.ctx = marvinImage.canvas.getContext("2d");
 	marvinImage.ctx.drawImage(marvinImage.image, 0, 0);
 	
@@ -212,7 +210,6 @@ MarvinImage.prototype.getAlphaComponent = function(x,y){
 	var start = ((y*this.getWidth())+x)*4; 
 	return this.imageData.data[start+3];
 };
-
 
 MarvinImage.prototype.setAlphaComponent = function(x,y, alpha){
 	var start = ((y*this.getWidth())+x)*4; 
@@ -413,8 +410,6 @@ MarvinImage.dataURItoBlob = function(dataURI) {
     return new Blob([ia], {type:mimeString});
 }
 
-
-	
 	function MarvinImageMask (w, h){
 		this.width = w;
 		this.height = h;
@@ -470,7 +465,6 @@ MarvinImage.dataURItoBlob = function(dataURI) {
 
 	MarvinImageMask.NULL_MASK = MarvinImageMask.createNullMask();
 
-
 	function MarvinSegment(x1, y1, x2, y2){
 		this.x1 = x1;
 		this.x2 = x2;
@@ -498,8 +492,6 @@ MarvinImage.dataURItoBlob = function(dataURI) {
 			}
 		}
 	}
-
-
 
 function MarvinColor(red, green, blue){
 	this.red = red;
@@ -605,7 +597,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 	return Math.sqrt( dx*dx + dy*dy + dz*dz);
 };
 
-
 	function DetermineFixedCameraBackground(){
 		MarvinAbstractImagePlugin.super(this);
 		this.load();
@@ -638,13 +629,11 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 				var red 	= imageIn.getIntComponent0(x, y);
 				var green 	= imageIn.getIntComponent1(x, y);
 				var blue 	= imageIn.getIntComponent2(x, y);
-				
-				
+
 				weights[x][y][0][red/10]++;
 				weights[x][y][1][green/10]++;
 				weights[x][y][2][blue/10]++;
-				
-				
+
 				imageOut.setIntColor(x, y, 255, this.getProbableColor(weights[x][y][0]), this.getProbableColor(weights[x][y][1]), this.getProbableColor(weights[x][y][2]));
 			}
 		}	
@@ -664,7 +653,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 		return maxIndex*10;
 	}
 
-
 	function DetermineSceneBackground(){
 		MarvinAbstractImagePlugin.super(this);
 		this.load();
@@ -673,8 +661,7 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 	DetermineSceneBackground.prototype.load = function() {
 		this.setAttribute("threshold", 30);
 	}
-	
-	
+
 	DetermineSceneBackground.prototype.process = function
 	(
 		images,
@@ -892,7 +879,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 		image.setAlphaComponent(x, y, newAlpha);
 	};
 
-
 	function AverageColor(){
 		MarvinAbstractImagePlugin.super(this);
 		this.load();
@@ -962,8 +948,7 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 		for(var y=0; y<imageOut.getHeight(); y++){
 			for(var x=0; x<imageOut.getWidth(); x++){
 				gray = imageIn.getIntComponent0(x, y);
-				
-				
+
 				if(gray <= 127){
 					gray = Math.max((gray * (1 - ((127-gray)*rlevel))),0);
 				}
@@ -1036,7 +1021,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 				g = imageOut.getIntComponent1(x, y);
 				b = imageOut.getIntComponent2(x, y);
 
-				
 				r /= 255.0;
 				r -= 0.5;
 				r *= l_contrast;
@@ -1054,7 +1038,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 				b *= l_contrast;
 				b += 0.5;
 				b *= 255.0;
-				
 
 				if(r < 0) r=0;
 				if(r > 255) r=255;
@@ -1067,7 +1050,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 			}
 		}
 	};
-
 
 	function ColorChannel(){
 		MarvinAbstractImagePlugin.super(this);
@@ -1117,7 +1099,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 			}
 		}
 	}
-
 
 	function Emboss(){
 		MarvinAbstractImagePlugin.super(this);
@@ -1218,7 +1199,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 		}
 	};
 
-
 	function Invert(){
 		MarvinAbstractImagePlugin.super(this);
 		this.load();
@@ -1290,7 +1270,7 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 				g = imageIn.getIntComponent1(x, y);
 				b = imageIn.getIntComponent2(x, y);
 				
-				//Define a cor como a média aritmética do pixel...
+				//Define a cor como a mï¿½dia aritmï¿½tica do pixel...
 				corfinal = (r + g + b) / 3;
 				r = g = b = corfinal;
 				 
@@ -1471,8 +1451,7 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 		var average=0;
 		
 		var inc = neighborhoodDistance;
-		
-		
+
 		for(var j=y-(side/2); j<y+(inc+side/2); j+=inc){
 			for(var i=x-(side/2); i<x+(side/2); i+=inc){
 				
@@ -1624,7 +1603,6 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 		}
 	}
 
-
 	function Convolution(){
 		MarvinAbstractImagePlugin.super(this);
 		this.load();
@@ -1691,12 +1669,9 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 						resultGreen += 	(matrix[i][j]*(imageIn.getIntComponent1(nx, ny)));
 						resultBlue	+=	(matrix[i][j]*(imageIn.getIntComponent2(nx, ny)));
 					}
-					
-					
+
 				}
-				
-				
-				
+
 			}
 		}
 		
@@ -1814,17 +1789,12 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
 		return ret;
 	}
 
-
-
-
-
 /**
- * @author Gabriel Ambrósio Archanjo
+ * @author Gabriel Ambrï¿½sio Archanjo
  */
 	function Prewitt(){
 		MarvinAbstractImagePlugin.super(this);
-	
-	
+
 		// Definitions
 		this.matrixPrewittX = [
 				[1,		0,		-1],
@@ -1918,8 +1888,7 @@ MarvinMath.euclideanDistance3D = function(x1, y1, z1, x2, y2, z2){
     	
     	var fillMask = MarvinJSUtils.createMatrix2D(imgOut.getWidth(), imgOut.getHeight, false);
     	fillMask[x][y] = true;
-    	
-    	
+
     	l_list.push(new MarvinPoint(x, y));
     	
     	//for(var l_i=0; l_i<l_list.size(); l_i++){
@@ -2101,7 +2070,6 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 		this.setAttribute("matrix",3);
 	};
 
-	
 	Closing.prototype.process = function
 	(
 		imgIn, 
@@ -2186,7 +2154,6 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 		}
 	}
 
-
 	function Erosion(){
 		MarvinAbstractImagePlugin.super(this);
 		this.load();
@@ -2253,7 +2220,6 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 		}
 	}
 
-
 	function FindTextRegions(){
 		MarvinAbstractImagePlugin.super(this);
 		this.load();
@@ -2281,8 +2247,7 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 		var maxFontLineWidth = this.getAttribute("maxFontLineWidth");
 		var minTextWidth = this.getAttribute("minTextWidth");
 		var grayScaleThreshold = this.getAttribute("grayScaleThreshold");
-		
-		
+
 		Marvin.thresholding(imageIn, imageIn, grayScaleThreshold);
 		
 		var segments = [];
@@ -2343,8 +2308,7 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 				}
 			}
 		}
-		
-		
+
 		// Group line patterns intersecting in x coordinate and too near in y coordinate.
 		for(var y=0; y<imageIn.getHeight()-2; y++){
 			
@@ -2357,8 +2321,7 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 				for(var i=0; i<listY.length; i++){
 					var sA = listY[i];
 					for(var j=0; j<listW.length; j++){
-						
-						
+
 						var sB = listW[j];
 						
 						// horizontal intersection
@@ -2537,8 +2500,7 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 			r.e = parseFloat(attr[4]);
 			r.f = parseFloat(attr[5]);
 			r.probability = parseFloat(attr[6]);
-			
-			
+
 			/*
 			(
 				parseFloat(attr[0]),
@@ -2613,7 +2575,6 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 			}
 		}
     };
-
 
 	function FloodfillSegmentation(){
 		MarvinAbstractImagePlugin.super(this);
@@ -2767,8 +2728,7 @@ MarvinAbstractImagePlugin.getAttribute = function(label, value){
 		    }	    
 		}
 	};
-	
-	
+
 	function MarvinAttributes(){
 		this.hashAttributes = new Object();
 	}

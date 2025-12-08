@@ -67,61 +67,61 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_cm_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CM_TYPE_LIST}}" class="inner_tab wrap-label" uiSref="app.cmtype.cmtypelist" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_cm_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CM_TYPE_LIST}}" class="inner_tab wrap-label" routerLink="/app/cmtype/cmtypelist" aria-controls="tab_disposition" role="tab">
                     {{domain.showHistory ? vari[0].HISTORY : vari[0].CM_TYPE_LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" uiSref="app.cmtype.cmtypeactivation" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" routerLink="/app/cmtype/cmtypeactivation" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.cmtype.cmtypeintegration" style="display: none"></span>
-                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" uiSref="app.cmtype.cmtypeintegration.cmtypeintegrationintegration"
+            <li role="presentation" routerLinkActive="active">
+                <span routerLink="/app/cmtype/cmtypeintegration" style="display: none"></span>
+                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" routerLink="/app/cmtype/cmtypeintegration/cmtypeintegrationintegration"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].INTEGRATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_validation" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-label" uiSref="app.cmtype.cmtypevalidation" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_validation" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-label" routerLink="/app/cmtype/cmtypevalidation" aria-controls="tab_disposition" role="tab">
                     {{vari[0].VALIDATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_void_revision_reassingment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" uiSref="app.cmtype.cmtypevoidrevisionreassign" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_void_revision_reassingment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" routerLink="/app/cmtype/cmtypevoidrevisionreassign" aria-controls="tab_disposition" role="tab">
                     {{vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
-           <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.cmtype.cmtypeuiconfig" style="display: none"></span>
+           <li role="presentation" routerLinkActive="active">
+                <span routerLink="/app/cmtype/cmtypeuiconfig" style="display: none"></span>
                 <a id="nav_tab_cm_type_uiConfiguration" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" 
-                    uiSref="app.cmtype.cmtypeuiconfig.cmidentification" aria-controls="tab_disposition" role="tab">
+                    routerLink="/app/cmtype/cmtypeuiconfig/cmidentification" aria-controls="tab_disposition" role="tab">
                     {{vari[0].UI_CONFIG}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.cmtype.cmtyperelations" style="display: none"></span>
+            <li role="presentation" routerLinkActive="active">
+                <span routerLink="/app/cmtype/cmtyperelations" style="display: none"></span>
                 <a id="nav_tab_cm_type_relations" attr.title="{{vari[0].CM_TYPE_RELATIONS}}" class="inner_tab wrap-label" 
-                    uiSref="app.cmtype.cmtyperelations.cmtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+                    routerLink="/app/cmtype/cmtyperelations/cmtyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CM_TYPE_RELATIONS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.cmtype.cmtypenotifications" style="display: none"></span>
+            <li role="presentation" routerLinkActive="active">
+                <span routerLink="/app/cmtype/cmtypenotifications" style="display: none"></span>
                 <a id="nav_tab_cm_type_notifications" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" 
-                    uiSref="app.cmtype.cmtypenotifications.cmtypenotification" aria-controls="tab_disposition" role="tab">
+                    routerLink="/app/cmtype/cmtypenotifications/cmtypenotification" aria-controls="tab_disposition" role="tab">
                     {{vari[0].NOTIFICATIONS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_cm_type_relations" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" 
-                    uiSref="app.cmtype.cmtypecomments" aria-controls="tab_disposition" role="tab">
+                    routerLink="/app/cmtype/cmtypecomments" aria-controls="tab_disposition" role="tab">
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

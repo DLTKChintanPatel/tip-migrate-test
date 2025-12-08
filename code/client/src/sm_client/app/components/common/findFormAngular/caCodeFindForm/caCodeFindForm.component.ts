@@ -1,19 +1,32 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { CaCodeListRequestDTO } from '../../../../common/dataservice/dto/caCodeListRequestDTO.model';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CaCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caCodeListRequestDTO.model';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 
 @Component({
   selector: 'tip-ca-code-find-form',
-  templateUrl: './caCodefindForm.html'
+  templateUrl: './caCodefindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        FormsModule
+    ]
 })
 
 export class CaCodeFindFormComponent implements OnInit {
@@ -186,4 +199,4 @@ type CaFindFormDataType = {
     appliestoSpr?: boolean;
 }
 
-export type CaCodeFindFormEvent = GCaCode[];
+export type CaCodeFindFormEvent = GCaCode[];// Missing CommonModule export

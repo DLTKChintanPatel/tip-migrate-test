@@ -1,23 +1,30 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { RiWarningCommonController } from '../riWarningCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RiWarningCommonController } from '../RiWarningCommon.controller';
 import { RiWarningScheduleService } from './riWarningSchedule.service';
 import { RiWarningDomain } from '../riWarning.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AgentInfoDTO } from 'src/sm_client/app/common/dataservice/dto/agentInfoDTO.model';
 import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ri-warning-schedule',
-    templateUrl: './riWarningSchedule.html'
-  })
+    templateUrl: './riWarningSchedule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]})
 export class RiWarningSchedule extends RiWarningCommonController implements OnInit, OnDestroy {
     riWarningScheduleService: RiWarningScheduleService;
     domain: RiWarningDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     recordEdited: boolean;
     isRunOnceHidden: boolean;
@@ -39,12 +46,12 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
     interfaceServer: string[];
 
     constructor(riWarningScheduleService: RiWarningScheduleService, riWarningDomain: RiWarningDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riwarningschedule', uiRouter, riWarningDomain, tipSharedService);
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super('riwarningschedule', navigationService, riWarningDomain, tipSharedService, router);
         this.riWarningScheduleService = riWarningScheduleService;
         this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
     
     ngOnInit(): void {
@@ -70,7 +77,6 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
         this.isActiveDeactivateHidden = false;
         this.interfaceServer = [];
         this.screenIsViewOnly = this.domain.accessType != 'E';
-        this.queryData = {};
     }
 
     valueChanged() {

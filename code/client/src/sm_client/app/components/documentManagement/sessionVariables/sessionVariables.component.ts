@@ -1,20 +1,31 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { DmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { DmTypeFindFormComponent, dmTypeFindFormEvent } from "../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component";
+import { Router } from '@angular/router';import { DmTypeFindFormComponent, dmTypeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component";
 import { DocumentManagementController } from "../documentManagement.controller";
 import { SessionVariablesService } from "./sessionVariables.service";
 import { DmProcessDomain } from "../dmProcess/dmProcess.domain";
-import lodash from "lodash";
+import * as lodash from 'lodash';
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
 
 @Component({
 	selector: 'session-variables',
-    templateUrl: './sessionVariables.html'
-  })
+    templateUrl: './sessionVariables.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DmTypeFindFormComponent,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ],  })
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {
 
@@ -27,9 +38,9 @@ export class SessionVariables extends DocumentManagementController implements On
             this.dmTypeFindForm.componentSetter(e)
     }
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, private sessionVariablesService: SessionVariablesService, 
-            tipSharedService: TipSharedService, domain: DmProcessDomain) {
-        super('sessionVariables', angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, private sessionVariablesService: SessionVariablesService, 
+            tipSharedService: TipSharedService, domain: DmProcessDomain, router: Router) {
+        super('sessionVariables', angularDataService, navigationService, tipSharedService, router);
         this.domain = domain;
 
     }
@@ -51,7 +62,6 @@ export class SessionVariables extends DocumentManagementController implements On
     ngOnDestroy() : void {
         super.onDestroy();
     }
-
 
     updateSessionVars() {
         if (this.sessionVar.enableRev == 'T') {
@@ -135,9 +145,7 @@ export class SessionVariables extends DocumentManagementController implements On
                 })
     }
 
-
 }
-
 
  interface SessionVarType {
     enable?: string,
@@ -146,4 +154,4 @@ export class SessionVariables extends DocumentManagementController implements On
     enableRev?: any,
     initalRev?: any,
     time?: string
-}
+}// Missing CommonModule export

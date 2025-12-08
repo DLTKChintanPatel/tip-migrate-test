@@ -1,27 +1,36 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetLimitationFormViewService } from './assetLimitationFormView.service';
 import { AssetLimitationDomain } from '../assetLimitation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
     selector: 'asset-limitation-form-view',
-    templateUrl: './assetLimitationFormView.html'
+    templateUrl: './assetLimitationFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CapitalizeDirective
+  ]
 })
 export class AssetLimitationFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetLimitationFormViewService: AssetLimitationFormViewService;
     angularDataService: AngularDataService;
     domain: AssetLimitationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAssetLimitationRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +40,8 @@ export class AssetLimitationFormView extends BaseComponentController implements 
 
     constructor(assetLimitationFormViewService: AssetLimitationFormViewService, angularDataService: AngularDataService,
         assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter,  tipSharedService: TipSharedService) {
-        super("assetLimitationFormView", angularDataService, uiRouter, assetLimitationDomain, tipSharedService)
+        navigationService: NavigationService,  tipSharedService: TipSharedService, router: Router) {
+        super("assetLimitationFormView", angularDataService, navigationService, assetLimitationDomain, tipSharedService, router);
 
         this.assetLimitationFormViewService = assetLimitationFormViewService;
         this.domain = assetLimitationDomain;
@@ -84,7 +93,6 @@ export class AssetLimitationFormView extends BaseComponentController implements 
         });
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -95,13 +103,12 @@ export class AssetLimitationFormView extends BaseComponentController implements 
          return item.toolLimitationCode == record.toolLimitationCode;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,44 +1,56 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseFormViewService } from './exportLicenseFormView.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/AcExportLicense.model';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { Router } from '@angular/router';
+import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
 import { openTabFunction, showModal } from './../../../../utils/htmlComponentUtils';
-import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { ExportLicenseGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetRequestDTO.model';
 import { AcExportLicenseAudit } from 'src/sm_client/app/common/dataservice/domain/acExportLicenseAudit.model';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
-import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
-import { AcExportClassificationFindFormEvent, ExportClassificationFindFormComponent } from '../../../common/findFormAngular/exportClassificationFindForm/exportClassificationFindForm.component';
+import { AcExportClassificationFindFormEvent, ExportClassificationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/exportClassificationFindForm/exportClassificationFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
-import dxDataGrid from 'devextreme/ui/data_grid';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
     selector: 'export-license-form-view',
-    templateUrl: './exportLicenseFormView.html'
+    templateUrl: './exportLicenseFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        TipAttachmentBarComponent,
+        GridComponent,
+        ExportClassificationFindFormComponent,
+        DxHtmlEditorModule,
+        TipInfoDrilldownComponent
+    ]
 })
 export class ExportLicenseFormView extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -90,8 +102,8 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(private exportLicenseFormViewService: ExportLicenseFormViewService, exportLicenseDomain: ExportLicenseDomain, 
-        tipSharedService: TipSharedService) {
-        super("exportLicenseFormView", exportLicenseDomain, tipSharedService, exportLicenseFormViewService)
+        tipSharedService: TipSharedService, router: Router) {
+        super("exportLicenseFormView", exportLicenseDomain, tipSharedService, exportLicenseFormViewService, router)
 
         this.domain = exportLicenseDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -240,7 +252,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         };
         this.exportLicenseFormViewService.getExportLicenseAuditTrailData(params)
             .subscribe(data => {
-                $log.info('getExportLicenseAuditTrailData ', data);
+                // TODO: Fix hlog usage - $log.info('getExportLicenseAuditTrailData ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -265,7 +277,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         };
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (this.auditExportLicenseGridData.length > 0) {
                 if (keys.length == 0 && this.currentSelecteAuditExportLicenseRecord == null) {
@@ -283,12 +295,12 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.currentAuditExportLicenseRecordIndex = this.auditExportLicenseGridData.indexOf(e.selectedRowsData[0]);
             this.currentSelecteAuditExportLicenseRecord = this.auditExportLicenseGridData[this.auditExportLicenseGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (e.data) {
                     this.currentSelecteAuditExportLicenseRecord = e.data;
@@ -303,7 +315,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     }
 
     loadExpoLicenseData() {
-        $log.info('loadExpoLicenseData');
+        // TODO: Fix hlog usage - $log.info('loadExpoLicenseData');
         this.auditCommentAttachSettings.attachmentGrp = this.currentSelecteAuditExportLicenseRecord?.attachmentGrp;
         this.getAuditMemoText();
         let params: ExportLicenseGetRequestDTO = {
@@ -313,7 +325,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         };
         this.exportLicenseFormViewService.getExportLicenseData(params)
             .subscribe(data => {
-                $log.info('getExportLicenseData: ', data);
+                // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -395,7 +407,6 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
                 break;
         }
     }
-
 
     setMemoAndAttachment() : void {
         this.commentAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);

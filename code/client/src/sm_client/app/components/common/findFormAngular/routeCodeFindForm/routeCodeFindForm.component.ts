@@ -1,21 +1,34 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import lodash from 'lodash';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { FindFormRouteCodeRequestDTO } from '../../../../common/dataservice/dto/findFormRouteCodeRequestDTO.model';
-import { GetRouteOperationStepsForMassUpdateRequestDTO } from '../../../../common/dataservice/dto/getRouteOperationStepsForMassupdateRequestDTO.model';
+import { FindFormRouteCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormRouteCodeRequestDTO.model';
+import { GetRouteOperationStepsForMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRouteOperationStepsForMassupdateRequestDTO.model';
 import { RouteCodeDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeDTO.model';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 
 @Component({
   selector: 'tip-route-code-find-form',
-  templateUrl: './routeCodeFindForm.html'
+  templateUrl: './routeCodeFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        DxCheckBoxModule,
+        FormsModule
+    ]
 })
 
 export class RouteCodeFindFormComponent implements OnInit {
@@ -34,7 +47,7 @@ export class RouteCodeFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild('listGrid') findFormListGridComponent : FindFormGridComponent;
     @ViewChild('relationGrid') findFormRelationGridComponent: FindFormGridComponent;
-    
+
     isBUOracleERPIntegrated?: boolean = false;
     partNumberMRUValues: string[];
     ncNumberMRUValues: string[];
@@ -62,7 +75,7 @@ export class RouteCodeFindFormComponent implements OnInit {
 		let gridContainer = 'routeCodeListFindFormGridContainer';
         this.listGridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridListColumns(), 
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridListColumns(),
                                             this.multiSelect, this.routeCodeGridClickOK.bind(this), this.setRouteCodeRowData.bind(this)),
             "gridData":         []
         }
@@ -70,7 +83,7 @@ export class RouteCodeFindFormComponent implements OnInit {
         gridContainer = 'routeCodeRelationFindFormGridContainer';
         this.relationGridInfo = {
             "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridRelationColumns(), 
+            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridRelationColumns(),
                                             this.multiSelect),
             "gridData":         []
         }
@@ -289,7 +302,7 @@ export class RouteCodeFindFormComponent implements OnInit {
                 this.routeCodeRowData = this.listGridInfo.gridData[0];
                 this.loadRouteCodeStepOperations();
                 this.findFormComponent.navigateToListTab();
-                
+
                 // After navigating to list tab, ensure list grid is the active one in service
                 setTimeout(() => {
                     this.ensureListGridIsActive();
@@ -297,7 +310,7 @@ export class RouteCodeFindFormComponent implements OnInit {
             }
         });
     }
-    
+
     // Helper method to ensure list grid is the active grid in the service
     ensureListGridIsActive() {
         if (this.findFormListGridComponent && this.findFormListGridComponent.dataGrid) {
@@ -441,7 +454,6 @@ export class RouteCodeFindFormComponent implements OnInit {
         triStateCheckBoxToggled(event);
     }
 }
-
 
 type FindFormDataType = {
     routeCode?: string;

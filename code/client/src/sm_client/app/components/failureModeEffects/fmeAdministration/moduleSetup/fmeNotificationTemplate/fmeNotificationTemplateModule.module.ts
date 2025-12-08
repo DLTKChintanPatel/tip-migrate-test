@@ -1,16 +1,20 @@
 import { NgModule } from "@angular/core";
 import { GenericNotificationTemplateModule } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module";
-import { UIRouterModule } from "@uirouter/angular";
-import { fmeNotificationTemplateState } from "./fmeNotificationTemplate.state";
-import { FmeNotificationTemplateComponent } from "./fmeNotificationTemplate.component";
-
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 @NgModule({
     imports: [
         GenericNotificationTemplateModule,
-        UIRouterModule.forChild({
-            states: [ fmeNotificationTemplateState ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ FmeNotificationTemplateComponent ],
 })
-export class FmeNotificationTemplateModule { }
+export class FmeNotificationTemplateModuleModule {}

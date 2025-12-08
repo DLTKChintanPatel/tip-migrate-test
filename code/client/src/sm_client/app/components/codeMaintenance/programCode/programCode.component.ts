@@ -1,30 +1,38 @@
-// LINT_TAG 951C14430D46A56A5AFFDF6E829B3C6C371389972176C9E95B98900BA3BFF280
 'use strict';
-import $log from 'hlog';
+
+import { RouterModule, Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ProgramCodeCommonController} from "./programCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
-import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {Component, OnDestroy, OnInit} from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ProgramCodeDomain} from "./programCode.domain";
 import {ProgramCodeService} from "./programCode.service";
-import {ProgramCodeUpdateRequestDTO} from "../../../common/dataservice/dto/programCodeUpdateRequestDTO.model";
+import {ProgramCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/programCodeUpdateRequestDTO.model";
 
 @Component({
     selector: 'program-code',
     templateUrl: './programCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
-
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeService: ProgramCodeService;
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-    constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, uiRouter : UIRouter,
-                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
-        super('programCode', angularDataService, uiRouter, programCodeDomain, messageDialogBoxService, tipSharedService);
+
+    constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, navigationService : NavigationService,
+                tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+        super('programCode', angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService, router);
         this.programCodeService = programCodeService;
         this.angularDataService = angularDataService;
         this.domain = programCodeDomain;
@@ -61,7 +69,6 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
         this.programCodeService.saveUpdateProgramCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateProgramCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
@@ -128,7 +135,6 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
         this.programCodeService.saveUpdateProgramCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateProgramCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PROGRAM_CODE'));
@@ -155,7 +161,6 @@ export class ProgramCode extends ProgramCodeCommonController implements OnInit, 
 
                     this.programCodeService.saveUpdateProgramCode( params )
                         .subscribe( data => {
-                            $log.info( 'saveUpdateProgramCode: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.RStatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);

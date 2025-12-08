@@ -2,7 +2,7 @@ import { first, map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MessageDialogBox } from './messageDialogBox.component';
 
 @Injectable({

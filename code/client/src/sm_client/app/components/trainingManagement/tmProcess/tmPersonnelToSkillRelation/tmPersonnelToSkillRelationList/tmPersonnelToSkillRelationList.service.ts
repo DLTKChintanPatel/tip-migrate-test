@@ -20,7 +20,7 @@ export class TmPersonnelToSkillRelationListService {
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [{
-            alignment: 'center',
+    alignment: 'center',
             dataField: 'loginId',
             dataType:  'string',
             caption:   lang['LOGIN_ID']

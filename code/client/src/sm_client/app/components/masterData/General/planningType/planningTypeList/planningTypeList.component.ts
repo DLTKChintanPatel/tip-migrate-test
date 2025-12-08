@@ -1,31 +1,32 @@
-// LINT_TAG 8F75FFA31AC940BF2AD9B8256FEB6EFA5A503DEA0A99EFDBE83090B2922E5E39
 'use strict';
 
-
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { PlanningTypeDomain } from '../planningType.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {  GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from '../../../../tipBasicComponents/grid/grid.component'
-import {UIRouter} from '@uirouter/angular';
-
-
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
+import { NavigationService } from '../../../../../services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../components/common/enums-angular';
-import $log from 'hlog';
-import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
-
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
 import { PlanningTypeListService } from './planningTypeList.service';
-import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
-import lodash from 'lodash';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import * as lodash from 'lodash';
 @Component({
 	selector: 'planning-type-list',
-	templateUrl: './planningTypeList.html'
-  })
-
+	templateUrl: './planningTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class PlanningTypeList extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeListService: PlanningTypeListService;
     planningTypeListGridContainer: string;
@@ -35,19 +36,17 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
     domain: PlanningTypeDomain;
     planningTypeListGridConfig: TipGridConfig<any>;
     planningTypeGridHelper: GridHelper;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(planningTypeListService: PlanningTypeListService,
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("planningTypeList", planningTypeListService, messageDialogBoxService,uiRouter, planningTypeDomain, tipSharedService);
+    constructor(planningTypeListService: PlanningTypeListService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("planningTypeList", planningTypeListService, messageDialogBoxService,navigationService, planningTypeDomain, tipSharedService, router);
         this.planningTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PLANNING_TYPE_GRID_CONTAINER;
         this.planningTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.PLANNING_TYPE_GRID_GENERIC_NAME;
         this.planningTypeListService = planningTypeListService;
         this.originalGridData = [];
         this.domain = planningTypeDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();
@@ -102,7 +101,6 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -119,10 +117,9 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.masterdata.planningtype.planningtypeformview");
+                    this.navigate(['/app/masterdata/planningtype/planningtypeformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

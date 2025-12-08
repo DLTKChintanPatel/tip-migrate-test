@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ProcedureCodeList} from './procedureCodeList.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ProcedureCodeList } from './procedureCodeList.component';
 
-export const procedureCodeListState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.procedurecode.procedurecodelist",
-  url: "/procedurecodelist",
+export const procedureCodeListRoute: Route = {
+  path: 'procedurecodelist',
   component: ProcedureCodeList
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.procedurecode.procedurecodelist"
+UI-Router: url: "/procedurecodelist"
+Angular Router: path: "procedurecodelist"
+*/

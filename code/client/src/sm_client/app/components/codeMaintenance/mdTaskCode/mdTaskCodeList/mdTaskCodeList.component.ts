@@ -1,25 +1,29 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdTaskCodeListService } from './mdTaskCodeList.service';
 import {MdTaskCodeDomain, MdTaskCodeDomainEventTypes} from '../mdTaskCode.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model';
+import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
-
+import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
 @Component({
 	selector: 'md-task-code-list',
-	templateUrl: './mdTaskCodeList.html'
-  })
+	templateUrl: './mdTaskCodeList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent,
+        DxRadioGroupModule
+    ]
+})
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeListService: MdTaskCodeListService;
     domain: MdTaskCodeDomain;
@@ -31,8 +35,8 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
 
     constructor(mdTaskCodeListService: MdTaskCodeListService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCodeList", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("mdTaskCodeList", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService, router);
 
         this.mdTaskCodeListService = mdTaskCodeListService;
 
@@ -56,8 +60,8 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
             {
                 "id": "T",
                 "name": this.getVariMessage('POST_APPROVAL')
-            },
-        ];
+            }
+    ];
     }
     
     ngAfterViewInit() {

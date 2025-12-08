@@ -1,7 +1,10 @@
 // LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxChartComponent } from 'devextreme-angular';
 import lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
@@ -14,12 +17,19 @@ import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
 import { calculateTimeDifferenceInSeconds } from 'src/sm_client/app/utils/dateUtils';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 let standaloneController:any = null;
 
 @Component({
     selector: 'spc-past-results-details',
     templateUrl: './spcPastResultsDetails.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxChartModule,
+        FormsModule
+    ],
 })
 export class SpcPastResultsDetailsComponent extends BaseComponentController implements OnInit, OnDestroy{
     spcPastResultsDetailsService: SpcPastResultsDetailsService;
@@ -114,14 +124,14 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
 
-    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService){
+    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
         let name;
         if (spcPastResultsDomain.standalone) {
             name = "spcPastResultsDetailsStandalone";
         } else {
             name = "spcPastResultsDetailsNonStandalone";
         }
-        super(name, angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+        super(name, angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
         this.spcPastResultsDetailsService = spcPastResultsDetailsService;
         this.domain = spcPastResultsDomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -364,7 +374,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             } else {
                 this.runRange = [ 0, this.pointData.length - 1 ];
             }
-            
+
             // Convert x to string for discrete bar alignment (removes bar gaps)
             this.histogramBins = this.histogramBins.map(bin => ({
                 ...bin,
@@ -696,7 +706,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             //         color: color
             //     };
         // };
-        
+
         // this.histogramChart = {
         //     "dataSource":           this.histogramBins,
         //     "commonSeriesSettings": {
@@ -1081,8 +1091,8 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         const yRange = maxY - minY;
         const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRunData = {
-            "visualRange": [minY - padding, maxY + padding],  
-            "valueMarginsEnabled": false, 
+            "visualRange": [minY - padding, maxY + padding],
+            "valueMarginsEnabled": false,
             "constantLines": runChartConstantLines
         };
         this.customizePointRunData = (point) => {
@@ -1131,10 +1141,10 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         //         return { "color": point.value < specMin || point.value > specMax ? '#ff0000' : '#00ced1' };
         //     },
         //     "onPointClick": (e) => {
-                
+
         //         self.selectedPointData = lodash.cloneDeep(e.target.tag);
         //         showModal('#pointInfo');
-              
+
         //     },
         //     "legend": {
         //         "verticalAlignment":   "bottom",
@@ -1211,30 +1221,26 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         hideModal("#pointInfo");
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.uiRouter.stateService.go(
-                    'app.ipinspect.ipinspectident', 
-                    { 
-                        "ipsn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
-                        "sessionSn": spcSubgroupDTO.sessionSn,
+                this.navigate(['/app/ipinspect/ipinspectident'], {
+                        "ipsn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
+                        "sessionSn": spcSubgroupDTO.sessionSn
                     }
-                );
+                 );
                 break;
             case "RI":
-                this.uiRouter.stateService.go(
-                    'app.receivinginspection.receivinginspectionidentification', 
-                    { 
-                        "risn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/receivinginspection/receivinginspectionidentification'], {
+                        "risn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 );
                 break;
             default:
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
                 return;
         }
-    }    
+    }
 }
 
 

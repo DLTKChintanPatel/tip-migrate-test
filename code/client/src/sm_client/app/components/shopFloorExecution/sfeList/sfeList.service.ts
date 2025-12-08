@@ -747,8 +747,7 @@ export class SfeListService {
                 "alignment": 'center',
                 "dataField": 'stepQty',
                 "caption":   lang['STEP_QUANTITY']
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -1212,8 +1211,7 @@ export class SfeListService {
                 "alignment": 'center',
                 "dataField": 'nextWorkCenter',
                 "caption":   lang["NEXT_WORK_CENTER"],
-            },
-        ];
+            }];
         return columns;
     }
 

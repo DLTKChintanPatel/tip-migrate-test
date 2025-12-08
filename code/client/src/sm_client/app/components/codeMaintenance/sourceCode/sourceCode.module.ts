@@ -1,32 +1,37 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: UI-Router removed
 
-import { SourceCodeQueryModule } from './sourceCodeQuery/sourceCodeQuery.module';
-import { SourceCodeListModule } from './sourceCodeList/sourceCodeList.module';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+
+import { SourcecodequeryModule } from './sourceCodeQuery/sourceCodeQuery.module';
+import { SourcecodelistModule } from './sourceCodeList/sourceCodeList.module';
 import { SourceCodeFormViewModule } from './sourceCodeFormView/sourceCodeFormView.module';
 import { SourceCode }  from './sourceCode.component';
-import { sourceCodeState } from './sourceCode.state';
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+// MIGRATION: GenericCodeMaintenanceTabsModule import - this should be from a module file, not component
+// import { GenericCodeMaintenanceTabsModule } from './sourceCode.component';
+
 @NgModule({
-  imports: [
-    CommonModule,
-    UIRouterModule.forChild({
-      states: [
-        sourceCodeState
-      ]
-    }),
-    SourceCodeQueryModule,
-    SourceCodeListModule,
-    SourceCodeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ SourceCode ],
-  
+    imports: [
+        CommonModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        SourcecodequeryModule, SourcecodelistModule,
+        SourceCodeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule
+        // GenericCodeMaintenanceTabsModule // Commented out due to incorrect import
+        ,
+        SourceCode
+    ],
 })
 class SourceCodeModule { }
 

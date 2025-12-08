@@ -2,38 +2,42 @@
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
+import { Router } from '@angular/router';
 import lodash from 'lodash';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {NotificationService} from "../../../common/notification/notification.service";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {RICriteriaRecordDTO} from "../../../common/dataservice/dto/RICriteriaRecordDTO.model";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {RICriteriaRecordDTO} from "src/sm_client/app/common/dataservice/dto/rICriteriaRecordDTO.model";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
-import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component";
-import {TipSkillValidationComponent, SkillValidationParams} from "../../common/tipSkillValidation/tipSkillValidation.component";
-import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
-import {isNullOrEmpty, isNullOrUndefined, objectIsEmpty} from "../../../utils/objectUtils";
-import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
-import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component";
+import {TipSkillValidationComponent, SkillValidationParams} from "src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.component";
+import {TipSkillLevelOverrideComponent} from "src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.component";
+import {isNullOrEmpty, isNullOrUndefined, objectIsEmpty} from "src/sm_client/app/utils/objectUtils";
+import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
+import {AssetNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
-import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
+import { TipCritRecMeasurementPopUpComponent } from 'src/sm_client/app/components/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import { ReceivingInspectionCriteriaService } from './receivingInspectionCriteria.service';
 import { ReceivingInspectionService } from '../receivingInspection.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { RICriteriaAuxRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaAuxRequestDTO.model';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
@@ -55,7 +59,7 @@ import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFi
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
 import { ActionCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model';
-import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { CritAssetUsageEntryComponent } from 'src/sm_client/app/components/common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { DomSanitizer } from '@angular/platform-browser';
 import { areNonEmptyEqualStrings } from 'src/sm_client/app/utils/stringUtils';
 import { isValueInList } from 'src/sm_client/app/utils/listUtils';
@@ -65,7 +69,22 @@ let inputElem = null;
 
 @Component({
     selector: 'receiving-inspection-criteria',
-    templateUrl: './receivingInspectionCriteria.html'
+    templateUrl: './receivingInspectionCriteria.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        MemoTextFindFormComponent,
+        TipSkillLevelOverrideComponent,
+        CommonCriteriaFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipSkillValidationComponent,
+        AssetNumberFindFormComponent,
+        TipCritRecMeasurementPopUpComponent
+    ]
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultAttachSettings: TipAttachmentSettings;
@@ -189,7 +208,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     @ViewChild("customDataCalcGrid") customDataGrid: GridComponent;
     @ViewChild("riFaiDetailGrid") faiDetailDataGrid: GridComponent;
 
-
     @ViewChild('riInspectManageRows', { static: false }) riInspectManageRows: ElementRef;
     @ViewChild('riInsertCriteria', { static: false }) riInsertCriteria: ElementRef;
     @ViewChild('riFaiDetail', { static: false }) riFaiDetail: ElementRef;
@@ -197,10 +215,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     @ViewChild('riCustomModal', { static: false }) riCustomModal: ElementRef;
     @ViewChild('receivingInspectionCriteriaImageDiv', { static: false }) receivingInspectionCriteriaImageDiv: ElementRef;
 
-
     constructor ( public receivingInspectionCriteriaService: ReceivingInspectionCriteriaService, public receivingInspectionService: ReceivingInspectionService,
-                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer ) {
-        super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true);
+                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer, router: Router ) {
+        super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true, router);
         this.sanitizer = snaitizer;
     }
 
@@ -285,16 +302,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_RECEIVING_INSPECTION_CHANGES", (event) => {
-            console.log('🔧 [DEBUG] Criteria component received SAVE_RECEIVING_INSPECTION_CHANGES event', {
-                criteriaListLength: this.domain.RICriteriaListData?.length || 0,
-                selectedCriteria: this.domain.selectedCriteria?.riResultPk || null,
-                isInAutoAcceptMode: this.isInAutoAcceptMode,
-                modifiedRowsCount: this.currentModifiedRICriteriaPKList?.length || 0,
-                modifiedPks: this.currentModifiedRICriteriaPKList,
-                timestamp: new Date().toISOString()
-            });
-            let rows: RICriteriaRecordDTO[] = [];
-            
+                        let rows: RICriteriaRecordDTO[] = [];
+
             if (this.isInAutoAcceptMode) {
                 // In auto-accept mode, save all rows with machine data changes
                 for (var j = 0 ; j < this.domain.RICriteriaListData.length ; j++) {
@@ -309,7 +318,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 // This fixes the issue where criteria changes aren't saved during doSkipLot
                 for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
                     const criteriaRow = this.domain.RICriteriaListData[i];
-                    
+
                     // Check if this row has been modified by looking at the tracking list
                     if (this.currentModifiedRICriteriaPKList.includes(criteriaRow.riNumResultPk)) {
                         rows.push(criteriaRow);
@@ -319,7 +328,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         rows.push(criteriaRow);
                     }
                     // During auto-completion, also include the last edited row
-                    else if (this.domain.isInitiationCompleting && this.lastEditedRow && 
+                    else if (this.domain.isInitiationCompleting && this.lastEditedRow &&
                              criteriaRow.riResultPk == this.lastEditedRow.riResultPk) {
                         rows.push(criteriaRow);
                     }
@@ -512,7 +521,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.fieldReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup || this.domain.readOnlyRiRecord ||
                             (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
         this.canEditCriteriaGridAndResults = !this.fieldReadOnly;
-        
+
         // Don't make fields read-only if we're in initiation mode with status "S"
         if (this.domain.isInitiationStarted && this.getInspStatus() == 'S') {
             // Keep fields editable during initiation with "S" status
@@ -531,7 +540,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         } else {
             // Call setEditingStatus which now checks isInitiationStarted
             this.setEditingStatus();
-            
+
             // If we're in initiation mode with "S" status, ensure criteria are editable
             if ((this.domain.isInitiationStarted || this.domain.isPendingInitialization) && this.getInspStatus() == 'S') {
                 this.canEditCriteriaGridAndResults = true;
@@ -544,7 +553,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         await this.loadAuxillaryData();
         this.domain.previewCriteria = false;
-        
+
         // Reset the pending initialization flag after criteria is successfully loaded
         // This ensures we keep track of initialization state only until criteria is displayed
         if (this.domain.isPendingInitialization && this.getInspStatus() == 'S') {
@@ -553,7 +562,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             // isPendingInitialization will only be set to true again if cancellation happens
             this.domain.isPendingInitialization = false;
         }
-        
+
         setTimeout(() => {
             this.loading = false;
         }, 300);
@@ -780,7 +789,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         return canContinue;
     }//
 
-
     countRIResultRows(riResultPk: number): number {
         let count = 0;
         let self = this;
@@ -829,7 +837,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 }
             }
         };
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -889,7 +897,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                     // e.editorOptions.disabled = true;
                     e.cancel = true;
-                } else {                            
+                } else {
                     if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
                         e.editorOptions.onFocusIn =  (e1) => {
                             if (!(e1.component.option("opened")) && !this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
@@ -906,7 +914,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         e.editorOptions.onKeyDown = (args) => {
                             if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                                 const parsedVal = parseFloat(args.event.target.value);
-                                const isValueChanged = (e.row.data.measure != parsedVal);                                
+                                const isValueChanged = (e.row.data.measure != parsedVal);
                                 e.row.data.measure = parsedVal;
                                 if (isNaN(e.row.data.measure)) {
                                     e.row.data.measure = null;
@@ -958,7 +966,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         };
                     }
                     e.editorOptions.onValueChanged = (args) => {
-                        this.lastEditedRow = e.row.data; 
+                        this.lastEditedRow = e.row.data;
                         if (this.hasValidationPassed(e.row.data.critCode, e.row.data.riResultPk)) {
                             if (e.dataField == "serialNum") {
                                 $log.info('onValueChanged', args);
@@ -1251,7 +1259,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     checkPieceSerialCombo(serialNumber, piece, critCode, critType) {
         let result = true;
         let skipValidationForCritType: string[] = ['X', 'I'];
-        
+
         if (this.inspectionData.riRecord.isSerialized === "T") {
             for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.selectedCriteriaIndex != i && this.domain.RICriteriaListData[i].critCode == critCode
@@ -2213,8 +2221,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    
-
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.customDataCalcGridContainer);
         gridConfig.columns = this.receivingInspectionCriteriaService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {}, this.retrievalMethods);
@@ -2225,7 +2231,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             'editing.allowUpdating': 'true'
         };
         gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { 
+        gridConfig['editing'] =  {
             "mode": 'cell',
             "allowUpdating": !this.fieldReadOnly
         };
@@ -2560,7 +2566,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         });
     }
 
-    
     duplicateSnCheckValidation() {
         //Duplicate SN Check on Crit
         return new Promise((resolve, reject) => {
@@ -2661,20 +2666,20 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             rowPks: rowData?.map(r => r.riResultPk) || [],
             timestamp: new Date().toISOString()
         });
-        
+
         // CRITICAL FIX: Allow saving if we have any rows to save, regardless of lastEditedRow
         // This fixes the issue where modified criteria aren't saved during doSkipLot
         if (!rowData?.length) {
             console.log('🔧 [DEBUG] saveMultiRow returning early - no rows provided');
             return true;
         }
-        
+
         // Enhanced validation: Check if any of the provided rows are actually modified
-        const hasModifiedRows = rowData.some(row => 
+        const hasModifiedRows = rowData.some(row =>
             this.currentModifiedRICriteriaPKList.includes(row.riNumResultPk) ||
             (this.lastEditedRow && row.riResultPk === this.lastEditedRow.riResultPk)
         );
-        
+
         if (!hasModifiedRows && !this.isInAutoAcceptMode) {
             console.log('🔧 [DEBUG] saveMultiRow returning early - no modified rows detected');
             return true;
@@ -2696,7 +2701,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         // CRITICAL FIX: Use domain data as fallback when inspectionData is not available
         // This happens during auto-completion when inspectionData hasn't been loaded yet
         const riRecord = this.inspectionData?.riRecord || this.domain.riIdentRec?.riRecord;
-        
+
         console.log('🔧 [DEBUG] saveMultiRow riRecord resolution', {
             hasInspectionData: !!this.inspectionData?.riRecord,
             hasDomainData: !!this.domain.riIdentRec?.riRecord,
@@ -2705,7 +2710,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             businessUnit: riRecord?.businessUnit,
             timestamp: new Date().toISOString()
         });
-        
+
         if (!riRecord || !riRecord.risn) {
             console.log('🔧 [ERROR] saveMultiRow cannot proceed - no riRecord data available', {
                 hasInspectionData: !!this.inspectionData?.riRecord,
@@ -2796,7 +2801,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             row.critIs100PctRequired = element.critIs100PctRequired;
                             row.standardDeviation = element.standardDeviation;
                             row.mean = element.mean;
-                        }  
+                        }
                 }
             }
             this.domain.originalCriteriaGridData = lodash.cloneDeep(this.domain.RICriteriaListData) ?? [];
@@ -2886,7 +2891,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     async showNextCriteriaWarningMessage(rowData: RICriteriaRecordDTO[]): Promise<boolean> {
         if (!this.domain.savedDataConfirmMsgs?.length) {
             return this.saveFunction(rowData);
-          
+
         }
         let key = this.domain.savedDataConfirmMsgs[0][0];
         let ekey = this.domain.savedDataConfirmMsgs[0][1];
@@ -3049,7 +3054,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
         }
 
-        this.tipSharedService.angularDataService.getInspectMachineFuncResponse(url, params).then(data=>{
+        this.tipSharedService.angularDataService.getInspectMachineFuncResponse(url, params).then((data: any)=>{
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -3260,7 +3265,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     commonCriteriaFindFormGridClickOK ( rowData ) {
         this.insertCriteriaObj.commonCriteria = rowData[0].critCode;
     }
-    
+
     openStandardRemarks(): void {
         this.memoTextFindForm.loadComponent().then((element) => {
             const copyToAttachmentDTO: AttachmentRequestDTO = {

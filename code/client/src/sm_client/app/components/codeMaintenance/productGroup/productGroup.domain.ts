@@ -1,12 +1,12 @@
-// LINT_TAG 3B97FB382AC607472A4D92F4033DE239DF74CF263CDC23D6790CB8E63BC0A580
 'use strict'
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
 import { isNull } from 'lodash';
-export type ProductGroupDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
+export type ProductGroupDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';
 
 @Injectable({
     providedIn: 'root'
@@ -107,7 +107,6 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     public setCurrentRecordIndex(currentRecordIndex: number): void {
         this.currentRecordIndex = currentRecordIndex;
     }
-
 
     clear () {
         this.active = true;

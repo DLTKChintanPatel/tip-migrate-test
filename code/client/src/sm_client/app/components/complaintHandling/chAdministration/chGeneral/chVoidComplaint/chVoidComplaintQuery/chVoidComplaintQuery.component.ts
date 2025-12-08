@@ -1,38 +1,51 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import moment from 'moment';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import * as lodash from 'lodash';
+import { Component, ViewChild} from '@angular/core';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChVoidComplaintQueryService } from './chVoidComplaintQuery.service';
 import {ChVoidComplaintDomain} from '../chVoidComplaint.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GetChVoidComplaintRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getChVoidComplaintRequestDTO.model';
-
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { SourceCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/sourceCodeFindForm/sourceCodeFindForm.component';
 import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { ComplaintFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/complaintFindForm/complaintFindForm.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'ch-void-complaint-query',
-	templateUrl: './chVoidComplaintQuery.html'
-  })
-export class ChVoidComplaintQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './chVoidComplaintQuery.html',
+    standalone: true,
+    imports: [
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryComponent,
+        PartNumberFindFormComponent,
+        SourceCodeFindFormComponent,
+        CustomerFindFormComponent,
+        ComplaintFindFormComponent
+    ]
+})
+export class ChVoidComplaintQuery extends BaseComponentController {
     chVoidComplaintQueryService: ChVoidComplaintQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
@@ -41,14 +54,14 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
     @ViewChild(ComplaintFindFormComponent) complaintFindForm: ComplaintFindFormComponent;
 
     constructor(chVoidComplaintQueryService: ChVoidComplaintQueryService, angularDataService: AngularDataService, 
-        chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chVoidComplaintQuery", angularDataService, uiRouter, chVoidComplaintDomain, tipSharedService);
+        chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("chVoidComplaintQuery", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService, router);
         
         this.chVoidComplaintQueryService = chVoidComplaintQueryService;
         this.angularDataService = angularDataService;
         this.domain = chVoidComplaintDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -57,7 +70,7 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
         this.selectAllOpenStatus();
     }
 
-    ngOnInit(): void {
+    onInit(): void {
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
@@ -66,12 +79,8 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
         })
     }
 
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         if (this.objectIsEmpty(this.domain.queryData.selectedStatus)) {
             this.messageDialogBoxService.show(this.getVariMessage('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING'), MESSAGE_DIALOG_BOX.OK);
             return;
@@ -123,7 +132,7 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
         };
         this.chVoidComplaintQueryService.chGetVoidComplaintList(params)
             .subscribe(data => {
-                $log.info('chVoidComplaintList: ', data);
+                // TODO: Fix hlog usage - $log.info('chVoidComplaintList: ', data);
                 if (data?.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

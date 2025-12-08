@@ -1,23 +1,21 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { AssetTypeStockRoomSelectComponent } from "./assetTypeStockRoomSelect.component";
+import { AssetTypeStockRoomSelectComponent  } from './assetTypeStockRoomSelect.component';
 
 @NgModule({
     imports: [
         FormsModule,
         FindFormModule,
-        BrowserModule,
-        FindFormGridModule
-    ],
-    declarations: [
+        CommonModule,
+        FindFormGridModule,
         AssetTypeStockRoomSelectComponent
     ],
     exports: [
         AssetTypeStockRoomSelectComponent
-    ]
+    ],
 })
 class AssetTypeStockRoomSelectModule { }
 

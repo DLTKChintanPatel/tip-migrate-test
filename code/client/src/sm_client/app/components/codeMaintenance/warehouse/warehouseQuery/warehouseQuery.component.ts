@@ -1,42 +1,52 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehouseQueryService } from "./warehouseQuery.service";
-import { LocationFindFormComponent } from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
 import { GetWarehouseListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWarehouseListRequestDTO.model";
-import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'warehouse-query',
     templateUrl: './warehouseQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LocationFindFormComponent
+    ]
 })
-
 export class WarehouseQuery extends WarehouseCommonController implements OnInit, OnDestroy{
     warehouseQueryService: WarehouseQueryService;
     angularDataService: AngularDataService;
     domain: WarehouseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
 
     constructor(warehouseQueryService: WarehouseQueryService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("warehouseQuery", angularDataService, uiRouter, warehouseDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("warehouseQuery", angularDataService, navigationService, warehouseDomain, tipSharedService, router);
         this.warehouseQueryService = warehouseQueryService;
         this.angularDataService = angularDataService;
         this.domain = warehouseDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
-
     }
 
     ngOnInit(): void {
@@ -48,7 +58,6 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     }
 
     queryData() {
-        $log.info('queryData');
         let params : GetWarehouseListRequestDTO = {
             "warehouse":    this.domain.queryData.warehouse,
             "location":     this.domain.queryData.location,
@@ -58,16 +67,15 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
             "includeChild": this.domain.includeChild
         };
 
-        if (!(this.domain.queryData.reqBaanAutomation == undefined || this.domain.queryData.reqBaanAutomation == null)) {
+        if (!isNullOrUndefined(this.domain.queryData.reqBaanAutomation)) {
             params.reqBaanAutomation = this.domain.queryData.reqBaanAutomation ? 'T' : 'F';
         }
-        if (!(this.domain.queryData.autoCompleteReceiver == undefined || this.domain.queryData.autoCompleteReceiver == null)) {
+        if (!isNullOrUndefined(this.domain.queryData.autoCompleteReceiver)) {
             params.autoCompleteReceiver = this.domain.queryData.autoCompleteReceiver ? 'T' : 'F';
         }
 
         this.warehouseQueryService.getWarehouseList(params)
             .subscribe(data => {
-                $log.info('warehouseList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -87,7 +95,6 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     }
 
     clearQuery() {
-        $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.active = true;
     }

@@ -5,7 +5,7 @@ import lodash from 'lodash';
 import moment from 'moment';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
@@ -15,23 +15,24 @@ import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
 import { RiResultSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riResultSaveRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { MemoTextFindFormComponent, MemoTextFindFormResponse } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
-import { TipZoomMemoFormComponent, ZoomElementDataType } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { MemoTextFindFormComponent, MemoTextFindFormResponse } from 'src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';
@@ -112,7 +113,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     acceptingRiTransactPkList: number[];
     changedNonTraceableOpenQuantity: number;
     linkedNCExist: boolean;
-    
+
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     riNcHistory = new LazyLoadedChildHelper<RiNcHistory>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -121,12 +122,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
     @ViewChild("inspectorsRemarksAttachment") inspectorsRemarksAttachment: TipAttachmentBarComponent;
     @ViewChild("faiScopeAttachment") faiScopeAttachment: TipAttachmentBarComponent;
-    
 
-    constructor(public receivingInspectionService: ReceivingInspectionService, 
-        public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain,
-        notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super('resultRi', receivingInspectionService, domain, notificationService, tipSharedService, true);
+    constructor(public receivingInspectionService: ReceivingInspectionService, public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain, notificationService: NotificationService, public tipSharedService: TipSharedService, protected router: Router) {
+        super('resultRi', receivingInspectionService, domain, notificationService, tipSharedService, true, router);
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.riFirstArticle = {};
@@ -261,11 +259,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
                         (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.traceableresult')) {
-                        this.uiRouter.stateService.go('app.receivinginspection.traceableresult');
+                        this.navigate(['/app/receivinginspection/traceableresult']);
                     }
                 } else {
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.nontraceableresult')) {
-                        this.uiRouter.stateService.go('app.receivinginspection.nontraceableresult');
+                        this.navigate(['/app/receivinginspection/nontraceableresult']);
                     }
                 }
                 this.updateGrid();
@@ -546,8 +544,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     return true;
                 } else if (this.name == "traceableResultRI") {
                     if (isNullOrEmpty(criteria.serialNum) && (
-                        !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode) 
-                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().heatCode) 
+                        !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode)
+                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().heatCode)
                         || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().dateCode))
                     ) {
                         return true;
@@ -564,10 +562,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
         // Check if this is FAI scenario with items accepted but incomplete setup
-        const isFaiWithAcceptedItems = this.riFirstArticle && 
+        const isFaiWithAcceptedItems = this.riFirstArticle &&
                                        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted > 0 &&
                                        this.riFirstArticle.faiComplete === 'F';
-        
+
         if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0 && !isFaiWithAcceptedItems) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
@@ -593,7 +591,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }).catch(err => { });
         } else {
             this.performInspectionComplete(ignoreRequiredToolValidation);
-        }  
+        }
     }
 
     performInspectionComplete(ignoreRequiredToolValidation?: boolean){
@@ -1416,7 +1414,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         for (let i = 0; i < rowData.length; i++) {
             if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
-                
+
                 saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
             }
             $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
@@ -1522,7 +1520,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
-        
+
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -1553,8 +1551,6 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         // };
         gridConfig.stateStoring = this.failedCriteriaListGridHelper?.initGridStateStoring();
         gridConfig.toolbar = this.failedCriteriaListGridHelper?.getToolBarConfig(gridConfig.columns);
-        
-
 
         return gridConfig;
     }
@@ -1707,8 +1703,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
-        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
-        criteriaList.forEach(criterion => {           
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = [];
+        criteriaList.forEach(criterion => {
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if(this.domain.riSetup.critInstToNc == 'T') {
                 let attachment = {
@@ -1777,7 +1773,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let riRecord = Object.assign({}, this.domain.riIdentRec.riRecord);
         riRecord.qtyInsp = qtyInsp;
         riRecord.qtyMrb = qtyMrb;
-        let propertyMap: Map<string, string>; 
+        let propertyMap: Map<string, string>;
         let objMap = {
             "ncRecNum":             "receiverNum",
             "ncPn":                 "partNumber",
@@ -1815,7 +1811,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         for (const [key, value] of Object.entries(objMap)) {
             propertyMap.set(key, value);
           }
-          
+
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
         let params: LinkedNcCreationParams = {
             "parentRecord":      riRecord,     //Object from where you want to copy data to NC identification
@@ -1936,7 +1932,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.saveRiResult(this);
         this.loadData();
         setTimeout(() => {
-            this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
         }, 0);
     }
 
@@ -1952,7 +1948,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             element.showFindForm(false, true, copyToAttachmentDTO);
         });
     }
-    
+
     memoTextFindFormGridClickOK(data: MemoTextFindFormResponse): void {
         let rowData = this.domain.modifiedRiIdentRec.riRecord;
         if (data.textAction == 'P' && rowData) {

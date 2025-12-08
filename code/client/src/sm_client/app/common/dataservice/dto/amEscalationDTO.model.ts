@@ -1,6 +1,5 @@
 import { BaseDTO } from "./baseDTO.model";
 
-
 export interface AmEscalationDTO extends BaseDTO {
      amRecordPk?: number;
      amsn?: number;

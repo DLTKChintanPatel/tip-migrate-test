@@ -1,53 +1,59 @@
-// LINT_TAG DABB9834E95C4123EF0B30E644D106CF7AECE18135D26BE43BF9742A67711757
 'use strict';
-import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { UIRouter } from "@uirouter/angular";
-import $log from 'hlog';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from './../designAuthority.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityQueryService } from './designAuthorityQuery.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
     selector: 'design-authority-query',
-    templateUrl: './designAuthorityQuery.html'
+    templateUrl: './designAuthorityQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityQueryService: DesignAuthorityQueryService;
     angularDataService: AngularDataService;
     domain: DesignAuthorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
-    constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('designAuthorityQuery', angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('designAuthorityQuery', angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
         this.designAuthorityQueryService = designAuthorityQueryService;
         this.angularDataService = angularDataService;
         this.domain = designAuthorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
-        });
     }
  
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {
             designAuthority: null,
             description: null,
@@ -57,7 +63,6 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params = {
             "designAuthority": this.domain.queryData.designAuthority,
             "description":     this.domain.queryData.description,
@@ -67,7 +72,6 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         };
         this.designAuthorityQueryService.getDesignAuthorityList( params ).toPromise()
             .then( data => {
-                $log.info( 'getDesignAuthorityList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

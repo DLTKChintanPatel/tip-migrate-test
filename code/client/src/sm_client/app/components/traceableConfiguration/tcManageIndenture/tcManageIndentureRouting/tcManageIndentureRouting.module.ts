@@ -1,25 +1,26 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
-import {UIRouterModule} from "@uirouter/angular";
-import {tcManageIndentureRoutingState} from "./tcManageIndentureRouting.state";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {tcManageIndentureRoutingState} from [state file];
 import {TcManageIndentureRoutingComponent} from "./tcManageIndentureRouting.component";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                tcManageIndentureRoutingState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         GridModule,
+        TcManageIndentureRoutingComponent
     ],
-
-    declarations: [ TcManageIndentureRoutingComponent ],
-    
 })
 
 class TcManageIndentureRoutingModule { }

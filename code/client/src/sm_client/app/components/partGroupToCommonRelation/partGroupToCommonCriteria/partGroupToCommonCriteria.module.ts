@@ -1,36 +1,41 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from '../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceFormViewModule } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
-import { PartGroupToCommonCriteria } from './partGroupToCommonCriteria.component';
-import { partGroupToCommonCritState } from './partGroupToCommonCriteria.state';
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular';
-import { CommonCriteriaFindFormModule } from './../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
-import { GridModule } from './../../tipBasicComponents/grid/grid.module';
-import { WarehouseFindFormModule } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
-import { OperationFindFormModule } from '../../common/findFormAngular/operationFindForm/operationFindForm.module';
+import { CommonCriteriaFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
 
 @NgModule({
     imports: [
-      GridModule,
-      DxTextBoxModule,
-      CommonModule,
-      CommonCriteriaFindFormModule,
-      WarehouseFindFormModule,
-      OperationFindFormModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
-      GenericCodeMaintenanceFormViewModule,
-      UIRouterModule.forChild({
-        states: [
-            partGroupToCommonCritState
-        ]
-      }),
+        GridModule,
+        DxTextBoxModule,
+        CommonModule,
+        CommonCriteriaFindFormModule,
+        WarehouseFindFormModule,
+        OperationFindFormModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [PartGroupToCommonCriteria]
-  })
+})
 
  class PartGroupToCommonCritModule { }
 

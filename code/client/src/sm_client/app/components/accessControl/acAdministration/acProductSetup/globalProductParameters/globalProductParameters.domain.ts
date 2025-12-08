@@ -1,12 +1,13 @@
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
-import {TabInfo} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {
     TipAttachmentBarComponent,
-} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
-import lodash from "lodash";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
+import * as lodash from 'lodash';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type GlobalProductParametersDomainEventTypes = 'HISTORY_RECORD_CHANGED'
     | 'RESET_COMMENT_ATTACHMENT'
@@ -81,32 +82,32 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
         return [
             {
                 "name": "activation",
-                "url": "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparametersactivation",
                 "title": "ACTIVATION"
             },
             {
                 "name": "companySetup",
-                "url": "app.accesscontrol.globalproductparameters.globalproductparameterscompanysetup",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparameterscompanysetup",
                 "title": "COMPANY_SETUP"
             },
             {
                 "name": "passwordRequirements",
-                "url": "app.accesscontrol.globalproductparameters.globalproductparameterspasswordrequirements",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparameterspasswordrequirements",
                 "title": "PASSWORD_REQUIREMENTS"
             },
             {
                 "name": "dmviewerlist",
-                "url": "app.accesscontrol.globalproductparameters.globalproductparametersdmviewerlist",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparametersdmviewerlist",
                 "title": "DM_VIEWER_LIST"
             },
             {
                 "name": "comments",
-                "url": "app.accesscontrol.globalproductparameters.globalproductparameterscomment",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparameterscomment",
                 "title": "COMMENTS"
             },
             {
                 "name": "history",
-                "url": "app.accesscontrol.globalproductparameters.globalproductparametershistory",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparametershistory",
                 "title": "HISTORY",
                 "isVisible":this.showHistory.bind(this)
             }

@@ -1,15 +1,24 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeService } from './../../fmeType.service';
+import { Router } from '@angular/router';import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from './../../fmeType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLoadedChildHelper';
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'fme-notification',
-    templateUrl: './fmeNotification.html' 
+    templateUrl: './fmeNotification.html' ,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormComponent
+    ]
 })
 export class FmeNotificationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;
@@ -19,8 +28,8 @@ export class FmeNotificationComponent extends FmeTypeCommonController implements
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super("fmeNotification", domain, tipSharedService, fmeTypeService);
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, router: Router) {
+        super("fmeNotification", domain, tipSharedService, fmeTypeService, router);
     }
     
     ngOnInit(): void {
@@ -44,4 +53,4 @@ export class FmeNotificationComponent extends FmeTypeCommonController implements
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

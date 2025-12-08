@@ -1,4 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GSetupModule } from '../../../dataservice/dto/gSetupModule.model';
@@ -8,7 +10,13 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'enabled-modules',
-    templateUrl: './enabledModules.html'
+    templateUrl: './enabledModules.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 export class EnabledModulesComponent implements OnInit {
     @Input() scope: AppComponent;
@@ -76,4 +84,4 @@ export class EnabledModulesComponent implements OnInit {
         ];
         return columns;
     }
-}
+}// Missing CommonModule export

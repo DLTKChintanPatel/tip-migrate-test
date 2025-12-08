@@ -1,39 +1,50 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmDepartmentToApprovalRelationFormViewService } from './dmDepartmentToApprovalRelationFormView.service';
 import { DmDepartmentToApprovalRelationDomain } from '../dmDepartmentToApprovalRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentsRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GDepartmentToAprovalRelationsDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRelationsDetailsDTO.model';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import DataSource from 'devextreme/data/data_source';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'dm-department-to-approval-relation-form-view',
-    templateUrl: './dmDepartmentToApprovalRelationFormView.html'
+    templateUrl: './dmDepartmentToApprovalRelationFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    DxTextBoxModule,
+    GridComponent,
+    ReassigneeFindFormComponent,
+    TipAttributeDirectivesModule
+  ]
 })
 export class DmDepartmentToApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService;
     angularDataService: AngularDataService;
     domain: DmDepartmentToApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: GDepartments;
     vari: any[];
     readOnly: boolean;
@@ -52,8 +63,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     }
     constructor(dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService, 
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("dmDepartmentToApprovalRelationFormView", tipSharedService.angularDataService, uiRouter, dmDepartmentToApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("dmDepartmentToApprovalRelationFormView", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService, router);
 
         this.dmDepartmentToApprovalRelationFormViewService = dmDepartmentToApprovalRelationFormViewService;
         this.domain = dmDepartmentToApprovalRelationDomain;
@@ -122,9 +133,8 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     changeSelectedRow() { 
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedRelation], false);
-        $log.info(this.domain.currentSelectedRelation);
+        // TODO: Fix hlog usage - $log.info(this.domain.currentSelectedRelation);
      }
-
 
     getDmDeptToLoginRelGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.relationGridInfo.gridContainer);
@@ -144,13 +154,13 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.originalRelationGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRelation;
@@ -173,7 +183,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentRelationGridResults = items;
                             if (!this.firstLoad) {
                                 this.changeSelectedRow();
@@ -310,7 +320,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     }
 
     openInsertMultiple() {
-        $log.info("openInsertMultiple");
+        // TODO: Fix hlog usage - $log.info("openInsertMultiple");
         this.insertMultiple = true;
         this.reassignFindForm
         .loadComponent()
@@ -331,10 +341,10 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
     }
 
     openFindForm(rowIndex) {
-        $log.info("openFindForm: ", rowIndex);
+        // TODO: Fix hlog usage - $log.info("openFindForm: ", rowIndex);
         if (!this.domain.recordEdited || this.domain.currentSelectedRelation == this.domain.currentRelationGridResults[rowIndex]) {
             this.insertMultiple = false;
-            $log.info("insertMultiple: ", this.insertMultiple);
+            // TODO: Fix hlog usage - $log.info("insertMultiple: ", this.insertMultiple);
             this.reassignFindForm
             .loadComponent()
             .then(element => {

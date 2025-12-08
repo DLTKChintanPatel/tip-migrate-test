@@ -1,15 +1,17 @@
 'use strict';
 import { Injectable } from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
 import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model';
-import { UIRouter } from '@uirouter/core';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DmTaskPlanTemplateDomainEventTypes = DomainEventTypes;
 
 @Injectable({
@@ -35,10 +37,10 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
     fromModule: string;
     fromModuleChanged: boolean;
 
-    constructor (private uiRouter : UIRouter) {
+    constructor (private navigationService : NavigationService) {
         super();
         this.buIndependent = false;
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.dmtaskplantemplate", "TASK_PLAN_TEMPLATE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/dmtaskplantemplate", "TASK_PLAN_TEMPLATE");
         this.clear();
     }
 
@@ -51,7 +53,7 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
     }
 
     clear () {
-        this.fromModule = this.uiRouter.globals.params.module;
+        this.fromModule = this.navigationService.getCurrentParams().module;
         this.menuAccessKey = '';
         if (lodash.isEqual(this.fromModule, 'DM')) {
             this.menuAccessKey = 'DMfrmGTaskPlanTemplates657';

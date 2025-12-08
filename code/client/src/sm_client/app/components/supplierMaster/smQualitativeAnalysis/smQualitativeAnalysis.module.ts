@@ -1,11 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { SmQualitativeAnalysisComponent } from "./smQualitativeAnalysis.component";
-import { smQualitativeAnalysisState } from "./smQualitativeAnalysis.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -13,11 +18,13 @@ import { smQualitativeAnalysisState } from "./smQualitativeAnalysis.state";
         FormsModule,
         GridModule,
         TipAttachmentBarModule,
-        UIRouterModule.forChild({
-          states: [smQualitativeAnalysisState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [SmQualitativeAnalysisComponent],
-    exports: []
+    exports: [],
 })
 export class SmQualitativeAnalysisModule {}

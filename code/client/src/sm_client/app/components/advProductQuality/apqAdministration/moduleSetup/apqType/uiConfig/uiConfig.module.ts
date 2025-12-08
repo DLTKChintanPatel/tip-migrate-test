@@ -1,9 +1,15 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
-import { apqTypeUiConfigState } from './uiConfig.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ApqTypeUiConfig } from './uiConfig.component';
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { ApqTypeUiConfigApqIdentificationModule } from './uiConfigApqIdentification/uiConfigApqIdentification.module';
@@ -11,21 +17,17 @@ import { ApqTypeUiConfigApqProcessingModule } from './uiConfigApqProcessing/uiCo
 import { ApqTypeUiConfigApqClosureModule } from './uiConfigApqClosure/uiConfigApqClosure.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
-    UIRouterModule.forChild({
-      states: [
-        apqTypeUiConfigState
-      ]
-    }),
-    ApqTypeUiConfigApqIdentificationModule,
-    ApqTypeUiConfigApqProcessingModule,
-    ApqTypeUiConfigApqClosureModule
-  ],
-  declarations: [ ApqTypeUiConfig ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        ApqTypeUiConfigApqIdentificationModule,
+        ApqTypeUiConfigApqProcessingModule,
+        ApqTypeUiConfigApqClosureModule,
+        ApqTypeUiConfig
+    ],
 })
 class ApqTypeUiConfigModule { }
 

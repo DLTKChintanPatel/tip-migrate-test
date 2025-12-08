@@ -1,21 +1,34 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { ProgramToPlanApprovalRelationDomain } from "./programToPlanApprovalRelation.domain";
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'program-to-plan-approval-relation',
-    templateUrl: './programToPlanApprovalRelation.html'
-  })
+    templateUrl: './programToPlanApprovalRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;
 
     constructor(programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("programToPlanApprovalRelation", tipSharedService.angularDataService, uiRouter, programToPlanApprovalRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("programToPlanApprovalRelation", tipSharedService.angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService, router);
 
         this.domain = programToPlanApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;

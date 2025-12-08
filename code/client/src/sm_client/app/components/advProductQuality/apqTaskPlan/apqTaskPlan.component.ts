@@ -1,20 +1,23 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
-import $log from 'hlog';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality.domain";
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTaskPlanService } from "./apqTaskPlan.svc";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { compareDateWithoutTime, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -28,12 +31,12 @@ import { GTaskPlanTemplateDTO } from "src/sm_client/app/common/dataservice/dto/g
 import { GTaskPLanTemplateListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPLanTemplateListRequestDTO.model";
 import { GTaskPlanTemplateLowerDetailsDTO } from "src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
-import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from "../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component";
+import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component";
 import moment from "moment";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { ApqTaskPlanSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTaskPlanSaveRequestDTO.model";
 import { ApqTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/apqTaskPlanDTO.model";
@@ -42,7 +45,7 @@ import { ApqTypeTaskPlanTempRelDTO } from "src/sm_client/app/common/dataservice/
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { ValueChangedEvent as NumberBoxValueChangedEvent } from "devextreme/ui/number_box";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
 import { TipTaskPlanCommonComponent, ReasonDateExtendedModalClosedEvent } from "../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component";
@@ -50,8 +53,20 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 
 @Component({
+    selector: 'apq-task-plan',
     templateUrl: "./apqTaskPlan.html",
-    selector: 'apq-task-plan'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        ReassigneeFindFormComponent,
+        DmTaskCodeFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipZoomMemoFormComponent
+    ]
 })
 export class ApqTaskPlanComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: ApqTaskPlanComponent;
@@ -144,12 +159,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.taskPlanCommonComponent.componentSetter(element);
     }
     
-    constructor(public angularDataService: AngularDataService, public uiRouter: UIRouter,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService,
-        private apqTaskPlanService: ApqTaskPlanService) {
-        super( 'apqTaskPlan', angularDataService, uiRouter, domain, tipSharedService, notificationService, advProductQualityService);
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqTaskPlanService: ApqTaskPlanService, router: Router) {
+        super( 'apqTaskPlan', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
 
         this.apqTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_CONTAINER;
         this.apqTaskPlanGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_GENERIC_NAME;
@@ -191,7 +202,17 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.setEditorConfigTaskDescription();
         this.setEditorConfigForTaskResults();
         this.initializeScreen(false);
-        this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
+        
+        // Check if vari exists before using it in grid configuration
+        if (this.vari) {
+            this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
+        } else {
+            // Wait for language to be ready, then initialize
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.vari = this.angularDataService.returnLanguage();
+                this.apqTaskPlanGridConfig = this.getApqTaskPlanGridConfig();
+            });
+        }
     }
 
     initializeScreen(loadGridData: boolean) {
@@ -270,12 +291,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
                 this.selectedApqTaskPlanRowIndex = this.selectedApqTaskPlanRowIndex ? this.selectedApqTaskPlanRowIndex : 0;
-                $log.info("selecting from contentReady", this.selectedApqTaskPlanRowIndex);
+                // TODO: Fix hlog usage - $log.info("selecting from contentReady", this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex >= 0)
                     e.component.selectRowsByIndexes([this.selectedApqTaskPlanRowIndex]);
                 else if (this.apqTaskPlanGridData && this.apqTaskPlanGridData.length > 0) {
@@ -297,13 +318,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             if (e.data && this.isTaskCompleted(e.data)) {
                 e.cancel = true;
                 return;
             }
             let currentRow = e.component.getRowIndexByKey( e.key );
-            $log.info("onEditingStart: ", currentRow, this.selectedApqTaskPlanRowIndex);
+            // TODO: Fix hlog usage - $log.info("onEditingStart: ", currentRow, this.selectedApqTaskPlanRowIndex);
             if ( this.selectedApqTaskPlanRowIndex !== currentRow ) {
                 if (this.isModified && this.isTaskPlanGridCellUpdating) {
                     // if a record modified and we select an editing cell then selection event was triggering before update completed
@@ -311,7 +332,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     // so we will select the row after update is successful
                     this.indexNeedsToBeSelectedAfterUpdate = currentRow;
                 } else {
-                    $log.info("selecting from Editing Start", currentRow);
+                    // TODO: Fix hlog usage - $log.info("selecting from Editing Start", currentRow);
                     e.component.selectRowsByIndexes([currentRow]);
                 }
             }
@@ -322,7 +343,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 } else if ((e.column.dataField == 'daysRequired' && e.data.dateActionDue)
                     || (e.column.dataField == 'dateActionDue' && e.data.daysRequired && e.data.daysRequired > 0)
                     || (e.column.dataField == 'dateExtended' && !e.data.dateActionDue)) {
-                    $log.info("cancel edit ", e.data);
+                    // TODO: Fix hlog usage - $log.info("cancel edit ", e.data);
                     e.cancel = true;
                 } else if ((e.column.dataField == 'dateCompleted' && !this.isOkToCompleteTask(this.currentSelectedTask))) {
                     e.cancel = true;
@@ -333,7 +354,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.islastSelectedTypeOpen = GridHelper.handleMutualExclusiveSelection(
                 e,
                 (row) => this.isTaskCompleted(row),
@@ -342,14 +363,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowsData.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey( e.selectedRowsData[0] );
-                $log.info("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
+                // TODO: Fix hlog usage - $log.info("Selection Changed: ", currentRow, this.selectedApqTaskPlanRowIndex);
                 if (this.selectedApqTaskPlanRowIndex !== currentRow && currentRow != -1) {
                     this.selectedApqTaskPlanRowIndex = currentRow;
                     if (this.isModified && !this.isGridRowForceSelected) {
                         e.component.saveEditData().then( () => {
                             this.triggerTaskPlanSave().then( (isSaved) => {
                                 if (isSaved) {
-                                    $log.info("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
+                                    // TODO: Fix hlog usage - $log.info("selecting from selectionChanged", this.selectedApqTaskPlanRowIndex);
                                     e.component.selectRowsByIndexes([currentRow]);
                                     this.updateViews();
                                 }
@@ -363,14 +384,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoved', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoved', e );
             e.component.saveEditData();
             this.isModified = true;
             this.triggerTaskPlanSave();
         };
 
         gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'rowPrepared', e );
+            // TODO: Fix hlog usage - $log.info( 'rowPrepared', e );
             if ( e.rowType != 'data' ) {
                 return;
             }
@@ -400,7 +421,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         gridConfig.onCellClick = (e) => {
             if (e.data) {
-                $log.info( 'onCellClick', e );
+                // TODO: Fix hlog usage - $log.info( 'onCellClick', e );
                 GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
                 if (e.column && (!e.column.type || e.column.type != "selection")) {
                     e.component.selectRowsByIndexes( [e.rowIndex] );
@@ -409,13 +430,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
 
         gridConfig.onRowUpdated = ( e ) =>{
-            $log.info( 'onRowUpdated', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdated', e );
             let rowNeedsToBeUpdate = this.apqTaskPlanGridData.find(taskPlan => this.checkIfTaskPlansAreSame(taskPlan, e.data));
             if (rowNeedsToBeUpdate) {
                 lodash.merge(rowNeedsToBeUpdate, e.data);
             }
             if (this.indexNeedsToBeSelectedAfterUpdate != -1) {
-                $log.info("selecting from Row Updated", this.selectedApqTaskPlanRowIndex);
+                // TODO: Fix hlog usage - $log.info("selecting from Row Updated", this.selectedApqTaskPlanRowIndex);
                 e.component.selectRowsByIndexes([this.indexNeedsToBeSelectedAfterUpdate]);
             }
             this.indexNeedsToBeSelectedAfterUpdate = -1;
@@ -429,7 +450,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
         };
         gridConfig.onRowUpdating = ( e ) =>{
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             this.isModified = true;
             this.isTaskPlanGridCellUpdating = true;
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
@@ -736,7 +757,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             return firstValueFrom(this.apqTaskPlanService.saveApqTaskPlans(request)).then(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return false
+                    return false;
                 } else {
                     this.forceLoadApqTaskRelatedMemo = true;
                     this.isModified = false;
@@ -925,8 +946,14 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (dataGrid) {
             dataGrid.deselectAll();
         }
-        this.apqTaskCodeGridConfig = this.getApqTaskCodeGridConfig();
-        showModal('#ApqTaskCodeModal');
+        const gridConfig = this.getApqTaskCodeGridConfig();
+        if (gridConfig) {
+            this.apqTaskCodeGridConfig = gridConfig;
+            showModal('#ApqTaskCodeModal');
+        } else {
+            console.warn('Unable to open APQ Task Code Modal - language variables not loaded');
+            return;
+        }
         if (this.apqTaskCodeGridData && this.apqTaskCodeGridData.length > 0) {
             dataGrid.selectRows([this.apqTaskCodeGridData[0]], false ).then(() => {
                 setTimeout(()=> {
@@ -938,6 +965,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     getApqTaskCodeGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqTaskCodeGridContainer);
+        
+        // Safety check to prevent errors if vari is not yet loaded
+        if (!this.vari || !this.vari[0]) {
+            console.warn('Language variables not loaded yet for APQ Task Code Grid');
+            return null;
+        }
+        
         gridConfig.columns = this.apqTaskPlanService.getApqTaskCodeGridColumns(this.vari[0]);
         gridConfig.selection = {
             "mode": "multiple",
@@ -1113,8 +1147,16 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     // Task Plan Template Grid Section
     openTaskPlanTemplateGrid() {
         if (this.taskPlanTemplateUpper.length == 0) {
-            this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
-            this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+            const upperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
+            const lowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
+            
+            if (!upperGridConfig || !lowerGridConfig) {
+                console.warn('Unable to initialize Task Plan Template Grid - language variables not loaded');
+                return;
+            }
+            
+            this.taskPlanTemplateUpperGridConfig = upperGridConfig;
+            this.taskPlanTemplateLowerGridConfig = lowerGridConfig;
             let params: GTaskPLanTemplateListRequestDTO = {
                 "RStatus":      "A",
                 "appliesToAPQ": "T",
@@ -1135,6 +1177,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     getTaskPlanTemplateUpperGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
+        
+        // Safety check to prevent errors if vari is not yet loaded
+        if (!this.vari || !this.vari[0]) {
+            console.warn('Language variables not loaded yet for Task Plan Template Upper Grid');
+            return null;
+        }
+        
         gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1151,6 +1200,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     getTaskPlanTemplateLowerGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
+        
+        // Safety check to prevent errors if vari is not yet loaded
+        if (!this.vari || !this.vari[0]) {
+            console.warn('Language variables not loaded yet for Task Plan Template Lower Grid');
+            return null;
+        }
+        
         gridConfig.columns = this.apqTaskPlanService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
         gridConfig.paging = {
             "pageSize": 5
@@ -1249,7 +1305,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     navBackToApqProcessing() {
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.uiRouter.stateService.go('app.advproductquality.apqprocessing');
+            this.navigate(['/app/advproductquality/apqprocessing']);
         });
     }
 
@@ -1260,7 +1316,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
         this.apqTaskPlanService.getApqTaskPlanList( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1651,7 +1706,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         if (eventType != "stateChange") {
             super.cleanup(eventType, transitionInfo);
         } else if (this.isModified && transitionInfo.goingToState != transitionInfo.leavingState) {

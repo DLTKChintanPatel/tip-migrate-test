@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { AmEscalationDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AmEscalationDomainEventTypes = DomainEventTypes;
 
@@ -35,13 +35,13 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmEscalation389';
-        this.tabInfoList = this.getDefaultTabInfoList("app.amescalation", "FORM");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/amescalation", "FORM");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
@@ -63,7 +63,6 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
-
 
     clear () {
         this.queryData = {};
@@ -175,7 +174,6 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     }
 
 }
-
 
 interface QueryType {
     auditTypeQuery?: string;

@@ -1,8 +1,9 @@
-// LINT_TAG 11FA582F7611855F6E051EA4B37056FC4D2CE445E349285DBD9B2D63823FFBE0
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
 import { TmBusinessUnitService } from './tmBusinessUnit.svc';
@@ -10,7 +11,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipInfoDrilldownComponent } from '../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { JobCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/jobCodeFindForm/jobCodeFindForm.component';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -33,7 +34,18 @@ import { CellClickEvent } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'tm-business-Unit',
-    templateUrl: './tmBusinessUnit.html'
+    templateUrl: './tmBusinessUnit.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        LocationFindFormComponent,
+        JobCodeFindFormComponent,
+        SupplierFindFormComponent,
+        PersonnelIdFindFormComponent,
+        TipInfoDrilldownComponent
+    ],    
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -74,8 +86,8 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     selectedDataIndex: number;
     fromModule: string;
     
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmBusinessUnitService: TmBusinessUnitService, tipSharedService: TipSharedService) {
-        super('tmBusinessUnit', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmBusinessUnitService: TmBusinessUnitService, tipSharedService: TipSharedService, router: Router) {
+        super('tmBusinessUnit', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService, router);
         this.domain = tmPersonnelMasterDomain;
         this.tmBusinessUnitService = tmBusinessUnitService;
         this.tmBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_MASTER_BU_GRID_CONTAINER;
@@ -345,9 +357,8 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 "dataField":    'businessUnit',
                 "dataType":     'string',
                 "caption":      lang['BUSINESS_UNIT']
-            },
-
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -639,11 +650,11 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                super.cleanup();
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

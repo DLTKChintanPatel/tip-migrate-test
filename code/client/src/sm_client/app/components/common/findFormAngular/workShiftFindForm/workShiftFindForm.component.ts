@@ -1,18 +1,29 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { WorkShiftFindFormRequestDTO } from '../../../../common/dataservice/dto/workShiftFindFormRequestDTO.model';
+import { WorkShiftFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workShiftFindFormRequestDTO.model';
 import { TmWorkShift } from 'src/sm_client/app/common/dataservice/domain/tmWorkShift.model';
 
 @Component({
   selector: 'tip-work-shift-find-form',
-  templateUrl: './workShiftFindForm.html'
+  templateUrl: './workShiftFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent
+    ]
 })
 
 export class WorkShiftFindFormComponent implements OnInit {
@@ -71,8 +82,8 @@ export class WorkShiftFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'rstatus',
                 caption:   this.lang.ACTIVE,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }
@@ -127,4 +138,4 @@ type FindFormDataType = {
     workShiftDesc?: string;
 }
 
-export type WorkShiftFindFormEvent = TmWorkShift[];
+export type WorkShiftFindFormEvent = TmWorkShift[];// Missing CommonModule export

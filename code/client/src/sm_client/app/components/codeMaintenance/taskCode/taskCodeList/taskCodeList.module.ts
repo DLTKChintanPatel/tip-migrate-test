@@ -1,27 +1,28 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { TaskCodeListState } from './taskCodeList.state';
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { TaskCodeList } from './taskCodeList.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common'; 
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { DxDataGridModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    GridModule,
-    FormsModule,
-    DxCheckBoxModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    UIRouterModule.forChild({
-      states: [
-        TaskCodeListState
-      ]
-    }),
-  ],
-  declarations: [TaskCodeList]
+    imports: [
+        DxDataGridModule,
+        FormsModule,
+        DxCheckBoxModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TaskCodeList
+    ],
 })
 class TaskCodeListModule { }
 

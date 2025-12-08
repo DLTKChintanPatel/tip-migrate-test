@@ -1,7 +1,10 @@
 "use strict";
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmPersonnelToSkillRelationCommonController } from "../tmPersonnelToSkillRelationCommon.controller";
 import { TmSkillRelationListService } from "./tmSkillRelationList.service";
 import { TmPersonnelToSkillRelationDomain } from "../tmPersonnelToSkillRelation.domain";
@@ -31,8 +34,9 @@ import { SkillToEmpTestRecord } from 'src/sm_client/app/common/dataservice/dto/s
 import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmpHist.model';
 import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { isNullOrUndefined } from '../../../../../utils/objectUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 export interface FrequencyObject {
     frequency: number;
@@ -41,7 +45,17 @@ export interface FrequencyObject {
 
 @Component({
     selector: 'tm-skill-relation-list',
-    templateUrl: './tmSkillRelationList.html'
+    templateUrl: './tmSkillRelationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        SkillLevelFindFormComponent
+    ],    
 })
 export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillRelationListGridContainer: string;
@@ -98,8 +112,8 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     constructor(public tmSkillRelationListService: TmSkillRelationListService,
         public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService,
         public domain: TmPersonnelToSkillRelationDomain,
-        public tipSharedService: TipSharedService) {
-            super("tmSkillRelationList", tmPersonnelToSkillRelationService, domain, tipSharedService);
+        public tipSharedService: TipSharedService, router: Router) {
+            super("tmSkillRelationList", tmPersonnelToSkillRelationService, domain, tipSharedService, router);
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -131,18 +145,17 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.isMultiSelectedSkillLevel = false;
         this.refreshMapSource();
         this.frequencyMap = new Map();
-        
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.loadListData();
         });
 
-        this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
+        // TODO: Replace with Angular Router guard - this.uiRouter.transitionService.onBefore({to: "**"}, transition => {
             if ( this.domain.dataChanged ) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
-                return false;
+                // return false; // Commented out for Angular Router
             }
-        });
+        //});
 
         this.loadListData();
     }
@@ -173,14 +186,14 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.initAttachmentBars();
     }
     
-    refreshMapSource() {
+    refreshMapSource(): void {
         this.mapSource = new DataSource({
             "store":    this.tmSkillRelationListGridData.slice(),
             "paginate": false
         });
     }
 
-    initAttachmentBars () {
+    initAttachmentBars(): void {
         this.commentAttachmentSetting = {
             "isViewOnly":          this.isTmSkillRelationByPersonnelViewOnly(),
             "moduleType":          "TM",
@@ -211,7 +224,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         this.domain.allAttachmentBarComponents = [this.commentsAttachmentmentComponent, this.commentsAuditAttachmentmentComponent];
     }
 
-    loadListData(selectedRelationIndex?: number, newRecIndex?: number) {
+    loadListData(selectedRelationIndex?: number, newRecIndex?: number): void {
         if (!objectIsEmpty(this.domain.selectedListRow) && this.domain.selectedListRow.pisn > 0) {
             this.tmSkillRelationListGridData = [];
             this.selectedRelationIndex = selectedRelationIndex ? selectedRelationIndex : 0;
@@ -234,7 +247,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    listGetGridConfig() {
+    listGetGridConfig(): TipGridConfig<SkillRelationRecord> {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.tmSkillRelationListService.getListGridColumns( this.vari[0], this.isTmSkillRelationByPersonnelViewOnly() );
         gridConfig.columnAutoWidth = true;
@@ -253,7 +266,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
             let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
@@ -283,7 +296,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
             if (filter || sortOptions) {
                 this.mapSource.load().then((items) => {
-                    $log.info('My filtered datasource', items);
+                    // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                     this.domain.tmSkillRelationListData = items;
                     if (this.newRecIndex == -1) {
                         this.newRecIndex = this.tmSkillRelationListGridData?.length > 0? 0: -1;
@@ -298,14 +311,14 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         };
 
         gridConfig.onRowUpdated = (e) =>{
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             e.data.isNewOrModified = true;
             this.dataChanged();
         };
 
         let superOnCellClick = gridConfig.onCellClick;
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (!this.domain.dataChanged) {
                 e.component.selectRows(e.data, false);
                 superOnCellClick(e);
@@ -381,7 +394,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             
             if(e.parentType == 'dataRow' && e.dataField == 'dateSkillObtained') {
                 e.editorOptions.onValueChanged = (args: any) => {
@@ -391,28 +404,27 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             }
         };
 
-
         gridConfig.stateStoring = this.tmSkillRelationListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.tmSkillRelationListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
-    dataChanged () {
+    dataChanged(): void {
         if ( !this.isTmSkillRelationByPersonnelViewOnly() ) {
             this.isGridDataModified = true;
             this.domain.dataChanged = true;
         }
     }
 
-    columnValueChanged(e, fieldName: string) {
+    columnValueChanged(e: any, fieldName: string): void {
         e.editorOptions.onValueChanged = (args) => {
-            $log.info('onValueChanged', args);
+            //, TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             this.dataChanged();
         };
     }
 
-    addRowSkillRecord() {
+    addRowSkillRecord(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             let row = {
                 "GSkillsToEmpPk":      0,
@@ -461,7 +473,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         });
     }
 
-    deleteRowFromGrid( ) {
+    deleteRowFromGrid(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             setTimeout(() => {
                 let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
@@ -469,7 +481,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 if ( selectedRows ) {
                     let rowKeys = dataGrid.getSelectedRowKeys();
                     lodash.forEach( rowKeys, ( row ) => {
-                        $log.info( 'clickDelete row', row );
+                        // TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
                         this.tmSkillRelationListGridData = this.tmSkillRelationListGridData.filter(tmSkillRelationGridItem => !lodash.isEqual(tmSkillRelationGridItem, row));
                     } );
                     this.commentAttachmentSetting.attachmentGrp = 0;
@@ -480,7 +492,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         });
     }
 
-    deleteWarn() {
+    deleteWarn(): void {
         let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
@@ -492,7 +504,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    openSkillLevelFindFormModal(index) {
+    openSkillLevelFindFormModal(index: number): void {
         this.isMultiSelectedSkillLevel = false;
         if (!this.isTmSkillRelationByPersonnelViewOnly()) {
             this.gridDataKey = undefined;
@@ -509,7 +521,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    skillLevelFindFormGridClickOK(selectedRowData: SkillLevelFindFormEvent | GInspSkillLevel[]) {
+    skillLevelFindFormGridClickOK(selectedRowData: SkillLevelFindFormEvent | GInspSkillLevel[]): void {
 
         for(let i=0; i < selectedRowData.length; i++) {
             let frequencyObject: FrequencyObject = {
@@ -555,7 +567,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    checkIfSameRecordExist(valueToBeMatched) {
+    checkIfSameRecordExist(valueToBeMatched: string): boolean {
         for (let i = 0;i < this.tmSkillRelationListGridData.length;i++) {
             if (valueToBeMatched == this.tmSkillRelationListGridData[i].skillLevel && this.tmSkillRelationListGridData[i].gskillsToEmpPk > 0) {
                 return true;
@@ -564,7 +576,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         return false;
     }
 
-    saveDataToDb() {
+    saveDataToDb(): void {
         if (this.validateSavingData()) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
@@ -599,7 +611,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    cancelChange() {
+    cancelChange(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.disableAddRemove = false;
             this.selectedSkillRowData.isCommentTextRevised = 'F';
@@ -607,7 +619,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         });
     }
 
-    loadSkillRelatedData() {
+    loadSkillRelatedData(): void {
         this.loadTestGridData();
         this.initAttachmentBars();
         this.commentAttachmentSetting.attachmentGrp = !objectIsEmpty(this.selectedSkillRowData) ? this.selectedSkillRowData.attachmentGrp : 0;
@@ -638,7 +650,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    commentAttachmentSaveEvent(attachmentGrp: number) {
+    commentAttachmentSaveEvent(attachmentGrp: number): void {
         let row = this.selectedSkillRowData;
         if (this.targetRow) {
             row = this.targetRow;
@@ -649,7 +661,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    commentsChanged() {
+    commentsChanged(): void {
         if (!objectIsEmpty(this.selectedSkillRowData)) {
             this.selectedSkillRowData.isCommentTextRevised = "T";
             this.selectedSkillRowData.commentText = this.commentsText;
@@ -659,7 +671,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     // Test Result
 
-    openTestResultModal() {
+    openTestResultModal(): void {
         this.currentDate = this.getCurrentDate();
         this.testModalRecord = {};
         this.testModalRecord.testScore = this.selectedSkillRowData.testScore;
@@ -671,12 +683,12 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         showModal("#testResultModal");
     }
 
-    getCurrentDate() {
+    getCurrentDate(): string {
         let currentDate = dateToFrmtDateYyyyMmDd(new Date());
         return currentDate;
     }
 
-    testResultModalClickOk() {
+    testResultModalClickOk(): void {
         let dataGrid = this.tmSkillRelationListGridComponent.getGridInstance();
         // let selectedRow = dataGrid.getKeyByRowIndex(this.selectedRelationIndex);
         let selRowData = dataGrid.getSelectedRowsData();
@@ -689,12 +701,12 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     //validation
-    validateSavingData() {
+    validateSavingData(): boolean {
         let isValid = true;
         for (let i = 0;i < this.tmSkillRelationListGridData.length && isValid;i++) {
             if (this.tmSkillRelationListGridData[i].isNewOrModified) {
                 this.tmSkillRelationListGridData[i].commentText = this.removeHeadAndBodyTagsFromHTML(this.tmSkillRelationListGridData[i].commentText);
-                // this.tmSkillRelationListGridData[i].skillReq = (this.tmSkillRelationListGridData[i].skillReq == true || this.tmSkillRelationListGridData[i].skillReq == "T") ? "T" : "F"; //TODO:
+                // this.tmSkillRelationListGridData[i].skillReq = (this.tmSkillRelationListGridData[i].skillReq == true || this.tmSkillRelationListGridData[i].skillReq == "T") ? "T" : "F";
                 if (!this.tmSkillRelationListGridData[i].skillLevel) {
                     this.showWarningMessage("PLEASE_ENTER_SKILL_LEVEL");
                     isValid = false;
@@ -705,11 +717,10 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 }
             }
         }
-        
         return isValid;
     }
 
-    dateSkilledObtainedValidate(record: SkillRelationRecord) {
+    dateSkilledObtainedValidate(record: SkillRelationRecord): boolean {
         if (record.dateSkillObtained || record.dateSkillExpires || record.dateExtended) {
 
             if (record.testingReq == 'T' && (record.testResult == 'F' || !record.dateTested)) {
@@ -737,14 +748,12 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                 return false;
             }
 
-
-            
         }
         return true;
     }
 
     // Mutiple Insert
-    openSkillLevelFindFormMultiple() {
+    openSkillLevelFindFormMultiple(): void {
         if (!this.isTmSkillRelationByPersonnelViewOnly()) {
             this.isMultiSelectedSkillLevel = true;
             this.skillLevelFindForm.loadComponent().then(component => {
@@ -753,7 +762,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    skillLevelFindFormGridMutipleClickOK(selectedRowData: SkillLevelFindFormEvent) {
+    skillLevelFindFormGridMutipleClickOK(selectedRowData: SkillLevelFindFormEvent): void {
         this.isMultiSelectedSkillLevel =  false;
         if (selectedRowData) {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
@@ -819,7 +828,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     // test grid data
-    testResultGetGridConfig() {
+    testResultGetGridConfig(): TipGridConfig<SkillToEmpTestRecord> {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.tmSkillRelationListService.getTestResultListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -838,7 +847,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
 
@@ -847,7 +856,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         return gridConfig;
     }
 
-    loadTestGridData() {
+    loadTestGridData(): void {
         if (!objectIsEmpty(this.selectedSkillRowData) && this.selectedSkillRowData.skillLevel) {
             let params: SkillRelationListByPersonnelCommonRequestDTO = {
                 "pisn":         this.domain.selectedListRow.pisn,
@@ -865,7 +874,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     }
 
     // Audit Trail
-    loadAuditTrailData() {
+    loadAuditTrailData(): void {
         this.commentsTextAudit = "";
         if (!objectIsEmpty(this.selectedSkillRowData)) {
             let params: SkillRelationListByPersonnelCommonRequestDTO = {
@@ -886,7 +895,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    getEmpToSkillLevelHistoryListGridConfig() {
+    getEmpToSkillLevelHistoryListGridConfig(): TipGridConfig<GSkillsToEmpHist> {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.tmSkillRelationListService.getListGridColumns( this.vari[0], true );
         gridConfig.columnAutoWidth = true;
@@ -904,11 +913,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         // gridConfig.pageSize = 10;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.getAuditCommentAndAttchmentGrp();
             }
@@ -919,7 +928,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         return gridConfig;
     }
 
-    getAuditCommentAndAttchmentGrp() {
+    getAuditCommentAndAttchmentGrp(): void {
         let dataGrid = this.tmEmpToSkillHistListGridComponent.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.commentsTextAudit = "";
@@ -947,11 +956,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         }
     }
 
-    getEditorConfigForComments() {
+    getEditorConfigForComments(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -964,7 +973,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
 
-    isCommentsReadOnly() {
+    isCommentsReadOnly(): boolean {
         let isReadOnly = true;
         if (!objectIsEmpty(this.selectedSkillRowData)) {
             isReadOnly = this.isTmSkillRelationByPersonnelViewOnly() ;
@@ -972,7 +981,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         return isReadOnly;
     }
 
-    getEditorConfigForCommentsAudit() {
+    getEditorConfigForCommentsAudit(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -983,11 +992,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         setHtmlConfigToComponent(this.commentsAuditHtmlEditorComponent, editorConfig);
     }
 
-    getAllDateFieldsOfTmSkillRelation() {
+    getAllDateFieldsOfTmSkillRelation(): string[] {
         return [ 'dateSkillObtained', 'dateSkillExpires', 'dateModified', 'dateExtended', 'dateTested' ];
     }
 
-    convertDate() {
+    convertDate(): void {
         let allDateFields = this.getAllDateFieldsOfTmSkillRelation();
         this.tmSkillRelationListGridData.forEach(tmSkill => {
             allDateFields.forEach(dateField => {
@@ -996,7 +1005,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         });
     }
 
-    onSkillLevelValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData) {
+    onSkillLevelValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
         options.setValue(e.value ? e.value.toUpperCase() : '');
         this.dataChanged();
         let params: FindFormSkillLevelRequestDTO = {
@@ -1019,11 +1028,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         });
     }
 
-    showWarningMessage(message: string) {
+    showWarningMessage(message: string): void {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
     }
 
-    objectIsEmpty(obj: any) {
+    objectIsEmpty(obj: any): boolean {
         let isEmpty = objectIsEmpty(obj);
         return isEmpty;
     }
@@ -1060,12 +1069,12 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         return true;
     }
 
-    checkFrequencyRecord(frequencyObject: FrequencyObject): boolean{
+    checkFrequencyRecord(frequencyObject: FrequencyObject): boolean {
         if (!isObjectNullOrEmpty(frequencyObject) && ((frequencyObject.frequency && frequencyObject.frequencyType != 'N') || frequencyObject.frequencyType == 'N')) {
             return true;
         }
         else {
-            this.tipSharedService.messageDialogBoxService.show('PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+            this.tipSharedService.messageDialogBoxService.show('PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP', MESSAGE_DIALOG_BOX.OK).then(() => { 
                 setTimeout(() => {
                     this.tmSkillRelationListGridComponent.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, 'dateSkillObtained')
                  }, 100);

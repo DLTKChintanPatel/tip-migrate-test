@@ -1,15 +1,16 @@
 // LINT_TAG 29D250A1D42B218201E777C06D95BB57DC7C714832767461DB2FC9A50D876296
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { TmSetup } from 'src/sm_client/app/common/dataservice/domain/tmSetup.model';
-import { DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
-import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { QueryBuilderField, QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 import { PaginatedGridDomain } from '../../../tipBasicComponents/grid/paginatedGrid.domain';
 
 export type TmPersonnelMasterDomainEventTypes = DOMAIN_EVENT_TYPES.RECORD_CHANGED |
@@ -53,7 +54,7 @@ export class TmPersonnelMasterDomain extends PaginatedGridDomain<TmPersonnelDTO,
     qfQuery: QueryBuilderQueryType;
     revisionInfo: RevisionInfo = {};
     newBuRecord: boolean;
-    
+
     constructor () {
         super();
         this.buIndependent = true;

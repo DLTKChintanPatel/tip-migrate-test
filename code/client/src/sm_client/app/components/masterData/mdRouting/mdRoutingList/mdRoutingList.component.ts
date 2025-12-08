@@ -2,7 +2,10 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import DataSource from 'devextreme/data/data_source';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -25,7 +28,12 @@ import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 @Component({
     selector: 'md-routing-list',
     templateUrl: './mdRoutingList.html',
-})
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 export class MdRoutingListComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;
     angularDataService: AngularDataService;
@@ -39,8 +47,8 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
     customStore: CustomStore;
     @ViewChild('gridListComponent', { static: false }) gridListComponent: GridComponent;
 
-    constructor(mdRoutingListService : MdRoutingListService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdRoutingComponent: MdRoutingComponent){
-        super("mdRoutingList", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingListService : MdRoutingListService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdRoutingComponent: MdRoutingComponent, router: Router){
+        super("mdRoutingList", angularDataService, navigationService, mdRoutingDomain,  tipSharedService, router);
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
         this.mdRoutingComponent = mdRoutingComponent;
@@ -49,7 +57,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         this.vari = this.angularDataService.returnLanguage();
         this.gridListContainer = 'opRoutingGridListContainer';
         this.routingListGenericName = 'opRoutingListGenericName';
-       
 
         if ( !this.vari ) {
             this.initLanguage();
@@ -61,13 +68,13 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             self.mdRoutingComponent.navigateToRouteTab();
         });
 
-        this.subscribeToEventQueueService(this.domain, "ROUTING_REFRESH", () => {  
+        this.subscribeToEventQueueService(this.domain, "ROUTING_REFRESH", () => {
             this.setupGrid();
         });
 
         this.activate();
 
-        
+
     }
       get dataGrid(): GridComponent {
           return this.gridListComponent;
@@ -108,7 +115,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
           gridConfig.columns = this.mdRoutingListService.getListGridColumns(this.vari[0], this.mdRoutingComponent.isBUOracleERPIntegratedValue);
           gridConfig.columnAutoWidth = true;
           gridConfig.wordWrapEnabled = true;
-    
+
           const superOnContentReady = gridConfig.onContentReady;
           gridConfig.onContentReady = (e) => {
               superOnContentReady(e);
@@ -138,7 +145,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
 
       loadGridData(): void {
               let params: RoutingListRequestDTO = {};
-      
+
             if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
                 params = { rStatus: 'A', businessUnit: this.userData.businessUnit };
                 this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
@@ -147,17 +154,17 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                   params.loadOptions = {};
                 if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
                     params.loadOptions = this.domain.gridStateInfo.loadOptions;
-                } 
+                }
                   if (this.dataGrid && this.dataGrid.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
                       let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
                       params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
                   }
             }
-              
+
               if (params) {
-                  this.setupCustomStoreForQuery(params);        
+                  this.setupCustomStoreForQuery(params);
               }
-              
+
           }
 
 
@@ -226,5 +233,4 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
     }
 
 }
-
 

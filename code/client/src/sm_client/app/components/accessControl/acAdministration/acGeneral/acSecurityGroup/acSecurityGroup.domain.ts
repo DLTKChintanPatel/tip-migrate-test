@@ -1,11 +1,9 @@
-// LINT_TAG 8DEC02604C07139EB77BF5901ACF43ADAA27A2603EA3DF2D2F6D9252A3C474B3
 'use strict';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../../../../appEvent/event.queue.service";
-import $log from 'hlog';
-import { LocalizationService } from "../../../../../common/localizationService/localizationService";
+import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AcSecurityGroupEventTypes = 'UPDATE_LANG' | 'RECORD_CHANGED' | 'SAVE_DATA' | 'CREATE_DATA' | 'UI_CONFIG_LANGUAGE_CHANGED';
 const AP = new WeakMap();
@@ -14,6 +12,7 @@ const AP = new WeakMap();
 })
 export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEventTypes, any> implements DomainInterface {
     active: boolean;
+    userData: any;
     queryData: any;
     securityGroupList: any[];
     recordEdited: boolean;
@@ -23,7 +22,6 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
     localizationService: LocalizationService;
     saveDataWarningModalActive: boolean;
     currentSelectedRecord: any;
-    userData: any;
     viewOnly: boolean;
     orignalSelectedData: any;
     currentRecordIndex: number;
@@ -78,7 +76,7 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
     }
 
     dumpToLog () {
-        $log.info( 'acSecurityGroupDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'acSecurityGroupDomain ', AP.get( this ) );
     }
 
     onBusinessUnitUpdated(userData: any) {

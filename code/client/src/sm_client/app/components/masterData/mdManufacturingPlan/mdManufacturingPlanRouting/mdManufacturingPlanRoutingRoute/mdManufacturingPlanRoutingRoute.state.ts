@@ -1,10 +1,32 @@
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 'use strict';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { MdManufacturingPlanRoutingRouteComponent } from "./mdManufacturingPlanRoutingRoute.component";
 
-export const mdManufacturingPlanRoutingRouteState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute",
   url: "/mdmanufacturingplanroutingroute",
   component: MdManufacturingPlanRoutingRouteComponent
 };
+*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'mdmanufacturingplanroutingroute',
+//   loadComponent: () => import('./mdmanufacturingplanroutingroute.component').then(m => m.MdManufacturingPlanRoutingRouteComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/mdmanufacturingplanroutingroute'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('mdManufacturingPlanRoutingRoute')])

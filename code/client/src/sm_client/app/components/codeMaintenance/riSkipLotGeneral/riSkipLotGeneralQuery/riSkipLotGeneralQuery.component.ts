@@ -1,49 +1,61 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { RiSkipLotGeneralQueryService } from './riSkipLotGeneralQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { RiSkipLotGeneralQueryService } from './riSkipLotGeneralQuery.service';
 import {RiSkipLotGeneralDomain} from '../riSkipLotGeneral.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
-import { PartGroupFindFormComponent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-
-
+import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 @Component({
 	selector: 'ri-skip-lot-general-query',
-	templateUrl: './riSkipLotGeneralQuery.html'
-  })
-export class RiSkipLotGeneralQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './riSkipLotGeneralQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        PartGroupFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
+export class RiSkipLotGeneralQuery extends BaseComponentController {
     riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent;
+    constructor(riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService, angularDataService: AngularDataService,
+        riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riSkipLotGeneralQuery", angularDataService, navigationService, riSkipLotGeneralDomain, tipSharedService, router);
 
-
-    constructor(riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService, angularDataService: AngularDataService, 
-        riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riSkipLotGeneralQuery", angularDataService, uiRouter, riSkipLotGeneralDomain, tipSharedService);
-        
         this.riSkipLotGeneralQueryService = riSkipLotGeneralQueryService;
         this.angularDataService = angularDataService;
         this.domain = riSkipLotGeneralDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
+
+        // Phase 3.1: Initialize queryData object to prevent undefined errors
+        if (!this.domain.queryData) {
+            this.domain.queryData = {};
+        }
     }
 
+    
     ngOnInit(): void {
         super.onInit();
     }
@@ -59,10 +71,9 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
     partGroupFindFormGridClickOK( rows ){
         this.domain.queryData.partGroup = rows[0].partGroup;
     }
-  
 
     queryData(): void{
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "partGroup":     this.domain.queryData.partGroup,
             "skipFrequency": this.domain.queryData.skipFrequency,
@@ -73,7 +84,7 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
         };
         this.riSkipLotGeneralQueryService.getRiSkipLotTmplList( params )
             .subscribe( data => {
-                $log.info( 'riSkipLotGeneralList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'riSkipLotGeneralList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

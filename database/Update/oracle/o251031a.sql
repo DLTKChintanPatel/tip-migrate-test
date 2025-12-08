@@ -56,10 +56,11 @@ BEGIN
     -- ----------------------------------------------------------------------
     --			End of SQL statements
     -- ----------------------------------------------------------------------
-    res := update_end_step(filename);
+    update_end_step(filename);
 
     END;
     END IF;
 
 END;
 /
+EXIT;

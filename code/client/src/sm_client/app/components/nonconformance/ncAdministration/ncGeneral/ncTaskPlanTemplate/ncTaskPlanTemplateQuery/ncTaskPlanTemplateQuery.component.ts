@@ -1,10 +1,11 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
-import { NcTaskPlanTemplateQueryService } from './ncTaskPlanTemplateQuery.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { NcTaskPlanTemplateQueryService } from './ncTaskPlanTemplateQuery.service';
 import {NcTaskPlanTemplateDomain} from '../ncTaskPlanTemplate.domain';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
@@ -12,11 +13,19 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/templateNameListRequestDTO.model';
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'nc-task-plan-template-query',
-	templateUrl: './ncTaskPlanTemplateQuery.html'
-  })
+	templateUrl: './ncTaskPlanTemplateQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
+})
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;
@@ -28,8 +37,8 @@ export class NcTaskPlanTemplateQuery extends BaseComponentController implements 
 
     constructor(ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService ) {
-        super("ncTaskPlanTemplateQuery", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super("ncTaskPlanTemplateQuery", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService, router);
         this.ncTaskPlanTemplateQueryService = ncTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
         this.domain = ncTaskPlanTemplateDomain;

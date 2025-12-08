@@ -1,23 +1,30 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { IpCommonCriteriaListService } from "./ipCommonCriterialist.service";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { IpCommonCriteriaListService } from "./ipCommonCriteriaList.service";
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
-import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import $log from 'hlog';
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
-import { TipGridDataSource } from "../../../tipBasicComponents/grid/gridDataSource.util";
+import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";
-
 
 @Component({
 	selector: 'ip-common-criteria-list',
-    templateUrl: './ipCommonCriteriaList.html'
-  })
+    templateUrl: './ipCommonCriteriaList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     gridListHelper: GridHelper;
@@ -36,9 +43,8 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(ipCommonCriterialistService: IpCommonCriteriaListService, angularDataService: AngularDataService,
-        uiRouter: UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaList", angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService); 
+    constructor(ipCommonCriterialistService: IpCommonCriteriaListService, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
+        super("ipCommonCriteriaList", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router); 
 
         this.ipCommonCriteriaDomain =  ipCommonCriteriaDomain;
         this.ipCommonCriteriaListService = ipCommonCriterialistService;
@@ -95,7 +101,6 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
     loadListData () {
 
-
         this.ipCommonCriteriaList = this.ipCommonCriteriaDomain.criteriaGridData ? this.ipCommonCriteriaDomain.criteriaGridData : [];
 
         if ( this.ipCommonCriteriaDomain.newQueryExecuted ) {
@@ -109,7 +114,6 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         }
     }
 
-    
     getListGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipCommonCriteriaListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.ipCommonCriteriaListService.getListGridColumns( this.vari[0] );
@@ -124,11 +128,10 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         gridConfig.height = 500;
         gridConfig.keyExpr = [ 'ipCommCritPk', 'businessUnit' ]; // to do
         // gridConfig.focusedRowEnabled = true;
-       
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady( e );
 
@@ -147,12 +150,12 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
             this.gridDataSource.storeState(e.component, this.ipCommonCriteriaDomain.setGridSetting.bind(this.ipCommonCriteriaDomain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.ipcommoncriteria.ipcommoncriteriadetail');
+                    this.navigate(['/app/ipcommoncriteria/ipcommoncriteriadetail'], {});
                 } else {
                     this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.findIndex((obj) => {
                         return obj.ipCommCritPk === e.data.ipCommCritPk;
@@ -174,8 +177,6 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         return gridConfig;
     }
 
-    
-
     changeSelectedRow() {
         let dataGrid = this.dataGrid.getGridInstance();
         let key = { 'ipCommCritPk': this.ipCommonCriteriaDomain.selectedListRow.ipCommCritPk, 'businessUnit': this.ipCommonCriteriaDomain.selectedListRow.businessUnit };
@@ -190,7 +191,6 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         this.setRecord(this.ipCommonCriteriaDomain.selectedListRow);
     }
 
-    
     // changeSelectedRow () {
     //     let dataGrid = getGridInstance( this.ipCommonCriteriaListGridContainer );
     //     // dataGrid.selectRows( this.ipcommoncriteriadomain.selectedListRow, false );

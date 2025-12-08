@@ -1,20 +1,16 @@
-import { NgModule } from '@angular/core';
+import { NgModule  } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { TipLinkedCaCreationPromptComponent } from './tip-linked-ca-creation-prompt.component';
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-
-
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  declarations: [
-    TipLinkedCaCreationPromptComponent
-  ],
-  imports: [
-    CommonModule,
-    GridModule
-  ],
-  exports: [
-    TipLinkedCaCreationPromptComponent
-  ]
+    imports: [
+        CommonModule,
+        GridModule,
+        TipLinkedCaCreationPromptComponent
+    ],
+    exports: [
+        TipLinkedCaCreationPromptComponent
+    ],
 })
-export class TipLinkedCaCreationPromptModule { }
+export class TipLinkedCaCreationPromptModule {}

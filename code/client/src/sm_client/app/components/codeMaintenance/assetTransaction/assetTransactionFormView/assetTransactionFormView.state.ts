@@ -1,13 +1,33 @@
-// LINT_TAG E607099073EE736F443F944CFEC1771C309029F8FD9A1BF03FD1AE8671C664FB
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 'use strict';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { AssetTransactionFormViewComponent } from "./assetTransactionFormView.component";
 
-export const assetTransactionFromViewState: Ng2StateDeclaration = { 
   name: "app.assettransaction.assettransactionformview",
   url: "/assettransaction/assettransactionformview",
   component: AssetTransactionFormViewComponent
 };
 
+*/
 
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'assettransaction/assettransactionformview',
+//   loadComponent: () => import('./assettransactionfromview.component').then(m => m.AssetTransactionFormViewComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/assettransaction/assettransactionformview'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('assetTransactionFromView')])

@@ -10,8 +10,7 @@ import { GetAQLListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { GetDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getDefaultCritRequestDTO.model';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -83,7 +82,6 @@ export class CharManagementFormViewService {
         return this.angularDataService.getCharManagementDrawingFile(params);
     }
 
-    
     getPartNumberGridColumns(lang: Map<string, string>) {
         let upperCased50Length = {
             "editorOptions": {
@@ -108,8 +106,7 @@ export class CharManagementFormViewService {
                 "dataField": 'partRevision',
                 "caption":   lang["PART_REVISION"],
                 ...upperCased50Length
-            },
-        ]
+            }]
         return columns;
     }
 
@@ -120,8 +117,7 @@ export class CharManagementFormViewService {
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"],
-            },
-        ]
+            }]
         return columns;
     }
 

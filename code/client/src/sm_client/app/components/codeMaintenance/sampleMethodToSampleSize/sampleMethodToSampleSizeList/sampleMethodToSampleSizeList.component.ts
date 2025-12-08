@@ -1,24 +1,31 @@
-// LINT_TAG 1E62EE6FA274539B3CD53727C8A4A125D81A20714EF392D7D275E22ED6E9A36B
 'use strict';
-import $log from 'hlog';
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { SampleMethodToSampleSizeListService } from './sampleMethodToSampleSizeList.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import lodash from 'lodash';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import * as lodash from 'lodash';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
 
 @Component({
     selector: 'sample-method-to-sample-size-list',
-    templateUrl: './sampleMethodToSampleSizeList.html'
+    templateUrl: './sampleMethodToSampleSizeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SampleMethodToSampleSizeDomain;
@@ -32,8 +39,8 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
     @ViewChild(GridComponent) sampleMethodDataGrid: GridComponent;
     sampleMethodGridData: GSamplePlansDTO[];
 
-    constructor(sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService) {
-        super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeDomain, tipSharedService);
+    constructor(sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService, sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain, tipSharedService: TipSharedService, router: Router) {
+        super("sampleMethodToSampleSizeList", sampleMethodToSampleSizeDomain, tipSharedService, router);
         this.domain = sampleMethodToSampleSizeDomain;
         this.sampleMethodToSampleSizeListService = sampleMethodToSampleSizeListService;
 
@@ -66,7 +73,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
     }
 
     loadGridData(): void {
-        if( !lodash.size(this.domain.originalGridData) ) { // lodash.size
+        if( !lodash.size(this.domain.originalGridData) ) {
             this.domain.originalGridData = [];
         }
         if(this.domain.firstLoad) {
@@ -96,7 +103,6 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.domain.firstLoad = false;

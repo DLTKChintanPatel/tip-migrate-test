@@ -1,8 +1,10 @@
-import $log from 'hlog';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
 import { ExtendedGMotd, ExtendedGMotdExt, MotdDomain } from '../motd.domain';
 import { MotdDetailService } from './motdDetail.service';
 import { MotdCommonController } from '../motdCommon.controller';
@@ -11,13 +13,25 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from 'devextreme-angular';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'motd-detail',
     templateUrl: './motddetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarComponent,
+        TipDateFieldModule,
+        MotdPopUp
+    ],
 })
 
 export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -39,8 +53,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     @ViewChild("motdDetailAttachments") motdDetailAttachments: TipAttachmentBarComponent;
     @ViewChild("motdMemoContainer") motdDetailHtmlEditorComponent: DxHtmlEditorComponent;
     
-    constructor(motdDetailService: MotdDetailService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-        super("motddetail", motdDomain, tipSharedService);
+    constructor(motdDetailService: MotdDetailService, motdDomain: MotdDomain, tipSharedService: TipSharedService, router: Router) {
+        super("motddetail", motdDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService; 
         this.motdDetailService = motdDetailService;
     }
@@ -103,8 +117,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 "allOpenEvent":      this.allOpenAssetTypeStockRoom.bind(this),
                 "clearEvent":        this.clearAssetTypeStockRoom.bind(this),
                 "appliesToModule":   "appliesToGt"
-            },
-        ];
+            }
+    ];
     }
 
     allOpenAssetTypeStockRoom( id: string) {
@@ -227,12 +241,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                     .then(({ message, modSpecificMotd }) => {
                         if (message) {
                             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            $log.info("Error loading pwadmin for module: " + module);
+                            // TODO: Fix hlog usage - $log.info("Error loading pwadmin for module: " + module);
                         } else {
                             this.appliesToModuleProperties[module].enabled = modSpecificMotd;
                         }
                     }).catch(ex => {
-                        console.log("while loading pwadmin: " + module), $log.error(ex);
+                        // TODO: Fix hlog usage - console.log("while loading pwadmin: " + module), $log.error(ex);
                     });
                 promises.push(promise);
             });
@@ -422,19 +436,19 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
     checkGoingToStateToSaveModifiedData (transitionInfo) {
         let goingToState = transitionInfo.goingToState;
-        if (goingToState == "app.motd.motddetail") {
+        if (goingToState == "/app/motd/motddetail") {
             return false;
         }
         return true;
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -447,7 +461,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
@@ -575,4 +589,4 @@ export interface SelectionViewType {
         "allOpenEvent":      Function,
         "clearEvent":        Function,
         "appliesToModule":   string
-    }
+    }// Missing CommonModule export

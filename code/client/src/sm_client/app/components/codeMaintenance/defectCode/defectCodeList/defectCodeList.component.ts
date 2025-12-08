@@ -1,26 +1,33 @@
-// LINT_TAG 12A9AE175BF5F1A0DA728B43145739FE847A09B419CF8136B31D9BD5FB9C0398
 'use strict';
-import $log from 'hlog';
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DefectCodeListService } from './defectCodeList.service';
 import { DefectCodeDomain } from '../defectCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component'
-import { UIRouter } from '@uirouter/angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'defect-code-list',
-	templateUrl: './defectCodeList.html'
-  })
+	templateUrl: './defectCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectCodeListService: DefectCodeListService;
     gridListContainer: string;
@@ -29,17 +36,16 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     domain: DefectCodeDomain;
     gridListConfig: TipGridConfig<any>;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     defectCodeRowData: any;
     vari: any[];
     defectCodeGridHelper: GridHelper;
     defectCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(defectCodeListService: DefectCodeListService, angularDataService: AngularDataService,
-        defectCodeDomain: DefectCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectCodeList", angularDataService, uiRouter, defectCodeDomain, tipSharedService);
+    constructor(defectCodeListService: DefectCodeListService, angularDataService: AngularDataService, defectCodeDomain: DefectCodeDomain, 
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectCodeList", angularDataService, navigationService, defectCodeDomain, tipSharedService, router);
         
         this.defectCodeListService = defectCodeListService;
         this.domain = defectCodeDomain;
@@ -117,7 +123,6 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.defectCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -135,7 +140,6 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
         gridConfig.toolbar = this.defectCodeGridHelper.getToolBarConfig(gridConfig.columns);
         
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);

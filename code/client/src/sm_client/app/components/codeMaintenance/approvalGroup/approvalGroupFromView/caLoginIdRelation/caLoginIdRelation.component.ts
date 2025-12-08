@@ -1,8 +1,8 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaLoginIdRelationService } from './caLoginIdRelation.service';
 
@@ -27,10 +27,23 @@ import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { Router } from '@angular/router';
+import { DevExtremeModule, DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'ca-login-id-relation',
-    templateUrl: './caLoginIdRelation.html'
+    templateUrl: './caLoginIdRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DevExtremeModule,
+        DxTextBoxModule,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 export class CaLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, CaLoginIdRelationService> {
@@ -71,8 +84,8 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
     }
 
     constructor(relationService: CaLoginIdRelationService, ApprovalGroupDomain: ApprovalGroupDomain,
-        approvalGroupDomain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("caLoginIdRelation", approvalGroupService, ApprovalGroupDomain, tipSharedService);
+        approvalGroupDomain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("caLoginIdRelation", approvalGroupService, ApprovalGroupDomain, tipSharedService, router);
         this.relationService = relationService;
         this.domain = approvalGroupDomain;
         this.appliesToModule = "CA";
@@ -128,12 +141,9 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         
     }
 
-
     setAccess() {
        this.relationIsScreenReadOnly = lodash.isEqual(this.domain.currentSelectedRecord, {}) || this.screenViewOnly;
     }
-
-
 
     loadgridData() {
 
@@ -149,7 +159,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
 
             this.relationService.getRelationRecordList(params)
             .subscribe(data => {
-                $log.info('gridData: ', data);
+                // TODO: Fix hlog usage - $log.info('gridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -173,12 +183,10 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         this.domain.relationDataEdited = edited;
     }
 
-
     getGridConfig() {
         let gridColumns = this.relationService.getListGridColumns(this.vari[0]);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<GApprGroupsToLoginRel,
             ApprovalGroupDomain, CaLoginIdRelationService>(this, gridColumns, this.domain);
-
 
         gridConfig.onCellClick = (e) => {
             if (e.data && e.data.businessUnit != this.userData.businessUnit || this.screenViewOnly) {
@@ -198,7 +206,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.gridData.indexOf(e.data);
             if (this.domain.relationDataEdited == true && index != this.selectedRelationIndex || ( e.data && e.data.businessUnit != this.userData.businessUnit) || this.screenViewOnly) {
                 e.cancel = true;
@@ -210,12 +218,12 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             let field = e.dataField;
             if (e.parentType === "dataRow" && this.checkFieldOnEditorPreparation(field)) {
                 e.editorOptions.onValueChanged = ( args ) => {
                     if(lodash.isEqual(e.row.data, this.selectedRelation) || !this.domain.relationDataEdited) {
-                        $log.info( 'onValueChanged', args );
+                        // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                         e.row.data[field] = args.value == true ? 'T' : 'F';
                         this.relationModified(true);
                         this.selectedRelation = e.row.data;
@@ -243,7 +251,6 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         })
     }
 
-    
     initDefaultRow() {
         let params = {
             "approvalGroup":      this.domain.currentSelectedRecord.approvalGroup,
@@ -320,8 +327,6 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         this.relationModified(true);
 
     }
-
-  
 
     loginIdFindFormGridClickOK(data: LoginIdFindFormEvent) {
         if ( this.multiSelectFindForm ) {
@@ -427,9 +432,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
         }
     }
 
-
     saveCaLoginIdRel(data: GApprGroupsToLoginRel[]) {
-
 
         let params: ApprGroupsRelUpdateRequestDTO = {
             "relations":       [],
@@ -529,7 +532,5 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
             }
         });
     }
-
-   
 
 }

@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GLotTransactions } from "src/sm_client/app/common/dataservice/domain/gLotTransactions.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 type DomainEventTypes = "";
 

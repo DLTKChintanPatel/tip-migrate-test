@@ -14,7 +14,7 @@ import { GTaskPlanTemplatesResponseDTO } from 'src/sm_client/app/common/dataserv
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { RskTaskPlanSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanSaveRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RskTaskPlanComponent } from './rskTaskPlan.component';
 import { FmeSaveMemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoResponseDTO.model';
 import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model';
@@ -87,8 +87,7 @@ export class RskTaskPlanService {
                         $(container).append(options.data.riskImpact ? options.data.riskImpact : '');
                     }
                 }
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -345,8 +344,7 @@ export class RskTaskPlanService {
                                 $(container).append(options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0 ? options.data.reEvalRiskRatio : '');
                             }
                         },
-                    },
-                ]
+                    }]
             },
             {
                 "alignment":    'center',
@@ -377,8 +375,7 @@ export class RskTaskPlanService {
                 "caption":      lang['COMPLETED_BY'],
                 "cssClass":     'readonly',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 }

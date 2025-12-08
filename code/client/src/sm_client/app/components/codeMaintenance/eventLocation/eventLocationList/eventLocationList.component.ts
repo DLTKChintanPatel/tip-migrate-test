@@ -1,12 +1,11 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EventLocationListService } from './eventLocationList.service';
 import {EventLocationDomain, EventLocationDomainEventTypes} from '../eventLocation.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -14,11 +13,14 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-
 @Component({
 	selector: 'event-location-list',
-	templateUrl: './eventLocationList.html'
-  })
+	templateUrl: './eventLocationList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class EventLocationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventLocationListService: EventLocationListService;
     domain: EventLocationDomain;
@@ -29,8 +31,8 @@ export class EventLocationList extends BaseComponentController implements OnInit
 
     constructor(eventLocationListService: EventLocationListService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("eventLocationList", angularDataService, uiRouter, eventLocationDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("eventLocationList", angularDataService, navigationService, eventLocationDomain, tipSharedService, router);
 
         this.eventLocationListService = eventLocationListService;
 

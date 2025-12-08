@@ -1,42 +1,59 @@
-// LINT_TAG 9398B18F0EF4439CAD24BAA026FF1ECAEC39CD25A332FE47DF5EC0FBC5D5C302
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { IssuedToUpdateService } from './issuedToUpdate.service';
-import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { GtIssuedToUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtIssuedToUpdateRequestDTO.model';
-import { GtToolUseRequestDTO } from '../../../../../common/dataservice/dto/gtToolUseRequestDTO.model';
-import { GtTypeGetRequestDTO } from '../../../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { ValidatePasswordRequestDTO } from '../../../../../common/dataservice/dto/validatePasswordRequestDTO.model';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { GtIssuedToUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtIssuedToUpdateRequestDTO.model';
+import { GtToolUseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolUseRequestDTO.model';
+import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from "../../../../common/findFormAngular/programFindForm/programFindForm.component";
+import { ProgramFindFormComponent, ProgramFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
-import { isNullOrEmpty, objectIsEmpty } from '../../../../../utils/objectUtils';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GtMasterRequestDTO } from '../../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
-
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'issued-to-update',
-	templateUrl: './issuedToUpdate.html'
+	templateUrl: './issuedToUpdate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        WorkOrderFindFormComponent,
+        LoginIdFindFormComponent,
+        AssetNumberFindFormComponent,
+        WorkCenterFindFormComponent,
+        LocationFindFormComponent,
+        ProgramFindFormComponent,
+        FactoryFindFormComponent
+    ],    
 })
 
 export class IssuedToUpdate extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     issuedToUpdateService: IssuedToUpdateService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     domain: any;
     record: any[];
@@ -58,14 +75,13 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(issuedToUpdateService: IssuedToUpdateService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('issuedToUpdate', angularDataService, uiRouter, null, tipSharedService);
+    constructor(issuedToUpdateService: IssuedToUpdateService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('issuedToUpdate', angularDataService, navigationService, null, tipSharedService, router);
 
         this.issuedToUpdateService = issuedToUpdateService;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.userData = this.angularDataService.getUser().getUserData();
     }
@@ -75,7 +91,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
         this.record = [];
         this.domain = {};
-        this.domain.queryData = {};
+        this.domain.userData = {};
         this.domain.header = {};
         this.checkStockRoom(this.userData);
         this.domain.invalidPassword = true;
@@ -126,7 +142,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
             userData = this.angularDataService.getUser().getUserData();
         }
         if (userData.gtData && !userData.gtData.gtAccessMap) {
-            this.uiRouter.stateService.go('app.dashboard');
+            this.navigate(['/app/dashboard'], {});
         }
     }
 
@@ -180,20 +196,20 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     clearQuery() {
         console.log('clearQuery');
-        this.domain.queryData = {};
-        this.domain.queryData.commentsOutText = "";
+        this.domain.userData = {};
+        this.domain.userData.commentsOutText = "";
         this.selectTool = false;
     }
 
     saveData(warningAccepted: string[] = []) {
-        if (this.domain.queryData.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        if (this.domain.userData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.userData.workOrder);
         }
-        if (this.domain.queryData.workCenter) {
-            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+        if (this.domain.userData.workCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.userData.workCenter);
         }
         let params: GtIssuedToUpdateRequestDTO = {
-            "transactionList": [ this.domain.queryData ],
+            "transactionList": [ this.domain.userData ],
             "gtType":          this.userData.gtData.gtype,
             "stockRoom":       this.userData.gtData.stockRoom,
             "employee":        this.domain.header.loginId,
@@ -271,14 +287,14 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     checkAssetNumberValidity() {
         let params: GtMasterRequestDTO = {
-            "toolNum":      this.domain.queryData.toolNum,
+            "toolNum":      this.domain.userData.toolNum,
             "businessUnit": this.userData.businessUnit,
             "RStatus":      'A'
         };
         this.issuedToUpdateService.getGTMasterRecord(params).subscribe(data => {
             if (data && !data.toolNum) {
                 let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
-                message = message.replace('%1%', this.domain.queryData.toolNum);
+                message = message.replace('%1%', this.domain.userData.toolNum);
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( res => this.clearQuery());
             } else {
                 this.getGtToolUse();
@@ -319,7 +335,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
-        this.domain.queryData.toolNum = rows.selectedRows[0].toolNum;
+        this.domain.userData.toolNum = rows.selectedRows[0].toolNum;
         this.checkAssetNumberValidity();
     }
 
@@ -328,7 +344,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     }
 
     selectWorkOrderFind(rowData: WorkOrderFindFormEvent) {
-        this.domain.queryData.workOrder = rowData.workOrder;
+        this.domain.userData.workOrder = rowData.workOrder;
     }
 
     openWorkCenterFindForm () {
@@ -337,7 +353,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     workCenterFindFormGridClickOK(selectedRows: WorkCenterFindFormEvent) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0].workCenter) {
-            this.domain.queryData.workCenter = selectedRows[0].workCenter;
+            this.domain.userData.workCenter = selectedRows[0].workCenter;
         }
     }
 
@@ -347,7 +363,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     }
 
     locationFindFormGridClickOK(rowData: LocationFindFormEvent) {
-        this.domain.queryData.locationCode = rowData[0].locateCode;
+        this.domain.userData.locationCode = rowData[0].locateCode;
     }
 
     openFactoryFindForm() {
@@ -356,7 +372,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     factoryFindFormGridClickOK (selectedRows: FactoryFindFormEvent) {
         if (selectedRows && selectedRows[0].factoryCode) {
-            this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
+            this.domain.userData.factoryCode = selectedRows[0].factoryCode;
         }
     }
 
@@ -366,14 +382,14 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
 
     programFindFormGridClickOK(selectedRow: ProgramFindFormEvent) {
         if (selectedRow && selectedRow.length > 0) {
-            this.domain.queryData.programCode = selectedRow[0].programCode;
+            this.domain.userData.programCode = selectedRow[0].programCode;
         }
     }
 
     getGtToolUse() {
-        if (this.domain.queryData.toolNum != null && this.domain.queryData.toolNum != '') {
+        if (this.domain.userData.toolNum != null && this.domain.userData.toolNum != '') {
             let params: GtToolUseRequestDTO = {
-                "toolNum":       this.domain.queryData.toolNum,
+                "toolNum":       this.domain.userData.toolNum,
                 "gtype":         this.userData.gtData.gtype,
                 "toolNumStatus": 'O',
                 "businessUnit":  this.userData.businessUnit
@@ -384,7 +400,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
                         this.showWarningMessage(result.message);
                     } else if (result.gtToolUse == null) {
                         let message = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER_1_BEFORE_CONTINUING;
-                        message = message.replace('%1%', this.domain.queryData.toolNum);
+                        message = message.replace('%1%', this.domain.userData.toolNum);
                         this.showWarningMessage(message).then(res => this.clearQuery() );
                     } else {
                         let memoParams: MemoRequestDTO = {
@@ -395,16 +411,16 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
                         };
                         this.issuedToUpdateService.getMemoText(memoParams).subscribe(res => {
                             if (res && !res.message) {
-                                this.domain.queryData.commentsOutText = res.text;
-                                this.domain.queryData.gtToolUsePk = result.gtToolUse.gtToolUsePk;
-                                this.domain.queryData.locationCode = result.gtToolUse.issuedToLocation;
-                                this.domain.queryData.factoryCode = result.gtToolUse.factoryCode;
-                                this.domain.queryData.workCenter = result.gtToolUse.workCenter;
-                                this.domain.queryData.workOrder = result.gtToolUse.workOrder;
-                                this.domain.queryData.programCode = result.gtToolUse.programCode;
-                                this.domain.queryData.custodian = result.gtToolUse.outEmployee;
-                                this.domain.queryData.gtMasterPk = result.gtMaster.gtMasterPk;
-                                this.domain.queryData.location = result.gtMaster.location;
+                                this.domain.userData.commentsOutText = res.text;
+                                this.domain.userData.gtToolUsePk = result.gtToolUse.gtToolUsePk;
+                                this.domain.userData.locationCode = result.gtToolUse.issuedToLocation;
+                                this.domain.userData.factoryCode = result.gtToolUse.factoryCode;
+                                this.domain.userData.workCenter = result.gtToolUse.workCenter;
+                                this.domain.userData.workOrder = result.gtToolUse.workOrder;
+                                this.domain.userData.programCode = result.gtToolUse.programCode;
+                                this.domain.userData.custodian = result.gtToolUse.outEmployee;
+                                this.domain.userData.gtMasterPk = result.gtMaster.gtMasterPk;
+                                this.domain.userData.location = result.gtMaster.location;
                                 this.selectTool = true;
                             }
                         });
@@ -431,7 +447,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     }
 
     allowCreate() {
-        return this.domain.queryData.toolNum && this.domain.queryData.toolNum.length;
+        return this.domain.userData.toolNum && this.domain.userData.toolNum.length;
     }
 
     validateEmployee() {
@@ -524,4 +540,4 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
         };
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

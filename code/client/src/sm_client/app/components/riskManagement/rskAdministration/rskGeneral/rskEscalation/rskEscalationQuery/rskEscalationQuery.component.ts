@@ -1,34 +1,47 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { RskEscalationQueryService } from './rskEscalationQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { RskEscalationQueryService } from './rskEscalationQuery.service';
 import {RskEscalationDomain} from '../rskEscalation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { RskType } from 'src/sm_client/app/common/dataservice/domain/rskType.model';
 import { RskListForEscRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskListForEscRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'rsk-escalation-query',
-	templateUrl: './rskEscalationQuery.html'
-  })
-export class RskEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './rskEscalationQuery.html',
+    standalone: true,
+    imports: [
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipTrimSpaceModule
+    ]
+})
+export class RskEscalationQuery extends BaseComponentController {
     rskEscalationQueryService: RskEscalationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     
@@ -36,14 +49,14 @@ export class RskEscalationQuery extends BaseComponentController implements OnIni
     allOpenStatusSelected?: boolean = true;
     toggleBtn?: string;
     constructor(rskEscalationQueryService: RskEscalationQueryService, angularDataService: AngularDataService, 
-        rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskEscalationQuery", angularDataService, uiRouter, rskEscalationDomain, tipSharedService);
+        rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("rskEscalationQuery", angularDataService, navigationService, rskEscalationDomain, tipSharedService, router);
         
         this.rskEscalationQueryService = rskEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = rskEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.toggleBtn = this.vari[0].CLEAR;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];

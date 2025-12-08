@@ -1,30 +1,39 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CustomerMasterDomain} from './customerMaster.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import {CustomerMasterCommonController} from "./customerMasterCommon.controller";
 import { CustomerMasterService } from './customerMaster.service';
-import {CustomerMasterInactivateCustomerRequestDTO} from "../../../common/dataservice/dto/customerMasterInactivateCustomerRequestDTO.model";
-
+import {CustomerMasterInactivateCustomerRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterInactivateCustomerRequestDTO.model";
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { Router } from '@angular/router';
 @Component({
     selector: 'customer-master',
-    templateUrl: './customerMaster.html'
+    templateUrl: './customerMaster.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+  ]
 })
-export class CustomerMaster extends CustomerMasterCommonController implements OnInit, OnDestroy{
+export class CustomerMaster extends CustomerMasterCommonController {
     customerMasterService: CustomerMasterService;
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(customerMasterService: CustomerMasterService, customerMasterDomain: CustomerMasterDomain,
-                tipSharedService: TipSharedService) {
-        super("CustomerMaster", customerMasterDomain, tipSharedService);
+                tipSharedService: TipSharedService, router: Router) {
+        super("CustomerMaster", customerMasterDomain, tipSharedService, router);
 
         this.domain = customerMasterDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -54,7 +63,6 @@ export class CustomerMaster extends CustomerMasterCommonController implements On
     deleteSelectedRecord() : void {
         this.deleteOrReactivateSelectedRecord(false);
     }
-
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean): void {
         let params : CustomerMasterInactivateCustomerRequestDTO = {

@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {CmVoidList} from './cmVoidList.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { CmVoidList } from './cmVoidList.component';
 
-export const cmVoidListState: Ng2StateDeclaration = { 
-  name: "app.cmvoid.cmvoidlist",
-  url: "/cmvoidlist",
+export const cmVoidListRoute: Route = {
+  path: 'cmvoidlist',
   component: CmVoidList
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.cmvoid.cmvoidlist"
+UI-Router: url: "/cmvoidlist"
+Angular Router: path: "cmvoidlist"
+*/

@@ -3,7 +3,6 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { MasterDataModuleComponent } from "./masterDataModule.component";
 
 @NgModule({
     imports: [
@@ -11,12 +10,6 @@ import { MasterDataModuleComponent } from "./masterDataModule.component";
         BrowserModule,
         FormsModule,
         DxCheckBoxModule
-    ],
-    declarations: [
-        MasterDataModuleComponent
-    ],
-    exports: [
-        MasterDataModuleComponent
     ]
 })
 

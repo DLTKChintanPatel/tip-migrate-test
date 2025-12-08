@@ -1,26 +1,27 @@
 import {NgModule} from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import {CommonModule} from "@angular/common";
-import {UIRouterModule} from "@uirouter/angular";
-import {WorkShiftState} from "./workShift.state";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {WorkShiftState} from [state file];
 import {WorkShift} from "./workShift.component";
-import {WorkShiftQueryModule} from "./workShiftQuery/workShiftQuery.module";
-import {WorkShiftListModule} from "./workShiftList/workShiftList.module";
-import {WorkShiftFormViewModule} from "./workShiftFormView/workShiftFormView.module";
+import {WorkshiftqueryModule} from "./workShiftQuery/workShiftQuery.module";
+import {WorkshiftlistModule} from "./workShiftList/workShiftList.module";
+import {WorkShiftFormViewModule} from './workShiftFormView/workShiftFormView.module';
 
 @NgModule({
     imports: [
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                WorkShiftState
-            ]
-        }),
-		WorkShiftQueryModule,
-		WorkShiftListModule,
-		WorkShiftFormViewModule
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+        WorkshiftqueryModule, WorkshiftlistModule,
+        WorkShiftFormViewModule,
+        WorkShift
     ],
-    declarations: [WorkShift],
-    
 })
 
 class  WorkShiftModule { }

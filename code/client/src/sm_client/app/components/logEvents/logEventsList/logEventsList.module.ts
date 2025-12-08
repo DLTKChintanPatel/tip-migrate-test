@@ -1,24 +1,32 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { GenericCodeMaintenanceListModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { LogEventsList } from "./logEventsList.component";
-import { logEventsListState } from "./logEventsList.state";
-import {CommonModule} from "@angular/common";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
 
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+// MIGRATION: State files will be converted to Angular Router routes
+//
+// MIGRATION: State import disabled
+import { CommonModule } from '@angular/common';
+
+// MIGRATION: LogEventsList component is now standalone
+// Component migrated to standalone with all dependencies in component imports
+// This module is kept for backward compatibility but component is loaded via routes
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
         TipInfoDrilldownModule,
-        UIRouterModule.forChild({
-            states: [
-                logEventsListState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
         CommonModule,
     ],
-    declarations: [LogEventsList]
-  })
+    declarations: [
+        // Standalone components should not be declared in NgModules
+    ],
+    exports: [
+        // Standalone components are exported directly, not through modules
+    ],
+})
   class LogEventsListModule { }
 
-  export { LogEventsListModule };
+export { LogEventsListModule };

@@ -1,10 +1,9 @@
-// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { Observable } from 'rxjs';
 import { SampleMethodListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListResponseDTO.model';
 
@@ -79,8 +78,7 @@ export class SampleMethodListService {
             dataField: 'dateRevised',
             dataType: 'date',
             caption: lang["DATE_REVISED"]
-        },
-        ]
+        }]
         return columns;
     }
 }
