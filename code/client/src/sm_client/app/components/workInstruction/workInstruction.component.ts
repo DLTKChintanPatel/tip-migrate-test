@@ -240,7 +240,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     navigateToOpStepTab () {
-        // this.router.navigate([this.convertStateToRoute('app.workinstruction.workinstructionsteprelation')]);
+        // this.router.navigate(['/app/workinstruction/workinstructionsteprelation']);
         this.navigateWithReload('/app/workinstruction/workinstructionsteprelation', {});
     }
 

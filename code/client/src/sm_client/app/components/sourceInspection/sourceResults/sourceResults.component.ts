@@ -1270,9 +1270,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         //this.domain.clearSIdata(); //Clear domain data when navigating back to caller.
 
         // if (!this.fromState || this.fromState === 'app.ipinspection.ipinspectionlist') {
-        //     this.router.navigate([this.convertStateToRoute('app.ipinspection.ipinspectionlist')], { queryParams: { data: this.entryStateParameters } });
+        //     this.router.navigate(['/app/ipinspection/ipinspectionlist'], { queryParams: { data: this.entryStateParameters } });
         // } else {
-        //     this.router.navigate([this.convertStateToRoute(this.fromState)]);
+        //     this.router.navigate([this.fromState]);
         // }
     }
 

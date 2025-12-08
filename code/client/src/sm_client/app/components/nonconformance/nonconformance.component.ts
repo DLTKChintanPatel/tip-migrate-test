@@ -940,7 +940,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         // Navigate back to the originating module (like IP Inspection)
                         let params = { "ncsn": null, "ncNumber": null, "ncStatus": null };
                         let stateToGo = this.domain.stateToReturn;
-                        const routePath = this.convertStateToRoute(stateToGo);
+                        const routePath = stateToGo;
                         this.navigate([routePath], params);
                         this.domain.stateToReturn = null;
                         this.domain.previousStateToReturn = null;
@@ -986,7 +986,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     childNcCreationDone() {
-        const routePath = this.convertStateToRoute(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState);
+        const routePath = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState;
         this.navigate([routePath], {});
     }
 
@@ -1181,7 +1181,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
                                 this.domain.isNcUpdating = false;
-                                const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
+                                const currentRoute = this.tipSharedService.stateInfoService.getCurrentState();
                                 this.navigate([currentRoute], {});
                                 this.domain.setProcessEnabled(true);
                                 if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
@@ -1980,7 +1980,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.isFromChildNc = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData);
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     let stateToGo = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState;
-                    const routePath = this.convertStateToRoute(stateToGo);
+                    const routePath = stateToGo;
                     this.navigateWithReload(routePath, params);
                     if(this.domain.previousStateToReturn) {
                         this.domain.stateToReturn = this.domain.previousStateToReturn;
@@ -2017,7 +2017,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
 
             let params = {"ncsn": this.domain.partSerialModalParentNc, "fromPartSerialModal": true, "stateToReturn":  this.domain.stateToReturn};
-            const routePath = this.convertStateToRoute(stateToGo);
+            const routePath = stateToGo;
             this.navigate([routePath], params);
             this.domain.fromPartSerialModal = false;
             this.domain.partSerialModalParentNc = 0;
@@ -2037,7 +2037,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
             let stateToGo = this.domain.previousState;
-            const routePath = this.convertStateToRoute(stateToGo);
+            const routePath = stateToGo;
             this.navigate([routePath], params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC" && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
@@ -2071,7 +2071,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             } else if (this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = '/app/complainthandling/chidentification';
-                const routePath = this.convertStateToRoute(stateToGo);
+                const routePath = stateToGo;
             this.navigate([routePath], params);
             } else if (this.domain.parentncsn != null) {
                 this.navigateToParentNc(this.domain.parentncsn);
@@ -2098,7 +2098,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = {'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     let stateToGo = this.domain.stateToReturn;
-                    const routePath = this.convertStateToRoute(stateToGo);
+                    const routePath = stateToGo;
                     this.navigateWithReload(routePath, params);
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;

@@ -136,7 +136,7 @@ class ApqTypeCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.navigate([this.convertStateToRoute(goingToState)], goingToStateParams);
+                            this.navigate([goingToState], goingToStateParams);
                         });
                         return false; 
                     }

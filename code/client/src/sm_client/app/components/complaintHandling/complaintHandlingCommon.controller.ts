@@ -703,7 +703,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         } else {
             pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
         }
-        const targetRoute = this.convertStateToRoute(pagePath);
+        const targetRoute = pagePath;
         if (reloadPage) {
             this.navigateWithReload(targetRoute, params);
         } else {
