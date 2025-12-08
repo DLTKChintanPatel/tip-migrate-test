@@ -766,7 +766,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         defer.then(data => {
             // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 if (data) {
                     this.domain.setDomainData(data);
