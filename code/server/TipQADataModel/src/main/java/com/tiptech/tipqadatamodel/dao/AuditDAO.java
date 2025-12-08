@@ -1297,7 +1297,7 @@ public class AuditDAO extends BaseDAO{
         sql.append("FROM \n" +
                 "    AM_RECORD ").append(lockString).append("\n" +
                 "LEFT JOIN G_VENDOR ").append(lockString).append(" ON (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n" +
-                "    AND (G_VENDOR.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
+                "    AND (G_VENDOR.BUSINESS_UNIT IN (:buList)))\n" +
                 "LEFT JOIN G_CUSTOMER ").append(lockString).append(" ON (AM_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER)\n" +
                 "    AND (G_CUSTOMER.BUSINESS_UNIT IN (AM_RECORD.BUSINESS_UNIT, ''))\n" +
                 "LEFT JOIN G_PROJECT ").append(lockString).append(" ON (AM_RECORD.PROJECT = G_PROJECT.PROJECT)\n" +
