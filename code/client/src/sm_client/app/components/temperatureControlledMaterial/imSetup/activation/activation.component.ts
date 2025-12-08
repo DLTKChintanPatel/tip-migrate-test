@@ -60,22 +60,11 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
     ngOnInit(): void {
         super.onInit();
         this.getGtLocationsList();
-        // Update signal to ensure correct read-only state
-        // this.updateIsFieldReadOnlySignal();
-        // // Force immediate change detection to ensure edit mode state is applied
-        // this.cdr.detectChanges();
-
         // Listen for domain state changes (e.g., when creating new record while already on this tab)
         this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
             this.updateIsFieldReadOnlySignal();
             this.cdr.detectChanges();
         });
-
-        // Additional delayed check to handle async initialization timing issues
-        // setTimeout(() => {
-        //     this.updateIsFieldReadOnlySignal();
-        //     this.cdr.detectChanges();
-        // }, 0);
     }
 
     ngOnDestroy(): void {
