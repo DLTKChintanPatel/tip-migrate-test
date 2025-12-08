@@ -453,18 +453,17 @@ public class SqlSecurityUtil {
         }
         
         String trimmedUrl = dbConnUrl.trim();
-        String lowerCaseUrl = trimmedUrl.toLowerCase();
-        
-        // Check for basic JDBC URL format
-        if (!lowerCaseUrl.startsWith("jdbc:")) {
-            String actualStart = lowerCaseUrl.substring(0, Math.min(20, lowerCaseUrl.length()));
+
+        // Check for basic JDBC URL format (case-sensitive check on original URL)
+        if (!trimmedUrl.toLowerCase().startsWith("jdbc:")) {
+            String actualStart = trimmedUrl.substring(0, Math.min(20, trimmedUrl.length()));
             String errorMessage = PropertyUtil.getString("SQL_SECURITY_INVALID_JDBC_URL_FORMAT").replace("%1%", actualStart);
             logger.warn(errorMessage);
             return new SqlValidationResult(false, errorMessage, null);
         }
-        
-        // Validate based on database type and URL pattern
-        String[] patternError = getDetailedUrlPatternValidationError(lowerCaseUrl);
+
+        // Validate based on database type and URL pattern (on original case to detect uppercase)
+        String[] patternError = getDetailedUrlPatternValidationError(trimmedUrl);
         if (patternError != null) {
             // patternError[0] = error key, patternError[1+] = parameters for message
             String errorKey = patternError[0];
@@ -482,9 +481,9 @@ public class SqlSecurityUtil {
             return new SqlValidationResult(false, errorMessage, null);
         }
         
-        // Sanitize URL by removing potentially dangerous parameters
-        String sanitizedUrl = sanitizeConnectionUrlParameters(trimmedUrl);
-        
+        // Sanitize URL by removing potentially dangerous parameters and convert to lowercase
+        String sanitizedUrl = sanitizeConnectionUrlParameters(trimmedUrl).toLowerCase();
+
         logger.debug("Connection URL validation successful");
         return new SqlValidationResult(true, "Connection URL is valid", sanitizedUrl);
     }
@@ -492,8 +491,7 @@ public class SqlSecurityUtil {
     /**
      * Validates URL pattern and returns detailed error information with specific positions and characters
      *
-     * @param url the database connection URL to validate (should be lowercase)
-     * @param dbType the database type (oracle, sqlserver, ddhybrid, etc.)
+     * @param url the database connection URL to validate (original case, will be checked case-sensitively)
      * @return String array: [0]=error_key, [1..n]=parameters for message; null if valid
      */
     private static String[] getDetailedUrlPatternValidationError(String url) {
@@ -510,11 +508,13 @@ public class SqlSecurityUtil {
             if (thirdColon == -1) thirdColon = url.length();
             String protocolPortion = url.substring(0, Math.min(thirdColon, 60));
 
-            // Find first invalid character
+            // Find first invalid character (must be lowercase letter, digit, or colon)
             char invalidChar = ' ';
             for (int i = 5; i < protocolPortion.length(); i++) {
                 char c = protocolPortion.charAt(i);
-                if (c != ':' && !Character.isLetterOrDigit(c)) {
+                // Valid characters: lowercase letters (a-z), digits (0-9), and colons (:)
+                boolean isValid = c == ':' || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+                if (!isValid) {
                     invalidChar = c;
                     break;
                 }
@@ -528,6 +528,31 @@ public class SqlSecurityUtil {
                 charDisplay,
                 protocolPortion
             };
+        }
+
+        // Step 2b: Check for uppercase letters anywhere in the main URL (before parameters)
+        // Extract main URL before parameters (before ? or ;)
+        int uppercaseCheckEnd = url.length();
+        int paramQuestionPos = url.indexOf('?');
+        int paramSemicolonPos = url.indexOf(';');
+        if (paramQuestionPos > 0 && paramQuestionPos < uppercaseCheckEnd) uppercaseCheckEnd = paramQuestionPos;
+        if (paramSemicolonPos > 0 && paramSemicolonPos < uppercaseCheckEnd) uppercaseCheckEnd = paramSemicolonPos;
+
+        String mainUrl = url.substring(0, uppercaseCheckEnd);
+        for (int i = 0; i < mainUrl.length(); i++) {
+            char c = mainUrl.charAt(i);
+            if (Character.isUpperCase(c)) {
+                // Found uppercase letter - extract portion for error message
+                int start = Math.max(0, i - 10);
+                int end = Math.min(mainUrl.length(), i + 20);
+                String portion = mainUrl.substring(start, end);
+
+                return new String[]{
+                    "SQL_SECURITY_URL_INVALID_PROTOCOL_CHAR",
+                    "'" + c + "'",
+                    portion
+                };
+            }
         }
 
         // Step 3: Check for common dangerous properties
