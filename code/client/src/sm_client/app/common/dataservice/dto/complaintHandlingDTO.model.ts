@@ -6,7 +6,7 @@ import { ChCca } from '../domain/chCca.model';
 import { ChAppr } from '../domain/chAppr.model';
 import { ChClosure } from '../domain/chClosure.model';
 import { ChSerialMaster } from '../domain/chSerialMaster.model';
-import { ChType } from '../domain/chType.model';
+import { ChType } from '../domain/ChType.model';
 import { ChPwadmin } from '../domain/chPwadmin.model';
 import { ChCustomerType } from '../domain/chCustomerType.model';
 import { ChSource } from '../domain/chSource.model';

@@ -1,29 +1,33 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { ApprovalGroupQueryComponent } from "./approvalGroupQuery.component";
-import { approvalGroupQueryState } from "./approvalGroupQuery.state";
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         SupplierFindFormModule,
         DxCheckBoxModule,
-        UIRouterModule.forChild({
-            states: [
-              approvalGroupQueryState
-            ]
-          }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ ApprovalGroupQueryComponent ],
-    
 })
-class ApprovalGroupQueryModule {};
+export class ApprovalGroupQueryModule {}
 
-export { ApprovalGroupQueryModule };

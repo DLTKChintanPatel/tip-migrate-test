@@ -5,7 +5,7 @@ import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dt
 import { SerialDispositionRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialDispositionRequestDTO.model";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateSerialNumbersRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'

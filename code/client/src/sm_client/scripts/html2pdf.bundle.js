@@ -43,8 +43,6 @@ function isFunction(x) {
   return typeof x === 'function';
 }
 
-
-
 var _isArray = void 0;
 if (Array.isArray) {
   _isArray = Array.isArray;
@@ -190,7 +188,6 @@ function then(onFulfillment, onRejection) {
   }
 
   var _state = parent._state;
-
 
   if (_state) {
     var callback = arguments[_state - 1];
@@ -388,7 +385,6 @@ function subscribe(parent, child, onFulfillment, onRejection) {
   var _subscribers = parent._subscribers;
   var length = _subscribers.length;
 
-
   parent._onerror = null;
 
   _subscribers[length] = child;
@@ -542,7 +538,6 @@ var Enumerator = function () {
     var c = this._instanceConstructor;
     var resolve$$1 = c.resolve;
 
-
     if (resolve$$1 === resolve$1) {
       var _then = getThen(entry);
 
@@ -567,7 +562,6 @@ var Enumerator = function () {
 
   Enumerator.prototype._settledAt = function _settledAt(state, i, value) {
     var promise = this.promise;
-
 
     if (promise._state === PENDING) {
       this._remaining--;
@@ -808,7 +802,6 @@ function needsNew() {
   settled state.  So a promise that *resolves* a promise that rejects will
   itself reject, and a promise that *resolves* a promise that fulfills will
   itself fulfill.
-
 
   Basic Usage:
   ------------
@@ -1082,7 +1075,6 @@ var Promise$1 = function () {
   @return {Promise}
   */
 
-
   Promise.prototype.catch = function _catch(onRejection) {
     return this.then(null, onRejection);
   };
@@ -1125,7 +1117,6 @@ var Promise$1 = function () {
     @param {Function} callback
     @return {Promise}
   */
-
 
   Promise.prototype.finally = function _finally(callback) {
     var promise = this;
@@ -1199,9 +1190,6 @@ Promise$1.Promise = Promise$1;
 return Promise$1;
 
 })));
-
-
-
 
 });
 
@@ -1510,7 +1498,6 @@ var Color = function () {
 
 exports.default = Color;
 
-
 var NAMED_COLORS = {
     transparent: [0, 0, 0, 0],
     aliceblue: [240, 248, 255, null],
@@ -1675,8 +1662,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.parseTextDecoration = exports.TEXT_DECORATION_LINE = exports.TEXT_DECORATION = exports.TEXT_DECORATION_STYLE = undefined;
 
-
-
 var _Color2 = _interopRequireDefault(Color_1);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
@@ -1763,10 +1748,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
-
-
-
-
 
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
@@ -2117,8 +2098,6 @@ exports.calculateLengthFromValueWithUnit = exports.LENGTH_TYPE = undefined;
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
 var _NodeContainer2 = _interopRequireDefault(NodeContainer_1);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
@@ -2160,7 +2139,6 @@ var Length = function () {
 }();
 
 exports.default = Length;
-
 
 var getRootFontSize = function getRootFontSize(container) {
     var parent = container.parent;
@@ -2212,8 +2190,6 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 
-
-
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
 var Vector = function Vector(x, y) {
@@ -2236,10 +2212,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
-
-
-
-
 
 var _Vector2 = _interopRequireDefault(Vector_1);
 
@@ -2296,11 +2268,7 @@ exports.parseBoundCurves = exports.calculatePaddingBoxPath = exports.calculateBo
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
 var _Vector2 = _interopRequireDefault(Vector_1);
-
-
 
 var _BezierCurve2 = _interopRequireDefault(BezierCurve_1);
 
@@ -2509,8 +2477,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.parsePadding = exports.PADDING_SIDES = undefined;
 
-
-
 var _Length2 = _interopRequireDefault(Length_1);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
@@ -2541,25 +2507,13 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.parseBackgroundImage = exports.parseBackground = exports.calculateBackgroundRepeatPath = exports.calculateBackgroundPosition = exports.calculateBackgroungPositioningArea = exports.calculateBackgroungPaintingArea = exports.calculateGradientBackgroundSize = exports.calculateBackgroundSize = exports.BACKGROUND_ORIGIN = exports.BACKGROUND_CLIP = exports.BACKGROUND_SIZE = exports.BACKGROUND_REPEAT = undefined;
 
-
-
 var _Color2 = _interopRequireDefault(Color_1);
-
-
 
 var _Length2 = _interopRequireDefault(Length_1);
 
-
-
 var _Size2 = _interopRequireDefault(Size_1);
 
-
-
 var _Vector2 = _interopRequireDefault(Vector_1);
-
-
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -2905,8 +2859,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.parseBorder = exports.BORDER_SIDES = exports.BORDER_STYLE = undefined;
 
-
-
 var _Color2 = _interopRequireDefault(Color_1);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
@@ -2961,8 +2913,6 @@ Object.defineProperty(exports, "__esModule", {
 exports.parseBorderRadius = undefined;
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }();
-
-
 
 var _Length2 = _interopRequireDefault(Length_1);
 
@@ -3138,7 +3088,6 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 
-
 var parseFontWeight = function parseFontWeight(weight) {
     switch (weight) {
         case 'normal':
@@ -3216,8 +3165,6 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 exports.parseListStyle = exports.parseListStyleType = exports.LIST_STYLE_TYPE = exports.LIST_STYLE_POSITION = undefined;
-
-
 
 var LIST_STYLE_POSITION = exports.LIST_STYLE_POSITION = {
     INSIDE: 0,
@@ -3427,8 +3374,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.parseMargin = undefined;
 
-
-
 var _Length2 = _interopRequireDefault(Length_1);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
@@ -3536,8 +3481,6 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 exports.parseTextShadow = undefined;
-
-
 
 var _Color2 = _interopRequireDefault(Color_1);
 
@@ -3664,8 +3607,6 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 exports.parseTransform = undefined;
-
-
 
 var _Length2 = _interopRequireDefault(Length_1);
 
@@ -3888,8 +3829,6 @@ var Feature = createCommonjsModule(function (module, exports) {
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-
-
 
 var testRangeBounds = function testRangeBounds(document) {
     var TEST_HEIGHT = 123;
@@ -4197,8 +4136,6 @@ exports.Trie = exports.createTrieFromBase64 = exports.UTRIE2_INDEX_2_MASK = expo
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
 /** Shift size for getting the index-2 table offset. */
@@ -4299,7 +4236,6 @@ var Trie = exports.Trie = function () {
      * @return the value
      */
 
-
     _createClass(Trie, [{
         key: 'get',
         value: function get(codePoint) {
@@ -4380,13 +4316,7 @@ var _createClass = function () { function defineProperties(target, props) { for 
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }();
 
-
-
-
-
 var _linebreakTrie2 = _interopRequireDefault(linebreakTrie);
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -4997,8 +4927,6 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 
-
-
 Object.defineProperty(exports, 'toCodePoints', {
   enumerable: true,
   get: function get() {
@@ -5011,8 +4939,6 @@ Object.defineProperty(exports, 'fromCodePoint', {
     return Util$2.fromCodePoint;
   }
 });
-
-
 
 Object.defineProperty(exports, 'LineBreaker', {
   enumerable: true,
@@ -5030,8 +4956,6 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.breakWords = exports.fromCodePoint = exports.toCodePoints = undefined;
 
-
-
 Object.defineProperty(exports, 'toCodePoints', {
     enumerable: true,
     get: function get() {
@@ -5045,11 +4969,7 @@ Object.defineProperty(exports, 'fromCodePoint', {
     }
 });
 
-
-
 var _NodeContainer2 = _interopRequireDefault(NodeContainer_1);
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -5081,15 +5001,7 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.parseTextBounds = exports.TextBounds = undefined;
 
-
-
-
-
-
-
 var _Feature2 = _interopRequireDefault(Feature);
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -5165,10 +5077,6 @@ Object.defineProperty(exports, "__esModule", {
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
-
-
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
 var TextContainer = function () {
@@ -5192,7 +5100,6 @@ var TextContainer = function () {
 }();
 
 exports.default = TextContainer;
-
 
 var CAPITALIZE = /(^|\s|:|-|\(|\))([a-z])/g;
 
@@ -5225,8 +5132,6 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 
-
-
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
 var Circle = function Circle(x, y, radius) {
@@ -5250,35 +5155,15 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.reformatInputBounds = exports.inlineSelectElement = exports.inlineTextAreaElement = exports.inlineInputElement = exports.getInputBorderRadius = exports.INPUT_BACKGROUND = exports.INPUT_BORDERS = exports.INPUT_COLOR = undefined;
 
-
-
 var _TextContainer2 = _interopRequireDefault(TextContainer_1);
-
-
-
-
-
-
 
 var _Circle2 = _interopRequireDefault(Circle_1);
 
-
-
 var _Vector2 = _interopRequireDefault(Vector_1);
-
-
 
 var _Color2 = _interopRequireDefault(Color_1);
 
-
-
 var _Length2 = _interopRequireDefault(Length_1);
-
-
-
-
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -5383,19 +5268,9 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.createCounterText = exports.inlineListItemElement = exports.getListOwner = undefined;
 
-
-
-
-
 var _NodeContainer2 = _interopRequireDefault(NodeContainer_1);
 
-
-
 var _TextContainer2 = _interopRequireDefault(TextContainer_1);
-
-
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -5707,59 +5582,7 @@ Object.defineProperty(exports, "__esModule", {
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
 var _Color2 = _interopRequireDefault(Color_1);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -5842,7 +5665,6 @@ var NodeContainer = function () {
         this.bounds = IS_INPUT ? (0, Input.reformatInputBounds)((0, Bounds_1.parseBounds)(node, scrollX, scrollY)) : (0, Bounds_1.parseBounds)(node, scrollX, scrollY);
         this.curvedBounds = (0, Bounds_1.parseBoundCurves)(this.bounds, this.style.border, this.style.borderRadius);
 
-        
     }
 
     _createClass(NodeContainer, [{
@@ -5910,7 +5732,6 @@ var NodeContainer = function () {
 
 exports.default = NodeContainer;
 
-
 var getImage = function getImage(node, resourceLoader) {
     if (node instanceof node.ownerDocument.defaultView.SVGSVGElement || node instanceof SVGSVGElement) {
         var s = new XMLSerializer();
@@ -5946,11 +5767,7 @@ Object.defineProperty(exports, "__esModule", {
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
 var _NodeContainer2 = _interopRequireDefault(NodeContainer_1);
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -5993,23 +5810,11 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.NodeParser = undefined;
 
-
-
 var _StackingContext2 = _interopRequireDefault(StackingContext_1);
-
-
 
 var _NodeContainer2 = _interopRequireDefault(NodeContainer_1);
 
-
-
 var _TextContainer2 = _interopRequireDefault(TextContainer_1);
-
-
-
-
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -6109,8 +5914,6 @@ Object.defineProperty(exports, "__esModule", {
 exports.FontMetrics = undefined;
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
-
-
 
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
 
@@ -6231,21 +6034,11 @@ exports.transformWebkitRadialGradientArgs = exports.parseGradient = exports.Radi
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }();
 
-
-
 var _NodeContainer2 = _interopRequireDefault(NodeContainer_1);
-
-
-
-
 
 var _Color2 = _interopRequireDefault(Color_1);
 
-
-
 var _Length2 = _interopRequireDefault(Length_1);
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -6688,19 +6481,7 @@ var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = [
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
-
-
-
-
-
-
 var _TextContainer2 = _interopRequireDefault(TextContainer_1);
-
-
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -6897,7 +6678,6 @@ var Renderer = function () {
             // https://www.w3.org/TR/css-position-3/#painting-order
             // 1. the background and borders of the element forming the stacking context.
 
-
             this.renderNodeBackgroundAndBorders(stack.container);
             // 2. the child stacking contexts with negative stack levels (most negative first).
             negativeZIndex.sort(sortByZIndex).forEach(this.renderStack, this);
@@ -6943,7 +6723,6 @@ var Renderer = function () {
 }();
 
 exports.default = Renderer;
-
 
 var splitDescendants = function splitDescendants(stack) {
     var inlineLevel = [];
@@ -7007,8 +6786,6 @@ Object.defineProperty(exports, "__esModule", {
     value: true
 });
 exports.Proxy = undefined;
-
-
 
 var _Feature2 = _interopRequireDefault(Feature);
 
@@ -7079,11 +6856,7 @@ exports.ResourceStore = undefined;
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
 var _Feature2 = _interopRequireDefault(Feature);
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -7343,10 +7116,6 @@ Object.defineProperty(exports, "__esModule", {
 exports.parseContent = exports.resolvePseudoContent = exports.popCounters = exports.parseCounterReset = exports.TOKEN_TYPE = exports.PSEUDO_CONTENT_ITEM_TYPE = undefined;
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }();
-
-
-
-
 
 var PSEUDO_CONTENT_ITEM_TYPE = exports.PSEUDO_CONTENT_ITEM_TYPE = {
     TEXT: 0,
@@ -7679,23 +7448,9 @@ var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = [
 
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
-
-
-
-
-
-
 var _ResourceLoader2 = _interopRequireDefault(ResourceLoader_1);
 
-
-
-
-
-
-
 var _CanvasRenderer2 = _interopRequireDefault(CanvasRenderer_1);
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -8254,31 +8009,13 @@ exports.renderElement = undefined;
 
 var _slicedToArray = function () { function sliceIterator(arr, i) { var _arr = []; var _n = true; var _d = false; var _e = undefined; try { for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"]) _i["return"](); } finally { if (_d) throw _e; } } return _arr; } return function (arr, i) { if (Array.isArray(arr)) { return arr; } else if (Symbol.iterator in Object(arr)) { return sliceIterator(arr, i); } else { throw new TypeError("Invalid attempt to destructure non-iterable instance"); } }; }();
 
-
-
 var _Logger2 = _interopRequireDefault(Logger_1);
-
-
-
-
 
 var _Renderer2 = _interopRequireDefault(Renderer_1);
 
-
-
 var _ForeignObjectRenderer2 = _interopRequireDefault(ForeignObjectRenderer_1);
 
-
-
 var _Feature2 = _interopRequireDefault(Feature);
-
-
-
-
-
-
-
-
 
 var _Color2 = _interopRequireDefault(Color_1);
 
@@ -8396,15 +8133,9 @@ var Window_1 = Window.renderElement;
 var npm = createCommonjsModule(function (module) {
 var _extends = Object.assign || function (target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i]; for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) { target[key] = source[key]; } } } return target; };
 
-
-
 var _CanvasRenderer2 = _interopRequireDefault(CanvasRenderer_1);
 
-
-
 var _Logger2 = _interopRequireDefault(Logger_1);
-
-
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -8454,26 +8185,6 @@ var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol
 } : function (obj) {
   return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 var _extends = Object.assign || function (target) {
   for (var i = 1; i < arguments.length; i++) {

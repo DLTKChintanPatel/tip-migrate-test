@@ -1,23 +1,30 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsValidationService } from "./ipGlobalParamsValidation.service";
 
-
-
 @Component({
     selector: 'ip-global-params-validation',
-    templateUrl: './ipGlobalParamsValidation.html'
+    templateUrl: './ipGlobalParamsValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],
 })
 export class IpGlobalParamsValidation extends IpGlobalParamsController implements OnInit, OnDestroy {
 
     validationTypeArray: string[];
     messageValidationArray: validationType[];
 
-
-    constructor(public ipGlobalParamsValidationService: IpGlobalParamsValidationService,public domain: IpGlobalParamsDomain, tipSharedService: TipSharedService) {
-        super("ipGlobalParamsValidation", domain, tipSharedService, null);
+    constructor(public ipGlobalParamsValidationService: IpGlobalParamsValidationService,public domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("ipGlobalParamsValidation", domain, tipSharedService, null, router);
 
     }
 
@@ -47,10 +54,9 @@ export class IpGlobalParamsValidation extends IpGlobalParamsController implement
         } ];
     }
 
-
 }
 
 type validationType = {
     id?: string,
     name?: string
-}
+}// Missing CommonModule export

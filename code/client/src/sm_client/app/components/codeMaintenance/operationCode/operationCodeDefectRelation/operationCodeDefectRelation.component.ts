@@ -2,30 +2,40 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeDefectRelationService } from './operationCodeDefectRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { getGridInstance, GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
-import { OperationDefectRelationDTO } from '../../../../common/dataservice/dto/operationDefectRelationDTO.model';
-import { DefectCodeFindFormComponent } from '../../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { OperationDefectRelationDTO } from 'src/sm_client/app/common/dataservice/dto/operationDefectRelationDTO.model';
+import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-defect-relation',
-    templateUrl: './operationCodeDefectRelation.html'
-  })
+    templateUrl: './operationCodeDefectRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DefectCodeFindFormComponent
+    ],  })
 export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeDefectRelationService: OperationCodeDefectRelationService;
     domain: OperationCodeDomain;
@@ -43,9 +53,9 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     originalDefectRelationData: OperationDefectRelationDTO[];
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
-    
-    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, uiRouter: UIRouter, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService ) {
-        super("operationCodeDefectRelation", angularDataService, uiRouter, operationcodedomain, tipSharedService);   
+
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router) {
+        super("operationCodeDefectRelation", angularDataService, navigationService, operationcodedomain, tipSharedService, router);
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;
         this.domain = operationcodedomain;
@@ -61,10 +71,10 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.domain.createNewDisable = false;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        
+
         this.vari = this.angularDataService.returnLanguage();
         let self_ = this;
-        
+
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self_.initializeVariables();
             self_.loadDefectRelationList();
@@ -86,13 +96,13 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
         });
 
         this.subscribeToEventQueueService(this.mdManufacturingPlanDomain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.domain.clearDomain();
             this.domain.dispatchEvent('SUBSCRIBE_PLAN_UPDATE');
-            this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+            this.navigate(["/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist"]);
         });
     }
 
@@ -116,11 +126,11 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     }
 
     initializeVariables() {
-        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+                this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }
@@ -166,7 +176,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
             "mode": 'infinite'
         };
         gridConfig.height = 500;
-    
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
@@ -179,22 +189,22 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                 e.component.selectRowsByIndexes([0]);
             }
         };
-        
+
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig['columns']);
-        
+
         return gridConfig;
     }
 
     loadDefectRelationList () {
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;
         }
-        if (this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+        if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
             if (!isObjectNullOrEmpty(this.domain.currentSelectedOperationRecord)) {
                 if (this.domain.currentSelectedOperationRecord.planApprovalStatus != "NEW") {
                     this.screenIsViewOnly = true;

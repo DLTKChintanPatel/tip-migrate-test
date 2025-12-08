@@ -1,7 +1,5 @@
-// LINT_TAG C200C1E527DAB534A39AA63208194F8887932D363845420030D1D6E34A4C5C99
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CommCodeClauseCodeRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
@@ -20,5 +18,4 @@ export class RiMaintenanceClauseCodeService {
     }
 
 }
-
 

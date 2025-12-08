@@ -1,33 +1,41 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { InspectionLevelToLotQtyCommonController } from "./inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "./inspectionLevelToLotQty.domain";
 import { InspectionLevelToLotQtyService } from "./inspectionLevelToLotQty.service";
-import lodash from "lodash";
-
+import * as lodash from 'lodash';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'inspection-level-to-lot-qty',
     templateUrl: './inspectionLevelToLotQty.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceTabsComponent
+    ]
 })
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{
     inspectionLevelToLotQtyService: InspectionLevelToLotQtyService;
     angularDataService: AngularDataService;
     domain: InspectionLevelToLotQtyDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     constructor(inspectionLevelToLotQtyService: InspectionLevelToLotQtyService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
-                uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("inspectionLevelToLotQty", angularDataService, uiRouter, inspectionLevelToLotQtyDomain, tipSharedService);
+                navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("inspectionLevelToLotQty", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService, router);
         
         this.inspectionLevelToLotQtyService = inspectionLevelToLotQtyService;
         this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -45,7 +53,6 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
         });
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', (event) => {
-            $log.info("InspectionLevelToLotQty tip:logout");
             this.removeOrAddListeners(false);
             var doLogout = this.cleanup("tip:logout");
             if (lodash.isUndefined(doLogout) ) {

@@ -1,31 +1,52 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RepairOrderFormViewService } from './repairOrderFormView.service';
 import { RepairOrderDomain } from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { RepairOrderCloseCheckRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderCloseCheckRequestDTO.model';
 import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
 import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderUpdateRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.directive';
+import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
+import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @Component({
     selector: 'repair-order-form-view',
-    templateUrl: './repairOrderFormView.html'
+    templateUrl: './repairOrderFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        GenericCodeMaintenanceFormViewComponent,
+        CustomerFindFormComponent,
+        PartNumberFindFormComponent,
+        TipAttachmentBarModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        TipTrimSpaceDirective
+    ]
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     domain: RepairOrderDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -33,8 +54,8 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
     record: GRepairOrders;
 
-    constructor(private repairOrderFormViewService: RepairOrderFormViewService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
-        super("repairOrderFormView", repairOrderDomain, tipSharedService)
+    constructor(private repairOrderFormViewService: RepairOrderFormViewService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("repairOrderFormView", repairOrderDomain, tipSharedService, router)
 
         this.domain = repairOrderDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -154,7 +175,6 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
 
         this.repairOrderFormViewService.saveUpdateRepairOrder(params)
             .subscribe(data => {
-                $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_REPAIR_ORDER" ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -184,11 +204,11 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

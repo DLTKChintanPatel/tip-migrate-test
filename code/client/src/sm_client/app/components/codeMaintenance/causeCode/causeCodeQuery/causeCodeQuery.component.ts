@@ -1,33 +1,46 @@
-// LINT_TAG 5017101002DB36B7EDFCACAE2EDEE9520B2643B5A71D03F2FB2FEA6229364455
 'use strict';
-import $log from 'hlog';
-import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CauseCodeQueryService } from './causeCodeQuery.service';
 import { CauseCodeDomain } from '../causeCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
-import { CauseCodeListRequestDTO } from '../../../../common/dataservice/dto/causeCodeListRequestDTO.model';
+import { CauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeListRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+
 @Component({
 	selector: 'cause-code-query',
-	templateUrl: './causeCodeQuery.html'
-  })
+	templateUrl: './causeCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeQueryService: CauseCodeQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: CauseCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(causeCodeQueryService: CauseCodeQueryService, angularDataService: AngularDataService, 
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("causeCodeQuery", angularDataService, uiRouter, causeCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("causeCodeQuery", angularDataService, navigationService, causeCodeDomain, tipSharedService, router);
 
         this.causeCodeQueryService = causeCodeQueryService;
         this.domain = causeCodeDomain;
@@ -45,7 +58,6 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.active = true;
         this.domain.queryData = {
             usingChildren: false,
@@ -54,7 +66,6 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params: CauseCodeListRequestDTO = {
             "causeCodeQuery": {
                 "causeCode":            this.domain.queryData.causeCode,
@@ -81,7 +92,6 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
         };
         this.causeCodeQueryService.getCauseCodeList( params )
             .subscribe( data => {
-                $log.info( 'causeCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -98,7 +108,7 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
         const allFalsy = [
             this.domain.queryData.costpointDispositionR,
             this.domain.queryData.costpointDispositionP,
-            this.domain.queryData.costpointDispositionC,
+            this.domain.queryData.costpointDispositionC
         ].every(value => !value);
 
         if(allFalsy) {

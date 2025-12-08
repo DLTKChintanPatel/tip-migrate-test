@@ -60,8 +60,6 @@ export interface OperationStepBatchDTO extends BaseInterface {
     templateRouteRevUsed?: number;
     routingNumber?: number;
 
-
-
     //Batches
     sfeBatchRecordsPk?: number;
     batchNumber?: string;

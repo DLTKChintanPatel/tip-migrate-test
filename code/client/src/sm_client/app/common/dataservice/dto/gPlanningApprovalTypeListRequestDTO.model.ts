@@ -1,4 +1,4 @@
-import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
+import { TipBooleanType } from "../../../types/tipBasicTypes";
 import { BaseRequestDTO } from "./baseRequestDTO.model";
 
 export interface GPlanningApprovalTypeListRequestDTO extends BaseRequestDTO {

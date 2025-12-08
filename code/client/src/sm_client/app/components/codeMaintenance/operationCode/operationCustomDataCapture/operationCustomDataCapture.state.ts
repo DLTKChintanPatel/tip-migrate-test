@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import { OperationCustomDataCaptureComponent } from "./operationCustomDataCapture.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { OperationCustomDataCaptureComponent } from './operationCustomDataCapture.component';
 
-export const operationCustomDataCaptureState: Ng2StateDeclaration = { 
-  name: "app.operationcode.operationcustomdatacapture",
-  url: "/operationcustomdatacapture",
+export const operationCustomDataCaptureRoute: Route = {
+  path: 'operationcustomdatacapture',
   component: OperationCustomDataCaptureComponent
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.operationcode.operationcustomdatacapture"
+UI-Router: url: "/operationcustomdatacapture"
+Angular Router: path: "operationcustomdatacapture"
+*/

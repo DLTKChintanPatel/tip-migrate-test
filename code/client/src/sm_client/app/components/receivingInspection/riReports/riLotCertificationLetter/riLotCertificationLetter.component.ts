@@ -1,29 +1,38 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
-import {RiLotCertificationLetterService} from './riLotCertificationLetter.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {RiLotCertificationLetterService} from './riLotCertificationLetter.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ReceiverFindFormComponent, ReceiverFindFormEvent } from '../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
-
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'ri-lot-certification-letter',
-    templateUrl: './riLotCertificationLetter.html'
-  })
+    templateUrl: './riLotCertificationLetter.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        ReceiverFindFormComponent,
+        CapitalizeDirective
+    ]})
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     riLotCertificationLetterService: RiLotCertificationLetterService;
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     receiverFindFormComponent = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
     lotCertLetterReportParam: RiRecordRequestDTO;
     receiverNumberMRUValues: string[];
@@ -33,14 +42,17 @@ export class RiLotCertificationLetter extends BaseComponentController implements
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     constructor(riLotCertificationLetterService: RiLotCertificationLetterService, angularDataService: AngularDataService,
         messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("riLotCertificationLetter", angularDataService, uiRouter, null, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("riLotCertificationLetter", angularDataService, navigationService, null, tipSharedService, router);
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riLotCertificationLetterService = riLotCertificationLetterService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
+
+        this.lotCertLetterReportParam = {};
+        this.receiverNumberMRUValues = [];
     }
 
     ngOnInit(): void {
@@ -100,7 +112,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
 
     getRiLotCertificationLetterReport() {
         if (this.lotCertLetterReportParam.receiverNumber) {
-            this.angularDataService.addMRUEntry('receiverNumberMRU', );
+            this.angularDataService.addMRUEntry('receiverNumberMRU', this.lotCertLetterReportParam.receiverNumber);
         }
         this.tipDownloadFileComponent
         .downloadFileFromServer({method: "PUT", name: 'ri/getRiLotCertificationLetterReport', fields: this.lotCertLetterReportParam});

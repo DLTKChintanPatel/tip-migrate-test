@@ -1,19 +1,20 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, Input } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import NonconformanceDomain from '../nonconformance.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NcListService } from './ncList.service';
 import NonconformanceService from '../nonconformance.service';
-import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
+import { TipPivotGridConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
-import { TipGridConfigPreparationParams, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
+import { TipGridConfigPreparationParams, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
-import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { TipPivotGridComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { NcSQMListDTO } from 'src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import lodash from 'lodash';
@@ -23,16 +24,16 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import { NcMultipleNcsnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncMultipleNcsnRequestDTO.model';
 import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { MassReassCommForNcCaComponent, MassReassCommForNcCaEvent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
+import { MassReassCommForNcCaComponent, MassReassCommForNcCaEvent } from 'src/sm_client/app/components/common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { CopyMultiNcFormComponent } from '../../common/copyMultiNcForm/copyMultiNcForm.component';
-import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { CopyMultiNcFormComponent } from 'src/sm_client/app/components/common/copyMultiNcForm/copyMultiNcForm.component';
+import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
@@ -40,15 +41,36 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LoadResultObject } from 'devextreme/common/data';
-import { NcTypeSetupDefectCodeRelation } from '../ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.component';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
+    selector: 'nc-list',
     templateUrl: './ncList.html',
-    selector: 'nc-list'
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent,
+        LoginIdFindFormModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GridComponent,
+        TipConditionFormatComponent,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        MassReassCommForNcCaComponent,
+        CopyMultiNcFormComponent
+    ]
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Angular 20 Route Parameter Input Binding - automatically injected from route
+    @Input() filter?: string;
+
     passedQuery: any;
-    filter: any = null;
     sortOptions: any = null;
     ncListGridContainer: string;
     ncListGenericName: string;
@@ -117,8 +139,9 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public shopfloorexecutiondomain: ShopFloorExecutionDomain,
-        public nonconformanceService: NonconformanceService, public ncListService: NcListService) {
-		super('ncList', domain, tipSharedService, notificationService, nonconformanceService);    
+        public nonconformanceService: NonconformanceService, public ncListService: NcListService,
+        router: Router, private activatedRoute: ActivatedRoute) {
+		super('ncList', domain, tipSharedService, notificationService, nonconformanceService, router);
 
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_LIST_GENERIC_NAME;
@@ -132,8 +155,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         //   In sfeNonconformance we want to load all NC's with the WO # on the current SFE WorkOrder.
         // Also want to force a reload of NC list when we switch back to NC from SFE
         let prevState = this.tipSharedService.stateInfoService.getPreviousState();
-        if (this.domain.listGridLoadModule != this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState()) 
-            && (prevState.includes("sfenonconformance") || !prevState.includes("app.nonconformance"))) {
+        if (this.domain.listGridLoadModule != this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState())
+            && (prevState.includes("sfenonconformance") || !prevState.includes("/app/nonconformance"))) {
             this.domain.setNcList([]);
             this.domain.lastQuery = {};
             this.domain.sfeWorkOrder = {};
@@ -142,7 +165,6 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         this.listViewType = 'summary';
         this.queryButton = false;
-        
 
         this.autoLoad = (!listNullOrEmpty(this.domain.getNcList()) || this.passedQuery || this.isLineItemUpdate()) ? false : true;
         this.addCol = {
@@ -162,7 +184,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.domain.setIsStateFromNcUIConfig(false);
         this.hidePhysicalAccountability = true;
         this.disablePhysicalAccountability = true;
-        
+
     }
 
     ngOnInit(): void {
@@ -175,8 +197,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.gridStateInfo.listQueryInitiated  = false;
 		this.domain.isPivotGridUpdated = false;
 
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
             this.domain.stateToReturn = this.passedQuery.stateToReturn ? this.passedQuery.stateToReturn : this.domain.stateToReturn;
         }
 
@@ -197,7 +219,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             }
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.refreshData();
         });
         if(this.domain.isRecordRefreshing) {
@@ -228,19 +250,19 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			}
 		})
 
-        if (this.domain.isShopFloorNc && this.domain.externalDomain 
-            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N' 
+        if (this.domain.isShopFloorNc && this.domain.externalDomain
+            && this.getMenuAccessMatch('NCfrmNcProcess65') != 'N'
             && !this.objectIsEmpty(this.domain.externalDomain.selectedWorkOrderData)) {
             this.domain.gridStateInfo.listQueryInitiated = !this.domain.previousState.includes("sfenonconformance") ? true : false;
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
-        
+
         this.activate();
 
 		this.loadListGridBasedOnPreviousActions();
-        
+
         if (!this.ncTypeKeyList) {
             this.ncTypeKeyList = new Map();
             this.getNcTypeKeyList();
@@ -250,7 +272,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		if (this.domain.getListGridCurrentPageResults().length > this.domain.currentNcRecordIndex) {
 			this.lockStatusCheck(this.domain.getListGridCurrentPageResults()[this.domain.currentNcRecordIndex].ncsn);
-		}        
+		}
     }
 
 	loadListGridBasedOnPreviousActions(): void {
@@ -277,7 +299,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     queryNc($event: QueryParamsType): void {
         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
-		this.domain.gridStateInfo.listQueryInitiated = true;	
+		this.domain.gridStateInfo.listQueryInitiated = true;
 		this.domain.initGridStateInfo();
         this.loadNcListGrid($event.params, $event.querySource);
     }
@@ -295,7 +317,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     this.ncTypeKeyList = new Map();
                     let typesProcessed = 0;
 					let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
-					
+
                     data.ncTypeList.forEach(code => {
                         typesProcessed++;
                         this.ncTypeKeyList.set(code.typeCode, code);
@@ -405,11 +427,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		}
 
         const superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => { 
+        gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
 
             superOnContentReady(e);
-			
+
             if(!this.isGridContentReadyExecuted) {
                 this.ncListGridContentReadyHandler(e);
             }
@@ -428,7 +450,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		}
 
         gridConfig.onRowPrepared = (e) => this.ncListGridRowPreparedHandler(e);
-		
+
         gridConfig.toolbar = this.ncListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this)));
@@ -448,14 +470,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
 			e.component.columnOption("partExtendedCost", "visible", false);
 			e.component.columnOption('ncPnCost', 'showInColumnChooser', false);
 			e.component.columnOption('partExtendedCost', 'showInColumnChooser', false);
-		} 
+		}
 	}
 
 	ncListGridRowPreparedHandler(e: RowPreparedEvent) {
 
 		if (e.rowType == 'data') {
 			this.formatRows(e);
-		} 
+		}
 	}
 
     openConditionalFormattingModal() {
@@ -505,10 +527,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.needRefreshForFormatting = true;
 				if(!lodash.size(this.domain.getNcList())) {
                     this.domain.setNcData({});
-                } 
+                }
 
 				this.domain.listGridLoadModule = this.getCurrentModule(this.tipSharedService.stateInfoService.getCurrentState());
-			} 			
+			}
 
 			return Promise.resolve( {
 				"data":       ncList,
@@ -541,7 +563,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
 		this.domain.setNcType({});
 		this.domain.ncTypeObject = null;
-		
+
 		this.changeSelectedRow();
 		this.loadSelectedListRow({ ...rowData }, navigateToPage);
     }
@@ -562,10 +584,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     if (navigateToPage && rowData && !this.domain.isRecordRefreshing) {
                         this.navigateToIdentificationTab(rowData);
                     }
-                    
+
                     setTimeout(() => {
                         this.domain.isRecordRefreshing = false;
-                    },1000);                    
+                    },1000);
                 }
             });
     }
@@ -589,7 +611,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                         this.clearSelectedLetterAndLine();
                         super.setHeaderInfo(data.ncRecord);
                         if (data.ncRecord) {
-							this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, selectedListRow);                      
+							this.loadNCTypeObject(data.ncRecord.ncType, data.ncRecord.ncTypeRev, navigateToPage, selectedListRow);
 						}
                         this.lockStatusCheck(data.ncRecord.ncsn);
                     }
@@ -950,7 +972,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.NONCONFORMANCE);
     }
 
-	openPivotGrid() {		
+	openPivotGrid() {
 		if(!this.domain.isPivotGridUpdated) {
 			this.setPivotGridConfig();
 			this.updatePivotDataSource();
@@ -994,7 +1016,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     this.goingToStateParam = transitionInfo.goingToStateParams;
                     if (this.domain.isShopFloorNc &&
                         !this.alreadyWarnedForClockOn &&
-                        (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfenonconformance")) &&
+                        (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfenonconformance")) &&
                         this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                             this.doExtendChecks = true;
                             this.domain.tipSfeClockComponent.loadComponent().then(element => {
@@ -1004,7 +1026,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
                                         this.getClockState();
                                     }
                                     setTimeout(() => {
-                                        this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                        // Navigate using the stored URL path directly
+                                        this.navigate([this.goingToStateWithoutSaving], this.goingToStateParam);
                                     }, 100);
                                 });
                             });
@@ -1012,14 +1035,14 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     } else {
                         super.cleanup();
                         // this.saveData();
-                        if ((!transitionInfo.goingToState.includes("app.nonconformance"))) {
+                        if ((!transitionInfo.goingToState.includes("/app/nonconformance"))) {
                             if (this.domain.getNcData() && this.domain.getNcData().ncsn > 0) {
                                 this.unlockNc(this.domain.getNcData().ncsn, true);
                             }
                         }
                     }
-                    if ((!transitionInfo.goingToState.includes("app.nonconformance") &&
-                         !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))) {
+                    if ((!transitionInfo.goingToState.includes("/app/nonconformance") &&
+                         !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))) {
                         this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                     }
                     break;
@@ -1045,7 +1068,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.ncListGrid.getGridInstance().refresh();
         }
     }
-    
+
     setMassProcessAndReverseButtons(rows: NcSQMListDTO[]): void {
         let isNew: boolean = lodash.size(rows) && rows.every(row => row.ncStatus == "NEW");
         let isWcl: boolean =  lodash.size(rows) && rows.every(row => row.ncStatus == "WCL");

@@ -1,12 +1,17 @@
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { smSupplierRecoveryState } from "./smSupplierRecovery.state";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
-        UIRouterModule.forChild({
-          states: [smSupplierRecoveryState]
-        }),
-    ],
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule.forChild([])  // No component found
+    ]
 })
 export class SmSupplierRecoveryModule {}

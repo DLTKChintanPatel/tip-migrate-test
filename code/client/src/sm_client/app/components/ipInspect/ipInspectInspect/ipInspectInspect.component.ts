@@ -3,52 +3,74 @@ import moment from 'moment';
 import lodash, { isNull } from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {NotificationService} from "../../../common/notification/notification.service";
+import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
 import {IpCritRequiredToolsExtended, IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
 import {IpInspectInspectService} from "./ipInspectInspect.service";
-import {GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {InspectionCriteriaDTO} from "../../../common/dataservice/dto/inspectionCriteriaDTO.model";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {InspectionCriteriaDTO} from "src/sm_client/app/common/dataservice/dto/inspectionCriteriaDTO.model";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
-import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component";
-import {IpFirstReceipt} from "../../../common/dataservice/domain/ipFirstReceipt.model";
-import {TipSkillValidationComponent} from "../../common/tipSkillValidation/tipSkillValidation.component";
-import {TipSkillLevelOverrideComponent} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.component";
-import {IpNumCustDataCalcHistDTO} from "../../../common/dataservice/dto/ipNumCustDataCalcHistDTO.model";
-import {isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty} from "../../../utils/objectUtils";
-import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
-import {SerialDTO} from "../../../common/dataservice/dto/SerialDTO.model";
-import {AssetNumberFindFormComponent} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
+import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component";
+import {IpFirstReceipt} from "src/sm_client/app/common/dataservice/domain/ipFirstReceipt.model";
+import {TipSkillValidationComponent} from "src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.component";
+import {TipSkillLevelOverrideComponent} from "src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.component";
+import {IpNumCustDataCalcHistDTO} from "src/sm_client/app/common/dataservice/dto/ipNumCustDataCalcHistDTO.model";
+import {isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty} from "src/sm_client/app/utils/objectUtils";
+import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
+import {SerialDTO} from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
+import {AssetNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {firstValueFrom} from "../../../utils/observableUtils";
-import {InspectionSaveCritDTO} from "../../../common/dataservice/dto/inspectionSaveCritDTO.model";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import {InspectionSaveCritDTO} from "src/sm_client/app/common/dataservice/dto/inspectionSaveCritDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DomSanitizer } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { IpToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/ipToolUsageDTO.model';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
-import { TipCritRecMeasurementPopUpComponent } from '../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
-import { CritAssetUsageEntryComponent } from '../../common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
+import { TipCritRecMeasurementPopUpComponent } from 'src/sm_client/app/components/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
+import { CritAssetUsageEntryComponent } from 'src/sm_client/app/components/common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 var inputElem = null;
 
 @Component({
     selector: 'ip-inspect-inspect',
-    templateUrl: './ipInspectInspect.html'
-})
+    templateUrl: './ipInspectInspect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent,
+        MemoTextFindFormComponent,
+        TipSkillValidationComponent,
+        TipSkillLevelOverrideComponent,
+        CommonCriteriaFindFormComponent,
+        AssetNumberFindFormComponent,
+        TipCritRecMeasurementPopUpComponent,
+        CritAssetUsageEntryComponent,
+        CapitalizeDirective
+    ],})
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultRemarksAttachSettings: TipAttachmentSettings;
     instructionAttachSettings: TipAttachmentSettings;
@@ -186,7 +208,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     @ViewChild("customDataCalcGrid") customDataGrid: GridComponent;
     @ViewChild("ipFaiDetailGrid") faiDataGrid: GridComponent;
 
-
     @ViewChild('ipInspectManageRows', { static: false }) ipInspectManageRows: ElementRef;
     @ViewChild('ipInsertCriteria', { static: false }) ipInsertCriteria: ElementRef;
     @ViewChild('ipFaiDetail', { static: false }) ipFaiDetail: ElementRef;
@@ -195,10 +216,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     @ViewChild('ipInspectionImageDiv', { static: false }) ipInspectionImageDiv: ElementRef;
     @ViewChild('instructionsMemoContainer', { static: false }) instructionsMemoContainer: DxHtmlEditorComponent;
 
-
-    constructor ( public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain,ipInspectService: IpInspectService,
-                  public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public sanitizer: DomSanitizer ) {
-        super( 'ipInspectInspect', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService );
+    constructor(public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain, ipInspectService: IpInspectService, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public sanitizer: DomSanitizer, protected router: Router) {
+        super( 'ipInspectInspect', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router );
     }
 
     ngOnInit(): void {
@@ -238,7 +257,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.subscribeToEventQueueService(this.domain, "IP_RECORD_SAVE", (event) => {
             let rows = [];
             for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk 
+                if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk
                     || this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                     rows.push(this.domain.ipInspectInspectionGridData[i]);
                 }
@@ -257,7 +276,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 saveDefer.then( () => {
                     this.loadInspectionData();
                     this.changeSelectedRow();
-                    this.getData();               
+                    this.getData();
                 });
             }, reason => {
                 if (reason) {
@@ -274,7 +293,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         });
 
-
         this.subscribeToEventQueueService(this.domain, "IP_RECORD_CANCEL", (event) => {
             this.resetToOrig();
             this.isReload = true;
@@ -286,12 +304,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.getData();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.unlockIP( false );
             this.domain.selectedRowIndex = -1;
             this.getData();
         });
-
 
         if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn &&
             this.domain.ipSelectRow && (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk)) {
@@ -303,7 +320,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } else {
             this.getData();
         }
-
 
         this.retrievalMethods = [
             {
@@ -417,7 +433,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         doLogout = false;
                         let rows = [];
                         for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                            if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk || 
+                            if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk ||
                                 this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                                 rows.push(this.domain.ipInspectInspectionGridData[i]);
                             }
@@ -480,7 +496,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
-            this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 
@@ -549,9 +565,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         gridConfig.onEditorPreparing = ( e ) => {
             let self = this;
             if (e.parentType == 'dataRow') {
-                if (e.dataField == 'defectCode' 
-                    && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countResultRows(e.row.data.pk) == 1 && e.row.data.failQty > 0) 
-                    || e.row.data.isMeasurementFailed 
+                if (e.dataField == 'defectCode'
+                    && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countResultRows(e.row.data.pk) == 1 && e.row.data.failQty > 0)
+                    || e.row.data.isMeasurementFailed
                     || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
                     e.cancel = true;
                     return;
@@ -929,7 +945,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 ) {
                     let rows: InspectionSaveCritDTO[] = [];
                     for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                        if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk 
+                        if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk
                             ||  this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                             rows.push(this.domain.ipInspectInspectionGridData[i]);
                         }
@@ -1176,8 +1192,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             () => this.requireTextValidation(this.ipType, rows),
             () => this.duplicateSnCheckValidation(),
             () => this.validatePassFailQty(rows),
-            () => this.validateSerialNumberforMeasurement(rows),
-        ].reduce((previousPromise, currentPromise) => {
+            () => this.validateSerialNumberforMeasurement(rows)
+    ].reduce((previousPromise, currentPromise) => {
             return previousPromise.then(currentPromise);
         }, Promise.resolve());
     }
@@ -1684,7 +1700,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 "businessUnit": this.userData.businessUnit
             }
         };
-        
+
         this.tipSharedService.angularDataService.getIpInspectionDetailsMemo(params).
         pipe(map(response=>response.body)).subscribe( data => {
             if (data.message) {
@@ -1694,7 +1710,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.processInstructions(this.domain.selectedCriteria);
                 this.tryAutoExpandInstructions();
             }
-        }); 
+        });
         if (this.domain.selectedCriteria && !this.domain.selectedCriteria.isTextRevised) {
             this.getMemoText(this.domain.selectedCriteria.resultMtsn).then(data => {
                     if (this.domain.selectedCriteria) {
@@ -2085,7 +2101,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         this.unlockIP( false );
                         this.resetSaveChecks();
                         this.isInAutoAcceptMode = false;
-                        
+
                         return Promise.resolve();
                     }
                 });
@@ -2842,7 +2858,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         //     'editing.allowUpdating': 'vm.gridcanedit'
         // };
         gridConfig['selection'] = { "mode": 'single' };
-        gridConfig['editing'] =  { 
+        gridConfig['editing'] =  {
             "mode": 'cell',
             "allowUpdating": true
         };
@@ -3167,7 +3183,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
     }
 
-
     machine(whereFrom) {
         ($(this.ipMachineModal.nativeElement) as any).modal('show');
         this.customDataMachineFunctioning = false;
@@ -3285,16 +3300,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
 
         this.tipSharedService.angularDataService.getInspectMachineFuncResponse(url, params).then(data=>{
-            if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if ((data as any).message) {
+                this.tipSharedService.messageDialogBoxService.show((data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.value) {
+                if ((data as any).value) {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.machineVariableActual = data.value;
+                            this.machineVariableActual = ((data as any).value);
                         } else {
-                            this.domain.ipInspectInspectionGridData[index].measure = data.value;
+                            this.domain.ipInspectInspectionGridData[index].measure = ((data as any).value);
                         }
                         if (this.isInAutoAcceptMode) {
                             this.domain.ipInspectInspectionGridData[index].machineDataChanged = true;
@@ -3549,7 +3564,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.isUpDownOrEnterKeyPressed = false;
         }
     }
-    
+
     openAssetUsageEntryModal() {
         this.critAssetUsageEntry.loadComponent().then((element)=>{
             element.openAssetUsageEntry("IP");
@@ -3572,7 +3587,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
                 partAssetNum:   this.domain.ipSelectRow.partNumber,
                 critTaskSerial: savedRow.critCode,
-                seqSuppNum:     this.domain.ipSelectRow.ipsn.toString(), 
+                seqSuppNum:     this.domain.ipSelectRow.ipsn.toString(),
                 attachBarName:  "Result Remarks",
             }
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {

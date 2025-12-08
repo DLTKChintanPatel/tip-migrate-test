@@ -1,43 +1,58 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { SupplierStatusQueryService } from './supplierStatusQuery.service';
 import {SupplierStatusDomain} from '../supplierStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import {CodeRequestDTO} from "../../../../common/dataservice/dto/codeRequestDTO.model";
+import {CodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
 import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 @Component({
 	selector: 'supplier-status-query',
-	templateUrl: './supplierStatusQuery.html'
-  })
+	templateUrl: './supplierStatusQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule
+    ]
+})
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusQueryService: SupplierStatusQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: SupplierStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     mrpList = ["", "A", "D", "U"];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(supplierStatusQueryService: SupplierStatusQueryService, angularDataService: AngularDataService, 
-        supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("supplierStatusQuery", angularDataService, uiRouter, supplierStatusDomain, tipSharedService);
+        supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("supplierStatusQuery", angularDataService, navigationService, supplierStatusDomain, tipSharedService, router);
         
         this.supplierStatusQueryService = supplierStatusQueryService;
         this.angularDataService = angularDataService;
         this.domain = supplierStatusDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -49,7 +64,7 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
         super.onDestroy();
     }
 
-    queryData(){
+    queryData() {
         let params : CodeRequestDTO = {
             "code":               this.domain.queryData.supplierStatus,
             "codeDesc":           this.domain.queryData.statusDesc,

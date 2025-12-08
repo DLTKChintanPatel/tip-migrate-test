@@ -1,12 +1,12 @@
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
 import {
     SaveItemMasterMassUpdateRequestDTO
-} from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
-import {getBUObjectRequestDTO} from "../../../../common/dataservice/dto/getBUObjectRequestDTO.model";
-import { GetItemMasterQueryRequestDTO } from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {getBUObjectRequestDTO} from "src/sm_client/app/common/dataservice/dto/getBUObjectRequestDTO.model";
+import { GetItemMasterQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

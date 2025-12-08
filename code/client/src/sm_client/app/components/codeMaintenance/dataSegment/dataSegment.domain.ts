@@ -9,6 +9,7 @@ import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/custo
 import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
 import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
 import CustomStore from 'devextreme/data/custom_store';
+import { DomainInterface } from 'src/sm_client/app/interfaces/domain.interface';
 
 export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'CANCEL_DATA'

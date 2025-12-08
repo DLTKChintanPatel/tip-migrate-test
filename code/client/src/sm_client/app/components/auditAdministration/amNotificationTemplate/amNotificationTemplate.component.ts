@@ -1,21 +1,30 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/angular";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component";
 
 @Component({
     selector: 'am-notification-template',
-	templateUrl: './amNotificationTemplate.html'
+	templateUrl: './amNotificationTemplate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericNotificationTemplate
+    ]
 })
 export class AmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 
     viewOnly: boolean;
     moduleType: string;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('amNotificationScreen', angularDataService, uiRouter, null, tipSharedService );
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('amNotificationScreen', angularDataService, navigationService, null, tipSharedService , router);
     }
 
     ngOnInit(): void {
@@ -28,4 +37,4 @@ export class AmNotificationTemplate extends BaseComponentController implements O
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

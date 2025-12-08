@@ -1,11 +1,15 @@
 'use strict';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SnParamsDomain } from "./snParams.domain";
 import { SnParamsService } from "./snParams.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { SnParamsCommonController } from "./snParamsCommon.controller";
-import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { UpdateSnSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateSnSetupRequestDTO.model";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
@@ -14,14 +18,21 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'sn-params',
-    templateUrl: './snParams.html'
-  })
+    templateUrl: './snParams.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ]
+})
 export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
-    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, snParamsService: SnParamsService) {
-        super("snParams", domain, tipSharedService, snParamsService);
+    constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, snParamsService: SnParamsService, router: Router) {
+        super("snParams", domain, tipSharedService, snParamsService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -40,7 +51,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
     
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.snparams.snparamsuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/snparams/snparamsuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -104,15 +115,15 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                 });
             } else {
                 this.dataChanged();
-                if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                    this.tipSharedService.uiRouter.stateService.go( "app.snparams.snparamsvalidation");
+                if (this.tipSharedService.stateInfoService.getCurrentState() == "/app/snparams/snparamshistlist") {
+                    this.navigate(['/app/snparams/snparamsvalidation'], {});
                 }
             }
         } else {
             this.domain.selectedListRow = this.domain.getDefaults();
             this.dataChanged();
-            if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                this.tipSharedService.uiRouter.stateService.go( "app.snparams.snparamsvalidation");
+            if (this.tipSharedService.stateInfoService.getCurrentState() == "/app/snparams/snparamshistlist") {
+                this.navigate(['/app/snparams/snparamsvalidation'], {});
             }
         }
     }
@@ -186,8 +197,8 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.originalRecord = lodash.cloneDeep(this.domain.selectedListRow);
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
-                        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('snparamsuiconfig')) {
-                            this.tipSharedService.uiRouter.stateService.go( this.tipSharedService.stateInfoService.getCurrentState(), {},  { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('/app/snparams/snparamsuiconfig')) {
+                            this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
                         }
                     }
                 });

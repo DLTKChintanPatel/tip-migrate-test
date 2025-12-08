@@ -1,12 +1,14 @@
 import { Component, Input, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import * as lodash from 'lodash';
 import moment from 'moment';
 import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
 import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGanttComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.component';
 import { TipGanttConfig, TipGanttStripLines, TipGanttTask } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.types';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -23,8 +25,16 @@ export interface ApqGanttTask extends TipGanttTask {
 }
 
 @Component({
+    selector: 'apq-risk-status-gantt-chart',
     templateUrl: './apq-risk-status-gantt-chart.component.html',
-    selector: 'apq-risk-status-gantt-chart'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        TipGanttComponent,
+        TipDateFieldModule
+    ]
 })
 export class ApqRiskStatusGanttChartComponent {
     ganttContainer: string;
@@ -121,7 +131,7 @@ export class ApqRiskStatusGanttChartComponent {
             this.ganttChartConfig = this.getGanttConfig();
             this.showGanttChartModal();
             if(this.ganttComponent) {
-                this.ganttComponent.getGanttInstance().refresh()
+                this.ganttComponent.getGanttInstance().refresh();
             }
         });
     }
@@ -140,8 +150,7 @@ export class ApqRiskStatusGanttChartComponent {
                 this.getColor(task.scheduleStatus),
                 task.dateActionDue,
                 Boolean(task.dateCompleted));
-            
-           
+
             if (taskToBeAdded) {
                 taskToBeAdded.schedule = this.getScheduleValue(task),
                 taskToBeAdded.scheduleStatus = task.scheduleStatus;
@@ -265,14 +274,14 @@ export class ApqRiskStatusGanttChartComponent {
     getHeaderFields(): LabelValuePairDTO[] {
         return [
             {fieldLabel: this.lang.APQ_NUMBER, fieldValue: this.apqRecordWithDetails.apqnumber},
-            {fieldLabel: this.lang.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()},
-        ];
+            {fieldLabel: this.lang.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()}
+    ];
     }
 
     getFooterFields(): LabelValuePairDTO[] {
         return [
-            {fieldLabel: this.lang.APQ_SCHEDULED_COMPLETION_DATE, fieldValue: this.getApqScheduledDate()},
-        ];
+            {fieldLabel: this.lang.APQ_SCHEDULED_COMPLETION_DATE, fieldValue: this.getApqScheduledDate()}
+    ];
     }
 
     getGanttConfig() {
@@ -324,7 +333,7 @@ export class ApqRiskStatusGanttChartComponent {
         ];
 
         ganttChartConfig.onContentReady = e =>{
-            $log.info("onContentReady: ", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady: ", e);
             this.addSpikeToHeaderTaskPlans();
         };
 

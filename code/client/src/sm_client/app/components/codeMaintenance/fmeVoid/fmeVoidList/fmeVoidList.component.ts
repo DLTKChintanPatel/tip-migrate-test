@@ -1,25 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FmeVoidListService } from './fmeVoidList.service';
 import {FmeVoidDomain, FmeVoidDomainEventTypes} from '../fmeVoid.domain';
-import {UIRouter} from '@uirouter/angular';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { FmeVoidDTO } from 'src/sm_client/app/common/dataservice/dto/FfmeVoidDTO.model';
-
-
 @Component({
 	selector: 'fme-void-list',
-	templateUrl: './fmeVoidList.html'
-  })
+	templateUrl: './fmeVoidList.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceListComponent
+    ]
+})
 export class FmeVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     fmeVoidListService: FmeVoidListService;
     domain: FmeVoidDomain;
@@ -30,8 +31,8 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
 
     constructor(fmeVoidListService: FmeVoidListService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeVoidList", angularDataService, uiRouter, fmeVoidDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeVoidList", angularDataService, navigationService, fmeVoidDomain, tipSharedService, router);
 
         this.fmeVoidListService = fmeVoidListService;
 

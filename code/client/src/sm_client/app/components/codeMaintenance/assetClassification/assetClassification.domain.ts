@@ -1,11 +1,12 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolClass.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AssetClassificationDomainEventTypes = DomainEventTypes;
 
@@ -32,7 +33,7 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'GTfrmGtToolClass262';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.assetclassification", "ASSET_CLASSIFICATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/assetclassification", "ASSET_CLASSIFICATION");
         this.clear();
     }
 

@@ -1,6 +1,5 @@
 import { BaseDTO } from "./baseDTO.model";
 
-
 export interface GridLayoutDTO extends BaseDTO {
      gUserSettingsPk?: number;
      loginId?: string;

@@ -1,4 +1,3 @@
-// LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -10,7 +9,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { Observable } from "rxjs";
 import { StandardTextListResponseDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListResponseDTO.model";
 
@@ -75,6 +74,5 @@ export class CaDiscrepancyService {
         ];
         return columns;
     }
-
 
 }

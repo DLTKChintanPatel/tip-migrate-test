@@ -1,18 +1,29 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { GtLocationRequestDTO } from '../../../../common/dataservice/dto/gtLocationRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
 
 @Component({
   selector: 'tip-stock-room-loc-find-form',
-  templateUrl: './stockRoomLocFindForm.html'
+  templateUrl: './stockRoomLocFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent
+    ]
 })
 
 export class StockRoomLocFindFormComponent implements OnInit {
@@ -61,8 +72,8 @@ export class StockRoomLocFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'locationDesc',
                 "caption":   this.lang.DESCRIPTION
-            },
-        ];
+            }
+    ];
 
         return columns;
     }

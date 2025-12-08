@@ -1,35 +1,42 @@
+import { RouterModule, Router } from '@angular/router';
 'use strict';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeCommonController } from './amTypeCommon.controller';
 import { AmTypeService } from './amType.service';
 import { AmTypeDomain } from './amType.domain';
-import { AmTypeUpdateSaveRequestDTO } from './../../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { AmType } from './../../../common/dataservice/domain/amType.model';
+import { AmTypeUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'am-type',
-    templateUrl: './amType.html'
+    templateUrl: './amType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule,
+    ]
 })
 export class AmTypeComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     isScreenReadOnly: boolean;
     warningYesNoMessage: string;
 
-    constructor(public domain: AmTypeDomain,
-        public tipSharedService: TipSharedService,
-        public amTypeService: AmTypeService) {
-        super("amType", domain, tipSharedService, amTypeService);
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, public navigationService: NavigationService, router: Router) {
+        super("amType", domain, tipSharedService, amTypeService, navigationService, router);
     }
     
     ngOnInit(): void {
         super.onInit();
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.amtype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/amtype")) {
             this.domain.clear();
         }
         this.setScreenAccess();
@@ -145,6 +152,18 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                             this.domain.amTypeGridOriginalData = lodash.cloneDeep(this.domain.amTypeGridData);
                         }
                         this.domain.currentSelectedRecord = data.amType;
+                        
+                        // ANGULAR 20 FIX: Ensure amTypeExt is initialized with required properties
+                        if (!this.domain.currentSelectedRecord.amTypeExt) {
+                            this.domain.currentSelectedRecord.amTypeExt = {};
+                        }
+                        if (!this.domain.currentSelectedRecord.amTypeExt.hasOwnProperty('useAmTypePassFailCodeRel')) {
+                            this.domain.currentSelectedRecord.amTypeExt.useAmTypePassFailCodeRel = 'F';
+                        }
+                        if (!this.domain.currentSelectedRecord.amTypeExt.hasOwnProperty('notiTempltAssigned')) {
+                            this.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned = '';
+                        }
+                        
                         this.updateDmWhereUsedList();
                         this.setScreenAccess();
                         this.domain.dispatchEvent("SAVE_CONFIGURATION");
@@ -212,7 +231,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                         this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
-                    this.tipSharedService.uiRouter.stateService.go('app.amtype.amtypelist');
+                    this.navigate(['/app/amtype/amtypelist']);
                 }
             });
     }
@@ -306,7 +325,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.tipSharedService.uiRouter.stateService.go('app.amtype.amtypeactivation')
+        this.navigate(['/app/amtype/amtypeactivation'])
         this.domain.isScreenReadOnly = false;
     }
 
@@ -320,15 +339,15 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
                 const goingToState = transitionInfo.goingToState; 
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
-                    (!goingToState.startsWith('app.amtype') || goingToState === 'app.amtype.amtypelist');
+                    (!goingToState.startsWith('/app/amtype') || goingToState === '/app/amtype/amtypelist');
                 if ( shouldPreventStateChange ) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
@@ -346,7 +365,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 super.cleanup("unloadHandler");  
                 break;
             case "tip:logout":
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 super.cleanup(eventType);     
                 doLogout = false;
                 break;
@@ -371,4 +390,4 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

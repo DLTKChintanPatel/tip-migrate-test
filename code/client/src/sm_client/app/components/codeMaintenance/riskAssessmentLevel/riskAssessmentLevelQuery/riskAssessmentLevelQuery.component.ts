@@ -1,34 +1,41 @@
-// LINT_TAG FC0CDE89133F7BBABF2928F80B51E7621404F680C86DB226F890CB5A910DD6E5
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
 import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
 import { RiskAssessmentLevelQueryService } from './riskAssessmentLevelQuery.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'risk-assessment-level-query',
-    templateUrl: './riskAssessmentLevelQuery.html'
-  })
+    templateUrl: './riskAssessmentLevelQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
+})
 export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService;
     dataSerice: AngularDataService;
     domain: RiskAssessmentLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('riskAssessmentLevelQuery', angularDataService, uiRouter, riskAssessmentLevelDomain, tipSharedService);
+    constructor(riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('riskAssessmentLevelQuery', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService, router);
         this.riskAssessmentLevelQueryService = riskAssessmentLevelQueryService;
         this.angularDataService = angularDataService;
         this.domain = riskAssessmentLevelDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.initializeVariables();
     }
     
@@ -56,7 +63,6 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
         };
         this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params)
             .subscribe(data =>{
-                $log.info("getRiskAssessmentLevelListByQuery: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -68,7 +74,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
                     }
                     this.domain.currentSelectedRecord = {};
                     this.domain.activeQuery = this.domain.active;
-                    this.uiRouter.stateService.go("app.mdriskassessmentlevel.mdriskassessmentlevellist");
+                    this.navigate(['/app/mdriskassessmentlevel/mdriskassessmentlevellist']);
                 }
             });
     }

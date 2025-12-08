@@ -1,7 +1,9 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { Router, RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -11,23 +13,28 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
 
 @Component({
     selector: 'work-center',
-    templateUrl: './workCenter.html'
-  })
+    templateUrl: './workCenter.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterService: WorkCenterService;
     dataSerice: AngularDataService;
     domain: WorkCenterDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     
-    constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('workCenter', angularDataService, uiRouter, workCenterDomain, tipSharedService);
+    constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('workCenter', angularDataService, navigationService, workCenterDomain, tipSharedService, router);
         this.workCenterService = workCenterService;
         this.angularDataService = angularDataService;
         this.domain = workCenterDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
         this.domain.viewOnly = this.userData.menuAccessMap.MDfrmWorkCenter953.accessType == 'E' ? false : true;
         this.domain.businessUnit = this.userData.businessUnit;
@@ -87,7 +94,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
         this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -121,7 +127,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
         this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     this.domain.currentSelectedRecord.RStatus = "I";
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -186,9 +191,5 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
-    }
-
-    navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.workcenter.workcenterquery');
     }
 }

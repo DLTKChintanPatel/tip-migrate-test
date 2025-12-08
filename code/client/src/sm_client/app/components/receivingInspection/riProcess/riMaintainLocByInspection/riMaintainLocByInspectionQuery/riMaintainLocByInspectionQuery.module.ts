@@ -1,36 +1,38 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
-import { riMaintainLocByInspectionQueryState } from './riMaintainLocByInspectionQuery.state';
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { RiMaintainLocByInspectionQuery } from './riMaintainLocByInspectionQuery.component';
-import { TipAttributeDirectivesModule } from '../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceQueryModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
-import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
-import {SupplierFindFormModule} from "../../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import {WarehouseFindFormModule} from "../../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
-import {FactoryFindFormModule} from "../../../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
-import {PoNumberFindFormModule} from "../../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
-import {PartNumberFindFormModule} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import {LocationFindFormModule} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.module";
-import {ReceiverFindFormModule} from "../../../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
-import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { RouterModule } from "@angular/router";
+import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
+import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
+import {SupplierFindFormModule} from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import {WarehouseFindFormModule} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
+import {FactoryFindFormModule} from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module";
+import {PoNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import {PartNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import {LocationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import {ReceiverFindFormModule} from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         TipDateFieldModule,
-        UIRouterModule.forChild({
-            states: [
-                riMaintainLocByInspectionQueryState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         SupplierFindFormModule,
         WarehouseFindFormModule,
         FactoryFindFormModule,
@@ -38,8 +40,8 @@ import { TipDateFieldModule } from "../../../../tipBasicComponents/tip-date-fiel
         PartNumberFindFormModule,
         LocationFindFormModule,
         ReceiverFindFormModule,
+        RiMaintainLocByInspectionQuery
     ],
-  declarations: [RiMaintainLocByInspectionQuery]
 })
 class RiMaintainLocByInspectionQueryModule { }
 

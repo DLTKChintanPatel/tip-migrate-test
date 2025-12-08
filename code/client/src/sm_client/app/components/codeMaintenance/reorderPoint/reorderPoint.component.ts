@@ -1,23 +1,36 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import {ReorderPointService} from './reorderPoint.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import {ReorderPointService} from './reorderPoint.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
-import { StockRoomFindFormComponent, StockRoomFindFormEvent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
-import { ConsumableInventoryFindFormComponent } from '../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
+import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { ConsumableInventoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GtReorderPointReportDTO } from 'src/sm_client/app/common/dataservice/dto/gtReorderPointReportDTO.model';
 import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInventory.model';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
 	selector: 'reorder-point',
-    templateUrl: './reorderPoint.html'
-  })
+    templateUrl: './reorderPoint.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        ToolTypeFindFormComponent,
+        StockRoomFindFormComponent,
+        ConsumableInventoryFindFormComponent,
+        CapitalizeDirective
+    ]
+})
 export class ReorderPoint extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         toolType?: boolean;
@@ -28,7 +41,6 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
     record: Queryvalues = {};
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-
 
     toolTypeFindForm: ToolTypeFindFormComponent;
     @ViewChild(ToolTypeFindFormComponent) set toolTypeFindFormInit(element: ToolTypeFindFormComponent) {
@@ -55,8 +67,8 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
     }
     
     constructor(private reorderPointService: ReorderPointService, angularDataService: AngularDataService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("reorderPoint", angularDataService, uiRouter, null, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("reorderPoint", angularDataService, navigationService, null, tipSharedService, router);
     }
 
     ngOnInit(): void {

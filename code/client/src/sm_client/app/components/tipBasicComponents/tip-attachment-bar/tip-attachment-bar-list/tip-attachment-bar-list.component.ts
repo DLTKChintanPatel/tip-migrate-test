@@ -4,6 +4,8 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { first } from 'rxjs/operators'
+import { CommonModule } from '@angular/common';
+import { DxPopoverModule } from 'devextreme-angular';
 
 type NameValue = {
   name: string,
@@ -13,7 +15,12 @@ type NameValue = {
 @Component({
   selector: 'tip-attachment-bar-list',
   templateUrl: './tip-attachment-bar-list.component.html',
-  styleUrls: ['./tip-attachment-bar-list.component.scss']
+  styleUrls: ['./tip-attachment-bar-list.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxPopoverModule
+  ]
 })
 export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
   @Input() vari: any;
@@ -76,7 +83,6 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
         "name": this.vari[0].IDENTIFIER,
         "value": attachment.documentIdentifier
       }];
-
 
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.dmInfo, {

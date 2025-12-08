@@ -1,24 +1,33 @@
 // LINT_TAG E4A689A2C685E9FF21F61B5B4B4E08445CBAEB784A43760A0C69BE1D1590BB3F
 'use strict';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../../utils/observableUtils';
-import { Enums } from '../../../../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { DxChartComponent } from 'devextreme-angular';
 import { SpcPastResultsCodeDomain } from './spcPastResultsStandalone.domain';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'spc-past-results-details-standalone',
     templateUrl: './spcPastResultsDetailsStandalone.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxChartModule,
+        FormsModule
+    ],
 })
 export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestroy{
      showWorkCenter: boolean;
@@ -112,12 +121,12 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     zoomAndPanRunChart: any;
     adaptiveLayoutRunDataExpanded: any;
     domainStandalone: SpcPastResultsCodeDomain;
-    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
+    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
          this.domain = spcPastResultsDomain;
          this.domainStandalone = spcPastResultsCodeDomain;
          this.angularDataService = angularDataService;
          this.spcPastResultsDetailsService = spcPastResultsDetailsService
-     // super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, uiRouter,  tipSharedService);
+     // super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, navigationService,  tipSharedService);
          this.vari = this.angularDataService.returnLanguage();
          this.messageDialogBoxService = messageDialogBoxService;
          spcPastResultsDomain.standalone = true;
@@ -316,7 +325,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                 }
             }
         }
-    }   
+    }
 
     populatePointData() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
@@ -473,7 +482,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             } else {
                 this.runRange = [ 0, this.pointData.length - 1 ];
             }
-            
+
             // Convert x to string for discrete bar alignment (removes bar gaps)
             this.histogramBins = this.histogramBins.map(bin => ({
                 ...bin,
@@ -566,7 +575,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             }
         ];
         this.argumentAxisHistogramBins = {
-            "type": "discrete", 
+            "type": "discrete",
             "constantLines": histogramConstantLines
         };
         this.valueAxisHistogramBins = {
@@ -776,7 +785,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         }, 10);
     }
 
-
     configRunChart() {
         let specMax = this.specMax;
         let specMin = this.specMin;
@@ -860,8 +868,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         const yRange = maxY - minY;
         const padding = yRange * this.domain.chartYAxisPadding;
         this.valueAxisRunData = {
-            "visualRange": [minY - padding, maxY + padding],  
-            "valueMarginsEnabled": false, 
+            "visualRange": [minY - padding, maxY + padding],
+            "valueMarginsEnabled": false,
             "constantLines": runChartConstantLines
         };
 
@@ -882,7 +890,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             this.runChartExpandedComponent?.instance.render();
         }, 10);
     }
-
 
     configXbarChart() {
         let self = this;
@@ -1068,9 +1075,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             this.xbarChartComponent?.instance.render();
             this.xbarChartExpandedComponent?.instance.render();
           }, 10);
-     } 
+     }
 
-    
     openStandaloneSpcPastResultsDetails(params: StandaloneSpcPastResultDetailParams) {
         this.showWorkCenter = params.machine == 'FROMRI' ? false : true;
         this.getSetup().then(success => {
@@ -1081,8 +1087,8 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
                         this.loadChartData();
                         this.setupCharts();
                         setTimeout(function () {
-                            showModal('#standalonewSpcPartResultsDetails'); 
-                          }, 100); 
+                            showModal('#standalonewSpcPartResultsDetails');
+                          }, 100);
                     }
                 });
             }

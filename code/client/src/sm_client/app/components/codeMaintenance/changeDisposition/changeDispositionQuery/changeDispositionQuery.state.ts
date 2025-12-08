@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {ChangeDispositionQuery} from './changeDispositionQuery.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { ChangeDispositionQuery } from './changeDispositionQuery.component';
 
-export const changeDispositionQueryState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.changedisposition.changedispositionquery",
-  url: "/changedispositionquery",
+export const changeDispositionQueryRoute: Route = {
+  path: 'changedispositionquery',
   component: ChangeDispositionQuery
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.changedisposition.changedispositionquery"
+UI-Router: url: "/changedispositionquery"
+Angular Router: path: "changedispositionquery"
+*/

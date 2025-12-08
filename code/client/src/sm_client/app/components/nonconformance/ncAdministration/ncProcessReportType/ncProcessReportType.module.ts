@@ -1,30 +1,33 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
 import { NcProcessReportTypeIntroductionModule } from './ncProcessReportTypeIntroduction/ncProcessReportTypeIntroduction.module';
-import { NcProcessReportTypeListModule } from './ncProcessReportTypeList/ncProcessReportTypeList.module';
-import { NcProcessReportTypeGeneralModule } from './ncProcessReportTypeGeneral/ncProcessReportTypeGeneral.module';
+import { NcprocessreporttypelistModule } from './ncProcessReportTypeList/ncProcessReportTypeList.module';
+import { NcprocessreporttypegeneralModule } from './ncProcessReportTypeGeneral/ncProcessReportTypeGeneral.module';
 import { NcProcessReportType }  from './ncProcessReportType.component';
-import { ncProcessReportTypeState } from './ncProcessReportType.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import {NcProcessReportTypeBodyAndClosingModule} from "./ncProcessReportTypeBodyAndClosing/ncProcessReportTypeBodyAndClosing.module";
-import {FormsModule} from "@angular/forms";
+import { FormsModule } from '@angular/forms';
+
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        ncProcessReportTypeState
-      ]
-    }),
-    NcProcessReportTypeIntroductionModule,
-    NcProcessReportTypeListModule,
-    NcProcessReportTypeGeneralModule,
-    NcProcessReportTypeBodyAndClosingModule
-  ],
-  declarations: [ NcProcessReportType ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        NcProcessReportTypeIntroductionModule,
+        NcprocessreporttypelistModule,
+        NcprocessreporttypegeneralModule,
+        NcProcessReportTypeBodyAndClosingModule,
+        NcProcessReportType
+    ],
 })
 class NcProcessReportTypeModule { }
 

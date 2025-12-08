@@ -1,9 +1,10 @@
-// LINT_TAG 5EF26BE4224A5B7E7096AC087407A6033910A2E8D598A58A7CC73A018349ABF7
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeDomain } from '../cmType.domain';
 import { CmTypeService } from '../cmType.svc';
@@ -20,7 +21,14 @@ import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModu
 
 @Component({
     selector: 'cm-type-list',
-	templateUrl: './cmTypeList.html'
+	templateUrl: './cmTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ]
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -31,8 +39,8 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(public cmTypeListService: CmTypeListService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super("cmTypeList", cmTypeDomain, cmTypeService, tipSharedService);
+    constructor(public cmTypeListService: CmTypeListService, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("cmTypeList", cmTypeDomain, cmTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -123,7 +131,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -142,7 +150,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
         gridConfig.toolbar = this.cmTypeListGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationTab();
@@ -171,4 +179,4 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('CM', businessUnit, selectedModuleType);
     }
-}
+}// Missing CommonModule export

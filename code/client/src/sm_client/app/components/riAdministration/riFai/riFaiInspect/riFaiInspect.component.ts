@@ -1,32 +1,47 @@
-import $log from 'hlog';
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RiFaiInspectService } from './riFaiInspect.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiFaiDomain } from '../riFai.domain';
 import { RiFaiService } from '../riFai.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GetTotalNcQtyForLinkedNCRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTotalNcQtyForLinkedNCRequestDTO.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'ri-fai-inspect',
-	templateUrl: './riFaiInspect.html'
+	templateUrl: './riFaiInspect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipTrueFalseValueDirective
+    ]
 })
 export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -49,8 +64,8 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     @ViewChild("faiScopeAttachment") faiScopeAttachmentComponent: TipAttachmentBarComponent;
     riFaiTraceListGridConfig: TipGridConfig<RiFirstArticleTransact>;
 
-    constructor (private riFaiInspectService: RiFaiInspectService, domain: RiFaiDomain, tipSharedService: TipSharedService, riFaiService: RiFaiService ) {
-        super( 'riFaiInspect', domain, tipSharedService, riFaiService);
+    constructor(private riFaiInspectService: RiFaiInspectService, domain: RiFaiDomain, tipSharedService: TipSharedService, riFaiService: RiFaiService, router: Router) {
+        super( 'riFaiInspect', domain, tipSharedService, riFaiService, router);
 
     }
 
@@ -117,12 +132,12 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             //var dataGrid = getGridInstance( this.gridContainer );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
@@ -138,7 +153,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             params.businessUnit = this.domain.currentRecord.businessUnit;
 
             this.riFaiInspectService.getMemoText( params ).subscribe( data => {
-                $log.info( "getMemoText: ", data );
+                // TODO: Fix hlog usage - $log.info( "getMemoText: ", data );
                 if ( data.message ) {
                     this.showOkWarningMessage(data.message);
                 } else {
@@ -192,7 +207,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     }
 
     saveFaiScopeAttachments( attachmentGrp ): void {
-        $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
+        // TODO: Fix hlog usage - $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
         this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
         this.valChanged();
@@ -227,7 +242,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                 return;
             }
 
-            $log.info( "saveRecord" );
+            // TODO: Fix hlog usage - $log.info( "saveRecord" );
 
             if (this.domain.isNewRecord && this.domain.currentRecord.partNumber) {
                 this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentRecord.partNumber);
@@ -251,7 +266,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             if ( this.domain.isNewRecord ) {
                 // new record
                 this.riFaiInspectService.riFaiSaveUpdate( param ).subscribe( data => {
-                    $log.info( "saveRecord: ", data );
+                    // TODO: Fix hlog usage - $log.info( "saveRecord: ", data );
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
@@ -272,7 +287,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
                     param.isFaiScopeTextRevised = 'T';
                 }
                 this.riFaiInspectService.riFaiSaveUpdate( param ).subscribe( data => {
-                    $log.info( "saveRecord: ", data );
+                    // TODO: Fix hlog usage - $log.info( "saveRecord: ", data );
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
@@ -301,7 +316,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     }
 
     validateRecord(): boolean {
-        $log.info( "validateRecord" );
+        // TODO: Fix hlog usage - $log.info( "validateRecord" );
         let res = true;
         this.warningMessage = null;
         if ( !this.domain.currentRecord.partNumber ) {
@@ -452,7 +467,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     }
 
     doReview(): void {
-        $log.info( "doReview" );
+        // TODO: Fix hlog usage - $log.info( "doReview" );
         let warningMessage: string;
         if ( this.domain.currentRecord.reviewedBy ) {
             warningMessage = this.vari[0].FAI_UNREVIEW_QUESTION;
@@ -490,7 +505,6 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         } );
     }
 
-
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.onContentReady = (e) => {
@@ -510,7 +524,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         this.domain.currentModified = false;
         this.domain.dispatchEvent('FAI_RECORD_CHANGED');
         if ( this.goingToStateWithoutSaving ) {
-            this.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 
@@ -523,11 +537,11 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.currentModified) {
                     this.goingToStateWithoutSaving = transitionInfo.goingToState;
                     this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
@@ -548,4 +562,4 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
         }
         return true;
     }
-}
+}// Missing CommonModule export

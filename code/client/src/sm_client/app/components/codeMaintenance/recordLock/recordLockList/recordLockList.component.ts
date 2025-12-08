@@ -1,24 +1,30 @@
-// LINT_TAG 72E56C2EC98100DFEAC47B7D5C51E92A215A863E4A235C000F2B3A855581859C
 'use strict';
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {RecordLockDomain} from '../recordLock.domain';
 import { RecordLockCommonController } from '../recordLockCommon.controller';
 import { RecordLockListService } from './recordLockList.service';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'record-lock-list',
     templateUrl: './recordLockList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class RecordLockList extends RecordLockCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -26,7 +32,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
     angularDataService: AngularDataService;
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     recordLockListGridContainer: string;
     recordLockListGridGenericName: string;
@@ -35,16 +41,14 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
     recordLockGridDataSource: TipGridDataSource<any>;
     recordLockGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(recordLockListService: RecordLockListService, angularDataService: AngularDataService,
-        recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super('recordLockList', angularDataService, uiRouter, recordLockDomain, tipSharedService);
+    constructor(recordLockListService: RecordLockListService, angularDataService: AngularDataService, recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super('recordLockList', angularDataService, navigationService, recordLockDomain, tipSharedService, router);
         
         this.recordLockListService = recordLockListService;
         this.angularDataService = angularDataService;
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
         this.recordLockListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AC_RECORD_LOCK_LIST_GRID_CONTAINER;
@@ -117,7 +121,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -139,7 +143,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.recordlock.recordlockformview');
+                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.recordlock.recordlockformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -178,4 +182,4 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
             }
         });
     }
-}
+}// Missing CommonModule export

@@ -1,9 +1,8 @@
-// LINT_TAG FCD26C4277EA46429F9F9905DCDBE8FE149DE3BF11695ECB677AD5CD2F4DA240
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from "rxjs/operators";
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { TCMViewAllocationMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMViewAllocationMassUpdateRequestDTO.model';
@@ -396,8 +395,7 @@ export class ViewAllocationsListService {
             "alignment": 'center',
             "dataField": 'locationCode',
             "caption":   lang["LOCATION_CODE"]
-          },
-      ];
+          }];
       return columns;
   }
 
@@ -424,8 +422,7 @@ export class ViewAllocationsListService {
             "cellTemplate": (container, options) => {
                 $('<div>').html(options.data.comments).appendTo(container);
             }
-        },
-    ];
+        }];
     return columns;
 }
 
@@ -514,8 +511,7 @@ getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipG
             "alignment": 'center',
             "dataField": 'remainingHandlingLifeMinutes',
             "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
-        },
-    ];
+        }];
     return columns;
 }
 

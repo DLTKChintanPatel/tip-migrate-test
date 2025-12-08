@@ -1,25 +1,29 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { GenericHistoryModule } from "../../tipTypeParameterComponents/genericHistory/genericHistory.module";
-import { CaActionHistoryComponent } from "./caActionHistory.component";
-import { CaActionHistoryState } from "./caActionHistory.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
         GenericHistoryModule,
-        UIRouterModule.forChild({
-          states: [
-            CaActionHistoryState
-          ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+])
     ],
     declarations: [
-        CaActionHistoryComponent
     ],
     exports: [
-        CaActionHistoryComponent
-    ]
+        ],
 })
 export class CaActionHistoryModule {}

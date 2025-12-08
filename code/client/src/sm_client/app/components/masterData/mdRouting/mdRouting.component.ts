@@ -1,29 +1,42 @@
-// LINT_TAG 7FDFF05528676F1B8755AFE528BD6881FB8A3C12EE75984A3A8D870FB22475F9
+import { RouterModule } from '@angular/router';
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, ActivatedRoute } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { MdRoutingService } from './mdRouting.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdRoutingDomain } from './mdRouting.domain';
-import { StateParams, UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
-import { isNullOrEmptyString } from '../../../utils/objectUtils';
-import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { ModuleSetupRequestDTO } from '../../../common/dataservice/dto/moduleSetupRequestDTO.model';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { MdRoutingCommonController } from './mdRoutingCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 
 @Component({
     selector: 'md-routing',
     templateUrl: './mdRouting.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        CapitalizeDirective
+    ]
 })
 export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;
@@ -55,9 +68,9 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     historyGridRouteHelper: GridHelper;
     historyGridOpStepHelper: GridHelper;
 
-    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService){
-        super("mdRouting", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
-   
+    constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute){
+        super("mdRouting", angularDataService, navigationService, mdRoutingDomain,  tipSharedService, router);
+
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
         // this.$stateParams = $stateParams;
@@ -78,7 +91,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             this.initLanguage();
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")){
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdrouting")){
             this.getSfeSetup();
             this.getMdSetup();
         }
@@ -89,15 +102,15 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         });
 
         //var self = this;
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.getAccessTypeForCurrentModule(stateParams);
         this.validateUnAuthorizedAccessByAccessType(this.domain.accessType, "NOT_AUTHORIZED_ROUTING");
-        
+
         if ( this.domain.accessType == "V") {
             this.domain.screenIsViewOnly = true;
         }
 
-        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdrouting")) {
+        if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/masterdata/mdrouting")) {
             this.domain.recordEdited = false;
             this.domain.newRecord = false;
         }
@@ -118,12 +131,12 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.historyGridOpStepHelper = new GridHelper(this.angularDataService, this.historyOpStepsGridContainer, this.historyOpStepsGenericName, this.historyOpStepGridComponent.getGridInstance());
     }
 
-
-    getAccessTypeForCurrentModule(stateParams: StateParams) {
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    getAccessTypeForCurrentModule(stateParams: any) {
         this.domain.screenIsViewOnly = false;
-       // let stateParams = this.tipSharedService.uiRouter.globals.params;
+       // let stateParams = this.activatedRoute.snapshot.params;
         //this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
-        
+
         if (stateParams && stateParams.accessType) {
             this.domain.accessType = stateParams.accessType;
         }
@@ -160,7 +173,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.getRouteCodeData(routingRecord, navigateToRecord);
     }
 
- 
+
 
     getRouteCodeData(routeData, onClick?) {
         if ( routeData ) {
@@ -233,11 +246,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     }
 
     navigateToListTab() {
-        this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutinglist');
+        this.navigate(['/app/masterdata/mdrouting/mdroutinglist'], {});
     }
 
     navigateToRouteTab() {
-        this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingroute');
+        this.navigate(['/app/masterdata/mdrouting/mdroutingroute'], {});
     }
 
     allowPrev() {
@@ -252,7 +265,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     isNavigationHidden(): boolean {
         const currentState = this.tipSharedService.stateInfoService.getCurrentState();
         // Hide navigation on list, query, and initial routing state
-        if (currentState === 'app.masterdata.mdrouting.mdroutinglist' || 
+        if (currentState === 'app.masterdata.mdrouting.mdroutinglist' ||
             currentState === 'app.masterdata.mdrouting.mdroutingquery' ||
             currentState === 'app.masterdata.mdrouting') {
             return true;
@@ -265,7 +278,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         if (this.domain.accessType != "E"
             || this.domain.recordEdited == true
             || this.domain.active == false) {
-           
+
             result = false;
         }
         return result;
@@ -407,9 +420,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                     // TFS-2093935-JMW-0012.05: Keep Apply button enabled after copy
                     this.domain.applyOrCancelShow = true;
                     hideModal("#copyRouteCodeModal");
-                    // TFS-2093935-JMW-0012.05: Navigate to Operation Step Relation tab after copy
-                    // preserve domain state (applyOrCancelShow and routingData)
-                    this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingopstep');
+                    const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+                    this.navigateWithReload('/app/masterdata/mdrouting/mdroutingopstep', {});
                 }
             } );
     }
@@ -492,7 +504,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveRouting();
-                } 
+                }
             });
         }
     }
@@ -502,7 +514,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRouting();
-            } 
+            }
         });
     }
 
@@ -544,7 +556,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.reactivateRouting();
-            } 
+            }
         });
     }
 
@@ -820,8 +832,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -974,8 +986,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
                 "caption":   lang["ROUTE_SEQ_ID"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 }

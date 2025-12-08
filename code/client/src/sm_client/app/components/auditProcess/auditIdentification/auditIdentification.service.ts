@@ -13,11 +13,11 @@ import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataserv
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
-import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { FindFormProjectListRequestDTO } from './../../../common/dataservice/dto/findFormProjectListRequestDTO.model';
-import { ReassignAuditRequestDTO } from './../../../common/dataservice/dto/reassignAuditRequestDTO.model';
-import { SupplierDefaultContactRequestDTO } from './../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model';
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { ReassignAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditRequestDTO.model';
+import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { Observable } from "rxjs";
 import { SupplierNameResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameResponseDTO.model";
@@ -424,8 +424,7 @@ export class AuditIdentificationService {
                 "alignment":    'center',
                 "dataField":    'rowOrder',
                 "caption":      lang.ROW_ORDER
-            },
-        ];
+            }];
         return columns;
     }
 }

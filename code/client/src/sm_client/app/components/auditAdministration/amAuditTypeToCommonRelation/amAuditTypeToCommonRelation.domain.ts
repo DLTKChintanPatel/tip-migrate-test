@@ -1,14 +1,14 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { AmAuditToCrit } from 'src/sm_client/app/common/dataservice/domain/amAuditToCrit.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AmAuditTypeToCommonRelationDomainEventTypes = DomainEventTypes;
 
@@ -36,7 +36,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'AMfrmAmAuditToCrit389';
-        this.tabInfoList = this.getDefaultTabInfoList("app.amaudittypetocommonrelation", "COMMON_CRITERIA_RELATION");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/amaudittypetocommonrelation", "COMMON_CRITERIA_RELATION");
         this.clear();
     }
 
@@ -171,17 +171,17 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
         return [
             {
                 "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + ".amaudittypequery",
+                "url":      baseUrl + "/amaudittypequery",
                 "title":    "QUERY"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + ".amaudittypelist",
+                "url":      baseUrl + "/amaudittypelist",
                 "title":    "AUDIT_TYPE"
             },
             {
                 "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + '.amaudittypetocommoncrit',
+                "url":      baseUrl + '/amaudittypetocommoncrit',
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]

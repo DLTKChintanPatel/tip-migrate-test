@@ -1,11 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import $log from 'hlog';
-import { UIRouter } from '@uirouter/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -14,30 +13,36 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
 import { TmJobToSkillQueryService } from './tmJobToSkillQuery.service';
 import { GetTmJobCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTmJobCodeListRequestDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'tm-job-to-skill-query',
-	templateUrl: './tmJobToSkillQuery.html'
+	templateUrl: './tmJobToSkillQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule, 
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]    
   })
 export class TmJobToSkillQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmJobToSkillQueryService: TmJobToSkillQueryService;
     vari: any[];
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmJobToSkillQueryService: TmJobToSkillQueryService,
-        tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobToSkillQuery", tipSharedService.angularDataService, uiRouter, tmJobToSkillDomain, tipSharedService);
+        tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmJobToSkillQuery", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService, router);
         
         this.tmJobToSkillQueryService = tmJobToSkillQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobToSkillDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -50,7 +55,7 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params : GetTmJobCodeListRequestDTO = {
             "jobCode":      this.domain.queryData.jobCode,
             "jobCodeDesc":  this.domain.queryData.jobCodeDesc,
@@ -59,7 +64,7 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
         };
         this.tmJobToSkillQueryService.getTmJobCodeList(params)
             .subscribe(data => {
-                $log.info('tmJobToSkillList: ', data);
+                // TODO: Fix hlog usage - $log.info('tmJobToSkillList: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

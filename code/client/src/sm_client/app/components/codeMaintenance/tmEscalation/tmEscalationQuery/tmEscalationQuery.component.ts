@@ -1,24 +1,35 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { TmEscalationQueryService } from './tmEscalationQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { TmEscalationQueryService } from './tmEscalationQuery.service';
 import {TmEscalationDomain} from '../tmEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
 	selector: 'tm-escalation-query',
-	templateUrl: './tmEscalationQuery.html'
+	templateUrl: './tmEscalationQuery.html',
+    standalone: true,
+    imports: [
+    LoginIdFindFormModule,
+    TipDateFieldModule,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    LoginIdFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
+  ]
   })
 export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmEscalationQueryService: TmEscalationQueryService;
@@ -26,22 +37,20 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: TmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-
     constructor(tmEscalationQueryService: TmEscalationQueryService, angularDataService: AngularDataService, 
-        tmEscalationDomain: TmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmEscalationQuery", angularDataService, uiRouter, tmEscalationDomain, tipSharedService);
+        tmEscalationDomain: TmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("tmEscalationQuery", angularDataService, navigationService, tmEscalationDomain, tipSharedService, router);
         
         this.tmEscalationQueryService = tmEscalationQueryService;
         this.angularDataService = angularDataService;
         this.domain = tmEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -63,7 +72,7 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
         };
         this.tmEscalationQueryService.getTmEscalationList(params)
             .subscribe( data => {
-                $log.info('tmEscalationList: ', data);
+                // TODO: Fix hlog usage - $log.info('tmEscalationList: ', data);
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

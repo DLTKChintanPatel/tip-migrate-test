@@ -1,19 +1,27 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import {ProcedureToCommonRelationService} from './procedureToCommonRelation.service';
 import {ProcedureToCommonRelationDomain} from './procedureToCommonRelation.domain';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { ProcedureToCommonRelationCommonController } from './procedureToCommonRelationCommon.controller';
 
 @Component({
 	selector: 'procedure-to-common-relation',
-    templateUrl: './procedureToCommonRelation.html'
-  })
+    templateUrl: './procedureToCommonRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
     procedureToCommonRelationService: ProcedureToCommonRelationService;
     angularDataService: AngularDataService;
@@ -21,8 +29,8 @@ export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonCo
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(procedureToCommonRelationService: ProcedureToCommonRelationService, 
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) { // Remove dta service
-        super("procedureToCommonRelation", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService, router: Router) { // Remove dta service
+        super("procedureToCommonRelation", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService, router);
         this.domain = procedureToCommonRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.procedureToCommonRelationService = procedureToCommonRelationService;

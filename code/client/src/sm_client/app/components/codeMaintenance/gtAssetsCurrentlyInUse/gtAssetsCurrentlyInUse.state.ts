@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {GtAssetsCurrentlyInUse} from './gtAssetsCurrentlyInUse.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtAssetsCurrentlyInUse } from './gtAssetsCurrentlyInUse.component';
 
-export const gtAssetsCurrentlyInUseState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.gtassetscurrentlyinuse",
-  url: "/gtassetscurrentlyinuse",
-  component: GtAssetsCurrentlyInUse,
+export const gtAssetsCurrentlyInUseRoute: Route = {
+  path: 'gtassetscurrentlyinuse',
+  component: GtAssetsCurrentlyInUse
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.gtassetscurrentlyinuse"
+UI-Router: url: "/gtassetscurrentlyinuse"
+Angular Router: path: "gtassetscurrentlyinuse"
+*/

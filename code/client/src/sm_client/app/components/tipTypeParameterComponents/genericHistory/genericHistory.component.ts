@@ -1,7 +1,8 @@
-// LINT_TAG 7B6588E4865C41E60041C7468FC88657845836AE45222B848A2A188F59E9105A
 'use strict';
-import $log from 'hlog';
 import { Component, ViewChild, AfterViewInit, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -12,14 +13,21 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GenericHistoryService } from './genericHistory.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { Enums } from '../../common/enums-angular';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'generic-history',
-	templateUrl: './genericHistory.html'
+	templateUrl: './genericHistory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
+    ],    
   })
 export class GenericHistory implements AfterViewInit {
     commentAttachmentSetting: TipAttachmentSettings;
@@ -105,7 +113,7 @@ export class GenericHistory implements AfterViewInit {
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let dataGrid = e.component;
             if (this.results.length > 0) {
@@ -117,7 +125,7 @@ export class GenericHistory implements AfterViewInit {
             this.tipSharedService.angularDataService.hideLoadPanel();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (!listNullOrEmpty(e.currentSelectedRowKeys)) {
                 this.loadHistoryData(e.currentSelectedRowKeys[0]);
             }
@@ -188,7 +196,6 @@ export class GenericHistory implements AfterViewInit {
 		}
     }
 
-    
     drillDownAfterResp(index: number): void {
         let datagrid = this.dataGrid.getGridInstance();
         let key = datagrid.getKeyByRowIndex(index);

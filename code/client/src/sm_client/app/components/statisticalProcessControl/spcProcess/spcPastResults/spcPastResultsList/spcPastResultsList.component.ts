@@ -1,22 +1,28 @@
-// LINT_TAG 73AED5CE19AF29954FAF417B3E4B1CE07AF4F800D0EC1C0965E56FA16C702808
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsListService } from './spcPastResultsList.service';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'spc-past-results-list',
     templateUrl: './spcPastResultsList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class SpcPastResultsListComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsListService: SpcPastResultsListService;
@@ -28,8 +34,8 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     spcPastResultsGridHelper : GridHelper;
     spcPastResultsRowData: any;
 
-    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService){
-        super("spcPastResultsList", angularDataService, uiRouter, spcPastResultsDomain,  tipSharedService);
+    constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router){
+        super("spcPastResultsList", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
         
         this.spcPastResultsListService = spcPastResultsListService;
         this.domain = spcPastResultsDomain;
@@ -78,14 +84,14 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             let dataGrid = this.spcPastResultsGridComponent.getGridInstance();
 
             if (this.domain.gridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions: any = dataGrid.getDataSource().sort();
                 //Override coloring based on refined sortOptions
                 //as sortOptions are getting additional garbage item even when no sorting is applied
@@ -140,7 +146,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.gridDataResults = items;
                             self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(self.domain.currentSelectedRecord);
                         });
@@ -155,7 +161,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails');
+                    this.navigate(['/app/statisticalprocesscontrol/spcpastresults/spcpastresultsdetails'], {});
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
@@ -181,24 +187,20 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.uiRouter.stateService.go(
-                    'app.ipinspect.ipinspectident', 
-                    { 
-                        "ipsn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/ipinspect/ipinspectident'], {
+                        "ipsn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 );
                 break;
             case "RI":
-                this.uiRouter.stateService.go(
-                    'app.receivinginspection.receivinginspectionidentification', 
-                    { 
-                        "risn": spcSubgroupDTO.modLinkSn, 
-                        "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
+                this.navigate(['/app/receivinginspection/receivinginspectionidentification'], {
+                        "risn": spcSubgroupDTO.modLinkSn,
+                        "stateToReturn": "/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 );
                 break;
             default:
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
@@ -206,5 +208,4 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         }
     }
 }
-
 

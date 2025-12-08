@@ -1,31 +1,34 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { loginIdSupplierAccessState } from "./loginIdSupplierAccess.state";
-import { loginIdSupplierAccessComponent } from "./loginIdSupplierAccess.component";
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-    declarations: [
-        loginIdSupplierAccessComponent
-    ],
     imports: [
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
         SupplierFindFormModule,
-        UIRouterModule.forChild({
-            states: [
-                loginIdSupplierAccessState
-            ]
-        }),
-    ]
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        DxCheckBoxModule,
+    ],
 })
-class LoginIdSupplierAccessModule {};
+export class LoginIdSupplierAccessModule {}
 
-export { LoginIdSupplierAccessModule };

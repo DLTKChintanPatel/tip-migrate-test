@@ -1,35 +1,45 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {PreventionControlService} from './preventionControl.service';
 import {PreventionControlDomain} from './preventionControl.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'prevention-control',
-    templateUrl: './preventionControl.html'
-  })
+    templateUrl: './preventionControl.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class PreventionControl extends BaseComponentController implements OnInit, OnDestroy{
     preventionControlService: PreventionControlService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(preventionControlService: PreventionControlService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("preventionControl", angularDataService, uiRouter, preventionControlDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("preventionControl", angularDataService, navigationService, preventionControlDomain, tipSharedService, router);
 
         this.domain = preventionControlDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +47,7 @@ export class PreventionControl extends BaseComponentController implements OnInit
         this.userData = this.angularDataService.getUser().getUserData();
         this.preventionControlService = preventionControlService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -63,7 +73,6 @@ export class PreventionControl extends BaseComponentController implements OnInit
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
@@ -74,7 +83,7 @@ export class PreventionControl extends BaseComponentController implements OnInit
         };
         params.preventionControl.RStatus = isReactivating ? "A" : "I";
         this.preventionControlService.saveUpdatePreventionControl(params).subscribe(data => {
-            $log.info("delete result: ", data);
+            // TODO: Fix hlog usage - $log.info("delete result: ", data);
             if (data?.message) {
                 const warningMessage = this.getVariMessage(data.message).replace("%1%", this.vari[0].PREVENTION_CONTROL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

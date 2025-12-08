@@ -1,4 +1,3 @@
-// LINT_TAG FE2ED42D77512CA6FCB3B2E81EA600C77FE13FEF2BC30698C57D57ABCCA7790F
 'use strict';
 
 import { Injectable } from "@angular/core";
@@ -166,8 +165,7 @@ export class CheckInTransactionFromSupplierService {
                 alignment: 'center',
                 dataField: '???',
                 caption: lang['IS_DATE_CALIBRATION_COMPLETED_CHANGED']
-            },
-        ];
+            }];
         return columns;
     }
 }

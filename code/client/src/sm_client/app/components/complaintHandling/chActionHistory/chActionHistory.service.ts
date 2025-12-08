@@ -1,4 +1,3 @@
-// LINT_TAG 7B78E0D6A5F461F3B7735813423C8FEEACA47C1348288B1111A9045590EEE2C
 'use strinct';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -9,7 +8,7 @@ import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.mo
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoResponseDTO.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

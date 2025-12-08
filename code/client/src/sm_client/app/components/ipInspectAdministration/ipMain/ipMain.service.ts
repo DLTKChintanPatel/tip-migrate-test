@@ -6,7 +6,6 @@ import { IpRecordDeleteRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { IpReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipReverseRequestDTO.model";
 import { IPWorkOrderSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPWorkOrderSerialListRequestDTO.model";
 
-
 @Injectable({
     providedIn: 'root'
 })

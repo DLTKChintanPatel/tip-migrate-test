@@ -1,25 +1,40 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {NotificationService} from "../../../common/notification/notification.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {ipInspectCreateUiService} from "./ipInspectCreateUi.service";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
 import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
-import {TipUiSortableOptions} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import {TipQaUiElement} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import {TipZoomMemoFormComponent} from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {TipAdminUiDrawerComponent} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {TipQaUiElement} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {TipZoomMemoFormComponent} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {TipAdminUiDrawerComponent} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import {TipUiSortableComponent} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {TipQaUiComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import {TipValidationTypeInfoComponent} from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
-    templateUrl: './ipInspectCreateUi.html'
-})
+    templateUrl: './ipInspectCreateUi.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipValidationTypeInfoComponent,
+        TipZoomMemoFormComponent
+    ],})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
     ipIdentService: ipInspectCreateUiService;
     iptypeparamsdomain: IpTypeParamsDomain;
@@ -40,15 +55,15 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         }
     }
     constructor ( ipInspectCreateUiService: ipInspectCreateUiService,  ipinspectdomain:IpInspectDomain,
-                  iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, ) {
-        super( 'ipInspectCreateUi', ipinspectdomain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService);
+                  iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, protected router: Router ) {
+        super( 'ipInspectCreateUi', ipinspectdomain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService, router);
         this.name = "ipInspectCreateUi";
         this.domain = ipinspectdomain;
         this.ipIdentService = ipInspectCreateUiService;
 
         this.iptypeparamsdomain = iptypeparamsdomain;
 
-    }
+            }
 
     ngOnInit(): void {
         super.onInit();
@@ -165,8 +180,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                         this.setScreenViewOnly();
                     }
                     this.assignViewDataSources( this.criticalView, this.adminDrawerView );
-
-
 
                 } );
             });
@@ -508,8 +521,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "bindValue":         "partGroup",
                 "ngClickEvent":      this.openPartGroupFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this) 
-            },
-        ];
+            }
+    ];
 
         this.adminDrawerView = [
             {
@@ -795,8 +808,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupPartFindForm"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
             [ ...this.criticalView,

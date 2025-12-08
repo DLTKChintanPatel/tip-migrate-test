@@ -1,22 +1,30 @@
-// LINT_TAG AFEF6EA79B712213F829A71FB31CF95236E6AE5EF9A7CD456EA5730D283E69A5
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiLabelService } from './riLabel.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
 @Component({
     selector: 'ri-label-modal',
-    templateUrl: './riLabel.html'
+    templateUrl: './riLabel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent
+    ]
 })
 export class RiLabel extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     
@@ -35,8 +43,8 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     @ViewChild('riserialmodal', { static: false }) riserialmodal: ElementRef;
     @ViewChild('rilabeloptionmodal', { static: false }) rilabeloptionmodal: ElementRef;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    constructor(public riLabelService: RiLabelService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, notificationService: NotificationService, tipSharedService: TipSharedService) {
-        super("riLabel", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riLabelService: RiLabelService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, notificationService: NotificationService, tipSharedService: TipSharedService, router: Router) {
+        super("riLabel", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
       
     }
     ngOnInit(): void {
@@ -306,6 +314,4 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
         return isNaN(value);
     }
 }
-
-
 

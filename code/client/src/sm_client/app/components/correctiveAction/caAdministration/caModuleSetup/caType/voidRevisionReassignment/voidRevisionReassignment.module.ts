@@ -1,23 +1,24 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
-import { UIRouterModule } from "@uirouter/angular";
-import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.component";
-import { caTypeVoidRevisionReassignmentState } from "./voidRevisionReassignment.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    UIRouterModule.forChild({
-      states: [
-        caTypeVoidRevisionReassignmentState
-      ]
-    }),
-  ],
-  declarations: [ CaTypeVoidRevisionReassignment ],
-  
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+    ],
 })
-class CaTypeVoidRevisionReassignmentModule { }
-
-export { CaTypeVoidRevisionReassignmentModule };
+export class VoidrevisionreassignmentModule {}

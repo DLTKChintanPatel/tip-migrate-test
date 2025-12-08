@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
+import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
 import { TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-
+import { DomainInterface } from '../../../../../interfaces/domain.interface';
 export type MotdDomainEventTypes = "CANCEL_MOTD_CHANGES" | "SAVE_MOTD_CHANGES" | "MOTD_RECORD_CHANGED" 
                                     | "DELETE_RECORD_CONFIRM" | "DELETE_DATA";
 
@@ -120,7 +120,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
         super();
         this.clear();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.motd', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/motd', this.customTabSettings);
 
     }
     
@@ -168,8 +168,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
                 title:'MESSAGE_OF_THE_DAY',
                 url:'detail',
                 name:'detail',
-            },
-        ]
+            }]
     }
     getStockRoomDetailDescription(gtAccess) {
         return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + (gtAccess.gtTypeDesc != null ? gtAccess.gtTypeDesc : "");
@@ -194,8 +193,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
             "appliesToDmv",
             "appliesToSpr",
             "appliesToSfe",
-            "dmvUnrestricted",
-        ];
+            "dmvUnrestricted"];
     }
 
     getBooleanExtFields() {
@@ -203,8 +201,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
             "appliesToApq",
             "appliesToRsk",
             "appliesToFme",
-            "appliesToCm",
-        ];
+            "appliesToCm"];
     }
 
     getOriginalGridData() {

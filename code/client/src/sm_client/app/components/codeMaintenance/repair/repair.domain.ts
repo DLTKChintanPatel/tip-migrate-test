@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GtRepairCdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtRepairCdResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RepairDomainEventTypes = DomainEventTypes;
 
@@ -40,16 +40,16 @@ export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any>
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.repair", "REPAIR_CODE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/repair", "REPAIR_CODE");
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
-        this.businessUnit = userData.businessUnit
+    onBusinessUnitUpdated(queryData: any) {
+        this.businessUnit = queryData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+    shouldClear(queryData: any): boolean {
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear () {
@@ -121,9 +121,9 @@ export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any>
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
-            "whoModified": userData.loginId
+            "whoModified": queryData.loginId
         };
     }
 

@@ -1,11 +1,14 @@
 // LINT_TAG 7107D80B3466CB12321C31DAD2625209F31220ADCB7B78ED3EC0479A67B4A4E6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
@@ -26,11 +29,22 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'md-routing-op-step',
     templateUrl: './mdRoutingOpStep.html',
-})
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        MassUpdateWorkOrderComponent,
+        DxTextBoxModule,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent
+    ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;
     messageDialogBoxService: any;
@@ -75,8 +89,8 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     headerModified: boolean = false;
     opStepsModified: boolean = false;
 
-    constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, public notificationService: NotificationService){
-        super("mdRoutingOpStep", angularDataService, uiRouter, mdRoutingDomain,  tipSharedService);
+    constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, public notificationService: NotificationService, protected router: Router){
+        super("mdRoutingOpStep", angularDataService, navigationService, mdRoutingDomain,  tipSharedService, router);
         this.domain = mdRoutingDomain;
         // this.$stateParams = $stateParams;
         this.angularDataService = angularDataService;
@@ -697,7 +711,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.applyStepRelation();
-            } 
+            }
         });
     }
 
@@ -935,7 +949,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
                     this.unlockRecord(this.domain.routingData.routeCode.grouteCodePk, this.domain);
                 }
-            } 
+            }
         });
     }
 
@@ -1131,10 +1145,10 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     };
                 }
                 if ( col.dataField === 'deptCode' ) {
-                    
+
                 }
                 if ( col.dataField === 'workCenter' ) {
-                   
+
                 }
             });
         };
@@ -1412,7 +1426,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         };
         gridConfig.stateStoring = this.opStepGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.opStepGridHelper.getToolBarConfig(gridConfig.columns);
-    
+
         return gridConfig;
     }
 
@@ -1778,7 +1792,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             }
             let self = this;
             this.operationFindFormComponent.loadComponent().then(element => element.showFindForm(false));
-          
+
         }
     }
 
@@ -1874,7 +1888,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             this.selectedStep = this.gridKey;
             datagrid.selectRows(this.selectedStep, false);
             this.departmentFindFormComponent.loadComponent().then(element => element.showFindForm());
-           
+
         }
     }
 
@@ -2065,5 +2079,4 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         }
     }
 }
-
 

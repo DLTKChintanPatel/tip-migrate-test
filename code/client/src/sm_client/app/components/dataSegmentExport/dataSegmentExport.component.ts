@@ -1,20 +1,29 @@
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 import { DataSegmentExportService } from './dataSegmentExport.service';
 import { DataSegmentExportDomain } from './dataSegmentExport.domain';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
 import { DataSegmentExportCommonController } from './DataSegmentExportCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'data-segment-export',
-    templateUrl: './dataSegmentExport.html'
+    templateUrl: './dataSegmentExport.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule
+    ],
 })
 
 export class DataSegmentExportComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy {
     constructor(public domain: DataSegmentExportDomain,
         public tipSharedService: TipSharedService,
-        public dataSegmentExportService: DataSegmentExportService) {
-        super("dataSegmentExport", domain, tipSharedService, dataSegmentExportService);
+        public dataSegmentExportService: DataSegmentExportService, 
+        public navigationService: NavigationService, protected router: Router) {
+        super("dataSegmentExport", domain, tipSharedService, dataSegmentExportService, router);
     }
 
     ngOnInit(): void {
@@ -26,3 +35,4 @@ export class DataSegmentExportComponent extends DataSegmentExportCommonControlle
         super.onDestroy();
     }
 }
+export class DataSegmentExportListModule {}

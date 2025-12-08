@@ -1,5 +1,8 @@
-import $log from 'hlog';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsQueryService } from "./serialNumAssignmentsQuery.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
@@ -7,25 +10,43 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { OperationFindFormComponent, OperationFindFormEvent } from "../../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { LocationFindFormComponent, LocationFindFormEvent } from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from "../../../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
-import { SerialAssignFindFormComponent, SerialAssignFindFormEventType } from "../../../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
+import { SerialAssignFindFormComponent, SerialAssignFindFormEventType } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
 import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'serial-num-assignments-query',
-    templateUrl: './serialNumAssignmentsQuery.html'
-  })
+    templateUrl: './serialNumAssignmentsQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        OperationFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        ModelNumberFindFormComponent,
+        SerialAssignFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -65,16 +86,15 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
         this.serialAssignFindForm.componentSetter(element);
     }
 
-    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsQueryService: SerialNumAssignmentsQueryService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
-            super("serialNumAssignmentsQuery", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
+    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsQueryService: SerialNumAssignmentsQueryService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, router: Router) {
+            super("serialNumAssignmentsQuery", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService, router);
 
     }
 
     ngOnInit(): void {
         super.onInit();
-        if (this.tipSharedService.uiRouter.globals.params && this.tipSharedService.uiRouter.globals.params.accessType) {
-            this.domain.accessType = this.tipSharedService.uiRouter.globals.params.accessType;
+        if (this.tipSharedService.navigationService.getCurrentParams() && this.tipSharedService.navigationService.getCurrentParams().accessType) {
+            this.domain.accessType = this.tipSharedService.navigationService.getCurrentParams().accessType;
         }
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -163,7 +183,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 for (let serialAssign of this.domain.serialNumAssignmentsGridData) {
                     serialAssign.opdatetime = frmtDateToDate(serialAssign.opdatetime);
                 }
-                this.tipSharedService.uiRouter.stateService.go( 'app.serialnumassignments.serialnumassignmentslist' );
+                this.navigate(['/app/serialnumassignments/serialnumassignmentslist'], {});
             }
         });
     }
@@ -312,7 +332,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -332,7 +352,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 break;
             }
             case "tip:logout":
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }

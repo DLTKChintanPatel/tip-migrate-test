@@ -286,9 +286,7 @@ export class TmSkillRelationListService {
                 "dataField": 'whoEnteredTestResult',
                 "caption":   lang.ENTERED_BY,
 
-            },
-
-        ];
+            }];
         return columns;
     }
 }

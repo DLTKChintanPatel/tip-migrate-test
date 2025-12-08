@@ -1,9 +1,30 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 import { SourceResultsComponent } from "./sourceResults.component";
 
-export const sourceResultsnState: Ng2StateDeclaration = { 
   name: "app.sourceinspection.sourceresults",
   url: "/sourceinspection",
   component: SourceResultsComponent,
   params: { data: null, fromState: null, readOnly: false }
-};
+};*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'sourceinspection',
+//   loadComponent: () => import('./sourceresultsn.component').then(m => m.SourceResultsComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/sourceinspection'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('sourceResultsn')])

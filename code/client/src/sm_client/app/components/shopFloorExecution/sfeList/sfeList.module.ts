@@ -1,12 +1,17 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { SfeQueryBuilderModule } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.module";
-import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
-import { SfeListComponent } from "./sfeList.component";
-import { sfeListState } from "./sfeList.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { SfeQueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.module";
+import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -15,17 +20,14 @@ import { sfeListState } from "./sfeList.state";
         SfeQueryBuilderModule,
         FormsModule,
         TipConditionFormatModule,
-        UIRouterModule.forChild({
-          states: [
-            sfeListState
-          ]
-        }),
-    ],
-    declarations: [
-        SfeListComponent
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
     exports: [
-        SfeListComponent
-    ]
+        ],
 })
 export class SfeListModule {}

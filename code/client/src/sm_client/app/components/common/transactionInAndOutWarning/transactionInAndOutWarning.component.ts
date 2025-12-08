@@ -1,15 +1,22 @@
-import $log from 'hlog';
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { InventoryRecordForTransactionOutResponse } from '../../temperatureControlledMaterial/tcmTransactionIn/tcmTransactionIn.component';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'tip-transaction-in-and-out-warning',
-    templateUrl: './transactionInAndOutWarning.html'
+    templateUrl: './transactionInAndOutWarning.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class TransactionInAndOutWarningComponent implements OnInit, AfterViewInit{
     @Input() lang: any;
@@ -54,7 +61,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
             "mode": "none"
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (!e.data.takeConfirmation) {
                 e.cancel = true;
             }
@@ -133,4 +140,4 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
             return data;
         });
     }
-}
+}// Missing CommonModule export

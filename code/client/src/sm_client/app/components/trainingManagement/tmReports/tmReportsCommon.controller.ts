@@ -1,17 +1,16 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
-import {UIRouter} from '@uirouter/angular';
+import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
+
 import { TmReportsDomain} from './tmReports.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-
-
-
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 export class TmReportsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -19,8 +18,8 @@ export class TmReportsCommonController extends BaseComponentController {
     domain: TmReportsDomain;
     moduleType: string;
 
-    constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, tmReportsDomain, tipSharedService);
+    constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, tmReportsDomain, tipSharedService, router);
         this.domain = tmReportsDomain;
         this.tmReportsService = tmReportsService;
         this.messageDialogBoxService = messageDialogBoxService;

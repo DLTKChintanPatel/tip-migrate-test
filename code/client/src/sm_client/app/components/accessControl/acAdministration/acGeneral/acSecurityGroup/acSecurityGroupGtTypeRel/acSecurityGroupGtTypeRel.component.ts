@@ -1,32 +1,40 @@
 'use strict';
-import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AcSecurityGroupGtTypeRelService } from './acSecurityGroupGtTypeRel.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
-import lodash from 'lodash';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { SecGrpToGtTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToGtTypeRelSaveRequestDTO.model';
-import { isNullOrEmptyString } from '../../../../../../utils/objectUtils';
-import { GtTypeRequestDTO } from '../../../../../../common/dataservice/dto/gtTypeRequestDTO.model';
-import { GtStockRoomRequestDTO } from '../../../../../../common/dataservice/dto/gtStockRoomRequestDTO.model';
+import * as lodash from 'lodash';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { SecGrpToGtTypeRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToGtTypeRelSaveRequestDTO.model';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
+import { GtTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeRequestDTO.model';
+import { GtStockRoomRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
-import { AcGtAccess } from '../../../../../../common/dataservice/domain/acGtAccess.model';
+import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CellClickEvent } from 'devextreme/ui/data_grid';
 import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model';
 import { GtStockRoomResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtStockRoomResponseDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'ac-security-group-gt-type-rel',
     templateUrl: './acSecurityGroupGtTypeRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     domain: AcSecurityGroupDomain;
@@ -50,8 +58,8 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     selectedRelationCopy: AcGtAccess;
     stockRoomList: GtStockRoomResponseDTO[];
 
-    constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
-        super("acSecurityGroupGtTypeRel", angularDataService, uiRouter, acSecurityGroupDomain,  tipSharedService);
+    constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent, router: Router){
+        super("acSecurityGroupGtTypeRel", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService, router);
         this.angularDataService = angularDataService;
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupGtTypeRelService = acSecurityGroupGtTypeRelService;
@@ -112,7 +120,6 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         } );
     }
 
-
     loadSecGrpToGtTypeRelationGridData() {
         let params = {
             "businessUnit":      this.userData.businessUnit,
@@ -121,7 +128,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         };
         this.angularDataService.getSecGrpToGtTypeRelList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('secGrpToGtTypeRelationGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('secGrpToGtTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -248,7 +255,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e );
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if (lodash.size(self.secGrpToGtTypeRelationGridData)) {
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && (!self.selectedRelationIndex || self.selectedRelationIndex < 0)) {
@@ -263,7 +270,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.secGrpToGtTypeRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToGtTypeRelationGridData[self.selectedRelationIndex];
@@ -277,7 +284,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e: CellClickEvent<AcGtAccess, AcGtAccess>) => {
@@ -295,7 +302,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.secGrpToGtTypeRelationGridData.indexOf(e.data);
             if (index != self.selectedRelationIndex) {
                 if (e.column.dataField == 'allowCreate' || e.column.dataField == 'allowEdit' || e.column.dataField == 'allowView' || e.column.dataField == 'allowClose') {
@@ -312,14 +319,14 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (!e.row) {
                 return;
             }
 
             if ( e.dataField == "gtype" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.gtype = args.value;
                     self.dataModified(true, true);
                     self.updateInfo(e.row.data);
@@ -327,7 +334,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             }
             if ( e.dataField == "stockRoom" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     e.row.data.stockRoom = args.value;
                     self.dataModified(true, true);
                     // self.updateDesc(e.row.data);
@@ -466,7 +473,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         };
          return firstValueFrom(this.angularDataService.getGTTypeList(params))
         .then( result => {
-            $log.info( 'Received: ', result );
+            // TODO: Fix hlog usage - $log.info( 'Received: ', result );
             if ( result.message ) {
                 let warningMessage = result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -482,7 +489,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         };
         return firstValueFrom(this.angularDataService.listStockRoom(params))
         .then( result => {
-            $log.info( 'Received: ', result );
+            // TODO: Fix hlog usage - $log.info( 'Received: ', result );
             if ( result.message ) {
                 let warningMessage = result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -504,7 +511,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -513,5 +520,4 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         return true;
     }
 }
-
 

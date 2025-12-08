@@ -1,10 +1,15 @@
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { DefaultCalibrationDetail } from './defaultCalibrationDetail.component';
 
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { DefaultCalibrationDetail } from "./defaultCalibrationDetail.component";
+export const defaultCalibrationDetailRoute: Route = {
+  path: 'defaultcalibrationdetail',
+  component: DefaultCalibrationDetail
+};
 
-export const defaultCalibrationDetailState: Ng2StateDeclaration = { 
-    name: "app.defaultcalibration.defaultcalibrationdetail",
-    url: "/defaultcalibrationdetail",
-    component: DefaultCalibrationDetail,
-  };
-  
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.defaultcalibration.defaultcalibrationdetail"
+UI-Router: url: "/defaultcalibrationdetail"
+Angular Router: path: "defaultcalibrationdetail"
+*/

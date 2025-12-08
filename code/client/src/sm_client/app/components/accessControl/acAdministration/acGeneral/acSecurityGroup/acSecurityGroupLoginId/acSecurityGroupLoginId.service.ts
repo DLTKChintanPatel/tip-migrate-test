@@ -1,9 +1,7 @@
-// LINT_TAG 26D1DE6D1B0F7B98161E9F42C972A161D88072B3FCA2792DE27183AAF0750E71
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 @Injectable({
     providedIn: 'root',
 })
@@ -57,8 +55,7 @@ export class AcSecurityGroupLoginIdService {
                 "dataField":    'inspStampId',
                 "caption":      lang["INSPECTION_STAMP"],
                 "allowEditing": false,
-            },
-        ];
+            }];
         return columns;
     }
 }

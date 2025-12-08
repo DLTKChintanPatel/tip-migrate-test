@@ -1,27 +1,28 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MassDocReassignmentFormViewService } from './massDocReassignmentFormView.service';
 import { MassDocReassignmentDomain } from '../massDocReassignment.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../../../common/enums-angular';
-
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
     selector: 'mass-doc-reassignment-form-view',
-    templateUrl: './massDocReassignmentFormView.html'
+    templateUrl: './massDocReassignmentFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceFormViewComponent],
+    
 })
 export class MassDocReassignmentFormView extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentFormViewService: MassDocReassignmentFormViewService;
     angularDataService: AngularDataService;
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newMassDocReassignmentRecord: any;
     record: any;
     vari: any[];
@@ -31,8 +32,8 @@ export class MassDocReassignmentFormView extends BaseComponentController impleme
 
     constructor(massDocReassignmentFormViewService: MassDocReassignmentFormViewService, angularDataService: AngularDataService,
         massDocReassignmentDomain: MassDocReassignmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("massDocReassignmentFormView", angularDataService, uiRouter, massDocReassignmentDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("massDocReassignmentFormView", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService, router);
 
         this.massDocReassignmentFormViewService = massDocReassignmentFormViewService;
         this.domain = massDocReassignmentDomain;
@@ -67,7 +68,6 @@ export class MassDocReassignmentFormView extends BaseComponentController impleme
         this.domain.clearFlags();
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -78,13 +78,12 @@ export class MassDocReassignmentFormView extends BaseComponentController impleme
         // return item.countryCode == record.countryCode;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

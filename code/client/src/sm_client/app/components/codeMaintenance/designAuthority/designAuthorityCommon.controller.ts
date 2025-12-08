@@ -1,24 +1,24 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from './designAuthority.domain';
 import BaseComponentController from '../../baseComponent.controller';
- 
- 
+
 export class DesignAuthorityCommonController extends BaseComponentController {
     domain: DesignAuthorityDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, designAuthorityDomain: DesignAuthorityDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, designAuthorityDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, designAuthorityDomain: DesignAuthorityDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, designAuthorityDomain, tipSharedService, router);
 
         this.domain = designAuthorityDomain;
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthoritylist');
+        this.navigate(['/app/codemaintenance/designauthority/designauthoritylist']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthorityformview');
+        this.navigate(['/app/codemaintenance/designauthority/designauthorityformview']);
     }
 }

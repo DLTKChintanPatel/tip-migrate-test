@@ -1,36 +1,62 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiMasterRelationQueryService } from './riMasterRelationQuery.service';
 import {RiMasterRelationDomain} from '../riMasterRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
 import { RiMasterQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { PartFamilyFindFormComponent, PartFamilyFindFormEvent } from '../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { PartFamilyFindFormComponent, PartFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { RiMasterRelationService } from '../riMasterRelation.service';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 
 @Component({
 	selector: 'ri-master-relation-query',
-	templateUrl: './riMasterRelationQuery.html'
-  })
+	templateUrl: './riMasterRelationQuery.html',
+    standalone: true,
+    imports: [
+        TipDateFieldComponent,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        PartCriticalityFindFormComponent,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        PartFamilyFindFormComponent,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent,
+        CapitalizeDirective,
+        ValidateNumber
+    ]
+})
 export class RiMasterRelationQuery extends RiMasterRelationCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     domain: RiMasterRelationDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     // @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 	@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
@@ -44,13 +70,13 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     siteCodeArray: string[];
 
     constructor(private riMasterRelationQueryService: RiMasterRelationQueryService, riMasterRelationDomain: RiMasterRelationDomain,
-        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService) {
-        super("riMasterRelationQuery", riMasterRelationDomain, tipSharedService, riMasterRelationService);
+        tipSharedService: TipSharedService, riMasterRelationService: RiMasterRelationService, router: Router) {
+        super("riMasterRelationQuery", riMasterRelationDomain, tipSharedService, riMasterRelationService, router);
         
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;        
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");

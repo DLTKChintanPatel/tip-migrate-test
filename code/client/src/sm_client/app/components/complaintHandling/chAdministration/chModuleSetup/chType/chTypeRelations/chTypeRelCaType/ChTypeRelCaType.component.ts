@@ -1,14 +1,15 @@
-// LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelCaTypeService } from './ChTypeRelCaType.service';
 // Module Specific common controler that extends BaseComponentController can be used
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ChTypeCaTypeDTO } from 'src/sm_client/app/common/dataservice/dto/ChTypeCaTypeDTO.model';
+import { ChTypeCaTypeDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeCaTypeDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +27,13 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 
 @Component({
     selector: 'ch-type-rel-ca-type',
-    templateUrl: './ChTypeRelCaType.html'
+    templateUrl: './ChTypeRelCaType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],    
 })
 export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeCaTypeDTO, ChTypeDomain, ChTypeRelCaTypeService> {
@@ -49,8 +56,8 @@ export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(public relationService: ChTypeRelCaTypeService, public domain: ChTypeDomain,
-        public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {
-        super("ChTypeRelCaType", domain, tipSharedService);
+        public chTypeService: ChTypeService, public tipSharedService: TipSharedService, router: Router) {
+        super("ChTypeRelCaType", domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -169,7 +176,7 @@ export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             if (e.dataField == 'caType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.caType = args.value;
                     this.domain.relationDataEdited = true;
                     this.populateCaTypeDesc(args.value, e);

@@ -1,34 +1,41 @@
-// LINT_TAG 18EEC6A79354C90A99A0F0A2E9FC0AD01D7F79D39BD5BDF32D8D188EA0E617D4
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { Component,  OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
-import lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import {CriteriaStatusService} from './criteriaStatus.service';
 import {CriteriaStatusDomain} from './criteriaStatus.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CriteriaStatusCommonController } from './criteriaStatusCommon.controller';
-import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
+import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
 @Component({
 	selector: 'criteria-status',
-    templateUrl: './criteriaStatus.html'
-  })
+    templateUrl: './criteriaStatus.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
     criteriaStatusService: CriteriaStatusService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     readOnly: boolean;
 
     constructor(criteriaStatusService: CriteriaStatusService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("criteriaStatus", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("criteriaStatus", angularDataService, navigationService, criteriaStatusDomain, tipSharedService, router);
 
         this.domain = criteriaStatusDomain;
         this.angularDataService = angularDataService;
@@ -36,9 +43,9 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
         this.userData = this.angularDataService.getUser().getUserData();
         this.criteriaStatusService = criteriaStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.criteriastatus")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/criteriastatus")) {
             this.domain.clear();
         }
     }
@@ -51,7 +58,6 @@ export class CriteriaStatus extends CriteriaStatusCommonController implements On
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     setAccess() {
         this.validateUnAuthorizedAccess("MDfrmCriteriaStatus953", "NOT_AUTHORIZED");

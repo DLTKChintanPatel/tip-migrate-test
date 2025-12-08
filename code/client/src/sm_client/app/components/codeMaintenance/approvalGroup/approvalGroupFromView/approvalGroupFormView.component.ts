@@ -1,20 +1,26 @@
+import { Router, RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupFormViewService } from "./approvalGroupFormView.service";
-import $log from 'hlog';
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
-
-
-
 @Component({
     selector: 'approval-group-form-view',
-	templateUrl: './approvalGroupFormView.html'
+	templateUrl: './approvalGroupFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
     
@@ -22,8 +28,8 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
     currentSelectedRecordBackup: GApprGroups;
     dataChanged: boolean;
     
-    constructor(public approvalGroupFormViewService: ApprovalGroupFormViewService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
-        super("approvalgroupformview", approvalGroupService, domain,tipSharedService);
+    constructor(public approvalGroupFormViewService: ApprovalGroupFormViewService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, router: Router) {
+        super("approvalgroupformview", approvalGroupService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -51,12 +57,10 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
             this.initNew();
         })
     }
-   
-    
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     onConstructor() {
 
@@ -69,7 +73,6 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         }
         this.checkIfAppGroupSupplierExists();
     }
-
 
     setUserAccess() {
         this.domain.screenIsViewOnly = false;
@@ -94,7 +97,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
     }
 
     loadData () {
-        $log.info("loadData");
+        // TODO: Fix hlog usage - $log.info("loadData");
         if (this.domain.currentSelectedRecord) {
             this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
         } else {
@@ -107,7 +110,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
     }
 
     initNew () {
-        $log.info("initNew");
+        // TODO: Fix hlog usage - $log.info("initNew");
         this.currentSelectedRecordBackup = lodash.cloneDeep(this.domain.currentSelectedRecord);
         this.domain.currentSelectedRecord = {};
         this.segmentRecord = {};
@@ -125,7 +128,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
 
     saveFormData() {
         if (!this.segmentRecord.approvalGroup || isNullOrEmpty(this.segmentRecord.approvalGroup)) {
-            $log.info( "Approval Group name cannot be null, blank or numeric" );
+            // TODO: Fix hlog usage - $log.info( "Approval Group name cannot be null, blank or numeric" );
             let warningMessage = this.vari[0].INCORRECTLY_NAMED_APPR_GROUP;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -133,7 +136,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
                 this.loadData();
                 if (this.domain.isNew) {
                     this.domain.isNew = false;
-                    this.tipSharedService.uiRouter.stateService.go( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
+                    this.navigateWithReload('/app/codemaintenance/approvalgroup/approvalgroupformview/amloginidrelation', {});
                 }
                 this.setUserAccess();
             });
@@ -154,10 +157,9 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         this.domain.saveDataDisable = true;
         if (this.domain.isNew) {
             this.domain.isNew = false;
-            this.tipSharedService.uiRouter.stateService.go( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
+            this.navigateWithReload('/app/codemaintenance/approvalgroup/approvalgroupformview/amloginidrelation', {});
         }
     }
-
 
     checkIfAppGroupSupplierExists() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.approvalGroup) {
@@ -183,14 +185,12 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         }
     }
 
-
-    
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((!this.domain.saveDataDisable || this.domain.relationDataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -205,6 +205,4 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         return true;
     }
 
-
-
-}
+}// Missing CommonModule export

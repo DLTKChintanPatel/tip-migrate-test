@@ -1,16 +1,24 @@
-import $log from 'hlog';
 import { OnInit, OnDestroy, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeValidationService } from './gtTypeValidation.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GtTypeService } from '../gtType.service';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'gt-type-validation',
-    templateUrl: './gtTypeValidation.html'
-  })
+    templateUrl: './gtTypeValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule
+    ],  })
 export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
     screenIsViewOnly: boolean;
@@ -18,8 +26,8 @@ export class GtTypeValidation extends GtTypeCommonController implements OnInit, 
     validationTypes2: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeValidationService: GtTypeValidationService,  gtTypeService: GtTypeService) {
-        super("gtTypeValidation", domain, tipSharedService, gtTypeService);
+        private gtTypeValidationService: GtTypeValidationService,  gtTypeService: GtTypeService, router: Router) {
+        super("gtTypeValidation", domain, tipSharedService, gtTypeService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -76,11 +84,11 @@ export class GtTypeValidation extends GtTypeCommonController implements OnInit, 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -90,4 +98,4 @@ export class GtTypeValidation extends GtTypeCommonController implements OnInit, 
         }
         return true;
     }
-}
+}// Missing CommonModule export

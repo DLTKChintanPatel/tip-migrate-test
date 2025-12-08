@@ -1,8 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterCalibrationComponent } from "./gtMasterCalibration.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterCalibrationComponent } from './gtMasterCalibration.component';
 
-export const gtMasterCalibrationState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmastercalibration',
-    url: '/gtmastercalibration',
-    component: GtMasterCalibrationComponent
-}
+export const gtMasterCalibrationRoute: Route = {
+  path: 'gtmastercalibration',
+  component: GtMasterCalibrationComponent
+};
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gtmaster.gtmastercalibration"
+UI-Router: url: "/gtmastercalibration"
+Angular Router: path: "gtmastercalibration"
+*/

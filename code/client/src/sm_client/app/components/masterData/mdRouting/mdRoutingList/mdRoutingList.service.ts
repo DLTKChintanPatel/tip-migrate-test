@@ -134,5 +134,5 @@ export class MdRoutingListService {
       }
       return columns;
   }
-    
+
 }

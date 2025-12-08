@@ -1,29 +1,43 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetFamilyFormViewService } from './assetFamilyFormView.service';
 import { AssetFamilyDomain } from '../assetFamily.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { frmtDateToDate } from '../../../../utils/dateUtils';
-import { MESSAGE_DIALOG_BOX, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
-import { GtToolFamilyRequestDTO } from '../../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
+import { MESSAGE_DIALOG_BOX, DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { GtToolFamilyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolFamilyRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'asset-family-form-view',
-    templateUrl: './assetFamilyFormView.html'
+    templateUrl: './assetFamilyFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyFormViewService: AssetFamilyFormViewService;
     angularDataService: AngularDataService;
     domain: AssetFamilyDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     newAssetFamilyRecord: any;
     record: any;
     vari: any[];
@@ -35,14 +49,16 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
     activateFreqAdj?: boolean;
     constructor(assetFamilyFormViewService: AssetFamilyFormViewService, angularDataService: AngularDataService,
         assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("assetFamilyFormView", angularDataService, uiRouter, assetFamilyDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("assetFamilyFormView", angularDataService, navigationService, assetFamilyDomain, tipSharedService, router);
 
         this.assetFamilyFormViewService = assetFamilyFormViewService;
         this.domain = assetFamilyDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.navigationService = navigationService;
         this.record = {};
+        this.vari = this.angularDataService.languageObject;
 
         this.nmpOptions = [ {
             "id":   'N',
@@ -121,7 +137,6 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
         }
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -132,13 +147,12 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
         return record.toolFamily == item.toolFamily;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

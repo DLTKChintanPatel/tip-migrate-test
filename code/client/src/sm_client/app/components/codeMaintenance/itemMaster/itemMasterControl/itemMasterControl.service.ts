@@ -1,13 +1,12 @@
-// LINT_TAG 9D2184592F6EAC004CECE44B75E81498D6EB36F4D1106DB1280FE9C0F4ADC4FA
 'use strict';
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {ItemMasterHoldRequestDTO} from "../../../../common/dataservice/dto/itemMasterHoldRequestDTO.model";
+import {ItemMasterHoldRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterHoldRequestDTO.model";
 import {
     CreateOrUpdateItemMasterHoldRequestDTO
-} from "../../../../common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
-import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

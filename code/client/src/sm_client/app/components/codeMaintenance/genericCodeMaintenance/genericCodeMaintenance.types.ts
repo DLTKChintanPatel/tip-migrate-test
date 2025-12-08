@@ -1,7 +1,7 @@
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { DOMAIN_EVENT_TYPES } from "../../common/enums-angular";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { DOMAIN_EVENT_TYPES } from "src/sm_client/app/components/common/enums-angular";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 
 export type TabInfo = {
     name?: string,

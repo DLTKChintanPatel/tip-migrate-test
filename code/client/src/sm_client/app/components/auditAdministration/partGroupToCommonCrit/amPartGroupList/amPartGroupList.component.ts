@@ -1,24 +1,26 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmPartGroupListService } from './amPartGroupList.service';
 import {PartGroupToCommonCritDomain, PartGroupToCommonCritDomainEventTypes} from '../amPartGroupToCommonRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 import BaseComponentController from '../../../baseComponent.controller';
-import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
-
 @Component({
 	selector: 'part-group-to-common-crit-list',
-	templateUrl: './amPartGroupList.html'
+	templateUrl: './amPartGroupList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceListComponent]
   })
 export class AmPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amPartGroupListService: AmPartGroupListService;
@@ -30,8 +32,8 @@ export class AmPartGroupList extends BaseComponentController implements OnInit, 
 
     constructor(amPartGroupListService: AmPartGroupListService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amPartGroupList", angularDataService, uiRouter, partGroupToCommonCritDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amPartGroupList", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService, router);
 
         this.amPartGroupListService = amPartGroupListService;
 

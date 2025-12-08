@@ -1,42 +1,49 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AssetLimitationQueryService } from './assetLimitationQuery.service';
 import {AssetLimitationDomain} from '../assetLimitation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'asset-limitation-query',
-	templateUrl: './assetLimitationQuery.html'
-  })
+	templateUrl: './assetLimitationQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
 export class AssetLimitationQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetLimitationQueryService: AssetLimitationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: AssetLimitationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
+    navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetLimitationQueryService: AssetLimitationQueryService, angularDataService: AngularDataService, 
-        assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
-        super("assetLimitationQuery", angularDataService, uiRouter, assetLimitationDomain, tipSharedService);
+        assetLimitationDomain: AssetLimitationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,  tipSharedService: TipSharedService, router: Router) {
+        super("assetLimitationQuery", angularDataService, navigationService, assetLimitationDomain, tipSharedService, router);
         
         this.assetLimitationQueryService = assetLimitationQueryService;
         this.angularDataService = angularDataService;
         this.domain = assetLimitationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -49,7 +56,7 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "toolLimitationCode": this.domain.queryData.toolLimitationCode,
             "toolLimitationDesc": this.domain.queryData.toolLimitationDesc,
@@ -60,7 +67,7 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
         };
         this.assetLimitationQueryService.getAssetLimitationList(params)
             .subscribe( data => {
-                $log.info( 'actionList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

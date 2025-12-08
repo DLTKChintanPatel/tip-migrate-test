@@ -1,8 +1,8 @@
-import { SaveAuditRequestDTO } from './../../../common/dataservice/dto/saveAuditRequestDTO.model';
-import { UpdateCriteriaRequestDTO } from './../../../common/dataservice/dto/updateCriteriaRequestDTO.model';
-import { MemoRequestDTO } from './../../../common/dataservice/dto/memoRequestDTO.model';
-import { AuditIdentificationRequestDTO } from './../../../common/dataservice/dto/auditIdentificationRequestDTO.model';
-import { SavedCriteriaListRequestDTO } from './../../../common/dataservice/dto/savedCriteriaListRequestDTO.model';
+import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
+import { UpdateCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateCriteriaRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
+import { SavedCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/savedCriteriaListRequestDTO.model';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { Observable } from "rxjs";

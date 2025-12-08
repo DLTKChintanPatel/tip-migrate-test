@@ -1,13 +1,16 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { FmeActionHistoryComponent } from "./fmeActionHistory.component";
-import { fmeActionHistoryState } from "./fmeActionHistory.state";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -17,17 +20,14 @@ import { fmeActionHistoryState } from "./fmeActionHistory.state";
         DxHtmlEditorModule,
         TipInfoDrilldownModule,
         TipAttachmentBarModule,
-        UIRouterModule.forChild({
-          states: [
-            fmeActionHistoryState
-          ]
-        }),
-    ],
-    declarations: [
-        FmeActionHistoryComponent
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
     exports: [
-        FmeActionHistoryComponent
-    ]
+        ],
 })
 export class FmeActionHistoryModule {}

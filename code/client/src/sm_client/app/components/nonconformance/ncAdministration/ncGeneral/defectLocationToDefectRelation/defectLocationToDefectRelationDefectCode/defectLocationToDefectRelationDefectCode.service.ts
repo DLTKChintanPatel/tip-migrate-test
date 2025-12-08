@@ -1,4 +1,3 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
@@ -42,21 +41,21 @@ export class DefectLocationToDefectRelationDefectCodeService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'defLongDesc' ? 'defLongDesc' : null,
+                "dataField":    'defLongDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
                 "allowEditing": false,
                 "cssClass":     'readonly'

@@ -1,34 +1,46 @@
-// LINT_TAG 788E92044AC49B264FCA38355DED951CA51EA1EE96BB0227E42AE449C4F996EC
 'use strict';
-import $log from 'hlog';
-import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
 import { CriteriaStatusDomain } from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
-import { CriteriaStatusListRequestDTO } from '../../../../common/dataservice/dto/criteriaStatusListRequestDTO.model';
-import { GOperationStatus } from '../../../../common/dataservice/domain/gOperationStatus.model';
+import { CriteriaStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusListRequestDTO.model';
+import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'criteria-status-query',
-	templateUrl: './criteriaStatusQuery.html'
-  })
+	templateUrl: './criteriaStatusQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
+})
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(criteriaStatusQueryService: CriteriaStatusQueryService, angularDataService: AngularDataService, 
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("criteriaStatusQuery", angularDataService, uiRouter, criteriaStatusDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("criteriaStatusQuery", angularDataService, navigationService, criteriaStatusDomain, tipSharedService, router);
 
         this.criteriaStatusQueryService = criteriaStatusQueryService;
         this.domain = criteriaStatusDomain;
@@ -44,7 +56,6 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {
             "active":        true,
             "usingChildren": false
@@ -70,7 +81,6 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
     }
 
     queryData() {
-        $log.info( 'queryData' );
         this.convertDataForQuery(this.domain.queryData);
         let criteriaStatus = new GOperationStatus(this.domain.queryData);
         let params: CriteriaStatusListRequestDTO = {
@@ -81,7 +91,6 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
         };
         this.criteriaStatusQueryService.getCriteriaStatusList( params )
             .subscribe( data => {
-                $log.info( 'criteriaStatusList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

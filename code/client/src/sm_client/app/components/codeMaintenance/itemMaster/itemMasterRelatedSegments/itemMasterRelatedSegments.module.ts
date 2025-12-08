@@ -1,29 +1,29 @@
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
 import {FormsModule} from "@angular/forms";
 import {ItemMasterRelatedSegments} from "./itemMasterRelatedSegments.component";
-import {ItemMasterRelatedSegmentsState} from "./itemMasterRelatedSegments.state";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {
-    DataSegmentFindFormModule
-} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
-import {CommonModule} from "@angular/common";
-import {DxTextBoxModule} from "devextreme-angular";
-
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {ItemMasterRelatedSegmentsState} from [state file];
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { DxTextBoxModule } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
 @NgModule({
     imports: [
         FormsModule,
         CommonModule,
-        UIRouterModule.forChild({
-            states: [
-                ItemMasterRelatedSegmentsState
-            ]
-        }),
-        DataSegmentFindFormModule,
-        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        DataSegmentFindFormModule, GridModule,
         DxTextBoxModule,
+        ItemMasterRelatedSegments
     ],
-    declarations: [ItemMasterRelatedSegments]
 })
 class ItemMasterRelatedSegmentsModule {
 }

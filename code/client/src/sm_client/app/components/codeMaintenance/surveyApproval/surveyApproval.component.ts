@@ -1,35 +1,43 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {SurveyApprovalService} from './surveyApproval.service';
 import {SurveyApprovalDomain} from './surveyApproval.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRequestDTO.model";
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeUpdateRequestDTO.model";
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'survey-approval',
-    templateUrl: './surveyApproval.html'
-  })
+    templateUrl: './surveyApproval.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
+})
 export class SurveyApproval extends BaseComponentController implements OnInit, OnDestroy{
     surveyApprovalService: SurveyApprovalService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: SurveyApprovalDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(surveyApprovalService: SurveyApprovalService, angularDataService: AngularDataService,
         surveyApprovalDomain: SurveyApprovalDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("surveyApproval", angularDataService, uiRouter, surveyApprovalDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("surveyApproval", angularDataService, navigationService, surveyApprovalDomain, tipSharedService, router);
 
         this.domain = surveyApprovalDomain;
         this.angularDataService = angularDataService;
@@ -37,7 +45,6 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
         this.userData = this.angularDataService.getUser().getUserData();
         this.surveyApprovalService = surveyApprovalService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
     }
 
     ngOnInit(): void {
@@ -63,7 +70,6 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         if (isReactivating) {

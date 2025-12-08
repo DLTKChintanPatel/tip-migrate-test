@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {FmeVoidFormView} from './fmeVoidFormView.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { FmeVoidFormView } from './fmeVoidFormView.component';
 
-export const fmeVoidFormViewState: Ng2StateDeclaration = { 
-  name: "app.fmevoid.fmevoidform",
-  url: "/fmevoidform",
+export const fmeVoidFormViewRoute: Route = {
+  path: 'fmevoidform',
   component: FmeVoidFormView
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.fmevoid.fmevoidform"
+UI-Router: url: "/fmevoidform"
+Angular Router: path: "fmevoidform"
+*/

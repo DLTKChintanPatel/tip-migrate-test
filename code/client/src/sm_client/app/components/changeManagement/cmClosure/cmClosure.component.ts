@@ -1,21 +1,25 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import lodash from "lodash";
 import $log from 'hlog';
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmClosureService } from "./cmClosure.svs";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
@@ -28,8 +32,19 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
 }
 
 @Component({
+    selector: 'cm-closure',
     templateUrl: './cmClosure.html',
-    selector: 'cm-closure'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent
+    ]
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmClosureApqRecord;
@@ -52,14 +67,14 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     @ViewChild(TipZoomMemoFormComponent)
     zoomMemoForm: TipZoomMemoFormComponent;
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmIdentificationService: CmClosureService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain) {
-        super('cmClosure', domain, tipSharedService, notificationService, changeManagementService);
-        
+        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public cmTypeDomain: CmTypeDomain, router: Router) {
+        super('cmClosure', domain, tipSharedService, notificationService, changeManagementService, router);
+
     }
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.cmRecord = {};
@@ -110,7 +125,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
 
     ngAfterViewInit(): void {
         this.initializeCmClosureFields();
-        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('cmtypeuiconfig')) {
             this.setLanguageFromUiConfiguration();
         }
     }
@@ -375,7 +390,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                         this.domain.doNotCheckRecordLockStatus = true;
                         this.subscribeForRecordLockNotification();
                         this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                        this.initializeCmClosureFields() 
+                        this.initializeCmClosureFields()
                     });
             }
         });
@@ -502,7 +517,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                 "attachmentSettings":      this.closureAttachSettings,
                 "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
                 "dataSource":              this.cmRecord,
-                "dataSourceName":          "cmRecord", 
+                "dataSourceName":          "cmRecord",
                 "bindValue":               "closureComment",
                 "width":                   "col-md-12",
                 "ngChangeEvent":           this.updateClosureComment.bind(this),
@@ -522,8 +537,8 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
         if (this.isFromUIConfig && this.cmTypeDomain) {
             [ ...this.adminDrawerView,
-                ...this.generalView,
-            ]
+                ...this.generalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;

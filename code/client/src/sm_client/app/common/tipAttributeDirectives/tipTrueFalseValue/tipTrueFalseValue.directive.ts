@@ -14,6 +14,7 @@ import {
   
   @Directive({
     selector: 'input[type=checkbox][tipTrueFalseValue]',
+    standalone: true,
     providers: [
       {
         provide: NG_VALUE_ACCESSOR,

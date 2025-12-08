@@ -1,8 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+import { RouterModule, Router } from '@angular/router';
 'use strict';
 
 import { Component, Input, OnInit, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TabInfo } from '../genericCodeMaintenance.types';
@@ -10,14 +12,19 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 
 @Component({
 	selector: 'tip-code-maintenance-tabs',
-	templateUrl: './genericCodeMaintenanceTabs.html'
-  })
+	templateUrl: './genericCodeMaintenanceTabs.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ],  })
 export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceCommonController implements OnInit{
     @Input() tabInfoList: TabInfo[] = [];
 	@Input() lang: Map<string, string>;
 
-    constructor(angularDataService: AngularDataService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-    	super("genericCodeMaintenanceTabs", angularDataService, uiRouter, tipSharedService);
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+    	super("genericCodeMaintenanceTabs", angularDataService, navigationService, tipSharedService, router);
   	}
 
 	ngOnInit(): void {
@@ -30,6 +37,10 @@ export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceC
 
 	showTab(tabInfo) : boolean {
 		return (!tabInfo.isVisible || tabInfo.isVisible());
+	}
+
+	convertStateToRoute(state: string): string {
+		return this.navigationService.getRouteForState(state);
 	}
 
 }

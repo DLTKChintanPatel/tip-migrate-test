@@ -1,21 +1,30 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
+import { RouterModule, RouterOutlet, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CmProcessReportTypeService} from './cmProcessReportType.service';
 import {CmProcessReportTypeDomain} from './cmProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
 import {CmProcessReportTypeCommonController} from "./cmProcessReportTypeCommon.controller";
-import {CmProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/cmProcessReportDeleteRequestDTO.model";
-import {CmProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model";
+import {CmProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/cmProcessReportDeleteRequestDTO.model";
+import {CmProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({
 	selector: 'cm-process-report-type',
-    templateUrl: './cmProcessReportType.html'
+    templateUrl: './cmProcessReportType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        RouterOutlet,
+        FormsModule
+    ],    
   })
 export class CmProcessReportType extends CmProcessReportTypeCommonController implements OnInit, OnDestroy{
     cmProcessReportTypeService: CmProcessReportTypeService;
@@ -23,14 +32,14 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
     vari: any[];
     domain: CmProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     booleanFields: string[]
 
     constructor(cmProcessReportTypeService: CmProcessReportTypeService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmProcessReportType", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
+        super("cmProcessReportType", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService, router);
 
         this.domain = cmProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -38,7 +47,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
         this.userData = this.angularDataService.getUser().getUserData();
         this.cmProcessReportTypeService = cmProcessReportTypeService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -157,7 +166,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
 
         this.cmProcessReportTypeService.deleteCmProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

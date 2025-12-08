@@ -1,8 +1,15 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
-import {EventLocationFormView} from './eventLocationFormView.component';
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { EventLocationFormView } from './eventLocationFormView.component';
 
-export const eventLocationFormViewState: Ng2StateDeclaration = { 
-  name: "app.codemaintenance.eventlocation.eventlocationformview",
-  url: "/eventlocationformview",
+export const eventLocationFormViewRoute: Route = {
+  path: 'eventlocationformview',
   component: EventLocationFormView
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.codemaintenance.eventlocation.eventlocationformview"
+UI-Router: url: "/eventlocationformview"
+Angular Router: path: "eventlocationformview"
+*/

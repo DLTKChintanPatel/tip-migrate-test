@@ -1,16 +1,20 @@
-import $log from 'hlog'; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateCourseService } from "./tmCourseTemplateCourse.service";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: Replacing UI-Router with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
-import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model";
@@ -18,7 +22,16 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 
 @Component({
     selector: 'tm-course-template-course',
-    templateUrl: './tmCourseTemplateCourse.html' 
+    templateUrl: './tmCourseTemplateCourse.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        FormsModule,
+        SkillLevelFindFormComponent,
+        PersonnelIdFindFormComponent
+    ],     
 })
 
 export class TmCourseTemplateCourse extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -26,7 +39,6 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     trainingMethodList: string[];
     roomSetupList: string[];
     followUpFrequencyList: string[];
-
 
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(e: SkillLevelFindFormComponent) {
@@ -42,9 +54,9 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     coursePurposeAttachmentSettings: TipAttachmentSettings;
 
     constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService,
-        public uiRouter: UIRouter, public domain: TmCourseTemplateDomain, 
-        public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateCourse", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
+        public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService, router: Router) {
+        super("tmCourseTemplateCourse", navigationService, domain, tipSharedService, tmCourseTemplateService, router);
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -256,11 +268,11 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -274,4 +286,4 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
         }
         return true;
     }
-}
+}// Missing CommonModule export

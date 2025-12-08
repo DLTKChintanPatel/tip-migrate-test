@@ -1,14 +1,14 @@
-import $log from 'hlog';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
-import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
+import * as lodash from 'lodash';
+import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { showModal } from "../../utils/htmlComponentUtils";
 import BaseComponentController from '../baseComponent.controller';
 import { WorkInstructionDomain } from "./workInstruction.domain"
 import { map } from 'rxjs/operators';
-import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
-import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model';
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
@@ -17,15 +17,14 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
 
-    constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.activate();
     }
     
     navigateToListTab () {
-        this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionlist' );
+        this.navigate(['/app/workinstruction/workinstructionlist'], {});
     }
-
 
     setHeader () {
         // this.domain.workInstructions.header = {};
@@ -45,8 +44,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
                 }
                 break;
-            default:
-                $log.info( "We somehow have not picked a queryType.");
+            default: //, TODO: Fix hlog usage - $log.info( "We somehow have not picked a queryType.");
                 break;
         }
     }
@@ -72,7 +70,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     allowApprovalTab() {
-        if (this.tipSharedService.uiRouter.globals.current.name.includes('app.workinstruction.workinstructionquery')) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes('/app/workinstruction/workinstructionquery')) {
             return false;
         }
         if (this.domain.workInstructions.queryType == 'routing') {
@@ -165,7 +163,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         };
         this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                $log.info( 'workInstruction: ', data );
+                // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data?.message ) {
                     this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
@@ -200,7 +198,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     proceedToNavigation() {
         this.domain.dispatchEvent("OP_STEP_CHANGED");
-        if (this.tipSharedService.uiRouter.globals.current.name.includes("speccrit")) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes("speccrit")) {
             this.navigationToIpSpecificCriteriaTab();
         } else {
             this.navigateToSpecificInstructionTab();
@@ -208,23 +206,23 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     navigationToIpSpecificCriteriaTab() {
-        if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' , {}, { "reload": 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist'  } );
-        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist', {}, { "reload": 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist' } );
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionsteprelation")) {
+            this.navigateWithReload('/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccritlist', {});
+        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workordersteprelation")) {
+            this.navigateWithReload('/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccritlist', {});
         }
     }
 
     navigateToSpecificInstructionTab () {
-        if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
-        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workordersteprelation")) {
-            this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
-        } else if (this.tipSharedService.uiRouter.globals.current.name.includes("app.workinstruction.workinstructionlist")) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionsteprelation")) {
+            this.navigate(['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist'], {});
+        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workordersteprelation")) {
+            this.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist'], {});
+        } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionlist")) {
             if (this.domain.workInstructions.queryType == "routing") {
-                this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+                this.navigate(['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist'], {});
             } else {
-                this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+                this.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist'], {});
             }
         }
     }
@@ -248,7 +246,6 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         }
     }
 
-    
     setWorkOrderMaxStepAndSubStep(opStepsList) {
         this.domain.woMaxStepOrder = 0;
         this.domain.woMaxStepOrderSub = 0;
@@ -279,7 +276,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     
             this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body))
                 .subscribe( data => {
-                    $log.info( 'operationList: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'operationList: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
@@ -303,7 +300,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         };
         this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                $log.info( 'workInstruction: ', data );
+                // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
@@ -312,8 +309,6 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 }
             } );
     }
-
-    
 
     getRoutingStepRelation ( req ) {
         return new Promise<void>((resolve, reject) => {
@@ -330,7 +325,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             };
             this.angularDataService.getRoutingStepRelation(params)
                 .subscribe( data => {
-                    $log.info( 'routingStep: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'routingStep: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
@@ -370,7 +365,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     updateChangeCommentsAttachSettings(attachGrp: number) {
-        this.domain.changeCommentsAttachSettings.attachmentGrp = attachGrp ? attachGrp: 0;
+        this.domain.changeCommentsAttachSettings.attachmentGrp = attachGrp ? attachGrp : 0;
     }
 
     isChangeCommentsDisabled(): boolean {

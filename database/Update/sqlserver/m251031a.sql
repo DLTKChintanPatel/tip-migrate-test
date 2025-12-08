@@ -27,6 +27,7 @@ PRINT 'execute ' + @filename
 --			Put all SQL statements here
 -- ----------------------------------------------------------------------
 
+-- First batch
 -- Add HOST_MANAGED column to G_ROUTE_CODE table if it doesn't exist
 IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID(N'[dbo].[G_ROUTE_CODE]') AND name = 'HOST_MANAGED')
 BEGIN
@@ -46,18 +47,28 @@ ELSE
 BEGIN
     PRINT 'Column HOST_MANAGED already exists in G_ROUTE_CODE, skipping...'
 END
+GO -- First batch ends
 
+-- Second batch starts
 -- Update existing records where hostOrganization is populated to set HOST_MANAGED = 'T'
 -- This assumes that existing records with host organization data were imported from host
-UPDATE G_ROUTE_CODE
-SET HOST_MANAGED = 'T'
-WHERE HOST_ORGANIZATION IS NOT NULL
-  AND (HOST_MANAGED IS NULL OR HOST_MANAGED = 'F')
-PRINT 'Updated existing G_ROUTE_CODE records with HOST_ORGANIZATION to set HOST_MANAGED = T'
+-- Check if column exists before attempting update (in case this batch runs separately)
+IF EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID(N'[dbo].[G_ROUTE_CODE]') AND name = 'HOST_MANAGED')
+BEGIN
+    UPDATE G_ROUTE_CODE
+    SET HOST_MANAGED = 'T'
+    WHERE HOST_ORGANIZATION IS NOT NULL
+      AND (HOST_MANAGED IS NULL OR HOST_MANAGED = 'F')
+    PRINT 'Updated existing G_ROUTE_CODE records with HOST_ORGANIZATION to set HOST_MANAGED = T'
+END
+
+-- The @filename variable declared in line 12 will be undefined in the second batch
+DECLARE @filename varchar(10)
+SET @filename = 'm251031a'
 
 -- ----------------------------------------------------------------------
 --			End of SQL statements
 -- ----------------------------------------------------------------------
 
 EXEC update_end_step @filename
-GO
+GO -- Second batch ends

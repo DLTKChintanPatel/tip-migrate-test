@@ -1,34 +1,41 @@
-// LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
 'use strict';
-'use strict';
+
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TaskCodeCommonController } from './taskCodeCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { TaskCodeService } from './taskCode.service'
 import  { TaskCodeDomain } from './taskCode.domain'
 import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/taskCodeUpdateRequestDTO.model';
 
 @Component({
 	selector: 'task-code',
-    templateUrl: './taskCode.html'
-  })
- export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
+    templateUrl: './taskCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
+export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
     domain: TaskCodeDomain;
     angularDataService: AngularDataService;
     vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     userData: any;
     taskCodeService: TaskCodeService;
    
-    constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
+    constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
        
-		super('taskCode', angularDataService, uiRouter, taskCodeDomain, tipSharedService);
+		super('taskCode', angularDataService, navigationService, taskCodeDomain, tipSharedService, router);
         this.domain = taskCodeDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -39,7 +46,6 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
         super.activate();
         super.setAccess();
 
-       
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -54,12 +60,9 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
         super.onDestroy();
     }
 
-   
-
 	triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
     }
-
 
     addOrUpdateToGridList() {
         if ( this.domain.newRecord ) {
@@ -133,7 +136,6 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
         this.taskCodeService.saveUpdateTaskCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTaskCode: ', data );
                 if ( data.message ) {
 					this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                 } else {
@@ -149,7 +151,6 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
                     }
                 }
             } );
-
     }
 
     removeFromGrid() {
@@ -166,7 +167,6 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
         }
     }
 
-    
     openReactivateConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);
@@ -181,7 +181,4 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 	isRecordInactive() {
 		return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I');
 	}
-
-  
 }
-

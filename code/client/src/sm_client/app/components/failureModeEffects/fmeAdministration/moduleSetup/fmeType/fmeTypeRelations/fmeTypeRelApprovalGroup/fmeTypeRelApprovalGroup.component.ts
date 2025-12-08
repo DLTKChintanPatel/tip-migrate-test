@@ -1,12 +1,13 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { FmeTypeRelApprovalGroupService } from './fmeTypeRelApprovalGroup.service';
+import { Router } from '@angular/router';import { FmeTypeRelApprovalGroupService } from './fmeTypeRelApprovalGroup.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { FmeTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/FmeTypeApprGroupRelDTO.model';
+import { FmeTypeApprGroupRelDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeApprGroupRelDTO.model';
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -15,15 +16,25 @@ import { FmeTypeCommonController } from '../../fmeTypeCommon.controller';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { FmeTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
-import { FmeTypeApprGroupRelUpdateSaveRequestDTO } from './../../../../../../../common/dataservice/dto/fmeTypeApprGroupRelUpdateSaveRequestDTO.model';
+import { FmeTypeApprGroupRelUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeApprGroupRelUpdateSaveRequestDTO.model';
 import { FmeTypeService } from './../../fmeType.service';
-import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DevExtremeModule } from 'devextreme-angular';
 
 @Component({
     selector: 'fme-type-rel-approval-group',
-    templateUrl: './fmeTypeRelApprovalGroup.html'
+    templateUrl: './fmeTypeRelApprovalGroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DxTextBoxModule,
+        ReassigneeFindFormComponent,
+        DevExtremeModule
+    ]
 })
 export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeApprGroupRelDTO, FmeTypeDomain, FmeTypeRelApprovalGroupService> {
@@ -52,8 +63,8 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
     }
 
     constructor(relationService: FmeTypeRelApprovalGroupService, FmeTypeDomain: FmeTypeDomain,
-        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService) {
-        super("fmeTypeRelApprovalGroup", FmeTypeDomain, tipSharedService, FmeTypeService);
+        FmeTypeService: FmeTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("fmeTypeRelApprovalGroup", FmeTypeDomain, tipSharedService, FmeTypeService, router);
         this.relationService = relationService;
         this.domain = FmeTypeDomain;
     }
@@ -158,7 +169,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value >= 0 ? (args.value <= 9999999999 ? args.value : 9999999999) : 0;
                     this.domain.relationDataEdited = true;
                 };

@@ -1,35 +1,36 @@
-// // LINT_TAG 3C05D5990F6B809C50D01F3D78A873F86ABEBA7716418E9D9EB80AA929253886
-'use strict';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import $log from 'hlog';
-import lodash from 'lodash';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
-import BaseComponentController from '../../baseComponent.controller';
 import { SpecificInstructionDomain } from './specificInstruction.domain';
 import { SpecificInstructionService } from './specificInstruction.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { map } from 'rxjs/operators';
 import { isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { RouteCodeFindFormComponent } from '../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { MESSAGE_DIALOG_BOX, MODULE_NAME } from '../../common/enums-angular';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionCommonController } from './specificInstructionCommon.controller';
 import { SpecificInstructionListService } from './specificInstructionList/specificInstructionList.service';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
 import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularSplitModule } from 'angular-split';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface StateInfoObjectType  {
 	state: any;
@@ -38,8 +39,21 @@ export interface StateInfoObjectType  {
 
 @Component({
 	selector: 'specific-instruction',
-    templateUrl: './specificInstruction.html'
-  })
+    templateUrl: './specificInstruction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        AngularSplitModule,
+        PartNumberFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderFindFormComponent,
+        RouteCodeFindFormComponent,
+        TipAttributeDirectivesModule
+    ]
+})
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {
   mdManufacturingPlanDomain: MdManufacturingPlanDomain;
   messageDialogBoxService: any;
@@ -75,10 +89,10 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(element: OperationFindFormComponent) {
         this.operationFindFormComponent.componentSetter(element);
     }
-  
-  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService){
-        super("specificinstruction", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService);
-        this.domain = specificInstructionDomain;    
+
+  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router){
+        super("specificinstruction", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService, router);
+        this.domain = specificInstructionDomain;
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.tipSharedService = tipSharedService;
         this.angularDataService = angularDataService;
@@ -96,7 +110,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.domain.isNew = false;
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
-            
+
     }
 
     ngOnDestroy(): void {
@@ -110,12 +124,12 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         }
         if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigate(['error'], { "data": this.warningMessage });
         }
-        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
-        this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals";
+        this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions');
+        this.approvalStateUrl = "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mdmanufacturingplanspecificsnstructionapprovals";
         if (!this.isFromMfgPlan) {
-            this.approvalStateUrl = "app.codemaintenance.specificinstructionapprovals";
+            this.approvalStateUrl = "/app/codemaintenance/specificinstructionapprovals";
         }
         this.hideRefreshBtn = false;
         if (!this.isInMfgPlanSpecificInstruction()) {
@@ -129,8 +143,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         }
 
         this.initStateForManufacturingPlan();
-        if (!(this.tipSharedService.stateInfoService.stateInfo.previousState == 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions'
-            || this.tipSharedService.stateInfoService.stateInfo.previousState == 'app.codemaintenance.specificinstruction')) {
+        if (!(this.tipSharedService.stateInfoService.stateInfo.previousState == '/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions'
+            || this.tipSharedService.stateInfoService.stateInfo.previousState == '/app/codemaintenance/specificinstruction')) {
             this.getSfeSetup();
         }
         this.subscribeToEventQueueService(this.domain, 'HIDE_HEADER', () => {
@@ -141,19 +155,19 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         });
         this.subscribeToParentMfgPlanForUpdate();
     }
-    
+
     ngAfterViewInit(): void {
         this.operationStepsGridHelper = new GridHelper(this.angularDataService, this.operationStepsGridContainer, this.operationStepsGridGenericName, this.operationStepsGridComponent.getGridInstance());
         this.domain.operationStepsGridComponent = this.operationStepsGridComponent;
         if(this.isFromMfgPlan) {
-            this.operationStepsGridConfig = this.getOperationStepsGridConfig();  
-        }  
+            this.operationStepsGridConfig = this.getOperationStepsGridConfig();
+        }
     }
 
     subscribeToParentMfgPlanForUpdate (): void {
-        if (this.isFromMfgPlan 
+        if (this.isFromMfgPlan
             && !objectIsEmpty(this.mdManufacturingPlanDomain)
-            && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) 
+            && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
         {
             let sn: number = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             if (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "APPROVED") {
@@ -213,7 +227,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             }
         });
     }
-    
+
     refreshSpecificInstructionsList() {
       this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
@@ -239,7 +253,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
                 }
-                
+
             });
     }
 
@@ -333,7 +347,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             }
             this.domain.dispatchEvent("CANCEL_CHANGES");
         });
-    
+
     }
 
     openPartNumber() {
@@ -434,7 +448,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
             };
         }
-        this.uiRouter.stateService.go(state, stateParams);
+        this.navigate([this.convertStateToRoute(state)], stateParams);
     }
 
     getStateInfoForOpCodeRedirection() : StateInfoObjectType {
@@ -447,14 +461,14 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     getMfgPlanOpCodeStateInfo() {
         return {
-            "state":      "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery",
+            "state":      "/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodequery",
             "accessType": this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N"
         };
     }
 
     getGeneralOpCodeStateInfo() {
         return {
-            "state": "app.operationcode.operationcodequery"
+            "state": "/app/operationcode/operationcodequery"
         };
     }
 
@@ -498,7 +512,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose = this.domain.selectedStep;
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
+        this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingopstep'], {});
     }
 
     // getOperationStepsOfRoutingUnderMFGPlan() {
@@ -584,7 +598,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     //     gridConfig.columnAutoWidth = true;
     //     gridConfig.wordWrapEnabled = true;
     //     gridConfig['selection'] = { "mode": 'single' };
-        
+
     //     let superOnContentReady = gridConfig.onContentReady;
     //     gridConfig.onContentReady = ( e ) => {
     //         $log.info( 'onContentReady', e );
@@ -632,7 +646,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     // broadCastToRefreshSpecList() {
     //     this.domain.goToFormViewWithSingleInst = true;
-    //     this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+    //     this.router.navigate([this.convertStateToRoute('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
     // }
 
     // setCurrentOpFilter(flag) {
@@ -707,5 +721,5 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     dataModified(): void {
         this.domain.isDataModified = true;
-    } 
+    }
 }

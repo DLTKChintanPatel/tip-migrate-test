@@ -1,16 +1,19 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { ApprovalGroupComponent } from "./approvalGroup.component";
-import { approvalGroupState } from "./approvalGroup.state";
+// MIGRATION: Replacing UI-Router with Angular Router
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// // 
+import { RouterModule } from "@angular/router";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ApprovalGroupFormViewModule } from "./approvalGroupFromView/approvalGroupFormView.module";
 import { ApprovalGroupListModule } from "./approvalGroupList/approvalGroupList.module";
 import { ApprovalGroupQueryModule } from "./approvalGroupQuery/approvalGroupQuery.module";
-import { ApprovalGroupSupplierAccessModule } from "./approvalGroupSupplierAccess/approvalGroupSupplierAccess.module";
-
-
-
+import { ApprovalGroupSupplierAccessModule } from './approvalGroupSupplierAccess/approvalGroupSupplierAccess.module';
 
 @NgModule({
     imports: [
@@ -20,15 +23,14 @@ import { ApprovalGroupSupplierAccessModule } from "./approvalGroupSupplierAccess
         ApprovalGroupListModule,
         ApprovalGroupQueryModule,
         ApprovalGroupSupplierAccessModule,
-        UIRouterModule.forChild({
-            states: [
-              approvalGroupState
-            ]
-          }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+    children: []
+  }
+]),
     ],
-    declarations: [ ApprovalGroupComponent ],
-    
 })
-class ApprovalGroupModule {};
+export class ApprovalGroupModule {}
 
-export { ApprovalGroupModule };

@@ -1,31 +1,40 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ExportLicenseCountryCodeRelService } from './exportLicenseCountryCodeRel.service';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
-import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
+import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'export-license-country-code-rel',
-    templateUrl: './exportLicenseCountryCodeRel.html'
+    templateUrl: './exportLicenseCountryCodeRel.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    DxTextBoxModule,
+    GridComponent,
+    CountryCodeFindFormComponent
+  ]
 })
 export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     multiSelectCountryCodeFindForm: boolean;
     countryCodeRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
@@ -47,8 +56,8 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
     orignalGridData: AcExportLicenseDetailDTO[];
 
     constructor(private exportLicenseCountryCodeRelService: ExportLicenseCountryCodeRelService, exportLicenseCountryCodeRelDomain: ExportLicenseDomain, 
-        tipSharedService: TipSharedService) {
-        super("exportLicenseCountryCodeRel", exportLicenseCountryCodeRelDomain, tipSharedService, exportLicenseCountryCodeRelService);
+        tipSharedService: TipSharedService, router: Router) {
+        super("exportLicenseCountryCodeRel", exportLicenseCountryCodeRelDomain, tipSharedService, exportLicenseCountryCodeRelService, router);
 
         this.domain = exportLicenseCountryCodeRelDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -132,7 +141,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelation = e.data;
@@ -160,7 +169,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.recordEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -171,7 +180,7 @@ export class ExportLicenseCountryCodeRel extends ExportLicenseCommonController i
         };
 
         gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             this.setParamOnError();
             if (e.data.countryCode || e.data.countryCode === "" && e.data.countryCode !== "") {
                 e.data.countryCode = lodash.toUpper(e.data.countryCode);

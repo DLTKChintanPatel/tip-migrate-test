@@ -1,22 +1,31 @@
 
 import { AfterViewInit, Component, OnInit, ViewChild, Input, EventEmitter, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { Popup5WhyService } from './5WhyPopup.service';
-import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
-import { tcmHostInventoryState } from '../temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.state';
-import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopupRequestDTO.model';
-import { Common5WhyPopupResponseDTO } from '../../common/dataservice/dto/common5WhyPopupResponseDTO.model';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+// MIGRATION: UI-Router state import disabled during Angular Router migration
+// import { tcmHostInventoryState } from '../temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.state';
+import { Get5WhyPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model';
+import { Common5WhyPopupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/common5WhyPopupResponseDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyauditTrail.component';
+import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyAuditTrail.component';
 
 @Component({
     selector: 'tip-5why-popup',
-    templateUrl: './5WhyPopup.html'
+    templateUrl: './5WhyPopup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule
+    ],    
 })
 export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
@@ -47,7 +56,6 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     letterOrd: number;
     isPreview: boolean;
     isRequired: boolean;
-
 
     constructor(public popup5WhyService: Popup5WhyService, public tipSharedService: TipSharedService) {   
         this.angularDataService = tipSharedService.angularDataService;

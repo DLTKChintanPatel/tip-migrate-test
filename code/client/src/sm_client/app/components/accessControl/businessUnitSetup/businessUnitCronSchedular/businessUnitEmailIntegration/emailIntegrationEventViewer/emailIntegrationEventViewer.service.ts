@@ -7,8 +7,6 @@ import { ResendErroredEmailRequest } from "src/sm_client/app/common/dataservice/
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
-
-
 @Injectable({
     providedIn: 'root'
 })

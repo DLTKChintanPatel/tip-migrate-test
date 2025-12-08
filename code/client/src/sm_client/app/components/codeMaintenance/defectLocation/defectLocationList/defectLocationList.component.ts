@@ -1,26 +1,33 @@
-// LINT_TAG C4DA510EFDFF77C270222147D8E8613AF193E7E7EA50280CA697EC40B7765F85
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DefectLocationListService } from './defectLocationList.service';
 import {DefectLocationDomain} from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
-import {UIRouter} from '@uirouter/angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { DefectLocationCommonController } from '../defectLocationCommon.controller';
-import $log from 'hlog';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'defect-location-list',
-	templateUrl: './defectLocationList.html'
-  })
+	templateUrl: './defectLocationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class DefectLocationList extends DefectLocationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationListService: DefectLocationListService;
     gridListContainer: string;
@@ -31,14 +38,14 @@ export class DefectLocationList extends DefectLocationCommonController implement
     gridListConfig: TipGridConfig<any>;
     defectLocationGridHelper: GridHelper;
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(defectLocationListService: DefectLocationListService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectLocationList", angularDataService, uiRouter, defectLocationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("defectLocationList", angularDataService, navigationService, defectLocationDomain, tipSharedService, router);
 
         this.defectLocationListService = defectLocationListService;
 
@@ -47,7 +54,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
 
         this.domain = defectLocationDomain;
         this.defectLocationGridData = [];
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.angularDataService = angularDataService;
 
         this.vari = this.angularDataService.languageObject;
@@ -116,7 +123,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.defectLocationGridDataSource.initializeSelectionOnContentReady(e.component, {

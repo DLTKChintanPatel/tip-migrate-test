@@ -1,21 +1,22 @@
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import BaseComponentController from "../../baseComponent.controller";
-import { AuditTypeHistoryRequestDTO } from './../../../common/dataservice/dto/auditTypeHistoryRequestDTO.model';
-import { AuditTypesRequestDTO } from './../../../common/dataservice/dto/auditTypesRequestDTO.model';
-import { AmType } from './../../../common/dataservice/domain/amType.model';
+import { AuditTypeHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditTypeHistoryRequestDTO.model';
+import { AuditTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditTypesRequestDTO.model';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeDomain } from './amType.domain';
 import { AmTypeService } from "./amType.service";
 import { AmTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeListResponseDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { LocalizationServiceType } from '../../../common/localizationService/localizationService.type';
-import { LocalizationService } from '../../../common/localizationService/localizationService';
-
+import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export class AmTypeCommonController extends BaseComponentController {
     constructor(public name: string, public domain: AmTypeDomain, 
-        public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        public tipSharedService: TipSharedService, public amTypeService: AmTypeService, navigationService: NavigationService, router: Router) {
+        super(name, tipSharedService.angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     setScreenAccess() {
@@ -73,7 +74,7 @@ export class AmTypeCommonController extends BaseComponentController {
 
     activate() {
         super.activate();
-        if (!this.tipSharedService.uiRouter.globals.current.name.includes('app.amtype.amtypeuiconfig')) {
+        if (!this.tipSharedService.navigationService.getCurrentState().name.includes('/app/amtype/amtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }

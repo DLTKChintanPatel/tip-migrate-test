@@ -1,7 +1,5 @@
 import { GtTypeHist } from "./gtTypeHist.model";
 
-
-
 export interface GtTypeExtHist {
      gtTypeHistPk?: number;
      businessUnit?: string;

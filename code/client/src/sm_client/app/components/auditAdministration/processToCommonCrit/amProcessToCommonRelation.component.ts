@@ -1,18 +1,26 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AmProcessToCommonRelationService} from './amProcessToCommonRelation.service';
 import {AmProcessToCommonRelationDomain} from './amProcessToCommonRelation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import BaseComponentController from "../../baseComponent.controller";
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
-	selector: 'process-to-common-relation',
-    templateUrl: './amProcessToCommonRelation.html'
+	selector: 'am-process-to-common-relation',
+    templateUrl: './amProcessToCommonRelation.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent
+  ]
   })
 export class ProcessToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     processToCommonRelationService: AmProcessToCommonRelationService;
@@ -20,13 +28,13 @@ export class ProcessToCommonRelation extends BaseComponentController implements 
     vari: any[];
     domain: AmProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(processToCommonRelationService: AmProcessToCommonRelationService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("processToCommonRelation", angularDataService, uiRouter, processToCommonRelationDomain, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("processToCommonRelation", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService, router);
 
         this.domain = processToCommonRelationDomain;
         this.angularDataService = angularDataService;
@@ -34,7 +42,7 @@ export class ProcessToCommonRelation extends BaseComponentController implements 
         this.userData = this.angularDataService.getUser().getUserData();
         this.processToCommonRelationService = processToCommonRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

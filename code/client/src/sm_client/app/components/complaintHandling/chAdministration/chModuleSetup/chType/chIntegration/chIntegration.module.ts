@@ -1,27 +1,28 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { ChIntegrationComponent } from "./chIntegration.component";
-import { chIntegrationState } from "./chIntegration.state";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                chIntegrationState
-            ],
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
     ],
-    declarations: [ChIntegrationComponent]
 })
-
-class ChIntegrationModule {  }
-
-export { ChIntegrationModule }
+export class ChIntegrationModule {  }

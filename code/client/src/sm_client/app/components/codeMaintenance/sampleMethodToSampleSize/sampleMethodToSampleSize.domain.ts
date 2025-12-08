@@ -1,12 +1,11 @@
-// LINT_TAG EF039639B1AE80142D0E39AF530D49DD419574CF3DFC777F1206331023962289
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
-import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
+import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/gAqlSample.model';
+import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/gSamplePlans.model';
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SampleMethodToSampleSizeEventTypes =
     'UPDATE_LANG' |
@@ -174,6 +173,6 @@ export class SampleMethodToSampleSizeDomain extends EventQueueService<SampleMeth
     }
 
     dumpToLog () {
-        $log.info( 'sampleMethodToSampleSizeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'sampleMethodToSampleSizeDomain ', AP.get( this ) );
     }
 }

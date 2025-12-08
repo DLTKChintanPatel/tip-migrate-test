@@ -285,7 +285,6 @@ $.fn.splitter = function(args){
          };
      };
 
-
      $axure.utils.loadCSS = function(url) {
          $('head').append('<link text="text/css" href="' + url + '" rel="Stylesheet" />');
      };
@@ -458,7 +457,6 @@ $.fn.splitter = function(args){
      var trunc = function(num) {
          return num < 0 ? Math.ceil(num) : Math.floor(num);
      };
-
 
  })();
 
@@ -662,7 +660,6 @@ function setUpDocumentStateManager() {
         return mgr.globalVariableValues[varname];
     };
 }
-
 
 function setUpPageStateManager() {
     var mgr = $axure.prototype.pageStateManager = {};

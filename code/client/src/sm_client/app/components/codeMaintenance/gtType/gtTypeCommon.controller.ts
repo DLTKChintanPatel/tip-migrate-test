@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
 import { GtTypeService } from "./gtType.service";
@@ -11,9 +12,8 @@ export class GtTypeCommonController extends BaseComponentController {
     domain: GtTypeDomain;
     gtTypeService: GtTypeService;
 
-    constructor(public name: string, domain: GtTypeDomain, public tipSharedService: TipSharedService,
-            gtTypeService: GtTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.domain = domain;
         this.gtTypeService = gtTypeService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -54,7 +54,7 @@ export class GtTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.gtType = null;
                     }
-                    this.uiRouter.stateService.go('app.gttype.gttypelist', {}, { "reload": 'app.gttype.gttypelist' });
+                    this.navigateWithReload('/app/gttype/gttypelist', {});
                 }
             }
         });
@@ -62,7 +62,7 @@ export class GtTypeCommonController extends BaseComponentController {
 
     checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
         let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.gttype")) {
+        if (!goingToState.includes("/app/gttype")) {
             return true;
         }
         return false;
@@ -75,7 +75,7 @@ export class GtTypeCommonController extends BaseComponentController {
         }
         let warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.uiRouter.stateService.go('app.gttype.gttypecodeusage.force');
+            this.navigate(['/app/gttype/gttypecodeusage/force'], {});
         });
         return false;
     }

@@ -1,25 +1,29 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import NonconformanceDomain from "../nonconformance.domain";
 import { NcApprovalsService } from "./ncApprovals.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { NcApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncApprovalsListRequestDTO.model";
 import { NcAppr } from "src/sm_client/app/common/dataservice/domain/ncAppr.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import config from "devextreme/core/config";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { NCApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/nCApprovalCommentsRequestDTO.model";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
@@ -32,12 +36,20 @@ import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataserv
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'nc-approvals',
     templateUrl: './ncApprovals.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        ReassigneeFindFormComponent,        
+        TipAttachmentBarComponent,        
+        DxHtmlEditorModule,        
+        FormsModule,
+        GridComponent
+    ]
 })
 export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {   
 
@@ -58,7 +70,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 	
 	stateName: string;
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	ncApprovalsGridContainer: string = "ncApprovalsGridContainer";
 	ncApprovalsGridData: NcAppr[] = [];
 	currentRevision: string = "";
@@ -85,11 +98,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     splittedWarningMsgs: string[];
 	private isProcessing: boolean = false;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, 
-        public nonconformanceService: NonconformanceService,
-        private ncApprovalsService: NcApprovalsService) {
-			super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, router: Router) {
+        super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router);
 		
 			this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 			this.ncData = {};
@@ -97,10 +107,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			this.thisContext = this;
 	}
 
+
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.siState = this.domain.getSiStateData();
 		
 		this.setIsStatusViewOnly(false);
@@ -128,8 +139,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			forceIsoDateParsing: false,
 		})
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
+            this.navigateWithReload(this.router.url, {});
         });
 	}
 
@@ -1210,8 +1221,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     }
                     super.cleanup();
                     let isFromSfeIp = this.domain.previousState && this.domain.previousState == "/sfeipinspectresult";
-                    if (((!transitionInfo.goingToState.includes("app.nonconformance") && !transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance"))
-                            || transitionInfo.goingToState.includes("app.nonconformance.nclist") || transitionInfo.goingToState.includes("app.shopfloorexecution.sfenonconformance.sfenclist"))
+                    if (((!transitionInfo.goingToState.includes("/app/nonconformance") && !transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance"))
+                            || transitionInfo.goingToState.includes("/app/nonconformance/nclist") || transitionInfo.goingToState.includes("/app/shopfloorexecution/sfenonconformance/sfenclist"))
                         && this.ncRecord && this.ncRecord.ncsn > 0 && !isFromSfeIp) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
@@ -1277,12 +1288,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 
     checkFromState(): void {
-        if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
-        } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
-        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+        if (this.siState == "/app/sourceinspection/sourcenccriteriaselect") {
+            this.navigate(['/app/sourceinspection/sourceresults']);
+        } else if (this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate") {
+            this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
+        } else if (this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult") {
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectresult']);
         }
     }
 
@@ -1396,4 +1407,4 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
-}
+}// Missing CommonModule export

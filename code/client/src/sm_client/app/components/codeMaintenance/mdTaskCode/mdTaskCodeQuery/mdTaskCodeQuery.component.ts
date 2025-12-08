@@ -1,23 +1,35 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-import { MdTaskCodeQueryService } from './mdTaskCodeQuery.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { MdTaskCodeQueryService } from './mdTaskCodeQuery.service';
 import {MdTaskCodeDomain} from '../mdTaskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
-import { GTaskCodeRequestDTO } from "../../../../common/dataservice/dto/gTaskCodeReqeustDTO.model";
-
+import { GTaskCodeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model";
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
 	selector: 'md-task-code-query',
-	templateUrl: './mdTaskCodeQuery.html'
+	templateUrl: './mdTaskCodeQuery.html',
+    standalone: true,
+    imports: [
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipAttributeDirectivesModule
+  ]
   })
 export class MdTaskCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     mdTaskCodeQueryService: MdTaskCodeQueryService;
@@ -25,27 +37,24 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(mdTaskCodeQueryService: MdTaskCodeQueryService, angularDataService: AngularDataService, 
-        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdTaskCodeQuery", angularDataService, uiRouter, mdTaskCodeDomain, tipSharedService);
+        mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("mdTaskCodeQuery", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService, router);
         
         this.mdTaskCodeQueryService = mdTaskCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = mdTaskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.params.module) {
-            this.domain.fromModule = this.uiRouter.globals.params.module;
+        if (this.navigationService.getCurrentParams().module) {
+            this.domain.fromModule = this.navigationService.getCurrentParams().module;
         }
         this.domain.setDefaultFieldValues();
     }
@@ -55,7 +64,7 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : GTaskCodeRequestDTO = {
             taskCode:                 this.domain.queryData.taskCode,
             taskDesc:                 this.domain.queryData.taskDesc,
@@ -73,7 +82,7 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
         };
         this.mdTaskCodeQueryService.getMDTaskCode( params )
             .subscribe( data => {
-                $log.info( 'getTaskCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

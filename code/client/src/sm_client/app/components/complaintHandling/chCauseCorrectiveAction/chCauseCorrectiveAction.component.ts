@@ -1,35 +1,37 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ChCca } from "src/sm_client/app/common/dataservice/domain/chCca.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "../../common/enums-angular";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX, MODULE_NAME } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChCauseCorrectiveActionService } from "./chCauseCorrectiveAction.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { GCauseCodes } from "src/sm_client/app/common/dataservice/domain/gCauseCodes.model";
 import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";
 import { ChCcaListDTO } from "src/sm_client/app/common/dataservice/dto/chCcaListDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import $log from 'hlog';
-import { StateParams} from "@uirouter/core";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessToNextStatusRequestDTO.model";
@@ -40,7 +42,7 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { StandardTextFindFormOkClickEvent } from "../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
+import { StandardTextFindFormOkClickEvent } from "src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 
 export interface ChCcaExtendedDTO extends ChCca {
     causeCodeList?:  GCauseCodes[];
@@ -49,7 +51,18 @@ export interface ChCcaExtendedDTO extends ChCca {
 
 @Component({
     selector: 'ch-cause-corrective-action',
-    templateUrl: './chCauseCorrectiveAction.html'
+    templateUrl: './chCauseCorrectiveAction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        GridComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent,
+        DataSegmentFindFormComponent
+    ]
 })
 export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     
@@ -81,7 +94,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     inserCaText: boolean;
     insertCauseText: boolean;
     validData: boolean;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     sortableOptionsGeneralView : TipUiSortableOptions;
     sortableOptionsAdminDrawerView: TipUiSortableOptions;
     generalView: TipQaUiElement[] = [];
@@ -106,9 +120,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.zoomMemoFormComponent.componentSetter(element);
     }
 
-    constructor(public chCauseCorrectiveActionService: ChCauseCorrectiveActionService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService,
-        public tipSharedService: TipSharedService, chTypeDomain: ChTypeDomain, notificationService: NotificationService) {
-        super("chCauseCorrectiveAction", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
+    constructor(public chCauseCorrectiveActionService: ChCauseCorrectiveActionService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public tipSharedService: TipSharedService, chTypeDomain: ChTypeDomain, notificationService: NotificationService, router: Router) {
+        super("chCauseCorrectiveAction", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -124,7 +137,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.currentNumber = 0;
         this.letterHighest = 'A';
         this.domain.isFromChUIConfig = false;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.sName = this.lastDotName(this.tipSharedService.stateInfoService.getCurrentState());
         if ( this.tipSharedService.stateInfoService.getCurrentState().includes('chtypeuiconfig') ) {
             this.domain.isFromChUIConfig = true;
@@ -133,15 +146,15 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord.chType);
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.navigateWithReload(this.router.url);
             });
 
             this.setLanguageFromUiConfiguration();
@@ -150,7 +163,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.hasDependency = true;
         this.internalUser = ( this.userData.restrictSupplier == null ? true : false );
         this.setIsStatusViewOnly( false );
-        
 
         // $scope.$on( 'tip:logout', () => {
         //     $log.info( "chCauseCorrective tip:logout" );
@@ -168,11 +180,11 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
@@ -183,7 +195,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
         //            self.reverseRecord( args.newChStatus );
         //        } );
-
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_PROCESS", () => {
             self.process();
@@ -224,7 +235,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         })
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.navigateWithReload(this.router.url);
         });
     }
 
@@ -239,7 +250,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         }
         this.loadData();
     }
-
 
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
@@ -365,7 +375,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     isElementValid(element: TipQaUiElement): void {
-        $log.info("isElementValid --> " + element);
+        // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
          || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
@@ -615,7 +625,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         } else {
             return firstValueFrom(this.chCauseCorrectiveActionService.saveCaCoForCh( params ))
                 .then( data => {
-                    $log.info( 'Received: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     let message = data.message;
                     if ( message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
@@ -641,12 +651,12 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     checkFromState (): void {
-        if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
-        } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+        if ( this.siState == "/app/sourceinspection/sourcenccriteriaselect" ) {
+            this.navigate(['/app/sourceinspection/sourceresults']);
+        } else if ( this.siState == "/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate" ) {
+            this.navigate(['/app/shopfloorexecution/sfetestinspect/sfetestinspectcreate']);
+        } else if (this.siState == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult") {
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectresult']);
         }
     }
 
@@ -690,7 +700,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     clickLast (): void {
-        $log.info( 'clickLast' );
+        // TODO: Fix hlog usage - $log.info( 'clickLast' );
         if ( this.currentNumber < 0 || this.currentNumber == 701 || this.currentNumber == this.getNumberFromLetter( this.letterHighest ) ) {
             return;
         }
@@ -707,7 +717,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     clickCancel (): void {
-        $log.info( 'clickCancel' );
+        // TODO: Fix hlog usage - $log.info( 'clickCancel' );
         this.chLineItem = this.chDomainData.causeCorrectiveActions[this.currentNumber] = lodash.cloneDeep(this.chLineItemOrig );
         this.loadCustomElementsData( this.chLineItem.chLetter );
         // this.checkModifyChlineC();       //TODO
@@ -731,7 +741,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     // }
 
     updateViews (): void {
-        $log.info( 'updateViews' );
+        // TODO: Fix hlog usage - $log.info( 'updateViews' );
         this.chLineItemOrig = lodash.cloneDeep(this.chLineItem );
         // this.formatDate();
         this.populateCodes();
@@ -741,7 +751,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.CHDrawerView );
         this.updateUiElementDataSource();
     }
-
 
     updateUiElementDataSource(): void {
         let combinedArrayOfAllSection = [this.generalView, this.CHDrawerView];
@@ -937,7 +946,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     isRequired ( element: TipQaUiElementId, value: any, message: string ): boolean {
-        $log.info( "isValidField" );
+        // TODO: Fix hlog usage - $log.info( "isValidField" );
         if ( this.lookUpUIElementById.get(element).isRequired && this.isNullOrEmpty( value ) ) {
             this.lookUpUIElementById.get(element).drawRedBorder = true;
             this.warningMessage = message + ": " + this.chLineItem.chLetter;
@@ -1032,7 +1041,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     clickOkWarnModal (): void {
         hideModal("#warningMessChCause");
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.$state.go('app.complainthandling.chidentification');
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
@@ -1107,15 +1115,12 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     changeState (): void {
         if ( this.chRecord.chStatus == 'WPD' ) {
-            // this.$state.go('app.complainthandling.chdiscrepancy');
             super.navigateToPage( 'chdiscrepancy' );
         } else if ( this.chRecord.chStatus == 'WD' ) {
             super.navigateToPage( 'chdisposition' );
         } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.$state.go('app.complainthandling.chapprovals');
             super.navigateToPage( 'chapprovals' );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
-            // this.$state.go('app.complainthandling.chclosure');
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
@@ -1141,7 +1146,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 if ( result && lodash.isString( result.layoutObject ) ) {
                     let uiLayoutObj = JSON.parse( result.layoutObject );
                     if ( uiLayoutObj ) {
-                        $log.info( "Loading custom layout from server" );
+                        // TODO: Fix hlog usage - $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView ] );
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ self.generalView, self.CHDrawerView ] );
                         if ( uiLayoutObj.adminDrawerView ) {
@@ -1152,9 +1157,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                         }
                     }
                 } else {
-                    $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + chType );
+                    // TODO: Fix hlog usage - $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + chType );
                     if ( result && result.message ) {
-                        $log.warn( "Error from server on uiLoad: ", result.message );
+                        // TODO: Fix hlog usage - $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
                 self.setEmptyDataSourceIfNullAndDefaultValues( self.generalView, self.CHDrawerView );
@@ -1300,7 +1305,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info( "UI Layout save obj:", params );
+        // TODO: Fix hlog usage - $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result => {
             if ( result.message ) {
                 this.warningMessage = this.getVariMessage("ERROR_SAVING_UI_LAYOUT") + result.message;
@@ -1316,7 +1321,6 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             "currentLetter": this.chLineItem.chLetter,
             "fromState":     this.stateName
         };
-        // this.$state.go('app.complainthandling.chtaskplan', params);
         super.navigateToPage( 'chtaskplan', params );
     }
 
@@ -1351,7 +1355,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let dataGrid = this.loginIdDataGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -1366,13 +1370,13 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             "pageSize": 10
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick getLoginIdGridConfig', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData( e.data );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.export = {
             "enabled": false
@@ -1387,13 +1391,13 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         if ( this.chRecord ) {
             switch ( eventType ) {
                 case "stateChange":
                     super.cleanup();
-                    $log.info( "goingtostate=", transitionInfo.goingToState );
+                    // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                     if (this.domain.isChUpdating) {
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
@@ -1644,4 +1648,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         };
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
+
+    
 }
+
+export { ChCauseCorrectiveActionComponent as ChCauseCorrectiveAction };

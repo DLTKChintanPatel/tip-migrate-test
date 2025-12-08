@@ -1,16 +1,18 @@
-// LINT_TAG F1A608C854B182A295F974E561C8073C385559DF8C3764258785368C5AA71FF0
 'use strict';
-import $log from 'hlog';
 import BaseComponentController from '../../../baseComponent.controller';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RiAuditTrailService } from './RiAuditTrail.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiRecordAudit } from 'src/sm_client/app/common/dataservice/domain/riRecordAudit.model';
 import { RiTransactHist } from 'src/sm_client/app/common/dataservice/domain/riTransactHist.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -21,7 +23,13 @@ import { isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({
     selector: 'ri-audit-trail-modal',
-    templateUrl: './RiAuditTrail.html'
+    templateUrl: './RiAuditTrail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,        GridComponent,
+        FormsModule
+    ]
 })
 export class RiAuditTrail  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     modalParams: RiAuditTrailModalParams;
@@ -40,8 +48,8 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     @ViewChild("riIdentAuditGrid") riIdentAuditGrid: GridComponent;
     @ViewChild('riAuditTrailModal', { static: false }) riAuditTrailModal: ElementRef;
     @ViewChild("editReversalCommentMemoContainer") editReversalCommentMemoComponent: DxHtmlEditorComponent;
-    constructor(public riAuditTrailService: RiAuditTrailService, public receivingInspectionDomain: ReceivingInspectionDomain, public tipSharedService: TipSharedService ) {
-        super("RiAuditTrail", tipSharedService.angularDataService, tipSharedService.uiRouter, receivingInspectionDomain, tipSharedService);
+    constructor(public riAuditTrailService: RiAuditTrailService, public receivingInspectionDomain: ReceivingInspectionDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
+        super("RiAuditTrail", tipSharedService.angularDataService, navigationService, receivingInspectionDomain, tipSharedService, router);
        
     }
     ngOnInit(): void {
@@ -133,7 +141,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.riIdentAuditGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -179,7 +187,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         gridConfig.width = "100%";
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid =this.riTransactAuditGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();

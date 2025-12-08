@@ -1,19 +1,17 @@
-import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
-import { riSpecificCriteriaListState } from './riSpecificCriteriaList.state';
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+
+// MIGRATION: Replacing UI-Router with Angular Router
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { RiSpecificCriteriaList } from './riSpecificCriteriaList.component';
-import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    UIRouterModule.forChild({
-      states: [
-        riSpecificCriteriaListState
-      ]
-    }),
-  ],
-  declarations: [RiSpecificCriteriaList]
+    imports: [
+        GenericCodeMaintenanceListModule,
+        RiSpecificCriteriaList],
 })
 class RiSpecificCriteriaListModule { }
 

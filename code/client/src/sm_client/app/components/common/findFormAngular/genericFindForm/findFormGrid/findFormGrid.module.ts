@@ -1,15 +1,15 @@
-import { NgModule } from "@angular/core";
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { FindFormGridComponent } from "./findFormGrid.component";
+import { NgModule  } from "@angular/core";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FindFormGridComponent  } from './findFormGrid.component';
 
 @NgModule({
     imports: [
-        GridModule
+        GridModule,
+        FindFormGridComponent
     ],
-    declarations: [FindFormGridComponent],
     exports: [
         FindFormGridComponent
-    ]
+    ],
 })
 class FindFormGridModule { }
 

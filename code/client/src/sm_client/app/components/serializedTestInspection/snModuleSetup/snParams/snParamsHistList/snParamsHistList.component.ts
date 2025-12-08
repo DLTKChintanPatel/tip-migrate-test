@@ -1,11 +1,13 @@
 
-import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedSnSetupDTO, SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
-import { StateParams } from '@uirouter/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -17,10 +19,17 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-hist-list',
-    templateUrl: './snParamsHistList.html'
-  })
+    templateUrl: './snParamsHistList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class SnParamsHistList extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
 	snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 	snParamsListGridConfig: TipGridConfig<ExtendedSnSetupDTO>;
@@ -30,13 +39,12 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     gridDataSource: TipGridDataSource<ExtendedSnSetupDTO>;
 	screenIsViewOnly: boolean;
 	
-    constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsHistListService: SnParamsHistListService, snParamsService: SnParamsService) {
-		super("snParamsList", domain, tipSharedService, snParamsService);
+    constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, private snParamsHistListService: SnParamsHistListService, snParamsService: SnParamsService, router: Router) {
+		super("snParamsList", domain, tipSharedService, snParamsService, router);
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
@@ -48,7 +56,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'RECORD_EDITABLE', ( ) => {
-            this.tipSharedService.uiRouter.stateService.go( "app.snparams.snparamsvalidation");
+            this.navigate(['/app/snparams/snparamsvalidation'], {});
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', ( ) => {
@@ -82,8 +90,8 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
 	}
 
     loadListData() {
-        if (!this.domain.snParamsGridData || this.domain.snParamsGridData.length == 0 
-            || !this.tipSharedService.stateInfoService.getPreviousState().includes('app.snparams')) {
+        if (!this.domain.snParamsGridData || this.domain.snParamsGridData.length == 0
+            || !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/snparams')) {
             this.snParamsHistListService.getSnParamsHistList().subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -111,7 +119,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
         gridConfig.height = 500;
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (this.domain.snParamsGridData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
 					forceSelection: true,
@@ -124,7 +132,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             e.component.endUpdate();
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToValidationPage();
@@ -149,7 +157,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     }
 
     navigateToValidationPage() {
-        this.tipSharedService.uiRouter.stateService.go( 'app.snparams.snparamsvalidation' );
+        this.navigate(['/app/snparams/snparamsvalidation'], {});
     }
 
     getLatestSnSetupSn() {
@@ -170,13 +178,13 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     }
 
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
-                    if (this.domain.dataChanged && (!transitionInfo.goingToState.includes("snparams") || transitionInfo.goingToState.includes("snparamsuiconfig"))) {
+                    if (this.domain.dataChanged && (!transitionInfo.goingToState.includes("/app/snparams") || transitionInfo.goingToState.includes("/app/snparams/snparamsuiconfig"))) {
                         let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;

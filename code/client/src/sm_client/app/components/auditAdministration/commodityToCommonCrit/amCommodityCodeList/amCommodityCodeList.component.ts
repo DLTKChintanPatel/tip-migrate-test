@@ -1,22 +1,29 @@
 'use strict';
 
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AmCommodityToCommoncritCommonController } from '../amCommdityToCommonCritCommon.controller';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AmCommodityToCommonRealtionDomain } from '../amCommodityToCommonRelation.domain';
 import { AmCommodityCodeListService } from './amCommodityCodeList.service';
 
-
 @Component({
     selector: 'am-commodity-code-list',
-    templateUrl: './amCommodityCodeList.html'
+    templateUrl: './amCommodityCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit  {
     amCommodityCodeListGenericName: string;
@@ -35,9 +42,10 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     constructor(
         amCommodityCodeListService: AmCommodityCodeListService,
         domain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
+        router: Router
     ) {
-        super('amCommodityCodeList', domain, tipSharedService);
+        super('amCommodityCodeList', domain, tipSharedService, router);
 
         this.amCommodityCodeListService = amCommodityCodeListService;
         this.domain = domain;
@@ -95,7 +103,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let dataGrid = this.dataGrid.getGridInstance();
             if( this.firstLoad ) {
                 this.firstLoad = false;
@@ -120,7 +128,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
                 
                 if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{
-                        $log.info('filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('filtered datasource', items);
                         this.domain.commodityList = items;
                         this.domain.setCommodityListForUI(items);
                     });
@@ -137,20 +145,20 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.domain.setCurrentCommodityCodeData(e.selectedRowsData[0]);
             this.updateHeaderInfo(e.selectedRowsData[0]);
             GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance(), this.domain.currentCommodityCodeData);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 this.navToCommonCrit();
             }
         };
         gridConfig.onDisposing = (e) => {
             this.domain.commodityGridState = e.component.state() ;
-            $log.info('onDisposing', e);
+            // TODO: Fix hlog usage - $log.info('onDisposing', e);
         };
         return gridConfig;
     }

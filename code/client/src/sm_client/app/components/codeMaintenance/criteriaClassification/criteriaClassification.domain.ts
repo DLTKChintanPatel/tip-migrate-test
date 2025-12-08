@@ -1,21 +1,17 @@
-// LINT_TAG 2481BAD60F3077D06B6FE0FD9FD2CEDB89B8B548BF50D970EA4B421C1E4BD5A6
 'use strict';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { isNull } from 'lodash';
-export type criterialClassificationDomainEventTypes = 
-'CRITERIA_CLASSIFICATION_RECORD_CHANGED' 
-| 'SAVE_CRITERIA_CLASSIFICATION_CHANGES'
- 
+import { DomainInterface } from "../../../interfaces/domain.interface";
+
+export type criterialClassificationDomainEventTypes =  'CRITERIA_CLASSIFICATION_RECORD_CHANGED' | 'SAVE_CRITERIA_CLASSIFICATION_CHANGES'
 
 @Injectable({
     providedIn: 'root'
 })
 export class CriteriaClassificationDomain extends EventQueueService<criterialClassificationDomainEventTypes, any> implements DomainInterface {
-
     mapSource: DataSource;
     active: boolean;
     queryData: Query;
@@ -29,7 +25,6 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
     isScreenReadOnly: boolean;
     criterialClassificationGridState: any;
     dataGrid: any;
-
 
     constructor () {
         super();
@@ -45,7 +40,6 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
     }
 
     clear () {
-        
         this.recordEdited = false;
         this.newRecord = false;
         this.currentSelectedRecord = {};
@@ -55,7 +49,7 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
         this.queryData = {
             "active":        true,
             "usingChildren": false
-        }
+        };
         this.active = true;
     }
 
@@ -108,9 +102,6 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
     public setCurrentRecordIndex(currentRecordIndex: number): void {
         this.currentRecordIndex = currentRecordIndex;
     }
-
-
-   
 }
 
 interface Query {

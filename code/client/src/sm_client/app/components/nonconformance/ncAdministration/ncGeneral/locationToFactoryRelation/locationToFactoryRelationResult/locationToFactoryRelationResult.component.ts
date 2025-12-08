@@ -1,8 +1,9 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
+import { Router } from '@angular/router';import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "../locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "../locationToFactoryRelationCommon.controller";
 import { LocationToFactoryRelationResultService } from "./locationToFactoryRelationResult.service";
@@ -22,10 +23,19 @@ import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GLocationFactoryRel } from 'src/sm_client/app/common/dataservice/domain/gLocationFactoryRel.model';
+import { DxTextBoxModule } from 'devextreme-angular';
 
 @Component({
     selector: 'location-to-factory-relation-result',
-    templateUrl: './locationToFactoryRelationResult.html'
+    templateUrl: './locationToFactoryRelationResult.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxTextBoxModule,
+        GridComponent,
+        FactoryFindFormComponent
+    ]
 })
 export class LocationToFactoryRelationResultComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     relationGridHelper: GridHelper;
@@ -48,8 +58,8 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     @ViewChild("relationGrid") relationGrid: GridComponent;
 
     constructor(public relationService: LocationToFactoryRelationResultService, locationToFactoryRelationService: LocationToFactoryRelationService, 
-        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService) {
-        super('locationToFactoryRelationResult', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService);
+        locationToFactoryRelationDomain: LocationToFactoryRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super('locationToFactoryRelationResult', locationToFactoryRelationDomain, locationToFactoryRelationService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -104,7 +114,6 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
 
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
-            $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             if (lodash.size(this.relationGridData)) {
@@ -119,7 +128,6 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         };
 
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
-            $log.info('onSelectionChanged', e);
             if (lodash.size(e.selectedRowsData)) {
                 if (!this.relationDataEdited) {
                     this.selectedRelationIndex = this.relationGridData.indexOf(e.selectedRowsData[0]);
@@ -150,7 +158,6 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         };
 
         gridConfig.onEditingStart = (e: EditingStartEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
-            $log.info('onEditingStart', e);
             let index = this.relationGridData.indexOf(e.data);
             if (this.relationDataEdited && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -373,11 +380,11 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;

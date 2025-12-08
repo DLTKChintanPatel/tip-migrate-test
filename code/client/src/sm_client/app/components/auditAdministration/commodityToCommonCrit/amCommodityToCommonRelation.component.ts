@@ -1,15 +1,25 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterModule, Router } from '@angular/router';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmCommodityToCommoncritCommonController } from './amCommdityToCommonCritCommon.controller';
 import { AmCommodityToCommonRealtionDomain } from './amCommodityToCommonRelation.domain';
 import { AmCommodityToCommonRelationService } from './amCommodityToCommonRelation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'am-commodity-to-common-relation',
-    templateUrl: './amCommodityToCommonRelation.html'
+    templateUrl: './amCommodityToCommonRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
 })
 export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
     amCommodityToCommonRelationService: AmCommodityToCommonRelationService;
@@ -18,9 +28,11 @@ export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonCont
     constructor (
         tipSharedService: TipSharedService,
         domain: AmCommodityToCommonRealtionDomain,
-        amCommodityToCommonRelationService: AmCommodityToCommonRelationService
+        amCommodityToCommonRelationService: AmCommodityToCommonRelationService,
+        public navigationService: NavigationService,
+        router: Router
     ) {
-        super("amCommodityToCommonRelation", domain, tipSharedService);
+        super("amCommodityToCommonRelation", domain, tipSharedService, router);
 
         this.amCommodityToCommonRelationService = amCommodityToCommonRelationService;
         this.domain = domain;

@@ -2,32 +2,41 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { IpCommodityToCommonRelationDomain } from '../commodityToCommonRelation.domain';
 import { CommodityToCommonRelationQueryService } from './commodityToCommonRelationQuery.service';
-import $log from 'hlog';
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
-import { CommodityFindFormComponent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'commodity-to-common-relation-query',
-	templateUrl: './commodityToCommonRelationQuery.html'
-  })
+	templateUrl: './commodityToCommonRelationQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryComponent,
+        CommodityFindFormComponent
+    ]
+})
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonQueryService: CommodityToCommonRelationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: IpCommodityToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     commodityCodeMRUValues: string[];
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -36,15 +45,14 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
         this.commodityFindForm.componentSetter(element);
     }
 
-    constructor(commodityToCommonRelationQueryService: CommodityToCommonRelationQueryService, angularDataService: AngularDataService, 
-        commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonQuery", null, angularDataService, uiRouter, commodityToCommonRelationDomain, tipSharedService);
+    constructor(commodityToCommonRelationQueryService: CommodityToCommonRelationQueryService, angularDataService: AngularDataService, commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("commodityToCommonQuery", null, angularDataService, navigationService, commodityToCommonRelationDomain, tipSharedService, router);
         
         this.commodityToCommonQueryService = commodityToCommonRelationQueryService;
         this.angularDataService = angularDataService;
         this.domain = commodityToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -69,7 +77,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
             "queryLbu":               this.domain.queryData.usingChildren
         };
         this.commodityToCommonQueryService.getCommodityList(params).subscribe(data =>{
-            $log.info( "performQuery", data );
+            // TODO: Fix hlog usage - $log.info( "performQuery", data );
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
             } else {
@@ -81,7 +89,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
                 this.domain.newQueryExecuted = true;
                 this.domain.currentSelectedRecord = {};
                 this.domain.currentRecordIndex = 0;
-                this.uiRouter.stateService.go("app.ipcommoditytocommonrelation.commoditytocommonlist");
+                this.navigate(["/app/ipcommoditytocommonrelation/commoditytocommonlist"]);
             }
         });
     }

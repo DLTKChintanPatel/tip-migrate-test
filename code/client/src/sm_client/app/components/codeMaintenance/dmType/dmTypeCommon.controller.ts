@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
 import { DmTypeDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeDeleteRequestDTO.model";
@@ -5,7 +6,7 @@ import { DmTypeService } from "./dmType.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { DmTypeDomain } from "./dmType.domain";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 
@@ -14,9 +15,8 @@ export class DmTypeCommonController extends BaseComponentController {
     domain: DmTypeDomain;
     dmTypeService: DmTypeService;
 
-    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService,
-            dmTypeService: DmTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.domain = domain;
         this.dmTypeService = dmTypeService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -51,7 +51,7 @@ export class DmTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.dmType = null;
                     }
-                    this.uiRouter.stateService.go('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
+                    this.navigateWithReload('/app/dmtype/dmtypelist', {"reload": '/app/dmtype/dmtypelist'});
                 }
             }
         });
@@ -59,7 +59,7 @@ export class DmTypeCommonController extends BaseComponentController {
 
     checkGoingIsTotallyNewState(transitionInfo: StateTransitionInfo): boolean {
         let goingToState = transitionInfo.goingToState;
-        if (!goingToState.includes("app.dmtype")) {
+        if (!goingToState.includes("/app/dmtype")) {
             return true;
         }
         return false;

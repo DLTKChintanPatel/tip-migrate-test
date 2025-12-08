@@ -9329,7 +9329,7 @@ public class ReceivingInspectionService {
                 GVendorSubtiers gVendorSubtiers = gVendorSubtiersDAO.getGVendorSubtiersRecord(gVendor, gVendorSites);
                 if(isNull(gVendorSubtiers)){
                     long latestSupplierRevision = gVendorDAO.getMaxSupplierRevision(gVendorSites.getVNumber(), gVendorSites.getBusinessUnit());
-                    gVendorSubtiersDAO.CreateSubtierLink(gVendorSites.getGVendorSitesPk(), gVendor.getGVendorPk(), latestSupplierRevision);
+                    gVendorSubtiersDAO.CreateSubtierLink(gVendorSites.getGVendorSitesPk(), gVendor.getGVendorPk(), record.getNewSubtierSiteCode(), latestSupplierRevision);
                 }
             }
         }

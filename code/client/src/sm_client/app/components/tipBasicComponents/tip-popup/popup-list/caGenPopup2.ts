@@ -1,4 +1,4 @@
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
@@ -38,8 +38,7 @@ export const caGenPopup2: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-12 form-inline",
                 "subElements":          getTabsForCaGenPopup(self),
-            },
-        ];
+            }];
     },
 }
 
@@ -62,8 +61,7 @@ function getTabsForCaGenPopup(self: TipPopupComponent): TipQaUiElement[] {
             "ngClickEvent":             self.navigateToTab.bind(self, 1),
             "tabTitle":                 "CHANGE_DOCUMENT_DATA",
             "subElements":              getSubElementsForCaGenPopupChangeTab(self),
-        },
-    ]
+        }]
 }
 
 function getSubElementsForCaGenPopupGeneralTab(self: TipPopupComponent): TipQaUiElement[] {

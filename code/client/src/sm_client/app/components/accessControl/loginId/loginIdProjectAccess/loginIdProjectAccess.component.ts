@@ -1,27 +1,35 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdProjectAccessService } from "./loginIdProjectAccess.service";
-import $log from 'hlog';
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import {  ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
+import {  ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
-
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'login-id-project-access',
-    templateUrl: './loginIdProjectAccess.html'
+    templateUrl: './loginIdProjectAccess.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        ProjectFindFormComponent
+    ],
 })
 export class LoginIdProjectAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -53,13 +61,11 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
           this.projectFindForm.componentSetter(element);
     }
     
-    constructor(public loginIdProjectAccessService: LoginIdProjectAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
-        super("loginIdProjectAccess", loginIdService, domain, tipSharedService);
+    constructor(public loginIdProjectAccessService: LoginIdProjectAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+        super("loginIdProjectAccess", loginIdService, domain, tipSharedService, router);
 
-       
     }
-    
-    
+
     ngOnInit(): void {
         super.onInit();
         this.initiate();
@@ -109,14 +115,12 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         this.setMenuItemAccess("ACtsProjAccess319");
         this.loginIdProjectAccessGridCanEdit = false;
 
-
         this.mapSource = new DataSource({
             "store":    this.loginIdProjectAccessGridData.slice(),
             "paginate": false
         });
 
     }
-
 
     loadData() {
         this.loadLoginIdProjectAccess();
@@ -138,13 +142,13 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.loginIdProjectAccessDataGrid.getGridInstance();
 
             if (this.loginIdProjectAccessGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.currentSelectedProjectAccessRecord;
@@ -164,11 +168,10 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
                 this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
-
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.loginIdSupplierAccessGridData = items;
                             if (!this.domain.firstLoad) {
                                 this.domain.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData[0];
@@ -182,11 +185,11 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentSelectedProjectAccessRecord = e.data;
                 this.changeSelectedRow();
@@ -299,7 +302,6 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
                     this.domain.newProjectAccessList = [ newProjectAccess ];
                 }
 
-    
                 this.loginIdProjectAccessGridData.push(newProjectAccess);
 
                 if (isFirst) {
@@ -408,4 +410,4 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         this.dataModified();
     }
     
-}
+}// Missing CommonModule export

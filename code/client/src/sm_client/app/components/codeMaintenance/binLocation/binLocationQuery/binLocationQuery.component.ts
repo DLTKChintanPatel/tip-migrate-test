@@ -1,35 +1,45 @@
-// LINT_TAG 2472B68ACCD9CEDEF7C3D3FA1E615AF13CCF58994A029DF91651F763E8645E27
 'use strict';
-import $log from 'hlog';
-import { BinLocationCommonController } from '../binLocationCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { BinLocationCommonController } from '../BinLocationCommon.controller';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { BinLocationQueryService } from './binLocationQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'bin-location-query',
-	templateUrl: './binLocationQuery.html'
+	templateUrl: './binLocationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule
+    ]
 })
-
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {
-   
     binLocationQueryService: BinLocationQueryService;
     domain: BinLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
    
-    constructor(binLocationQueryService: BinLocationQueryService , angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(binLocationQueryService: BinLocationQueryService , angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
        
-        super("binLocationQuery",angularDataService, uiRouter, binLocationDomain, tipSharedService);
+        super("binLocationQuery",angularDataService, navigationService, binLocationDomain, tipSharedService, router);
         this.binLocationQueryService = binLocationQueryService;
         this.domain = binLocationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.subscribeToEventQueueService(tipSharedService.appDomain,  'RECORD_CHANGED', ()=> {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         } );
     }
 
@@ -42,14 +52,12 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
         this.domain.queryData = {};
         this.domain.active = true;
         this.domain.queryData.usingChildren = false;
     }
 
     queryData() {
-        $log.info( 'queryData' );
         let params = {
             "binLocationCode":     this.domain.queryData.binLocationCode,
             "binLocationCodeDesc": this.domain.queryData.binLocationCodeDesc,
@@ -59,7 +67,6 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
         };
         this.binLocationQueryService.getBinLocationList( params )
             .subscribe( data => {
-                $log.info( 'binLocationList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                 } else {

@@ -1,20 +1,30 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DeviceApprovalService } from './deviceApproval.service';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ItemMasterControlFindFormComponent } from '../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
+import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 @Component({
 	selector: 'device-approval',
-    templateUrl: './deviceApproval.html'
-})
+    templateUrl: './deviceApproval.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent,
+        ItemMasterControlFindFormComponent
+    ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
     selectedUpperLevel: any;
     deviceApproved: boolean;
@@ -48,13 +58,10 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
     @ViewChild(ItemMasterControlFindFormComponent) set  ItemMasterControlFormFormInit(e: ItemMasterControlFindFormComponent) {
         this.itemMasterControlForm.componentSetter(e);
     }
-    constructor ( public deviceapprovalservice: DeviceApprovalService, public traceableConfigurationService: TraceableConfigurationService, public traceableconfigurationdomain: TraceableConfigurationDomain, public shopfloorexecutiondomain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService ) {
-        super( "tcDetail", traceableconfigurationdomain, traceableConfigurationService, tipSharedService );
+    constructor(public deviceapprovalservice: DeviceApprovalService, public traceableConfigurationService: TraceableConfigurationService, public traceableconfigurationdomain: TraceableConfigurationDomain, public shopfloorexecutiondomain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, protected router: Router) {
+        super( "tcDetail", traceableconfigurationdomain, traceableConfigurationService, tipSharedService, router );
         this.deviceapprovalservice = deviceapprovalservice;
         this.traceableconfigurationdomain = traceableconfigurationdomain;
-        
-       
-        
 
         if (!this.domain.upperLevelsToApprove) {
             this.selectedUpperLevel = this.traceableconfigurationdomain.tcSelectedRow;
@@ -84,7 +91,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
                      this.vari = this.angularDataService.returnLanguage();
                 this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
             });
-     
 
         } else {
             this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
@@ -95,7 +101,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         //this.setBraodcasts();
     }
     ngOnInit(): void {
-       super.onInit();
+        super.onInit();
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -118,14 +124,12 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             }
             this.domain.finishedDeviceApproval = this.domain.deviceApprovalForCompletion;
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("sfetraceableconfiguration")) {
-                this.tipSharedService.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+                this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
             } else {
-                this.tipSharedService.uiRouter.stateService.go('app.traceableconfiguration.tcdetail');
+                this.navigate(['/app/traceableconfiguration/tcdetail']);
             }
         }
     }
-
-   
 
     setWarningVisitedFlags() {
         this.hasItemMasterWarningVisited = false;
@@ -538,5 +542,4 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         }
     }
 }
-
 

@@ -1,18 +1,28 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {AmAuditTypeToCommonRelationService} from './amAuditTypeToCommonRelation.service';
 import {AmAuditTypeToCommonRelationDomain} from './amAuditTypeToCommonRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'am-audit-type-to-common-relation',
-    templateUrl: './amAuditTypeToCommonRelation.html'
+    templateUrl: './amAuditTypeToCommonRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class AmAuditTypeToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService;
@@ -22,8 +32,8 @@ export class AmAuditTypeToCommonRelation extends BaseComponentController impleme
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService, angularDataService: AngularDataService,
-        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("amAuditTypeToCommonRelation", angularDataService, uiRouter, amAuditTypeToCommonRelationDomain, tipSharedService);
+        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("amAuditTypeToCommonRelation", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService, router);
 
         this.domain = amAuditTypeToCommonRelationDomain;
         this.angularDataService = angularDataService;

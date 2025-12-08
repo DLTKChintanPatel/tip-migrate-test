@@ -1,22 +1,30 @@
 'use strict';
-import $log from 'hlog';
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RepairOrderWorkOrdersService } from './repairOrderWorkOrders.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RepairOrderDomain } from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { WorkOrderRepairNumListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRepairNumListRequestDTO.model';
 import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
 import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
 
 @Component({
 	selector: 'repair-order-work-orders',
-	templateUrl: './repairOrderWorkOrders.html'
+	templateUrl: './repairOrderWorkOrders.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class RepairOrderWorkOrders extends RepairOrderCommonController implements OnInit, OnDestroy {
     repairOrderWorkOrdersService: RepairOrderWorkOrdersService;
@@ -31,8 +39,8 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
     repairOrderWorkOrdersListGridConfig: TipGridConfig<any>;
     repairOrderWorkOrdersGridHelper: GridHelper;
 
-    constructor(repairOrderWorkOrdersService: RepairOrderWorkOrdersService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
-        super("repairOrderWorkOrders", repairOrderDomain, tipSharedService);
+    constructor(repairOrderWorkOrdersService: RepairOrderWorkOrdersService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("repairOrderWorkOrders", repairOrderDomain, tipSharedService, router);
         
         this.repairOrderWorkOrdersService = repairOrderWorkOrdersService;
         this.domain = repairOrderDomain;
@@ -94,7 +102,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let selectedRows = e.component.getSelectedRowsData();
             if (selectedRows && selectedRows.length > 0) {
@@ -112,7 +120,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
 		};
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
             if (!this.domain.recordEdited && key) {
                 this.domain.setCurrentSelectedWorkOrderRecord(key);

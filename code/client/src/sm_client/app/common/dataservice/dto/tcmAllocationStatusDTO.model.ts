@@ -1,6 +1,5 @@
 import { TCMAllocationStatusReasonCode } from "../domain/tcmAllocationStatusReasonCode.model";
 
-
 export interface TCMAllocationStatusDTO  {
     tcmAllocStatPk?: number;
     allocStatus?: string;

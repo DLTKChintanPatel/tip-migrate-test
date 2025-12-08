@@ -15,38 +15,38 @@
             </div>
         </div>
         <ul class="nav nav-tabs" role="tablist">
-            <li id="indentureConfig" role="presentation" uiSrefActive="active" style="max-width:14em">
-                <a attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" (click)="openPage()" [uiSref]="tcManageIndentureTabUrlMap.get('tcManageIndConfig')" aria-controls="tab_disposition" role="tab">
+            <li id="indentureConfig" role="presentation" routerLinkActive="active" style="max-width:14em">
+                <a attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndConfig')]" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CONFIGURATION}}
                 </a>
             </li>
-            <li id="indentureRouting" role="presentation" uiSrefActive="active" style="max-width:7em">
-                <a attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!domain.manageIndenturedSelectedRow?.workOrder" (click)="openPage()" [uiSref]="tcManageIndentureTabUrlMap.get('tcManageIndRouting')" aria-controls="tab_disposition" role="tab">
+            <li id="indentureRouting" role="presentation" routerLinkActive="active" style="max-width:7em">
+                <a attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!domain.manageIndenturedSelectedRow?.workOrder" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndRouting')]" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ROUTING}}
                 </a>
             </li>
-            <li id="indentureIp" role="presentation" uiSrefActive="active" style="max-width:16em">
-                <a attr.title="{{vari[0].IP_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" [uiSref]="tcManageIndentureTabUrlMap.get('tcManageIndIp')" aria-controls="tab_disposition" role="tab">
+            <li id="indentureIp" role="presentation" routerLinkActive="active" style="max-width:16em">
+                <a attr.title="{{vari[0].IP_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndIp')]" aria-controls="tab_disposition" role="tab">
                     {{vari[0].IP_INSPECTIONS}}
                 </a>
             </li>
-            <li id="indentureNc" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" (click)="openPage()" [uiSref]="tcManageIndentureTabUrlMap.get('tcManageIndNc')" aria-controls="tab_disposition" role="tab">
+            <li id="indentureNc" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndNc')]" aria-controls="tab_disposition" role="tab">
                     {{vari[0].NONCONFORMANCE}}
                 </a>
             </li>
-            <li id="indentureRi" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].RECEIVING_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" [uiSref]="tcManageIndentureTabUrlMap.get('tcManageIndRi')" aria-controls="tab_disposition" role="tab">
+            <li id="indentureRi" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a attr.title="{{vari[0].RECEIVING_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndRi')]" aria-controls="tab_disposition" role="tab">
                     {{vari[0].RECEIVING_INSPECTIONS}}
                 </a>
             </li>
-            <li id="indentureTi" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].TEST_INSPECTION}}" class="inner_tab wrap-lablel" (click)="openPage()" [uiSref]="tcManageIndentureTabUrlMap.get('tcManageIndTi')" aria-controls="tab_disposition" role="tab">
+            <li id="indentureTi" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a attr.title="{{vari[0].TEST_INSPECTION}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndTi')]" aria-controls="tab_disposition" role="tab">
                     {{vari[0].TEST_INSPECTION}}
                 </a>
             </li>
-            <li id="indentureEh" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].EVENT_HISTORY}}" class="inner_tab wrap-lablel" (click)="openPage()" uiSref="app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory" [hidden]="isFromShopFloor || getMenuAccessMatch('SNfrmSnLogEvents5') == 'N'" aria-controls="tab_disposition" role="tab">
+            <li id="indentureEh" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a attr.title="{{vari[0].EVENT_HISTORY}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="['/app/traceableconfiguration/tcmanageindenture/tcmanageindentureeventhistory']" [hidden]="isFromShopFloor || getMenuAccessMatch('SNfrmSnLogEvents5') == 'N'" aria-controls="tab_disposition" role="tab">
                     {{vari[0].EVENT_HISTORY}}
                 </a>
             </li>
@@ -91,7 +91,7 @@
                 </div>
             </div>
             <div class="{{pageWidth}}" [hidden]="pageWidth == 'hide'">
-                <ui-view></ui-view>
+                <router-outlet></router-outlet>
             </div>
         </div>
     </div>

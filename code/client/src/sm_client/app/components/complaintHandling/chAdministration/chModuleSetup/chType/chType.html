@@ -46,66 +46,65 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CH_TYPE_LIST}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypelist" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CH_TYPE_LIST}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypelist']" aria-controls="tab_disposition" role="tab">
                     {{domain.showHistory ? vari[0].HISTORY : vari[0].CH_TYPE_LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" uiSref="app.chtype.chactivation" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chactivation']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.chtype.chtypeuiconfig" style="display: none"></span>
-                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypeuiconfig.identification" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypeuiconfig']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].UI_CONFIG}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-label" uiSref="app.chtype.chintegration" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chintegration']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].INTEGRATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.chtype.chcodeusage" style="display: none"></span>
-                <a id="nav_tab_code_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" uiSref="app.chtype.chcodeusage.chforcecodeusage" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <span [routerLink]="['/app/chtype/chcodeusage']" style="display: none"></span>
+                <a id="nav_tab_code_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chcodeusage/chforcecodeusage']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CODE_USAGE}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.chtype.chtypepopup" style="display: none"></span>
-                <a id="nav_tab_code_usage" attr.title="{{vari[0].POP_UP_DETAILS}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypepopup" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <span [routerLink]="['/app/chtype/chtypepopup']" style="display: none"></span>
+                <a id="nav_tab_code_usage" attr.title="{{vari[0].POP_UP_DETAILS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypepopup']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].POP_UP_DETAILS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" uiSref="app.chtype.chvoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chvoidrevisionreassignment']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">                                                               
-                <a id="nav_tab_escalation" attr.title="{{vari[0].ESCALATION}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypeescalation" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">                                                               
+                <a id="nav_tab_escalation" attr.title="{{vari[0].ESCALATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chescalation']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ESCALATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_defaults" attr.title="{{vari[0].DEFAULTS}}" class="inner_tab wrap-label" uiSref="app.chtype.chdefaults" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_defaults" attr.title="{{vari[0].DEFAULTS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chdefaults']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].DEFAULTS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_ca_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" uiSref="app.chtype.chtypecomments" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_ca_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypecomments']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <span uiSref="app.chtype.chtyperelations" style="display: none"></span>
-                <a id="nav_tab_ch_relations" attr.title="{{vari[0].CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" uiSref="app.chtype.chtyperelations.chtyperelcatype" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <span [routerLink]="['/app/chtype/chtyperelations']" style="display: none"></span>
+                <a id="nav_tab_ch_relations" attr.title="{{vari[0].CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtyperelations/chtyperelcatype']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CH_TYPE_RELATIONS}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>

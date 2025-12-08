@@ -1,20 +1,20 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {
     TabInfo
 } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ImSetupDomain} from "./imSetup.domain";
-import $log from "hlog";
 import {
     TcmExcludedLocationCodeRequestDTO
-} from "../../../common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
 import {map} from "rxjs/operators";
 
 export class ImSetupCommonController extends BaseComponentController {
     domain: ImSetupDomain;
 
-    constructor(name: string, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, imSetupDomain, tipSharedService);
+    constructor(name: string, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, imSetupDomain, tipSharedService, router);
         this.domain = imSetupDomain;
         this.setAccess();
     }
@@ -22,7 +22,7 @@ export class ImSetupCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigate([tab.url]);
         }
     }
 
@@ -79,19 +79,18 @@ export class ImSetupCommonController extends BaseComponentController {
         let shouldPreventStateChange = false;
         let tabList = ['revisionHistory', 'activation', 'validation', 'comments'];
         if (tabList.indexOf(this.name) != -1) {
-            let allowedState = ['app.imsetup.activation', 'app.imsetup.comments', 'app.imsetup.validation'];
+            let allowedState = ['/app/imsetup/activation', 'app/imsetup/comments', 'app/imsetup/validation'];
             shouldPreventStateChange = this.isRecordEdited() && !allowedState.includes(goingToState);
         }
         return shouldPreventStateChange;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

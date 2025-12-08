@@ -1,27 +1,33 @@
-import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { Router, RouterModule } from '@angular/router';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RiCommonCriteriaDomain, ExtendedRiCommCrit } from './riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from './riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
-import lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
-
+import * as lodash from 'lodash';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ri-common-criteria',
-	templateUrl: './riCommonCriteria.html'
-  })
+	templateUrl: './riCommonCriteria.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        FormsModule
+    ]
+})
 export class RiCommonCriteria extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	gridCanEdit: boolean;
 	isCritCreated: boolean;
 	displayToleranceWarning: boolean;
 	
-    constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-		public riCommonCriteriaService: RiCommonCriteriaService) {
-		super("riCommonCriteria", domain, tipSharedService, riCommonCriteriaService);
+    constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
+		super("riCommonCriteria", domain, tipSharedService, riCommonCriteriaService, router);
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -73,7 +79,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     // Navigation
     prevRecord(): void {
-        $log.info('prevRecord');
+        // TODO: Fix hlog usage - $log.info('prevRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1
 				&& this.domain.currentCritRecordIndex > 0) {
@@ -84,7 +90,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     nextRecord(): void {
-        $log.info('nextRecord');
+        // TODO: Fix hlog usage - $log.info('nextRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1
 				&& this.domain.currentCritRecordIndex < this.domain.currentGridResults.length - 1) {
@@ -95,7 +101,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     firstRecord(): void {
-        $log.info('firstRecord');
+        // TODO: Fix hlog usage - $log.info('firstRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentCritRecordIndex = 0;
@@ -105,7 +111,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     lastRecord(): void {
-        $log.info('lastRecord');
+        // TODO: Fix hlog usage - $log.info('lastRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
@@ -143,7 +149,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.domain.selectedListRow = {};
         this.domain.recordCreationInProcess = true;
         this.domain.isReactivatingRecord = false;
-        this.uiRouter.stateService.go("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
+        this.navigate(['/app/ricommoncriteria/ricommoncriteriadetail'], {});
     }
 
     deleteWarning(): void {

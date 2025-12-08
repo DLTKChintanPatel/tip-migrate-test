@@ -1,19 +1,12 @@
 import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
 import {FormsModule} from "@angular/forms";
 import {SixMonth} from "./sixMonth.component";
-import {SixMonthState} from "./sixMonth.state";
+// import {SixMonthState} from './sixMonth.component'; // MIGRATION: State not exported
 
 @NgModule({
     imports: [
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                SixMonthState
-            ]
-        })
-    ],
-    declarations: [SixMonth]
+        SixMonth],
 })
 class SixMonthModule {
 }

@@ -1,76 +1,67 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { Component, ViewChild } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { FederalSupplyClassificationQueryService } from './federalSupplyClassificationQuery.service';
 import {FederalSupplyClassificationDomain} from '../federalSupplyClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {GtFedSupplyClassRequestDTO} from "src/sm_client/app/common/dataservice/dto/gtFedSupplyClassRequestDTO.model";
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 @Component({
 	selector: 'federal-supply-classification-query',
-	templateUrl: './federalSupplyClassificationQuery.html'
-  })
-export class FederalSupplyClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
+	templateUrl: './federalSupplyClassificationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        CapitalizeDirective
+    ]
+})
+export class FederalSupplyClassificationQuery extends BaseComponentController {
     federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
-    
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService, angularDataService: AngularDataService, 
-        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter,  tipSharedService: TipSharedService) {
-        super("federalSupplyClassificationQuery", angularDataService, uiRouter, federalSupplyClassificationDomain, tipSharedService);
+        federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService,  tipSharedService: TipSharedService, router: Router) {
+        super("federalSupplyClassificationQuery", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService, router);
         
         this.federalSupplyClassificationQueryService = federalSupplyClassificationQueryService;
         this.angularDataService = angularDataService;
         this.domain = federalSupplyClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
         this.vari = this.angularDataService.languageObject;
     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        $log.info( 'query' );
-        let params = {
-            "fedSupplyClass":     this.domain.queryData.fedSupplyClass,
-            "fedSupplyClassDesc": this.domain.queryData.fedSupplyClassDesc,
-            "rstatus":             this.domain.queryData.active == true ? "A" : "I",
-            "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.queryData.usingChildren
-
+    queryData() {
+        let params: GtFedSupplyClassRequestDTO = {
+            fedSupplyClass: this.domain.queryData.fedSupplyClass,
+            fedSupplyClassDesc: this.domain.queryData.fedSupplyClassDesc,
+            businessUnit: this.userData.businessUnit
         };
+
         this.federalSupplyClassificationQueryService.listFederalSupplyClassification(params)
-            .subscribe( data => {
-                $log.info( 'actionList: ', data );
-                if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.gtFedSupplyClassList;
+                    this.domain.originalGridData = data.gtFedSupplyClassList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
-            } );
+            });
     }
-
 }

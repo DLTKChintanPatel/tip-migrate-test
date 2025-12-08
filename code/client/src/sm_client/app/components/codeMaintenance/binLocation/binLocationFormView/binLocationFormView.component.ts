@@ -1,38 +1,44 @@
-// LINT_TAG 9E03A16A9226A997F0A2CB3D97B181D5654DFC3582988B49CD1556E31DB9BCD5
 'use strict';
-import $log from 'hlog';
-import { BinLocationCommonController } from '../binLocationCommon.controller';
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { BinLocationCommonController } from '../BinLocationCommon.controller';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { BinLocationFormViewService } from './binLocationFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import lodash from "lodash"
-
+import * as lodash from 'lodash';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
 	selector: 'bin-location-form-view',
-	templateUrl: './binLocationFormView.html'
+	templateUrl: './binLocationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+    ]
 })
-
 export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {
-
     binLocationFormViewService: BinLocationFormViewService;
     domain: BinLocationDomain;
     record: GBinLocationCodes;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("binLocationFormView", angularDataService, uiRouter, binLocationDomain, tipSharedService);
+    constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("binLocationFormView", angularDataService, navigationService, binLocationDomain, tipSharedService, router);
      
         this.binLocationFormViewService = binLocationFormViewService;
         this.domain = binLocationDomain;
         this.messageDialogBoxService =  messageDialogBoxService;
-          
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -117,7 +123,6 @@ export class BinLocationFormView extends BinLocationCommonController implements 
 
         this.binLocationFormViewService.saveUpdateBinLocation( params )
             .subscribe( data => {
-                // $log.info( 'binLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);   
@@ -141,11 +146,11 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -160,6 +165,5 @@ export class BinLocationFormView extends BinLocationCommonController implements 
         return true;
     }
 
-   
 }
 

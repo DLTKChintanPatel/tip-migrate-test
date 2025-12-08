@@ -1,30 +1,15 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
 
 import { MenuItemAccess }  from './menuItemAccess.component';
-import { menuItemAccessState } from './menuItemAccess.state';
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { SecurityGroupListModule } from './securityGroupList/securityGroupList.module';
-import { MenuItemAccessDetailsModule } from "../menuItemAccess/menuItemAccessDetails/menuItemAccessDetails.module";
 
-@NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    SecurityGroupListModule,
-    MenuItemAccessDetailsModule,
-    UIRouterModule.forChild({
-      states: [
-        menuItemAccessState
-      ]
-    }),
-  ],
-  declarations: [ MenuItemAccess ],
-  
-})
-class MenuItemAccessModule { }
-
-export { MenuItemAccessModule };

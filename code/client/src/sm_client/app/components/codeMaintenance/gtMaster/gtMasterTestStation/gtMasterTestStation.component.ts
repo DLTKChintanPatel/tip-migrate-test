@@ -1,32 +1,36 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterTestStationService } from "./gtMasterTestStation.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtTstStationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationRequestDTO.model';
 import { GtTstStationRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationRequestListDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from './../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
 import { GtTestStationAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTestStationAuditRequestDTO.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtTestStaionAuditTrailObj } from 'src/sm_client/app/common/dataservice/dto/gtTestStaionAuditTrailObj.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { GtTstStationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationResponseDTO.model';
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface GtTstStationResponseDTOExtendedType extends GtTstStationResponseDTO {
     dateModified?: string;
@@ -35,7 +39,16 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
 
 @Component({
     selector: 'gt-master-test-station',
-    templateUrl: './gtMasterTestStation.html'
+    templateUrl: './gtMasterTestStation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        AssetNumberFindFormComponent,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule
+    ]
 })
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -77,8 +90,9 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         public domain: GtMasterDomain, 
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
-        super("gtMasterTestStation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
+        public gtTypeDomain: GtTypeDomain,
+        router: Router) {
+        super("gtMasterTestStation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
     }
 
     ngOnInit(): void {
@@ -422,7 +436,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if (this.gtMasterTestStationListGridData && this.gtMasterTestStationListGridData.length > 0) {
@@ -438,7 +452,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.testStationNewRecord == false) {
                 this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0]);
                 this.currentTestStationSelectedRecord = this.gtMasterTestStationListGridData[this.gtMasterTestStationListGridData.indexOf(e.selectedRowsData[0])];
@@ -448,7 +462,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.currentTestStationSelectedRecord = e.data;
@@ -491,7 +505,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = (args) => {
                     this.dataModified();
@@ -655,7 +669,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
@@ -671,7 +685,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
@@ -683,7 +697,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
+                    // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {
                         this.saveGtMasterDataToDb(true);
@@ -751,4 +765,4 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
         this.LocationGridkey.gtype = data.gtype;
         this.dataModified();
     }
-}
+}// Missing CommonModule export

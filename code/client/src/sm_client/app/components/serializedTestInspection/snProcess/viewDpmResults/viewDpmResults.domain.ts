@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -8,6 +7,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ViewDpmResultsDomainEventTypes = DomainEventTypes | '';
 
@@ -35,10 +35,10 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
         super();
         this.buIndependent = true;
         this.menuAccessKey = 'SNfrmViewDPMResults5';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.viewdpmresults");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/viewdpmresults");
         let additionalTab = {
             "name":   "ipRecord",
-            "url":    "app.viewdpmresults.viewdpmresultsiprecord",
+            "url":    "/app/viewdpmresults/viewdpmresultsiprecord",
             "title":  "INSPECTION"
         };
         this.tabInfoList.push(additionalTab);

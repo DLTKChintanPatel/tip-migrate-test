@@ -29,16 +29,17 @@ public class GVendorSubtiersDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
-    private GVendorSubtiersHist makeSubtierLinkHistoryRecord(long GVendorSitePK, long GVendorPK, long supplierRevision, boolean delete) {
+    private GVendorSubtiersHist makeSubtierLinkHistoryRecord(long GVendorSitePK, long GVendorPK, String subtierSiteCode, long supplierRevision, boolean delete) {
         GVendorSubtiersHist hist = new GVendorSubtiersHist();
         hist.setgVendorSitesPk(GVendorSitePK);
         hist.setgVendorPk(GVendorPK);
+        hist.setSubtierSiteCode(subtierSiteCode);
         hist.setRStatus(delete ? "I": "A");
         hist.setSiteSupplierRevision(supplierRevision);
         return hist;
     }
 
-    public GVendorSubtiers CreateSubtierLink(long GVendorSitePK, long GVendorPK, long supplierRevision) {
+    public GVendorSubtiers CreateSubtierLink(long GVendorSitePK, long GVendorPK, String subtierSiteCode, long supplierRevision) {
 
         GVendorSubtiers newSubtier = null;
         Transaction tx = null;
@@ -48,9 +49,9 @@ public class GVendorSubtiersDAO extends BaseDAO{
             tx = session.beginTransaction();
             tx.setTimeout(10000);
 
-            newSubtier = new GVendorSubtiers(GVendorSitePK, GVendorPK);
+            newSubtier = new GVendorSubtiers(GVendorSitePK, GVendorPK, subtierSiteCode);
             session.save(newSubtier);
-            GVendorSubtiersHist gVendorSubtiersHist = makeSubtierLinkHistoryRecord(GVendorSitePK, GVendorPK, supplierRevision, false);
+            GVendorSubtiersHist gVendorSubtiersHist = makeSubtierLinkHistoryRecord(GVendorSitePK, GVendorPK, subtierSiteCode, supplierRevision, false);
             session.save(gVendorSubtiersHist);
             tx.commit();
             session.close();
@@ -65,20 +66,30 @@ public class GVendorSubtiersDAO extends BaseDAO{
         return newSubtier;
     }
 
-    public boolean DeleteSubtierLink(long GVendorSitePK, long GVendorPK, long supplierRevision) {
+    public boolean DeleteSubtierLink(long GVendorSitePK, long GVendorPK, String subtierSiteCode, long supplierRevision) {
         StringBuilder sb = new StringBuilder(200);
         sb.append("DELETE FROM G_VENDOR_SUBTIERS WHERE G_VENDOR_SITES_PK = :VSPK AND G_VENDOR_PK = :VPK");
+
+        // Add site code filter if provided
+        if (subtierSiteCode != null && !subtierSiteCode.isEmpty()) {
+            sb.append(" AND SUBTIER_SITE_CODE = :SITE_CODE");
+        }
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("VSPK", GVendorSitePK);
         query.setParameter("VPK", GVendorPK);
+
+        if (subtierSiteCode != null && !subtierSiteCode.isEmpty()) {
+            query.setParameter("SITE_CODE", subtierSiteCode);
+        }
 
         int result = query.executeUpdate();
 
         if ( result == 0 ) {
             return false;
         }
-        GVendorSubtiersHist gVendorSubtiersHist = makeSubtierLinkHistoryRecord(GVendorSitePK, GVendorPK, supplierRevision, true);
+        GVendorSubtiersHist gVendorSubtiersHist = makeSubtierLinkHistoryRecord(GVendorSitePK, GVendorPK, subtierSiteCode, supplierRevision, true);
         session.save(gVendorSubtiersHist);
         return true;
     }

@@ -1,33 +1,39 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import $log from "hlog";
 import {EventsDomain} from "../events.domain";
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventsSegmentRelationService} from "./eventsSegmentRelation.service";
-import {SnEvent} from "../../../../common/dataservice/domain/snEvent.model";
+import {SnEvent} from "src/sm_client/app/common/dataservice/domain/snEvent.model";
 import {
     GetEventSegmentRelListRequestDTO
-} from "../../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
-import {EventSegmentRelDTO} from "../../../../common/dataservice/dto/eventSegmentRelDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
+import { Router } from '@angular/router';
+import {EventSegmentRelDTO} from "src/sm_client/app/common/dataservice/dto/eventSegmentRelDTO.model";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetEventSegmentRelPartsRequestDTO
-} from "../../../../common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import {GItemMaster} from "../../../../common/dataservice/domain/gItemMaster.model";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {GItemMaster} from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
     selector: 'events-segment-relation',
-    templateUrl: './eventsSegmentRelation.html'
-})
+    templateUrl: './eventsSegmentRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 export class EventsSegmentRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;
     eventsSegmentRelationService: EventsSegmentRelationService;
-
 
     eventSegmentRelListGridContainer: string;
     eventSegmentRelListGenericName: string;
@@ -55,8 +61,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     @ViewChild('partsRelationModalGrid') partRelationDataGrid: GridComponent;
     @ViewChild('relParts', {static: false}) relPartsModal: ElementRef;
 
-    constructor(eventsSegmentRelationService: EventsSegmentRelationService, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsSegmentRelation", eventsDomain, tipSharedService);
+    constructor(eventsSegmentRelationService: EventsSegmentRelationService, eventsDomain: EventsDomain, tipSharedService: TipSharedService, router: Router) {
+        super("eventsSegmentRelation", eventsDomain, tipSharedService, router);
         this.eventsSegmentRelationService = eventsSegmentRelationService;
         this.domain = eventsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -142,7 +148,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -185,7 +191,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0) {
@@ -384,8 +390,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 "dataType":     'string',
                 "allowEditing": false,
                 "caption":      lang['BUSINESS_UNIT']
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -402,17 +408,17 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 "dataField": 'partDesc',
                 "dataType":  'string',
                 "caption":   lang['DESCRIPTION']
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

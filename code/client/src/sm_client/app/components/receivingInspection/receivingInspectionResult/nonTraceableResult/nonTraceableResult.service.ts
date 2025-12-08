@@ -1,11 +1,10 @@
-// LINT_TAG 8EA140E10C82ADA51FAECC7E0B2AA382EA24A78BA77C9205CBA29CA7E2C1DA98
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { SaveRiSubTierAssociationRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveRiSubTierAssociationRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { TipQaUiElement } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TcCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model";
 import { UpperLowerPartRevRequestDTO } from "src/sm_client/app/common/dataservice/dto/upperLowerPartRevRequestDTO.model";
 import { TcBOMUpperRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model";
@@ -52,8 +51,7 @@ export class NonTraceableResultService {
             "alignment": 'center',
             "dataField": 'modLinkFrom',
             "caption":   lang["LINKED_MODULE"]
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -65,7 +63,6 @@ export class NonTraceableResultService {
         return this.angularDataService.getTraceableBOMUpper(params).pipe(map(response => response.body));
     }
 
-    
     createTc(params: TcCreateRequestDTO) {
         return this.angularDataService.createTc(params).pipe(map(response => response.body));
     }

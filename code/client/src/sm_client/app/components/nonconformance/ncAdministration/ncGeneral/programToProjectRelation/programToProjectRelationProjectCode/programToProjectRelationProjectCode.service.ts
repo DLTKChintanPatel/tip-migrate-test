@@ -1,4 +1,3 @@
-// LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
@@ -6,7 +5,7 @@ import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ProgramProjectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDeleteRequestDTO.model';
 import { ProgramProjectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelSaveRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',
@@ -49,16 +48,14 @@ export class ProgramToProjectRelationProjectCodeService {
                     {
                         "type":    "required",
                         "message": lang["ENTER_VALID_PROJECT_CODE"]
-                    },
-                    
-                ],
+                    }],
                 "cellTemplate": "projectCodeViewTemplate",
                 "editCellTemplate": "projectCodeEditTemplate",
             },
             {
 				"id":	'programToProjectRelationProjectCodeGrid2',
                 "alignment":    'center',
-                "dataField":    'projectDesc' ? 'projectDesc' : null,
+                "dataField":    'projectDesc',
                 "caption":      lang["DESCRIPTION"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -66,7 +63,7 @@ export class ProgramToProjectRelationProjectCodeService {
             {
 				"id":	'programToProjectRelationProjectCodeGrid3',
                 "alignment":    'center',
-                "dataField":    'whoModified' ? 'whoModified' : null,
+                "dataField":    'whoModified',
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -74,7 +71,7 @@ export class ProgramToProjectRelationProjectCodeService {
             {
 				"id":	'programToProjectRelationProjectCodeGrid4',
                 "alignment":    'center',
-                "dataField":    'dateModified' ? 'dateModified' : null,
+                "dataField":    'dateModified',
                 "caption":      lang["DATE_REVISED"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -94,8 +91,7 @@ export class ProgramToProjectRelationProjectCodeService {
                 "caption":      lang["BUSINESS_UNIT"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ]
+            }]
         return columns;
     }
 }

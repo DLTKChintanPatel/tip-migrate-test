@@ -1,8 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtMasterViewTransactionComponent } from "./gtMasterViewTransaction.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterViewTransactionComponent } from './gtMasterViewTransaction.component';
 
-export const gtMasterViewTransactionState: Ng2StateDeclaration = {
-    name: 'app.gtmaster.gtmasterviewtransaction',
-    url: '/gtmasterviewtransaction',
-    component: GtMasterViewTransactionComponent
-}
+export const gtMasterViewTransactionRoute: Route = {
+  path: 'gtmasterviewtransaction',
+  component: GtMasterViewTransactionComponent
+};
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gtmaster.gtmasterviewtransaction"
+UI-Router: url: "/gtmasterviewtransaction"
+Angular Router: path: "gtmasterviewtransaction"
+*/

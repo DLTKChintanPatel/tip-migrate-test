@@ -1,15 +1,17 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { UIRouterModule } from "@uirouter/angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { gtMasterStandardToolNumberRelationState } from "./gtMasterStandardToolNumberRelation.state";
-import { GtMasterStandardToolNumberRelationComponent } from "./gtMasterStandardToolNumberRelation.component";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { RouterModule } from "@angular/router";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { DevExtremeModule, DxCheckBoxModule, DxTextBoxModule } from "devextreme-angular";
-import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
+import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
@@ -17,16 +19,18 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         GridModule,
         TipPivotGridModule,
         DevExtremeModule,
-        UIRouterModule.forChild({
-            states: [gtMasterStandardToolNumberRelationState]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([
+  {
+    path: '',
+  }
+]),
+        DxCheckBoxModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         AssetNumberFindFormModule,
         DxTextBoxModule,
     ],
-    declarations: [GtMasterStandardToolNumberRelationComponent],
 })
 
-class GtMasterStandardToolNumberRelationModule {};
-export { GtMasterStandardToolNumberRelationModule };
+export class GtMasterStandardToolNumberRelationModule {}

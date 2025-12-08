@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
 export interface TmRoomSetup extends BaseInterface {
      tmRoomSetupPk?: number;
      roomSetup?: string;

@@ -1,26 +1,36 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TcManageIndentureConfigService} from "./tcManageIndentureConfig.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {updateGSerialAssignRequestDTO} from "../../../../common/dataservice/dto/updateGSerialAssignRequestDTO.model";
-import {TipQaUiElement, TipQaUiElementId} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {updateGSerialAssignRequestDTO} from "src/sm_client/app/common/dataservice/dto/updateGSerialAssignRequestDTO.model";
+import {TipQaUiElement, TipQaUiElementId} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {TipQaUiComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
-import {GSerialAssign} from "../../../../common/dataservice/domain/gSerialAssign.model";
+import {GSerialAssign} from "src/sm_client/app/common/dataservice/domain/gSerialAssign.model";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
-import {MemoResponseDTO} from "../../../../common/dataservice/dto/memoResponseDTO.model";
-import {TraceableIndenturedTreeView} from "../../../../common/dataservice/dto/traceableIndenturedTreeView.model";
+import {MemoResponseDTO} from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/dto/traceableIndenturedTreeView.model";
 
 @Component({
     selector: 'tc-manage-indenture-config',
-    templateUrl: './tcManageIndentureConfig.html'
-})
+    templateUrl: './tcManageIndentureConfig.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipQaUiComponent
+    ],})
 
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureConfigService : TcManageIndentureConfigService;
@@ -42,10 +52,9 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("serialAssignAttachment") serialAssignAttachment: TipAttachmentBarComponent;
 
-
     constructor(tcManageIndentureConfigService : TcManageIndentureConfigService,
-                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
-        super("tcManageIndentureConfig", traceableConfigurationDomain, tipSharedService )
+                traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
+        super("tcManageIndentureConfig", traceableConfigurationDomain, tipSharedService, router )
 
         this.tcManageIndentureConfigService = tcManageIndentureConfigService;
         this.domain = traceableConfigurationDomain;
@@ -61,7 +70,6 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         this.domain.isConfigUpdating = false;
 
         this.isScreenViewOnly = this.domain.viewOnly;
-
 
         if (this.domain.manageIndenturedListsData) {
             this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);
@@ -280,8 +288,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "dataSource":     this.manageIndenturedConfig,
                 "bindValue":      "assetNumber",
 
-            },
-        ];
+            }
+    ];
         this.securityControlled = [
             {
                 "id":                11,
@@ -347,8 +355,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "dataSource":     this.manageIndenturedConfig,
                 "bindValue":      "lastOperation",
 
-            },
-        ];
+            }
+    ];
         this.detailView = [
             {
                 "id":             18,
@@ -628,8 +636,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "dataSource":     this.manageIndenturedSelectedRow,
                 "bindValue":      "ecpNumber",
 
-            },
-        ];
+            }
+    ];
     }
 
     dataModified() : void {

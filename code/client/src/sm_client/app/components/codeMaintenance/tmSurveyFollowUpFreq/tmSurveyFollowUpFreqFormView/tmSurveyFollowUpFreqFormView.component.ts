@@ -1,29 +1,35 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmSurveyFollowUpFreqFormViewService } from './tmSurveyFollowUpFreqFormView.service';
 import { TmSurveyFollowUpFreqDomain } from '../tmSurveyFollowUpFreq.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TmSurveyFreq } from 'src/sm_client/app/common/dataservice/domain/tmSurveyFreq.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'tm-survey-follow-up-freq-form-view',
-    templateUrl: './tmSurveyFollowUpFreqFormView.html'
+    templateUrl: './tmSurveyFollowUpFreqFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule
+    ]
 })
 export class TmSurveyFollowUpFreqFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService;
     angularDataService: AngularDataService;
     domain: TmSurveyFollowUpFreqDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     record: TmSurveyFreq;
     vari: any[];
     readOnly: boolean;
@@ -32,8 +38,8 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
 
     constructor(tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService, angularDataService: AngularDataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter,tipSharedService: TipSharedService) {
-        super("tmSurveyFollowUpFreqFormView", angularDataService, uiRouter, tmSurveyFollowUpFreqDomain, tipSharedService)
+        navigationService: NavigationService,tipSharedService: TipSharedService, router: Router) {
+        super("tmSurveyFollowUpFreqFormView", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService, router);
 
         this.tmSurveyFollowUpFreqFormViewService = tmSurveyFollowUpFreqFormViewService;
         this.domain = tmSurveyFollowUpFreqDomain;
@@ -73,7 +79,7 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
 
         this.tmSurveyFollowUpFreqFormViewService.saveUpdateTmSurveyFollowUpFreq( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].SURVEY_FOLLOWUP_FREQUENCY);
@@ -95,13 +101,12 @@ export class TmSurveyFollowUpFreqFormView extends BaseComponentController implem
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

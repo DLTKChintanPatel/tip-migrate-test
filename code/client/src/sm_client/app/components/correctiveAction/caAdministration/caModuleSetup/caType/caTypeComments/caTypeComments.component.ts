@@ -1,20 +1,29 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeCommentsService } from './caTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'ca-type-comments',
-	templateUrl: './catypecomments.html'
+	templateUrl: './catypecomments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],    
 })
 export class CaTypeComments extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCommentsService: CaTypeCommentsService;
@@ -30,8 +39,8 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 	vari: any;
 
 	constructor(caTypeCommentsService: CaTypeCommentsService,
-		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-		super("catypecomments", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+		super("catypecomments", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
 		this.caTypeCommentsService = caTypeCommentsService;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;
@@ -132,6 +141,5 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
         editorConfig.readOnly = this.domain.isScreenReadOnly;
         setHtmlConfigToComponent(this.caTypeCommentsEditorComponent, editorConfig);
     }
-
 
 }

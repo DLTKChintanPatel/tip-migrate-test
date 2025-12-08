@@ -12,7 +12,7 @@ import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dm
 import { DmDocumentSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentSaveRequestDTO.model';
 import { DMRepositoryResultDTO } from 'src/sm_client/app/common/dataservice/dto/dMRepositoryResultDTO.model';
 import { GDmVendorRelResultDTO } from 'src/sm_client/app/common/dataservice/dto/gDmVendorRelResultDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmCreateAttachmentWithoutContentDTO } from 'src/sm_client/app/common/dataservice/dto/dmCreateAttachmentWithoutContentDTO.model';
 
 @Injectable({

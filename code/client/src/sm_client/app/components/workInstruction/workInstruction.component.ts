@@ -1,42 +1,81 @@
-// LINT_TAG C26A6298D518A65B1F765E9D1C6FB9F62D7F7BEDB907030A1828CE2396BB33C7
+import { Router, RouterModule } from '@angular/router';
 'use strict';
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { NavigationService } from '../../services/navigation.service';
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
 import { workInstructionService } from "./workInstruction.service"
-import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { RouteCodeFindFormComponent } from "../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
-import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component"
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component"
 import { MassUpdateRouteController } from './workInstructionModals/massUpdateRoute/massUpdateRoute.component';
 import { MassUpdateWorkOrderController } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
-import { StepOrderFindFormComponent } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
-import { TipDownloadFileComponent} from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/WorkOrderQueryRequestDTO.model";
-import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/GPlanningApprovalTypeListRequestDTO.model";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { StepOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
+import { TipDownloadFileComponent} from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
+import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
 import { WorkInstChangeEventResponseDTO } from "src/sm_client/app/common/dataservice/dto/WorkInstChangeEventResponseDTO.model";
-import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
+import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import lodash, { cloneDeep } from 'lodash';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipZoomMemoFormComponent, ZoomElementDataType } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { RouteCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module';
+import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { StepOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module';
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @Component({
 	selector: 'work-instruction',
-    templateUrl: './workInstruction.html'
+    templateUrl: './workInstruction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
+        RouterOutlet,
+        RouterLink,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule,
+        PartNumberFindFormModule,
+        PartNumberFindFormComponent,
+        RouteCodeFindFormModule,
+        WorkOrderFindFormModule,
+        StepOrderFindFormModule,
+        TipDownloadFileModule,
+        TipZoomMemoFormModule,
+        MassUpdateRouteController,
+        MassUpdateWorkOrderController,
+        TipAttachmentBarComponent
+    ]
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
-    
+
     workOrderMRUValues: any;
     routeCodeMRUValues: any;
     partNumberMRUValues: any;
@@ -68,9 +107,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     @ViewChild('changeCommentsAttachment') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild(TipZoomMemoFormComponent) changeCommentsZoomMemoForm: TipZoomMemoFormComponent;
 
-    constructor ( public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
-        super( 'workInstruction', domain, tipSharedService );
+    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super( 'workInstruction', domain, tipSharedService, router );
     }
+
 
     ngOnInit(): void {
         super.onInit();
@@ -106,7 +146,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.clearSpecificInstructionDomain();
         }
 
-        if (this.objectIsEmpty(this.domain.ipSetup) || !this.tipSharedService.uiRouter.globals.current.name.includes('workinstruction')) {
+        if (this.objectIsEmpty(this.domain.ipSetup) || !this.tipSharedService.navigationService.getCurrentState().name.includes('workinstruction')) {
             this.getIpSetup();
         }
 
@@ -196,12 +236,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     navigateToListTab () {
-        this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionlist' );
+        this.navigate(['/app/workinstruction/workinstructionlist'], {});
     }
 
     navigateToOpStepTab () {
-        // this.tipSharedService.uiRouter.stateService.go( 'app.workinstruction.workinstructionsteprelation');
-        this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workinstructionsteprelation', {}, { "reload": 'app.workinstruction.workinstructionsteprelation' });
+        // this.router.navigate([this.convertStateToRoute('app.workinstruction.workinstructionsteprelation')]);
+        this.navigateWithReload('/app/workinstruction/workinstructionsteprelation', {});
     }
 
     openWorkOrderFindForm () {
@@ -322,7 +362,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     massUpdateAllowed() {
         let flag = false;
-        if (this.tipSharedService.uiRouter.globals.current.name.includes('app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions') || this.tipSharedService.uiRouter.globals.current.name.includes('app.workinstruction.workordersteprelation.workorderstepspecificinstructions' )) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes('/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions') || this.tipSharedService.navigationService.getCurrentState().name.includes('/app/workinstruction/workordersteprelation/workorderstepspecificinstructions')) {
             if (!this.objectIsEmpty(this.domain.workInstructions.specificInstructionsHeader) &&
                 !this.domain.workInstructions.recordEdited &&
                 this.domain.accessType == 'E'
@@ -444,7 +484,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
                         }
                         this.getInstructionText().then(()=>{
-                            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                            this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
                         });
                     }
                 });
@@ -500,10 +540,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
-                    if (this.tipSharedService.uiRouter.globals.current.name.includes("workorderstepspecificinstructionsdata")) {
-                        this.tipSharedService.uiRouter.stateService.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+                    if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionsdata")) {
+                        this.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist'], {});
                     } else {
-                        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                        this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
                     }
                 }
             } );
@@ -548,7 +588,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                         this.setHeader();
-                        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                        this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
                     }
                 }
             } );
@@ -722,7 +762,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     processTravelerReport() {
-        
+
         let dataGrid = this.travelerReportGrid.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
@@ -796,7 +836,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             .subscribe( data => {
                 $log.info( 'Get Ip Setup: ', data );
                 if ( data.message ) {
-                    this.tipSharedService.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.ipSetup = data.ipSetup;
                 }
@@ -1010,7 +1050,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.updateDmWhereUsedList();
                         this.setHeader();
-                        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.uiRouter.globals.current.name, {}, { "reload": this.tipSharedService.uiRouter.globals.current.name });
+                        this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
                     }
                 } );
         }

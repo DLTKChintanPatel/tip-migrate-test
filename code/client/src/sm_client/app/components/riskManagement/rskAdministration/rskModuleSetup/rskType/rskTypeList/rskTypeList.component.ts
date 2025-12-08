@@ -1,7 +1,9 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { Router } from '@angular/router';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeDomain } from '../rskType.domain';
@@ -19,7 +21,14 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 
 @Component({
     selector: 'rsk-type-list',
-	templateUrl: './rskTypeList.html'
+	templateUrl: './rskTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
+    ],    
 })
 export class RskTypeListComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     rskTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -30,8 +39,8 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     @ViewChild(GridComponent) dataGrid: GridComponent;    
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(public rskTypeListService: RskTypeListService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super("rskTypeList", domain, rskTypeService, tipSharedService);
+    constructor(public rskTypeListService: RskTypeListService, domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeList", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -122,7 +131,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -139,7 +148,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationTab();
@@ -172,4 +181,4 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('RSK', businessUnit, selectedModuleType);
     }
-}
+}// Missing CommonModule export

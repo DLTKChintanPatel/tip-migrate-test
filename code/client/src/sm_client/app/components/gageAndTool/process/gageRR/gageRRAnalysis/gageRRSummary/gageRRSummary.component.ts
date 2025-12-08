@@ -1,9 +1,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
 import { GageRRSummaryService } from "./gageRRSummary.service";
 import { GageRRCommonController } from "../../gageRRCommon.controller";
 import { GageRRDomain } from "../../gageRR.domain";
@@ -11,6 +13,11 @@ import { GageRRDomain } from "../../gageRR.domain";
 @Component({
     selector: 'gage-rr-summary',
     templateUrl: './gageRRSummary.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class GageRRSummary extends GageRRCommonController implements OnInit, OnDestroy{
@@ -18,17 +25,17 @@ export class GageRRSummary extends GageRRCommonController implements OnInit, OnD
     angularDataService: AngularDataService;
     domain: GageRRDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
 
     constructor(gageRRSummaryService: GageRRSummaryService, angularDataService: AngularDataService, gageRRAnalysisDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("gageRRSummary", angularDataService, uiRouter, gageRRAnalysisDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("gageRRSummary", angularDataService, navigationService, gageRRAnalysisDomain, tipSharedService, router);
         this.gageRRSummaryService = gageRRSummaryService;
         this.angularDataService = angularDataService;
         this.domain = gageRRAnalysisDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
 
@@ -39,4 +46,4 @@ export class GageRRSummary extends GageRRCommonController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

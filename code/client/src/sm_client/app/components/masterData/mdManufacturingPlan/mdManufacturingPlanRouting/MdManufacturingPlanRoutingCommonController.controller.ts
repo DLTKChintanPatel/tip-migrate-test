@@ -1,8 +1,9 @@
 'use strict';
 import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanRoutingDomain } from './mdManufacturingPlanRouting.domain';
@@ -16,8 +17,8 @@ export class MdManufacturingPlanRoutingCommonController extends  BaseComponentCo
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     messageDialogBoxService : MessageDialogBoxService;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, mdRoutingDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain) {
-        super(name, angularDataService, uiRouter, mdRoutingDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdRoutingDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, router: Router) {
+        super(name, angularDataService, navigationService, mdRoutingDomain, tipSharedService, router);
         this.tipSharedService = tipSharedService;
         this.domain = mdRoutingDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;

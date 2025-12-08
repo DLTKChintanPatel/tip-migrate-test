@@ -1,20 +1,33 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {ExportLicenseDomain} from './exportLicense.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { ExportLicenseService } from './exportLicense.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ExportLicenseCommonController } from './exportLicenseCommon.controller';
 import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'export-license',
-    templateUrl: './exportLicense.html'
+    templateUrl: './exportLicense.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class ExportLicense extends ExportLicenseCommonController implements OnInit, OnDestroy{
     exportLicenseService: ExportLicenseService;
@@ -22,18 +35,18 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
     angularDataService: AngularDataService;
     vari: any[];
     domain: ExportLicenseDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(exportLicenseService: ExportLicenseService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService) {
-        super("exportLicense", exportLicenseDomain, tipSharedService, exportLicenseService);
+    constructor(exportLicenseService: ExportLicenseService, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, router: Router) {
+        super("exportLicense", exportLicenseDomain, tipSharedService, exportLicenseService, router);
         this.exportLicenseService = exportLicenseService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = exportLicenseDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -84,4 +97,4 @@ export class ExportLicense extends ExportLicenseCommonController implements OnIn
                 }
             });
     }
-}
+}// Missing CommonModule export

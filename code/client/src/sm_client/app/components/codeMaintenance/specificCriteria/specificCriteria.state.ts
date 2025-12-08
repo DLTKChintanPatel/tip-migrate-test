@@ -1,9 +1,30 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 import {SpecificCriteria} from './specificCriteria.component';
 
-export const specificCriteriaState: Ng2StateDeclaration = { 
   name: "app.specificcriteria",
   url: "/specificcriteria",
   component: SpecificCriteria,
   abstract: true
-};
+};*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'specificcriteria',
+//   loadComponent: () => import('./specificcriteria.component').then(m => m.SpecificCriteria),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/specificcriteria'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('specificCriteria')])

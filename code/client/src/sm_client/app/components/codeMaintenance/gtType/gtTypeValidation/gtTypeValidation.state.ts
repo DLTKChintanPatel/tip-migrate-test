@@ -1,8 +1,15 @@
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { GtTypeValidation } from "./gtTypeValidation.component";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtTypeValidation } from './gtTypeValidation.component';
 
-export const gtTypeValidationState: Ng2StateDeclaration = { 
-    name: "app.gttype.gttypevalidation",
-    url: "/gttypevalidation",
-    component: GtTypeValidation,
+export const gtTypeValidationRoute: Route = {
+  path: 'gttypevalidation',
+  component: GtTypeValidation
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gttype.gttypevalidation"
+UI-Router: url: "/gttypevalidation"
+Angular Router: path: "gttypevalidation"
+*/

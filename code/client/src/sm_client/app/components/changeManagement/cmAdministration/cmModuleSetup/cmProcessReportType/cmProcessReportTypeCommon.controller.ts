@@ -1,28 +1,29 @@
+import { Router } from '@angular/router';
 import BaseComponentController from "../../../../baseComponent.controller";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {CmProcessReportTypeDomain} from "./cmProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-import $log from "hlog";
-import lodash from "lodash";
-import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
+import * as lodash from 'lodash';
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class CmProcessReportTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
     vari: any[];
     domain: CmProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, cmProcessReportTypeDomain: CmProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, cmProcessReportTypeDomain, tipSharedService);
+    constructor(name, angularDataService: AngularDataService, cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, cmProcessReportTypeDomain, tipSharedService, router);
 
         this.domain = cmProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     setAccess() {
@@ -45,19 +46,19 @@ export class CmProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.cmprocessreporttype.cmprocessreporttypelist');
+        this.navigate(['/app/cmprocessreporttype/cmprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.uiRouter.stateService.go('app.cmprocessreporttype.cmprocessreporttypegeneral');
+        this.navigate(['/app/cmprocessreporttype/cmprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.uiRouter.stateService.go('app.cmprocessreporttype.cmprocessreporttypeintroduction');
+        this.navigate(['/app/cmprocessreporttype/cmprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.uiRouter.stateService.go('app.cmprocessreporttype.cmprocessreporttypebodyandclosing');
+        this.navigate(['/app/cmprocessreporttype/cmprocessreporttypebodyandclosing']);
     }
 
     loadCmProcessReportTypeMemoText(memoType, mtsn) {
@@ -110,11 +111,11 @@ export class CmProcessReportTypeCommonController extends BaseComponentController
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -132,9 +133,9 @@ export class CmProcessReportTypeCommonController extends BaseComponentController
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.cmprocessreporttype.cmprocessreporttypeintroduction',
-            'app.cmprocessreporttype.cmprocessreporttypegeneral',
-            'app.cmprocessreporttype.cmprocessreporttypebodyandclosing'
+            '/app/cmprocessreporttype/cmprocessreporttypeintroduction',
+            '/app/cmprocessreporttype/cmprocessreporttypegeneral',
+            '/app/cmprocessreporttype/cmprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

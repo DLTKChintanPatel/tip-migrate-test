@@ -1,7 +1,10 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { AmTypeRelations } from "../amTypeRelations.component";
 import { AmTypeCommonController } from "../../amTypeCommon.controller";
 import { PassOrFailCodeRelationService } from "./passOrFailCodeRelation.service";
@@ -13,8 +16,8 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { AmPassFailCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/amPassFailCodesRequestDTO.model";
-import { AmPfCodes } from "src/sm_client/app/common/dataservice/domain/amPfCodes.model";
+import { AmPassFailCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/AmPassFailCodesRequestDTO.model";
+import { AmPfCodes } from "src/sm_client/app/common/dataservice/domain/AmPfCodes.model";
 import { AmTypeToPfCodeRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToPfCodeRelListRequestDTO.model";
 import { AmTypeToPfCodeRelDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToPfCodeRelDTO.model";
 import { GenericRelationTabUtils } from "src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils";
@@ -25,7 +28,13 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'pass-or-fail-code-relation',
-    templateUrl: './passOrFailCodeRelation.html'
+    templateUrl: './passOrFailCodeRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class PassOrFailCodeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
@@ -46,8 +55,8 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
     @ViewChild("passOrFailCodeRelationGrid") dataGrid: GridComponent;
     passOrFailCodeList: AmPfCodes[];
 
-    constructor(relationService: PassOrFailCodeRelationService, private doamin: AmTypeDomain, AmTypeService: AmTypeService, tipSharedService: TipSharedService) {
-        super("passOrFailCodeRelation", doamin, tipSharedService, AmTypeService);
+    constructor(relationService: PassOrFailCodeRelationService, private doamin: AmTypeDomain, AmTypeService: AmTypeService, tipSharedService: TipSharedService, navigationService: NavigationService, router: Router) {
+        super("passOrFailCodeRelation", doamin, tipSharedService, AmTypeService, navigationService, router);
         this.relationService = relationService;
     }
 
@@ -136,7 +145,7 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
         gridConfig.onEditorPreparing = (e) => {
             if (e.parentType == 'dataRow' && e.dataField == 'pfCode') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.pfCode = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -257,12 +266,12 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.relationDataEdited ) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -277,10 +286,10 @@ export class PassOrFailCodeRelationComponent extends AmTypeCommonController impl
                 break;
             case "tip:logout":
                 super.cleanup(eventType); 
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }
         return doLogout;
     }
-} 
+} // Missing CommonModule export

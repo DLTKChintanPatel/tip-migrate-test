@@ -1,7 +1,7 @@
 'use strict';
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',
@@ -300,7 +300,6 @@ export class TcManageIndentureNcService {
                 "alignment": 'center',
                 "dataField": 'customerNcnumber',
                 "caption":   lang['CUSTOMER_NC_NUMBER']
-            },
-        ];
+            }];
     }
 }

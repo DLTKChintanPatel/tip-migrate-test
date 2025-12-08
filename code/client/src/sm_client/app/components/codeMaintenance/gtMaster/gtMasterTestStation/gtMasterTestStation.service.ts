@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
 import { GtTestStationAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTestStationAuditRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GtTstStationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTstStationRequestDTO.model";
 import { GtTstStationRequestListDTO } from "src/sm_client/app/common/dataservice/dto/gtTstStationRequestListDTO.model";
 import { FindFormAssetNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model";
@@ -205,8 +205,7 @@ export class GtMasterTestStationService {
                 dataField: 'reasonModified',
                 caption:   lang['RESASON_MODIFIED'],
                 dataType:  'date'
-            },
-        ];
+            }];
         return columns;
     }
 }

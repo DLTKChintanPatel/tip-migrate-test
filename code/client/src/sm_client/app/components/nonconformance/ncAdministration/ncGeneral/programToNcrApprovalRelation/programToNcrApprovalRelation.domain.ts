@@ -1,4 +1,3 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
@@ -9,7 +8,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProgramToNcrApprovalRelationDomainEventTypes = DomainEventTypes;
 
@@ -23,7 +22,7 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     currentSelectedRecord: NcGeneralProgramDataDTO;
     originalGridData: NcGeneralProgramDataDTO[];
     newRecord: boolean;
-    queryData: ProgramToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
+    queryData: ProgramToNcrApprovalRelationQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,13 +43,13 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
 
         // Returns tab list of 3 tabs - Query, List, Form View - Check method info
         // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = this.getDefaultTabInfoList("app.programtoncrapprovalrelation", "NCR_APPROVAL_REL","result");
+        this.tabInfoList = this.getDefaultTabInfoList("/app/programtoncrapprovalrelation", "NCR_APPROVAL_REL","result");
         this.clear();
     }
 
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, formViewUrl?: string) {
-        let baseScreenName = baseUrl.split(".").pop();
-        baseUrl = baseUrl + "." + baseScreenName;
+        let baseScreenName = baseUrl.split("/").pop();
+        baseUrl = baseUrl + "/" + baseScreenName;
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {

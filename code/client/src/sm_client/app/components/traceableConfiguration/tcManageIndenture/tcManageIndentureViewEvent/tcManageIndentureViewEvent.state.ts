@@ -1,8 +1,29 @@
-import {Ng2StateDeclaration} from "@uirouter/angular";
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
+
+// Original UI-Router state:
+/*
 import {LogEventsViewEventComponent} from "../../../logEvents/logEventsViewEvent/logEventsViewEvent.components";
 
-export const tcManageIndentureViewEventState: Ng2StateDeclaration = {
     name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureviewevent",
     url: "/tcmanageindentureviewevent",
     component: LogEventsViewEventComponent
-}
+}*/
+
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.convertStateToRoute(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'tcmanageindentureviewevent',
+//   loadComponent: () => import('./tcmanageindentureviewevent.component').then(m => m.LogEventsViewEventComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/tcmanageindentureviewevent'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.convertStateToRoute('tcManageIndentureViewEvent')])

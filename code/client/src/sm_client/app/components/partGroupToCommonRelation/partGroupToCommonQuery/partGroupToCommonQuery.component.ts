@@ -1,24 +1,33 @@
-// LINT_TAG 3D997E9C9F392BB64B10972D68C0D60969881F8B8A6450A792D1BC9218312D05
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import {PartGroupToCommonQueryService} from './partGroupToCommonQuery.service';
 import {PartGroupToCommonRelationDomain} from '../partGroupToCommonRelation.domain';
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from './../../../components/common/enums-angular';
-import { GetPartGroupForAMRequestDTO } from '../../../common/dataservice/dto/GetPartGroupForAMRequestDTO.model';
+import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getPartGroupForAMRequestDTO.model';
 import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
-
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'part-group-to-common-query',
-	templateUrl: './partGroupToCommonQuery.html'
+	templateUrl: './partGroupToCommonQuery.html',
+    standalone: true,
+    imports: [
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        PartGroupFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]    
   })
 export class PartGroupToCommonQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonQueryService : PartGroupToCommonQueryService;
@@ -26,7 +35,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
     vari : any[];
     domain : PartGroupToCommonRelationDomain;
     messageDialogBoxService : MessageDialogBoxService;
-    uiRouter : UIRouter;
+    navigationService : NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -35,18 +44,17 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         this.partGroupFindForm.componentSetter(e);
     }
 
-    constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, angularDataService : AngularDataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService ) {
-        super( 'partGroupToCommonQuery', angularDataService, uiRouter,  partGroupToCommonRelationDomain, tipSharedService );
+    constructor ( partGroupToCommonQueryService : PartGroupToCommonQueryService, angularDataService : AngularDataService, partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router ) {
+        super('partGroupToCommonQuery', angularDataService, navigationService,  partGroupToCommonRelationDomain, tipSharedService, router);
        
         this.partGroupToCommonQueryService = partGroupToCommonQueryService;
         this.angularDataService = angularDataService;
         this.domain = partGroupToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;       
     }
 
-   
     performQuery () {
 
         let params : GetPartGroupForAMRequestDTO = {
@@ -66,13 +74,13 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
                 this.domain.currentRecordIndex = 0;
                 //how to naviagte to list here 
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-               // this.$state.go( "app.partgrouptocommonrelation.partgrouptocommonlist" );
+               // this.router.navigate([this.convertStateToRoute('app.partgrouptocommonrelation.partgrouptocommonlist')]);
             }
         } );
     }
     clear () {
         //queryData declaration???
-        //this.domain.queryData = {};
+        //this.domain.userData = {};
         this.domain.usingChildren = false;
     }
 

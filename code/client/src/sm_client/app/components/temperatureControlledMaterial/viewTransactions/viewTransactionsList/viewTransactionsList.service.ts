@@ -1,10 +1,9 @@
-// LINT_TAG C6CA89CC30F6FEE94B94E85B682967A3708AD2D1CC3E8B0063042CF54AB3A0B9
 'use strict';
-import { MaterialExpirSupOverrideRequestDTO } from './../../../../common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
+import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from './../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 
@@ -48,8 +47,7 @@ export class ViewTransactionsListService {
                 alignment: 'center',
                 dataField: 'comments',
                 caption:   lang["COMMENTS"]
-            },
-        ];
+            }];
         return columns;
     }
 

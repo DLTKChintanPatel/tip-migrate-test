@@ -1,35 +1,37 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { UIRouterModule } from "@uirouter/angular";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {ReceivingInspectionCriteriaState} from "./receivingInspectionCriteria.state";
+import { RouterModule } from "@angular/router";
+import {TipInfoDrilldownModule} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: State import disabled
+// import {ReceivingInspectionCriteriaState} from [state file];
 import {ReceivingInspectionCriteria} from "./receivingInspectionCriteria.component";
-import {TipSkillLevelOverrideModule} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
-import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import {TipSkillValidationModule} from "../../common/tipSkillValidation/tipSkillValidation.module";
-import {MemoTextFindFormModule} from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
-import {CommonCriteriaFindFormModule} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
-import {TipAttachmentBarModule} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import {GridModule} from "../../tipBasicComponents/grid/grid.module";
+import {TipSkillLevelOverrideModule} from "src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.module";
+import {AssetNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import {TipSkillValidationModule} from "src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.module";
+import {MemoTextFindFormModule} from "src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
+import {CommonCriteriaFindFormModule} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
+import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {ReceivingInspectionCriteriaService} from "./receivingInspectionCriteria.service";
-import { CritRecMeasurementPopUpModule } from "../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
-import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
+import { CritRecMeasurementPopUpModule } from "src/sm_client/app/components/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
+import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        UIRouterModule.forChild({
-            states: [
-                ReceivingInspectionCriteriaState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
         TipSkillLevelOverrideModule,
         AssetNumberFindFormModule,
         TipSkillValidationModule,
@@ -40,10 +42,10 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
         GridModule,
         DxHtmlEditorModule,
         CritRecMeasurementPopUpModule,
-        CritAssetUsageEntryModule
+        CritAssetUsageEntryModule,
+        ReceivingInspectionCriteria
     ],
     providers: [ReceivingInspectionCriteriaService],
-    declarations: [ReceivingInspectionCriteria]
 })
 class ReceivingInspectionCriteriaModule { }
 

@@ -1,10 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
-import $log from 'hlog';
 import { WONotesService } from "./woNotes.service";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import * as lodash from 'lodash';
 import { WorkOrderNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
@@ -13,10 +16,14 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'work-order-notes',
-    templateUrl: './woNotes.html'
-})
+    templateUrl: './woNotes.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarComponent
+    ],})
 export class WONotesComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
-    
 
     changed: boolean;
     isDataLoading: boolean;
@@ -29,8 +36,8 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
 
     @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;
  
-   constructor(private woNotesService: WONotesService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("woOpStepRel", domain, tipSharedService);
+   constructor(private woNotesService: WONotesService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("woOpStepRel", domain, tipSharedService, router);
 
     }
 
@@ -42,7 +49,6 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         this.subscribeToEventQueueService(this.domain, 'WORK_ORDER_SAVE', () => {
             this.saveWorkOrderNotesData();
         });
-
 
         this.subscribeToEventQueueService(this.domain, 'WORK_ORDER_CHANGED', () => {
             this.loadNotes();
@@ -66,7 +72,6 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         this.workOrderNotes = "";
         this.isDataLoading = false;
 
-
         this.workOrderAttachSettings = {
             "isViewOnly":          this.isScreenReadOnly(),
             "moduleType":          "G",
@@ -79,12 +84,10 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
             "viewingDoc":          false
         };
 
-        
         this.setupAttachBars( this.workOrderAttachSettings );
 
         this.loadNotes();
     }
-
 
     loadNotes() {
         super.activate();
@@ -136,9 +139,9 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
 
             this.woNotesService.getWorkOrderNotes(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.workOrderNotes = data.text;
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
@@ -164,9 +167,9 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
 
             this.woNotesService.updateWorkOrderNotes(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.updateDmWhereUsedList();
                         this.workOrderNotes = data.text;
@@ -194,11 +197,11 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -213,5 +216,4 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         return true;
     }
 
-    
-}
+}// Missing CommonModule export

@@ -1,6 +1,8 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import DataSource from 'devextreme/data/data_source';
 import $log from 'hlog';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,7 +19,12 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'data-segment-list',
-    templateUrl: './dataSegmentList.html'
+    templateUrl: './dataSegmentList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent
+    ]
 })
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     dataSegmentGridData             : CustomElementDTOExtendedType[];
@@ -36,13 +43,8 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
 
     @ViewChild(GridComponent) dataGridRef: GridComponent;
 
-    constructor(
-        datasegmentdomain: DataSegmentDomain,
-        dataSegmentListService: DataSegmentListService,
-        datasegmentservice: DataSegmentService,
-        tipSharedService: TipSharedService
-    ) {
-        super('dataSegmentList', tipSharedService, datasegmentdomain);
+    constructor(datasegmentdomain: DataSegmentDomain, dataSegmentListService: DataSegmentListService, datasegmentservice: DataSegmentService, tipSharedService: TipSharedService, protected router: Router) {
+        super('dataSegmentList', tipSharedService, datasegmentdomain, router);
         super.activate();
 
         this.dataSegmentListService = dataSegmentListService;
@@ -62,7 +64,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
-            this.uiRouter.stateService.go("app.datasegment.datasegmentdetail", { 'initNew': true });
+            this.navigate(['/app/datasegment/datasegmentdetail'], { 'initNew': true });
         });
         this.subscribeToEventQueueService(this.domain, "DELETE_OR_REACTIVATE_PERFORMED", () => {
             this.refreshData();
@@ -101,7 +103,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         this.domain.disableReactivate       = false;
         this.segmentTypeList                = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
     }
-    
+
     refreshMapSource(){
         this.mapSource                      = new DataSource({
             "store"     : this.domain.dataSegmentGridData.slice(),
@@ -149,7 +151,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
 		gridConfig.onInitialized = (e) => {
 			superOnIninitialized(e);
 		}
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -195,7 +197,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             dataGrid.selectRows([this.domain.currentSelectedDataSegment], false);
             this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
         }
-    
+
     }
 
     scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
@@ -212,7 +214,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
     prepareDefaultQueryParams() {
         const params = [
             "",                     // segmentName: empty string default
-            "",                     // segmentTypeId: empty string default  
+            "",                     // segmentTypeId: empty string default
             undefined,              // appliesToOperation: undefined default
             undefined,              // appliesToAM: undefined default
             undefined,              // appliesToDM: undefined default
@@ -245,7 +247,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
         if ( this.domain.queryParams ) {
             if (this.domain.dataGrid && this.domain.dataGrid.getGridInstance()) {
                 this.domain.dataGrid.getGridInstance().clearSelection();
-            }           
+            }
             this.loadDataSegmentList(this.domain.queryParams);
         }
     }

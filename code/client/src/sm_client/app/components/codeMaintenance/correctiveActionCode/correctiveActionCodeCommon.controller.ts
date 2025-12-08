@@ -1,21 +1,24 @@
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
- import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CorrectiveActionCodeDomain } from './correctiveActionCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
- 
- 
+
 export class CorrectiveActionCodeCommonController extends BaseComponentController {
- 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter : UIRouter, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, correctiveActionCodeDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService, router);
+    }
+
+    navToQueryTab() {
+        this.navigate(['/app/codemaintenance/correctiveactioncode/correctiveactioncodequery']);
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.correctiveactioncode.correctiveactioncodelist');
+        this.navigate(['/app/codemaintenance/correctiveactioncode/correctiveactioncodelist']);
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.correctiveactioncode.correctiveactioncodeformview');
+        this.navigate(['/app/codemaintenance/correctiveactioncode/correctiveactioncodeformview']);
     }
 }

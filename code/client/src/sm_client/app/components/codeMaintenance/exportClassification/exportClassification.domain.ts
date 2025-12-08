@@ -1,10 +1,10 @@
-// LINT_TAG 6B161E5DF70D341F13E0E9358FE119A819DEEAD1AA0FB9CEA9555616044BCB0C
 'use strict';
 
 import {Injectable} from "@angular/core";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {AcExportClassification} from "../../../common/dataservice/domain/acExportClassification.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {AcExportClassification} from "src/sm_client/app/common/dataservice/domain/acExportClassification.model";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ExportClassificationDomainEventTypes =
     'RECORD_CHANGED' |

@@ -3,8 +3,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import $log from 'hlog';
 import lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { UIRouter } from '@uirouter/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -31,20 +31,37 @@ import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/d
 import { NcTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateUpper.model';
 import { NcTaskPlanTemplateNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTemplateNameRequestDTO.model';
 import { SaveNcTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataservice/dto/saveNcTaskPlanTemplateUpperDTO.model';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwadmin.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import NonconformanceService from '../../../../nonconformance.service';
 
 @Component({
     selector: 'nc-task-plan-template-form-view',
-    templateUrl: './ncTaskPlanTemplateFormView.html'
+    templateUrl: './ncTaskPlanTemplateFormView.html',
+    standalone: true,
+    imports: [
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    DxHtmlEditorModule,
+    DxTextBoxModule,
+    GridComponent,
+    TipAttachmentBarComponent,
+    ReassigneeFindFormComponent,
+    NcTaskCodeFindFormComponent
+  ]
+
 })
 export class NcTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService;
     angularDataService: AngularDataService;
     domain: NcTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>;
     ncTaskPlanTemplateLowerGridHelper: GridHelper;
@@ -84,8 +101,8 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter: UIRouter, tipSharedService: TipSharedService, nonconformanceService?: NonconformanceService) {
-        super("ncTaskPlanTemplateFormView", angularDataService, uiRouter, ncTaskPlanTemplateDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, nonconformanceService: NonconformanceService, router: Router) {
+        super("ncTaskPlanTemplateFormView", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService, router);
 
         this.ncTaskPlanTemplateFormViewService = ncTaskPlanTemplateFormViewService;
         this.domain = ncTaskPlanTemplateDomain;
@@ -96,7 +113,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         this.ncTaskPlanTemplateRelationGridData = [];
         this.updatedNcTaskPlanTemplateRelationGridData = [];
         this.memoText = "";
-        
+
         this.ncTaskPlanTemplateLowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NC_TASK_TEMPLATE_LOWER_LIST_GRID_CONTAINER;
         this.ncTaskPlanTemplateLowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.NC_TASK_TEMPLATE_LOWER_LIST_GENERIC_NAME;
         this.relationNewRecord = false;
@@ -170,8 +187,8 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         if (!this.dataGrid?.getGridInstance()) return;
         if (this.ncPwAdmin?.allowEditDescTaskPlanTemp === 'T') {
             const newColumns = this.ncTaskPlanTemplateFormViewService.getListGridColumns(
-                this.vari[0], 
-                this.taskPlanTypeList, 
+                this.vari[0],
+                this.taskPlanTypeList,
                 this.ncPwAdmin
             );
             this.dataGrid.getGridInstance().option('columns', newColumns);
@@ -183,7 +200,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     ngAfterViewInit() {
-        this.ncTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.ncTaskPlanTemplateLowerGridContainer, 
+        this.ncTaskPlanTemplateLowerGridHelper = new GridHelper(this.angularDataService, this.ncTaskPlanTemplateLowerGridContainer,
                 this.ncTaskPlanTemplateLowerGridGenericName, this.dataGrid.getGridInstance());
         this.setGridDataSource();
         this.loadGridConfigAndData();
@@ -537,7 +554,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     .subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);                    
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             if (!this.multiSelectFormViewFindForm) {
                                 this.setParamOnError();
                             }
@@ -568,7 +585,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return false;
                         });
-                    } else {                        
+                    } else {
                         this.loadData(lodash.get(data, 'taskPlanTemplateNameData', []));
                         return true;
                     }
@@ -614,7 +631,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 this.setMemoAndAttachment();
                 this.dataGrid.getGridInstance().refresh();
             });
-        
+
     }
 
     setParamOnError() {
@@ -675,7 +692,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 		this.selectedRelation.taskCode = e.value.toUpperCase();
         this.domain.relationDataEdited = true;
 	}
-    
+
     onTaskDescValueChanged(e: ValueChangedEvent, options) {
         if (options?.data) {
             options.data.taskDesc = e.value;
@@ -793,11 +810,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 });
         }
     }
-    
+
     filterBy(record: NcTaskPlanTemplateUpper, item: NcTaskPlanTemplateUpper) {
         return item?.ncTaskPlanTemplateUppPk == record?.ncTaskPlanTemplateUppPk;
     }
-    
+
     cleanup(eventType, transitionInfo?) {
         $log.info("cleanup eventType =" + eventType);
         switch (eventType) {

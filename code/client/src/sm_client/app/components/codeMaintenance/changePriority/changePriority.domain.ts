@@ -1,13 +1,13 @@
-// LINT_TAG AD297A7B188754B1AB745D053DBD1008B51CF0468BD9115AFBF4BC075B97CCDB
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { CmChangePriority } from '../../../common/dataservice/domain/CmChangePriority.model';
+import { CmChangePriority } from 'src/sm_client/app/common/dataservice/domain/cmChangePriority.model';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChangePriorityDomainEventTypes = DomainEventTypes;
 
@@ -22,6 +22,12 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
     originalGridData: (CmChangePriority) [];
     newRecord: boolean;
     queryData: { 
+        active: boolean; 
+        usingChildren: boolean;
+        changePriority: string;
+        changePriorityDesc:string;
+    };
+    userData: { 
         active: boolean; 
         usingChildren: boolean;
         changePriority: string;
@@ -53,6 +59,12 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            changePriority: "",
+            changePriorityDesc : ""
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             changePriority: "",
@@ -162,6 +174,12 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            changePriority: "",
+            changePriorityDesc : ""
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             changePriority: "",

@@ -1,13 +1,14 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { Router } from '@angular/router';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
-import { objectIsEmpty } from '../../../../../utils/objectUtils';
-import lodash from 'lodash';
+import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ContractToLocationRelationService } from './contractToLocationRelation.service';
  
@@ -17,8 +18,8 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
     domain: ContractToLocationRelationDomain;
 
     constructor(name: string, contractToLocationRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, contractToLocationRelationDomain: ContractToLocationRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, contractToLocationRelationDomain, tipSharedService);
+        navigationService : NavigationService, contractToLocationRelationDomain: ContractToLocationRelationDomain, tipSharedService: TipSharedService, router: Router) {
+        super(name, angularDataService, navigationService, contractToLocationRelationDomain, tipSharedService, router);
         this.domain = contractToLocationRelationDomain;
         this.contractToLocationRelationService = contractToLocationRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

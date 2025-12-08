@@ -1,8 +1,15 @@
-import { GtMasterPropertyRecordComponent } from './../../../gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.component';
-import { Ng2StateDeclaration } from "@uirouter/angular";
+// MIGRATION: Converted from UI-Router to Angular Router
+import { Route } from '@angular/router';
+import { GtMasterPropertyRecordComponent } from "src/sm_client/app/components/codeMaintenance/gtMaster/gtMasterPropertyRecord/gtMasterPropertyRecord.component";
 
-export const gtTypeUiConfigGtMasterPropertyRecordState: Ng2StateDeclaration = { 
-  name: "app.gttype.gttypeuiconfig.propertyrecord",
-  url: "/propertyrecord",
+export const gtTypeUiConfigGtMasterPropertyRecordRoute: Route = {
+  path: 'propertyrecord',
   component: GtMasterPropertyRecordComponent
 };
+
+// Original UI-Router state (converted):
+/*
+UI-Router: name: "app.gttype.gttypeuiconfig.propertyrecord"
+UI-Router: url: "/propertyrecord"
+Angular Router: path: "propertyrecord"
+*/

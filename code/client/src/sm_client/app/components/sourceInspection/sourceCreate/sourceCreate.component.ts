@@ -1,17 +1,21 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceCreateService } from "./sourceCreate.service";
 import $log from 'hlog'
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
@@ -23,12 +27,25 @@ import BaseComponentController from "../../baseComponent.controller";
 import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
 import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
 import { frmtDateToDate } from "../../../utils/dateUtils";
-import lodash from "lodash";
-
+import lodash from 'lodash';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'source-create',
-	templateUrl: './sourceCreate.html'
+	templateUrl: './sourceCreate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipDateFieldModule,
+        FormsModule,
+        PoNumberFindFormComponent,
+        ManufacturerFindFormComponent,
+        SupplierFindFormComponent,
+        PartNumberFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() parentScope: any;
@@ -121,12 +138,9 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.infoDrillDown.componentSetter(element);
     }
 
-    
-    constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService)  {
-        super("sourceCreate", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+    constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService, router: Router)  {
+        super("sourceCreate", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
-
-
 
     ngOnInit(): void {
         super.onInit();
@@ -138,22 +152,21 @@ export class SourceCreateComponent extends BaseComponentController implements On
     }
 
     onConstructor(): void {
-       
+
         this.vari = this.angularDataService.returnLanguage();
         this.initPromises = [ this.getPwadmin(), this.riSetupData() ];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-       
+
         this.clear();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
- 
+
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
     }
 
-
-    clear () {
+    clear(): void {
         this.defaultContacts = [];
         this.poNumber = null;
         this.poLineNumber = null;
@@ -183,7 +196,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSIConfig(params)).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.tipSharedService.uiRouter.stateService.go('error', { "data": this.getVariMessage(data.message) });
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
             } else {
                 this.siConfigData = data.riSetup;
                 this.canCreateSiSetup = this.siConfigData.activateSrcInsp == 'T';
@@ -200,7 +213,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSiPwAdmin(params)).then(data => {
             $log.info('get pwadmin: ', data);
             if (data.message) {
-                this.tipSharedService.uiRouter.stateService.go('error', { "data": this.getVariMessage(data.message) });
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
             } else {
                 this.riPwAdmin = data.riPwAdmin;
                 this.canCreateSiModule = (this.riPwAdmin && this.riPwAdmin.recordSourceInsp == 'T');
@@ -237,7 +250,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         } else {
             this.reqPoLineSI = false;
         }
-       
+
         this.siPoLineLock = false;
         // }
         if (this.siConfigData.appliesToSiPoNumber == 'T') {
@@ -245,13 +258,13 @@ export class SourceCreateComponent extends BaseComponentController implements On
         } else {
             this.appliesToSiPoNumber = false;
         }
-      
+
         if (this.supplier && this.siConfigData.autofillManWSup == "T") {
             this.siPomfgPartNumber = this.supplier;
         } else {
             this.siPomfgPartNumber = "";
         }
-       
+
         this.disManDropDown = false;
         // }
         this.internalContact = this.userData.loginId;
@@ -260,7 +273,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         showModal('#siCreate');
     }
 
-    setDefaultSerialLotTraceability(itemMasterRecord: GItemMaster | ItemMasterDTO) {
+    setDefaultSerialLotTraceability(itemMasterRecord: GItemMaster | ItemMasterDTO): void {
         if (!itemMasterRecord) {
             this.siPartTraceBySerialNumber = 'F';
             this.isLotControlled = 'F';
@@ -269,25 +282,25 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siPartTraceBySerialNumber = itemMasterRecord.traceBySerialNumber;
         this.isLotControlled = (itemMasterRecord.traceByHeatCode == 'T' || itemMasterRecord.traceByLotCode == 'T'
                 || itemMasterRecord.traceByDateCode == 'T') ? 'T' : 'F';
-        this.siPartRecord = itemMasterRecord;;
+        this.siPartRecord = itemMasterRecord;
     }
 
     openNcSupplierFindForm() {
-      
+
         this.supplierFindForm.loadComponent().then(element => {
             element.showFindForm(this, this.supplier);
-        })
+        });
     }
 
     queryManufacturer() {
         this.manufacturerFindForm.loadComponent().then(element => {
             element.showFindForm();
-        })
+        });
     }
 
     manufacturerFindFormGridClickOK(rows: ManufacturerFindFormEvent) {
         this.siPomfgPartNumber = this.singleValueFromArray(rows, 'manufacturer');
-      
+
     }
 
     singleValueFromArray(array: ManufacturerFindFormEvent, field: string) {
@@ -375,7 +388,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
             });
     }
 
-
     validateSupplier(params: {businessUnit: string, supplier: string}) {
         return firstValueFrom(this.sourceCreateService.getSupplierName(params));
     }
@@ -400,7 +412,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
     formatDate() {
         this.siScheduleDate = this.siScheduleDate ? frmtDateToDate(this.siScheduleDate) : null;
     }
-  
 
     // setSerialization() {
     //     if (this.siPartRecord && this.siPartRecord.traceBySerialNumber == "T") {
@@ -551,14 +562,13 @@ export class SourceCreateComponent extends BaseComponentController implements On
                     hideModal('#siCreate');
                     this.clearModelFields();
                     // this.siRecord = data;
-                    this.parentScope.siCreateCallback(data1); 
+                    this.parentScope.siCreateCallback(data1);
                     // this.identificationOnCreate();
                 }
             });
             // $log.info('SI CREATE RESULTS: ', this.successCreate);
         });
     }
-  
 
     setSICreateData(params) {
         let userData = this.userData;
@@ -625,7 +635,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             } else {
                 this.requiredInspQty = false;
             }
-            this.validateInspQty(); 
+            this.validateInspQty();
             if ( this.invalidInput ) {
                 isValid = false;
                 this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
@@ -635,7 +645,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                     } else {
                         this.focusInspQty();
                     }
-                })
+                });
             }
             if (isValid) {
                 resolve(true);
@@ -649,7 +659,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.validatePO( params ));
     }
 
-    clearModelFields() {
+    clearModelFields(): void {
         this.supplier = null;
         this.siteCode = null;
         this.poNumber = null;
@@ -658,7 +668,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.siScheduleDate = null;
         this.siPoPartRevision = null;
         this.inspQty = null;
-        this.siPomfgPartNumber = null,
+        this.siPomfgPartNumber = null;
         this.siPartTraceBySerialNumber = null;
         this.internalContact = null;
         this.InspQtyError = false;
@@ -778,7 +788,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                             this.siPartTraceBySerialNumber = "T";
                         }
                     });
-                    break; 
+                    break;
             }
         }
     }
@@ -791,7 +801,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 case "P":
                     message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
                     message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.isLotControlled = "T";
                     });
                     break;
@@ -804,20 +814,20 @@ export class SourceCreateComponent extends BaseComponentController implements On
                             this.isLotControlled = "T";
                         }
                     });
-                    break; 
+                    break;
             }
         }
     }
 
-    setDefaultTraceBySerial() {
+    setDefaultTraceBySerial(): void {
         this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
     }
 
     insertPoNumber() {
-      
+
         this.poNumberFindForm.loadComponent().then(element => {
             element.showFindForm();
-        })
+        });
     }
 
     supplierFindFormGridClickOK(supplier: SupplierFindFormEvent) {
@@ -858,16 +868,16 @@ export class SourceCreateComponent extends BaseComponentController implements On
                     this.populateFields();
                 }
             }
-        } );
+        });
     }
 
     insertPartNumber() {
         this.partNumberFindForm.loadComponent().then(element => {
             element.showFindForm();
-        })
+        });
     }
 
-    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
+    partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
             this.siPoPartNumber = selectedRow[0].partNumber;
             this.siPoPartRevision = selectedRow[0].partRevision;
@@ -875,7 +885,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
     }
 
-    getSiIdentificationData(params, lockRecord) {
+    getSiIdentificationData(params: any, lockRecord: boolean): Promise<any> {
         let userData = this.userData;
         let request: SiIdentificationRequestDTO = {
             "risn":                     params.risn,
@@ -898,8 +908,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSiIdentiData(request));
     }
 
-
-  
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
@@ -909,7 +917,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            
 
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -932,14 +939,12 @@ export class SourceCreateComponent extends BaseComponentController implements On
         });
     }
 
-
-    openSourceCreateModal() {
+    openSourceCreateModal(): void {
         Promise.all(this.initPromises).then(() => {
             if(this.canCreateSiSetup && this.canCreateSiModule) {
                 this.createSI();
             }
-        })
-
+        });
     }
 }
 

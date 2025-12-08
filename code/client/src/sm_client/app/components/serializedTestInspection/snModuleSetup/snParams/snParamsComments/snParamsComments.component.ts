@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsCommentsService } from './snParamsComments.service';
@@ -13,18 +15,24 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-comments',
-    templateUrl: './snParamsComments.html'
-  })
+    templateUrl: './snParamsComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        DxHtmlEditorModule,        
+        FormsModule,
+        TipAttachmentBarComponent
+    ]
+})
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     snParamsAttachmentSettings: TipAttachmentSettings;
     snComments: string;
     @ViewChild("snParamsCommentsContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("snParamsCommentsAttachment") snParamsCommentsAttachmentComponent: TipAttachmentBarComponent;
 
-
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsCommentsService: SnParamsCommentsService, snParamsService: SnParamsService) {
-		super("snParamsComments", domain, tipSharedService, snParamsService);
+        private snParamsCommentsService: SnParamsCommentsService, snParamsService: SnParamsService, router: Router) {
+		super("snParamsComments", domain, tipSharedService, snParamsService, router);
 	}
 	
     ngOnInit(): void {
@@ -129,11 +137,11 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if(!this.allowStateChange(transitionInfo.goingToState)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

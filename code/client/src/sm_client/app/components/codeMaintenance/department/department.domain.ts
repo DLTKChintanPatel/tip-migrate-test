@@ -1,10 +1,10 @@
-// LINT_TAG 266A900171618F242A6E52327083273D6395672CFBE26FA22FE24DD4C9971439
 'use strict';
 
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {GDepartments} from "../../../common/dataservice/domain/gDepartments.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GDepartments} from "src/sm_client/app/common/dataservice/domain/gDepartments.model";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type DepartmentDomainEventTypes =
     'RECORD_CHANGED' |

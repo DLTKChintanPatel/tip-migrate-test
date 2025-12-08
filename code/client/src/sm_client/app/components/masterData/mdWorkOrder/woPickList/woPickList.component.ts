@@ -1,19 +1,27 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import $log from 'hlog';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GWorkOrdersPickList } from "src/sm_client/app/common/dataservice/domain/gWorkOrdersPickList.model";
 import { WoPickListRequestDTO } from "src/sm_client/app/common/dataservice/dto/woPickListRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { WOPickListService } from "./woPickList.service";
 
 @Component({
     selector: 'work-order-pick-list',
-    templateUrl: './woPickList.html'
-})
+    templateUrl: './woPickList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     woPickListGridContainer: string;
@@ -26,12 +34,10 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
 
     @ViewChild(GridComponent) woPickListGridComponent: GridComponent;
 
-
-    constructor(private woPickListService: WOPickListService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super('workOrderList',  domain, tipSharedService);
+    constructor(private woPickListService: WOPickListService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super('workOrderList',  domain, tipSharedService, router);
     }
-    
-    
+
     ngOnInit(): void {
        super.onInit();
        this.onConstructor();
@@ -74,8 +80,6 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
         
     }
 
-
-    
     loadPickList(): void{
         super.activate();
         this.getWoPickList();
@@ -90,10 +94,10 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
 
             this.woPickListService.getWoPickList(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { data: data.message });
-                    } 
+                        this.navigate(['error'], { data: data.message });
+                    }
                     else{
                         this.woPickListGridData = data.gWoPickList;
                     }
@@ -123,7 +127,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -134,10 +138,9 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
         };
     
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         return gridConfig;
     }
 
-    
 }

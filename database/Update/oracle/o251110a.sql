@@ -33,45 +33,51 @@ BEGIN
       -- ----------------------------------------------------------------------
 
       -- TFS-2093935-JMW-0007.13: Create G_HOST_ROUTE_CODE outbound table
-      Execute Immediate
-      'CREATE TABLE G_HOST_ROUTE_CODE (
-        G_HOST_ROUTE_CODE_PK NUMBER(9) NOT NULL,
-        ROUTE_CODE VARCHAR2(50) NOT NULL,
-        ROUTE_DESC VARCHAR2(60),
-        AUDIT_TRAIL_REVISION NUMBER(9),
-        R_STATUS VARCHAR2(1),
-        WHO_MODIFIED VARCHAR2(8),
-        DATE_MODIFIED DATE,
-        BUSINESS_UNIT VARCHAR2(3) NOT NULL,
-        LINE_NUMBER NUMBER(9),
-        ORIG_ROUTE_CODE VARCHAR2(50),
-        WORK_ORDER VARCHAR2(50),
-        ROUTING_REVISION VARCHAR2(20),
-        SUPERSEDE_PREV VARCHAR2(1),
-        HOST_MRP_TYPE VARCHAR2(12),
-        HOST_ORGANIZATION VARCHAR2(10),
-        HOST_LAST_IMPORT_DATE DATE,
-        ROUTE_TYPE VARCHAR2(1),
-        ROUTE_RELEASED VARCHAR2(1),
-        ROUTE_NUMBER NUMBER(9) NOT NULL,
-        ROUTING_SEQUENCE_ID NUMBER(9) NOT NULL,
-        ALTERNATE VARCHAR2(60),
-        OBSOLETE VARCHAR2(1),
-        MO_TYPE VARCHAR2(10),
-        TRANSTAT VARCHAR2(1),
-        TRANSID NUMBER(9),
-        PERSONEL_ID VARCHAR2(8),
-        CONSTRAINT G_HOST_ROUTE_CODE_PK PRIMARY KEY (G_HOST_ROUTE_CODE_PK)
-      )';
-      dbms_output.put_line('Created G_HOST_ROUTE_CODE table');
-
-      Execute Immediate
-      'alter table G_HOST_ROUTE_CODE add constraint G_HOST_ROUTE_CODE_PK primary key (G_HOST_ROUTE_CODE_PK)';
-      dbms_output.put_line('Added primary key constraint to G_HOST_ROUTE_CODE table');
+      BEGIN
+        Execute Immediate
+        'CREATE TABLE G_HOST_ROUTE_CODE (
+          G_HOST_ROUTE_CODE_PK NUMBER(9) NOT NULL,
+          ROUTE_CODE VARCHAR2(50) NOT NULL,
+          ROUTE_DESC VARCHAR2(60),
+          AUDIT_TRAIL_REVISION NUMBER(9),
+          R_STATUS VARCHAR2(1),
+          WHO_MODIFIED VARCHAR2(8),
+          DATE_MODIFIED DATE,
+          BUSINESS_UNIT VARCHAR2(3) NOT NULL,
+          LINE_NUMBER NUMBER(9),
+          ORIG_ROUTE_CODE VARCHAR2(50),
+          WORK_ORDER VARCHAR2(50),
+          ROUTING_REVISION VARCHAR2(20),
+          SUPERSEDE_PREV VARCHAR2(1),
+          HOST_MRP_TYPE VARCHAR2(12),
+          HOST_ORGANIZATION VARCHAR2(10),
+          HOST_LAST_IMPORT_DATE DATE,
+          ROUTE_TYPE VARCHAR2(1),
+          ROUTE_RELEASED VARCHAR2(1),
+          ROUTE_NUMBER NUMBER(9) NOT NULL,
+          ROUTING_SEQUENCE_ID NUMBER(9) NOT NULL,
+          ALTERNATE VARCHAR2(60),
+          OBSOLETE VARCHAR2(1),
+          MO_TYPE VARCHAR2(10),
+          TRANSTAT VARCHAR2(1),
+          TRANSID NUMBER(9),
+          PERSONEL_ID VARCHAR2(8),
+          CONSTRAINT G_HOST_ROUTE_CODE_PK PRIMARY KEY (G_HOST_ROUTE_CODE_PK)
+        )';
+        dbms_output.put_line('Created G_HOST_ROUTE_CODE table');
+        EXCEPTION
+        WHEN object_exists THEN
+          dbms_output.put_line('Table G_HOST_ROUTE_CODE already exists');
+      END;
 
       -- Create sequence for primary key
-      Execute Immediate 'CREATE SEQUENCE G_HOST_ROUTE_CODE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
-      dbms_output.put_line('Created G_HOST_ROUTE_CODE_SEQ sequence');
+      BEGIN
+        Execute Immediate 'CREATE SEQUENCE G_HOST_ROUTE_CODE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
+        dbms_output.put_line('Created G_HOST_ROUTE_CODE_SEQ sequence');
+        EXCEPTION
+        WHEN object_exists THEN
+          dbms_output.put_line('Sequence G_HOST_ROUTE_CODE_SEQ already exists');
+      END;
 
       -- TFS-2093935-JMW-0007.15: Create index for duplicate checking
       BEGIN
@@ -104,4 +110,4 @@ BEGIN
   End If;
 END;
 /
-Exit;
+EXIT;

@@ -1,27 +1,34 @@
-// LINT_TAG 6A63B3F1725B22D190618D968A8B43E2677D32BB4B70A3FD534BF8964E3BA1C6
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
 import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
-import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
-import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { CaTypeRelFactoryCodeService } from './caTypeRelFactoryCode.service';
 import { CaTypeFactoryCdRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeFactoryCdRelDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-
+import { NavigationService } from '../../../../../../../services/navigation.service';
+import { Router } from '@angular/router';
 @Component({
     selector: 'ca-type-rel-factory-code',
-    templateUrl: './catypeRelFactoryCode.html'
+    templateUrl: './catypeRelFactoryCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule,
+        FactoryFindFormComponent
+    ],    
 })
 export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeFactoryCdRelDTO, CaTypeDomain, CaTypeRelFactoryCodeService> {
@@ -47,8 +54,8 @@ export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnIn
     userData: any;
 
     constructor(relationService: CaTypeRelFactoryCodeService, caTypeDomain: CaTypeDomain,
-        caTypeService: CaTypeService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
-        super("caTypeRelFactoryCode", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        super("caTypeRelFactoryCode", caTypeService, caTypeDomain, navigationService, tipSharedService, router);
         this.relationService = relationService;
         this.domain = caTypeDomain;
     }
@@ -315,3 +322,4 @@ export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnIn
         }
     }
 }
+export class FactoryFindFormModule {}

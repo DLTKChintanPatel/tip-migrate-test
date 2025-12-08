@@ -1,4 +1,7 @@
 import { OnInit, OnDestroy, Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
@@ -7,8 +10,12 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
 	selector: 'ri-common-criteria-review',
-	templateUrl: './riCommonCriteriaReview.html'
-  })
+	templateUrl: './riCommonCriteriaReview.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]})
 export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	isDataModified: boolean;
 	dataLoading: boolean;
@@ -16,8 +23,8 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 	isScreenReadOnly: boolean;
 
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-		public riCommonCriteriaUsageService: RiCommonCriteriaUsageService, public riCommonCriteriaService: RiCommonCriteriaService) {
-		super("riCommonCriteriaReview", domain, tipSharedService, riCommonCriteriaService);
+		public riCommonCriteriaUsageService: RiCommonCriteriaUsageService, public riCommonCriteriaService: RiCommonCriteriaService, protected router: Router) {
+		super("riCommonCriteriaReview", domain, tipSharedService, riCommonCriteriaService, router);
     }
 
 	ngOnInit(): void {

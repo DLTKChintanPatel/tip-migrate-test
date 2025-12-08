@@ -1,11 +1,8 @@
-// LINT_TAG 35F562A85F536F973BE4A3C23485C5BDD515131A62F505B378CB35432E1D3095
 'use strict';
-import $log from 'hlog';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
-// import Enums from '../../../../common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
-const AP = new WeakMap();
 
 export type DayOfWeekTypes = '';
 
@@ -20,11 +17,8 @@ export class DayOfWeekDomain extends EventQueueService<DayOfWeekTypes, any> impl
         super();
         this.clear();
     }
-    
-    
-    clear () {
-        AP.set( this, {} );
-    }
+
+    clear () {}
     
     onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit

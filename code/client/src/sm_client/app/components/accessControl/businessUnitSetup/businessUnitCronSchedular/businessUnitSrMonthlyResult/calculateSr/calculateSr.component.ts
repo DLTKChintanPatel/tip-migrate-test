@@ -1,5 +1,8 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import * as lodash from 'lodash';
 import { TSRMonthlyResultOptions } from "src/sm_client/app/common/dataservice/domain/tSRMonthlyResultOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { FindSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/findSupplierRequestDTO.model";
@@ -17,13 +20,22 @@ import { BusinessUnitSrMonthlyResultDomain } from "../businessUnitSrMonthlyResul
 import { BusinessUnitSrMonthlyResultService } from "../businessUnitSrMonthlyResult.service";
 import { BusinessUnitSrMonthlyResultCommonController } from "../businessUnitSrMonthlyResultCommon.controller";
 import { CalculateSrService } from "./calculateSr.service";
-
-
-
+import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
     selector: 'calculate-sr',
-    templateUrl: "./calculateSr.html"
+    templateUrl: "./calculateSr.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        SupplierFindFormComponent
+    ],    
 
 })
 export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -43,7 +55,6 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     interfaceDBType: string[];
     recordIsEdited: boolean;
 
-
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
@@ -59,10 +70,9 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         this.commodityFindForm.componentSetter(element);
     }
 
-
     constructor(private calculateSrService: CalculateSrService, businessUnitSrMonthlyResultService: BusinessUnitSrMonthlyResultService,
-        public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
-            super("calculateSr", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService);
+        public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, router: Router) {
+            super("calculateSr", businessUnitSrMonthlyResultService, domain, businessSetupDomain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -307,4 +317,4 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         this.valueChanged();
     }
 
-}
+}// Missing CommonModule export

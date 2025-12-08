@@ -102,8 +102,7 @@ export class GtProcessService {
             "caption":      lang["MINIMUM_DECIMAL_PRECISION"],
             "allowEditing": false,
             "cssClass":     'readonly',
-        },
-        ]
+        }]
         return columns;
     }
 

@@ -1,26 +1,38 @@
 import {AfterViewInit, Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { Router } from '@angular/router';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import {FindFormLoginIdRequestDTO} from "../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import {FindFormLoginIdRequestDTO} from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import BaseComponentController from "../../../baseComponent.controller";
-import {UIRouter} from "@uirouter/angular";
 import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 import { firstValueFrom } from 'rxjs';
 import CustomStore from 'devextreme/data/custom_store';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 
 @Component({
   selector: 'tip-login-id-find-form',
-  templateUrl: './loginIdFindForm.html'
+  templateUrl: './loginIdFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FindFormButtonRowComponent,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        TipInfoDrilldownComponent
+    ]
 })
-
 export class LoginIdFindFormComponent extends BaseComponentController implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<LoginIdFindFormEvent>();
@@ -42,8 +54,8 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     isExporting: boolean;
     findFormLoaded: boolean = true;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-	    super("loginIdFindForm", angularDataService, uiRouter, null, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+	    super("loginIdFindForm", angularDataService, navigationService, null, tipSharedService, router);
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();
@@ -133,9 +145,8 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
                 "alignment": 'center',
                 "dataField": 'deptNum',
                 "caption":   this.lang.DEPARTMENT_NUMBER
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }

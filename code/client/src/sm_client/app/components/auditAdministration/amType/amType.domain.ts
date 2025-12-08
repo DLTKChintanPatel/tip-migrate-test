@@ -1,9 +1,10 @@
 import DataSource from 'devextreme/data/data_source';
-import { AmType } from './../../../common/dataservice/domain/amType.model';
-import { LocalizationService } from '../../../common/localizationService/localizationService';
-import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AmTypeDomainEventType = "AM_TYPE_RECORD_CHANGED" | "AM_TYPE_RECORD_CHANGED_CHILD" | "SAVE_CONFIGURATION" | "AM_SHOW_HISTORY_CHANGED" | "UI_CONFIG_LANGUAGE_CHANGED";
 

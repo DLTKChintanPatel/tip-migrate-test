@@ -216,16 +216,15 @@ public class LoginIdValidationFilter implements Filter {
     
     @Override
     public void init(jakarta.servlet.FilterConfig filterConfig) throws ServletException {
-        analysisLogger.debug("LoginIdValidationFilter initialized in OBSERVATIONAL MODE - no blocking, data collection only");
-        System.out.println("LoginIdValidationFilter initialized in OBSERVATIONAL MODE - no blocking, data collection only");
-        
+        analysisLogger.info("LoginIdValidationFilter initialized in OBSERVATIONAL MODE - no blocking, data collection only");
+
         // Test the analysis logger
         try {
             analysisLogger.debug("=== LoginId Usage Analysis Started ===");
             analysisLogger.debug("TEST_LOG_ENTRY | This is a test to verify logging is working");
-            System.out.println("LoginIdValidationFilter: Test log entry written to analysis logger using class-based configuration");
+            analysisLogger.info("LoginIdValidationFilter: Test log entry written to analysis logger using class-based configuration");
         } catch (Exception e) {
-            System.out.println("LoginIdValidationFilter: Error using analysis logger: " + e.getMessage());
+            analysisLogger.error("LoginIdValidationFilter: Error using analysis logger: {}", e.getMessage(), e);
         }
     }
     
@@ -245,7 +244,7 @@ public class LoginIdValidationFilter implements Filter {
                 try {
                     requestToUse = new CachedBodyHttpServletRequest(httpRequest);
                 } catch (Exception e) {
-                    System.out.println("LoginIdValidationFilter: Could not create cached request wrapper: " + e.getMessage());
+                    analysisLogger.warn("LoginIdValidationFilter: Could not create cached request wrapper: {}", e.getMessage());
                     // Continue with original request
                 }
             }
@@ -272,8 +271,7 @@ public class LoginIdValidationFilter implements Filter {
             chain.doFilter(requestToUse, response);
             
         } catch (Exception e) {
-            analysisLogger.debug("Error in LoginIdValidationFilter for request to {}: {}", requestURI, e.getMessage(), e);
-            System.out.println("LoginIdValidationFilter: Error in filter for " + requestURI + ": " + e.getMessage());
+            analysisLogger.error("Error in LoginIdValidationFilter for request to {}: {}", requestURI, e.getMessage(), e);
             // In case of any error, allow request to proceed but log the incident
             chain.doFilter(requestToUse, response);
         }
@@ -282,9 +280,9 @@ public class LoginIdValidationFilter implements Filter {
     /**
      * Log loginId usage data for pattern analysis
      */
-    private void logLoginIdUsageData(String requestLoginId, String sessionLoginId, 
+    private void logLoginIdUsageData(String requestLoginId, String sessionLoginId,
                                    String requestURI, HttpServletRequest request) {
-        
+
         try {
             // Extract the @RequestMapping value (the actual endpoint path)
             String endpointMapping = extractEndpointMapping(requestURI);
@@ -292,21 +290,10 @@ public class LoginIdValidationFilter implements Filter {
             String clientIP = getClientIpAddress(request);
             String userAgent = request.getHeader("User-Agent");
             String sessionId = request.getSession(false) != null ? request.getSession(false).getId() : "NO_SESSION";
-            
-            // Debug output to console first
-            System.out.println("LoginIdValidationFilter: About to log analysis data for " + endpointMapping);
-            
-            try {
-                // Use the static class-based analysisLogger configured in log4j2.xml
-                System.out.println("LoginIdValidationFilter: Using class-based analysis logger: " + analysisLogger.getClass().getName());
-                
-                // Test if logger is enabled
-                if (analysisLogger.isInfoEnabled()) {
-                    System.out.println("LoginIdValidationFilter: Class-based analysis logger INFO level is ENABLED");
-                } else {
-                    System.out.println("LoginIdValidationFilter: Class-based analysis logger INFO level is DISABLED");
-                }
 
+            analysisLogger.trace("About to log analysis data for {}", endpointMapping);
+
+            try {
                 // Log structured data for easy parsing and analysis
                 String logMessage = String.format("ENDPOINT=%s | REQUEST_LOGINID=%s | SESSION_LOGINID=%s | HAS_LOGINID=%s | MATCH=%s | METHOD=%s | TIMESTAMP=%s | CLIENT_IP=%s | SESSION_ID=%s | USER_AGENT=%s",
                     endpointMapping,
@@ -319,23 +306,18 @@ public class LoginIdValidationFilter implements Filter {
                     clientIP,
                     sessionId,
                     (userAgent != null ? userAgent.replace("|", "_") : "NULL"));
-                
+
                 // Use the static analysisLogger which should now properly route to LoginIdAnalysisRollingFile
                 analysisLogger.debug(logMessage);
-                
-                System.out.println("LoginIdValidationFilter: Analysis data logged using class-based logger");
-                
+
+                analysisLogger.trace("Analysis data logged successfully for {}", endpointMapping);
+
             } catch (Exception logException) {
-                System.out.println("LoginIdValidationFilter: ERROR in analysis logging: " + logException.getMessage());
-                logException.printStackTrace();
+                analysisLogger.error("ERROR in analysis logging: {}", logException.getMessage(), logException);
             }
-            
-            
-            System.out.println("LoginIdValidationFilter: Completed logging analysis data for " + endpointMapping);
-            
+
         } catch (Exception e) {
-            System.out.println("LoginIdValidationFilter: ERROR in logLoginIdUsageData: " + e.getMessage());
-            e.printStackTrace();
+            analysisLogger.error("ERROR in logLoginIdUsageData: {}", e.getMessage(), e);
         }
     }
     
@@ -490,12 +472,11 @@ public class LoginIdValidationFilter implements Filter {
                 // We'll use a cached request wrapper to avoid consuming the input stream
                 return readJsonBodySafely(request);
             }
-            
+
             return null;
-            
+
         } catch (Exception e) {
             analysisLogger.warn("Error extracting loginId from JSON body: {}", e.getMessage());
-            System.out.println("LoginIdValidationFilter: Error extracting loginId from JSON body: " + e.getMessage());
             return null;
         }
     }
@@ -508,16 +489,16 @@ public class LoginIdValidationFilter implements Filter {
             // Create our own cached request wrapper to preserve the body
             CachedBodyHttpServletRequest cachedRequest = new CachedBodyHttpServletRequest(request);
             String body = cachedRequest.getCachedBody();
-            System.out.println("LoginIdValidationFilter: Read JSON body: " + body);
-            
+            analysisLogger.trace("Read JSON body: {}", body);
+
             if (body != null && !body.trim().isEmpty()) {
                 return parseLoginIdFromJson(body);
             }
-            
+
             return null;
-            
+
         } catch (Exception e) {
-            System.out.println("LoginIdValidationFilter: Error reading JSON body safely: " + e.getMessage());
+            analysisLogger.warn("Error reading JSON body safely: {}", e.getMessage());
             return null;
         }
     }
@@ -676,14 +657,13 @@ public class LoginIdValidationFilter implements Filter {
         String sessionId = request.getSession(false) != null ? request.getSession(false).getId() : "NO_SESSION";
         
         String securityMessage = "SECURITY VIOLATION [" + violationType + "]: Potential session hijacking attempt detected. " +
-                   "RequestURI: " + requestURI + ", RequestLoginId: " + requestLoginId + ", SessionLoginId: " + sessionLoginId + 
+                   "RequestURI: " + requestURI + ", RequestLoginId: " + requestLoginId + ", SessionLoginId: " + sessionLoginId +
                    ", ClientIP: " + clientIP + ", UserAgent: " + userAgent + ", SessionId: " + sessionId;
-        
-        logger.warn(securityMessage);
-        System.out.println("=== SECURITY ALERT ===");
-        System.out.println(securityMessage);
-        System.out.println("======================");
-        
+
+        analysisLogger.warn("=== SECURITY ALERT ===");
+        analysisLogger.warn(securityMessage);
+        analysisLogger.warn("======================");
+
         // Additional audit logging could be added here (e.g., to database, SIEM, etc.)
     }
     */

@@ -1,16 +1,16 @@
-import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TraceableElementTransactionsFormViewService } from './traceableElementTransactionsFormView.service';
 import { TraceableElementTransactionsDomain } from '../traceableElementTransactions.domain';
-import { StateParams } from "@uirouter/core";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { SnSpecInstructionsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/snSpecInstructionsResponseDTO.model';
@@ -36,6 +36,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workShiftFindForm/workShiftFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { SFEToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model';
 import { map } from 'rxjs/operators';
@@ -51,23 +52,59 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { SnTransHistAudit } from 'src/sm_client/app/common/dataservice/domain/snTransHistAudit.model';
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
+import { NavigationService } from '../../../../../services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
-    templateUrl: './traceableElementTransactionsFormView.html'
+    templateUrl: './traceableElementTransactionsFormView.html',
+    standalone: true,
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule,
+        TipDateFieldComponent,
+        TipAttachmentBarComponent,
+        GridComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        LocationFindFormComponent,
+        WorkShiftFindFormComponent,
+        ProjectFindFormComponent,
+        WorkCenterFindFormComponent,
+        FactoryFindFormComponent,
+        RouteCodeFindFormComponent,
+        SupplierFindFormComponent,
+        ReassigneeFindFormComponent,
+        DefectCodeFindFormComponent,
+        AssetNumberFindFormComponent,
+        NonconformanceFindFormComponent,
+        TipLinkedNcCreationPromptComponent,
+        TipInfoDrilldownComponent,
+        DxHtmlEditorModule,
+        CapitalizeDirective,
+        ValidateNumber,
+        TipTrueFalseValueDirective
+    ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;
     angularDataService: AngularDataService;
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     isFromSfe: boolean;
     historyListGridContainer: string;
     historyListGenericName: string;
@@ -217,13 +254,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.linkedNcCreationPrompt.componentSetter(element);
     }
 
-
     fldName: string;
     lookupParams: any;
     
-    constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
-            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
-        super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+    constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain, router: Router) {
+        super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService, router);
 
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
         this.domain = traceableElementTransactionsDomain;
@@ -232,6 +267,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.record = {};
         this.toolNumEntry = this.getToolNumEntry();
         this.sfeDomain = sfeDomain;
+
+        // Initialize objects to prevent undefined errors
+        if (!this.domain.currentSelectedRecord) {
+            this.domain.currentSelectedRecord = {};
+        }
     }
 
     ngAfterViewInit(): void {
@@ -290,7 +330,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTransaction) {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist');
+                this.navigate(['/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist'], {});
             }
         } );
 
@@ -369,8 +409,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 self.springlogout();
             }
         });
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
-        if (this.stateParams.ncsn && this.stateParams.ncsn > 0 && this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.nonconformance")) {
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
+        if (this.stateParams.ncsn && this.stateParams.ncsn > 0 && this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/nonconformance")) {
             self.loadData();
             this.updateRecordAndSave(this.stateParams.ncsn);
         }
@@ -401,7 +441,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.domain.clearFlags();
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -411,7 +450,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     // filterBy(record, item): boolean {
     //     // return item.countryCode == record.countryCode;
     // }
-
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         switch (eventType) {
@@ -1806,11 +1844,14 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "gtMasterUsagePk": 0
         };
         //Save to database
-        return this.saveTool(newTool).pipe(map(result => {
-            if (result.sfeToolUsageDTO) {
-                shopToolsGridData.push(result.sfeToolUsageDTO);
-            }
-        })).subscribe(() => {
+        return this.saveTool(newTool).pipe(
+            map((result: any) => {
+                if (result.sfeToolUsageDTO) {
+                    shopToolsGridData.push(result.sfeToolUsageDTO);
+                }
+                return result;
+            })
+        ).subscribe(() => {
             //angular.element('#shopToolsGridContainer').dxDataGrid('instance').refresh();
             this.toolNumEntry.toolBeingValidated = false;
             $('#txtToolNumber').focus();

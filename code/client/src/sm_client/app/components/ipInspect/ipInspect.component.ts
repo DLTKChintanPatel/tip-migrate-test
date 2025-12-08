@@ -1,79 +1,126 @@
 'use strict';
-import lodash from 'lodash';
+import { Router, RouterModule } from '@angular/router';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { IpInspectDomain } from './ipInspect.domain';
-import { NotificationService } from '../../common/notification/notification.service';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { IpInspectService } from './ipInspect.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
-import { UIRouter } from '@uirouter/core';
-import { StateInfoService } from '../../common/stateInfoService/stateInfoService.service';
-import { TipGridColumn, TipGridConfig } from '../tipBasicComponents/grid/grid.types';
+import { NavigationService } from '../../services/navigation.service';
+import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { IpTypeParamsDomain } from '../ipInspectAdministration/ipTypeParams/ipTypeParams.domain';
-import { GridComponent, getGridInstance } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent, getGridInstance } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal, hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { prepareSingularMessage, sortSerialNum } from '../../utils/tipUtils';
-import { TipZoomMemoFormComponent } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
-import { TipTwoPaneFormComponent } from '../common/tipTwoPaneForm/tipTwoPaneForm.component';
-import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { FactoryFindFormComponent } from '../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent } from '../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { WarehouseFindFormComponent } from '../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
-import { PartGroupFindFormComponent } from '../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { ProjectFindFormComponent } from '../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { WorkOrderFindFormComponent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { WorkCenterFindFormComponent } from '../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { ProgramFindFormComponent } from '../common/findFormAngular/programFindForm/programFindForm.component';
-import { ContractFindFormComponent } from '../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipTwoPaneFormComponent } from 'src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component';
+import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { getSerialsFromFile } from '../../utils/fileReadUtils';
-import { NcCustomElementDataDTO } from '../../common/dataservice/dto/ncCustomElementDataDTO.model';
-import { IpFirstReceipt } from '../../common/dataservice/domain/ipFirstReceipt.model';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { NcCustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncCustomElementDataDTO.model';
+import { IpFirstReceipt } from 'src/sm_client/app/common/dataservice/domain/ipFirstReceipt.model';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import DataSource from 'devextreme/data/data_source';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
-import { StepOrderFindFormComponent } from '../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
-import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { ItemMasterControlFindFormComponent } from '../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
-import { TipSfeClockComponent } from '../common/tipSfeClockAngular/tipSfeClock.component';
-import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { IpReverseRequestDTO } from '../../common/dataservice/dto/ipReverseRequestDTO.model';
-import { IpModifyKeyDataRequestDTO } from '../../common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
-import { TipQaUiComponent } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { StepOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
+import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
+import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { IpReverseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipReverseRequestDTO.model';
+import { IpModifyKeyDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipModifyKeyDataRequestDTO.model';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from '../../utils/stringUtils';
-import { NonconformanceListDTO } from '../../common/dataservice/dto/nonconformanceListDTO.model';
-import { IpTypeFindFormComponent } from '../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
-import { AlternatePartFindFormComponent } from '../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
-import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { FracasIdentifierFindFormComponent } from '../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component';
-import { LoginIdFindFormComponent } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { PartCriticalityFindFormComponent } from '../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
-import { ProductGroupFindFormComponent } from '../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
-import { ProductSubGroupFindFormComponent } from '../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
-import { TipInfoDrilldownComponent } from '../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { OperationCodeRequestDTO } from '../../common/dataservice/dto/operationCodeRequestDTO.model';
-import { ItemMasterRequestDTO } from '../../common/dataservice/dto/itemMasterRequestDTO.model';
+import { NonconformanceListDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceListDTO.model';
+import { IpTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
+import { AlternatePartFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { FracasIdentifierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
+import { ProductGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
+import { ProductSubGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { OperationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeRequestDTO.model';
+import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
-import { TraceableElementDTO } from '../../common/dataservice/dto/traceableElementDTO.model';
-import { IpReportRequestDTO } from '../../common/dataservice/dto/ipReportRequestDTO.model';
-import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
+import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';
+import { IpReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipReportRequestDTO.model';
+import { QueryBuilderQueryType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
+import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
+import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 @Component({
 	selector: 'ip-inspect',
-	templateUrl: './ipInspect.html'
-  })
+	templateUrl: './ipInspect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipEmailReportComponent,
+        TipDownloadFileComponent,
+        TipZoomMemoFormComponent,
+        PartNumberFindFormComponent,
+        ProcessFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        WarehouseFindFormComponent,
+        PartGroupFindFormComponent,
+        CommodityFindFormComponent,
+        ProjectFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        ProgramFindFormComponent,
+        ContractFindFormComponent,
+        NcWorkFlowHoldStatusPromptComponent,
+        StepOrderFindFormComponent,
+        ItemMasterControlFindFormComponent,
+        CustomerFindFormComponent,
+        TipSfeClockComponent,
+        TipTwoPaneFormComponent,
+        IpTypeFindFormComponent,
+        AlternatePartFindFormComponent,
+        FracasIdentifierFindFormComponent,
+        LoginIdFindFormComponent,
+        PartCriticalityFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipSfeIncompleteOperationComponent,
+        TipNavigationBarComponent,
+        TipQaUiComponent
+    ]
+})
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -84,7 +131,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     traceBySerialGridContainer: string;
     disableProcessCodeDelete:boolean;
     findFormLoaded: any;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     stateInfoService: StateInfoService;
     disableIncludeInspectionCriteria: boolean;
     disableIncludeDetailedManagementResult: boolean;
@@ -127,7 +174,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     warningMessForSerial: string;
     warningMessForSerialRequired: string;
 
-
     keyDataList: any[];
     currentSelectedKeyData: any;
     currentSelectedKeyDataIndex: number;
@@ -142,8 +188,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     changeStatusTo: string;
     documentEditClosedCommentModel: string;
-
-
 
     @ViewChild('historyModal') historyModal: ElementRef;
     @ViewChild('inspectionProcessCodeModal') inspectionProcessCodeModal: ElementRef;
@@ -264,15 +308,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     @ViewChild('inspectionProcessCodeGridComponent') inspectionProcessCodeGridComponent: GridComponent;
 
-
-
-    constructor(public domain: IpInspectDomain, public ipInspectService: IpInspectService,
-        public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService,) {
-		super('ipInspect', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
+    constructor(public domain: IpInspectDomain, public ipInspectService: IpInspectService, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+		super('ipInspect', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router);
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        this.navigationService = tipSharedService.navigationService;
         this.stateInfoService = tipSharedService.stateInfoService;
         this.updateIpTabUrls();
     }
@@ -304,7 +345,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.allAttachmentBars = [];
         this.domain.ipTraceabilityModal = this.ipTraceabilityModal;
 
-
         this.setFlagOfIpCreationValidation(true);
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
@@ -334,8 +374,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.ipStatus.set("C", this.vari[0].COMPLETED);
         }
 
-        if (this.stateInfoService.getCurrentState().ipSelectRow) {
-            this.domain.ipSelectRow = this.stateInfoService.getCurrentState().ipSelectRow;
+        if ((this.stateInfoService.getCurrentState() as any).ipSelectRow) {
+            this.domain.ipSelectRow = (this.stateInfoService.getCurrentState() as any).ipSelectRow;
             this.domain.inspectDetails = {};
         }
         this.newRec = {};
@@ -411,7 +451,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let url = new URL(window.location.href);
         if (url && url.searchParams && url.searchParams.get("state"))  {
             let stateName = url.searchParams.get("state");
-            if (stateName.includes("app.ipinspect.ipinspectlist") && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
+            if (stateName.includes("/app/ipinspect/ipinspectlist") && this.name == 'ipInspectList' && !this.domain.ignoreUrl) {
                 this.createIPInspect();
                 this.domain.ignoreUrl = true;
             }
@@ -428,8 +468,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-
-
     getNcPwAdmin () {
         let params: pwAdminRequestDTO = {
             "loginId":      this.userData.loginId,
@@ -439,7 +477,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.ipInspectService.getNcPwAdmin(params)
             .subscribe( data => {
                 if ( data.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.ncPwAdmin = data.ncPwAdmin;
                 }
@@ -449,7 +487,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     getIpSetup() {
         this.ipInspectService.getIpSetup().subscribe( data => {
             if ( data.message ) {
-                this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                this.navigate(['error'], { "data": data.message });
             } else {
                 this.domain.ipSetup = data.ipSetup;
             }
@@ -459,8 +497,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     activate () {
         super.activate();
     }
-
-
 
     getFlagChange () {
         return this.domain.getFlagChange();
@@ -499,7 +535,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         //create update
     }
 
-
     getAllHistory(self) {
         this.showLimitedRecord = false;
         this.loadNcIpHistoryData(this.showLimitedRecord, self);
@@ -509,7 +544,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.showLimitedRecord = true;
         this.loadNcIpHistoryData(this.showLimitedRecord, self);
     }
-
 
     // Handle user selected row.
     userSelectedIpRow () {
@@ -524,13 +558,9 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }, 500);
     }
 
-
-
     itemMasterClickOk() {
         this.saveNewIpRecord();
     }
-
-
 
     // Leave history modal
     leaveHistoryModal () {
@@ -542,8 +572,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.navigateToTab();
         }
     }
-
-
 
     handleValidationErrors ( message, lookUpValidate?: boolean ) {
         let errors;
@@ -857,8 +885,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
     }
 
-
-
     async setDataForNewRecord(isInitiating?) {
         this.invalidSerialRangeMessage = "";
         this.invalidSerialRange = false;
@@ -969,8 +995,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.doFocusAndHighlight('typeCode');
     }
 
-
-
     openSerial () {
         this.setTpTrans ( "ipCreate" );
         this.getSerialNums().then(() => {
@@ -1017,8 +1041,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
         }
     }
-
-
 
     checkforNotCompeteSnOperations () {
         if (lodash.isEqual("T", this.domain.currentOperationInfo.operation.preventIfPriorIncomplete) ) {
@@ -1075,8 +1097,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.selectedSerialNumberListUpdate();
         }
     }
-
-
 
     isTraceable () {
         if ( this.isSerialized() ) {
@@ -1207,8 +1227,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return gridConfig;
     }
 
-
-
     openInpspectionProcessCodeModal () {
         if ('T' != this.userData.consolidatedSecurityGroup.itarAllowFindProcessForm) {
             this.setIpInspectMessage ( this.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED );
@@ -1319,25 +1337,21 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return columns;
     }
 
-
-
     navigateToListTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectlist', params );
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectlist'], params);
         } else {
-            this.uiRouter.stateService.go( 'app.ipinspect.ipinspectlist', params );
+            this.navigate(['/app/ipinspect/ipinspectlist'], params);
         }
     }
-
-
 
     navigateToInspTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', params );
+            this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect'], params);
         } else {
-            this.uiRouter.stateService.go( 'app.ipinspect.ipinspectinspect', params );
+            this.navigate(['/app/ipinspect/ipinspectinspect'], params);
         }
     }
 
@@ -1354,8 +1368,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
         return false;
     }
-
-
 
     ipCreateSfeClockOnCheck () {
         if ( this.domain.locus == 'SFE' ) {
@@ -1397,8 +1409,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.domain.externalDomain.refreshData = true;
         }
     }
-
-
 
     // Ip Type save
 
@@ -1468,10 +1478,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 } else {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
                         this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                        this.uiRouter.stateService.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
-                    } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect")) {
+                        this.navigate(['/app/shopfloorexecution/sfeipinspect/sfeipinspectident'], {});
+                    } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("/app/ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
-                        this.uiRouter.stateService.go( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
+                        this.navigate(['/app/ipinspect/ipinspectident'], {});
                     }
                 }
             });
@@ -1740,12 +1750,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     //Initiate IP
     initiateIPModal() {
-        if(this.tipSharedService.stateInfoService.getCurrentState().includes("app.ipinspect.ipinspectident")) {
+        if(this.tipSharedService.stateInfoService.getCurrentState().includes("/app/ipinspect/ipinspectident")) {
             this.processIPInitiate();
         } else {
             this.navigateToIdentTab(true);
         }
-        
+
     }
 
     processIPInitiate() {
@@ -1808,8 +1818,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             });
         }
     }
-
-
 
     /**Save custom element data in DB*/
     saveCustomElementsData (ipsn) {
@@ -1949,8 +1957,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.domain.ipSelectRow = record;
     }
 
-
-
     stepOrderFindFormGridClickOK(selectedRow) {
         if (selectedRow.length > 0 && selectedRow[0].workOrder) {
             this.newRec.stepOrder = selectedRow[0].stepOrder;
@@ -1978,7 +1984,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             return true;
         }
     }
-
 
     reportLayoutSet() {
         if (this.processReport.reportLayout == 'abbreviatedSummeryReport') {
@@ -2379,8 +2384,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         });
     }
 
-
-
     updateRecordLockWithNewSession(moduleCode, lockSn) {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -2388,7 +2391,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-
 
         return firstValueFrom(this.ipInspectService.updateRecordLockWithNewSession(params)).then(data => {
             if (data) {
@@ -2401,8 +2403,6 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             }
         });
     }
-
-
 
     skipLotModalSkipClicked() {
         this.domain.ipDto.ipSkipLotRecord = this.ipSkipLotRecordActual;
@@ -2419,15 +2419,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (!flag) {
             this.domain.ncHoldStatusWorkflow = true;
         }
-        if (!flag && this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect.ipinspectident")) {
+        if (!flag && this.tipSharedService.stateInfoService.stateInfo.currentState.includes("/app/ipinspect/ipinspectident")) {
             this.domain.dispatchEvent('IP_RECORD_CHANGED');
         }
         setTimeout(() => {
             this.findFormLoaded.ncWorkflow = false;
         }, 0);
     }
-
-
 
     startStampClickEvent(element) {
         if (element.elementType == 'datetimewithstamp') {
@@ -2446,10 +2444,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     updateIpTabUrls(fromSfe: boolean = false): void {
-        this.ipTabUrlMap.set("ipListing", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectlist" : "app.ipinspect.ipinspectlist"); 
-        this.ipTabUrlMap.set("ipIdentification", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectident" : "app.ipinspect.ipinspectident"); 
-        this.ipTabUrlMap.set("ipInspection", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" : "app.ipinspect.ipinspectinspect"); 
-        this.ipTabUrlMap.set("ipResult", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" : "app.ipinspect.ipinspectresult"); 
+        this.ipTabUrlMap.set("ipListing", fromSfe ? "/app/shopfloorexecution/sfeipinspect/sfeipinspectlist" : "/app/ipinspect/ipinspectlist"); 
+        this.ipTabUrlMap.set("ipIdentification", fromSfe ? "/app/shopfloorexecution/sfeipinspect/sfeipinspectident" : "/app/ipinspect/ipinspectident"); 
+        this.ipTabUrlMap.set("ipInspection", fromSfe ? "/app/shopfloorexecution/sfeipinspect/sfeipinspectinspect" : "/app/ipinspect/ipinspectinspect"); 
+        this.ipTabUrlMap.set("ipResult", fromSfe ? "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult" : "/app/ipinspect/ipinspectresult"); 
+    }
+
+    navigateToIpTab(tabKey: string): void {
+        const stateUrl = this.ipTabUrlMap.get(tabKey);
+        if (stateUrl) {
+            const routePath = stateUrl;
+            this.navigate([routePath]);
+        }
     }
 
     showReversalCommentModalAndChangeStatus() {
@@ -2546,10 +2552,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     onDoneClick() {
         if (this.domain.stateToReturn) {
-            this.tipSharedService.uiRouter.stateService.go(
-                this.domain.stateToReturn, 
-                {"sessionSn": this.domain.sessionSn},
-            );
+            const routePath = this.convertStateToRoute(this.domain.stateToReturn);
+            this.navigate([routePath], {"sessionSn": this.domain.sessionSn});
             this.domain.stateToReturn = null;
             this.domain.ipsn = null;
             this.domain.ipSelectRow = null;
@@ -2562,7 +2566,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (ncsn) {
             hideModal(this.historyModal.nativeElement);
             setTimeout(() => {
-                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
+                this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "isHistoryModalOpen": true });
             }, 0);
         }
     }
@@ -2579,7 +2583,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     hidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.ipinspect.ipinspectlist';
+        return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/ipinspect/ipinspectlist';
      }
 
     navigationClicked(data): void {

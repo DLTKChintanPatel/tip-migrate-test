@@ -1,4 +1,4 @@
-import { UpdateKind } from "src/sm_client/app/types/tipBasicTypes";
+import { UpdateKind } from "../../../types/tipBasicTypes";
 import { AttachmentRequestDTO } from "./attachmentRequestDTO.model";
 
 export interface AttachmentUpdateRequestDTO extends AttachmentRequestDTO{

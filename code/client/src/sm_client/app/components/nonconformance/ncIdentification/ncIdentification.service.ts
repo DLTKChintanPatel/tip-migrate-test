@@ -1,4 +1,3 @@
-// LINT_TAG D9839E283AF929DA47068A0FF75B736AA8FB4ADB0E4B60ADC806E4E6AC6831A2
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -36,7 +35,7 @@ import { ValidateSerialNumbersRequestDTO } from "src/sm_client/app/common/datase
 import { WorkCenterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GetWorkOrderOperationStepsForMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import { NcSerialListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialListRequestDTO.model";
 import { NclineListDTO } from "src/sm_client/app/common/dataservice/dto/nclineListDTO.model";
@@ -322,8 +321,7 @@ export class NcIdentificationService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -467,8 +465,7 @@ export class NcIdentificationService {
                 "dataType":     'string',
                 "width":        '100',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -519,8 +516,7 @@ export class NcIdentificationService {
                 "validationRules": [ { "type": "required", "message": lang["QUANTITY_NOT_EMPTY"] } ],
                 "dataType":        'number',
                 "allowEditing":    !isTraceBySerial
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -570,8 +566,7 @@ export class NcIdentificationService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }];
 
         return columns;
     }
@@ -639,8 +634,7 @@ export class NcIdentificationService {
                 "dataField": 'lineQty',
                 "caption":   lang["QUANTITY"],
                 "width":     110
-            },
-        ];
+            }];
         return columns;
     }
 

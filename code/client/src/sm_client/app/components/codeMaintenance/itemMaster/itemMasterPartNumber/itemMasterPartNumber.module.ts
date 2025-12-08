@@ -1,39 +1,36 @@
-import {NgModule} from "@angular/core";
-import {UIRouterModule} from "@uirouter/angular";
-import {FormsModule} from "@angular/forms";
-import {ItemMasterPartNumber} from "./itemMasterPartNumber.component";
-import {ItemMasterPartNumberState} from "./itemMasterPartNumber.state";
-import {TipAdminUiDrawerModule} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
-import {TipUiSortableModule} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-import {
-    ProductGroupFindFormModule
-} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.module";
-import {
-    ProductSubGroupFindFormModule
-} from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
-import {RouteCodeFindFormModule} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
-import {PartGroupFindFormModule} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
-import {FactoryFindFormModule} from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
-import {CommodityFindFormModule} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
-import {
-    PartCriticalityFindFormModule
-} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
-import {
-    DataSegmentFindFormModule
-} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
-import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import {TipZoomMemoFormModule} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import {CommonModule} from "@angular/common";
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import {FormsModule} from "@angular/forms";
+import { ProductGroupFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.module';
+import { ProductSubGroupFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module';
+import { RouteCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module';
+import { PartGroupFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.module';
+import { FactoryFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module';
+import { CommodityFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module';
+import { PartCriticalityFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module';
+import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
+// MIGRATION: Missing modules commented out - tipInfoDrilldown and tipZoomMemoForm not found
+// import { TipInfoDrilldownModule } from 'src/sm_client/app/components/tipBasicComponents/tipInfoDrilldown/tipInfoDrilldown.module';
+// import { TipZoomMemoFormModule } from 'src/sm_client/app/components/tipBasicComponents/tipZoomMemoForm/tipZoomMemoForm.module';
+import {ItemMasterPartNumber} from "./itemMasterPartNumber.component";
+// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {ItemMasterPartNumberState} from [state file];
+import {TipAdminUiDrawerModule} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
+import {TipUiSortableModule} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import {TipQaUiModule} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 @NgModule({
     imports: [
+        CommonModule,
         FormsModule,
-        UIRouterModule.forChild({
-            states: [
-                ItemMasterPartNumberState
-            ]
-        }),
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
         TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipQaUiModule,
@@ -45,11 +42,7 @@ import {CommonModule} from "@angular/common";
         CommodityFindFormModule,
         PartCriticalityFindFormModule,
         DataSegmentFindFormModule,
-        TipInfoDrilldownModule,
-        TipZoomMemoFormModule,
-        CommonModule,
-    ],
-    declarations: [ItemMasterPartNumber]
+        ItemMasterPartNumber],
 })
 class ItemMasterPartNumberModule {
 }

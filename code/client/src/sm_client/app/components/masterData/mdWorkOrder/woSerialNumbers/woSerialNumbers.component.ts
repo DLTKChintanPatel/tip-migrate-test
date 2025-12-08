@@ -1,19 +1,27 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOSerialNumbersService } from "./woSerialNumbers.service";
-import  $log from 'hlog';
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SnTransCurr } from "src/sm_client/app/common/dataservice/domain/snTransCurr.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 @Component({
     selector: 'work-order-serial-numbers',
-    templateUrl: './woSerialNumbers.html'
-})
+    templateUrl: './woSerialNumbers.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridComponent,
+        FormsModule
+    ],})
 export class WOSerialNumbersComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     woSerialNumbersGridContainer: string;
@@ -26,8 +34,8 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
 
     @ViewChild(GridComponent) woSerialNumbersGridComponent: GridComponent;
 
-    constructor(private woSerialNumbersService: WOSerialNumbersService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
-        super("woSerialNumbers", domain, tipSharedService);
+    constructor(private woSerialNumbersService: WOSerialNumbersService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+        super("woSerialNumbers", domain, tipSharedService, router);
     }
     
     ngOnInit(): void {
@@ -43,7 +51,6 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
             this.loadSerialNumbers();
         });
 
-        
     }
 
     ngAfterViewInit(): void {
@@ -71,7 +78,6 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
 
         this.loadSerialNumbers();
     }
-
 
     loadSerialNumbers(): void {
         super.activate();
@@ -110,7 +116,7 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
         };
      
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         return gridConfig;
     }
@@ -124,9 +130,9 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
 
             this.woSerialNumbersService.getWoSerialNumbers(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigate(['error'], { "data": data.message });
                     } else {
                         this.woSerialNumbersGridData = data.snTransCurrList;
                     }

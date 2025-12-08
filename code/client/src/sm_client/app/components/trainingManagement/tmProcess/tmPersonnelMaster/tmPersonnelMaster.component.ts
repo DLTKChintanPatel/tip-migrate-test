@@ -2,21 +2,26 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TmPersonnelMasterCommonController } from './tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmPersonnelMasterService } from './tmPersonnelMaster.svc';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { TmPersonnelAudit } from '../../../../common/dataservice/domain/tmPersonnelAudit.model';
-import { TmPersonnelBumAudit } from '../../../../common/dataservice/domain/tmPersonnelBumAudit.model';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TmPersonnelAudit } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelAudit.model';
+import { TmPersonnelBumAudit } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelBumAudit.model';
 import { CodeMaintenanceDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
 import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterSaveUpdateDTO.model';
@@ -28,7 +33,16 @@ import { TipNavigationEvent } from '../../../tipBasicComponents/tip-nav-bar/tip-
 
 @Component({
     selector: 'tm-personnel-master',
-    templateUrl: './tmPersonnelMaster.html'
+    templateUrl: './tmPersonnelMaster.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        PersonnelToSkillRelPromptComponent,
+        GridComponent
+    ],
 })
 export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -45,8 +59,8 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     commentSectionShow: boolean;
     commentText: string;
 
-    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
-        super('tmPersonnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService);
+    constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService, router: Router) {
+        super('tmPersonnelMaster', tmPersonnelMasterDomain, tmPersonnelMasterService, tipSharedService, router);
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
         this.tmPmHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PM_HISTORY_LIST_GRID_CONTAINER;

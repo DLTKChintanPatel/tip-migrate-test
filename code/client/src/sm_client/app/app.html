@@ -48,7 +48,7 @@
                     </li>
                  </ul>
                 </div>
-                <a uiSref="app.documentviewer.documentviewerquery" class="header-icon">
+                <a [routerLink]="['/app/documentviewer/documentviewerquery']" class="header-icon">
                     <span class="glyphicon glyphicon glyphicon-open-file" title="{{vari?.[0]?.DOCUMENT_VIEWER}}" ></span>
                 </a>
                 <a   data-toggle="modal" (click)="showBusinessUnitInfo()" class="header-icon">
@@ -248,9 +248,7 @@
                     </li>
 
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AM') && showModuleToUser('AM')">
-                        <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
-                        <!-- <a uiSref="app.auditprocess.auditlist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/audit_management.png" title="Audit Management">
                             </span>
@@ -488,7 +486,8 @@
                     <!-- Added in attempt to fix chrome autofill -->
                     <input id='app3' type="password" autocomplete="new-password" style="visibility: hidden; position: absolute; top: -10000px" />
                     <!-- BEGIN ACTUAL CONTENT -->
-                    <app-state></app-state>
+                    <!-- MIGRATION: Replaced <app-state></app-state> with Angular Router -->
+                    <router-outlet></router-outlet>
                     <!-- END ACTUAL CONTENT -->
                 </div>
             </div>
@@ -636,7 +635,7 @@
                                     <label *ngIf="ul.name">{{ul.name}}</label>
                                     <ng-container *ngFor="let li of ul.li">
                                     <li *ngIf="li.isVisible">
-                                        <a [uiSref]="li.url" [uiParams]="{ accessType: li.accessType, module: li.module }" (click)="updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                        <a (click)="navigateToMenuItem(li); updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                     </li>
                                     </ng-container>
                                 </ul>

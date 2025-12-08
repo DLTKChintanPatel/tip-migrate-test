@@ -35,27 +35,27 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_manufacturer_query" class="inner_tab wrap-lablel"
-                    uiSref="app.codemaintenance.manufacturer.manufacturerquery" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/codemaintenance/manufacturer/manufacturerquery']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].SM_QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_manufacturer_list" class="inner_tab wrap-lablel"
-                    uiSref="app.codemaintenance.manufacturer.manufacturerlist" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/codemaintenance/manufacturer/manufacturerlist']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
+            <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_manufacturer_form" class="inner_tab wrap-lablel"
-                    uiSref="app.codemaintenance.manufacturer.manufacturerformview" aria-controls="tab_disposition"
+                    [routerLink]="['/app/codemaintenance/manufacturer/manufacturerformview']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].MANUFACTURER}}
                 </a>
             </li>
         </ul>
-        <ui-view></ui-view>
+        <router-outlet></router-outlet>
     </div>
 </div>
 
