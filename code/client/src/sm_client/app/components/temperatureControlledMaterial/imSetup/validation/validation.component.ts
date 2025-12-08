@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -62,6 +62,21 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
 
         this.domain = imSetupDomain;
         this.validationService = validationService;
+
+        // Connect viewChild signals to LazyLoadedChildHelper
+        effect(() => {
+            const notificationComponent = this.notificationTemplateFindFormChild();
+            if (notificationComponent) {
+                this.notificationTemplateFindForm.componentSetter(notificationComponent);
+            }
+        });
+
+        effect(() => {
+            const locationComponent = this.locationFindFormChild();
+            if (locationComponent) {
+                this.locationFindForm.componentSetter(locationComponent);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -71,6 +86,22 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         this.domain.currentSelectedRecord.stockRoomLocationValidate = this.domain.currentSelectedRecord.stockRoomLocationValidate || "O";
         this.moduleType = 'TCM';
         this.loadExcludedLoactionList();
+        // Update signal to ensure correct read-only state
+        this.updateIsFieldReadOnlySignal();
+        // Force immediate change detection
+        this.cdr.detectChanges();
+
+        // Listen for domain state changes (e.g., when creating new record while already on this tab)
+        this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
+            this.updateIsFieldReadOnlySignal();
+            this.cdr.detectChanges();
+        });
+
+        // Additional delayed check to handle async initialization timing issues
+        setTimeout(() => {
+            this.updateIsFieldReadOnlySignal();
+            this.cdr.detectChanges();
+        }, 0);
     }
 
     ngOnDestroy(): void {
@@ -150,6 +181,8 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         if (this.domain.excludedLocationGridData.length > 0) {
             this.selectRow(0);
         }
+        this.domain.recordEdited = true;
+        this.updateIsFieldReadOnlySignal();
         this.cdr.markForCheck();
     }
 
@@ -159,7 +192,10 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         };
         this.domain.excludedLocationGridData.push(newLocation);
         this.domain.isAddingNewLocateCode = true;
+        this.domain.recordEdited = true;
+        this.updateIsFieldReadOnlySignal();
         this.selectRow(this.domain.excludedLocationGridData.length - 1);
+        this.cdr.markForCheck();
     }
 
     insertMultipleLocationCode() {
@@ -193,10 +229,14 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
             if (this.domain.isAddingNewLocateCode && this.updatingIndex() == this.domain.excludedLocationGridData.length - 1) {
                 this.domain.isAddingNewLocateCode = false;
             }
+            this.domain.recordEdited = true;
+            this.updateIsFieldReadOnlySignal();
         } else {
             selectedRows.forEach(row => {
                 this.domain.excludedLocationGridData.push(row);
             });
+            this.domain.recordEdited = true;
+            this.updateIsFieldReadOnlySignal();
         }
         this.cdr.markForCheck();
     }
@@ -204,6 +244,9 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     notificationTemplateGridClickOK(rows) {
         if (rows) {
             this.domain.currentSelectedRecord.matlOverConsNotifTemplate = rows.description;
+            this.domain.recordEdited = true;
+            this.updateIsFieldReadOnlySignal();
+            this.cdr.markForCheck();
         }
     }
 
@@ -227,6 +270,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     updateFormProperty(property: string, value: any): void {
         this.domain.currentSelectedRecord[property] = value;
         this.domain.recordEdited = true;
+        this.updateIsFieldReadOnlySignal();
         this.cdr.markForCheck();
     }
 

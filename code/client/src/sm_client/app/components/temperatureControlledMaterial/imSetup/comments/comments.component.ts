@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef, ChangeDetectionStrategy} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -40,6 +40,16 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
 
         this.commentsService = commentsService;
         this.domain = imSetupDomain;
+
+        // Reinitialize attachment bar when viewChild updates (e.g., when navigating back to tab)
+        effect(() => {
+            const attachmentBar = this.commentsAttachmentBar();
+            if (attachmentBar) {
+                // Ensure attachment bar is set up when component becomes visible
+                // setCommentsAttachSettings() already calls detectChanges()
+                this.setCommentsAttachSettings();
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -51,7 +61,21 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
             this.loadMemoText(this.domain.currentSelectedRecord.commentsMtsn);
             this.setCommentsTextEditor();
             this.setCommentsAttachSettings();
+            this.updateIsFieldReadOnlySignal();
+            this.cdr.detectChanges();
         });
+
+        // Update signal to ensure correct read-only state
+        this.updateIsFieldReadOnlySignal();
+        // Force immediate change detection
+        this.cdr.detectChanges();
+
+        // Additional delayed check to ensure attachment bar is fully initialized
+        setTimeout(() => {
+            this.updateIsFieldReadOnlySignal();
+            this.setCommentsAttachSettings();
+            this.cdr.detectChanges();
+        }, 100);
     }
 
     ngOnDestroy(): void {
@@ -61,11 +85,33 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
     ngAfterViewInit(): void {
         this.setCommentsTextEditor();
         this.setCommentsAttachSettings();
+
+        // Multiple change detection passes to ensure attachment bar fully initializes
+        // First pass: immediate
+        setTimeout(() => {
+            this.setCommentsAttachSettings();
+            this.cdr.detectChanges();
+        }, 0);
+
+        // Second pass: after view is fully rendered
+        setTimeout(() => {
+            this.setCommentsAttachSettings();
+            this.cdr.detectChanges();
+        }, 100);
+
+        // Third pass: final check to ensure attachments are loaded
+        setTimeout(() => {
+            this.setCommentsAttachSettings();
+            this.cdr.detectChanges();
+        }, 200);
     }
 
     setCommentsAttachSettings() {
+        // Update read-only signal before creating settings
+        this.updateIsFieldReadOnlySignal();
+
         const settings: TipAttachmentSettings = {
-            "isViewOnly": this.isFieldReadOnly(),
+            "isViewOnly": this.isFieldReadOnlySignal(),
             "moduleType": "TCM",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
@@ -81,18 +127,22 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
         if (attachmentBar) {
             this.domain.allAttachmentBarComponents = [attachmentBar];
         }
-        this.cdr.markForCheck();
+        // Use detectChanges instead of markForCheck to force immediate update
+        // This is critical for attachment bar to display attachments from copied revisions
+        this.cdr.detectChanges();
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRecord.commentsAttachmentGrp = attachmentGrp;
         this.domain.recordEdited = true;
+        this.updateIsFieldReadOnlySignal();
     }
 
     updateTcmParamsCommentsText() {
         if (!this.memoLoading() && this.domain.actualCommentsText != this.domain.commentsText) {
             this.domain.commentsTextUpdated = true;
             this.domain.recordEdited = true;
+            this.updateIsFieldReadOnlySignal();
         }
     }
 
@@ -116,7 +166,9 @@ export class Comments extends ImSetupCommonController implements OnInit, OnDestr
     }
 
     loadMemoText(mtsn) {
-        if (this.domain.recordEdited) {
+        // Only skip loading if comments have actually been edited by the user
+        // This allows loading comments from previous revision when creating new record
+        if (this.domain.recordEdited && this.domain.commentsTextUpdated) {
             return;
         }
         let memoTextReqDto = {

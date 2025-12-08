@@ -9,7 +9,7 @@
                    [ngModel]="domain.currentSelectedRecord.autoGenLabel"
                    (ngModelChange)="onCheckboxChange('autoGenLabel', $event)"
                    (focus)="helpModalListener(vari[0].AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION, 'Auto_Generate_Label_File_When_Performing_A_Transaction')"
-                   [disabled]="isFieldReadOnly()">
+                   [disabled]="isFieldReadOnlySignal()">
         </div>
     </div>
     <div class="row">
@@ -20,7 +20,7 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel">{{vari[0].STOCK_ROOM}}</label>
-                            <input id="stockRoomTcm" [disabled]="isFieldReadOnly()" type="text" class="form-control"
+                            <input id="stockRoomTcm" [disabled]="isFieldReadOnlySignal()" type="text" class="form-control"
                                    [ngModel]="domain.currentSelectedRecord.stockRoom"
                                    (ngModelChange)="onTextInputChange('stockRoom', $event)"
                                    capitalize="true" maxlength="2"
@@ -41,7 +41,7 @@
                                    (ngModelChange)="onTextInputChange('gtype', $event)"
                                    capitalize="true" name="none"
                                    autocomplete="off" maxlength="4"
-                                   [disabled]="isFieldReadOnly()" (blur)="getGtLocationsList()"
+                                   [disabled]="isFieldReadOnlySignal()" (blur)="getGtLocationsList()"
                                    (focus)="helpModalListener(vari[0].ASSET_TYPE, 'Asset_Type')">
                             <span (click)="openAssetTypeFindForm()"
                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px"
@@ -56,7 +56,7 @@
                             <select id="stockRoomLocation"
                                     [ngModel]="domain.currentSelectedRecord.stockRoomLocation"
                                     (ngModelChange)="onSelectChange('stockRoomLocation', $event)"
-                                    class="form-control" [disabled]="isFieldReadOnly()">
+                                    class="form-control" [disabled]="isFieldReadOnlySignal()">
                                 @for (temp of gtLocations(); track temp.location) {
                                     <option value="{{temp.location}}">{{temp.locationDesc}}</option>
                                 }
@@ -78,14 +78,14 @@
                             <input id='activation2' type="radio" value="L"
                                    [ngModel]="domain.currentSelectedRecord.defaultTotalQtyToAllocate"
                                    (ngModelChange)="onRadioChange('defaultTotalQtyToAllocate', $event)"
-                                   [disabled]="isFieldReadOnly()" name="defaultTotalQtyToAllocate">
+                                   [disabled]="isFieldReadOnlySignal()" name="defaultTotalQtyToAllocate">
                             <label class="ng-binding">{{vari[0].LOWER_LEVEL_QUANTITY}}</label>
                         </div>
                         <div class="col-xs-12">
                             <input id='activation3' type="radio" value="Z"
                                    [ngModel]="domain.currentSelectedRecord.defaultTotalQtyToAllocate"
                                    (ngModelChange)="onRadioChange('defaultTotalQtyToAllocate', $event)"
-                                   [disabled]="isFieldReadOnly()" name="defaultTotalQtyToAllocate">
+                                   [disabled]="isFieldReadOnlySignal()" name="defaultTotalQtyToAllocate">
                             <label class="ng-binding">{{vari[0].DEFAULT_TO_ZERO}}</label>
                         </div>
                     </div>

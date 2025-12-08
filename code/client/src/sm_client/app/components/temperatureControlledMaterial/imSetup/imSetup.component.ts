@@ -100,20 +100,24 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord.revision = maxRevision + 1;
+                        this.cdr.markForCheck();
                         this.startNewSetup();
                     }
                 });
         } else if (maxRevision == 0) {
             this.domain.currentSelectedRecord = this.getDefaultSetup();
+            this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
             this.domain.currentSelectedRecord.commentsMtsn = 0;
             this.domain.currentSelectedRecord.commentsAttachmentGrp = 0;
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.domain.isRevisionNew = true;
+            this.cdr.markForCheck();
             this.startNewSetup();
         } else {
             this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
             this.domain.currentSelectedRecord.revision = maxRevision + 1;
             this.domain.isRevisionNew = true;
+            this.cdr.markForCheck();
             this.startNewSetup();
         }
     }
@@ -131,8 +135,20 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
     }
 
     startNewSetup() {
+        this.domain.newRecord = true;
         this.domain.recordEdited = true;
-        this.navToTab("activation");
+        this.updateIsFieldReadOnlySignal();
+        this.cdr.detectChanges();
+
+        // Dispatch event to notify child components of state change
+        // This is critical when already on the activation tab (router won't reload component)
+        this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
+
+        // Ensure domain state is fully set before navigating
+        // This gives child components the correct state when they initialize
+        setTimeout(() => {
+            this.navToTab("activation");
+        }, 0);
     }
 
     cancelChanges() {
@@ -140,9 +156,11 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
             this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
             this.domain.excludedLocationGridData = this.domain.previousExcludedLocationGridData.slice();
             this.domain.isAddingNewLocateCode = false;
+            this.domain.newRecord = false;
             this.domain.recordEdited = false;
             this.domain.actualCommentsText = "";
             this.domain.commentsTextUpdated = false;
+            this.updateIsFieldReadOnlySignal();
             this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
             this.cdr.markForCheck();
         });
@@ -238,12 +256,14 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                             this.updateDmWhereUsedList();
                             this.domain.originalGridData.unshift(data.imSetup);
                             this.domain.currentSelectedRecord = data.imSetup;
+                            this.domain.newRecord = false;
                             this.domain.recordEdited = false;
                             this.domain.commentsTextUpdated = false;
                             this.domain.excludedLocationGridData = data.locateCodeList.map((element) => {
                                 return {"locateCode": element};
                             });
                             this.domain.activeSelectedRevision = this.domain.currentSelectedRecord.revision;
+                            this.updateIsFieldReadOnlySignal();
                             this.domain.dispatchEvent('IM_REVISION_HISTORY_RECORD_CHANGED');
                             this.cdr.markForCheck();
                         }

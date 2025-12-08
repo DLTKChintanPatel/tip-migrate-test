@@ -8,7 +8,7 @@
                 <dx-html-editor id='commentsHTMLEditor1' #commentsTextEditor
                                 [value]="domain.commentsText"
                                 (onValueChanged)="onCommentsTextChange($event.value)"
-                                [readOnly]="isFieldReadOnly()">
+                                [readOnly]="isFieldReadOnlySignal()">
                 </dx-html-editor>
             </div>
             <tip-attachment-bar #commentsAttachment

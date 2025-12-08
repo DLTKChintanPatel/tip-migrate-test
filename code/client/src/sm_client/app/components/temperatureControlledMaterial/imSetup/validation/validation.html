@@ -27,15 +27,15 @@
                             <div class="col-md-6">
                                 <div class="pull-right">
                                     <button id='validationButton1' class="btn btn-md btn-sm btn-primary ng-binding"
-                                            [disabled]="isFieldReadOnly() || domain.isAddingNewLocateCode"
+                                            [disabled]="isFieldReadOnlySignal() || domain.isAddingNewLocateCode"
                                             (click)="insertMultipleLocationCode()">
                                         {{vari[0].INSERT_MULTIPLE}}
                                     </button>
-                                    <button id='validationButton2' class="btn" [disabled]="isFieldReadOnly() || domain.isAddingNewLocateCode"
+                                    <button id='validationButton2' class="btn" [disabled]="isFieldReadOnlySignal() || domain.isAddingNewLocateCode"
                                             (click)="addLocationCode()">
                                         <i class="glyphicon glyphicon-plus noMargin"></i>
                                     </button>
-                                    <button id='validationButton3' class="btn" [disabled]="isFieldReadOnly() || !allSelectedLocation().length"
+                                    <button id='validationButton3' class="btn" [disabled]="isFieldReadOnlySignal() || !allSelectedLocation().length"
                                             (click)="deleteLocationCode()">
                                         <i class="glyphicon glyphicon-minus noMargin"></i>
                                     </button>
@@ -67,7 +67,7 @@
                                         [ngModel]="domain.currentSelectedRecord.toolNumValidate"
                                         (ngModelChange)="onSelectChange('toolNumValidate', $event)"
                                         class="form-control"
-                                        [disabled]="isFieldReadOnly()"
+                                        [disabled]="isFieldReadOnlySignal()"
                                         (focus)="helpModalListener(vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:4')">
                                     @for (temp of olnvOptions; track temp) {
                                         <option value="{{temp}}">{{temp}}</option>
@@ -81,7 +81,7 @@
                                 <select id='validationDropdown2'
                                         [ngModel]="domain.currentSelectedRecord.locateCodeValidate"
                                         (ngModelChange)="onSelectChange('locateCodeValidate', $event)"
-                                        class="form-control" [disabled]="isFieldReadOnly()"
+                                        class="form-control" [disabled]="isFieldReadOnlySignal()"
                                         (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:5')">
                                     @for (temp of olnvOptions; track temp) {
                                         <option value="{{temp}}">{{temp}}</option>
@@ -95,7 +95,7 @@
                                 <select id='validationDropdown3'
                                         [ngModel]="domain.currentSelectedRecord.stockRoomLocationValidate"
                                         (ngModelChange)="onSelectChange('stockRoomLocationValidate', $event)"
-                                        class="form-control" [disabled]="isFieldReadOnly()">
+                                        class="form-control" [disabled]="isFieldReadOnlySignal()">
                                     @for (temp of olnvOptions; track temp) {
                                         <option value="{{temp}}">{{temp}}</option>
                                     }
@@ -111,7 +111,7 @@
         <div class="col-sm-6">
             <div class="row">
                 <label>
-                    <input id='validation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
+                    <input id='validation1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnlySignal()"
                            [ngModel]="domain.currentSelectedRecord.reqToolNum"
                            (ngModelChange)="onCheckboxChange('reqToolNum', $event)"
                            (focus)="helpModalListener(vari[0].REQUIRE_AN_INVENTORY_MASTER_STORAGE_LOCATION_ASSET_NUMBER, 'Require_An_Inventory_Master_Storage_Location', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:6')"
@@ -121,7 +121,7 @@
             </div>
             <div class="row">
                 <label>
-                    <input id='validation2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
+                    <input id='validation2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnlySignal()"
                            [ngModel]="domain.currentSelectedRecord.matlAllocProjectValidate"
                            (ngModelChange)="onCheckboxChange('matlAllocProjectValidate', $event)"
                            (focus)="helpModalListener(vari[0].ACTIVATE_MATERIAL_ALLOCATION_PROJECT_VALIDATION, 'Activate_Material_Allocation_Project_Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:7')">
@@ -136,14 +136,14 @@
                 </div>
                 <div class="col-sm-6">
 					<span>
-						<input id='validation3' type="text" class="form-control" [disabled]="isFieldReadOnly()"
+						<input id='validation3' type="text" class="form-control" [disabled]="isFieldReadOnlySignal()"
                                [ngModel]="domain.currentSelectedRecord.matlOverConsNotifTemplate"
                                (ngModelChange)="onTextInputChange('matlOverConsNotifTemplate', $event)"
                                name="none"
                                autocomplete="off"
                                maxlength="100"
                                (focus)="helpModalListener(vari[0].MATERIAL_OVER_CONSUMPTION_NOTIFICATION_TEMPLATE, 'Material_Over_Consumption_Notification_Template')">
-						@if (!isFieldReadOnly()) {
+						@if (!isFieldReadOnlySignal()) {
                             <span (click)="openNotificationTemplateFindForm()"
                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                   class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -156,7 +156,7 @@
     <!-- DDD 8/15/19: Jim asked to hide this since we added new params in TCM_PWADMIN for issue #37162 -->
     <!-- <div class="row margin-btn-rows">
         <div class="col-md-12">
-            <label><div dx-check-box="{value: true,bindingOptions:{ disabled: 'isFieldReadOnly()' }, text: vari[0].ALLOW_ENTRY_OF_SHELF_LIFE_EXPIRATION_DATE_FIELD}"
+            <label><div dx-check-box="{value: true,bindingOptions:{ disabled: 'isFieldReadOnlySignal()' }, text: vari[0].ALLOW_ENTRY_OF_SHELF_LIFE_EXPIRATION_DATE_FIELD}"
                 class="dx-check-box-font-fix" [(ngModel)]="domain.currentSelectedRecord.allowShelfLifeExpirationEntry"></div></label>
         </div>
     </div> -->
@@ -165,7 +165,7 @@
 <ng-template #locationCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        @if (!isFieldReadOnly()) {
+        @if (!isFieldReadOnlySignal()) {
             <i class="fa fa-ellipsis-v absolute-icon-middle-right"
                (click)="insertSingleLocationCode(options.rowIndex)">
             </i>
@@ -179,7 +179,7 @@
                      [inputAttr]="{'style': 'text-transform: uppercase'}"
                      (onValueChanged)="onLocationCodeValueChanged($event, options.row.rowIndex)">
         </dx-text-box>
-        @if (!isFieldReadOnly()) {
+        @if (!isFieldReadOnlySignal()) {
             <i class="fa fa-ellipsis-v absolute-icon-middle-right"
                (click)="insertSingleLocationCode(options.rowIndex)">
             </i>
