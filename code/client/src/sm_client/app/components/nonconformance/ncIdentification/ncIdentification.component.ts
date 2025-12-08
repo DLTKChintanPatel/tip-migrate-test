@@ -612,6 +612,34 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 //TDOO Migration Check after migrating sfe non conformance
                 $("#sfeNonconformance").addClass("active");
             }, 20);
+
+            // Performance optimization (TFS-2528864): Check if record is already loaded
+            const currentNcData = this.domain.getNcData();
+            const isAlreadyLoaded = currentNcData &&
+                                   currentNcData.ncRecord &&
+                                   currentNcData.ncRecord.ncsn === this.ncsn &&
+                                   currentNcData.ncRecord.businessUnit === this.userData.businessUnit;
+
+            if (isAlreadyLoaded) {
+                // Use cached data instead of making API call
+                this.ncData = currentNcData;
+                this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                this.domain.setNcType(this.ncType);
+                this.domain.ncTypeObject = this.ncType;
+                this.ncRecord = this.ncData.ncRecord;
+                this.setHoldRelData();
+                super.setHeaderInfo(this.ncRecord);
+                this.updateWithNcRecord(this.ncRecord);
+                this.stepQty = currentNcData.stepQty;
+                this.setAccess();
+                this.initUISortingOptions();
+                this.loadNcIdentificationData();
+                this.getWorkOrder();
+                this.getAssociatedWo();
+                this.serialMasterList = this.ncData.serialMaster;
+                return;
+            }
+
             let request: NonconformanceGetRequestDTO = {
                 "loginId":        this.userData.loginId,
                 "businessUnit":   this.userData.businessUnit,
@@ -4854,6 +4882,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
+            // TFS-2528864: Add null/undefined checks to prevent 400 errors
+            // Validate that all required fields have values
+            if (!this.ncRecord.ncPo || this.ncRecord.ncLn == null || this.ncRecord.releaseNum == null) {
+                return;
+            }
+
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -8324,9 +8358,15 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 	}
 	
     isValidPo(): Promise<boolean> {
+		// TFS-2528864: Add null/undefined checks to prevent 400 errors
+		// Return false immediately if any PO field is missing
+		if (!this.ncRecord.ncPo || this.ncRecord.ncLn == null || this.ncRecord.releaseNum == null) {
+			return Promise.resolve(false);
+		}
+
 		let params = {
 			"businessUnit": this.userData.businessUnit,
-			"poNumber":     (this.ncRecord.ncPo)?.toUpperCase(),
+			"poNumber":     (this.ncRecord.ncPo).toUpperCase(),
 			"poLine":       this.ncRecord.ncLn,
 			"releaseNum":   this.ncRecord.releaseNum
 		};
@@ -8335,10 +8375,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 			.then(data => {
 				if(isNullOrEmptyZeroAsNotNull(data.supplier)) {
 					isValidPoNumber = false;
-				} 
+				}
 				return isValidPoNumber;
 			})
-		 
+			.catch(error => {
+				return false; // Return false on error instead of propagating
+			});
 	}
 
     updateSupplierAndSiteCodeField(isFirstCall: boolean = false, data?: any) {
