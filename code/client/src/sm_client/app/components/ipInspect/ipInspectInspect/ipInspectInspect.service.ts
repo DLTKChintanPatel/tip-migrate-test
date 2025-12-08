@@ -641,12 +641,6 @@ export  class IpInspectInspectService {
                 "dataType":  'date',
                 "caption":   lang["DATE_CAPTURE"]
             },
-            // {
-            //     alignment: "center",
-            //     dataField: '',
-            //     caption: lang.CAUSE_CODE,
-            //     visible: ( ipType.allowCauseCode == 'T') ? true : false,
-            // },
             {
                 "alignment":    "center",
                 "dataField":    'defectLocation',
@@ -911,6 +905,36 @@ export  class IpInspectInspectService {
                 "caption":      lang['QUANTITY_OR_PERCENTAGE']
             }
         ];
+
+        // Conditionally add Cause Code column if enabled in IP Type
+        if (ipType?.allowCauseCode == 'T') {
+            // Find the index of dateCapture column to insert Cause Code after it
+            const dateCaptureIndex = columns.findIndex((col: any) => col.dataField === 'dateCapture');
+            const insertIndex = dateCaptureIndex >= 0 ? dateCaptureIndex + 1 : columns.length;
+
+            columns.splice(insertIndex, 0, {
+                "alignment": "center",
+                "dataField": 'causeCode',
+                "caption": lang["CAUSE_CODE"],
+                "allowEditing": true,
+                "lookup": {
+                    "dataSource": (options) => {
+                        let causeCodeList = lodash.cloneDeep(self.inspectionData.causeCodeList);
+                        causeCodeList.push({ "causeCode": '' });
+                        let dataSourceConfiguration = {
+                            "store": causeCodeList
+                        };
+                        return dataSourceConfiguration;
+                    },
+                    "valueExpr": "causeCode",
+                    "displayExpr": (item) => {
+                        if (item) {
+                            return item.causeCode + (item.causeLongDesc ? " - " + item.causeLongDesc : "");
+                        }
+                    }
+                }
+            });
+        }
 
         return columns;
     }
