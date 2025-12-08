@@ -410,9 +410,14 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
 
             if (this.tipSharedService.uiRouter.globals.params.ncsn > 0
-                && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")
-                && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
-                this.openIpNcHist();
+                && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
+                // Bug fix 2523978: Refresh inspection data when returning from NC creation
+                // to ensure serial numbers have updated childNcsn values
+                this.getData().then(() => {
+                    if (this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+                        this.openIpNcHist();
+                    }
+                });
             }
         });
     }
@@ -2795,7 +2800,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.height = 400;
         gridConfig.onSelectionChanged = ( e ) => {
             this.hasSelected = e.selectedRowsData.length > 0;
-            this.selectAllRelated( e );
+            // Bug fix 2523978: Disable auto-selection of related criteria/serials
+            // to allow individual selection of defect codes for separate NC creation
+            // this.selectAllRelated( e );
         };
         return gridConfig;
     }
