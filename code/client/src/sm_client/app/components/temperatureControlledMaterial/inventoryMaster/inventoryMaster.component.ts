@@ -609,27 +609,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                                     this.updateCurrentImAfterRequalification('lifeLimitExpDate', this.domain.newLifeLimitExpDate);
                                     this.updateCurrentImAfterRequalification('dateRevised', new Date());
                                     this.updateCurrentImAfterRequalification('revision', this.domain.currentSelectedIM.revision + 1);
-                                    if (this.domain.newInvnStatus) {
-                                        this.updateCurrentImAfterRequalification('inventoryStatus', this.domain.newInvnStatus);
-                                    }
-                                    if (this.domain.newStorageLifeExpirationDate) {
-                                        this.updateCurrentImAfterRequalification('storageLifeExpirationDate', this.domain.newStorageLifeExpirationDate);
-                                    }
-                                    if (this.domain.newRemainingHandlingLifeMinutes) {
-                                        this.updateCurrentImAfterRequalification('remainingHandlingLifeMinutes', this.domain.newRemainingHandlingLifeMinutes);
-                                    }
-                                    if (this.domain.newMechanicalLifeMinutes) {
-                                        this.updateCurrentImAfterRequalification('roomLifeMinutes', this.domain.newMechanicalLifeMinutes);
-                                    }
-                                    if (this.domain.newHandlingLifeMinutes) {
-                                        this.updateCurrentImAfterRequalification('handlingLifeMinutes', this.domain.newHandlingLifeMinutes);
-                                    }
-                                    if (this.domain.newAccumulatedTime) {
-                                        this.updateCurrentImAfterRequalification('accumulatedTime', this.domain.newAccumulatedTime);
-                                    }
-                                    if (this.domain.newStagingLifeMinutes) {
-                                        this.updateCurrentImAfterRequalification('stagingLifeMinutes', this.domain.newStagingLifeMinutes);
-                                    }
                                     this.domain.clearRequalificationData();
                                     this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
                                 }
