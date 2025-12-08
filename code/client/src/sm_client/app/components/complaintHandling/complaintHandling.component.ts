@@ -1654,7 +1654,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (this.domain.stateToReturn) {
             let params = {};
             let stateToGo: string = this.domain.stateToReturn;
-            this.navigate([this.convertStateToRoute(stateToGo)], params );
+            this.navigate([stateToGo], params );
             this.domain.stateToReturn = null;
         }
     }

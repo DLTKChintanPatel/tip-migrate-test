@@ -38,9 +38,9 @@ export class ApqVoidCommonController extends BaseComponentController {
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.apqvoid.' + pageName;
         if (reloadPage) {
-            this.navigateWithReload(this.convertStateToRoute(pagePath), params);
+            this.navigateWithReload(pagePath, params);
         } else {
-            this.navigate([this.convertStateToRoute(pagePath)], params);
+            this.navigate([pagePath], params);
         }
     }
 }

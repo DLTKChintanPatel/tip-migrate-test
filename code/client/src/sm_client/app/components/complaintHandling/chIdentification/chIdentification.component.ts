@@ -2590,7 +2590,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.resetEditFlags();
-                this.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                this.navigate([this.goingToStateWithoutSaving]);
             });
         }
     }

@@ -718,7 +718,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
                 this.navigate(['/app/dashboard']);
-                // this.router.navigate([this.convertStateToRoute('app.dashboard')], { queryParams: {}, { reload: 'app.dashboard' } });
+                // this.router.navigate(['/app/dashboard'], { queryParams: {}, { reload: 'app.dashboard' } });
                 // super.changes(data.workListResults);
                 this.hasSerials = false;
                 // $element.trigger('LOAD_DASHBOARD', [ data.workListResults ]);
@@ -743,7 +743,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         hideModal('#warnEmptySerials');
         this.angularDataService.getUser().getUserData().serials = [];
         // TODO: MIGRATION - app.wostatus not found in stateToRouteMap, needs research for correct route URL
-        this.navigate([this.convertStateToRoute('app.wostatus')]);
+        this.navigate(['/app/wostatus']);
     }
 
     warningNo () {
@@ -6374,7 +6374,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     navigateToMenuItem(menuItem) {
         if (menuItem && menuItem.url) {
-            const route = this.convertStateToRoute(menuItem.url);
+            const route = menuItem.url;
             const params = {
                 "accessType": menuItem.accessType,
                 "module": menuItem.module

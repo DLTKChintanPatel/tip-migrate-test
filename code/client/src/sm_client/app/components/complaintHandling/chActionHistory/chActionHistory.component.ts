@@ -93,7 +93,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
 
         this.screenIsViewOnly = true;
         if ( !isNullOrEmptyZeroAsNotNull(this.userData.suppliers) && lodash.size(this.userData.suppliers) > 0 ) {
-            this.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getPreviousState())]);
+            this.navigate([this.tipSharedService.stateInfoService.getPreviousState()]);
         } else {
         //if((this.userData.menuAccessMap.CHfrmChProcess65 && this.userData.menuAccessMap.CHfrmChProcess65!='N')){
             if ( this.vari ) {

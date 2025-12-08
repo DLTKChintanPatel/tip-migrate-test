@@ -20,9 +20,9 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigateWithReload(this.convertStateToRoute(url));
+            this.navigateWithReload(url);
         } else {
-            this.navigate([this.convertStateToRoute(url)]);
+            this.navigate([url]);
         }
 
     }

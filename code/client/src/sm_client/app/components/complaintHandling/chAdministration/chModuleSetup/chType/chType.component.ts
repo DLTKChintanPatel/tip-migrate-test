@@ -542,7 +542,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                         if (!this.hasSavedAttachmentBars) {
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.navigate([this.convertStateToRoute(stateGoingTo)], this.goingToStateParam );
+                                this.navigate([stateGoingTo], this.goingToStateParam );
                             });
                         }
                     }
