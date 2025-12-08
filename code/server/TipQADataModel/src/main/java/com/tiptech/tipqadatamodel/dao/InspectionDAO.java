@@ -1,5 +1,6 @@
 // LINT_TAG E3D5B62753E552434F86D244FCC3B21882B9151F18A66A2983200EAFC1E5B0DD
 package com.tiptech.tipqadatamodel.dao;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -866,6 +867,23 @@ public class InspectionDAO extends BaseDAO {
         List<GDefectCodes> defectCodeList = query.list();
 
         return defectCodeList;
+    }
+
+    public List<GCauseCodes> getCauseCodeList ( List<String> businessUnits ) {
+        StringBuilder sb = new StringBuilder();
+        sb.append( " SELECT * FROM G_CAUSE_CODES " );
+        sb.append( " WHERE BUSINESS_UNIT IN (:BUSINESS_UNITS) " );
+        sb.append( " AND R_STATUS = 'A' " );
+        sb.append( " ORDER BY CAUSE_CODE " );
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.addEntity( GCauseCodes.class );
+        query.setParameterList( "BUSINESS_UNITS", businessUnits );
+
+        List<GCauseCodes> causeCodeList = query.list();
+
+        return causeCodeList;
     }
 
     public List getIPInspectionListingRecords ( List<String> businessUnits, String OrderNum, String operation, Integer stepOrder, Integer subStepOrder, String ipType, List<String> serials ) {
