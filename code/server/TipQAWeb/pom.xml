@@ -261,11 +261,19 @@
             <version>5.3.1</version>
         </dependency>
 
-        <!-- Apache PDFBox for document parsing (DGPT indexing) -->
+        <!-- Document Text Extraction -->
+        <!-- Apache PDFBox: Direct PDF text extraction (bypassing Tika complexity) -->
         <dependency>
             <groupId>org.apache.pdfbox</groupId>
             <artifactId>pdfbox</artifactId>
-            <version>3.0.2</version>
+            <version>2.0.30</version>
+        </dependency>
+
+        <!-- Apache Tika: Office documents (Word, Excel, PowerPoint) -->
+        <dependency>
+            <groupId>org.apache.tika</groupId>
+            <artifactId>tika-core</artifactId>
+            <version>2.9.1</version>
         </dependency>
 
         <!-- Apache POI for Word/Excel parsing (DGPT indexing) -->

@@ -25,9 +25,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-// Apache Tika for document text extraction
+// Apache Tika for document text extraction (Office docs)
 import org.apache.tika.Tika;
 import org.apache.tika.exception.TikaException;
+
+// Apache PDFBox for direct PDF text extraction (bypassing Tika)
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
 
 /**
  * DelaController
@@ -68,7 +72,8 @@ public class DelaController {
     @Autowired
     private com.tiptech.dela.service.DelaConversationService conversationService;
 
-    // Apache Tika for extracting text from various document formats
+    // Apache Tika for extracting text from Office documents (Word, Excel, PowerPoint)
+    // PDFBox is used directly for PDF files (bypassing Tika parser complexity)
     private final Tika tika = new Tika();
 
     /**
@@ -910,14 +915,39 @@ public class DelaController {
                                 // Decode base64 content first
                                 byte[] decodedBytes = Base64.getDecoder().decode(base64Content);
 
-                                // Extract text using Apache Tika (supports PDF, Word, Excel, PPT, images, etc.)
+                                // Extract text based on file type
                                 String textContent;
+                                boolean isPdf = (mimeType != null && mimeType.contains("pdf")) ||
+                                               (fileName != null && fileName.toLowerCase().endsWith(".pdf"));
+
                                 try {
-                                    ByteArrayInputStream inputStream = new ByteArrayInputStream(decodedBytes);
-                                    textContent = tika.parseToString(inputStream);
-                                    logger.info("Successfully extracted text from {} ({} characters)", fileName, textContent.length());
-                                } catch (TikaException e) {
-                                    logger.error("Failed to extract text from {}: {}", fileName, e.getMessage());
+                                    logger.info("Attempting to extract text from {} (size: {} bytes, mimeType: {}, isPdf: {})",
+                                        fileName, decodedBytes.length, mimeType, isPdf);
+
+                                    if (isPdf) {
+                                        // Use PDFBox directly for PDF files (bypasses Tika parser issues)
+                                        logger.info("Using PDFBox direct extraction for {}", fileName);
+
+                                        try (PDDocument document = PDDocument.load(decodedBytes)) {
+                                            PDFTextStripper stripper = new PDFTextStripper();
+                                            textContent = stripper.getText(document);
+                                            logger.info("PDFBox extracted {} characters from {}", textContent.length(), fileName);
+                                        }
+                                    } else {
+                                        // Use Tika for Office documents (Word, Excel, PowerPoint, etc.)
+                                        logger.info("Using Tika extraction for {}", fileName);
+
+                                        ByteArrayInputStream inputStream = new ByteArrayInputStream(decodedBytes);
+                                        textContent = tika.parseToString(inputStream);
+                                        logger.info("Tika extracted {} characters from {}", textContent.length(), fileName);
+                                    }
+
+                                    if (textContent == null || textContent.length() == 0) {
+                                        logger.warn("Extracted ZERO characters from {}. Document may be empty or image-only.", fileName);
+                                    }
+
+                                } catch (Exception e) {
+                                    logger.error("Failed to extract text from {}: {}", fileName, e.getMessage(), e);
 
                                     Map<String, Object> docInfo = new HashMap<>();
                                     docInfo.put("fileName", fileName);
