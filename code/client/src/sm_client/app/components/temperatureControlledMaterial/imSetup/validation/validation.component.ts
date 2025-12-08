@@ -44,6 +44,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     gridContainer: string;
     genericName: string;
     gridConfig = signal<TipGridConfig<string> | null>(null);
+    gridResults = signal<any[]>([]);
     gridDataSource: TipGridDataSource<string>;
     gridHelper: GridHelper;
     excludeLocationDataGrid: GridComponent;
@@ -85,6 +86,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         this.genericName = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_EXCLUDE_LOCATION_GENERIC_NAME;
         this.domain.currentSelectedRecord.stockRoomLocationValidate = this.domain.currentSelectedRecord.stockRoomLocationValidate || "O";
         this.moduleType = 'TCM';
+        this.gridResults.set(this.domain.excludedLocationGridData);
         this.loadExcludedLoactionList();
         // Update signal to ensure correct read-only state
         this.updateIsFieldReadOnlySignal();
@@ -94,6 +96,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         // Listen for domain state changes (e.g., when creating new record while already on this tab)
         this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
             this.updateIsFieldReadOnlySignal();
+            this.gridResults.set(this.domain.excludedLocationGridData);
             this.cdr.detectChanges();
         });
 
@@ -183,6 +186,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         }
         this.domain.recordEdited = true;
         this.updateIsFieldReadOnlySignal();
+        this.gridResults.set([...this.domain.excludedLocationGridData]);
         this.cdr.markForCheck();
     }
 
@@ -194,6 +198,7 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
         this.domain.isAddingNewLocateCode = true;
         this.domain.recordEdited = true;
         this.updateIsFieldReadOnlySignal();
+        this.gridResults.set([...this.domain.excludedLocationGridData]);
         this.selectRow(this.domain.excludedLocationGridData.length - 1);
         this.cdr.markForCheck();
     }
@@ -231,12 +236,14 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
             }
             this.domain.recordEdited = true;
             this.updateIsFieldReadOnlySignal();
+            this.gridResults.set([...this.domain.excludedLocationGridData]);
         } else {
             selectedRows.forEach(row => {
                 this.domain.excludedLocationGridData.push(row);
             });
             this.domain.recordEdited = true;
             this.updateIsFieldReadOnlySignal();
+            this.gridResults.set([...this.domain.excludedLocationGridData]);
         }
         this.cdr.markForCheck();
     }
