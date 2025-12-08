@@ -35,6 +35,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
     gridContainer: string;
     gridGenericName: string;
     gridConfig = signal<TipGridConfig<ImSetup> | null>(null);
+    gridResults = signal<ImSetup[]>([]);
     gridDataSource: TipGridDataSource<ImSetup>;
     gridHelper: GridHelper;
     dataGrid = viewChild<GridComponent>(GridComponent);
@@ -51,10 +52,12 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
         super.onInit();
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_REVISION_HISTORY_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.IM_SETUP_REVISION_HISTORY_GENERIC_NAME;
+        this.gridResults.set(this.domain.originalGridData);
         this.loadData();
 
         this.subscribeToEventQueueService(this.domain, "IM_REVISION_HISTORY_RECORD_CHANGED", () => {
             this.changeSelectedRow();
+            this.gridResults.set(this.domain.originalGridData);
         });
     }
 
@@ -170,6 +173,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
                 this.showWarningMessage(data.message);
             } else {
                 this.domain.originalGridData = data.imSetupList ? data.imSetupList : [];
+                this.gridResults.set(this.domain.originalGridData);
                 this.domain.gridSettings = {};
                 this.getLatestRevisionSn();
                 this.setupGrid();
