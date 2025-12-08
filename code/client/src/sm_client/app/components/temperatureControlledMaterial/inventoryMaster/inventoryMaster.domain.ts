@@ -135,6 +135,11 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     inventoryMassUpdateAttachementComponent: TipAttachmentBarComponent;
     inventoryMasterListGridComponent: GridComponent;
     inventoryMasterMassListGridComponent: GridComponent;
+    isLauchedFromHeader: boolean;
+    newMechanicalLifeMinutes: number;
+    newHandlingLifeMinutes: number;
+    newAccumulatedTime: number;
+    newStagingLifeMinutes: number;
 
     constructor() {
         super();

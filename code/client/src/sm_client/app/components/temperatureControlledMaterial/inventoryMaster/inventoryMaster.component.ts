@@ -466,7 +466,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     allowRequalification() {
-        return this.domain.pwAdmin.allowInventoryRequalification === 'T' && this.domain.currentSelectedIM.requalificationLimit > 0 && this.domain.currentSelectedIM.requalificationPerformed < this.domain.currentSelectedIM.requalificationLimit;
+        return !this.isMultipleRowsSelected() && this.domain.pwAdmin.allowInventoryRequalification === 'T' && this.domain.currentSelectedIM.requalificationLimit > 0 && this.domain.currentSelectedIM.requalificationPerformed < this.domain.currentSelectedIM.requalificationLimit;
     }
 
     canSave() {
@@ -498,13 +498,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         });
     }
 
-    canEdit() {
-        return !(this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T');
-    }
-
     openRequalificationPrompt() {
-        this.resetRequalificationData();
-        showModal('#requalification');
+        this.domain.massUpdateType = 'requalification';
+        this.domain.isLauchedFromHeader = true;
+        this.massUpdateRequalificationOpen();
     }
 
     resetRequalificationData(): void { 
@@ -576,7 +573,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     "commentsMtsn":                   0,
                     "rStatus":                        'A',
                     "businessUnit":                   this.userData.businessUnit,
-                    "attachmentGrp":                  this.domain.requalificationAttachmentGrp
+                    "attachmentGrp":                  this.domain.requalificationAttachmentGrp,
+                    ...this.mapEnhancedRequalificationFields()
                 },
                 "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDateReq),
                 "commentText":                   this.requalificationCommentText,
@@ -603,7 +601,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                                     showModal("#warningMessYesNoCancel");
                                 } else {
                                     this.updateDmWhereUsedList(true);
-                                    hideModal('#requalification');
+                                    hideModal('#massUpdateRequalificationModal');
                                     const newRequalificationPerformed = this.domain.currentSelectedIM.requalificationPerformed + 1;
                                     this.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
                                     this.updateCurrentImAfterRequalification('shelfLifeExpirationDate', this.domain.newShelfLifeExpirationDateReq);
@@ -612,6 +610,27 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                                     this.updateCurrentImAfterRequalification('lifeLimitExpDate', this.domain.newLifeLimitExpDate);
                                     this.updateCurrentImAfterRequalification('dateRevised', new Date());
                                     this.updateCurrentImAfterRequalification('revision', this.domain.currentSelectedIM.revision + 1);
+                                    if (this.domain.newInvnStatus) {
+                                        this.updateCurrentImAfterRequalification('inventoryStatus', this.domain.newInvnStatus);
+                                    }
+                                    if (this.domain.newStorageLifeExpirationDate) {
+                                        this.updateCurrentImAfterRequalification('storageLifeExpirationDate', this.domain.newStorageLifeExpirationDate);
+                                    }
+                                    if (this.domain.newRemainingHandlingLifeMinutes) {
+                                        this.updateCurrentImAfterRequalification('remainingHandlingLifeMinutes', this.domain.newRemainingHandlingLifeMinutes);
+                                    }
+                                    if (this.domain.newMechanicalLifeMinutes) {
+                                        this.updateCurrentImAfterRequalification('roomLifeMinutes', this.domain.newMechanicalLifeMinutes);
+                                    }
+                                    if (this.domain.newHandlingLifeMinutes) {
+                                        this.updateCurrentImAfterRequalification('handlingLifeMinutes', this.domain.newHandlingLifeMinutes);
+                                    }
+                                    if (this.domain.newAccumulatedTime) {
+                                        this.updateCurrentImAfterRequalification('accumulatedTime', this.domain.newAccumulatedTime);
+                                    }
+                                    if (this.domain.newStagingLifeMinutes) {
+                                        this.updateCurrentImAfterRequalification('stagingLifeMinutes', this.domain.newStagingLifeMinutes);
+                                    }
                                     this.domain.clearRequalificationData();
                                     this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
                                 }
@@ -1174,6 +1193,19 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     private setupMassUpdateModalDrag(): void {
-        ($('#inventoryMassUpdateModal').find('.modal-dialog') as any).draggable('option', 'handle', '.modal-header, .modal-footer');
+        ($('#massUpdateRequalificationModal').find('.modal-dialog') as any).draggable('option', 'handle', '.modal-header, .modal-footer');
+    }
+
+    isMultipleRowsSelected(): boolean {
+        const selectedRows = this.domain.inventoryMasterListGridComponent?.getGridInstance()?.getSelectedRowsData() || [];
+        return selectedRows.length > 1;
+    }
+
+    isMassUpdateRadioDisabled(): boolean {
+        return !this.domain.requalificationEnabled || this.domain.isLauchedFromHeader || !this.allowRequalification();
+    }
+
+    shouldShowContainerQuantity(): boolean {
+        return this.domain.massUpdateType !== 'requalification';
     }
 }

@@ -513,12 +513,26 @@
 
 <!-- Moved from List for mass update -->
 <!-- Mass Update modal -->
-<div class="modal" id="inventoryMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="massUpdateRequalificationModal" tabindex="-1" role="dialog" data-backdrop="static"
      aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">{{vari[0].MASS_REQ_UPDATE}}</h4>
+                <div class="pull-left">
+                    <h4 class="modal-title">{{vari[0].REQUALIFICATION_UPDATE}}</h4>
+                </div>
+                <div class="pull-right">
+                    <button id='refreshNewFields' class="btn btn-default" attr.title="{{vari[0].REFRESH}}" style="margin-right: 10px;" (click)="confirmNewValuesRecalculation()">
+                        <i class="fa fa-refresh"></i>
+                    </button>
+                    <button id='inventoryMasterListButton3' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" (click)="resetMassUpdateData()">
+                        <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
+                    </button>
+                    <button id='inventoryMasterListButton4' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
+                        (click)="massUpdateClickOk()">
+                        <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                    </button>
+                </div>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -528,17 +542,17 @@
                                 <div class = "row">
                                     <div class = "col-md-6">
                                         <label>{{vari[0].REQUALIFICATION}}</label>
-                                        <input id='inventoryMasterList1' type="radio" name="massUpdateType" [(ngModel)]="domain.massUpdateType" [disabled]="!domain.requalificationEnabled" value="requalification"/>
+                                        <input id='inventoryMasterList1' type="radio" name="massUpdateType" [(ngModel)]="domain.massUpdateType" [disabled]="isMassUpdateRadioDisabled()" value="requalification"/>
                                     </div>
                                     <div class = "col-md-6">
                                         <label>{{vari[0].UPDATE}}</label>
-                                        <input id='inventoryMasterList2' type="radio" name="massUpdateType" [(ngModel)]="domain.massUpdateType" [disabled]="!domain.requalificationEnabled" value="update"/>
+                                        <input id='inventoryMasterList2' type="radio" name="massUpdateType" [(ngModel)]="domain.massUpdateType" [disabled]="isMassUpdateRadioDisabled()" value="update"/>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
-                            <!--TODO: Requalification field-->
+                            <!--Requalification field-->
                             <div class="col-md-6">
                                 <label class="formText">{{vari[0].DATE_OF_REQUALIFICATION}}</label>
                                 <span class="required">*</span>
@@ -551,14 +565,14 @@
                                     width="80%">
                                 </tip-date-field>
                             </div>
-                            <!--TODO: Mass & Requalification field-->
+                            <!--Mass & Requalification field-->
                             <div class = "col-md-6">
                                 <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
                                 <tip-date-field
                                     inputId="newShelfLife"
                                     className="form-control"
                                     [(value)]="domain.newShelfLifeExpirationDateMass"
-                                    [readOnly]="!domain.allowShelfLifeExpEdit || domain.statusUpdateOnly"
+                                    [readOnly]="!domain.allowShelfLifeExpEdit || domain.statusUpdateOnly || !canEdit()"
                                     width="80%">
                                 </tip-date-field>
                             </div>
@@ -570,13 +584,14 @@
                                     <option *ngFor="let option of domain.inventoryStatusListForChangeStatus" [value]="option">{{option}}</option>
                                 </select>
                             </div>
-                            <!--TODO: Mass & Requalification field-->
+                            <!--Mass & Requalification field-->
                             <div class = "col-md-6">
                                 <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
                                 <tip-date-field
                                     [(value)]="domain.newShelfLifeWipExpirationDateMass"
                                     type="datetime"
                                     [cssClassMap]="{'form-control': true}"
+                                    [readOnly]="!canEdit()"
                                     width="80%">
                                 </tip-date-field>
                             </div>
@@ -585,16 +600,16 @@
                     <div class="col-md-6">
                         <fieldset class="scheduler-border">
                             <div class="row margin-btn-rows">
-                                <!--TODO: Mass & Requalification field-->
+                                <!--Mass & Requalification field-->
                                 <div class="col-md-5">
                                     <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
-                                    <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!domain.allowEditRemainingRoomMinutes || domain.remainingRoomMinutesUpdate || domain.statusUpdateOnly"
+                                    <input id="newRoomMinutes" type="number" class="form-control" [disabled]="isLifeMinutesFieldsDisabled() || !canEdit()"
                                         [(ngModel)]="domain.newRemainingRoomMinutesMass" (keypress)="onKeyPress($event)" style="width:80%">
                                 </div>
-                                <!--TODO: New field-->
-                                <div class="col-md-5"> 
+                                <!--New field-->
+                                <div class="col-md-5">
                                     <label class="formText">{{vari[0].NEW_MECHANICAL_LIFE_MINUTES}}</label>
-                                    <input id="" type="text" validate-number class="form-control" [disabled]=""
+                                    <input id="newMechanicalLifeMinutes" type="number" class="form-control" [(ngModel)]="domain.newMechanicalLifeMinutes" [disabled]="!canEdit()"
                                         (keypress)="onKeyPress($event)" style="width:80%">
                                 </div>
                             </div>
@@ -603,19 +618,19 @@
                                     <div class ="row margin-btn-rows">
                                         <div class = "col-md-6">
                                             <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES_UPDATE}}</label>
-                                            <input id='inventoryMasterList3' type="text" validate-number [(ngModel)]="domain.remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
-                                                    [disabled]="!domain.allowEditRemainingRoomMinutes || domain.newRemainingRoomMinutesMass || domain.statusUpdateOnly" class="form-control" style="width:80%">
+                                            <input id='inventoryMasterList3' type="number" [(ngModel)]="domain.remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
+                                                    [disabled]="isLifeMinutesFieldsDisabled()" class="form-control" style="width:80%">
                                         </div>
-                                        <div class ="col-md-6">
+                                        <div class ="col-md-6" style="padding-left:1.8em">
                                             <label>{{vari[0].INCREASE}}</label>
                                             <label class="switch">
-                                                <input id="increaseRemRoomMins" type="checkbox" [disabled]="!domain.allowEditRemainingRoomMinutes || domain.newRemainingRoomMinutesMass || domain.statusUpdateOnly"
+                                                <input id="increaseRemRoomMins" type="checkbox" [disabled]="isLifeMinutesFieldsDisabled()"
                                                     (click)="triggerRoomMinIncDec()" [checked]="domain.increaseRemRoomMins" />
                                                 <span class="slider round"></span>
                                             </label> <br>
                                             <label>{{vari[0].DECREASE}}</label>
                                             <label class="switch">
-                                                <input id="decreaseRemRoomMins" type="checkbox" [disabled]="!domain.allowEditRemainingRoomMinutes || domain.newRemainingRoomMinutesMass || domain.statusUpdateOnly"
+                                                <input id="decreaseRemRoomMins" type="checkbox" [disabled]="isLifeMinutesFieldsDisabled()"
                                                     (click)="triggerRoomMinIncDec()" [checked]="domain.decreaseRemRoomMins"/>
                                                 <span class="slider round"></span>
                                             </label>
@@ -629,7 +644,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6">
                         <div class="row margin-btn-rows">
-                            <!--TODO: Requalification field-->
+                            <!--Requalification field-->
                              <div class="col-md-6">
                                 <label >{{vari[0].NEW_LIFE_LIMIT_EXP_DATE}}</label>
                                 <tip-date-field
@@ -687,13 +702,13 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5">
                                     <label class="formText">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
-                                    <input id="newHandlingLifeMinutes" type="text" validate-number class="form-control" [disabled]="!domain.allowEditRemainingRoomMinutes || domain.remainingHandlingLifeMinutesUpdate || domain.statusUpdateOnly"
+                                    <input id="newRemainingHandlingLifeMinutes" type="number" class="form-control" [disabled]="isLifeMinutesFieldsDisabled()"
                                             [(ngModel)]="domain.newRemainingHandlingLifeMinutes" (keypress)="onKeyPress($event)" style="width:80%">
                                 </div>
-                                <!--TODO: New field-->
+                                <!--New field-->
                                 <div class="col-md-5">
                                     <label class="formText">{{vari[0].NEW_HANDLING_LIFE_MINUTES}}</label>
-                                    <input id="" type="text" validate-number class="form-control" [disabled]=""
+                                    <input id="newHandlingLifeMinutes" type="number" class="form-control" [(ngModel)]="domain.newHandlingLifeMinutes" [disabled]="!canEdit()"
                                             (keypress)="onKeyPress($event)" style="width:80%">
                                 </div>
                             </div>
@@ -702,19 +717,19 @@
                                     <div class ="row margin-btn-rows">
                                         <div class="col-md-6">
                                             <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
-                                            <input id='inventoryMasterList11' type="text" validate-number [(ngModel)]="domain.remainingHandlingLifeMinutesUpdate" (keypress)="onKeyPress($event)"
-                                                    [disabled]="!domain.allowEditRemainingRoomMinutes || domain.newRemainingHandlingLifeMinutes || domain.statusUpdateOnly" class="form-control" style="width:80%">
+                                            <input id='inventoryMasterList11' type="number" [(ngModel)]="domain.remainingHandlingLifeMinutesUpdate" (keypress)="onKeyPress($event)"
+                                                    [disabled]="isLifeMinutesFieldsDisabled()" class="form-control" style="width:80%">
                                         </div>
-                                        <div class ="col-md-6">
+                                        <div class ="col-md-6" style="padding-left:1.8em">
                                             <label>{{vari[0].INCREASE}}</label>
                                             <label class="switch">
-                                                <input id="increaseRemHandlingLifeMins" type="checkbox" [disabled]="!domain.allowEditRemainingRoomMinutes || domain.newRemainingHandlingLifeMinutes || domain.statusUpdateOnly"
+                                                <input id="increaseRemHandlingLifeMins" type="checkbox" [disabled]="isLifeMinutesFieldsDisabled()"
                                                     (click)="triggerHandlingLifeMinIncDec()" [checked]="domain.increaseRemHandlingLifeMins" />
                                                 <span class="slider round"></span>
                                             </label> <br>
                                             <label>{{vari[0].DECREASE}}</label>
                                             <label class="switch">
-                                                <input id="decreaseRemHandlingLifeMins" type="checkbox" [disabled]="!domain.allowEditRemainingRoomMinutes || domain.newRemainingHandlingLifeMinutes || domain.statusUpdateOnly"
+                                                <input id="decreaseRemHandlingLifeMins" type="checkbox" [disabled]="isLifeMinutesFieldsDisabled()"
                                                     (click)="triggerHandlingLifeMinIncDec()" [checked]="domain.decreaseRemHandlingLifeMins"/>
                                                 <span class="slider round"></span>
                                             </label>
@@ -727,7 +742,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6">
-                        <div class="row margin-btn-rows">
+                        <div class="row margin-btn-rows" *ngIf="shouldShowContainerQuantity()">
                             <fieldset class="scheduler-border">
                                 <div class="row margin-btn-rows">
                                      <div class="col-md-9">
@@ -795,16 +810,16 @@
                     <div class="col-md-6">
                         <fieldset class="scheduler-border">
                             <div class="row margin-btn-rows">
-                                <!--TODO: New field-->
+                                <!--New field-->
                                 <div class="col-md-5">
                                     <label class="formText">{{vari[0].NEW_ACCUMULATED_TIME}}</label>
-                                    <input id="" type="text" validate-number class="form-control" [disabled]="true"
+                                    <input id="newAccumulatedTime" type="number" class="form-control" [(ngModel)]="domain.newAccumulatedTime" [disabled]="true"
                                             (keypress)="onKeyPress($event)" style="width:80%">
                                 </div>
-                                <!--TODO: New field-->
+                                <!--New field-->
                                 <div class="col-md-5">
                                     <label class="formText">{{vari[0].NEW_STAGING_LIFE_MINUTES}}</label>
-                                    <input id="" type="text" validate-number class="form-control" [disabled]="true"
+                                    <input id="newStagingLifeMinutes" type="number" class="form-control" [(ngModel)]="domain.newStagingLifeMinutes" [disabled]="true"
                                             (keypress)="onKeyPress($event)" style="width:80%">
                                 </div>
                             </div>
@@ -849,13 +864,6 @@
                 </div>
             </div>
             <div class="modal-footer">
-               <button id='inventoryMasterListButton3' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" (click)="resetMassUpdateData()">
-                    <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
-                </button>
-                <button id='inventoryMasterListButton4' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" 
-                    (click)="massUpdateClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
-                </button>
             </div>
         </div>
     </div>

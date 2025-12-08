@@ -11,13 +11,15 @@ import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TCMInventoryFindFormQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd, frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { TCMInventoryMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model';
+import { TcmInventoryRequalification } from 'src/sm_client/app/common/dataservice/domain/tcmInventoryRequalification.model';
 import { TcmInventoryMassUpdateRespObj } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryMassUpdateRespObj.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { isValidNumber } from 'src/sm_client/app/utils/numberUtils';
 
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate" | "storageLifeExpirationDate" | "dateOfReceiver";
 
@@ -215,8 +217,14 @@ export class InventoryMasterCommonController extends BaseComponentController {
         ];
     }
 
-    //Moved from List for mass update
     massUpdateOpen() {
+        this.domain.massUpdateType = 'update';
+        this.domain.isLauchedFromHeader = false;
+        this.massUpdateRequalificationOpen();
+    }
+
+    //Moved from List for mass update
+    massUpdateRequalificationOpen() {
         this.resetMassUpdateData();
         let dataGrid = this.domain.inventoryMasterListGridComponent.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
@@ -235,7 +243,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
             if (this.domain.selectedRowsDataForMassUpdate && this.domain.selectedRowsDataForMassUpdate.length > 0) {
                 this.processSelectedListForRequalification();
                 this.domain.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
-                showModal("#inventoryMassUpdateModal");
+                showModal("#massUpdateRequalificationModal");
             } else {
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -356,7 +364,6 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.attachmentSettings.attachmentGrp = 0;
         this.allowRequalification();
         this.domain.statusUpdateOnly = this.domain.pwAdmin.limitChangeInventoryStatusOnly == "T";
-        this.domain.massUpdateType = "update";
         this.domain.allowShelfLifeExpEdit = this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
         this.domain.newShelfLifeExpirationDateMass = null;
         this.domain.newStorageLifeExpirationDate = null;
@@ -383,6 +390,12 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.increaseRemContainerQty = false;
         this.domain.decreaseRemContainerQty = true;
         this.domain.massReasonForAdjustmentOfContainerQty = null;
+        this.domain.newMechanicalLifeMinutes = null;
+        this.domain.newHandlingLifeMinutes = null;
+        this.domain.newAccumulatedTime = null;
+        this.domain.newStagingLifeMinutes = null;
+        this.domain.newLifeLimitExpDate = null;
+        this.domain.dateOfRequalification = null;
     }
 
     handleMassUpdateShelfLifeCalcDateTypeChange() {
@@ -407,6 +420,11 @@ export class InventoryMasterCommonController extends BaseComponentController {
             });
             return;
         }
+        if (this.domain.massUpdateType === 'requalification' && isNullOrEmptyString(this.domain.dateOfRequalification)) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let warningMessage = this.prepareWarningMessageForMassUpdateOrReq();
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -422,12 +440,8 @@ export class InventoryMasterCommonController extends BaseComponentController {
                     "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDateMass),
                     "newRemainingRoomMinutes":       this.domain.newRemainingRoomMinutesMass,
                     "newRemainingHandlingLifeMinutes": this.domain.newRemainingHandlingLifeMinutes,
-                    "remainingRoomMinutesUpdate":    this.domain.remainingRoomMinutesUpdate ?
-                                                        (this.domain.increaseRemRoomMins ? this.domain.remainingRoomMinutesUpdate : (-1 * this.domain.remainingRoomMinutesUpdate))
-                                                        : this.domain.remainingRoomMinutesUpdate,
-                    "remainingHandlingLifeMinutesUpdate":    this.domain.remainingHandlingLifeMinutesUpdate ?
-                        (this.domain.increaseRemHandlingLifeMins ? this.domain.remainingHandlingLifeMinutesUpdate : (-1 * this.domain.remainingHandlingLifeMinutesUpdate))
-                        : this.domain.remainingHandlingLifeMinutesUpdate,
+                    "remainingRoomMinutesUpdate":    this.getRemainingRoomMinutesUpdate(),
+                    "remainingHandlingLifeMinutesUpdate": this.getRemainingHandlingLifeMinutesUpdate(),
                     "massUpdateType":                this.domain.massUpdateType,
                     "commentUpdated":                true,
                     "preReleaseNumber":              this.domain.preReleaseNumberUpdate,
@@ -439,15 +453,25 @@ export class InventoryMasterCommonController extends BaseComponentController {
                                                         null : (this.domain.increaseRemContainerQty ? 
                                                         Number(this.domain.remainingContainerQtyUpdate) : (-1 * Number(this.domain.remainingContainerQtyUpdate))),
                     "massReasonForAdjustmentOfContainerQty": this.domain.massReasonForAdjustmentOfContainerQty,
-                    "manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.domain.manufactureDateToCalculateShelfExpDate)
+                    "manufactureDateToCalculateShelfExpDate": dateToFrmtDate(this.domain.manufactureDateToCalculateShelfExpDate),
+                    "newMechanicalLifeMinutes": this.domain.newMechanicalLifeMinutes,
+                    "newHandlingLifeMinutes": this.domain.newHandlingLifeMinutes,
+                    "newAccumulatedTime": this.domain.newAccumulatedTime,
+                    "newStagingLifeMinutes": this.domain.newStagingLifeMinutes,
+                    "newLifeLimitExpDate": dateToFrmtDate(this.domain.newLifeLimitExpDate)
                 };
+
+                if (this.domain.massUpdateType == "requalification") {
+                    params.enhancedRequalificationFields = this.mapEnhancedRequalificationFields();
+                }
+
                 this.inventoryMasterService.massUpdateInventoryList(params).subscribe(data =>{
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.updateDmWhereUsedListMass(data.updatedInfo);
                         this.updateGridData(data.updatedInfo);
-                        hideModal("#inventoryMassUpdateModal");
+                        hideModal("#massUpdateRequalificationModal");
                         this.resetMassUpdateData();
                         this.tipSharedService
                             .messageDialogBoxService
@@ -500,7 +524,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.dateOfInvManRecShiUpdated = true;
 		this.domain.manufactureDateToCalculateShelfExpDate = this.domain.dateOfInvManRecShi;
 
-        this.domain.selectedRowsDataForMassUpdate.forEach(row => {
+        this.domain.selectedRowsDataForMassUpdate.forEach((row, index) => {
             row.manufactureDate = this.domain.dateOfInvManRecShi;
             row.shelfLifeCalcDateType = this.domain.shelfLifeCalcDateType;
 
@@ -508,7 +532,9 @@ export class InventoryMasterCommonController extends BaseComponentController {
                     let d = new Date(this.domain.dateOfInvManRecShi);
                     d.setDate((d.getDate() + row.shelfLife));
                     row.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
-                
+                    if (index === 0) {
+                        this.domain.newShelfLifeExpirationDateMass = row.shelfLifeExpirationDate;
+                    }
             } else {
                 row.lifeLimitExpDate = null;
             }
@@ -581,5 +607,118 @@ export class InventoryMasterCommonController extends BaseComponentController {
         obj.remainingContainerQty = element.remainingContainerQty;
         obj.manufactureDate = dateToFrmtDateYyyyMmDd(element.dateOfInvManRecShi);
         obj.shelfLifeCalcDateType = element.shelfLifeCalcDateType;
+        obj.lifeLimitExpDate = element.lifeLimitExpDate;
+        obj.handlingLifeMinutes = element.handlingLifeMinutes;
+        obj.roomLifeMinutes = element.mechanicalLifeMinutes;
+        obj.stagingLifeMinutes = element.stagingLifeMinutes;
+        obj.accumulatedTime = element.accumulatedTime;
+    }
+
+    confirmNewValuesRecalculation(): void {
+        this.tipSharedService.messageDialogBoxService.show("RECALCULATE_NEW_VALUES_BASED_ON_UPDATED", this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.recalculateNewValues();
+            }
+        });
+    }
+
+    recalculateNewValues(): void {
+        this.calculateNewRemainingMechanicalLifeMinutes();
+        this.calculateNewRemainingHandlingLifeMinutes();
+        this.calculateNewAccumulatedTime();
+        this.calculateNewStagingLifeMinutes();
+    }
+
+    calculateNewRemainingMechanicalLifeMinutes(): void {
+        if(isValidNumber(this.domain.newMechanicalLifeMinutes)) {
+            let newRemainingRoomMinutes: number = this.domain.newMechanicalLifeMinutes;
+            if (isValidNumber(this.domain.remainingRoomMinutesUpdate)) {
+                let remainingRoomMinutesUpdate: number = this.getRemainingRoomMinutesUpdate();
+                newRemainingRoomMinutes = remainingRoomMinutesUpdate + newRemainingRoomMinutes;
+                newRemainingRoomMinutes = Math.max(newRemainingRoomMinutes, 0);
+            }
+            this.domain.newRemainingRoomMinutesMass = newRemainingRoomMinutes;
+        }
+    }
+
+    calculateNewRemainingHandlingLifeMinutes(): void {
+        if(isValidNumber(this.domain.newHandlingLifeMinutes)) {
+            let newHandlingLifeMinutes: number = this.domain.newHandlingLifeMinutes;
+            if (isValidNumber(this.domain.remainingHandlingLifeMinutesUpdate)) {
+                let remainingRoomMinutesUpdate: number = this.getRemainingHandlingLifeMinutesUpdate();
+                newHandlingLifeMinutes = remainingRoomMinutesUpdate + newHandlingLifeMinutes;
+                newHandlingLifeMinutes = Math.max(newHandlingLifeMinutes, 0);
+            }
+            this.domain.newRemainingHandlingLifeMinutes = newHandlingLifeMinutes;
+        }
+    }
+
+    calculateNewAccumulatedTime(): void {
+        if(isValidNumber(this.domain.newMechanicalLifeMinutes)) { 
+            let newAccumulatedTime: number = this.domain.newMechanicalLifeMinutes;
+            if(isValidNumber(this.domain.newRemainingRoomMinutesMass)) {
+                newAccumulatedTime = newAccumulatedTime - this.domain.newRemainingRoomMinutesMass;
+            }
+            newAccumulatedTime = Math.max(newAccumulatedTime, 0);
+            this.domain.newAccumulatedTime = newAccumulatedTime;
+        }
+    }
+
+    calculateNewStagingLifeMinutes(): void {
+        if(isValidNumber(this.domain.newHandlingLifeMinutes) && isValidNumber(this.domain.newMechanicalLifeMinutes)) {
+            this.domain.newStagingLifeMinutes = Math.max(0, this.domain.newMechanicalLifeMinutes - this.domain.newHandlingLifeMinutes);
+        }
+    }
+
+    getRemainingRoomMinutesUpdate(): number {
+        if (this.domain.remainingRoomMinutesUpdate) {
+            return (this.domain.increaseRemRoomMins ? 1 : -1) * this.domain.remainingRoomMinutesUpdate;
+        }
+        return this.domain.remainingRoomMinutesUpdate;
+    }
+
+    getRemainingHandlingLifeMinutesUpdate(): number {
+        if (this.domain.remainingHandlingLifeMinutesUpdate) {
+            return (this.domain.increaseRemHandlingLifeMins ? 1 : -1) * this.domain.remainingHandlingLifeMinutesUpdate;
+        }
+        return this.domain.remainingHandlingLifeMinutesUpdate;
+    }
+
+    isLifeMinutesFieldsDisabled(): boolean {
+        return !this.domain.allowEditRemainingRoomMinutes || !!this.domain.statusUpdateOnly;
+    }
+
+    mapEnhancedRequalificationFields(): TcmInventoryRequalification {
+        return {
+            requalificationMode: this.domain.massUpdateType,
+            newMechanicalLifeMinutes: this.domain.newMechanicalLifeMinutes,
+            newHandlingLifeMinutes: this.domain.newHandlingLifeMinutes,
+            newAccumulatedTime: this.domain.newAccumulatedTime,
+            newStagingLifeMinutes: this.domain.newStagingLifeMinutes,
+            newRemainingMechanicalLifeMinutes: this.domain.newRemainingRoomMinutesMass,
+            newRemainingHandlingLifeMinutes: this.domain.newRemainingHandlingLifeMinutes,
+            newShelfLifeWipExpirationDate: dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDateMass),
+            newStorageLifeExpirationDate: dateToFrmtDate(this.domain.newStorageLifeExpirationDate),
+            inventoryStatusUpdate: this.domain.newInvnStatus,
+            preReleaseNumberUpdate: this.domain.preReleaseNumberUpdate,
+            clearPreReleaseNumber: this.domain.clearPreReleaseNumber,
+            launchedFromHeader: this.domain.isLauchedFromHeader ? "T" : "F",
+            newRemainingContainerQty: this.domain.newRemainingContainerQty,
+            containerQtyUpdateType: this.domain.increaseRemContainerQty ? "increase" : (this.domain.decreaseRemContainerQty ? "decrease" : null),
+            containerQtyUpdateValue: this.domain.remainingContainerQtyUpdate,
+            mechanicalLifeUpdateType: this.domain.increaseRemRoomMins ? "increase" : (this.domain.decreaseRemRoomMins ? "decrease" : null),
+            mechanicalLifeUpdateValue: this.domain.remainingRoomMinutesUpdate,
+            handlingLifeUpdateType: this.domain.increaseRemHandlingLifeMins ? "increase" : (this.domain.decreaseRemHandlingLifeMins ? "decrease" : null),
+            handlingLifeUpdateValue: this.domain.remainingHandlingLifeMinutesUpdate,
+            dateOfInvManRecShi: dateToFrmtDate(this.domain.dateOfInvManRecShi),
+            shelfLifeCalcDateType: this.domain.shelfLifeCalcDateType,
+            dateOfRequalification: this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : null,
+            authorizingDocument: this.domain.authorizingDocument,
+            newLifeLimitExpDate: dateToFrmtDate(this.domain.newLifeLimitExpDate),
+        };
+    }
+
+    canEdit() {
+        return !(this.domain.isScreenReadOnly || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T');
     }
 }

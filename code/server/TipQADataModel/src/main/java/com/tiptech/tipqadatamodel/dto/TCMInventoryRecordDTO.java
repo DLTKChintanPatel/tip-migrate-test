@@ -120,6 +120,8 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfReceiver;
+    private Long stagingLifeMinutes;
+    private Long accumulatedTime;
 
     public TCMInventoryRecordDTO() {
     }
@@ -784,5 +786,21 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setDateOfReceiver(Date dateRec) {
         this.dateOfReceiver = dateRec;
+    }
+
+    public Long getStagingLifeMinutes() {
+        return stagingLifeMinutes;
+    }
+
+    public void setStagingLifeMinutes(Long stagingLifeMinutes) {
+        this.stagingLifeMinutes = stagingLifeMinutes;
+    }
+
+    public Long getAccumulatedTime() {
+        return accumulatedTime;
+    }
+
+    public void setAccumulatedTime(Long accumulatedTime) {
+        this.accumulatedTime = accumulatedTime;
     }
 }
