@@ -409,11 +409,6 @@ public class TCMInventoryMasterService {
         inventory.setShelfLifeCalcDateType("I");
         inventory.setInitialContainerQty(BigDecimal.ONE);
         inventory.setRemainingContainerQty(BigDecimal.ONE);
-        
-        // Enhanced Requalification Modal Fields (Bug TFS-2331817) - Initialize with default values
-        inventory.setAccumulatedTime(0L);
-        inventory.setRoomLifeMinutes(0L);
-        inventory.setStagingLifeMinutes(0L);
 
         InvAndInStatusResponseDTO statusResponseDTO = temperatureControlledMaterialDAO.getInvAndInInventoryStatuses(businessUnitList);
         inventory.setInventoryStatus(statusResponseDTO.getDefaultStatus());
@@ -620,17 +615,12 @@ public class TCMInventoryMasterService {
             inventory.setCommentMtsn(0);
             inventory.setRevision(0);
             inventory.setRemainingContainerQty(reqInventory.getInitialContainerQty());
-            
-            // Enhanced Requalification Modal Fields (Bug TFS-2331817) - Initialize with default values
-            inventory.setAccumulatedTime(0L);
-            inventory.setRoomLifeMinutes(0L);
-            inventory.setStagingLifeMinutes(0L);
         } else {
             // Remaining Container Quantity update
             calculateRemainingContainerQtyForExistingInventory(req, inventory);
         }
 
-        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty", "accumulatedTime", "mechanicalLifeMinutes", "stagingLifeMinutes" };
+        String[] exclude = { "tcmInventoryPk", "businessUnit", "inventoryItemNumber", "commentMtsn", "revision", "remainingContainerQty" };
         PropertyHelper.copyProperties(reqInventory, inventory, exclude);
 
         if (isNullorEmpty(inventory.getContainerOpened())) {
@@ -710,6 +700,12 @@ public class TCMInventoryMasterService {
         }
         inventory.setPartBuyer(partObj.getPartBuyer());
         inventory.setPartPlanner(partObj.getPartPlanner());
+        if (req.isIsNew()) {
+            inventory.setRoomLifeMinutes(partObj.getRoomLifeMinutes());
+            inventory.setHandlingLifeMinutes(partObj.getHandlingLifeMinutes());
+        }
+        calculateAccumulatedTime(inventory);
+        calculateStagingLifeMinutes(inventory);
         inventory.setRevision(inventory.getRevision() + 1);
         inventory.setDateRevised(now);
         inventory.setRevisedBy(currentLoggedInUser);
@@ -1563,46 +1559,16 @@ public class TCMInventoryMasterService {
             inventory.setInventoryStatus(req.getNewInvnStatus());
         }
 
-        if(!isNull(req.getRemainingRoomMinutesUpdate())) {
+        if(!isNull(req.getRequalificationRecord().getNewRemainingRoomMinutes())) {
+            inventory.setRemainingRoomMinutes(req.getRequalificationRecord().getNewRemainingRoomMinutes());
+        } else if(!isNull(req.getRemainingRoomMinutesUpdate())) {
             long newRemainingRoomMinutes = req.getRemainingRoomMinutesUpdate() + (inventory.getRemainingRoomMinutes() == null ? 0L : inventory.getRemainingRoomMinutes());
             newRemainingRoomMinutes = max(newRemainingRoomMinutes, 0L);
             inventory.setRemainingRoomMinutes(newRemainingRoomMinutes);
         }
-
-        if(!isNull(req.getRequalificationRecord().getNewRemainingRoomMinutes())) {
-            inventory.setRemainingRoomMinutes(req.getRequalificationRecord().getNewRemainingRoomMinutes());
-        }
         req.getRequalificationRecord().setNewRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
         if(isNull(req.getRequalificationRecord().getNewShelfLifeExpirationDate())) {
             req.getRequalificationRecord().setNewShelfLifeExpirationDate(inventory.getShelfLifeExpirationDate());
-        }
-
-        // Enhanced Requalification Modal Fields (Bug TFS-2331817)
-        if(!isNull(req.getRequalificationRecord().getNewMechanicalLifeMinutes())) {
-            inventory.setRoomLifeMinutes(req.getRequalificationRecord().getNewMechanicalLifeMinutes());
-        }
-
-        if(!isNull(req.getRequalificationRecord().getNewHandlingLifeMinutes())) {
-            inventory.setHandlingLifeMinutes(req.getRequalificationRecord().getNewHandlingLifeMinutes());
-        }
-
-        if(!isNull(req.getRequalificationRecord().getNewAccumulatedTime())) {
-            inventory.setAccumulatedTime(req.getRequalificationRecord().getNewAccumulatedTime());
-        } else if(isNull(inventory.getAccumulatedTime())) {
-            // Ensure accumulated time is never null - default to 0
-            inventory.setAccumulatedTime(0L);
-        }
-
-        if(!isNull(req.getRequalificationRecord().getNewStagingLifeMinutes())) {
-            inventory.setStagingLifeMinutes(req.getRequalificationRecord().getNewStagingLifeMinutes());
-        }
-
-        if(!isNull(req.getRequalificationRecord().getNewRemainingMechanicalLifeMinutes())) {
-            inventory.setRemainingRoomMinutes(req.getRequalificationRecord().getNewRemainingMechanicalLifeMinutes());
-        }
-
-        if(!isNull(req.getRequalificationRecord().getNewRemainingHandlingLifeMinutes())) {
-            inventory.setRemainingHandlingLifeMinutes(req.getRequalificationRecord().getNewRemainingHandlingLifeMinutes());
         }
 
         if (!isNull(req.getRemainingContainerQtyUpdate())) {
@@ -1622,162 +1588,34 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
             inventory.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
-        }
-
-        if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
+        } else if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
             long newRemainingHandlingLifeMinutes = req.getRemainingHandlingLifeMinutesUpdate() + (inventory.getRemainingHandlingLifeMinutes() == null ? 0L : inventory.getRemainingHandlingLifeMinutes());
             newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
             inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
         }
 
-        // Enhanced Requalification Modal Fields (Bug TFS-2331817)
-        TcmInventoryRequalification requalRecord = req.getRequalificationRecord();
-        
-        // Update new mechanical life minutes and calculate accumulated time
-        if(!isNull(requalRecord.getNewMechanicalLifeMinutes())) {
-            inventory.setRoomLifeMinutes(requalRecord.getNewMechanicalLifeMinutes());
-            // Calculate accumulated time: Mechanical Life - Remaining Mechanical Life
-            Long currentRemaining = inventory.getRemainingRoomMinutes();
-            if(currentRemaining != null && requalRecord.getNewMechanicalLifeMinutes() > currentRemaining) {
-                Long newAccumulatedTime = requalRecord.getNewMechanicalLifeMinutes() - currentRemaining;
-                inventory.setAccumulatedTime(newAccumulatedTime);
-                requalRecord.setNewAccumulatedTime(newAccumulatedTime);
-            }
-        }
-        
-        // Update new handling life minutes and calculate staging life
-        if(!isNull(requalRecord.getNewHandlingLifeMinutes())) {
-            inventory.setHandlingLifeMinutes(requalRecord.getNewHandlingLifeMinutes());
-            // Calculate staging life minutes: New Mechanical Life - New Handling Life
-            Long mechanicalLife = !isNull(requalRecord.getNewMechanicalLifeMinutes())
-                ? requalRecord.getNewMechanicalLifeMinutes()
-                : 0L;
-            Long newStagingLife = Math.max(0L, mechanicalLife - requalRecord.getNewHandlingLifeMinutes());
-            inventory.setStagingLifeMinutes(newStagingLife);
-            requalRecord.setNewStagingLifeMinutes(newStagingLife);
-        }
-        
-        // Update new remaining mechanical life minutes
-        if(!isNull(requalRecord.getNewRemainingMechanicalLifeMinutes())) {
-            inventory.setRemainingRoomMinutes(requalRecord.getNewRemainingMechanicalLifeMinutes());
-        }
-        
-        // Update new remaining handling life minutes
-        if(!isNull(requalRecord.getNewRemainingHandlingLifeMinutes())) {
-            inventory.setRemainingHandlingLifeMinutes(requalRecord.getNewRemainingHandlingLifeMinutes());
-        }
-        
-        // Update shelf life WIP expiration date from requalification record
-        if(!isNull(requalRecord.getNewShelfLifeWipExpirationDate())) {
-            inventory.setShelfLifeWipExpirationDate(requalRecord.getNewShelfLifeWipExpirationDate());
-        }
-        
-        // Update storage life expiration date
-        if(!isNull(requalRecord.getNewStorageLifeExpirationDate())) {
-            inventory.setStorageLifeExpirationDate(requalRecord.getNewStorageLifeExpirationDate());
-        }
-        
-        // Update inventory status from requalification record
-        if(!isNullorEmpty(requalRecord.getInventoryStatusUpdate())) {
-            inventory.setInventoryStatus(requalRecord.getInventoryStatusUpdate());
-        }
-        
-        // Update pre-release number
-        if(!isNullorEmpty(requalRecord.getPreReleaseNumberUpdate())) {
-            inventory.setPreReleaseNumber(requalRecord.getPreReleaseNumberUpdate());
-        } else if("Y".equals(requalRecord.getClearPreReleaseNumber())) {
-            inventory.setPreReleaseNumber(null);
-        }
-        
-        // Update remaining container quantity from requalification record
-        if(!isNull(requalRecord.getNewRemainingContainerQty())) {
-            inventory.setRemainingContainerQty(requalRecord.getNewRemainingContainerQty());
-        }
-        
-        // Handle container quantity update calculations
-        if(!isNull(requalRecord.getContainerQtyUpdateValue()) && !isNullorEmpty(requalRecord.getContainerQtyUpdateType())) {
-            BigDecimal currentQty = inventory.getRemainingContainerQty() != null ? inventory.getRemainingContainerQty() : BigDecimal.ZERO;
-            BigDecimal updateValue = requalRecord.getContainerQtyUpdateValue();
-            BigDecimal newQty;
-            
-            if("increase".equals(requalRecord.getContainerQtyUpdateType())) {
-                newQty = currentQty.add(updateValue);
-            } else {
-                newQty = currentQty.subtract(updateValue).max(BigDecimal.ZERO);
-            }
-            
-            inventory.setRemainingContainerQty(newQty);
-            requalRecord.setNewRemainingContainerQty(newQty);
-        }
-        
-        // Handle mechanical life update calculations
-        if(!isNull(requalRecord.getMechanicalLifeUpdateValue()) && !isNullorEmpty(requalRecord.getMechanicalLifeUpdateType())) {
-            Long currentMechLife = inventory.getRoomLifeMinutes() != null ? inventory.getRoomLifeMinutes() : 0L;
-            Long updateValue = requalRecord.getMechanicalLifeUpdateValue();
-            Long newMechLife;
-            
-            if("increase".equals(requalRecord.getMechanicalLifeUpdateType())) {
-                newMechLife = currentMechLife + updateValue;
-            } else {
-                newMechLife = Math.max(0L, currentMechLife - updateValue);
-            }
-            
-            inventory.setRoomLifeMinutes(newMechLife);
-            requalRecord.setNewMechanicalLifeMinutes(newMechLife);
-            
-            // Recalculate remaining mechanical life and accumulated time
-            if(!isNull(requalRecord.getNewRemainingMechanicalLifeMinutes())) {
-                Long newAccumulatedTime = Math.max(0L, newMechLife - requalRecord.getNewRemainingMechanicalLifeMinutes());
-                inventory.setAccumulatedTime(newAccumulatedTime);
-                requalRecord.setNewAccumulatedTime(newAccumulatedTime);
-            }
-        }
-        
-        // Handle handling life update calculations
-        if(!isNull(requalRecord.getHandlingLifeUpdateValue()) && !isNullorEmpty(requalRecord.getHandlingLifeUpdateType())) {
-            Long currentHandlingLife = inventory.getHandlingLifeMinutes() != null ? inventory.getHandlingLifeMinutes() : 0L;
-            Long updateValue = requalRecord.getHandlingLifeUpdateValue();
-            Long newHandlingLife;
-            
-            if("increase".equals(requalRecord.getHandlingLifeUpdateType())) {
-                newHandlingLife = currentHandlingLife + updateValue;
-            } else {
-                newHandlingLife = Math.max(0L, currentHandlingLife - updateValue);
-            }
-            
-            inventory.setHandlingLifeMinutes(newHandlingLife);
-            requalRecord.setNewHandlingLifeMinutes(newHandlingLife);
-
-            // Recalculate staging life minutes: New Mechanical Life - New Handling Life
-            Long mechanicalLife = !isNull(requalRecord.getNewMechanicalLifeMinutes())
-                ? requalRecord.getNewMechanicalLifeMinutes()
-                : 0L;
-            Long newStagingLife = Math.max(0L, mechanicalLife - newHandlingLife);
-            inventory.setStagingLifeMinutes(newStagingLife);
-            requalRecord.setNewStagingLifeMinutes(newStagingLife);
-        }
-        
-        // Update date of inventory/manufacture/receipt/shipped
-        if(!isNull(requalRecord.getDateOfInvManRecShi())) {
-            inventory.setDateOfInventory(requalRecord.getDateOfInvManRecShi());
-        }
-        
-        // Set shelf life calculation date type
-        if(!isNullorEmpty(requalRecord.getShelfLifeCalcDateType())) {
-            inventory.setShelfLifeCalcDateType(requalRecord.getShelfLifeCalcDateType());
+        if(!isNull(req.getRequalificationRecord().getNewMechanicalLifeMinutes())) {
+            inventory.setRoomLifeMinutes(req.getRequalificationRecord().getNewMechanicalLifeMinutes());
         }
 
-        // Set requalification mode and launched from header flag
-        if(!isNullorEmpty(requalRecord.getRequalificationMode())) {
-            requalRecord.setRequalificationMode(requalRecord.getRequalificationMode());
-        } else {
-            requalRecord.setRequalificationMode("REQUALIFICATION");
+        if(!isNull(req.getRequalificationRecord().getNewHandlingLifeMinutes())) {
+            inventory.setHandlingLifeMinutes(req.getRequalificationRecord().getNewHandlingLifeMinutes());
         }
-        
-        if(!isNullorEmpty(requalRecord.getLaunchedFromHeader())) {
-            requalRecord.setLaunchedFromHeader(requalRecord.getLaunchedFromHeader());
+
+        if(!isNull(req.getRequalificationRecord().getNewAccumulatedTime())) {
+            inventory.setAccumulatedTime(req.getRequalificationRecord().getNewAccumulatedTime());
         } else {
-            requalRecord.setLaunchedFromHeader("N");
+            calculateAccumulatedTime(inventory);
+        }
+
+        if(!isNull(req.getRequalificationRecord().getNewStagingLifeMinutes())) {
+            inventory.setStagingLifeMinutes(req.getRequalificationRecord().getNewStagingLifeMinutes());
+        } else {
+            calculateStagingLifeMinutes(inventory);
+        }
+
+        if(!isNull(req.getRequalificationRecord().getNewLifeLimitExpDate())) {
+            inventory.setLifeLimitExpDate(req.getRequalificationRecord().getNewLifeLimitExpDate());
         }
     }
 
@@ -2466,14 +2304,12 @@ public class TCMInventoryMasterService {
             inventory.setInventoryStatus(req.getNewInvnStatus());
         }
 
-        if(!isNull(req.getRemainingRoomMinutesUpdate())) {
+        if(!isNull(req.getNewRemainingRoomMinutes())) {
+            inventory.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
+        } else if(!isNull(req.getRemainingRoomMinutesUpdate())) {
             long newRemainingRoomMinutes = req.getRemainingRoomMinutesUpdate() + (inventory.getRemainingRoomMinutes() == null ? 0L : inventory.getRemainingRoomMinutes());
             newRemainingRoomMinutes = max(newRemainingRoomMinutes, 0L);
             inventory.setRemainingRoomMinutes(newRemainingRoomMinutes);
-        }
-
-        if(!isNull(req.getNewRemainingRoomMinutes())) {
-            inventory.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
         }
 
         if (!isNull(req.getRemainingContainerQtyUpdate())) {
@@ -2487,16 +2323,33 @@ public class TCMInventoryMasterService {
 
  	    if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
             inventory.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
-        }
-
-        if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
+        } else if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
             long newRemainingHandlingLifeMinutes = req.getRemainingHandlingLifeMinutesUpdate() + (inventory.getRemainingHandlingLifeMinutes() == null ? 0L : inventory.getRemainingHandlingLifeMinutes());
             newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
             inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
         }
 
+        if(!isNull(req.getNewMechanicalLifeMinutes())) {
+            inventory.setRoomLifeMinutes(req.getNewMechanicalLifeMinutes());
+        }
+
+        if(!isNull(req.getNewHandlingLifeMinutes())) {
+            inventory.setHandlingLifeMinutes(req.getNewHandlingLifeMinutes());
+        }
+
+        if(!isNull(req.getNewAccumulatedTime())) {
+            inventory.setAccumulatedTime(req.getNewAccumulatedTime());
+        } else {
+            calculateAccumulatedTime(inventory);
+        }
+
         if(!isNull(req.getNewStagingLifeMinutes())) {
             inventory.setStagingLifeMinutes(req.getNewStagingLifeMinutes());
+        } else {
+            calculateStagingLifeMinutes(inventory);
+        }
+        if(!isNull(req.getNewLifeLimitExpDate())) {
+            inventory.setLifeLimitExpDate(req.getNewLifeLimitExpDate());
         }
     }
 
@@ -2541,6 +2394,7 @@ public class TCMInventoryMasterService {
         requalificationRec.setDateOfRequalification(utilDAO.getCurrentUTCDate());
         requalificationRec.setrStatus("A");
         requalificationRec.setBusinessUnit(req.getBusinessUnit());
+        populateEnhancedRequalificationFields(requalificationRec, req.getEnhancedRequalificationFields());
         requestDTO.setRequalificationRecord(requalificationRec);
         requestDTO.setBusinessUnit(req.getBusinessUnit());
         requestDTO.setRemainingRoomMinutesUpdate(req.getRemainingRoomMinutesUpdate());
@@ -2576,6 +2430,11 @@ public class TCMInventoryMasterService {
         respObj.setRemainingContainerQty(inventory.getRemainingContainerQty());
         respObj.setDateOfInvManRecShi(inventory.getManufactureDate());
         respObj.setShelfLifeCalcDateType(inventory.getShelfLifeCalcDateType());
+        respObj.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
+        respObj.setHandlingLifeMinutes(inventory.getHandlingLifeMinutes());
+        respObj.setMechanicalLifeMinutes(inventory.getRoomLifeMinutes());
+        respObj.setStagingLifeMinutes(inventory.getStagingLifeMinutes());
+        respObj.setAccumulatedTime(inventory.getAccumulatedTime());
     }
 
     public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
@@ -3395,5 +3254,51 @@ public class TCMInventoryMasterService {
         }
 
         return response;
+    }
+
+    private void populateEnhancedRequalificationFields(TcmInventoryRequalification requalificationRec, TcmInventoryRequalification enhancedFields) {
+        if (enhancedFields != null) {
+            requalificationRec.setNewMechanicalLifeMinutes(enhancedFields.getNewMechanicalLifeMinutes());
+            requalificationRec.setNewHandlingLifeMinutes(enhancedFields.getNewHandlingLifeMinutes());
+            requalificationRec.setNewAccumulatedTime(enhancedFields.getNewAccumulatedTime());
+            requalificationRec.setNewStagingLifeMinutes(enhancedFields.getNewStagingLifeMinutes());
+            requalificationRec.setRequalificationMode(enhancedFields.getRequalificationMode());
+            requalificationRec.setNewRemainingMechanicalLifeMinutes(enhancedFields.getNewRemainingMechanicalLifeMinutes());
+            requalificationRec.setNewRemainingHandlingLifeMinutes(enhancedFields.getNewRemainingHandlingLifeMinutes());
+            requalificationRec.setNewShelfLifeWipExpirationDate(enhancedFields.getNewShelfLifeWipExpirationDate());
+            requalificationRec.setNewStorageLifeExpirationDate(enhancedFields.getNewStorageLifeExpirationDate());
+            requalificationRec.setInventoryStatusUpdate(enhancedFields.getInventoryStatusUpdate());
+            requalificationRec.setPreReleaseNumberUpdate(enhancedFields.getPreReleaseNumberUpdate());
+            requalificationRec.setLaunchedFromHeader(enhancedFields.getLaunchedFromHeader());
+            requalificationRec.setClearPreReleaseNumber(enhancedFields.getClearPreReleaseNumber());
+            requalificationRec.setNewRemainingContainerQty(enhancedFields.getNewRemainingContainerQty());
+            requalificationRec.setContainerQtyUpdateType(enhancedFields.getContainerQtyUpdateType());
+            requalificationRec.setContainerQtyUpdateValue(enhancedFields.getContainerQtyUpdateValue());
+            requalificationRec.setMechanicalLifeUpdateType(enhancedFields.getMechanicalLifeUpdateType());
+            requalificationRec.setMechanicalLifeUpdateValue(enhancedFields.getMechanicalLifeUpdateValue());
+            requalificationRec.setHandlingLifeUpdateType(enhancedFields.getHandlingLifeUpdateType());
+            requalificationRec.setHandlingLifeUpdateValue(enhancedFields.getHandlingLifeUpdateValue());
+            requalificationRec.setDateOfInvManRecShi(enhancedFields.getDateOfInvManRecShi());
+            requalificationRec.setShelfLifeCalcDateType(enhancedFields.getShelfLifeCalcDateType());
+            if (enhancedFields.getDateOfRequalification() != null) {
+                requalificationRec.setDateOfRequalification(enhancedFields.getDateOfRequalification());
+            }
+            requalificationRec.setAuthorizingDocument(enhancedFields.getAuthorizingDocument());
+            requalificationRec.setNewLifeLimitExpDate(enhancedFields.getNewLifeLimitExpDate());
+        }
+    }
+
+    private void calculateAccumulatedTime(TcmInventory inventory) {
+        if (!isNull(inventory.getRoomLifeMinutes()) && !isNull(inventory.getRemainingRoomMinutes())) {
+            Long accumulatedTime = inventory.getRoomLifeMinutes() - inventory.getRemainingRoomMinutes();
+            inventory.setAccumulatedTime(accumulatedTime);
+        }
+    }
+
+    private void calculateStagingLifeMinutes(TcmInventory inventory) {
+        if (!isNull(inventory.getRoomLifeMinutes()) && !isNull(inventory.getHandlingLifeMinutes())) {
+            Long stagingLifeMinutes = inventory.getRoomLifeMinutes() - inventory.getHandlingLifeMinutes();
+            inventory.setStagingLifeMinutes(stagingLifeMinutes);
+        }
     }
 }
