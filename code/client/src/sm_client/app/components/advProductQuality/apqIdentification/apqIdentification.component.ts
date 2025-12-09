@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectorRef } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectorRef, signal, computed, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -80,10 +80,14 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
 })
 export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqsn: number;
-    apqRecord: ApqIdentificationApqRecord;
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
+    apqRecord = signal<ApqIdentificationApqRecord>({});
+
+    // ✨ Writable signals: Support two-way binding with tip-ui-sortable [(list)]
+    adminDrawerViewSignal = signal<TipQaUiElement[]>([]);
+    criticalView = signal<TipQaUiElement[]>([]);
+    partView = signal<TipQaUiElement[]>([]);
+    standardView = signal<TipQaUiElement[]>([]);
+
     receiving: boolean;
     updating: boolean;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
@@ -174,6 +178,15 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
+
+        // ✨ Effect: Rebuild UI element arrays when apqRecord changes (maintains reactivity + two-way binding)
+        effect(() => {
+            const record = this.apqRecord(); // Track apqRecord changes
+            this.adminDrawerViewSignal.set(this.buildAdminDrawerView());
+            this.criticalView.set(this.buildCriticalView());
+            this.partView.set(this.buildPartView());
+            this.standardView.set(this.buildStandardView());
+        });
     }
 
     ngOnInit(): void {
@@ -185,7 +198,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
-            this.apqRecord = {};
+            this.apqRecord.set({});
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
@@ -253,23 +266,23 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     initializeUILayout() {
         this.loadUILayout().then(() => {
             this.initUISortingOptions();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerViewSignal());
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView());
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView());
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             this.enableDisableField();
             if (this.isFromUIConfig) {
-                this.apqRecord = {};
+                this.apqRecord.set({});
                 this.uiConfigSetup();
             } else {
-                this.loadCustomElementsData(this.apqRecord);
+                this.loadCustomElementsData(this.apqRecord());
             }
             if (this.isIdentificationViewOnly()) {
                 this.setScreenViewOnly();
             }
             if (this.userData.restrictSupplier && !this.isFromUIConfig) {
-                this.getDefaultContacts(this.apqRecord);
+                this.getDefaultContacts(this.apqRecord());
             }
             this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier")
                 ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
@@ -284,23 +297,23 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.partView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.standardView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
     isIdentificationViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly() || this.apqRecord.apqStatus != 'NEW';
+        return this.isFromUIConfig || this.isScreenReadOnly() || this.apqRecord().apqStatus != 'NEW';
     }
 
     getApqRecordForIdentification() {
-        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
-        this.loadedApqPn = this.apqRecord.apqPn;
+        this.apqRecord.set(lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {}));
+        this.loadedApqPn = this.apqRecord().apqPn;
     }
 
     getCombinedArrayOfAllSection() {
-        return [ this.adminDrawerView, this.criticalView, this.partView, this.standardView ];
+        return [ this.adminDrawerViewSignal(), this.criticalView(), this.partView(), this.standardView() ];
     }
 
     /** Disable and enable field based on APQ type */
@@ -431,9 +444,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
-        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.partView, this.criticalView, this.standardView ]);
-        let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView' ];
+        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerViewSignal, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerViewSignal(), this.partView(), this.criticalView(), this.standardView() ]);
+        let viewList = [ 'adminDrawerViewSignal', 'partView', 'criticalView', 'standardView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
@@ -447,11 +460,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
-        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
-        let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView };
+        let adminDrawerViewSignal = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerViewSignal(), true);
+        let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView(), true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
+        let uiLayout = { "adminDrawerViewSignal": adminDrawerViewSignal, "partView": partView, "criticalView": criticalView, "standardView": standardView };
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params = {
@@ -513,7 +526,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     initUISortingOptions() {
-        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
+        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerViewSignal');
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
@@ -566,20 +579,34 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime())
                 .then(data => {
                     if (data.currentDate) {
-                        this.apqRecord.apqDateCreat = frmtDateToDate(data.currentDate);
+                        // ✨ Update signal properly using .update()
+                        this.apqRecord.update(current => ({
+                            ...current,
+                            apqDateCreat: frmtDateToDate(data.currentDate)
+                        }));
                     }
                 });
-            this.apqRecord.apqInspector = this.userData.loginId;
-            this.apqRecord.releaseNum = 0;
+
+            let updates: Partial<ApqIdentificationApqRecord> = {
+                apqInspector: this.userData.loginId,
+                releaseNum: 0
+            };
+
             if (this.domain.supplierRestrictionObj.supplierRestrictedWithSingleSupplier) {
-                this.apqRecord.apqSupplier = this.domain.supplierRestrictionObj.defaultSupplier;
-                this.apqRecord.siteCode = this.domain.supplierRestrictionObj.defaultSiteCode;
+                updates.apqSupplier = this.domain.supplierRestrictionObj.defaultSupplier;
+                updates.siteCode = this.domain.supplierRestrictionObj.defaultSiteCode;
             }
+
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                ...updates
+            }));
         }
     }
 
     getReadOnlyApqRecordOnThisScreen() {
-        return lodash.cloneDeep(this.apqRecord);
+        return lodash.cloneDeep(this.apqRecord());
     }
 
     saveData(userAcceptedAllWarnings: boolean) {
@@ -617,7 +644,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 this.saveCustomElementsData(apqRecord)
                 	.then(() => {
                         this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
-                        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
+                        this.apqRecord.set(lodash.cloneDeep(this.domain.getApqRecord()));
                         if (apqRecordParams.isCreating) {
                             this.navigateToProcessing();
                         } else {
@@ -647,49 +674,67 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     populateSupplierSiteCodes(supplierIsReadOnly) {
-        if (this.apqRecord) {
-            this.apqRecord.supplierList = [];
-            this.apqRecord.siteCodeList = [];
+        if (this.apqRecord()) {
             let supplierList: string[] = [];
+            let updates: Partial<ApqIdentificationApqRecord> = {
+                supplierList: [],
+                siteCodeList: []
+            };
+
             if (this.userData.suppliers) {
                 supplierList = lodash.cloneDeep(this.userData.suppliers);
                 if (supplierIsReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (supplierList.length == 1 && isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier)) {
-                        this.apqRecord.apqSupplier = supplierList[0];
+                    if (supplierList.length == 1 && isNullOrEmptyZeroAsNotNull(this.apqRecord().apqSupplier)) {
+                        updates.apqSupplier = supplierList[0];
                         this.lookUpUIElementById.get('apqSupplier').isReadOnly = true;
-                    } else if (supplierList.indexOf(this.userData.restrictSupplier) > -1  && isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier)) {
-                        this.apqRecord.apqSupplier = this.userData.restrictSupplier;
+                    } else if (supplierList.indexOf(this.userData.restrictSupplier) > -1  && isNullOrEmptyZeroAsNotNull(this.apqRecord().apqSupplier)) {
+                        updates.apqSupplier = this.userData.restrictSupplier;
                     }
                 }
             }
             supplierList.sort();
-            this.apqRecord.supplierList = supplierList.map(r => ({id: r, name: r}));
+            updates.supplierList = supplierList.map(r => ({id: r, name: r}));
+
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                ...updates
+            }));
+
             this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
 
     updateSiteCode(siteCodeReadOnly: boolean = false) {
-        if (this.apqRecord) {
-            if (this.userData.restrictSupplier && isNullOrEmptyZeroAsNotNull(this.apqRecord.siteCode)) {
+        if (this.apqRecord()) {
+            if (this.userData.restrictSupplier && isNullOrEmptyZeroAsNotNull(this.apqRecord().siteCode)) {
                 let siteCodeList: string[] = [];
-                let apqSupplier = this.apqRecord.apqSupplier;
+                let apqSupplier = this.apqRecord().apqSupplier;
                 siteCodeList = lodash.cloneDeep(this.userData.supplierSiteCodeMap[apqSupplier]);
+                let updates: Partial<ApqIdentificationApqRecord> = {};
+
                 if (siteCodeReadOnly) {
                     //Auto select the supplier if there is only one to select and then lock the field
-                    if (this.apqRecord.supplierList.length == 1 && siteCodeList.length == 1) {
-                        this.apqRecord.siteCode = siteCodeList[0];
+                    if (this.apqRecord().supplierList.length == 1 && siteCodeList.length == 1) {
+                        updates.siteCode = siteCodeList[0];
                         this.lookUpUIElementById.get("siteCode").isReadOnly = true;
                     } else if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') {
                         //Auto select default site code if there is multiple available in list
-                        this.apqRecord.siteCode = this.userData.restrictSupplierSite;
+                        updates.siteCode = this.userData.restrictSupplierSite;
                     }
                 }
                 //Clear the sitecode on supplier number change
-                if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
-                    this.apqRecord.siteCode = "";
+                if (siteCodeList && this.apqRecord().siteCode && siteCodeList.indexOf(this.apqRecord().siteCode) < 0) {
+                    updates.siteCode = "";
                 }
-                this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                updates.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+
+                // ✨ Update signal properly using .update()
+                this.apqRecord.update(current => ({
+                    ...current,
+                    ...updates
+                }));
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -697,10 +742,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     validateSupplierAndGetSiteCodes() {
-        if (this.apqRecord && this.apqRecord.apqSupplier) {
+        if (this.apqRecord() && this.apqRecord().apqSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.apqRecord.apqSupplier
+                "supplier":     this.apqRecord().apqSupplier
             };
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
                 .then(result => result.body)
@@ -708,13 +753,20 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                     let siteCodeList = [];
                     if (data.siteCodeList) {
                         siteCodeList = data.siteCodeList;
-                    } else if (this.apqRecord.siteCode) {
-                        siteCodeList = [this.apqRecord.siteCode];
+                    } else if (this.apqRecord().siteCode) {
+                        siteCodeList = [this.apqRecord().siteCode];
                     }
-                    if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
-                        this.apqRecord.siteCode = "";
+                    let updates: Partial<ApqIdentificationApqRecord> = {};
+                    if (siteCodeList && this.apqRecord().siteCode && siteCodeList.indexOf(this.apqRecord().siteCode) < 0) {
+                        updates.siteCode = "";
                     }
-                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r }));
+                    updates.siteCodeList = siteCodeList.map(r => ({ name: r , id: r }));
+
+                    // ✨ Update signal properly using .update()
+                    this.apqRecord.update(current => ({
+                        ...current,
+                        ...updates
+                    }));
                 });
         }
     }
@@ -727,16 +779,20 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent) {
-        if (this.apqRecord && selectedRow && selectedRow.length > 0) {
-            this.apqRecord.apqPo = selectedRow[0].poNumber;
-            this.apqRecord.apqLn = selectedRow[0].poLine;
-            this.apqRecord.releaseNum = selectedRow[0].releaseNum;
-            this.apqRecord.apqPn = selectedRow[0].partNumber;
-            this.apqRecord.apqSupplier = selectedRow[0].supplier;
-            this.apqRecord.siteCode = selectedRow[0].siteCode;
+        if (this.apqRecord() && selectedRow && selectedRow.length > 0) {
+            // ✨ Update signal properly using .update() to trigger change detection
+            this.apqRecord.update(current => ({
+                ...current,
+                apqPo: selectedRow[0].poNumber,
+                apqLn: selectedRow[0].poLine,
+                releaseNum: selectedRow[0].releaseNum,
+                apqPn: selectedRow[0].partNumber,
+                apqSupplier: selectedRow[0].supplier,
+                siteCode: selectedRow[0].siteCode
+            }));
             this.updateSiteCode(false);
-            this.updateSupplierAndSiteCodeField(false, this.apqRecord);
-            this.loadPartNumberDetails(this.apqRecord.apqPn);
+            this.updateSupplierAndSiteCodeField(false, this.apqRecord());
+            this.loadPartNumberDetails(this.apqRecord().apqPn);
             this.partNumberChanged(true);
             this.focusId = "apqPo";
             this.doFocus();
@@ -746,7 +802,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.focusId = 'apqSupPn';
         this.alternateFindForm.loadComponent()
             .then(element => {
-                element.showFindForm(false, this.apqRecord.apqPn);
+                element.showFindForm(false, this.apqRecord().apqPn);
             })
     }
 
@@ -754,20 +810,28 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.focusId = 'mfgPartNumber';
         this.alternateFindForm.loadComponent()
             .then(element => {
-                element.showFindForm(false, this.apqRecord.apqPn);
+                element.showFindForm(false, this.apqRecord().apqPn);
             })
     }
 
     alternatePartGridClickOK(selectedRows: AlternatePartFindFormEvent) {
         const selectedRow = selectedRows[0];
-        if (this.apqRecord) {
+        if (this.apqRecord()) {
             if (this.focusId == 'apqSupPn') {
-                this.apqRecord.apqSupPn = selectedRow.supplierPartNumber;
+                // ✨ Update signal properly using .update()
+                this.apqRecord.update(current => ({
+                    ...current,
+                    apqSupPn: selectedRow.supplierPartNumber
+                }));
                 this.dataModified();
                 this.focusId = "apqSupPn";
                 this.doFocus();
             } else if (this.focusId == 'mfgPartNumber') {
-                this.apqRecord.mfgPartNumber = selectedRow.mfgPartNumber;
+                // ✨ Update signal properly using .update()
+                this.apqRecord.update(current => ({
+                    ...current,
+                    mfgPartNumber: selectedRow.mfgPartNumber
+                }));
                 this.dataModified();
                 this.focusId = "mfgPartNumber";
                 this.doFocus();
@@ -792,19 +856,23 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     partInfoFromItemMaster(rec) {
-        if (this.apqRecord) {
-            this.apqRecord.apqPn = rec.partNumber;
-            this.apqRecord.partDescription = rec.partDesc;
-            this.apqRecord.apqPnRev = rec.partRevision;
-            this.apqRecord.apqCommodity = rec.commRefNum;
-            this.apqRecord.apqModelNumber = rec.modelNumber;
-            this.apqRecord.apqPartCriticality = rec.partCriticalityCode;
-            this.apqRecord.apqMslLevel = rec.apqMslLevel;
-            this.apqRecord.productGroup = rec.partGroup;
-            this.apqRecord.productSubgroup = rec.productSubgroup;
-            this.apqRecord.apqDrawNum = rec.drawingNumber;
-            this.apqRecord.planner = rec.partPlanner;
-            this.apqRecord.apqBuyer = rec.partBuyer;
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                apqPn: rec.partNumber,
+                partDescription: rec.partDesc,
+                apqPnRev: rec.partRevision,
+                apqCommodity: rec.commRefNum,
+                apqModelNumber: rec.modelNumber,
+                apqPartCriticality: rec.partCriticalityCode,
+                apqMslLevel: rec.apqMslLevel,
+                productGroup: rec.partGroup,
+                productSubgroup: rec.productSubgroup,
+                apqDrawNum: rec.drawingNumber,
+                planner: rec.partPlanner,
+                apqBuyer: rec.partBuyer
+            }));
         }
     }
 
@@ -816,8 +884,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent) {
-        if (this.apqRecord) {
-            this.apqRecord.productGroup = selectedRow[0].productGroup;
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                productGroup: selectedRow[0].productGroup
+            }));
             this.dataModified();
             this.focusId = "productGroup";
             this.doFocus();
@@ -832,8 +904,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent) {
-        if (this.apqRecord) {
-            this.apqRecord.productSubgroup = selectedRow[0].productSubgroup;
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                productSubgroup: selectedRow[0].productSubgroup
+            }));
             this.dataModified();
             this.focusId = "productSubgroup";
             this.doFocus();
@@ -847,11 +923,13 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     contractFindFormGridClickOK(selectedRow: ContractFindFormEvent) {
-        if (this.apqRecord) {
-            this.apqRecord.apqContract = selectedRow[0].contract;
-            if (selectedRow[0].project) {
-                this.apqRecord.apqProject = selectedRow[0].project;
-            }
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                apqContract: selectedRow[0].contract,
+                ...(selectedRow[0].project && { apqProject: selectedRow[0].project })
+            }));
             this.dataModified();
             this.focusId = "apqContract";
             this.doFocus();
@@ -866,8 +944,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     projectFindFormGridClickOK(projectRowData: ProjectFindFormEvent) {
-        if (this.apqRecord) {
-            this.apqRecord.apqProject = projectRowData[0].project;
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                apqProject: projectRowData[0].project
+            }));
             this.populateProjectRelatedFields(projectRowData[0]);
         }
     }
@@ -894,12 +976,14 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     populateProjectRelatedFields(projectRecord) {
-        if (this.apqRecord) {
-            this.apqRecord.apqPriority = projectRecord.priorityRating;
-            this.apqRecord.apqProjectDesc = projectRecord.projectDesc;
-            if (projectRecord.contract) {
-                this.apqRecord.apqContract = projectRecord.contract;
-            }
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                apqPriority: projectRecord.priorityRating,
+                apqProjectDesc: projectRecord.projectDesc,
+                ...(projectRecord.contract && { apqContract: projectRecord.contract })
+            }));
             this.dataModified();
         }
     }
@@ -910,7 +994,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         findFormParams.useContractToProgram = "F";
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
-        findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
+        findFormParams.project = this.apqRecord().apqProject ? this.apqRecord().apqProject : '';
         this.programFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(findFormParams, false);
@@ -918,8 +1002,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     programFindFormGridClickOK(programRowData: ProgramFindFormEvent) {
-        if (this.apqRecord) {
-            this.apqRecord.apqProgramcode = programRowData[0].programCode;
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                apqProgramcode: programRowData[0].programCode
+            }));
             this.dataModified();
             this.focusId = "apqProgramcode";
             this.doFocus();
@@ -935,9 +1023,13 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
-        if (this.apqRecord) {
-            this.apqRecord.customerNumber = selectedRow[0].customer;
-            this.apqRecord.customerName = selectedRow[0].customerName;
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                customerNumber: selectedRow[0].customer,
+                customerName: selectedRow[0].customerName
+            }));
             this.dataModified();
             this.doFocus();
         }
@@ -953,10 +1045,14 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
         // There is not work supervisor in APQ identification
         // if (this.findFormLoaded.workSupervisor) {
-        //     this.apqRecord.workSupervisor = rows[0].loginId;
+        //     this.apqRecord().workSupervisor = rows[0].loginId;
         //     this.findFormLoaded.workSupervisor = false;
         // } else if (this.findFormLoaded.owner) {
-        this.apqRecord.owner = rows[0].loginId;
+        // ✨ Update signal properly using .update()
+        this.apqRecord.update(current => ({
+            ...current,
+            owner: rows[0].loginId
+        }));
         this.isOwnerValid = true;
         // }
         this.dataModified();
@@ -986,9 +1082,13 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     supplierFindFormGridClickOK(supplierRowsData: SupplierFindFormEvent) {
         const supplierRowData = supplierRowsData[0];
-        if (this.apqRecord) {
-            this.apqRecord.apqSupplier = supplierRowData.supplierNumber;
-            this.apqRecord.siteCode = supplierRowData.siteCode;
+        if (this.apqRecord()) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                apqSupplier: supplierRowData.supplierNumber,
+                siteCode: supplierRowData.siteCode
+            }));
             this.updateSiteCode(false);
             this.focusId = "apqSupplier";
             this.doFocus();
@@ -1006,8 +1106,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     lookupPartNumber () {
-        if (this.apqRecord && this.apqRecord.apqPn) {
-            this.loadPartNumberDetails(this.apqRecord.apqPn).then(() => {
+        if (this.apqRecord() && this.apqRecord().apqPn) {
+            this.loadPartNumberDetails(this.apqRecord().apqPn).then(() => {
                 this.partNumberChanged(true);
             });
         } else {
@@ -1017,31 +1117,31 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     drilldownBuyer() {
-        this.showInfoDrilldownFrom(this.apqRecord.apqBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.showInfoDrilldownFrom(this.apqRecord().apqBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPlanner() {
-        this.showInfoDrilldownFrom(this.apqRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.showInfoDrilldownFrom(this.apqRecord().planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.apqRecord.apqSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.apqRecord.siteCode);
+        this.showInfoDrilldownFrom(this.apqRecord().apqSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.apqRecord().siteCode);
     }
 
     partNumberDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.apqRecord.apqPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        this.showInfoDrilldownFrom(this.apqRecord().apqPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     ownerDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.apqRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord().owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     //Author
     drilldownApqInspector() {
-        this.showInfoDrilldownFrom(this.apqRecord.apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord().apqInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
     drilldownRevisedBy() {
-        this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord().whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
@@ -1081,8 +1181,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         };
     }
 
-    defaultUiFields() {
-        this.adminDrawerView = [
+    // ✨ Computed signal builder methods - return fresh arrays with current apqRecord reference
+    buildAdminDrawerView(): TipQaUiElement[] {
+        let adminDrawerView: TipQaUiElement[] =  [
             {
                 "id":                      "apqProjectDesc",
                 "elementType":             "input",
@@ -1091,7 +1192,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqProjectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -1108,7 +1209,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "customerName",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerName"),
                 "ngChangeEvent":           this.tipUiDataModified.bind(this),
@@ -1121,7 +1222,12 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "helpdoc_key":             "CUSTOMER_NAME"
             }
         ];
-        this.criticalView = [
+        this.adminDrawerView = adminDrawerView;
+        return adminDrawerView;
+    }
+
+    buildCriticalView(): TipQaUiElement[] {
+        return [
             {
                 "id":                      "apqSummary",
                 "elementType":             "textareaForTextSummary",
@@ -1131,7 +1237,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isRequired":              true,
                 "drawRedBorder":           false,
                 "maxlength":               255,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqSummary",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
@@ -1151,7 +1257,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqPo",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openPoNumberFindForm.bind(this),
@@ -1173,7 +1279,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqLn",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngBlurEvent":             this.lookUpPODetails.bind(this),
@@ -1194,7 +1300,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "releaseNum",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngBlurEvent":             this.lookUpPODetails.bind(this),
@@ -1217,7 +1323,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqSupPn",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openSupPartFindForm.bind(this),
@@ -1236,7 +1342,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqSupplier",
                 "dropdownselection":       "supplierList",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
@@ -1259,7 +1365,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "siteCode",
                 "dropdownselection":       "siteCodeList",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
@@ -1278,7 +1384,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqDateCreat",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -1296,7 +1402,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "mfgPartNumber",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openMfgPartFindForm.bind(this),
@@ -1309,7 +1415,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "helpdoc_key":             "MANUFACTURING_PART_NUMBER"
             }
         ];
-        this.partView = [
+    }
+
+    buildPartView(): TipQaUiElement[] {
+        return [
             {
                 "id":                      "apqPn",
                 "elementType":             "searchableinput",
@@ -1318,7 +1427,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqPn",
                 "ngClickEvent":        this.openPartNumberFindForm.bind(this),
                 "ngChangeEvent":       this.partNumberChanged.bind(this, false),
@@ -1341,7 +1450,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.38
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "partDescription",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1358,7 +1467,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqPnRev",
                 "maxlength":               20,
                 "isLockIconVisible":       false,
@@ -1376,7 +1485,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.44
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqCommodity",
                 "maxlength":               81,
                 "isLockIconVisible":       false,
@@ -1394,7 +1503,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.47
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqModelNumber",
                 "maxlength":               50,
                 "isLockIconVisible":       false,
@@ -1412,7 +1521,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.50
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqPartCriticality",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1429,7 +1538,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.53
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqMslLevel",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1445,7 +1554,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "productGroup",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openProductGroupFindForm.bind(this),
@@ -1464,7 +1573,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "productSubgroup",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openProductSubGroupFindForm.bind(this),
@@ -1483,7 +1592,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "alternate",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "maxlength":               50,
@@ -1495,7 +1604,10 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "helpdoc_key":             "ALTERNATE"
             }
         ];
-        this.standardView = [
+    }
+
+    buildStandardView(): TipQaUiElement[] {
+        return [
             {
                 "id":                      "apqContract",
                 "elementType":             "searchableinput",
@@ -1503,7 +1615,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqContract",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openContractFindForm.bind(this),
@@ -1523,7 +1635,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqProject",
                 "ngClickEvent":        this.projectFindForm.bind(this),
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
@@ -1543,7 +1655,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqPriority",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "maxlength":               30,
@@ -1562,7 +1674,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqProgramcode",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "ngClickEvent":        this.openProgramFindForm.bind(this),
@@ -1582,7 +1694,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true, //WR-TWJ-783JMW0007.63
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqDrawNum",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "maxlength":               30,
@@ -1601,7 +1713,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqDrawRev",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "maxlength":               10,
@@ -1620,7 +1732,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "planner",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "isDrilldown":             true,
@@ -1641,7 +1753,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqBuyer",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "isDrilldown":             true,
@@ -1662,7 +1774,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true, //WR-TWJ-783JMW0006.07
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "apqInspector",
                 "isDrilldown":             true,
                 "drilldownClickEvent": this.drilldownApqInspector.bind(this),
@@ -1683,7 +1795,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
                 "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
@@ -1702,7 +1814,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "dateModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1718,11 +1830,11 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerNumber"),
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
-                "ngBlurEvent":             () => populateCustomerName(this.apqRecord, this.angularDataService),
+                "ngBlurEvent":             () => populateCustomerName(this.apqRecord(), this.angularDataService),
                 "maxlength":               30,
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1739,7 +1851,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "salesOrderNumber",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "maxlength":               20,
@@ -1758,7 +1870,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.apqRecord,
+                "dataSource": this.apqRecord(),
                 "bindValue":               "salesOrderLineNumber",
                 "ngChangeEvent":       this.tipUiDataModified.bind(this),
                 "maxlength":               10,
@@ -1770,16 +1882,23 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
+    }
+
+    // ✨ Wrapper method for backward compatibility
+    defaultUiFields() {
+        // Note: With computed signals, views are automatically built.
+        // This method exists for backward compatibility with initialization code.
+        // The actual arrays are accessed via adminDrawerViewSignal(), criticalView(), etc.
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
-            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-            uiLayoutUtils.disableValidationIcons(this.criticalView);
-            uiLayoutUtils.disableValidationIcons(this.partView);
-            uiLayoutUtils.disableValidationIcons(this.standardView);
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerViewSignal());
+            uiLayoutUtils.disableValidationIcons(this.criticalView());
+            uiLayoutUtils.disableValidationIcons(this.partView());
+            uiLayoutUtils.disableValidationIcons(this.standardView());
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {
-            [ ...this.criticalView,
-                ...this.partView,
-                ...this.standardView,
+            [ ...this.criticalView(),
+                ...this.partView(),
+                ...this.standardView(),
             ]
                 .forEach(element => {
                     if (element) {
@@ -1823,9 +1942,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     flowOverCustomElementFromItemMaster(): void {
-        if (this.apqRecord && this.apqRecord.apqPn && this.apqRecord.apqPn != this.loadedApqPn) {
-            this.handleFlowableCustomElementFromItemMaster(this.apqRecord.apqPn);
-            this.loadedApqPn = this.apqRecord.apqPn;
+        if (this.apqRecord() && this.apqRecord().apqPn && this.apqRecord().apqPn != this.loadedApqPn) {
+            this.handleFlowableCustomElementFromItemMaster(this.apqRecord().apqPn);
+            this.loadedApqPn = this.apqRecord().apqPn;
         }
     }
 
@@ -1861,9 +1980,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     loadPOAndAssociatedDetails(shouldDisplayValidation: boolean) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber":     isNullOrEmptyString(this.apqRecord.apqPo) ? this.apqRecord.apqPo : (this.apqRecord.apqPo).toUpperCase(),
-            "poLine":       this.apqRecord.apqLn,
-            "releaseNum":   this.apqRecord.releaseNum
+            "poNumber":     isNullOrEmptyString(this.apqRecord().apqPo) ? this.apqRecord().apqPo : (this.apqRecord().apqPo).toUpperCase(),
+            "poLine":       this.apqRecord().apqLn,
+            "releaseNum":   this.apqRecord().releaseNum
         };
         this.advProductQualityService.validatePO(params)
             .subscribe(data => {
@@ -1904,10 +2023,14 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     poValidationSuccess(data: PartNumberResponseDTO) {
         this.updateSupplierAndSiteCodeField(false, data);
         this.updateSiteCode(false);
-        if (data.partNumber && data.partNumber !== this.apqRecord.apqPn) {
-            this.apqRecord.apqPn = data.partNumber;
-            this.loadedApqPn = this.apqRecord.apqPn;
-            this.loadPartNumberDetails(this.apqRecord.apqPn);
+        if (data.partNumber && data.partNumber !== this.apqRecord().apqPn) {
+            // ✨ Update signal properly using .update()
+            this.apqRecord.update(current => ({
+                ...current,
+                apqPn: data.partNumber
+            }));
+            this.loadedApqPn = this.apqRecord().apqPn;
+            this.loadPartNumberDetails(this.apqRecord().apqPn);
             this.partNumberChanged(true);
         }
     }
@@ -1924,22 +2047,26 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     validatePoValues(): boolean {
-        return (this.apqRecord?.apqPo && this.apqRecord.apqLn != null && this.apqRecord.releaseNum != null);
+        return (this.apqRecord()?.apqPo && this.apqRecord().apqLn != null && this.apqRecord().releaseNum != null);
     }
 
     clearPartNumberAndRelatedFields() {
-        this.apqRecord.apqPn = "";
-        this.loadedApqPn = this.apqRecord.apqPn;
-        this.apqRecord.partDescription = "";
-        this.apqRecord.mfgPartNumber = "";
-        this.apqRecord.apqCommodity = "";
-        this.apqRecord.apqPnRev = "";
-        this.apqRecord.apqMslLevel = "";
-        this.apqRecord.apqBuyer = "";
-        this.apqRecord.apqModelNumber = "";
-        this.apqRecord.apqPartCriticality = "";
-        this.apqRecord.apqDrawNum = "";
-       this.updateSupplierAndSiteCodeField();
+        // ✨ Update signal properly using .update()
+        this.apqRecord.update(current => ({
+            ...current,
+            apqPn: "",
+            partDescription: "",
+            mfgPartNumber: "",
+            apqCommodity: "",
+            apqPnRev: "",
+            apqMslLevel: "",
+            apqBuyer: "",
+            apqModelNumber: "",
+            apqPartCriticality: "",
+            apqDrawNum: ""
+        }));
+        this.loadedApqPn = this.apqRecord().apqPn;
+        this.updateSupplierAndSiteCodeField();
     }
 
     lookUpPODetails() {
@@ -1953,20 +2080,20 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     lookUpPODetailsBeforeUpdate() {
-        this.originalPONumber = this.apqRecord.apqPo;
-        this.originalPOLineNumber = this.apqRecord.apqLn;
-        this.originalReleaseNumber = this.apqRecord.releaseNum;
+        this.originalPONumber = this.apqRecord().apqPo;
+        this.originalPOLineNumber = this.apqRecord().apqLn;
+        this.originalReleaseNumber = this.apqRecord().releaseNum;
     }
 
     isPoValuesUpdated(): boolean {
-        return (this.apqRecord.apqPo != this.originalPONumber || this.apqRecord.apqLn != this.originalPOLineNumber || this.apqRecord.releaseNum != this.originalReleaseNumber);
+        return (this.apqRecord().apqPo != this.originalPONumber || this.apqRecord().apqLn != this.originalPOLineNumber || this.apqRecord().releaseNum != this.originalReleaseNumber);
     }
 
     isValidSupplierAndPoNumberCombination(isInvalidPoForSupplierRestricted: boolean = false): boolean {
         if(this.domain.supplierRestrictionObj.supplierRestricted) {
             return !isInvalidPoForSupplierRestricted;
         }
-        return !isNullOrEmptyZeroAsNotNull(this.apqRecord.apqSupplier);
+        return !isNullOrEmptyZeroAsNotNull(this.apqRecord().apqSupplier);
     }
 
     isSupplierAndSiteCodeReadOnly(needValidationCheck: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {
@@ -1988,9 +2115,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     isValidPo(): Promise<boolean> {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber":     isNullOrEmptyString(this.apqRecord.apqPo) ? this.apqRecord.apqPo : (this.apqRecord.apqPo).toUpperCase(),
-            "poLine":       this.apqRecord.apqLn,
-            "releaseNum":   this.apqRecord.releaseNum
+            "poNumber":     isNullOrEmptyString(this.apqRecord().apqPo) ? this.apqRecord().apqPo : (this.apqRecord().apqPo).toUpperCase(),
+            "poLine":       this.apqRecord().apqLn,
+            "releaseNum":   this.apqRecord().releaseNum
         };
         let isValidPoNumber = true;
         return firstValueFrom(this.advProductQualityService.validatePO(params))
@@ -2011,12 +2138,20 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         } else if(!isNullOrEmptyZeroAsNotNull(data?.supplier)) {
             apqSupplier = data?.supplier;
         }
+
+        // ✨ Update signal properly using .update()
         if((!isNullOrEmptyZeroAsNotNull(apqSupplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
-            this.apqRecord.apqSupplier = apqSupplier;
-            this.apqRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
+            this.apqRecord.update(current => ({
+                ...current,
+                apqSupplier: apqSupplier,
+                siteCode: !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : ""
+            }));
         } else {
-            this.apqRecord.apqSupplier = this.userData.restrictSupplier;
-            this.apqRecord.siteCode = this.userData.restrictSupplierSite;
+            this.apqRecord.update(current => ({
+                ...current,
+                apqSupplier: this.userData.restrictSupplier,
+                siteCode: this.userData.restrictSupplierSite
+            }));
             isInvalidPoForSupplierRestricted = true;
         }
 		this.setSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted);
