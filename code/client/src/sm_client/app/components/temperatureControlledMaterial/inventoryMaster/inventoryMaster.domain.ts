@@ -63,8 +63,6 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     duplicateAssociatedContainerQty: number;
     grandTotal: number;
     dateOfRequalification: Date;
-    newShelfLifeExpirationDateReq: string;
-    newRemainingRoomMinutesReq: number;
     requalifiedBy: string;
     authorizingDocument: string;
     requalificationAttachmentGrp: number;
@@ -76,7 +74,6 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     supplierRestricted: boolean;
     gtLocationList: GtLocationResponseDTO[];
     requalificationCommentText: string;
-    newShelfLifeWipExpirationDateReq: string;
     newLifeLimitExpDate: string;
     requalificationCommentUpdated: boolean;
     copyPRNtoNewRecord: boolean;
@@ -203,8 +200,6 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
 
     clearRequalificationData() {
         this.dateOfRequalification = new Date();
-        this.newShelfLifeExpirationDateReq= '';
-        this.newRemainingRoomMinutesReq = null;
         this.requalifiedBy = '';
         this.authorizingDocument = '';
         this.requalificationAttachmentGrp = 0;
