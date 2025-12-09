@@ -2,9 +2,6 @@ import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
-import { TCMInventoryMassUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateRequestDTO.model";
-import { Observable } from "rxjs";
-import { TCMInventoryMassUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryMassUpdateResponseDTO.model";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 
 @Injectable({
@@ -12,12 +9,6 @@ import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 })
 export class InventoryMasterListService {
     constructor(private angularDataService: AngularDataService) {}
-
-    massUpdateInventoryList(params: TCMInventoryMassUpdateRequestDTO): Observable<TCMInventoryMassUpdateResponseDTO> {
-        return this.angularDataService.massUpdateInventoryList(params).pipe(
-            map(res => res.body)
-        );
-    }
 
     getModuleSetupData(params: ModuleSetupRequestDTO) {
         return this.angularDataService.getModuleSetupData(params).pipe(map(response => response.body));
@@ -300,91 +291,6 @@ export class InventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'stagingLifeMinutes',
                 "caption":   lang.STAGING_LIFE_MINUTES
-            }
-        ];
-    }
-
-    getInventoryMasterMassGridColumns(lang): TipGridColumn[] {
-        return [
-            {
-                "alignment": 'center',
-                "dataField": 'inventoryItemNumber',
-                "caption":   lang.INVENTORY_ITEM_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'shelfLifeExpirationDate',
-                "dataType":  'date',
-                "caption":   lang.SHELF_LIFE_EXPIRATION_DATE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'storageLifeExpirationDate',
-                "dataType":  'date',
-                "caption":   lang.STORAGE_LIFE_EXPIRATION_DATE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'date',
-                "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'remainingRoomMinutes',
-                "caption":   lang.REMAINING_MECHANICAL_LIFE_MINUTES
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'remainingHandlingLifeMinutes',
-                "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'inventoryStatus',
-                "caption":   lang.INVENTORY_STATUS
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'reqLimitByPerformed',
-                "caption":   lang.REQUALIFICATION_LIMIT_VS_PERFORMED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'preReleaseNumber',
-                "caption":   lang.PRE_RELEASE_NUMBER
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'remainingContainerQty',
-                "caption":   lang.REMAINING_CONTAINER_QTY
-            },
-            // New columns for Enhanced Modal (JMW-0001.15)
-            {
-                "alignment": 'center',
-                "dataField": 'newLifeLimitExpDate',
-                "dataType":  'date',
-                "caption":   lang.NEW_LIFE_LIMIT_EXP_DATE
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'handlingLifeMinutes',
-                "caption":   lang.HANDLING_LIFE_MINUTES
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'roomLifeMinutes',
-                "caption":   lang.MECHANICAL_LIFE_MINUTES
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'stagingLifeMinutes',
-                "caption":   lang.STAGING_LIFE_MINUTES
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'accumulatedTime',
-                "caption":   lang.ACCUMULATED_TIME
             }
         ];
     }
