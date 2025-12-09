@@ -7,7 +7,7 @@ import { AngularDataService } from '../../../common/dataservice/angularDataServi
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
-import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
+import { makeModalResizableAndDraggable, showModal, hideModal, removeNegativeTabIndexFromExistingModals } from '../../../utils/htmlComponentUtils';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
@@ -26,6 +26,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     zoomElement: ZoomElementDataType;
     zoomMemoTextValue: string;
     textChanged: boolean;
+    private restoreTabIndex: (() => void) | null = null;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.angularDataService = angularDataService;
@@ -88,12 +89,22 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             this.onOkClicked.emit(zoomMemoFormResponse);
         }
         hideModal(this.zoomMemoComponent.nativeElement);
+
+        if (this.restoreTabIndex) {
+            this.restoreTabIndex();
+            this.restoreTabIndex = null;
+        }
     }
 
     openZoomMemoForm(zoomElement: ZoomElementDataType, header?: string) {
         $log.info( "openTipZoomMemoForm" );
         this.textChanged = false;
+
         showModal(this.zoomMemoComponent.nativeElement);
+
+        // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
+        this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+
         this.setElement( zoomElement, header );
     }
 }
