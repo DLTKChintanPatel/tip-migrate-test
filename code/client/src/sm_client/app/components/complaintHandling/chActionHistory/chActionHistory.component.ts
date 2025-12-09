@@ -231,8 +231,8 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
-                if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) 
-                    || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) 
+                if ( ( !transitionInfo.goingToState.includes( "/app/complainthandling" ) 
+                    || transitionInfo.goingToState.includes( "/app/complainthandling/chlist" ) ) 
                     && this.domain.chData?.chRecord?.chsn ) {
                     super.unlockCh( this.domain.chData.chRecord.chsn );
                 }

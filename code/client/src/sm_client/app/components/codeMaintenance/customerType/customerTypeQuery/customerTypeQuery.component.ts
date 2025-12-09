@@ -42,7 +42,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.customertype')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/customertype')) {
             this.domain.clear();
         }
     }

@@ -160,7 +160,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             self.vari = self.angularDataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.workinstruction")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/workinstruction")) {
             this.getSfeSetup();
         }
 

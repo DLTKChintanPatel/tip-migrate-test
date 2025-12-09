@@ -141,7 +141,7 @@ class ApqTypeCommonController extends BaseComponentController {
                         return false; 
                     }
                 }
-                if (!transitionInfo.goingToState.includes("app.apqtype")) {
+                if (!transitionInfo.goingToState.includes("/app/apqtype")) {
                     this.domain.apqTypeGridData = [];
                 }
                 break;
@@ -158,12 +158,12 @@ class ApqTypeCommonController extends BaseComponentController {
         let goingToState = transitionInfo.goingToState;
         let relationTabList = [ 'apqTypeRelApprovalGroup', 'apqTypeRelProcessReport', 'apqTypeRelTaskPlanTemplate' ];
         let apqTypeTabListWithoutListAndUiConfigTab = [ 'apqTypeActivation', 'apqTypeComments', 'apqEscalation', 'apqTypeVoidRevisionReassignment', 'apqTypeNotifications' ];
-        let allowedState = [ 'app.apqtype.apqtypeactivation', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypevoidrevisionreassignment', 'app.apqtype.apqtypecomments', 'app.apqtype.apqtypenotifications.apqtypeescalation', 'app.apqtype.apqtypenotifications.apqnotification' ];
+        let allowedState = [ '/app/apqtype/apqtypeactivation', '/app/apqtype/apqtypenotifications/apqtypeescalation', '/app/apqtype/apqtypevoidrevisionreassignment', '/app/apqtype/apqtypecomments', '/app/apqtype/apqtypenotifications/apqtypeescalation', '/app/apqtype/apqtypenotifications/apqnotification' ];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (apqTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.isLanguageEdited() && (!goingToState.startsWith('app.apqtype.apqtypeuiconfig') && !allowedState.includes(goingToState))) {
+        } else if (this.isLanguageEdited() && (!goingToState.startsWith('/app/apqtype/apqtypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
