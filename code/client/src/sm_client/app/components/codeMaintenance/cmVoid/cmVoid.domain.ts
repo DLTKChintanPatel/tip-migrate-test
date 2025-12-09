@@ -45,7 +45,7 @@ export class CmVoidDomain extends EventQueueService<CmVoidDomainEventTypes, any>
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/cmvoid", "FORM_VIEW");
         this.tabInfoList = this.tabInfoList.map(obj => {
             if (obj.name === CODE_MAINTENANCE_TABS.FORM_VIEW) {
-              return {...obj, url: '/app/cmvoid/cmvoidform'};
+              return {...obj, url: '/app/cmvoid/cmvoidformview'};
             }
           
             return obj;
