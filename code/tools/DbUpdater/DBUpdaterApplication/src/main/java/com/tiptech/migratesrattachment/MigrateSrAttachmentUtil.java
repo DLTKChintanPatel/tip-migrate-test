@@ -2,8 +2,8 @@ package com.tiptech.migratesrattachment;
 
 import com.tiptech.dbupdaterapplication.ConnectionSettings;
 import com.tiptech.dbupdaterapplication.Log;
-import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.domain.GVendorHist;
+import com.tiptech.dbupdaterapplication.entities.GVendor;
+import com.tiptech.dbupdaterapplication.entities.GVendorHist;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GVendorSurveyHist;
 import com.tiptech.tipqadatamodel.domain.SrAttachments;
@@ -51,6 +51,8 @@ public class MigrateSrAttachmentUtil {
     private List<SrGrpToAttach> srGrpToAttachUpdateList = new ArrayList<>();
     private HashMap<ZNextKey, ZNextId> zNextIdHashMap = new HashMap<>();
     private Map<Long, byte[]> attachmentBytesMap = new HashMap<>();
+    private int gVendorUpdateCount = 0;
+    private int gVendorHistUpdateCount = 0;
 
     private Map<Pair<Long, String>, GVendorSurvey> gSurveyMap = new HashMap<>();
     private Map<Long, GVendorSurvey> gSurveyPkMap = new HashMap<>();
@@ -351,6 +353,9 @@ public class MigrateSrAttachmentUtil {
             // Clear processed data to Free Memory
             clearProcessedBatchCollection();
         }
+
+        System.out.println("G_VENDOR " + gVendorUpdateCount);
+        System.out.println("G_VENDOR_HIST " + gVendorHistUpdateCount);
     }
 
     private void migrateSRAttachments(
@@ -549,12 +554,14 @@ public class MigrateSrAttachmentUtil {
             GVendor gVendor = gVendorMap.get(pair);
             gVendor.setAttachmentGrp(nextGroup);
             gVendorUpdateList.add(gVendor);
+            gVendorUpdateCount++;
         }
         if (gVendorHistMap.containsKey(pair)) {
             List<GVendorHist> gVendorHistList = gVendorHistMap.getOrDefault(pair, new ArrayList<>());
             for (GVendorHist gVendorHist: gVendorHistList) {
                 gVendorHist.setAttachmentGrp(nextGroup);
                 gVendorHistUpdateList.add(gVendorHist);
+                gVendorHistUpdateCount++;
             }
         }
     }
