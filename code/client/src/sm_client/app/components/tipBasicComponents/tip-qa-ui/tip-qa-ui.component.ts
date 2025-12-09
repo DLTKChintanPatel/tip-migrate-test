@@ -154,7 +154,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                 container.setAttribute('spellcheck', 'false');
             }
 
-            const editorContent = container.querySelector('.ql-editor');
+            const editorContent = container != null ? container.querySelector('.ql-editor') : null;
             if (editorContent) {
                 setupEditorLinkHandlers(editorContent, () => instance.option('readOnly'));
             }
