@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter, ChangeDetectionStrategy, ChangeDetectorRef} from '@angular/core';
+import { Component, input, output, effect, model, signal, ChangeDetectionStrategy } from '@angular/core';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -16,53 +16,61 @@ import { FormsModule } from '@angular/forms';
         FormsModule
     ]
 })
+export class TipQaUiCheckBoxComponent {
+    // ✨ Signal inputs
+    isDisabled = input<boolean>();
+    element = input.required<TipQaUiElement>();
 
-export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
-    @Input() isDisabled: boolean;
-    @Input() value: string;
-    @Input() element: TipQaUiElement;
-    @Output() valueChange = new EventEmitter<string>();
+    // ✨ Two-way binding signal (component modifies this)
+    value = model<string>();
 
-    checkBoxValue: boolean;
+    // ✨ Signal output
+    valueChange = output<string>();
 
-    constructor(private cdr: ChangeDetectorRef) {
+    // ✨ Internal state signal (for DevExtreme one-way binding)
+    checkBoxValue = signal<boolean | undefined>(undefined);
+
+    constructor() {
+        // ✨ Effect to sync value (string "T"/"F") → checkBoxValue (boolean)
+        effect(() => {
+            const val = this.value();
+            const expectedBoolValue = val == null ? undefined : val == "T" ? true : false;
+
+            // ✅ Only update if checkBoxValue would actually change (prevents unnecessary updates)
+            if (this.checkBoxValue() !== expectedBoolValue) {
+                this.checkBoxValue.set(expectedBoolValue);
+            }
+        });
     }
 
-    ngOnInit(): void {
-        this.setCheckBoxValue();
-        this.cdr.markForCheck();
-    }
+    checkBoxToggled(e: any): void {
+        // DevExtreme event object: { event, value, previousValue, component, element }
+        triStateCheckBoxToggled(e.event);
 
-    ngOnChanges(changes: SimpleChanges): void {
-        if (changes["value"]) {
-          this.setCheckBoxValue();
-          this.cdr.markForCheck();
-        }
-        if (changes["element"] && this.element) {
-          this.cdr.markForCheck();
-        }
-    }
+        // ✨ Get new value from DevExtreme event
+        const newBoolValue = e.value;
+        this.checkBoxValue.set(newBoolValue);
 
-    checkBoxToggled(event: Event): void {
-        triStateCheckBoxToggled(event);
-        this.value = this.checkBoxValue == null ? undefined : this.checkBoxValue ? "T" : "F";
-        this.valueChange.emit(this.value);
-        if (this.element.ngChangeEvent) {
-            this.element.ngChangeEvent(event, this.element);
-        }
-        if (this.element.ngClickEvent) {
-            this.element.ngClickEvent(event, this.element);
-        }
-        if (this.element.ngChangeCheckboxEvent) {
-            this.element.ngChangeCheckboxEvent(event, this.element);
-        }
-        // Trigger change detection for OnPush strategy
-        this.cdr.markForCheck();
-    }
+        // Convert boolean → string "T"/"F"
+        const stringValue = newBoolValue == null ? undefined : newBoolValue ? "T" : "F";
 
-    setCheckBoxValue(): void {
-        this.checkBoxValue = this.value == null ? undefined :
-            (this.value == "T") ? true : false;
-        this.cdr.markForCheck();
+        // ✨ Update model signal (updates parent via two-way binding)
+        this.value.set(stringValue);
+
+        // ✨ Emit output for compatibility
+        this.valueChange.emit(stringValue);
+
+        // Call element callbacks if defined
+        const el = this.element();
+        if (el.ngChangeEvent) {
+            el.ngChangeEvent(e.event, el);
+        }
+        if (el.ngClickEvent) {
+            el.ngClickEvent(e.event, el);
+        }
+        if (el.ngChangeCheckboxEvent) {
+            el.ngChangeCheckboxEvent(e.event, el);
+        }
+        // ✨ No markForCheck needed with signals!
     }
 }

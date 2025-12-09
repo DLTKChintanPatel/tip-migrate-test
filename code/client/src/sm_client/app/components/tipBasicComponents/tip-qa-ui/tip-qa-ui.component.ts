@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
+import { AfterViewInit, Component, Input, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy, input, model } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,12 +18,6 @@ import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.compone
 import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
-
-interface TipQaUiState {
-    elementValue: any;
-    readOnlyState: any;
-    attachmentLen: any;
-}
 
 @Component({
   selector: 'tip-qa-ui',
@@ -45,77 +39,46 @@ interface TipQaUiState {
     ]
 })
 
-export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
-    @Input() element: TipQaUiElement;
+export class TipQaUiComponent implements AfterViewInit, OnDestroy {
+    // ✨ Signal input for element (read-only from component perspective, but can mutate properties)
+    element = input.required<TipQaUiElement>();
+
+    // Keep lang as @Input (user requirement - don't convert to signal)
     @Input() lang: Map<string, string>;
-    name: string;
+
+    name = 'tipQaUi';
     uniqueGroups: string[];
     groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
     vari: Array<Map<string, string>>
 
-    @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
-    @ViewChild(GridComponent) gridComponent: GridComponent;
+    // ✨ Signal ViewChild
+    attachmentBarComponent = viewChild<TipAttachmentBarComponent>(TipAttachmentBarComponent);
+    gridComponent = viewChild<GridComponent>(GridComponent);
 
     tipSharedService: TipSharedService;
     private changeTimeout: any;
-    private previousState: TipQaUiState = {
-        elementValue: null,
-        readOnlyState: null,
-        attachmentLen: null
-    };
 
-    constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
-        this.name = 'tipQaUi';
+    constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService) {
         this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
     }
 
-    ngOnInit(): void {
-        if (this.element) {
-            this.updatePreviousState();
-            this.cdr.markForCheck();
-        }
-    }
-
     ngAfterViewInit(): void {
-        this.element.dataGrid = this.gridComponent;
-        this.element.attachmentBarComponent = this.attachmentBarComponent;
-        this.updatePreviousState();
-    }
+        const el = this.element();
+        const grid = this.gridComponent();
+        const attachBar = this.attachmentBarComponent();
 
-    ngOnChanges(changes: SimpleChanges): void {
-        if (changes['element']) {
-            this.updatePreviousState();
-            this.cdr.markForCheck();
-        }
-    }
-
-    ngDoCheck(): void {
-        const currentState = this.getCurrentState();
-        if (this.hasStateChanged(currentState)) {
-            this.previousState = currentState;
-            this.cdr.markForCheck();
-        }
+        if (grid) el.dataGrid = grid;
+        if (attachBar) el.attachmentBarComponent = attachBar;
+        // ✨ No markForCheck needed with signals!
     }
 
     ngOnDestroy(): void {
         if (this.changeTimeout) {
             clearTimeout(this.changeTimeout);
         }
-    }
-
-    private getElementCurrentValue(): any {
-        if (!this.element) return null;
-
-        // Check the actual bound value in dataSource
-        if (this.element.dataSource && this.element.bindValue) {
-            return this.element.dataSource[this.element.bindValue];
-        }
-
-        // Fallback to other possible value properties
-        return this.element.defaultValue || this.element.inputBindValue || null;
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
@@ -128,19 +91,20 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     getElement() : TipQaUiElement {
-        return this.element;
+        return this.element();
     }
 
     getElementId() : string|number {
-        return this.element.id;
+        return this.element().id;
     }
 
     getGridInstance() : DxDataGridComponent["instance"] {
-        return this.gridComponent.getGridInstance();
+        const grid = this.gridComponent();
+        return grid ? grid.getGridInstance() : null;
     }
 
     getAttachmentBarComponent() : TipAttachmentBarComponent {
-        return this.attachmentBarComponent;
+        return this.attachmentBarComponent();
     }
 
     isString(value: any): boolean {
@@ -148,7 +112,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     getDropDownList(): TipQaDropDownSelectOptions[]{
-        return this.isString(this.element.dropdownselection) ? this.element.dataSource[this.element.dropdownselection.toString()] : this.element.dropdownselection as TipQaDropDownSelectOptions[];
+        const el = this.element();
+        return this.isString(el.dropdownselection) ? el.dataSource[el.dropdownselection.toString()] : el.dropdownselection as TipQaDropDownSelectOptions[];
     }
 
     getElementTypesWithTextArea(): string[] {
@@ -183,8 +148,9 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                     // Debounce the change event to reduce excessive calls
                     clearTimeout(this.changeTimeout);
                     this.changeTimeout = setTimeout(() => {
-                        this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
-                        this.cdr.markForCheck();
+                        const el = this.element();
+                        el.ngChangeEvent && el.ngChangeEvent(new Event("text-change"), el);
+                        // ✨ No markForCheck needed with signals!
                     }, 50); // Small delay to batch rapid typing
                 }
             });
@@ -195,21 +161,36 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return isNullOrUndefined(field);
     }
 
-    private getCurrentState(): TipQaUiState {
-        return {
-            elementValue: this.getElementCurrentValue(),
-            readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length
-        };
+    // ✨ Helper method to handle value changes with signals (replaces two-way binding)
+    updateElementValue(newValue: any): void {
+        const el = this.element();
+        if (el && el.dataSource && el.bindValue) {
+            el.dataSource[el.bindValue] = newValue;
+        }
+        // ✨ No markForCheck needed with signals!
     }
 
-    private updatePreviousState(): void {
-        this.previousState = this.getCurrentState();
+    // ✨ Helper to update element property directly
+    updateElementProperty(property: string, newValue: any): void {
+        const el = this.element();
+        if (el) {
+            el[property] = newValue;
+        }
     }
 
-    private hasStateChanged(currentState: TipQaUiState): boolean {
-        return currentState.elementValue !== this.previousState.elementValue ||
-               currentState.readOnlyState !== this.previousState.readOnlyState ||
-               currentState.attachmentLen !== this.previousState.attachmentLen;
+    // ✨ Helper to update dataSource with custom property name (for checkboxgroup options,subElements, etc.)
+    updateDataSourceProperty(propertyName: string, newValue: any): void {
+        const el = this.element();
+        if (el && el.dataSource && propertyName) {
+            el.dataSource[propertyName] = newValue;
+        }
+    }
+
+    // ✨ Helper to update element().bindValue2 (for intervalControl and other dual-value elements)
+    updateElementValue2(newValue: any): void {
+        const el = this.element();
+        if (el && el.dataSource && el.bindValue2) {
+            el.dataSource[el.bindValue2] = newValue;
+        }
     }
 }
