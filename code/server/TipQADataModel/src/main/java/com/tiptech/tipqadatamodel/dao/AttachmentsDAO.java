@@ -306,7 +306,10 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setProprietary((String) attachment[7]);
             Object obj = attachment[8];
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                responseDTO.setAttachment((Blob) obj);
+                // Bug 2478765: Immediate Blob-to-byte[] conversion for Oracle
+                Blob blob = (Blob) obj;
+                byte[] bytes = FileUtils.convertBlobToBytesAndFreeBlob(blob);
+                responseDTO.setAttachment(bytes);
             }else{
                 responseDTO.setAttachment((byte[]) obj);
             }
@@ -374,7 +377,10 @@ public class AttachmentsDAO extends BaseDAO {
             responseDTO.setStoreFile((String) attachment[3]);
             Object obj = attachment[4];
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                responseDTO.setAttachment((Blob) obj);
+                // Bug 2478765: Force immediate Blob-to-byte[] conversion for Oracle
+                Blob blob = (Blob) obj;
+                byte[] bytes = FileUtils.convertBlobToBytesAndFreeBlob(blob);
+                responseDTO.setAttachment(bytes);
             }else{
                 responseDTO.setAttachment((byte[]) obj);
             } 
@@ -1097,7 +1103,10 @@ public class AttachmentsDAO extends BaseDAO {
             //Object[] attachment = resultList.get(0);
             //responseDTO.setAttachment((Blob) attachment[0]);
             if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-                responseDTO.setAttachment((Blob) resultList.get(0));
+                // Bug 2478765: Force immediate Blob-to-byte[] conversion for Oracle
+                Blob blob = (Blob) resultList.get(0);
+                byte[] bytes = FileUtils.convertBlobToBytesAndFreeBlob(blob);
+                responseDTO.setAttachment(bytes);
             }else{
                 responseDTO.setAttachment((byte[]) resultList.get(0));
             } 
@@ -1129,7 +1138,14 @@ public class AttachmentsDAO extends BaseDAO {
         if (!resultList.isEmpty()) {
             DmRepository row = resultList.get(0);
             responseDTO.setFilename(row.getFilename());
-            responseDTO.setAttachment(row.getDocument());
+            // Bug 2478765: Immediate Blob conversion for Oracle to prevent session closure issues
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+                Blob blob = row.getDocument();
+                byte[] bytes = FileUtils.convertBlobToBytesAndFreeBlob(blob);
+                responseDTO.setAttachment(bytes);
+            } else {
+                responseDTO.setAttachment(row.getDocument());
+            }
             responseDTO.setBusinessUnit(businessUnit);
             responseDTO.setDmsn(dmsn);
             responseDTO.setDmsnBusinessUnit(businessUnit);

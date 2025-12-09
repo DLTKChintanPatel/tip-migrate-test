@@ -527,8 +527,12 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         }
         this.currentSelectedIndex = index;
         this.lockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
+
+        // Use validated approver if available, otherwise use current user
+        let loginIdToValidate = this.validatedApproverLoginId ? this.validatedApproverLoginId : this.userData.loginId;
+
         let params = {
-            "loginid":            this.userData.loginId,
+            "loginid":            loginIdToValidate,
             "businessUnit":       this.userData.businessUnit,
             "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
             "moduleName":         'SFE'
