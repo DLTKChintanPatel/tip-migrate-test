@@ -3,7 +3,6 @@ import { Properties } from "devextreme/ui/html_editor";
 import $log from 'hlog';
 import lodash from 'lodash';
 
-
 export function getDefaultHtmlEditorConfig() {
     let editorConfig: Properties = {
         "height":        500,
@@ -67,7 +66,7 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
             component.instance.option(key, editorConfig[key]);
         }
     }
-    
+
     // Apply Quill-specific optimizations when the editor is ready
     component.instance.on('contentReady', () => {
         if (component.instance) {
@@ -77,16 +76,21 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
                 if (quillInstance.options && quillInstance.options.modules && quillInstance.options.modules.keyboard) {
                     quillInstance.options.modules.keyboard.delay = 0;
                 }
-                
+
                 // Reduce history overhead during typing
                 if (quillInstance.history) {
                     quillInstance.history.delay = 1000;
                     quillInstance.history.maxStack = 50;
                 }
+
+                const container = quillInstance.container;
+                const editorContent = container.querySelector('.ql-editor');
+                if (editorContent) {
+                    setupEditorLinkHandlers(editorContent, () => component.instance.option('readOnly'));
+                }
             }
         }
     });
-    
     component.instance.repaint();
 }
 
@@ -228,4 +232,30 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         editorConfig.readonly = true;
     }
     return editorConfig;
+}
+
+
+
+/**
+ * Setup link navigation for HTML editor
+ * @param editorContent The .ql-editor element
+ * @param getReadOnlyState Function to check if editor is read-only
+ */
+export function setupEditorLinkHandlers(editorContent: Element, getReadOnlyState: () => boolean) {
+    // Enable link navigation: Ctrl+Click in edit mode, regular click in read-only mode
+    // Uses event delegation for performance (one handler per editor, not per link)
+    if (editorContent && !editorContent.hasAttribute('data-link-handler-attached')) {
+        editorContent.setAttribute('data-link-handler-attached', 'true');
+        editorContent.addEventListener('click', (event: MouseEvent) => {
+            const target = event.target as HTMLElement;
+            const link = target.closest('a') as HTMLAnchorElement;
+            if (link && link.href) {
+                const isReadOnly = getReadOnlyState();
+                if (isReadOnly || event.ctrlKey || event.metaKey) {
+                    event.preventDefault();
+                    window.open(link.href, '_blank', 'noopener,noreferrer');
+                }
+            }
+        }, false);
+    }
 }
