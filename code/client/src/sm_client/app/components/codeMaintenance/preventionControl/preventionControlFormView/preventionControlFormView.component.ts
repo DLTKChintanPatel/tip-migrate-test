@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PreventionControlFormViewService } from './preventionControlFormView.service';
@@ -19,6 +19,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
     selector: 'prevention-control-form-view',
     templateUrl: './preventionControlFormView.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
@@ -33,11 +34,13 @@ export class PreventionControlFormView extends BaseComponentController implement
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newPreventionControlRecord: any;
-    record: any;
+    record = signal<FmePreventionControl>({});
     vari: any[];
-    readOnly: boolean;
-
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    readOnly = computed(() => {
+        let rec = this.record();
+        return this.domain.isViewOnly() || (objectIsEmpty(rec) && !this.domain.isNewRecord());
+    });
+    codeMaintenanceFormViewComponent = viewChild<GenericCodeMaintenanceFormViewComponent>(GenericCodeMaintenanceFormViewComponent);
 
     constructor(preventionControlFormViewService: PreventionControlFormViewService, angularDataService: AngularDataService,
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -48,7 +51,6 @@ export class PreventionControlFormView extends BaseComponentController implement
         this.domain = preventionControlDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
     }
 
     ngOnInit(): void {
@@ -142,6 +144,5 @@ export class PreventionControlFormView extends BaseComponentController implement
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
     }
 }
