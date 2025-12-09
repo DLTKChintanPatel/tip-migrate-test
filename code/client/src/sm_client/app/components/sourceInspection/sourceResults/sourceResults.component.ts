@@ -2931,7 +2931,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         case "stateChange":
             super.cleanup();
             // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-            if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
+            if (transitionInfo.goingToState != "/app/sourceinspection/sourceidentification") {
                 this.unlockInspection(false);
                 return true;
             }

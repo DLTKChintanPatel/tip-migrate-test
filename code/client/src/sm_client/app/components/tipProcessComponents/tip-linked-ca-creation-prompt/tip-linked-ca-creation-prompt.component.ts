@@ -150,13 +150,13 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 		
 		// Convert corrective action states
 		const stateMap: { [key: string]: string } = {
-			'app.correctiveaction.caidentification': '/app/corrective-action/identification',
-			'app.correctiveaction.cacausecorrectiveaction': '/app/corrective-action/cause-corrective-action',
-			'app.correctiveaction.cadiscrepancy': '/app/corrective-action/discrepancy',
-			'app.correctiveaction.caapprovals': '/app/corrective-action/approvals',
-			'app.correctiveaction.caclosure': '/app/corrective-action/closure',
-			'app.correctiveaction.cataskplan': '/app/corrective-action/task-plan',
-			'app.correctiveaction.calist': '/app/corrective-action/list'
+			'/app/correctiveaction/caidentification': '/app/corrective-action/identification',
+			'/app/correctiveaction/cacausecorrectiveaction': '/app/corrective-action/cause-corrective-action',
+			'/app/correctiveaction/cadiscrepancy': '/app/corrective-action/discrepancy',
+			'/app/correctiveaction/caapprovals': '/app/corrective-action/approvals',
+			'/app/correctiveaction/caclosure': '/app/corrective-action/closure',
+			'/app/correctiveaction/cataskplan': '/app/corrective-action/task-plan',
+			'/app/correctiveaction/calist': '/app/corrective-action/list'
 		};
 		
 		// Return mapped route or convert dots to slashes as fallback

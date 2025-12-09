@@ -766,14 +766,14 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             $("#stickySidebar").show();
             $("#shopFloorUiTop").show();
             $('#pageContent').removeClass("no-margin");
-            if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfecomplainthandling")) {
                 // showFirstPane("ShopFloorSplitter"); // need to work
             }
         } else {
             $("#stickySidebar").hide();
             $("#shopFloorUiTop").hide();
             $('#pageContent').addClass("no-margin");
-            if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfecomplainthandling")) {
+            if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfecomplainthandling")) {
                 // hideFirstPane("ShopFloorSplitter");
             }
         }

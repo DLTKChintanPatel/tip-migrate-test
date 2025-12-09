@@ -238,7 +238,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.cmvoid.' + pageName;
+        let pagePath = '/app/cmvoid/' + pageName;
         if (reloadPage) {
              this.navigateWithReload(pagePath,  { ...params, "reload": pagePath });
         } else {

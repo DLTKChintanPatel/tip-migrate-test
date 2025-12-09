@@ -50,7 +50,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
             this.angularDataService.returnLanguage();
         });
         this.domain.allAttachmentBarComponents = [];
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.chtype")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/chtype")) {
             this.domain.clear();
         }
 
@@ -505,14 +505,14 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
             'chTypeRelProductGroup', 'chTypeRelProductSubGroup', 'chTypeRelProgramCode', 'chTypeRelSourceCode'];
         let chTypeTabListWithoutListAndUiConfigTab = ['chActivation', 'chForceCodeUsage', 'chGeneralCodeUsage', 'chDefaults',
             'chTypeEscalation', 'chIntegration', 'chTypeComments', 'chVoidRevisionReassignment'];
-        let allowedState = ['app.chtype.chactivation', 'app.chtype.chcodeusage.chforcecodeusage',
-            'app.chtype.chcodeusage.chgeneralcodeusage', 'app.chtype.chdefaults', 'app.chtype.chtypeescalation',
-            'app.chtype.chintegration', 'app.chtype.chtypecomments', 'app.chtype.chvoidrevisionreassignment'];
+        let allowedState = ['/app/chtype/chactivation', '/app/chtype/chcodeusage/chforcecodeusage',
+            '/app/chtype/chcodeusage/chgeneralcodeusage', '/app/chtype/chdefaults', '/app/chtype/chtypeescalation',
+            '/app/chtype/chintegration', '/app/chtype/chtypecomments', '/app/chtype/chvoidrevisionreassignment'];
         if (relationTabList.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.relationDataEdited;
         } else if (chTypeTabListWithoutListAndUiConfigTab.indexOf(this.name) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
-        } else if (this.domain.recordEdited && (!goingToState.startsWith('app.chtype.chtypeuiconfig') && !allowedState.includes(goingToState))) {
+        } else if (this.domain.recordEdited && (!goingToState.startsWith('/app/chtype/chtypeuiconfig') && !allowedState.includes(goingToState))) {
             shouldPreventStateChange = true;
         }
         return shouldPreventStateChange;
