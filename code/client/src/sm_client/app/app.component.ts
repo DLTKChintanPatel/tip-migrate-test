@@ -6374,7 +6374,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     navigateToMenuItem(menuItem) {
         if (menuItem && menuItem.url) {
-            const route = menuItem.url;
+            const route = this.convertStateToRoute(menuItem.url);
             const params = {
                 "accessType": menuItem.accessType,
                 "module": menuItem.module
