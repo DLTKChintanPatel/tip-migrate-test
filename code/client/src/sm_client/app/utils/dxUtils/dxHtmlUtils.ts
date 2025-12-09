@@ -84,7 +84,7 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
                 }
 
                 const container = quillInstance.container;
-                const editorContent = container.querySelector('.ql-editor');
+                const editorContent = container != null ? container.querySelector('.ql-editor') : null;
                 if (editorContent) {
                     setupEditorLinkHandlers(editorContent, () => component.instance.option('readOnly'));
                 }
