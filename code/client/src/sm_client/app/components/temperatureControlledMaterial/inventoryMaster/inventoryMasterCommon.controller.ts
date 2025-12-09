@@ -20,6 +20,7 @@ import { TcmInventoryMassUpdateRespObj } from 'src/sm_client/app/common/dataserv
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { isValidNumber } from 'src/sm_client/app/utils/numberUtils';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 
 type modifiedType = "poReleaseNum" | "dateOfInventory" | "shelfLifeExpirationDate" | "lifeLimitExpDate" | "storageLifeExpirationDate" | "dateOfReceiver";
 
@@ -220,18 +221,29 @@ export class InventoryMasterCommonController extends BaseComponentController {
     massUpdateOpen() {
         this.domain.massUpdateType = 'update';
         this.domain.isLauchedFromHeader = false;
+        this.domain.dateOfRequalification = null;
         this.massUpdateRequalificationOpen();
     }
 
     //Moved from List for mass update
     massUpdateRequalificationOpen() {
         this.resetMassUpdateData();
+        if (!this.domain.inventoryMasterMassListGridHelper) {
+            this.domain.inventoryMasterMassListGridHelper = new GridHelper(
+                this.tipSharedService.angularDataService,
+                this.domain.inventoryMasterMassListGridContainer,
+                this.domain.inventoryMasterMassListGenericName,
+                this.domain.inventoryMasterMassListGridComponent.getGridInstance()
+            );
+        }
         let dataGrid = this.domain.inventoryMasterListGridComponent.getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         this.domain.selectedRowsDataForMassUpdate = lodash.cloneDeep(rows);
 
-        this.domain.shelfLifeCalcDateType = this.domain.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
-        this.domain.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.domain.selectedRowsDataForMassUpdate[0].manufactureDate);
+        if (this.domain.selectedRowsDataForMassUpdate && this.domain.selectedRowsDataForMassUpdate.length > 0) {
+            this.domain.shelfLifeCalcDateType = this.domain.selectedRowsDataForMassUpdate[0].shelfLifeCalcDateType;
+            this.domain.dateOfInvManRecShi = dateToFrmtDateYyyyMmDd(this.domain.selectedRowsDataForMassUpdate[0].manufactureDate);
+        }
 
         if (this.validateAllStatusTypeEqual(this.domain.selectedRowsDataForMassUpdate)) {
             let outStatus = this.domain.selectedRowsDataForMassUpdate.filter(row => row.statusType == "OUT");
@@ -313,8 +325,10 @@ export class InventoryMasterCommonController extends BaseComponentController {
             }
         };
 
-        inventoryMasterMassUpdateListGridConfig.stateStoring = this.domain.inventoryMasterMassListGridHelper.initGridStateStoring();
-        inventoryMasterMassUpdateListGridConfig.toolbar = this.domain.inventoryMasterMassListGridHelper.getToolBarConfig(inventoryMasterMassUpdateListGridConfig.columns);
+        if (this.domain.inventoryMasterMassListGridHelper) {
+            inventoryMasterMassUpdateListGridConfig.stateStoring = this.domain.inventoryMasterMassListGridHelper.initGridStateStoring();
+            inventoryMasterMassUpdateListGridConfig.toolbar = this.domain.inventoryMasterMassListGridHelper.getToolBarConfig(inventoryMasterMassUpdateListGridConfig.columns);
+        }
         return inventoryMasterMassUpdateListGridConfig;
     }
 
@@ -361,7 +375,11 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.massAttachmentGrp = 0;
         this.domain.newInvnStatus = "";
         this.domain.massCommentsText = "";
-        this.domain.attachmentSettings.attachmentGrp = 0;
+        if (!this.domain.attachmentSettings) {
+            this.loadAttachmentSettings();
+        } else {
+            this.domain.attachmentSettings.attachmentGrp = 0;
+        }
         this.allowRequalification();
         this.domain.statusUpdateOnly = this.domain.pwAdmin.limitChangeInventoryStatusOnly == "T";
         this.domain.allowShelfLifeExpEdit = this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
@@ -395,7 +413,6 @@ export class InventoryMasterCommonController extends BaseComponentController {
         this.domain.newAccumulatedTime = null;
         this.domain.newStagingLifeMinutes = null;
         this.domain.newLifeLimitExpDate = null;
-        this.domain.dateOfRequalification = null;
     }
 
     handleMassUpdateShelfLifeCalcDateTypeChange() {
@@ -478,6 +495,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
                             .show(this.getVariMessage(this.domain.massUpdateType == "update" ? 
                                 "MASS_UPDATE_HAS_BEEN_PERFORMED_SUCCESSFULLY" : "MASS_REQUALIFICATION_HAS_BEEN_PERFORMED_SUCCESSFULLY"), 
                                 this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
                     }
                 });
             }
@@ -654,19 +672,14 @@ export class InventoryMasterCommonController extends BaseComponentController {
     }
 
     calculateNewAccumulatedTime(): void {
-        if(isValidNumber(this.domain.newMechanicalLifeMinutes)) { 
-            let newAccumulatedTime: number = this.domain.newMechanicalLifeMinutes;
-            if(isValidNumber(this.domain.newRemainingRoomMinutesMass)) {
-                newAccumulatedTime = newAccumulatedTime - this.domain.newRemainingRoomMinutesMass;
-            }
-            newAccumulatedTime = Math.max(newAccumulatedTime, 0);
-            this.domain.newAccumulatedTime = newAccumulatedTime;
+        if(isValidNumber(this.domain.newMechanicalLifeMinutes) && isValidNumber(this.domain.newRemainingRoomMinutesMass)) { 
+            this.domain.newAccumulatedTime = this.domain.newMechanicalLifeMinutes - this.domain.newRemainingRoomMinutesMass;
         }
     }
 
     calculateNewStagingLifeMinutes(): void {
         if(isValidNumber(this.domain.newHandlingLifeMinutes) && isValidNumber(this.domain.newMechanicalLifeMinutes)) {
-            this.domain.newStagingLifeMinutes = Math.max(0, this.domain.newMechanicalLifeMinutes - this.domain.newHandlingLifeMinutes);
+            this.domain.newStagingLifeMinutes = this.domain.newMechanicalLifeMinutes - this.domain.newHandlingLifeMinutes;
         }
     }
 

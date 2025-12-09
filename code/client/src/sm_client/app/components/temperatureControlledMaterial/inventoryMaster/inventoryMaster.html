@@ -91,161 +91,6 @@
         <ui-view></ui-view>
     </div>
 
-    <!--Requalification Modal-->
-    <div class="modal" id="requalification" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="pull-left">
-                        <strong>Requalification</strong>
-                    </div>
-                    <div class="pull-right">
-                        <button id='inventoryMasterButton15' type="button" class="btn-sm bg-primary" (click)="cancelRequalification()" data-dismiss="modal">{{vari[0].CANCEL}}
-                        </button>
-                        <button id='inventoryMasterButton16' type="button" [disabled]="!canEdit()" (click)="saveRequalification(true, false)" class="btn-sm bg-primary">
-                            {{vari[0].OK}}
-                        </button>
-                    </div>
-                </div>
-                <div class="modal-body">
-                    <div class="row" style="padding-top:15px">
-                        <div class="form-group name2 col-md-12">
-                            <label class="formText">{{vari[0].ITEM_NUMBER}}</label>
-                            <input id='inventoryMaster3' type="text" [disabled]="true"
-                                   [(ngModel)]="domain.currentSelectedIM.inventoryItemNumber" width = "400px" maxlength="60" class="form-control"
-                                   style="width:80%" name="none" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 has-feedback">
-                            <label class="formText">{{vari[0].REQUALIFIED_BY}}</label>
-                            <span class="required">*</span>
-                            <input id="requalifiedByInput" type="text" [(ngModel)]="domain.requalifiedBy"  [disabled]="!canEdit()" 
-                                    class="form-control"
-                                    name="requalifiedByInput" autocomplete="off">
-                            <span
-                                (click)="openLoginIdFindForm()"
-                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 48px);"
-                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        </div>
-                        <div class="form-group name2 col-md-6">
-                            <label class="formText">{{vari[0].DATE_OF_REQUALIFICATION}}</label>
-                            <span class="required">*</span>
-                            <tip-date-field  
-                                   className="form-control" 
-                                   type="date" 
-                                   min="1900-01-01"
-                                   [readOnly]="!canEdit()"
-                                   [(value)]="domain.dateOfRequalification">
-                            </tip-date-field>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label class="formText">{{vari[0].AUTHORIZING_DOCUMENT}}</label>
-                            <input id='inventoryMaster4' type="text" capitalize="true" class="form-control"  [disabled]="!canEdit()" 
-                                    [(ngModel)]="domain.authorizingDocument" style="width:80%" name="none" autocomplete="off">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <span class="required">*</span>
-                            <tip-date-field
-                                inputId="newShelfLife"
-                                className="form-control"
-                                [(value)]="domain.newShelfLifeExpirationDateReq"
-                                [readOnly]="!canEdit()" 
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].CURRENT_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <tip-date-field
-                                inputId="inventoryMaster5"
-                                className="form-control"
-                                [readOnly]="true" 
-                                [value]="domain.currentSelectedIM.shelfLifeExpirationDate"
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
-                            <span class="required">*</span>
-                            <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!canEdit()" 
-                                    [(ngModel)]="domain.newRemainingRoomMinutesReq"
-                                    style="width:80%">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].CURRENT_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
-                            <input id='inventoryMaster6' type="text" validate-number [value]="domain.currentSelectedIM.remainingRoomMinutes"
-                                    [disabled]="true" class="form-control" style="width:80%">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <span class="required">*</span>
-                            <tip-date-field
-                                type="datetime"
-                                inputId="newShelfLifeWip"
-                                className="form-control"
-                                [(value)]="domain.newShelfLifeWipExpirationDateReq"
-                                [readOnly]="!canEdit()" 
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <input id='inventoryMaster7' max="9999-12-31" [disabled]="true"
-                                type="text" [value]="dateToFrmtDateDetailed(domain.currentSelectedIM.shelfLifeWipExpirationDate)" class="form-control"
-                                   style="width:80%">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-offset-6 col-md-3">
-                            <label >{{vari[0].NEW_LIFE_LIMIT_EXP_DATE}}</label>
-                            <span class="required">*</span>
-                            <tip-date-field
-                                inputId="newLifeLimitExpDate"
-                                className="form-control"
-                                [(value)]="domain.newLifeLimitExpDate"
-                                [readOnly]="!canEdit()" 
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                        <div class="col-md-3">
-                            <label >{{vari[0].CURRENT_LIFE_LIMIT_EXP_DATE}}</label>
-                            <tip-date-field
-                                inputId="currLifeLimitExpDate"
-                                className="form-control"
-                                [(value)]="domain.currentSelectedIM.lifeLimitExpDate"
-                                [readOnly]="true" 
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <fieldset>
-                            <div class="row mt50">
-                                <div class="col-md-12">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].COMMENTS}}" >{{vari[0].REQUALIFICATION_COMMENTS}}</label>
-                                    <!-- <div id="inventoryMasterMemoContainer" dx-html-editor="getEditorConfigInvMasMemo()"></div> -->
-                                    <dx-html-editor id='inventoryMasterHTMLEditor1' #inventoryMasterMemoContainer
-                                        [(value)]="requalificationCommentText"
-                                        [readOnly]="domain.pwAdmin.limitChangeInventoryStatusOnly != 'F'">
-                                    </dx-html-editor>
-                                    <tip-attachment-bar #requalificationAttach
-                                        [vari]="vari"
-                                        [(settings)]="requalificationAttachSettings"
-                                        (saveAttachmentGrp)="saveRequalificationAttachments($event)">
-                                    </tip-attachment-bar>
-                                </div>
-                            </div>
-                        </fieldset>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     <!--Change Status Modal-->
     <div class="modal" id="changeStatus" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -310,29 +155,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- YES-NO-CANCLE model -->
-<div class="modal2" id="warningMessYesNoCancel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessageYesNoCancel}}
-            </div>
-            <div class="modal-footer">
-                <button id='inventoryMasterButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}" (click)="saveRequalification(true, true)">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
-                </button>
-                <button id='inventoryMasterButton20' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}" (click)="saveRequalification(false, false)">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
-                </button>
-                <button id='inventoryMasterButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].CANCEL }}</div>
-                </button>
             </div>
         </div>
     </div>
@@ -829,6 +651,7 @@
                             <div id="massCommentsContainer">
                                 <dx-html-editor id='inventoryMasterListHTMLEditor1' #massCommentsEditor
                                     [(value)]="domain.massCommentsText"
+                                    [ngStyle]="{'resize': 'vertical'}"
                                     [height]="175">
                                 </dx-html-editor>
                             </div>

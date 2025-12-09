@@ -499,6 +499,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     openRequalificationPrompt() {
+        this.resetRequalificationData();
         this.domain.massUpdateType = 'requalification';
         this.domain.isLauchedFromHeader = true;
         this.massUpdateRequalificationOpen();
@@ -506,9 +507,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     resetRequalificationData(): void { 
         this.domain.newLifeLimitExpDate = "";
-        this.domain.newShelfLifeWipExpirationDateReq = undefined;
-        this.domain.newRemainingRoomMinutesReq = undefined;
-        this.domain.newShelfLifeExpirationDateReq = undefined;
         this.domain.requalificationAttachmentGrp = 0;
         this.requalificationAttachSettings.attachmentGrp = 0;
         this.requalificationCommentText = '';
@@ -553,81 +551,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     cancelRequalification () {
         TipAttachmentBarComponent.cancelAttachmentBars([ this.requalificationAttachComponent ]);
-    }
-
-    saveRequalification(checkCured: boolean = true, updateCured: boolean = false) {
-        TipAttachmentBarComponent.saveAttachmentBars([ this.requalificationAttachComponent ]).then(() => {
-            const params = {
-                "requalificationRecord": {
-                    "tcmInventoryPk":                 this.domain.currentSelectedIM.tcmInventoryPk,
-                    "requalifiedBy":                  this.domain.requalifiedBy,
-                    "dateOfRequalification":          this.domain.dateOfRequalification ? dateToFrmtDate(this.domain.dateOfRequalification) : "",
-                    "authorizingDocument":            this.domain.authorizingDocument,
-                    "currentShelfLifeExpirationDate": dateToFrmtDate(this.domain.currentSelectedIM.shelfLifeExpirationDate),
-                    "currrentRemainingRoomMinutes":   this.domain.currentSelectedIM.remaininingRoomMinutes,
-                    "newShelfLifeExpirationDate":     dateToFrmtDate(this.domain.newShelfLifeExpirationDateReq),
-                    "newShelfLifeWipExpirationDate":  this.domain.newShelfLifeWipExpirationDateReq,
-                    "newRemainingRoomMinutes":        this.domain.newRemainingRoomMinutesReq,
-                    "newLifeLimitExpDate":            dateToFrmtDate(this.domain.newLifeLimitExpDate),
-                    "currentLifeLimitExpDate":        dateToFrmtDate(this.domain.currentSelectedIM.lifeLimitExpDate),
-                    "commentsMtsn":                   0,
-                    "rStatus":                        'A',
-                    "businessUnit":                   this.userData.businessUnit,
-                    "attachmentGrp":                  this.domain.requalificationAttachmentGrp
-                },
-                "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDateReq),
-                "commentText":                   this.requalificationCommentText,
-                "commentUpdated":                true,
-                "businessUnit":                  this.userData.businessUnit,
-                "rStatus":                       'A',
-                "checkCured":                    checkCured,
-                "updateCured":                   updateCured
-            };
-
-            this.formatRequalificationRecord(params.requalificationRecord);
-
-            this.validateRequalificationData(params.requalificationRecord)
-                .then(validationData => {
-                    if (validationData.data === true) {
-                        this.inventoryMasterService.requalifyInventory(params)
-                            .subscribe(data => {
-                                if (data.message === 'INVALID_LOGIN_ID') {
-                                    let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
-                                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    document.getElementById('#requalifiedByInput').focus();
-                                } else if (data.message === 'ALLOCATED_MATERIAL_NOT_CURED_YES_NO') {
-                                    this.warningMessageYesNoCancel = this.vari[0][data.message];
-                                    showModal("#warningMessYesNoCancel");
-                                } else {
-                                    this.updateDmWhereUsedList(true);
-                                    hideModal('#massUpdateRequalificationModal');
-                                    const newRequalificationPerformed = this.domain.currentSelectedIM.requalificationPerformed + 1;
-                                    this.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
-                                    this.updateCurrentImAfterRequalification('shelfLifeExpirationDate', this.domain.newShelfLifeExpirationDateReq);
-                                    this.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', this.domain.newShelfLifeWipExpirationDateReq);
-                                    this.updateCurrentImAfterRequalification('remainingRoomMinutes', this.domain.newRemainingRoomMinutesReq);
-                                    this.updateCurrentImAfterRequalification('lifeLimitExpDate', this.domain.newLifeLimitExpDate);
-                                    this.updateCurrentImAfterRequalification('dateRevised', new Date());
-                                    this.updateCurrentImAfterRequalification('revision', this.domain.currentSelectedIM.revision + 1);
-                                    this.domain.clearRequalificationData();
-                                    this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-                                }
-                            });
-                    } else {
-                        if (validationData.warningMessage) {
-                            this.tipSharedService.messageDialogBoxService.show(validationData.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                setTimeout(() => {
-                                    $(validationData.focusElement).focus();
-                                }, 100);
-                            });
-                        } else {
-                            setTimeout(() => {
-                                $(validationData.focusElement).focus();
-                            }, 100);
-                        }
-                    }
-                });
-        });
     }
 
     updateCurrentImAfterRequalification(key: string, value: any) {
@@ -1171,7 +1094,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     private setupMassUpdateModalDrag(): void {
-        ($('#massUpdateRequalificationModal').find('.modal-dialog') as any).draggable('option', 'handle', '.modal-header, .modal-footer');
+        const modalDialog = $('#massUpdateRequalificationModal').find('.modal-dialog');
+        if (modalDialog.length) {
+            (modalDialog as any)?.draggable?.('option', 'handle', '.modal-header, .modal-footer');
+        }
     }
 
     isMultipleRowsSelected(): boolean {
