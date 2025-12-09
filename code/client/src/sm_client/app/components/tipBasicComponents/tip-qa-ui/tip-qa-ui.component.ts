@@ -9,6 +9,7 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { setupEditorLinkHandlers } from '../../../utils/dxUtils/dxHtmlUtils';
 
 interface TipQaUiState {
     elementValue: any;
@@ -140,19 +141,24 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             if (quillInstane.options && quillInstane.options.modules && quillInstane.options.modules.keyboard) {
                 quillInstane.options.modules.keyboard.delay = 0;
             }
-            
-            // Reduce history overhead during typing  
+
+            // Reduce history overhead during typing
             if (quillInstane.history) {
                 quillInstane.history.delay = 1000;
                 quillInstane.history.maxStack = 50;
             }
-            
+
             // Disable spell checking to reduce overhead
             const container = quillInstane.container;
             if (container) {
                 container.setAttribute('spellcheck', 'false');
             }
-            
+
+            const editorContent = container != null ? container.querySelector('.ql-editor') : null;
+            if (editorContent) {
+                setupEditorLinkHandlers(editorContent, () => instance.option('readOnly'));
+            }
+
             // Use debounced change detection to reduce excessive calls
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
