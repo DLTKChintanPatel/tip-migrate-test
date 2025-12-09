@@ -3289,7 +3289,7 @@ public class TCMInventoryMasterService {
     }
 
     private void calculateAccumulatedTime(TcmInventory inventory) {
-        if (!isNull(inventory.getRoomLifeMinutes()) & !isNull(inventory.getRemainingRoomMinutes())) {
+        if (!isNull(inventory.getRoomLifeMinutes()) && !isNull(inventory.getRemainingRoomMinutes())) {
             Long accumulatedTime = inventory.getRoomLifeMinutes() - inventory.getRemainingRoomMinutes();
             inventory.setAccumulatedTime(accumulatedTime);
         }
