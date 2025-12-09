@@ -700,6 +700,12 @@ public class TCMInventoryMasterService {
         }
         inventory.setPartBuyer(partObj.getPartBuyer());
         inventory.setPartPlanner(partObj.getPartPlanner());
+        if (req.isIsNew()) {
+            inventory.setRoomLifeMinutes(partObj.getRoomLifeMinutes());
+            inventory.setHandlingLifeMinutes(partObj.getHandlingLifeMinutes());
+        }
+        calculateAccumulatedTime(inventory);
+        calculateStagingLifeMinutes(inventory);
         inventory.setRevision(inventory.getRevision() + 1);
         inventory.setDateRevised(now);
         inventory.setRevisedBy(currentLoggedInUser);
@@ -1553,14 +1559,12 @@ public class TCMInventoryMasterService {
             inventory.setInventoryStatus(req.getNewInvnStatus());
         }
 
-        if(!isNull(req.getRemainingRoomMinutesUpdate())) {
+        if(!isNull(req.getRequalificationRecord().getNewRemainingRoomMinutes())) {
+            inventory.setRemainingRoomMinutes(req.getRequalificationRecord().getNewRemainingRoomMinutes());
+        } else if(!isNull(req.getRemainingRoomMinutesUpdate())) {
             long newRemainingRoomMinutes = req.getRemainingRoomMinutesUpdate() + (inventory.getRemainingRoomMinutes() == null ? 0L : inventory.getRemainingRoomMinutes());
             newRemainingRoomMinutes = max(newRemainingRoomMinutes, 0L);
             inventory.setRemainingRoomMinutes(newRemainingRoomMinutes);
-        }
-
-        if(!isNull(req.getRequalificationRecord().getNewRemainingRoomMinutes())) {
-            inventory.setRemainingRoomMinutes(req.getRequalificationRecord().getNewRemainingRoomMinutes());
         }
         req.getRequalificationRecord().setNewRemainingRoomMinutes(inventory.getRemainingRoomMinutes());
         if(isNull(req.getRequalificationRecord().getNewShelfLifeExpirationDate())) {
@@ -1584,12 +1588,34 @@ public class TCMInventoryMasterService {
 
         if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
             inventory.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
-        }
-
-        if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
+        } else if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
             long newRemainingHandlingLifeMinutes = req.getRemainingHandlingLifeMinutesUpdate() + (inventory.getRemainingHandlingLifeMinutes() == null ? 0L : inventory.getRemainingHandlingLifeMinutes());
             newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
             inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
+        }
+
+        if(!isNull(req.getRequalificationRecord().getNewMechanicalLifeMinutes())) {
+            inventory.setRoomLifeMinutes(req.getRequalificationRecord().getNewMechanicalLifeMinutes());
+        }
+
+        if(!isNull(req.getRequalificationRecord().getNewHandlingLifeMinutes())) {
+            inventory.setHandlingLifeMinutes(req.getRequalificationRecord().getNewHandlingLifeMinutes());
+        }
+
+        if(!isNull(req.getRequalificationRecord().getNewAccumulatedTime())) {
+            inventory.setAccumulatedTime(req.getRequalificationRecord().getNewAccumulatedTime());
+        } else {
+            calculateAccumulatedTime(inventory);
+        }
+
+        if(!isNull(req.getRequalificationRecord().getNewStagingLifeMinutes())) {
+            inventory.setStagingLifeMinutes(req.getRequalificationRecord().getNewStagingLifeMinutes());
+        } else {
+            calculateStagingLifeMinutes(inventory);
+        }
+
+        if(!isNull(req.getRequalificationRecord().getNewLifeLimitExpDate())) {
+            inventory.setLifeLimitExpDate(req.getRequalificationRecord().getNewLifeLimitExpDate());
         }
     }
 
@@ -2278,14 +2304,12 @@ public class TCMInventoryMasterService {
             inventory.setInventoryStatus(req.getNewInvnStatus());
         }
 
-        if(!isNull(req.getRemainingRoomMinutesUpdate())) {
+        if(!isNull(req.getNewRemainingRoomMinutes())) {
+            inventory.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
+        } else if(!isNull(req.getRemainingRoomMinutesUpdate())) {
             long newRemainingRoomMinutes = req.getRemainingRoomMinutesUpdate() + (inventory.getRemainingRoomMinutes() == null ? 0L : inventory.getRemainingRoomMinutes());
             newRemainingRoomMinutes = max(newRemainingRoomMinutes, 0L);
             inventory.setRemainingRoomMinutes(newRemainingRoomMinutes);
-        }
-
-        if(!isNull(req.getNewRemainingRoomMinutes())) {
-            inventory.setRemainingRoomMinutes(req.getNewRemainingRoomMinutes());
         }
 
         if (!isNull(req.getRemainingContainerQtyUpdate())) {
@@ -2299,12 +2323,33 @@ public class TCMInventoryMasterService {
 
  	    if(!isNull(req.getNewRemainingHandlingLifeMinutes())) {
             inventory.setRemainingHandlingLifeMinutes(req.getNewRemainingHandlingLifeMinutes());
-        }
-
-        if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
+        } else if(!isNull(req.getRemainingHandlingLifeMinutesUpdate())) {
             long newRemainingHandlingLifeMinutes = req.getRemainingHandlingLifeMinutesUpdate() + (inventory.getRemainingHandlingLifeMinutes() == null ? 0L : inventory.getRemainingHandlingLifeMinutes());
             newRemainingHandlingLifeMinutes = max(newRemainingHandlingLifeMinutes, 0L);
             inventory.setRemainingHandlingLifeMinutes(newRemainingHandlingLifeMinutes);
+        }
+
+        if(!isNull(req.getNewMechanicalLifeMinutes())) {
+            inventory.setRoomLifeMinutes(req.getNewMechanicalLifeMinutes());
+        }
+
+        if(!isNull(req.getNewHandlingLifeMinutes())) {
+            inventory.setHandlingLifeMinutes(req.getNewHandlingLifeMinutes());
+        }
+
+        if(!isNull(req.getNewAccumulatedTime())) {
+            inventory.setAccumulatedTime(req.getNewAccumulatedTime());
+        } else {
+            calculateAccumulatedTime(inventory);
+        }
+
+        if(!isNull(req.getNewStagingLifeMinutes())) {
+            inventory.setStagingLifeMinutes(req.getNewStagingLifeMinutes());
+        } else {
+            calculateStagingLifeMinutes(inventory);
+        }
+        if(!isNull(req.getNewLifeLimitExpDate())) {
+            inventory.setLifeLimitExpDate(req.getNewLifeLimitExpDate());
         }
     }
 
@@ -2349,6 +2394,7 @@ public class TCMInventoryMasterService {
         requalificationRec.setDateOfRequalification(utilDAO.getCurrentUTCDate());
         requalificationRec.setrStatus("A");
         requalificationRec.setBusinessUnit(req.getBusinessUnit());
+        populateEnhancedRequalificationFields(requalificationRec, req.getEnhancedRequalificationFields());
         requestDTO.setRequalificationRecord(requalificationRec);
         requestDTO.setBusinessUnit(req.getBusinessUnit());
         requestDTO.setRemainingRoomMinutesUpdate(req.getRemainingRoomMinutesUpdate());
@@ -2384,6 +2430,11 @@ public class TCMInventoryMasterService {
         respObj.setRemainingContainerQty(inventory.getRemainingContainerQty());
         respObj.setDateOfInvManRecShi(inventory.getManufactureDate());
         respObj.setShelfLifeCalcDateType(inventory.getShelfLifeCalcDateType());
+        respObj.setLifeLimitExpDate(inventory.getLifeLimitExpDate());
+        respObj.setHandlingLifeMinutes(inventory.getHandlingLifeMinutes());
+        respObj.setMechanicalLifeMinutes(inventory.getRoomLifeMinutes());
+        respObj.setStagingLifeMinutes(inventory.getStagingLifeMinutes());
+        respObj.setAccumulatedTime(inventory.getAccumulatedTime());
     }
 
     public TCMInventoryMassUpdateResponseDTO massRequalificationInventory(TCMInventoryMassUpdateRequestDTO req) throws Throwable {
@@ -3203,5 +3254,51 @@ public class TCMInventoryMasterService {
         }
 
         return response;
+    }
+
+    private void populateEnhancedRequalificationFields(TcmInventoryRequalification requalificationRec, TcmInventoryRequalification enhancedFields) {
+        if (enhancedFields != null) {
+            requalificationRec.setNewMechanicalLifeMinutes(enhancedFields.getNewMechanicalLifeMinutes());
+            requalificationRec.setNewHandlingLifeMinutes(enhancedFields.getNewHandlingLifeMinutes());
+            requalificationRec.setNewAccumulatedTime(enhancedFields.getNewAccumulatedTime());
+            requalificationRec.setNewStagingLifeMinutes(enhancedFields.getNewStagingLifeMinutes());
+            requalificationRec.setRequalificationMode(enhancedFields.getRequalificationMode());
+            requalificationRec.setNewRemainingMechanicalLifeMinutes(enhancedFields.getNewRemainingMechanicalLifeMinutes());
+            requalificationRec.setNewRemainingHandlingLifeMinutes(enhancedFields.getNewRemainingHandlingLifeMinutes());
+            requalificationRec.setNewShelfLifeWipExpirationDate(enhancedFields.getNewShelfLifeWipExpirationDate());
+            requalificationRec.setNewStorageLifeExpirationDate(enhancedFields.getNewStorageLifeExpirationDate());
+            requalificationRec.setInventoryStatusUpdate(enhancedFields.getInventoryStatusUpdate());
+            requalificationRec.setPreReleaseNumberUpdate(enhancedFields.getPreReleaseNumberUpdate());
+            requalificationRec.setLaunchedFromHeader(enhancedFields.getLaunchedFromHeader());
+            requalificationRec.setClearPreReleaseNumber(enhancedFields.getClearPreReleaseNumber());
+            requalificationRec.setNewRemainingContainerQty(enhancedFields.getNewRemainingContainerQty());
+            requalificationRec.setContainerQtyUpdateType(enhancedFields.getContainerQtyUpdateType());
+            requalificationRec.setContainerQtyUpdateValue(enhancedFields.getContainerQtyUpdateValue());
+            requalificationRec.setMechanicalLifeUpdateType(enhancedFields.getMechanicalLifeUpdateType());
+            requalificationRec.setMechanicalLifeUpdateValue(enhancedFields.getMechanicalLifeUpdateValue());
+            requalificationRec.setHandlingLifeUpdateType(enhancedFields.getHandlingLifeUpdateType());
+            requalificationRec.setHandlingLifeUpdateValue(enhancedFields.getHandlingLifeUpdateValue());
+            requalificationRec.setDateOfInvManRecShi(enhancedFields.getDateOfInvManRecShi());
+            requalificationRec.setShelfLifeCalcDateType(enhancedFields.getShelfLifeCalcDateType());
+            if (enhancedFields.getDateOfRequalification() != null) {
+                requalificationRec.setDateOfRequalification(enhancedFields.getDateOfRequalification());
+            }
+            requalificationRec.setAuthorizingDocument(enhancedFields.getAuthorizingDocument());
+            requalificationRec.setNewLifeLimitExpDate(enhancedFields.getNewLifeLimitExpDate());
+        }
+    }
+
+    private void calculateAccumulatedTime(TcmInventory inventory) {
+        if (!isNull(inventory.getRoomLifeMinutes()) && !isNull(inventory.getRemainingRoomMinutes())) {
+            Long accumulatedTime = inventory.getRoomLifeMinutes() - inventory.getRemainingRoomMinutes();
+            inventory.setAccumulatedTime(accumulatedTime);
+        }
+    }
+
+    private void calculateStagingLifeMinutes(TcmInventory inventory) {
+        if (!isNull(inventory.getRoomLifeMinutes()) && !isNull(inventory.getHandlingLifeMinutes())) {
+            Long stagingLifeMinutes = inventory.getRoomLifeMinutes() - inventory.getHandlingLifeMinutes();
+            inventory.setStagingLifeMinutes(stagingLifeMinutes);
+        }
     }
 }

@@ -173,6 +173,32 @@ export class InventoryMasterService {
                 "dataField": 'remainingContainerQty',
                 "caption":   lang.REMAINING_CONTAINER_QTY
             },
+            {
+                "alignment": 'center',
+                "dataField": 'lifeLimitExpDate',
+                "dataType":  'date',
+                "caption":   lang.NEW_LIFE_LIMIT_EXPIRATION_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'handlingLifeMinutes',
+                "caption":   lang.HANDLING_LIFE_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'roomLifeMinutes',
+                "caption":   lang.MECHANICAL_LIFE_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stagingLifeMinutes',
+                "caption":   lang.STAGING_LIFE_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'accumulatedTime',
+                "caption":   lang.ACCUMULATED_TIME
+            },
         ];
     }
 }

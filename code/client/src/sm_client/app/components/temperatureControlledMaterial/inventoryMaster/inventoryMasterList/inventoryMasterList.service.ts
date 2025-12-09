@@ -286,6 +286,11 @@ export class InventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'remainingHandlingLifeMinutes',
                 "caption":   lang.REMAINING_HANDLING_LIFE_MINUTES
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'stagingLifeMinutes',
+                "caption":   lang.STAGING_LIFE_MINUTES
             }
         ];
     }

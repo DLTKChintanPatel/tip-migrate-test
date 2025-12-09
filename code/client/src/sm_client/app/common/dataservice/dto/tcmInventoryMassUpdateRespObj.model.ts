@@ -18,4 +18,9 @@ export interface TcmInventoryMassUpdateRespObj {
     remainingHandlingLifeMinutes?: number;
 	dateOfInvManRecShi: string | Date;
    	shelfLifeCalcDateType: string;
+    lifeLimitExpDate?: string;
+    handlingLifeMinutes?: number;
+    mechanicalLifeMinutes?: number;
+    stagingLifeMinutes?: number;
+    accumulatedTime?: number;
 }
