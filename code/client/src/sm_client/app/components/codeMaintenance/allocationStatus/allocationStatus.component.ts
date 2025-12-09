@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -24,29 +24,20 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ]
+  ],
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class AllocationStatus extends BaseComponentController implements OnInit, OnDestroy{
-    allocationStatusService: AllocationStatusService;
-    angularDataService: AngularDataService;
     vari: any[];
-    domain: AllocationStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
-    constructor(allocationStatusService: AllocationStatusService, angularDataService: AngularDataService,
-        allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("allocationStatus", angularDataService, navigationService, allocationStatusDomain, tipSharedService, router);
+    constructor(readonly allocationStatusService: AllocationStatusService, readonly angularDataService: AngularDataService,
+        readonly domain: AllocationStatusDomain, readonly messageDialogBoxService: MessageDialogBoxService,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("allocationStatus", angularDataService, navigationService, domain, tipSharedService, router);
 
-        this.domain = allocationStatusDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.allocationStatusService = allocationStatusService;
         this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -83,12 +74,15 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
         params.defaultForNewAlloc = params.defaultForNewAlloc ? "T" : "F";
         params.preventMaterialUsage = params.preventMaterialUsage ? "T" : "F";
 
-    this.allocationStatusService.deactivateOrActivateAllocationStatus(params).subscribe(data => {
+        this.allocationStatusService.deactivateOrActivateAllocationStatus(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.headerButtonRowComponent.removeFromGrid();
+                const headerComp = this.headerButtonRowComponent();
+                if (headerComp) {
+                    headerComp.removeFromGrid();
+                }
             }
         });
     }
