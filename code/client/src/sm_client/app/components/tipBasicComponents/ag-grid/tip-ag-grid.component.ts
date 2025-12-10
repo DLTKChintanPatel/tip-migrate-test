@@ -278,7 +278,9 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                 enableRowGroup: true,
                 singleClickEdit: true,
                 floatingFilter: true,
-                spanRows: true
+                spanRows: true,
+                wrapHeaderText: true,
+                autoHeaderHeight: true,
             };
 
             // Only set flex if columnAutoWidth is enabled
