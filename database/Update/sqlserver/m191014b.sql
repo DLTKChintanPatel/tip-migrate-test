@@ -104,8 +104,18 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-  if Not exists (select * from sysindexes where name = 'G_WORK_ORDERS_AUDIT001')
-    CREATE UNIQUE INDEX G_WORK_ORDERS_AUDIT001 ON G_WORK_ORDERS_AUDIT (WORK_ORDER, BUSINESS_UNIT, ROUTE_REV);
+	-- Conditional logic for renamed column: ROUTE_REV → AUDIT_TRAIL_REVISION
+	DECLARE @useNewColumnNames bit = 0;
+	IF COL_LENGTH('G_WORK_ORDERS_AUDIT', 'AUDIT_TRAIL_REVISION') IS NOT NULL
+		SET @useNewColumnNames = 1;
+
+	if Not exists (select * from sysindexes where name = 'G_WORK_ORDERS_AUDIT001')
+	BEGIN
+		IF @useNewColumnNames = 1
+			CREATE UNIQUE INDEX G_WORK_ORDERS_AUDIT001 ON G_WORK_ORDERS_AUDIT (WORK_ORDER, BUSINESS_UNIT, AUDIT_TRAIL_REVISION);
+		ELSE
+			CREATE UNIQUE INDEX G_WORK_ORDERS_AUDIT001 ON G_WORK_ORDERS_AUDIT (WORK_ORDER, BUSINESS_UNIT, ROUTE_REV);
+	END;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

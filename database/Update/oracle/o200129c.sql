@@ -26,11 +26,25 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+	  -- Conditional logic for renamed columns: ROUTE_REV → AUDIT_TRAIL_REVISION, MRP_ROUTE_REV → ROUTING_REVISION
+	  DECLARE
+	    v_use_new_names NUMBER := 0;
+	  BEGIN
+	    SELECT COUNT(*) INTO v_use_new_names
+	    FROM user_tab_columns
+	    WHERE table_name = 'G_ROUTE_CODE' AND column_name = 'ROUTING_REVISION';
 
-		Execute Immediate		
-		'DROP INDEX G_ROUTE_CODE001';
-		Execute Immediate		
-		'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE)'; 
+	    Execute Immediate
+	    'DROP INDEX G_ROUTE_CODE001';
+
+	    IF v_use_new_names > 0 THEN
+	      Execute Immediate
+	      'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, AUDIT_TRAIL_REVISION, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ROUTING_REVISION, ALTERNATE)';
+	    ELSE
+	      Execute Immediate
+	      'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE)';
+	    END IF;
+	  END; 
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
