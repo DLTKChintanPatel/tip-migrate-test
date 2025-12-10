@@ -16,7 +16,7 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/SerialDTO.model";
+import { SerialDTO } from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { SerialDispositionRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialDispositionRequestDTO.model";
 import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
