@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, viewChild, AfterViewInit, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, viewChild, AfterViewInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InventoryStatusListService } from './inventoryStatusList.service';
@@ -37,7 +37,8 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
 
     constructor(inventoryStatusListService: InventoryStatusListService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
         super("inventoryStatusList", angularDataService, navigationService, inventoryStatusDomain, tipSharedService, router);
 
         this.inventoryStatusListService = inventoryStatusListService;
@@ -74,6 +75,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
                 listComp.changeSelectedRow.bind(listComp),
                 this.inventoryStatusListService.getListGridColumns(this.vari[0]),
                 listComp.navToTab.bind(listComp)));
+            this.cdr.markForCheck();
         }
     }
 
@@ -107,6 +109,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = {};
                     }
+                    this.cdr.markForCheck();
                     resolve();
                 } );
             });
