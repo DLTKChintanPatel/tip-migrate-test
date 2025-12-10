@@ -1911,32 +1911,6 @@ export const routes: Routes = [
         loadChildren: () => import('./components/snReports/snReports.route').then(m => m.snReportsRoute)
       },
       {
-        path: 'sourceinspection',
-        loadComponent: () => import('./components/sourceInspection/sourceInspection.component').then(m => m.SourceInspectionComponent),
-        children: [
-          {
-            path: 'sourceidentification',
-            loadComponent: () => import('./components/sourceInspection/sourceIdentification/sourceIdentification.component').then(m => m.SourceIdentificationComponent)
-          },
-          {
-            path: 'sourcelist',
-            loadComponent: () => import('./components/sourceInspection/sourceList/sourceList.component').then(m => m.SourceListComponent)
-          },
-          {
-            path: 'sourcecreate',
-            loadComponent: () => import('./components/sourceInspection/sourceCreate/sourceCreate.component').then(m => m.SourceCreateComponent)
-          },
-          {
-            path: 'sourceresults',
-            loadComponent: () => import('./components/sourceInspection/sourceResults/sourceResults.component').then(m => m.SourceResultsComponent)
-          },
-          {
-            path: 'sourcenccriteriaselect',
-            loadComponent: () => import('./components/sourceInspection/sourceNcCriteriaSelect/sourceNcCriteriaSelect.component').then(m => m.SourceNcCriteriaSelectComponent)
-          }
-        ]
-      },
-      {
         path: 'specificcriteria',
         loadComponent: () => import('./components/codeMaintenance/specificCriteria/specificCriteria.component').then(m => m.SpecificCriteria),
         children: [
