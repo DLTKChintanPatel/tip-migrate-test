@@ -537,6 +537,7 @@ public class NonconformanceListDAO extends BaseDAO {
         Map<Long, List<NcSQMListDTO>> resultMap = new HashMap<>();
         List<NcSQMListDTO> ncSqmListDto = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
+        paginationUtilDAO.clearParameterBindingFilterParameters();
         Long skipRows = 0L;
         Long takeRows = 0L;
         Long totalCount = 0L;
@@ -569,7 +570,7 @@ public class NonconformanceListDAO extends BaseDAO {
                     .append("HAVING SUM(NC_AGING.DELAY_MIN)");
 
             Map<String, Map<String,String>> columnMapping = NcRecordColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(loadOptions.get("filter"), columnMapping);
+            filterString = paginationUtilDAO.getFilterStringWithParameterBinding(loadOptions.get("filter"), columnMapping,"NONCONFORMANCE");
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
 
             filterString = getTransformedFilterWithNestedQuery(filterString, "NC_AGING.DELAY_MIN", delayMinQuery.toString());
@@ -706,6 +707,11 @@ public class NonconformanceListDAO extends BaseDAO {
                 if (takeRows > 0) {
                     query.setParameter("takeRows", takeRows);
                 }
+            }
+
+            Map<String, Object> filterParams = paginationUtilDAO.getParameterBindingFilterParameters();
+            for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+                query.setParameter(entry.getKey(), entry.getValue());
             }
 
             logger.debug("getListNc run query: " + Long.toString(System.currentTimeMillis()));
