@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, viewChild, AfterViewInit, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, viewChild, AfterViewInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AllocationStatusListService } from './allocationStatusList.service';
@@ -37,7 +37,8 @@ export class AllocationStatusList extends BaseComponentController implements OnI
    
     constructor(allocationStatusListService: AllocationStatusListService, angularDataService: AngularDataService,
         allocationStatusDomain: AllocationStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
         super("allocationStatusList", angularDataService, navigationService, allocationStatusDomain, tipSharedService, router);
 
         this.allocationStatusListService = allocationStatusListService;
@@ -75,6 +76,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
                 listComp.changeSelectedRow.bind(listComp),
                 this.allocationStatusListService.getListGridColumns(this.vari[0]),
                 listComp.navToTab.bind(listComp)));
+            this.cdr.markForCheck();
         }
     }
 
@@ -113,6 +115,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = {};
                     }
+                    this.cdr.markForCheck();
                     resolve();
                 } );
             });
