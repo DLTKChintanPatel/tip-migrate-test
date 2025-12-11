@@ -54,8 +54,11 @@ const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", 
 class BaseComponentController {
     private static isProcessingLogout: boolean = false;
 
-    // LinkedSignal for language object first element (lang) - can be overridden by child components
-    readonly lang = linkedSignal(() => this.angularDataService?.languageObject()?.[0]);
+    // Linked signal for the first element of the language object - can be overridden by child components.
+    readonly lang = linkedSignal(() => {
+        const langObj = this.angularDataService?.languageObject();
+        return langObj ? langObj[0] : {};
+    });
 
     userData: UserData;
     messageHandler: any;
@@ -195,7 +198,6 @@ class BaseComponentController {
         this.registerDefaultTransitionStart();
         this.initModal();
         this.addLogoutEventListener();
-        this.updateLanguageListener();
     }
 
     onDestroy(): void {
@@ -1138,12 +1140,6 @@ class BaseComponentController {
      */
     fillUpFromToDatesIfNull(record, fromField, toField) {
         fillUpFromToDatesIfNull(record, fromField, toField)
-    }
-
-    updateLanguageListener() {
-        this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
-            // lang is now a computed getter that automatically reflects languageObject changes
-        });
     }
 
     updateUserData(BU) {
