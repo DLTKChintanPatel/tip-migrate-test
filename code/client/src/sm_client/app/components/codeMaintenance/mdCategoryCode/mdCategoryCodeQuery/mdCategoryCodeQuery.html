@@ -26,18 +26,15 @@
                 <button
                     id='mdCategoryCodeQueryButton1'
                     class="btn btn-md btn-primary"
-                    (click)="clear()"
-                    [disabled]="isSearching()">
+                    (click)="clear()">
                     {{vari[0].CLEAR}}
                 </button>
 
                 <button
                     id='mdCategoryCodeQueryButton2'
                     class="btn btn-md btn-primary"
-                    (click)="performQuery()"
-                    [disabled]="isSearching()">
-                    <span *ngIf="!isSearching()">{{vari[0].OK}}</span>
-                    <span *ngIf="isSearching()">Searching...</span>
+                    (click)="performQuery()">
+                    {{vari[0].OK}}
                 </button>
             </div>
         </div>
