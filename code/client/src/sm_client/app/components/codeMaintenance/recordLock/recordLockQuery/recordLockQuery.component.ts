@@ -49,7 +49,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.recordlock')) {
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/recordlock')) {
             this.domain.clear();
         }
     }

@@ -26,7 +26,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { SerialDTO } from 'src/sm_client/app/common/dataservice/dto/serialDTO.model';
+import { SerialDTO } from 'src/sm_client/app/common/dataservice/dto/SerialDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
@@ -432,7 +432,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.vari[0] );
 
             if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0
-                && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")
+                && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")
                 && this.tipSharedService.navigationService.getCurrentParams().isHistoryModalOpen) {
                 this.openIpNcHist();
             }
@@ -3575,7 +3575,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "ipsn":       this.domain.inspectDetails.ipRec.ipsn,
             "accessType": "E",
             "stateToReturn": this.fromState.indexOf('shopfloorexecution') !== -1 ?
-                'app.shopfloorexecution.sfeipinspectresult' : 'app.ipinspect.ipinspectresult'
+                '/app/shopfloorexecution/sfeipinspectresult' : '/app/ipinspect/ipinspectresult'
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
             this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);
