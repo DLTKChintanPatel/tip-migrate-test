@@ -168,7 +168,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.loadUILayout().then(()=> {
             this.getApqTaskPlanList().then(()=>{
                 this.initUISortingOptions();
-                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.riskAssessmentView);
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
@@ -228,7 +228,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     getCombinedArrayOfAllSection() {
-        return [ this.adminDrawerView, this.standardView, this.riskAssessmentView ];
+        return [ this.adminDrawerView(), this.standardView, this.riskAssessmentView ];
     }
 
     initAttachmentBars () {
@@ -333,7 +333,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     processUILayoutString(uiLayoutObj) {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.standardView, uiLayoutObj.riskAssessmentView ]);
-        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.standardView, this.riskAssessmentView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView(), this.standardView, this.riskAssessmentView ]);
         let viewList = [ 'adminDrawerView', 'standardView', 'riskAssessmentView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
@@ -349,7 +349,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
 
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
         let riskAssessmentView = uiLayoutUtils.getViewWithoutDataSources(this.riskAssessmentView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "standardView": standardView, "riskAssessmentView": riskAssessmentView };
@@ -626,10 +626,10 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     removeFieldsFromAdminDrawerView() {
         let removableFields = this.getRemovableFieldsFromAdminDrawer();
-        let removeElement = this.adminDrawerView.find(item => Object.keys(removableFields).includes(item.id));
-        let index = this.adminDrawerView.indexOf(removeElement);
+        let removeElement = this.adminDrawerView().find(item => Object.keys(removableFields).includes(String(item.id)));
+        let index = this.adminDrawerView().indexOf(removeElement);
         if (!isNullOrEmpty(removeElement) && index > -1) {
-            this.adminDrawerView.splice(index, 1);
+            this.adminDrawerView.update(list => list.toSpliced(index, 1));
             this[removableFields[removeElement.id]].push(removeElement);
         }
     }
@@ -739,7 +739,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     defaultUiFields() {
-        this.adminDrawerView = [];
+        this.adminDrawerView.set([]);
         this.standardView = [
             {
                 "id":                      "dueDate",
@@ -987,7 +987,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             }
     ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
-            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView());
             uiLayoutUtils.disableValidationIcons(this.riskAssessmentView);
             uiLayoutUtils.disableValidationIcons(this.standardView);
         }
