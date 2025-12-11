@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StockroomListService } from './stockroomList.service';
@@ -19,46 +19,47 @@ import { GtStockRoomResponseDTO } from 'src/sm_client/app/common/dataservice/dto
     standalone: true,
     imports: [
         GenericCodeMaintenanceListComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class StockroomList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    stockroomListService: StockroomListService;
-    domain: StockroomDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    gridInfo: CodeMaintenanceGridInfo<GtStockRoomResponseDTO> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    gridInfoSignal = signal<CodeMaintenanceGridInfo<GtStockRoomResponseDTO>>({});
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
-    constructor(stockroomListService: StockroomListService, angularDataService: AngularDataService,
-        stockroomDomain: StockroomDomain, 
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("stockroomList", angularDataService, navigationService, stockroomDomain, tipSharedService, router);
-
-        this.stockroomListService = stockroomListService;
-
-        // Add your grid container and generic name.
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.STOCKROOM_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.STOCKROOM_GRID_GENERIC_NAME;
-
-        this.domain = stockroomDomain;
-        this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
+    constructor(readonly stockroomListService: StockroomListService, readonly angularDataService: AngularDataService,
+        readonly domain: StockroomDomain, readonly navigationService : NavigationService,
+        readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("stockroomList", angularDataService, navigationService, domain, tipSharedService, router);
     }
-    
+
     ngOnInit(): void {
         super.onInit();
+        this.gridInfoSignal.update(info => ({
+            ...info,
+            gridContainer: GRID_CONTAINERS_GENERIC_NAMES.STOCKROOM_GRID_CONTAINER,
+            gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.STOCKROOM_GRID_GENERIC_NAME
+        }));
+        this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
+            this.vari = this.angularDataService.returnLanguage();
+            this.prepareGridInfo();
+        });
     }
-    
+
     ngAfterViewInit() {
-        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtStockRoomResponseDTO, StockroomDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.stockroomListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+        this.prepareGridInfo();
     }
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    prepareGridInfo(): void {
+        const listComp = this.codeMaintenanceListComponent();
+        if (listComp) {
+            this.gridInfoSignal.set(GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtStockRoomResponseDTO, StockroomDomainEventTypes>(this.gridInfoSignal(), this.angularDataService, this.domain,
+                listComp.changeSelectedRow.bind(listComp),
+                this.stockroomListService.getListGridColumns(this.vari[0]),
+                listComp.navToTab.bind(listComp)));
+        }
     }
 }

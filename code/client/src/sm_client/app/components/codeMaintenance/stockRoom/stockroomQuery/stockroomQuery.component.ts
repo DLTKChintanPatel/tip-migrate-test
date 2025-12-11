@@ -1,9 +1,10 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { StockroomQueryService } from './stockroomQuery.service';
+import { Router } from '@angular/router';
+import { StockroomQueryService } from './stockroomQuery.service';
 import {StockroomDomain} from '../stockroom.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -24,25 +25,16 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         CapitalizeDirective
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class StockroomQuery extends BaseComponentController implements OnInit, OnDestroy {
-    stockroomQueryService: StockroomQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StockroomDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    constructor(stockroomQueryService: StockroomQueryService, angularDataService: AngularDataService, 
-        stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("stockroomQuery", angularDataService, navigationService, stockroomDomain, tipSharedService, router);
-        
-        this.stockroomQueryService = stockroomQueryService;
-        this.angularDataService = angularDataService;
-        this.domain = stockroomDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
+    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
+
+    constructor(readonly stockroomQueryService: StockroomQueryService, readonly angularDataService: AngularDataService,
+        readonly domain: StockroomDomain, readonly messageDialogBoxService: MessageDialogBoxService,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("stockroomQuery", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -53,7 +45,11 @@ export class StockroomQuery extends BaseComponentController implements OnInit, O
         super.onDestroy();
     }
 
-    queryData(){
+    onQueryDataChange(property: string, value: string): void {
+        this.domain.queryData[property] = value;
+    }
+
+    queryData(): void {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : GtStockRoomRequestDTO = {
             stockRoom:     this.domain.queryData.stockRoom,
@@ -72,7 +68,10 @@ export class StockroomQuery extends BaseComponentController implements OnInit, O
                     this.domain.originalGridData = data?.gtStockRoomList;
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    const queryComp = this.queryComponent();
+                    if (queryComp) {
+                        queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             } );
     }
