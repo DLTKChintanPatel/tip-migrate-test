@@ -166,6 +166,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     cancelSubtierClick(): void {
         this.selectedSubtierSiteCode = null; // Clear on cancel
         window.location.reload();
+        this.navigateWithReload("/app/suppliermaster/smassociatedsubtiers")
     }
 
     isGridEditable(): boolean {
