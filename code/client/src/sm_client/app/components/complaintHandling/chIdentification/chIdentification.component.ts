@@ -2590,7 +2590,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.resetEditFlags();
-                this.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                this.navigate([this.goingToStateWithoutSaving]);
             });
         }
     }
@@ -2617,7 +2617,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     // this.saveDataAfterValidation();
-                    if ((!transitionInfo.goingToState.includes("app.complainthandling") || transitionInfo.goingToState.includes("app.complainthandling.chlist")) && this.chRecord && this.chRecord.chsn > 0) {
+                    if ((!transitionInfo.goingToState.includes("/app/complainthandling") || transitionInfo.goingToState.includes("/app/complainthandling/chlist")) && this.chRecord && this.chRecord.chsn > 0) {
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;
                     }

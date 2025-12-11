@@ -141,7 +141,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.customertype.customertypeformview')]);
+                    this.navigate(['/app/codemaintenance/customertype/customertypeformview']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);

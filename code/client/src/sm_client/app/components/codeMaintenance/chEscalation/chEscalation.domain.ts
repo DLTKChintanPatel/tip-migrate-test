@@ -39,7 +39,7 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CHfrmChEscalation508';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.chescalation", "ESCALATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/chescalation", "ESCALATION");
         this.clear();
     }
 

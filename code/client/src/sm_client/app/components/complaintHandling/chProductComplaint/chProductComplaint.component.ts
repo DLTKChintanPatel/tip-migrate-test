@@ -397,7 +397,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             if(!lodash.isUndefined(chRecord)) {
                 this.domain.chData.chRecord.isChViewOnly = false;
             }
-        } else if ( this.previousStateName == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+        } else if ( this.previousStateName == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult" ) {
             this.domain.setChData( this.stateParams.chData );
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.chData.chRecord.isChViewOnly = false;
@@ -3574,7 +3574,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     }
 
                     super.cleanup();
-                    if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
+                    if ( ( !transitionInfo.goingToState.includes( "/app/complainthandling" ) || transitionInfo.goingToState.includes( "/app/complainthandling/chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
                     }
                     //this.domain.lockedByOther = false;
