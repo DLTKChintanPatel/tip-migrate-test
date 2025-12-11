@@ -160,7 +160,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             self.vari = self.angularDataService.returnLanguage();
         });
 
-        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.workinstruction")) {
+        if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/workinstruction")) {
             this.getSfeSetup();
         }
 
@@ -240,7 +240,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     navigateToOpStepTab () {
-        // this.router.navigate([this.convertStateToRoute('app.workinstruction.workinstructionsteprelation')]);
+        // this.router.navigate(['/app/workinstruction/workinstructionsteprelation']);
         this.navigateWithReload('/app/workinstruction/workinstructionsteprelation', {});
     }
 
