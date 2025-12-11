@@ -63,8 +63,8 @@ export class PreventionControlFormView extends BaseComponentController implement
 
     validationCheck() {
         let result = true;
-        if (this.record) {
-            let rec = this.record;
+        if (this.record()) {
+            let rec = this.record();
             rec.preventionControl = rec.preventionControl?.toUpperCase();
             if (!rec.preventionControl) {
                 this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -80,12 +80,12 @@ export class PreventionControlFormView extends BaseComponentController implement
         if (this.validationCheck()) {
             let params = {
                 "isNew": this.domain.newRecord,
-                "preventionControl": this.record,
+                "preventionControl": this.record(),
                 "businessUnit": this.userData.businessUnit
             };
 
-            if (this.domain.newRecord && this.record.preventionControl) {
-                this.angularDataService.addMRUEntry('preventionControlMRU', this.record.preventionControl);
+            if (this.domain.newRecord && this.record().preventionControl) {
+                this.angularDataService.addMRUEntry('preventionControlMRU', this.record().preventionControl);
             }
 
             this.preventionControlFormViewService.saveUpdatePreventionControl(params)
@@ -106,8 +106,8 @@ export class PreventionControlFormView extends BaseComponentController implement
                         }
                     } else {
                         let preventionControlRecord = data?.preventionControl;
-                        this.codeMaintenanceFormViewComponent.updateRecordInGrid(preventionControlRecord, this.filterBy.bind(this));
-                        this.codeMaintenanceFormViewComponent.changeRecordTo(data?.preventionControl);
+                        this.codeMaintenanceFormViewComponent().updateRecordInGrid(preventionControlRecord, this.filterBy.bind(this));
+                        this.codeMaintenanceFormViewComponent().changeRecordTo(data?.preventionControl);
                         this.domain.clearFlags();
                     }
                 });
