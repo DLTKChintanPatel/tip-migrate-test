@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<div class="white-bk" style="padding:20px">
+<div class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="pull-right flex-box">
@@ -7,39 +7,25 @@
                     <dx-check-box
                         id='mdCategoryCodeQueryCheckbox1'
                         text={{vari[0].INCLUDE_CHILD_BU}}
-                        [value]="queryData().usingChildren"
-                        (onValueChanged)="onQueryDataChange('usingChildren', $event, true)"
+                        [value]="domain.queryDataSignal().usingChildren"
+                        (onValueChanged)="onUsingChildrenChange($event)"
                         class="dx-check-box-font-fix">
                     </dx-check-box>
                 </span>
-
                 <div class="active-box">
                     <dx-check-box
                         id='mdCategoryCodeQueryCheckbox2'
-                        [value]="activeStatus()"
-                        (onValueChanged)="onActiveStatusChange($event.value)"
+                        [value]="domain.activeSignal()"
+                        (onValueChanged)="onActiveChange($event)"
                         (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:0')">
                     </dx-check-box>
-                    <label>{{vari[0].ACTIVE}}</label>
+                    <label> {{vari[0].ACTIVE}}</label>
                 </div>
-
-                <button
-                    id='mdCategoryCodeQueryButton1'
-                    class="btn btn-md btn-primary"
-                    (click)="clear()">
-                    {{vari[0].CLEAR}}
-                </button>
-
-                <button
-                    id='mdCategoryCodeQueryButton2'
-                    class="btn btn-md btn-primary"
-                    (click)="performQuery()">
-                    {{vari[0].OK}}
-                </button>
+                <button id='mdCategoryCodeQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
+                <button id='mdCategoryCodeQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
             </div>
         </div>
     </div>
-
     <div (keyup.enter)="performQuery()">
         <div class="row">
             <div class="col-md-4 col-sm-6">
@@ -50,22 +36,21 @@
                         type="text"
                         class="form-control"
                         maxlength="5"
-                        [ngModel]="queryData().category"
-                        (ngModelChange)="onQueryDataChange('category', $event)"
+                        [ngModel]="domain.queryDataSignal().category"
+                        (ngModelChange)="onCategoryChange($event)"
                         capitalize="true"
                         name="none"
                         autocomplete="off"
                         (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:1')" />
                 </div>
-
                 <div class="equal-margin form-group">
                     <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
                     <input
                         id='mdCategoryCodeQuery2'
                         type="text"
                         class="form-control"
-                        [ngModel]="queryData().categoryDesc"
-                        (ngModelChange)="onQueryDataChange('categoryDesc', $event)"
+                        [ngModel]="domain.queryDataSignal().categoryDesc"
+                        (ngModelChange)="onCategoryDescChange($event)"
                         maxlength="40"
                         name="none"
                         autocomplete="off"
@@ -73,74 +58,74 @@
                 </div>
             </div>
         </div>
-
         <div class="row">
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
                     <dx-check-box
-                        (onValueChanged)="onQueryDataChange('appliesToCa', $event, true)"
+                        [enableThreeStateBehavior]="true"
+                        (onValueChanged)="onAppliesToChange('appliesToCa', $event)"
                         id="appliesToCaViewer"
-                        [value]="queryData().appliesToCa"
+                        [value]="domain.queryDataSignal().appliesToCa"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')">
                     </dx-check-box>&nbsp;
                     <label>{{vari[0].APPLIES_TO_CA}}</label>
                 </div>
             </div>
-
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
                     <dx-check-box
-                        (onValueChanged)="onQueryDataChange('appliesToApq', $event, true)"
+                        [enableThreeStateBehavior]="true"
+                        (onValueChanged)="onAppliesToChange('appliesToApq', $event)"
                         id="appliesToApqViewer"
-                        [value]="queryData().appliesToApq"
+                        [value]="domain.queryDataSignal().appliesToApq"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:4')">
                     </dx-check-box>&nbsp;
                     <label>{{vari[0].APPLIES_TO_APQ}}</label>
                 </div>
             </div>
-
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
                     <dx-check-box
-                        (onValueChanged)="onQueryDataChange('appliesToFme', $event, true)"
+                        [enableThreeStateBehavior]="true"
+                        (onValueChanged)="onAppliesToChange('appliesToFme', $event)"
                         id="appliesToFmeViewer"
-                        [value]="queryData().appliesToFme"
+                        [value]="domain.queryDataSignal().appliesToFme"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_FME, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')">
                     </dx-check-box>&nbsp;
                     <label>{{vari[0].APPLIES_TO_FME}}</label>
                 </div>
             </div>
-
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
                     <dx-check-box
-                        (onValueChanged)="onQueryDataChange('appliesToRsk', $event, true)"
+                        [enableThreeStateBehavior]="true"
+                        (onValueChanged)="onAppliesToChange('appliesToRsk', $event)"
                         id="appliesToRskViewer"
-                        [value]="queryData().appliesToRsk"
+                        [value]="domain.queryDataSignal().appliesToRsk"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
                     </dx-check-box>&nbsp;
                     <label>{{vari[0].APPLIES_TO_RSK}}</label>
                 </div>
             </div>
-
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
                     <dx-check-box
-                        (onValueChanged)="onQueryDataChange('appliesToCm', $event, true)"
+                        [enableThreeStateBehavior]="true"
+                        (onValueChanged)="onAppliesToChange('appliesToCm', $event)"
                         id="appliesToCmViewer"
-                        [value]="queryData().appliesToCm"
+                        [value]="domain.queryDataSignal().appliesToCm"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_CM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
                     </dx-check-box>
                     <label>{{vari[0].APPLIES_TO_CM}}</label>
                 </div>
             </div>
-
             <div class="col-md-2 col-sm-3">
                 <div class="equal-margin form-group-checkbox pl128 active-box">
                     <dx-check-box
-                        (onValueChanged)="onQueryDataChange('appliesToSfe', $event, true)"
+                        [enableThreeStateBehavior]="true"
+                        (onValueChanged)="onAppliesToChange('appliesToSfe', $event)"
                         id="appliesToSfeViewer"
-                        [value]="queryData().appliesToSfe"
+                        [value]="domain.queryDataSignal().appliesToSfe"
                         (focus)="helpModalListener(vari[0].APPLIES_TO_SFE, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
                     </dx-check-box>
                     <label>{{vari[0].APPLIES_TO_SFE}}</label>

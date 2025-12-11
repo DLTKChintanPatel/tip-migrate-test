@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,7 +16,6 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { CategoryCodeFormViewState } from 'src/sm_client/app/interfaces/categoryCodeFormView.interface';
 
 @Component({
 	selector: 'md-category-code-form-view',
@@ -38,22 +37,9 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     navigationService: NavigationService;
     vari: any[];
     readOnly: boolean;
-
-    formViewState = signal<CategoryCodeFormViewState>({
-        segmentRecord: null,
-        viewOnly: false,
-        dataChanged: false,
-        screenIsViewOnly: false,
-        isNew: false,
-        currentUserBusinessUnit: ''
-    });
-
-    segmentRecord = computed(() => this.formViewState().segmentRecord);
-    viewOnly = computed(() => this.formViewState().viewOnly);
-    dataChanged = computed(() => this.formViewState().dataChanged);
-    screenIsViewOnly = computed(() => this.formViewState().screenIsViewOnly);
-    isNew = computed(() => this.formViewState().isNew);
-    currentUserBusinessUnit = computed(() => this.formViewState().currentUserBusinessUnit);
+    segmentRecord: any;
+    viewOnly: boolean;
+    dataChanged: boolean;
 
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -88,8 +74,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            const currentData = this.formViewState().segmentRecord;
-            if (!currentData?.category || currentData.category === '') {
+            if (!this.segmentRecord?.category || this.segmentRecord.category === '') {
                 this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY"), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveFormData();
@@ -106,52 +91,34 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     setUserAccess() {
-        const currentData = this.formViewState().segmentRecord;
-        let newViewOnly = false;
-
-        if (currentData && !isNullOrEmpty(currentData.category)) {
+        this.viewOnly = false;
+        if (this.segmentRecord && !isNullOrEmpty(this.segmentRecord.category)) {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = this.domain.screenIsViewOnly ? true : false;
-            newViewOnly = (currentData.RStatus == 'I' || this.domain.screenIsViewOnly);
+            this.viewOnly = (this.segmentRecord.RStatus == 'I' || this.domain.screenIsViewOnly);
         } else {
             this.domain.deleteDisable = true;
             if (this.domain.isNew) {
                 this.domain.createNewDisable = true;
             } else {
                 this.domain.createNewDisable = this.domain.active && !this.domain.screenIsViewOnly ? false : true;
-                newViewOnly = true;
+                this.viewOnly = true;
             }
         }
-
-        this.formViewState.update(current => ({
-            ...current,
-            viewOnly: newViewOnly,
-            screenIsViewOnly: this.domain.screenIsViewOnly,
-            isNew: this.domain.isNew || false
-        }));
     }
 
     loadData() {
-        let loadedData: any | null = null;
-
         if (this.domain.currentSelectedRecord) {
-            loadedData = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        } else {
+            this.segmentRecord = {};
         }
-
-        this.formViewState.set({
-            segmentRecord: loadedData,
-            viewOnly: false,
-            dataChanged: false,
-            screenIsViewOnly: this.domain.screenIsViewOnly,
-            isNew: this.domain.isNew || false,
-            currentUserBusinessUnit: this.userData.businessUnit
-        });
-
         this.domain.saveDataDisable = true;
+        this.dataChanged = false;
     }
 
     initNew() {
-        const newRecord: any = {
+        this.segmentRecord = {
             category: '',
             categoryDesc: '',
             businessUnit: this.userData.businessUnit,
@@ -166,16 +133,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
             appliesToSfe: 'F'
         };
 
-        this.setAppliesToCheckBoxForData(newRecord);
-
-        this.formViewState.set({
-            segmentRecord: newRecord,
-            viewOnly: false,
-            dataChanged: false,
-            screenIsViewOnly: this.domain.screenIsViewOnly,
-            isNew: true,
-            currentUserBusinessUnit: this.userData.businessUnit
-        });
+        this.setAppliesToCheckBox();
 
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
@@ -183,41 +141,26 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     saveFormData() {
-        const currentData = this.formViewState().segmentRecord;
-        if (!currentData) return;
-
-        if (isNullOrEmpty(currentData.category)) {
+        if (isNullOrEmpty(this.segmentRecord.category)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY_CODE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            const dataToSave = { ...currentData };
-            dataToSave.dateRevised = dateToFrmtDateDetailedWithoutAmPm(dataToSave.dateRevised);
-            this.updateRecord(dataToSave, "A", null);
+            this.segmentRecord.dateRevised = dateToFrmtDateDetailedWithoutAmPm(this.segmentRecord.dateRevised);
+            this.updateRecord(this.segmentRecord, "A", null);
         }
     }
 
     onFormDataChange(property: string, value: any): void {
-        this.formViewState.update(current => ({
-            ...current,
-            segmentRecord: current.segmentRecord ? {
-                ...current.segmentRecord,
-                [property]: value
-            } : null
-        }));
+        if (this.segmentRecord) {
+            this.segmentRecord[property] = value;
+        }
         this.dataModified();
     }
 
     dataModified() {
-        this.formViewState.update(current => ({
-            ...current,
-            dataChanged: true
-        }));
-
+        this.dataChanged = true;
         this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
-
-        // Notify container component to update its signal state
-        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     cancelChanges() {
@@ -226,31 +169,29 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         }
         this.loadData();
         this.setUserAccess();
+        this.dataChanged = false;
         this.domain.saveDataDisable = true;
-
-        // Notify container component to update its signal state
-        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
-    setAppliesToCheckBoxForData(data: any) {
+    setAppliesToCheckBox() {
         switch (this.domain.module) {
             case "CA":
-                data.appliesToCa = 'T';
+                this.segmentRecord.appliesToCa = 'T';
                 break;
             case "APQ":
-                data.appliesToApq  = 'T';
+                this.segmentRecord.appliesToApq  = 'T';
                 break;
             case "FME":
-                data.appliesToFme  = 'T';
+                this.segmentRecord.appliesToFme  = 'T';
                 break;
             case "RSK":
-                data.appliesToRsk  = 'T';
+                this.segmentRecord.appliesToRsk  = 'T';
                 break;
             case "CM":
-                data.appliesToCm  = 'T';
+                this.segmentRecord.appliesToCm  = 'T';
                 break;
             case "SFE":
-                data.appliesToSfe = 'T';
+                this.segmentRecord.appliesToSfe = 'T';
                 break;
         }
     }

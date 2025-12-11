@@ -9,12 +9,12 @@
             <button id='mdCategoryCodeButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button id='mdCategoryCodeButton3' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button id='mdCategoryCodeButton4' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id='mdCategoryCodeButton5' class="btn" title="New" [disabled]="containerState().createNewDisabled || containerState().screenIsViewOnly || !containerState().active" [hidden]="containerState().isInactive" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button id='mdCategoryCodeButton6' class="btn" title="Delete" [disabled]="containerState().deleteDisabled || containerState().screenIsViewOnly || !containerState().active || (containerState().currentSelectedRecord && containerState().currentSelectedRecord.businessUnit != containerState().currentUserBusinessUnit)" [hidden]="containerState().isInactive" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button id='mdCategoryCodeButton7' class="btn" title="Save" [disabled]="containerState().saveDisabled || containerState().screenIsViewOnly" [hidden]="containerState().isInactive" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button id='mdCategoryCodeButton8' class="btn" title="Cancel" [disabled]="containerState().saveDisabled || containerState().screenIsViewOnly" [hidden]="containerState().isInactive" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            @if (containerState().isInactive) {
-                <button id='mdCategoryCodeButton9' [disabled]="!containerState().canReactivate" class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
+            <button id='mdCategoryCodeButton5' class="btn" title="New" [disabled]="domain.createNewDisableSignal() || domain.screenIsViewOnlySignal() || !domain.activeSignal()" [hidden]="isInactive()" (click)="createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='mdCategoryCodeButton6' class="btn" title="Delete" [disabled]="domain.deleteDisableSignal() || domain.screenIsViewOnlySignal() || !domain.activeSignal() || (domain.currentSelectedRecordSignal() && domain.currentSelectedRecordSignal().businessUnit != userData.businessUnit)" [hidden]="isInactive()" (click)="deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='mdCategoryCodeButton7' class="btn" title="Save" [disabled]="domain.saveDataDisableSignal() || domain.screenIsViewOnlySignal()" [hidden]="isInactive()" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='mdCategoryCodeButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisableSignal() || domain.screenIsViewOnlySignal()" [hidden]="isInactive()" (click)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            @if (isInactive()) {
+                <button id='mdCategoryCodeButton9' [disabled]="!canReactivate()" class="btn btn-primary btn-md" type="button" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
             }
         </div>
     </div>
