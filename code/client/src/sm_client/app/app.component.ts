@@ -10,9 +10,8 @@ import MessageDialogBoxService from './components/messageDialogBox/messageDialog
 import { TipTreeListComponent } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListColumn, TipTreeListConfig } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-// MIGRATION: UI-Router replaced with NavigationService bridge
 import { NavigationService } from './services/navigation.service';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { AppDomain } from './app.domain';
 import { hideModal, showModal } from './utils/htmlComponentUtils';
 import { getJsonObjFromUrl, isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from './utils/objectUtils';
@@ -28,7 +27,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent, DxLoadPanelModule } from 'devextreme-angular';
 import { AppEvent } from './appEvent/event.class';
 import { RestService } from './common/dataservice/restService.service';
-import { map } from 'rxjs/operators';
+import { map, filter } from 'rxjs/operators';
 import { TipSfeMultiOpClockComponent } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
 import { DomSanitizer } from "@angular/platform-browser";
 import { MasterBUDTO } from './common/dataservice/dto/masterBUDTO.model';
@@ -41,9 +40,17 @@ import { off } from 'devextreme/events';
 import { UserData } from './common/user/user';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
 import { NotificationService } from './common/notification/notification.service';
-import { filter } from 'rxjs/operators';
+import { AboutComponent } from './common/html/admin/about.component';
+import { NewUserDetectAndLogoutComponent } from './common/html/admin/newUserDetectAndLogout.component';
+import { PasswordMgmtComponent } from './common/html/admin/passwordMgmt.component';
+import { ChangeLanguageComponent } from './common/html/admin/userpref/changeLanguage.component';
+import { EnabledModulesComponent } from './common/html/admin/userpref/enabledModules.component';
+import { EnableLanguageComponent } from './common/html/admin/userpref/enableLanguage.component';
+import { UserPreferenceComponent } from './common/html/admin/userpref/userPreference.component';
+import { LicenseVerificationComponent } from './common/html/global/licenseVerification.component';
+import { WarningMessageComponent } from './common/html/global/warningMessage.component';
+import { ClockONOFFhandlerComponent } from './common/html/sfe/clockONOFFhandler.component';
 
  let context1: AppComponent;
 @Component({
@@ -63,7 +70,17 @@ import { filter } from 'rxjs/operators';
         MotdPopUp,
         TipSfeMultiOpClockComponent,
         BusinessUnitComponent,
-        DxLoadPanelModule
+        DxLoadPanelModule,
+        ChangeLanguageComponent,
+        EnableLanguageComponent,
+        PasswordMgmtComponent,
+        AboutComponent,
+        UserPreferenceComponent,
+        NewUserDetectAndLogoutComponent,
+        WarningMessageComponent,
+        LicenseVerificationComponent,
+        ClockONOFFhandlerComponent,
+        EnabledModulesComponent
     ]
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
@@ -254,8 +271,6 @@ export default class AppComponent extends BaseComponentController implements OnI
     };
 
     constructor(public olddataService: AngularDataService, public appDomain: AppDomain, public navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private restService: RestService, private domSanitizer: DomSanitizer, private changeDetector: ChangeDetectorRef, router: Router, public notificationService: NotificationService){
-        // MIGRATION: Temporarily comment out super call - will fix BaseComponentController separately
-        // super("app", olddataService, navigationService, appDomain, tipSharedService);
         super("app", olddataService, navigationService, appDomain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService?.messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -506,7 +521,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.angularDataService.updateLanguagePreferanceToDB(this.languageLocaleCode).pipe(map(response => response.body)).subscribe(result => {});
                 this.vari = this.angularDataService.returnLanguage();
                 hideModal("#selectLang");
-                super.updateLanguageListener();
+                this.appDomain.dispatchEvent('UPDATE_LANG');
             });
         }
     }
