@@ -38,7 +38,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
@@ -61,7 +61,7 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipInfoDrilldownComponent,
         PoNumberFindFormComponent,
         AlternatePartFindFormComponent,
@@ -83,7 +83,6 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     apqRecord = signal<ApqIdentificationApqRecord>({});
 
     // ✨ Writable signals: Support two-way binding with tip-ui-sortable [(list)]
-    adminDrawerViewSignal = signal<TipQaUiElement[]>([]);
     criticalView = signal<TipQaUiElement[]>([]);
     partView = signal<TipQaUiElement[]>([]);
     standardView = signal<TipQaUiElement[]>([]);
@@ -95,7 +94,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     sortableOptionsPartView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
     // Find forms
     isOwnerValid: boolean;
     warningMessage: string;
@@ -179,13 +178,27 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
 
-        // ✨ Effect: Rebuild UI element arrays when apqRecord changes (maintains reactivity + two-way binding)
+        // ✨ Effect: Update dataSource for non-custom elements when apqRecord changes - SIGNAL FRIENDLY
         effect(() => {
             const record = this.apqRecord(); // Track apqRecord changes
-            this.adminDrawerViewSignal.set(this.buildAdminDrawerView());
-            this.criticalView.set(this.buildCriticalView());
-            this.partView.set(this.buildPartView());
-            this.standardView.set(this.buildStandardView());
+            this.customElementData();
+            // ✨ Immutable signal updates - but preserve custom element dataSource
+            // Custom elements use customElementData signal, not apqRecord
+            this.criticalView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.partView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.standardView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.adminDrawerView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
         });
     }
 
@@ -266,7 +279,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     initializeUILayout() {
         this.loadUILayout().then(() => {
             this.initUISortingOptions();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerViewSignal());
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView());
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView());
@@ -313,7 +326,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     getCombinedArrayOfAllSection() {
-        return [ this.adminDrawerViewSignal(), this.criticalView(), this.partView(), this.standardView() ];
+        return [ this.adminDrawerView(), this.criticalView(), this.partView(), this.standardView() ];
     }
 
     /** Disable and enable field based on APQ type */
@@ -444,9 +457,9 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     processUILayoutString(uiLayoutObj) {
-        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerViewSignal, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
-        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerViewSignal(), this.partView(), this.criticalView(), this.standardView() ]);
-        let viewList = [ 'adminDrawerViewSignal', 'partView', 'criticalView', 'standardView' ];
+        let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.partView, uiLayoutObj.criticalView, uiLayoutObj.standardView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView(), this.partView(), this.criticalView(), this.standardView() ]);
+        let viewList = [ 'adminDrawerView', 'partView', 'criticalView', 'standardView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
@@ -454,17 +467,17 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     mergeUiLayout(viewName: string, uiLayoutObj, allSavedElements: Map<string|number, TipQaUiElement>, allDefaultElements: Map<string|number, TipQaUiElement>) {
         if (uiLayoutObj[viewName]) {
-            this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
+            this[viewName].set(uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName](), allSavedElements, allDefaultElements));
         }
     }
 
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
-        let adminDrawerViewSignal = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerViewSignal(), true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
         let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView(), true);
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
-        let uiLayout = { "adminDrawerViewSignal": adminDrawerViewSignal, "partView": partView, "criticalView": criticalView, "standardView": standardView };
+        let uiLayout = { "adminDrawerView": adminDrawerView, "partView": partView, "criticalView": criticalView, "standardView": standardView };
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params = {
@@ -492,7 +505,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             },
             "update": () => {
                 if (this.receiving) {
-                    this[viewName].map((i)=> {
+                    this[viewName]().map((i)=> {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -526,7 +539,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     initUISortingOptions() {
-        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerViewSignal');
+        this.sortableOptionsAdminDrawer = this.getSortableOptionsProperties('adminDrawerView');
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties('criticalView');
         this.sortableOptionsPartView = this.getSortableOptionsProperties('partView');
         this.sortableOptionsStandardView = this.getSortableOptionsProperties('standardView');
@@ -1222,7 +1235,6 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "helpdoc_key":             "CUSTOMER_NAME"
             }
         ];
-        this.adminDrawerView = adminDrawerView;
         return adminDrawerView;
     }
 
@@ -1884,13 +1896,16 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         ];
     }
 
-    // ✨ Wrapper method for backward compatibility
+    // ✨ Build UI element arrays once during initialization (preserves custom elements)
     defaultUiFields() {
-        // Note: With computed signals, views are automatically built.
-        // This method exists for backward compatibility with initialization code.
-        // The actual arrays are accessed via adminDrawerViewSignal(), criticalView(), etc.
+        // Build all view arrays with current apqRecord reference
+        this.adminDrawerView.set(this.buildAdminDrawerView());
+        this.criticalView.set(this.buildCriticalView());
+        this.partView.set(this.buildPartView());
+        this.standardView.set(this.buildStandardView());
+
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
-            uiLayoutUtils.disableValidationIcons(this.adminDrawerViewSignal());
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView());
             uiLayoutUtils.disableValidationIcons(this.criticalView());
             uiLayoutUtils.disableValidationIcons(this.partView());
             uiLayoutUtils.disableValidationIcons(this.standardView());

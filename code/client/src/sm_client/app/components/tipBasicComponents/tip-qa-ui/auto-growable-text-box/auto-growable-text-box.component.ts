@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges, input, output, viewChild, model, effect, untracked } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'tip-auto-growable-text-box',
@@ -7,21 +7,21 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, O
   changeDetection: ChangeDetectionStrategy.OnPush
 
 })
-export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
-    elementId = input<string | number>();
-    maxWidth = input<number>();
-    minWidth = input<number>();
-    widthInUnit = input<'%' | 'px'>();
-    parentSelector = input<string>();
-    className = input<string>();
-    blurOnEnter = input<boolean>();
-    textValue = model<string>();
-    siblingSelectorToNegate = input<string>();
-    extraSpace = input<number>();
-    textValueChange = output<string>();
-    onFocusOut = output<void>();
+export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy, OnChanges {
+    @Input() elementId: string | number;
+    @Input() maxWidth: number;
+    @Input() minWidth: number;
+    @Input() widthInUnit: '%' | 'px';
+    @Input() parentSelector: string;
+    @Input() className: string;
+    @Input() blurOnEnter: boolean;
+    @Input() textValue: string;
+    @Input() siblingSelectorToNegate: string;
+    @Input() extraSpace: number;
+    @Output() textValueChange = new EventEmitter<string>();
+    @Output() onFocusOut = new EventEmitter();
 
-    textAreaElement = viewChild<ElementRef>('textAreaElement');
+    @ViewChild('textAreaElement', { static: false }) textAreaElement: ElementRef;
 
     previousParentWidth : number = 0;
     inputMaxWidth: number;
@@ -29,22 +29,14 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     testSubject: any;
     input: any;
     observer: ResizeObserver;
-    private lastTextValue: string | undefined;
 
 
-    constructor() {
-        effect(() => {
-            const textVal = this.textValue();
-            // ✅ Only run if value actually changed (prevent infinite loop)
-            if (textVal !== undefined && this.input && textVal !== this.lastTextValue) {
-                this.lastTextValue = textVal;
-                this.check(false);
-            }
-        });
+    constructor(private cdr: ChangeDetectorRef) {
     }
 
     ngAfterViewInit(): void {
         this.initialize();
+        this.cdr.markForCheck();
 
         this.observer = new ResizeObserver(entries => {
             entries.forEach(() => {
@@ -54,42 +46,44 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
             });
         });
 
-        this.observer.observe(this.getParentElement(this.textAreaElement().nativeElement));
+        this.observer.observe(this.getParentElement(this.textAreaElement.nativeElement));
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['textValue'] && this.input) {
+            this.check(false);
+        }
     }
 
     ngOnDestroy(): void {
-        if (this.testSubject) {
-            this.testSubject.remove();
-        }
-        if (this.observer) {
-            this.observer.disconnect();
-        }
+        this.testSubject.remove();
+        this.observer.disconnect();
     }
 
     getWidthOfParentElement(): number {
-        if (this.textAreaElement()) {
+        if (this.textAreaElement) {
             return this.getParentElement(this.input).width();
         }
         return 0;
     }
 
     getParentElement(element) {
-        if (this.parentSelector() && element) {
-            return element.closest(this.parentSelector());
+        if (this.parentSelector && element) {
+            return element.closest(this.parentSelector);
         }
         return element.parent;
     }
 
     getInputMaxWidth(): number {
-        return this.calculateWidth(this.maxWidth(), this.widthInUnit(), this.getWidthOfParentElement()) - this.getSiblingSelectorWidth() - this.getExtraSpace();
+        return this.calculateWidth(this.maxWidth, this.widthInUnit, this.getWidthOfParentElement()) - this.getSiblingSelectorWidth() - this.getExtraSpace();
     }
 
     getInputMinWidth(): number {
-        return this.calculateWidth(this.minWidth(), this.widthInUnit(), 10);
+        return this.calculateWidth(this.minWidth, this.widthInUnit, 10);
     }
 
     initialize(): void {
-            this.input = $(this.textAreaElement().nativeElement);
+            this.input = $(this.textAreaElement.nativeElement);
             this.inputMaxWidth = this.getInputMaxWidth();
             this.inputMinWidth = this.getInputMinWidth();
             this.testSubject = $('<tester/>').css({
@@ -111,8 +105,8 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
 
     getSiblingSelectorWidth(): number {
         const parentElement = this.getParentElement(this.input);
-        if (this.siblingSelectorToNegate() && parentElement) {
-            let sibling = parentElement.find(this.siblingSelectorToNegate());
+        if (this.siblingSelectorToNegate && parentElement) {
+            let sibling = parentElement.find(this.siblingSelectorToNegate);
             if (sibling.length > 0) {
                 return sibling.outerWidth(true);
             }
@@ -122,8 +116,8 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
 
     getExtraSpace(): number {
         let value = 0;
-        if (this.extraSpace()) {
-            value = this.extraSpace();
+        if (this.extraSpace) {
+            value = this.extraSpace;
             if (Number.isNaN(value)) {
                 value = 0;
             }
@@ -151,16 +145,17 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         if (this.onFocusOut) {
             this.onFocusOut.emit();
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 
     check(fromNgChange: boolean): void {
         let input = this.input;
         let val = input.val();
         let newLineExist = typeof val == "string" && val.match(/(?:\r\n|\r|\n)/g);
-        if (this.blurOnEnter() && newLineExist) {
+        if (this.blurOnEnter && newLineExist) {
             val = val.replace(/(?:\r\n|\r|\n)/g, ' ');
-            this.lastTextValue = val;
-            this.textValue.set(val);
+            this.textValue = val;
         }
         // Enter new content into testSubject
         let escaped = val.replace(/&/g, '&amp;')
@@ -193,6 +188,8 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         if (fromNgChange) {
             this.textValueChange.emit(val);
         }
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 
 }
