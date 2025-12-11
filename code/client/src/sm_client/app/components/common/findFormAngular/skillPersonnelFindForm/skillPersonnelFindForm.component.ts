@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -24,7 +24,7 @@ import moment from 'moment';
     ]
 })
 export class SkillPersonnelFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() skillLevel: string;
     @Input() businessUnit: string;
     @Input() operationType: string;
@@ -65,7 +65,7 @@ export class SkillPersonnelFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   this.lang.LOGINID,
+                "caption":   this.lang()?.LOGINID,
                 "cellTemplate": (container, options) => {
                     $(container).append(options.data.loginId);
                     if (this.skillParams.isFromSfeDashboard && this.isSkillExpired(options.data.dateSkillExpires)) {
@@ -76,32 +76,32 @@ export class SkillPersonnelFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL,
+                "caption":   this.lang()?.SKILL_LEVEL,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             },
             {
                 "alignment": 'center',
                 "dataField": 'rstatus',
-                "caption":   this.lang.RSTATUS,
+                "caption":   this.lang()?.RSTATUS,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillObtained',
-                "caption":   this.lang.DATE_SKILL_OBTAINED,
+                "caption":   this.lang()?.DATE_SKILL_OBTAINED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateSkillExpires',
-                "caption":   this.lang.DATE_SKILL_EXPIRED,
+                "caption":   this.lang()?.DATE_SKILL_EXPIRED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateExtended',
-                "caption":   this.lang.DATE_SKILL_EXTENDED,
+                "caption":   this.lang()?.DATE_SKILL_EXTENDED,
             }
 
         ];
@@ -122,7 +122,7 @@ export class SkillPersonnelFindFormComponent implements OnInit {
 
         this.angularDataService.findSkillPersonnelList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.skillPersonnelList;

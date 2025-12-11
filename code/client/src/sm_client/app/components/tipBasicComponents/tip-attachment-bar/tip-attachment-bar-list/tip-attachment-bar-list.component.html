@@ -10,9 +10,9 @@
     style="display:none">
     <table>
         <tr>
-            <th class="smallText smallPadding">{{ vari?.[0]?.FILE_NAME}}
+            <th class="smallText smallPadding">{{ lang()?.FILE_NAME}}
             </th>
-            <th class="smallText smallPadding">{{ vari?.[0]?.PROPRIETARY}}
+            <th class="smallText smallPadding">{{ lang()?.PROPRIETARY}}
             </th>
         </tr>
         <tr *ngFor="let attachment of attachments">
@@ -33,7 +33,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <button id='tip-attachment-bar-list.componentButton2_{{uniqueId}}' type="button" class="btn btn-primary btn-md" style="float: right;"
-                    (click)="modalRef.hide()">{{vari[0].OK}}</button>
+                    (click)="modalRef.hide()">{{lang().OK}}</button>
             </div>
         </div>
         <div class="row" *ngFor="let item of dmModalData">

@@ -16,6 +16,7 @@ import { Column } from 'devextreme/ui/data_grid';
 import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'fme-list',
@@ -124,19 +125,18 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
     ngAfterViewInit(): void {
         this.fmeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.fmeListGridContainer, this.fmeListGenericName, this.fmeListGridComponent.getGridInstance());
-        if ( this.vari ) {
-            this.fmeListGridConfig = this.getListGridConfig(this.vari);
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
-                this.fmeListGridConfig = this.getListGridConfig(this.vari);
+                this.fmeListGridConfig = this.getListGridConfig();
             } );
+        } else {
+            this.fmeListGridConfig = this.getListGridConfig();
         }
     }
 
-    getListGridConfig(vari) {
+    getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeListGridContainer, true);
-        gridConfig.columns = this.fmeListService.getListGridColumns(vari[0], this);
+        gridConfig.columns = this.fmeListService.getListGridColumns(this.lang(), this);
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -228,7 +228,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
         gridConfig.stateStoring = this.fmeListGridHelper.initGridStateStoring(this.domain.getGridSettings());
         gridConfig.toolbar = this.fmeListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
         
         return gridConfig;
     }
@@ -281,7 +281,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                     this.domain.currentFmeRecordIndex = 0;
                     this.domain.selectedFmeListRow = this.fmeListGridData[0];
                     this.domain.setHeaderInfo(this.domain.selectedFmeListRow);
-                    this.updateColumns(params.showLine, this.vari);
+                    this.updateColumns(params.showLine);
                     if (this.fmeListGridData && this.fmeListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedFmeListRow);
                     }
@@ -289,11 +289,11 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             } );
     }
 
-    updateColumns(showDetailed: boolean, vari) {
+    updateColumns(showDetailed: boolean) {
         this.domain.showDetailed = showDetailed;
         let dataGrid = this.fmeListGridComponent.getGridInstance();
         dataGrid.beginUpdate();
-        let detailedColumns = this.fmeListService.getDetailedPartListGridColumns(vari[0], this);
+        let detailedColumns = this.fmeListService.getDetailedPartListGridColumns(this.lang(), this);
         detailedColumns.forEach((col) => {
             dataGrid.columnOption(col['dataField'], "visible", showDetailed);
         })
@@ -326,8 +326,8 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
     buildAdditionalGridColumns() {
         let dataGrid = this.fmeListGridComponent.getGridInstance();
-        let columns: TipGridColumn[] = this.fmeListService.getListGridColumns(this.vari[0], this);
-        GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.fmeListGridData, columns, []);
+        let columns: TipGridColumn[] = this.fmeListService.getListGridColumns(this.lang(), this);
+        GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.fmeListGridData, columns, []);
     }
 
     getRpnColor(row, rpn) {

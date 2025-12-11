@@ -33,7 +33,6 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DmTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -47,7 +46,6 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
         this.angularDataService = angularDataService;
         this.domain = dmTaskPlanTemplateDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

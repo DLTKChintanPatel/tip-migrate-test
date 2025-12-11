@@ -3,24 +3,24 @@
     <div class="row">
         <div class='col-sm-12'>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].GENERAL}}</legend>
+                <legend class="scheduler-border">{{lang().GENERAL}}</legend>
                 <div class="row">
                     <div class="col-sm-5">
                         <div class="row equal-margin">
                             <div class="col-sm-8 text-right">
-                                <label>{{vari[0].SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
+                                <label>{{lang().SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
                             </div>
                             <div class="col-sm-4">
                                 <input id='spcParametersGeneral1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                        [disabled]="isFieldReadOnly()"
                                        [ngModel]="domain.currentSelectedRecord.skipObviousOut"
                                        (ngModelChange)="onCheckboxChange('skipObviousOut', $event)"
-                                       (focus)="helpModalListener(vari[0].SKIP_OBVIOUS_OUT_OF_RANGE, 'Skip_obvious_out_of_range', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:0')">
+                                       (focus)="helpModalListener(lang().SKIP_OBVIOUS_OUT_OF_RANGE, 'Skip_obvious_out_of_range', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:0')">
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8 text-right">
-                                <label>{{vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
+                                <label>{{lang().OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
                             </div>
                             <div class="col-sm-4">
                                 <input id='spcParametersGeneral2' type="text" validate-number class="form-control input-sm"
@@ -28,12 +28,12 @@
                                        [ngModel]="domain.currentSelectedRecord.maxMinFactor"
                                        (ngModelChange)="onTextInputChange('maxMinFactor', $event)"
                                        max="9999999999"
-                                       (focus)="helpModalListener(vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR, 'MaxMin_Factor', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:1')">
+                                       (focus)="helpModalListener(lang().OUT_OF_RANGE_MAX_MIN_FACTOR, 'MaxMin_Factor', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:1')">
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8 text-right">
-                                <label>{{vari[0].NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
+                                <label>{{lang().NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
                             </div>
                             <div class="col-sm-4">
                                 <input id='spcParametersGeneral3' type="text" validate-number class="form-control input-sm"
@@ -41,23 +41,23 @@
                                        [ngModel]="domain.currentSelectedRecord.defaultSubgroups"
                                        (ngModelChange)="onTextInputChange('defaultSubgroups', $event)"
                                        max="9999999999"
-                                       (focus)="helpModalListener(vari[0].NUMBER_OF_SUBGROUPS_TO_CHART, 'Default_Num_of_Subgroups', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:2')">
+                                       (focus)="helpModalListener(lang().NUMBER_OF_SUBGROUPS_TO_CHART, 'Default_Num_of_Subgroups', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:2')">
                             </div>
                         </div>
                     </div>
                     <div class="col-sm-7">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vari[0].FLOW_RESULTS_FROM_MODULES}}</legend>
+                            <legend class="scheduler-border">{{lang().FLOW_RESULTS_FROM_MODULES}}</legend>
                             <div class="row equal-margin">
                                 <div class="col-sm-8 text-right">
-                                    <label>{{vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
+                                    <label>{{lang().REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
                                 </div>
                                 <div class="col-sm-4">
                                     <select id='spcParametersGeneralDropdown1' class="form-control" [disabled]="isFieldReadOnly()"
                                             [ngModel]="domain.currentSelectedRecord.removeRsltForFromri"
                                             (ngModelChange)="onSelectChange('removeRsltForFromri', $event)"
                                             style="width:auto; display:inline"
-                                            (focus)="helpModalListener(vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED, 'Flow_Results_from_Modules', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:3')">
+                                            (focus)="helpModalListener(lang().REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED, 'Flow_Results_from_Modules', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:3')">
                                         @for (temp of nmpOptions; track temp.id) {
                                             <option value="{{temp.id}}">{{temp.id + " - " + temp.name}}</option>
                                         }
@@ -70,43 +70,43 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vari[0].VALIDATION_CODES}}</legend>
+                            <legend class="scheduler-border">{{lang().VALIDATION_CODES}}</legend>
                             <div class="row">
                                 <div class="col-sm-5">
                                     <div class="row equal-margin">
                                         <div class="col-sm-12">
                                             <label
-                                                (focus)="helpModalListener(vari[0].O_TO_TURN_VALIDATIONS, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:5')">{{vari[0].O_TO_TURN_VALIDATIONS}}</label>
+                                                (focus)="helpModalListener(lang().O_TO_TURN_VALIDATIONS, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:5')">{{lang().O_TO_TURN_VALIDATIONS}}</label>
                                         </div>
                                         <div class="col-sm-12">
                                             <label
-                                                (focus)="helpModalListener(vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:6')">{{vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                                                (focus)="helpModalListener(lang().L_TO_TURN_LOOKUPS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:6')">{{lang().L_TO_TURN_LOOKUPS_ON}}</label>
                                         </div>
                                         <div class="col-sm-12">
                                             <label
-                                                (focus)="helpModalListener(vari[0].V_TO_TURN_VALIDATIONS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:7')">{{vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                                                (focus)="helpModalListener(lang().V_TO_TURN_VALIDATIONS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:7')">{{lang().V_TO_TURN_VALIDATIONS_ON}}</label>
                                         </div>
                                         <div class="col-sm-12">
                                             <label
-                                                (focus)="helpModalListener(vari[0].N_TO_TURN_VALIDATIONS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:8')">{{vari[0].N_TO_TURN_VALIDATIONS_ON}}</label>
+                                                (focus)="helpModalListener(lang().N_TO_TURN_VALIDATIONS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:8')">{{lang().N_TO_TURN_VALIDATIONS_ON}}</label>
                                         </div>
                                         <div class="col-sm-12">
                                             <label
-                                                (focus)="helpModalListener(vari[0].THAT_ALLOW_NULL_VALUES, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:9')">{{vari[0].THAT_ALLOW_NULL_VALUES}}</label>
+                                                (focus)="helpModalListener(lang().THAT_ALLOW_NULL_VALUES, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:9')">{{lang().THAT_ALLOW_NULL_VALUES}}</label>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-7">
                                     <div class="row equal-margin">
                                         <div class="col-sm-8 text-right">
-                                            <label>{{vari[0].MACHINE_CODE}}</label>
+                                            <label>{{lang().MACHINE_CODE}}</label>
                                         </div>
                                         <div class="col-sm-4">
                                             <select id='spcParametersGeneralDropdown3' class="form-control" [disabled]="isFieldReadOnly()"
                                                     [ngModel]="domain.currentSelectedRecord.machValidate"
                                                     (ngModelChange)="onSelectChange('machValidate', $event)"
                                                     style="width:auto; display:inline"
-                                                    (focus)="helpModalListener(vari[0].MACHINE_CODE, 'Machine_Code', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:10')">
+                                                    (focus)="helpModalListener(lang().MACHINE_CODE, 'Machine_Code', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:10')">
                                                 @for (temp of ['O', 'L', 'V', 'N']; track temp) {
                                                     <option value="{{temp}}">{{temp}}</option>
                                                 }

@@ -30,7 +30,6 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     confirmDelete: any;
     constructor(recordLockService: RecordLockService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -42,8 +41,6 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
             this.domain = recordLockDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
-            this.vari = this.angularDataService.languageObject;
-
             this.domain.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;
 
             if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.recordlock")) {
@@ -102,7 +99,7 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
+        let warningMessage = this.lang()['DELETE_RECORD_CONFIRM'];
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

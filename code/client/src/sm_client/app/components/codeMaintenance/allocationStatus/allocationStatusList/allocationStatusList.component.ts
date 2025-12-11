@@ -29,7 +29,6 @@ export class AllocationStatusList extends BaseComponentController implements OnI
     allocationStatusListService: AllocationStatusListService;
     domain: AllocationStatusDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TCMAllocationStatus> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -47,8 +46,6 @@ export class AllocationStatusList extends BaseComponentController implements OnI
 
         this.domain = allocationStatusDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -60,7 +57,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
             // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
             this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TCMAllocationStatus, AllocationStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
                 this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-                this.allocationStatusListService.getListGridColumns(this.vari[0]), 
+                this.allocationStatusListService.getListGridColumns(this.lang()), 
                 this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
         });
     }
@@ -81,7 +78,7 @@ export class AllocationStatusList extends BaseComponentController implements OnI
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let modifiedData;

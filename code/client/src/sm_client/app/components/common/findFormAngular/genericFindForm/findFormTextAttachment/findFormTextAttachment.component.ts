@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild, input } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,12 +19,11 @@ import { Properties } from "devextreme/ui/html_editor";
     ]
 })
 export class FindFormTextAttachmentComponent implements AfterViewInit{
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
     @Input() attachmentSettings: TipAttachmentSettings;
     @Input() editorConfig: Properties;
     @Input() memoText: string;
     @Input() editable: boolean = false;
-    vari: any[] = [];    
     @Output() onAttachmentSave = new EventEmitter<number>();
     @Output() memoTextChange = new EventEmitter<string>();
     
@@ -32,11 +31,7 @@ export class FindFormTextAttachmentComponent implements AfterViewInit{
     @ViewChild("findFormHtmlEditor") htmlEditorComponent: DxHtmlEditorComponent;
 
     constructor() {
-      
-    }
 
-    ngOnInit(): void {
-        this.vari.push(this.lang);
     }
 
     ngAfterViewInit(): void {

@@ -40,7 +40,6 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newCmVoidRecord: any;
-    vari: any[];
     readOnly: boolean;
     criticalView: TipQaUiElement[];
     
@@ -81,7 +80,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -259,7 +258,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     confirmVoid() {
-        let warningMessage = this.vari[0].WARNING_VOID_DOCUMENT;
+        let warningMessage = this.lang().WARNING_VOID_DOCUMENT;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

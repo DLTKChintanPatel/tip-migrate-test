@@ -5,15 +5,15 @@
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <div class="row">
                     <div class="col-md-4">
-                        <label>{{vari[0].WAITING_INSPECTION}}</label>
+                        <label>{{lang().WAITING_INSPECTION}}</label>
                         <dx-check-box id='ipInspectListCheckbox1' [(value)]="domain.queryCheckBoxData.waitingInspection"></dx-check-box>
                     </div>
                     <div class="col-md-4">
-                        <label>{{vari[0].STARTED_INSPECTION}}</label>
+                        <label>{{lang().STARTED_INSPECTION}}</label>
                         <dx-check-box id='ipInspectListCheckbox2' [(value)]="domain.queryCheckBoxData.startedInspection"></dx-check-box>
                     </div>
                     <div class="col-md-4">
-                        <label>{{vari[0].COMPLETED_INSPECTION}}</label>
+                        <label>{{lang().COMPLETED_INSPECTION}}</label>
                         <dx-check-box id='ipInspectListCheckbox3' [(value)]="domain.queryCheckBoxData.completedInspection"></dx-check-box>
                     </div>
                 </div>
@@ -22,7 +22,7 @@
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryIp($event)"
                 (clearQuery)="clearIpQuery()">
@@ -39,7 +39,7 @@
                 [results]="ipListGridCustomStore" 
                 [stateGenericName]="ipListGenericName"
                 [currentGridState]="domain.gridStateInfo"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
       </div>
     </div>
@@ -53,7 +53,5 @@
     [pivotGridConfig]="pivotGridConfig"
     [results]="pivotDataSource"
     [pivotGridHelper]="pivotGridHelper"
-    [lang]="vari[0]">
+    [lang]="lang()">
 </tip-pivot-grid>
-
-<!-- <itemmastercontrolform lang="vari[0]" pagescope="vm" style="z-index: 1070;"></itemmastercontrolform> -->

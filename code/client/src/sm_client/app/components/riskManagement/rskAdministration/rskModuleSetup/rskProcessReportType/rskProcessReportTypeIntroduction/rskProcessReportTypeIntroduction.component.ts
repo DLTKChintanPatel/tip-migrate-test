@@ -37,7 +37,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -55,7 +54,6 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
         this.domain = rskProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

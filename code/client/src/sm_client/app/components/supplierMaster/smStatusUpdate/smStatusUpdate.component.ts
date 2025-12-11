@@ -69,7 +69,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
         if (!this.domain.accessMap.tsPartStatus7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPartStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -189,7 +189,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     getListGridConfig(): TipGridConfig<SupplierStatusDTO> {
         let gridConfig: TipGridConfig<SupplierStatusDTO> = GridComponent.getGridDefaultConfig(this.smSupStatusGridContainer, true);
-        gridConfig.columns = this.smStatusUpdateService.getSupplierStatusGridColumns(this.vari[0], this.statusCodes);
+        gridConfig.columns = this.smStatusUpdateService.getSupplierStatusGridColumns(this.lang(), this.statusCodes);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this),
@@ -225,12 +225,12 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     validateNewStatus(rowData: SupplierStatusDTO): boolean {
         this.warningMessage = '';
         if (!rowData.supplierStatus) {
-            this.warningMessage = this.vari[0].SUPPLIER_STATUS_BLANK_WARN;
+            this.warningMessage = this.lang().SUPPLIER_STATUS_BLANK_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         if (!rowData.creason) {
-            this.warningMessage = this.vari[0].REASON_STATUS_CHANGED_BLANK_WARN;
+            this.warningMessage = this.lang().REASON_STATUS_CHANGED_BLANK_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }

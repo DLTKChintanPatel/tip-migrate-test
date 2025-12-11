@@ -238,7 +238,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
 
     getListGridConfig(): TipGridConfig<SrCommodityStatusResponseDTO> {
         let gridConfig: TipGridConfig<SrCommodityStatusResponseDTO> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smCommodityService.getListGridColumns(this.vari[0], this);
+        gridConfig.columns = this.smCommodityService.getListGridColumns(this.lang(), this);
         gridConfig.selection =  { "mode": 'multiple' };
         gridConfig.editing = {
             "mode":          'cell',

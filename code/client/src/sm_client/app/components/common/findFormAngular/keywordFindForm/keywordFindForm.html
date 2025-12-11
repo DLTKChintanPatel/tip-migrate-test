@@ -1,8 +1,8 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_KEYWORD}}" >
+<find-form [lang]="lang()"  modalTitle="{{lang()?.FIND_KEYWORD}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findKeywords()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="keywordGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="keywordGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findKeywords()" >
         </find-form-button-row>
         <br>
@@ -10,7 +10,7 @@
         <div id="findKeywordQuery" class="tabcontent white-bk" style="display: block;" (keyup)="$event.keyCode == 13">
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label attr.title = {{lang.KEYWORD}}> {{lang.KEYWORD}} </label>
+                    <label attr.title = {{lang()?.KEYWORD}}> {{lang()?.KEYWORD}} </label>
                 </div>
                 <div class="col-sm-9">
                     <input id='keywordFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findForm.keyword"  name="none" autocomplete="off"/>
@@ -21,7 +21,7 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickKeywordOkFunction()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="keywordGridClickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="keywordGridClickCancel()"
             (onOkClicked)="clickKeywordOkFunction()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>

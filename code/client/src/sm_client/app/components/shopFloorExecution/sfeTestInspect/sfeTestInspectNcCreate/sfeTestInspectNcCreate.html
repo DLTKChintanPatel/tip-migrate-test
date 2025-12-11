@@ -13,7 +13,7 @@
                     [gridConfig]="gridConfiguration"
                     [results]="defectList" 
                     [stateGenericName]="sourceNCGenericName" 
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -30,7 +30,7 @@
             <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
+                        <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_AN_NC_TYPE}}</h5>
                     </div>
                     <div class="modal-body">
                         <div class="row">
@@ -41,7 +41,7 @@
                                             [gridContainer]="ncTypeListGridContainer" 
                                             [gridConfig]="ncTypeListGridConfig"
                                             [results]="ncTypeListGridData" 
-                                            [lang]="vari[0]">
+                                            [lang]="lang()">
                                         </tip-grid>
                                     </div>
                                 </div>
@@ -49,8 +49,8 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button id='sfeTestInspectNcCreateButton2' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button id='sfeTestInspectNcCreateButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="ncTypeSelectOkClick()">{{vari[0].OK}}</button>
+                        <button id='sfeTestInspectNcCreateButton2' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                        <button id='sfeTestInspectNcCreateButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="ncTypeSelectOkClick()">{{lang().OK}}</button>
                     </div>
                 </div>
             </div>

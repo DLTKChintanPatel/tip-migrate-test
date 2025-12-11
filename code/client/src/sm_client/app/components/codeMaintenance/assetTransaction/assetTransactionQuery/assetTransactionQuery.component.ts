@@ -179,7 +179,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listAssetTransaction: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     showModal('#warningMessAssetTransactionQuery');
                    // angular.element('#warningMessAssetTransactionQuery').modal('show');
                 } else {

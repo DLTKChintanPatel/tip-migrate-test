@@ -1,8 +1,8 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_WORK_ORDER}}" [width]="800" >
+<find-form [lang]="lang()"  modalTitle="{{lang()?.FIND_WORK_ORDER}}" [width]="800" >
 
     <div query (keyup)="$event.keyCode == 13 && findWorkOrder()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="workOrderGridClickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="workOrderGridClickCancel()"
             (onClearClicked)="clearFields()" (onQueryClicked)="findWorkOrder()" >
         </find-form-button-row>
         <br>
@@ -10,38 +10,38 @@
         <div class="row">
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.WORK_ORDER}}</label>
+                    <label>{{lang()?.WORK_ORDER}}</label>
                     <input id='workOrderFindForm1' type="text" class="form-control" [(ngModel)]="findFormData.workOrder" list="woList"  name="none" capitalize="true" autocomplete="off"/>
                     <datalist id="woList">
                         <option *ngFor="let woData of workOrderMRUValues" value="{{woData}}">
                     </datalist>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.PART_NUMBER}}</label>
+                    <label>{{lang()?.PART_NUMBER}}</label>
                     <input id='workOrderFindForm2' type="text" class="form-control" [disabled]="forcedPartNumber != '' || findFormData.disablePartNumber" [(ngModel)]="findFormData.partNumber" list="workOrderPnList"  name="none" autocomplete="off"/>
                     <datalist id="workOrderPnList">
                         <option *ngFor="let pnData of partNumberMRUValues" value="{{pnData}}"></option>
                     </datalist>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.PART_REVISION}}</label>
+                    <label>{{lang()?.PART_REVISION}}</label>
                     <input id='workOrderFindForm3' type="text" class="form-control" maxlength = "20" [(ngModel)]="findFormData.partRevision" [disabled] = "findFormData.disablePartRevision"  name="none" autocomplete="off"/>
                 </div>
             </div> 
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.SERIAL_NUMBER}}</label>
+                    <label>{{lang()?.SERIAL_NUMBER}}</label>
                     <input id='workOrderFindForm4' type="text" class="form-control" [(ngModel)]="findFormData.serialnum"  name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.PROJECT}}</label>
+                    <label>{{lang()?.PROJECT}}</label>
                     <input id='workOrderFindForm5' type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" [(ngModel)]="findFormData.project"
                         name="none" autocomplete="off"> <span (click)="openProjectFindForm()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 32px)"
                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.CONTRACT}}</label>
+                    <label>{{lang()?.CONTRACT}}</label>
                     <input id='workOrderFindForm6' type="text" class="form-control ng-pristine ng-valid ng-empty ng-touched" [(ngModel)]="findFormData.contract"
                         name="none" autocomplete="off"> <span (click)="openContractFindForm()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 32px)"
@@ -50,43 +50,43 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.PRIORITY}}</label>
+                    <label>{{lang()?.PRIORITY}}</label>
                     <input id='workOrderFindForm7' type="text" class="form-control" [(ngModel)]="findFormData.priority"  name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.WORK_ORDER_TYPE}}</label>
+                    <label>{{lang()?.WORK_ORDER_TYPE}}</label>
                     <select id='workOrderFindFormDropdown1' class="form-control" [(ngModel)]="findFormData.workOrderType">
                         <option *ngFor="let temp of typeList">{{temp.id}}</option>
                     </select>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.ACCT_CLASS_CODE}}</label>
+                    <label>{{lang()?.ACCT_CLASS_CODE}}</label>
                     <input id='workOrderFindForm8' type="text" class="form-control" [(ngModel)]="findFormData.acctClassCode"  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.ORDER_QUANTITY}}</label>
+                    <label>{{lang()?.ORDER_QUANTITY}}</label>
                     <input id='workOrderFindForm9' type="text" validate-number class="form-control" [(ngModel)]="findFormData.orderQty" />
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.ROUTE_RELEASED}}</label>
+                    <label>{{lang()?.ROUTE_RELEASED}}</label>
                     <dx-check-box id="routeReleased" [(ngModel)]="findFormData.routeReleased" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.WORK_ORDER_STATUS}}</label>
+                    <label>{{lang()?.WORK_ORDER_STATUS}}</label>
                     <button id='workOrderFindFormButton1' type="button" class="btn-sm btn-default" (click)="selectAllOpenStatus()">{{toggleBtn}}</button>
                     <select multiple name="multipleSelect" id="multipleSelect" [(ngModel)]="findFormData.workOrderStatus">
-                        <option value="REL">{{lang.RELEASED}}</option>
-                        <option value="WIP">{{lang.STARTED}}</option>
-                        <option value="CLS" [disabled]="findFormData.excludeClsWorkOrders">{{lang.CANCELLED}}</option>
-                        <option value="CMP" [disabled]="findFormData.excludeClsWorkOrders">{{lang.COMPLETE}}</option>
+                        <option value="REL">{{lang()?.RELEASED}}</option>
+                        <option value="WIP">{{lang()?.STARTED}}</option>
+                        <option value="CLS" [disabled]="findFormData.excludeClsWorkOrders">{{lang()?.CANCELLED}}</option>
+                        <option value="CMP" [disabled]="findFormData.excludeClsWorkOrders">{{lang()?.COMPLETE}}</option>
                     </select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.PLANNER}}</label>
+                    <label>{{lang()?.PLANNER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input id='workOrderFindForm10' type="text" class="form-control" [(ngModel)]="findFormData.planner"  name="none" autocomplete="off"/>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownFormPlanner()">
@@ -95,25 +95,25 @@
                     </div>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.SUBJOB_NUMBER}}</label>
+                    <label>{{lang()?.SUBJOB_NUMBER}}</label>
                     <input id='workOrderFindForm11' type="text" class="form-control" [(ngModel)]="findFormData.subjobNum"  name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.CUSTOMER}}</label>
+                    <label>{{lang()?.CUSTOMER}}</label>
                     <input id='workOrderFindForm12' type="text" class="form-control" [(ngModel)]="findFormData.customerId"  name="none" autocomplete="off"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.WORKORDER_PRIORITY}}</label>
+                    <label>{{lang()?.WORKORDER_PRIORITY}}</label>
                     <input id='workOrderFindForm13' type="text" validate-number class="form-control" [(ngModel)]="findFormData.woPriority" />
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.WORKORDER_OFFSET}}</label>
+                    <label>{{lang()?.WORKORDER_OFFSET}}</label>
                     <input id='workOrderFindForm14' type="text" validate-number class="form-control" [(ngModel)]="findFormData.woOffset" />
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.WORK_SUPERVISOR}}</label>
+                    <label>{{lang()?.WORK_SUPERVISOR}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input id='workOrderFindForm15' type="text" class="form-control" [(ngModel)]="findFormData.workSupervisor"  name="none" autocomplete="off"/>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="drilldownFormWorkSupervisor()">
@@ -124,29 +124,29 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.PLAN_NUMBER}}</label>
+                    <label>{{lang()?.PLAN_NUMBER}}</label>
                     <input id='workOrderFindForm16' type="text" class="form-control" [(ngModel)]="findFormData.planNumber" />
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.PLAN_REVISION}}</label>
+                    <label>{{lang()?.PLAN_REVISION}}</label>
                     <input id='workOrderFindForm17' type="text" class="form-control" [(ngModel)]="findFormData.planRevision" />
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.ALTERNATE}}</label>
+                    <label>{{lang()?.ALTERNATE}}</label>
                     <input id='workOrderFindForm18' type="text" maxlength = "60" class="form-control" [(ngModel)]="findFormData.alternate" [disabled] = "OriginalfindFormData?.alternate || findFormData.disableAlternate"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.ROUTE_TEMPLATE}}</label>
+                    <label>{{lang()?.ROUTE_TEMPLATE}}</label>
                     <input id='workOrderFindForm19' type="text" class="form-control" [disabled]="findFormData.disableRouteCodeUsed" [(ngModel)]="findFormData.templateRouterCodeUsed"  name="none" autocomplete="off"/>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.ROUTE_TEMPLATE_REV}}</label>
+                    <label>{{lang()?.ROUTE_TEMPLATE_REV}}</label>
                     <input id='workOrderFindForm20' type="text" validate-number class="form-control" [(ngModel)]="findFormData.templateRouteRevUsed" />
                 </div>
                 <div class="col-sm-4">
-                    <label>{{lang.ROUTING_TYPE}}</label>
+                    <label>{{lang()?.ROUTING_TYPE}}</label>
                     <select id='workOrderFindFormDropdown2' [(ngModel)]="findFormData.routeType" class="form-control">
                         <option *ngFor="let temp of routeTypes">{{temp.id}}</option>
                     </select>
@@ -154,7 +154,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.DATE_ADDED_TO_SYSTEM}}</label>
+                    <label>{{lang()?.DATE_ADDED_TO_SYSTEM}}</label>
                 </div>
                 <div class="col-sm-4">
                     <tip-date-field
@@ -173,7 +173,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.DATE_RELEASED}}</label>
+                    <label>{{lang()?.DATE_RELEASED}}</label>
                 </div>
                 <div class="col-sm-4">
                     <tip-date-field
@@ -192,7 +192,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-4">
-                    <label>{{lang.DATE_COMPLETE_SCHED}}</label>
+                    <label>{{lang()?.DATE_COMPLETE_SCHED}}</label>
                 </div>
                 <div class="col-sm-4">
                     <tip-date-field
@@ -212,11 +212,11 @@
 
             <div class = "row margin-btn-rows">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label for="lotCode">{{lang.LOT_CODE}}</label>
+                    <label for="lotCode">{{lang()?.LOT_CODE}}</label>
                     <input id='workOrderFindForm27' type="text" class="form-control input-sm" [(ngModel)]="findFormData.lotCode">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label>{{lang.ROUTING_NUMBER}}</label>
+                    <label>{{lang()?.ROUTING_NUMBER}}</label>
                     <input id='workOrderFindForm28' type="text" class="form-control"
                     [(ngModel)]="findFormData.routeNumber"
                     validate-number="true"
@@ -229,7 +229,7 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickWorkOrderOkFunction()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="workOrderGridClickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="workOrderGridClickCancel()"
             (onOkClicked)="clickWorkOrderOkFunction()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
@@ -239,11 +239,11 @@
 </find-form>
 
 <tip-contract-find-form 
-    [lang]="lang" (onOkClicked)="contractFindFormGridClickOK($event)" (onCancelClicked)="contractFindFormGridClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)" (onCancelClicked)="contractFindFormGridClickCancel($event)"> 
 </tip-contract-find-form>
 
 <tip-project-find-form
-    [lang]="lang" (onOkClicked)="projectFindFormGridClickOK($event)" (onCancelClicked)="projectFindFormClickCancel($event)">
+    [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)" (onCancelClicked)="projectFindFormClickCancel($event)">
 </tip-project-find-form>
 
-<tip-info-drill-down [lang]="lang"></tip-info-drill-down>
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>

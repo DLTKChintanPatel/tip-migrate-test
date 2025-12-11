@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle={{lang.FIND_DISPOSITION_CODE}} >
+<find-form [lang]="lang()"  modalTitle={{lang()?.FIND_DISPOSITION_CODE}} >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DISPOSITION_CODE}}</label>
+                <label>{{lang()?.DISPOSITION_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dispositionCodeFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.disCode"  name="none" autocomplete="off"/>
@@ -16,7 +16,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DESCRIPTION}}</label>
+                <label>{{lang()?.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dispositionCodeFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.disLongDesc"  name="none" autocomplete="off"/>
@@ -24,24 +24,24 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.MRP_DISPOSITION_CODE}}</label>
+                <label>{{lang()?.MRP_DISPOSITION_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <select id='dispositionCodeFindFormDropdown1' [(ngModel)]="findFormData.mrpDisCode" class="form-control">
                     <option value=""></option>
-                    <option value="A">{{lang.ACCEPT}}</option>
-                    <option value="D">{{lang.DESTROYED_IN_TEST}}</option>
-                    <option value="M">{{lang.MRB_NCR}}</option>
-                    <option value="P">{{lang.PREVENT_CLOSURE}}</option>
-                    <option value="R">{{lang.RTV}}</option>
-                    <option value="T">{{lang.TEMPORARY}}</option>
+                    <option value="A">{{lang()?.ACCEPT}}</option>
+                    <option value="D">{{lang()?.DESTROYED_IN_TEST}}</option>
+                    <option value="M">{{lang()?.MRB_NCR}}</option>
+                    <option value="P">{{lang()?.PREVENT_CLOSURE}}</option>
+                    <option value="R">{{lang()?.RTV}}</option>
+                    <option value="T">{{lang()?.TEMPORARY}}</option>
                 </select>
             </div>
         </div>
         <div class="row">
             <div class="col-sm-11">
                 <div class="pull-right">
-                    <label style="text-align: right">{{lang.FORCE_FAIL_CHAIN_ON_DISPOSITION}}</label>
+                    <label style="text-align: right">{{lang()?.FORCE_FAIL_CHAIN_ON_DISPOSITION}}</label>
                 </div>
             </div>
             <div class="col-sm-1">
@@ -51,7 +51,7 @@
         <div class="row">
             <div class="col-sm-11">
                 <div class="pull-right">
-                    <label style="text-align: right">{{lang.FORCE_POP_UP_COMP_ASSOCIATED_TO_NC}}</label>
+                    <label style="text-align: right">{{lang()?.FORCE_POP_UP_COMP_ASSOCIATED_TO_NC}}</label>
                 </div>
             </div>
             <div class="col-sm-1">
@@ -61,7 +61,7 @@
         <div class="row">
             <div class="col-sm-11">
                 <div class="pull-right">
-                    <label style="text-align: right">{{lang.PROMPT_USER_FOR_TRAC_CONFIG}}</label>
+                    <label style="text-align: right">{{lang()?.PROMPT_USER_FOR_TRAC_CONFIG}}</label>
                 </div>
             </div>
             <div class="col-sm-1">
@@ -71,7 +71,7 @@
         <div class="row">
             <div class="col-sm-11">
                 <div class="pull-right">
-                    <label style="text-align: right">{{lang.DEVICE_HISTORY_EXCEPTION_ACCEPTED_RECEIVER}}</label>
+                    <label style="text-align: right">{{lang()?.DEVICE_HISTORY_EXCEPTION_ACCEPTED_RECEIVER}}</label>
                 </div>
             </div>
             <div class="col-sm-1">
@@ -81,7 +81,7 @@
         <div class="row">
             <div class="col-sm-11">
                 <div class="pull-right">
-                    <label style="text-align: right">{{lang.USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
+                    <label style="text-align: right">{{lang()?.USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
                 </div>
             </div>
             <div class="col-sm-1">
@@ -91,7 +91,7 @@
         <div class="row">
             <div class="col-sm-11">
                 <div class="pull-right">
-                    <label style="text-align: right">{{lang.DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
+                    <label style="text-align: right">{{lang()?.DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA}}</label>
                 </div>
             </div>
             <div class="col-sm-1">
@@ -101,7 +101,7 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>

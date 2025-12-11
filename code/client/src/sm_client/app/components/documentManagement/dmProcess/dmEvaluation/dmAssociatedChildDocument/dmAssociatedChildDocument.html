@@ -2,26 +2,26 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
         <div class="col-md-8">
-            <label>{{vari[0].THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS}}</label>
-            <button id='dmAssociatedChildDocumentButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [attr.title]="vari[0].AUDIT_TRAIL" (click)="showAuditTrail()" style="margin-top:25px">{{vari[0].AUDIT_TRAIL}}</button>
+            <label>{{lang().THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS}}</label>
+            <button id='dmAssociatedChildDocumentButton1' class="btn btn-md btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [attr.title]="lang().AUDIT_TRAIL" (click)="showAuditTrail()" style="margin-top:25px">{{lang().AUDIT_TRAIL}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='dmAssociatedChildDocumentButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='dmAssociatedChildDocumentButton2' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="disableAddRelation()" (click)="clickAddRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='dmAssociatedChildDocumentButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='dmAssociatedChildDocumentButton3' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='dmAssociatedChildDocumentButton4' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='dmAssociatedChildDocumentButton4' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='dmAssociatedChildDocumentButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='dmAssociatedChildDocumentButton5' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -31,9 +31,9 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <label>{{vari[0].PARENT_DOCUMENT}}</label>
+            <label>{{lang().PARENT_DOCUMENT}}</label>
             <input id='dmAssociatedChildDocument1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="relationIsScreenReadOnly" (change)="dataUpdated()"
-            [(ngModel)]="domain.dmData.dmRecord.parentDocument" (focus)="helpModalListener(vari[0].PARENT_DOCUMENT, 'Parent_Document_CB', 'fb21d487cffe3569c71941c6bfd900c45fcbb1092ed54666c66f50f59c00e57d:0')" />
+            [(ngModel)]="domain.dmData.dmRecord.parentDocument" (focus)="helpModalListener(lang().PARENT_DOCUMENT, 'Parent_Document_CB', 'fb21d487cffe3569c71941c6bfd900c45fcbb1092ed54666c66f50f59c00e57d:0')" />
         </div>
     </div>
     <div class="row">
@@ -44,7 +44,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                     {templateName: 'DmNumberViewTemplate', template: DmNumberViewTemplate},
                     {templateName: 'DmNumberEditTemplate', template: DmNumberEditTemplate},
@@ -72,5 +72,5 @@
     </div>
 </ng-template>
 
-<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
-<tip-dm-number-find-form  [lang]="vari[0]" *ngIf="dmNumberFindForm.componentLoaded" (onOkClicked)="dmNumberFindFormGridClickOK($event)"></tip-dm-number-find-form>
+<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-dm-number-find-form  [lang]="lang()" *ngIf="dmNumberFindForm.componentLoaded" (onOkClicked)="dmNumberFindFormGridClickOK($event)"></tip-dm-number-find-form>

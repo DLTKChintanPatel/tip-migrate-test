@@ -315,7 +315,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
 
     getPartCertGridConfig(): TipGridConfig<SupplierPartCertificationDTO> {
         let gridConfig: TipGridConfig<SupplierPartCertificationDTO> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smPartCertificationService.getListGridColumns(this.vari[0], this.hostOrganizationList);
+        gridConfig.columns = this.smPartCertificationService.getListGridColumns(this.lang(), this.hostOrganizationList);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this)

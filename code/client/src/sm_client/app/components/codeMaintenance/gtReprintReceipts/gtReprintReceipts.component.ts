@@ -72,7 +72,7 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
     }
 
     activate() {
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.lang().PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.transaction = "E";
@@ -142,8 +142,8 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
         ];
         return options;
     }

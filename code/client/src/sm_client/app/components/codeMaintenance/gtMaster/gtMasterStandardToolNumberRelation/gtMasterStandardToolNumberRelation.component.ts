@@ -158,7 +158,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.gtMasterStandardToolNumberRelationService.getgtMasterStnToolRelation(params)
             .subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.GtMasterStnRelationData = data.gtStdUsedResponeList;
@@ -201,7 +201,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridStandardListContainer);
-        gridConfig.columns = this.gtMasterStandardToolNumberRelationService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtMasterStandardToolNumberRelationService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -365,7 +365,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             }
             if (data[i].stdToolNum || data[i].toolNum) {
                 if (data[i].stdToolNum == params.toolNum) {
-                    this.warningMessage = this.vari[0].SAME_STANDARD_TOOL_NUM_WARN;
+                    this.warningMessage = this.lang().SAME_STANDARD_TOOL_NUM_WARN;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     continue;
                 }
@@ -409,7 +409,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 }
             } else {
                 let exists = true;
-                this.warningMessage = this.vari[0].ENTER_VALID_STANDARD_TOOL_NUMBER;
+                this.warningMessage = this.lang().ENTER_VALID_STANDARD_TOOL_NUMBER;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
@@ -426,7 +426,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         if (params.gtStdUsedRequestList.length > 0) {
             this.gtMasterStandardToolNumberRelationService.saveAndUpdareGtStdUsed(params).subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.relationDataEdited = false;
@@ -474,7 +474,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
 
     deleteStandardToolNumData() {
         if (this.stnCurrentSelectedRecord && this.stnCurrentSelectedRecord.businessUnit) {
-            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
@@ -581,7 +581,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                         }
                     }
                     if (exists) {
-                        this.warningMessage = this.vari[0].DUPLICATE_STANDARD_TOOL_NUM_EXIST;
+                        this.warningMessage = this.lang().DUPLICATE_STANDARD_TOOL_NUM_EXIST;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.LocationGridkey.stdToolNum = selectedRows[0].toolNum;
@@ -627,7 +627,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                         if (this.relationDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
-                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            this.warningMessage = this.lang().SAVE_DATA_WARNING;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             doLogout = false;
                             break;

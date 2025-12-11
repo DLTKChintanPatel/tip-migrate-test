@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -103,7 +103,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsAddress7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -226,7 +226,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -253,11 +253,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             || this.isFromSupplierCategoryUIConfig == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -1346,7 +1344,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         } else if (value == value.toLowerCase()) {
             return null;
         } else {
-            return this.vari[0].INVALID_MIXED;
+            return this.lang().INVALID_MIXED;
         }
     }
 

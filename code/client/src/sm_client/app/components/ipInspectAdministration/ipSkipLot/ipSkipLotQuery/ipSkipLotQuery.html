@@ -3,11 +3,11 @@
     <div class="row">
         <div class="col-md-8">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [attr.title]="vari[0].KEY_FIELDS">{{vari[0].KEY_FIELDS}}</legend>
+                <legend class="scheduler-border" [attr.title]="lang().KEY_FIELDS">{{lang().KEY_FIELDS}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <label class="wrap-lablel" [attr.title]="vari[0].PART_NUMBER">{{vari[0].PART_NUMBER}}</label>
-                        <input id='ipSkipLotQuery1' type="text" class="form-control uppercase" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
+                        <label class="wrap-lablel" [attr.title]="lang().PART_NUMBER">{{lang().PART_NUMBER}}</label>
+                        <input id='ipSkipLotQuery1' type="text" class="form-control uppercase" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number')" />
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
@@ -18,15 +18,15 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" [attr.title]="vari[0].OPERATION_CODE">{{vari[0].OPERATION_CODE}}</label>
-                        <input id='ipSkipLotQuery2' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.operationCode" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code')" />
+                        <label class="wrap-lablel" [attr.title]="lang().OPERATION_CODE">{{lang().OPERATION_CODE}}</label>
+                        <input id='ipSkipLotQuery2' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.operationCode" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code')" />
                         <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-md-6">
-                        <label class="wrap-lablel" [attr.title]="vari[0].PART_REVISION">{{vari[0].PART_REVISION}}</label>
-                        <input id='ipSkipLotQuery3' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partRevision" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision')" />
+                        <label class="wrap-lablel" [attr.title]="lang().PART_REVISION">{{lang().PART_REVISION}}</label>
+                        <input id='ipSkipLotQuery3' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partRevision" (ngModelChange)="clearPartGroup()" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision')" />
                     </div>
                 </div>
                 <br>
@@ -39,8 +39,8 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" [attr.title]="vari[0].PART_GROUP">{{vari[0].PART_GROUP}}</label>
-                        <input id='ipSkipLotQuery4' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partGroup" (ngModelChange)="partGroupChanged()"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group')" />
+                        <label class="wrap-lablel" [attr.title]="lang().PART_GROUP">{{lang().PART_GROUP}}</label>
+                        <input id='ipSkipLotQuery4' type="text" class="form-control uppercase" [(ngModel)]="domain.queryData.partGroup" (ngModelChange)="partGroupChanged()"  name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_GROUP, 'Part_Group')" />
                         <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -51,9 +51,9 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <dx-check-box id='ipSkipLotQueryCheckbox1' [(value)]="domain.active"></dx-check-box>
-                <label> {{vari[0].ACTIVE}}</label>
-                <button id='ipSkipLotQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='ipSkipLotQueryButton2' class="btn btn-md btn-primary" (click)="querySkipLotList()">{{vari[0].OK}}</button>
+                <label> {{lang().ACTIVE}}</label>
+                <button id='ipSkipLotQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='ipSkipLotQueryButton2' class="btn btn-md btn-primary" (click)="querySkipLotList()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -63,38 +63,38 @@
             <div class="row">
                 <div class="col-md-6">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" [attr.title]="vari[0].STATUS">{{vari[0].STATUS}}</legend>
+                        <legend class="scheduler-border" [attr.title]="lang().STATUS">{{lang().STATUS}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" [attr.title]="vari[0].LOTS_SKIPPED">{{vari[0].LOTS_SKIPPED}}</label>
-                                <input id='ipSkipLotQuery5' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.currentSkipped" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOT_SKIPPED, 'Lot_Skipped')" />
+                                <label class="wrap-lablel" [attr.title]="lang().LOTS_SKIPPED">{{lang().LOTS_SKIPPED}}</label>
+                                <input id='ipSkipLotQuery5' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.currentSkipped" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOT_SKIPPED, 'Lot_Skipped')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" [attr.title]="vari[0].QUALIFICATION_LOTS">{{vari[0].QUALIFICATION_LOTS}}</label>
-                                <input id='ipSkipLotQuery6' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.qualLotsCompl" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].QUALIFICATION_LOTS, 'Qualification_Lots')" />
+                                <label class="wrap-lablel" [attr.title]="lang().QUALIFICATION_LOTS">{{lang().QUALIFICATION_LOTS}}</label>
+                                <input id='ipSkipLotQuery6' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.qualLotsCompl" name="none" autocomplete="off" (focus)="helpModalListener(lang().QUALIFICATION_LOTS, 'Qualification_Lots')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" [attr.title]="vari[0].DATE_LAST_SKIPPED">{{vari[0].DATE_LAST_SKIPPED}}</label>
+                                <label class="wrap-lablel" [attr.title]="lang().DATE_LAST_SKIPPED">{{lang().DATE_LAST_SKIPPED}}</label>
                                 <tip-date-field
                                     inputId="ipSkipLotQuery7"
                                     className="form-control"
                                     [(value)]="domain.queryData.lastSkipDate"
-                                    (onFocusIn)="helpModalListener(vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped')">
+                                    (onFocusIn)="helpModalListener(lang().DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped')">
                                 </tip-date-field> 
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" [attr.title]="vari[0].DATE_LAST_INSPECTED">{{vari[0].DATE_LAST_INSPECTED}}</label>
+                                <label class="wrap-lablel" [attr.title]="lang().DATE_LAST_INSPECTED">{{lang().DATE_LAST_INSPECTED}}</label>
                                 <tip-date-field
                                     inputId="ipSkipLotQuery8"
                                     className="form-control"
                                     [(value)]="domain.queryData.lastInspection"
-                                    (onFocusIn)="helpModalListener(vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection')">
+                                    (onFocusIn)="helpModalListener(lang().DATE_LAST_INSPECTED, 'Date_Last_Inspection')">
                                 </tip-date-field>
                             </div>
                         </div>
@@ -102,23 +102,23 @@
                 </div>
                 <div class="col-md-6">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" [attr.title]="vari[0].SKIP_PARAMETERS">{{vari[0].SKIP_PARAMETERS}}</legend>
+                        <legend class="scheduler-border" [attr.title]="lang().SKIP_PARAMETERS">{{lang().SKIP_PARAMETERS}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" [attr.title]="vari[0].NUMBER_OF_LOTS_TO_SKIP">{{vari[0].NUMBER_OF_LOTS_TO_SKIP}}</label>
-                                <input id='ipSkipLotQuery9' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.lotsSkipped" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" /> 
+                                <label class="wrap-lablel" [attr.title]="lang().NUMBER_OF_LOTS_TO_SKIP">{{lang().NUMBER_OF_LOTS_TO_SKIP}}</label>
+                                <input id='ipSkipLotQuery9' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.lotsSkipped" name="none" autocomplete="off" (focus)="helpModalListener(lang().NUMBER_OF_LOTS_TO_SKIP, 'Number_Of_Lots_To_Skip')" /> 
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" [attr.title]="vari[0].QUALIFYING_LOTS_REQUESTED">{{vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input id='ipSkipLotQuery10' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.qualLotsReq" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
+                                <label class="wrap-lablel" [attr.title]="lang().QUALIFYING_LOTS_REQUESTED">{{lang().QUALIFYING_LOTS_REQUESTED}}</label>
+                                <input id='ipSkipLotQuery10' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.qualLotsReq" name="none" autocomplete="off" (focus)="helpModalListener(lang().QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" [attr.title]="vari[0].OVERRIDE_NUMBER_OF_DAYS">{{vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input id='ipSkipLotQuery11' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.overrideDays" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
+                                <label class="wrap-lablel" [attr.title]="lang().OVERRIDE_NUMBER_OF_DAYS">{{lang().OVERRIDE_NUMBER_OF_DAYS}}</label>
+                                <input id='ipSkipLotQuery11' type="number" class="form-control uppercase" [(ngModel)]="domain.queryData.overrideDays" name="none" autocomplete="off" (focus)="helpModalListener(lang().OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days')" />
                             </div>
                         </div>
                     </fieldset>
@@ -129,13 +129,13 @@
 </div>
 
 <tip-part-number-find-form
-        [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
 </tip-part-number-find-form>
 
 <tip-operation-find-form
-        [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
+        [lang]="lang()" [lookupParams]="operationFindFormParams" *ngIf="operationFindFormComponent.componentLoaded" (onOkClicked)="selectOperationFind($event)">
 </tip-operation-find-form>
 
 <tip-part-group-find-form
-[lang]="vari[0]" *ngIf="partGroupFindFormComponent.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)">
+[lang]="lang()" *ngIf="partGroupFindFormComponent.componentLoaded" (onOkClicked)="partGroupFindFormGridClickOK($event)">
 </tip-part-group-find-form>

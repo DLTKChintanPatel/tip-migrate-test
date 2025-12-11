@@ -36,7 +36,6 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
     navigationService: NavigationService;
     newProcedureCodeRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -66,7 +65,7 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
 
     validationCheck() {
         if (!this.record.commRefNum || !this.record.commRefNum.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_PROCEDURE_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_PROCEDURE_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#commRefNum').focus();
             });
             return false;
@@ -92,8 +91,8 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
 
         this.procedureCodeFormViewService.saveUpdateProcedureCode(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].PROCEDURE_CODE);
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().PROCEDURE_CODE);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#commRefNum').focus();
                 });
@@ -122,7 +121,7 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

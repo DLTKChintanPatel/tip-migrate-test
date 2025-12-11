@@ -344,7 +344,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             return firstValueFrom(this.nonconformanceService.nonconformanceLock(params)).then( data => {
                 if (data && data.lockStatus) {
                     if (data.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
+                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data.lockStatus);
                         if (data.lockStatus.lockedInOtherSession === 'T') {
                             return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -360,7 +360,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                             this.updateLockStatus(ncsn, false);
                         }
                     } else {
-                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
+                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data.lockStatus);
                         this.updateLockStatus(0, true);
                     }
                     return data.lockStatus;
@@ -382,7 +382,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return firstValueFrom(this.nonconformanceService.updateRecordLockWithNewSession(params)).then(data => {
             if (data) {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn, false);
@@ -570,10 +570,10 @@ export class NonconformanceCommonController extends BaseComponentController {
         return firstValueFrom(this.nonconformanceService.recordLockStatus(params)).then( data => {
             if (data) {
                 if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
                     this.updateLockStatus(0, true);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
                     if (data.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -604,7 +604,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenReadOnly();
-            let message = generateRecordLockInfoMessage(this.vari, data);
+            let message = generateRecordLockInfoMessage(this.lang(), data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
             this.domain.lockedNcsn = 0;
@@ -1383,14 +1383,14 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
                 if (element.isCustomElement) {
                     this.warningMessage = this.warningMessage.replace("%1%", element.label);
                 } else {
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID]);
                 }
                 this.focusId = element.id as string;
             }
@@ -1669,13 +1669,13 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     setSubAssyPartAndSerialInMessage(): void {
-        this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.vari[0].TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION;
+        this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.lang().TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION;
         this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL = this.domain.TC_EXISTS_FOR_THIS_LL_PART_NUMBER_SERIAL_NUMBER_COMBINATION_LABEL.replace('%1%', this.domain.subAssyPartNumberForTcUpdate).replace('%2%', this.domain.subAssySerialNumberForTcUpdate);
-        this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.lang().REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
         this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssySerialNumberForTcUpdate);
-        this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.lang().REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
         this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_AND_REPLACE_LL_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssySerialNumberForTcUpdate);
-        this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.vari[0].REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
+        this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.lang().REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION;
         this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL = this.domain.REMOVE_AND_REPLACE_LL_PART_NUMBER_SERIAL_NUMBER_FROM_THE_CONFIGURATION_LABEL.replace('%1%', this.domain.subAssyPartNumberForTcUpdate).replace('%2%', this.domain.subAssySerialNumberForTcUpdate);
     }
 
@@ -1813,7 +1813,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (this.ncType.typeSrRate == 'T' && this.ncType.alwChargeSupplierCauseCode == 'F') {
             let causeCodesWithChargeSup = causeCodeList.filter(row => row.causeCode == currentLineItem[causeCodePopName] && row.chargeV == 'T');
             if (!listNullOrEmpty(causeCodesWithChargeSup) && !this.ncRecord.ncSupplier) {
-                this.warningMessage = this.vari[0].IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;
+                this.warningMessage = this.lang().IF_YOU_ARE_USING_A_CAUSE_CODE_THAT_HAS_CHARGE_SUPPLIER_WITH_FAILURE_SET_TO_TRUE_YOU_MUST_ENTER_A_SUPPLIER_ON_THE_IDENTIFICATION_TAB;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return true;
             }
@@ -1919,7 +1919,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 if ( data?.message ) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (!data?.valid) {
-                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let params: ReassignNcRequestDTO = {
@@ -1938,7 +1938,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                             // this.updateNcRecordFieldAfterReassign(data.data.ncRecord);
                             this.domain.ncData.ncRecord = data?.ncRecord;
                             this.updateWithNcRecord(data?.ncRecord);
-                            this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data?.ncRecord?.ncWhoResp;
+                            this.warningMessage = this.lang().NC_REASSIGNED_TO + " " + data?.ncRecord?.ncWhoResp;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.domain.dispatchEvent('NC_RECORD_CHANGED');
                         }

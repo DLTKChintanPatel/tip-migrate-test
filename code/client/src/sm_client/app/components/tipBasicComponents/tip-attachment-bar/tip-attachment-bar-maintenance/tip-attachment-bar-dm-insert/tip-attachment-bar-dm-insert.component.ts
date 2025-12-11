@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild , input} from '@angular/core';
 import { DmDocumentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
@@ -21,7 +21,7 @@ import { FormsModule } from '@angular/forms';
   imports: [CommonModule, FormsModule, DmDocumentFindFormComponent]
 })
 export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
-    @Input() vari: any;
+    lang = input<any>();
     @Input() settings: TipAttachmentSettings;
     @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
     dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
@@ -73,7 +73,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
             "page": this.pageNumber,
             "storeFile": this.linkingDmTemplate && !this.settings.useDmTemplate ? "T" : "F"
         };
-        this.attachmentService.doProprietaryCheck(this.settings, this.vari)
+        this.attachmentService.doProprietaryCheck(this.settings, this.lang())
             .then(proprietary => {
                 params.proprietary = proprietary;
                 this.applyDm(params);

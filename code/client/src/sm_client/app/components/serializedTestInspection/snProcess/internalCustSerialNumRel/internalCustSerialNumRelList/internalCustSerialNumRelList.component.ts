@@ -79,7 +79,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
 
     listGetGridConfig ( this ) {
         let gridConfig = GridComponent.getGridDefaultConfig<InternalCustSerialNumRelQueryResponseObj>(this.internalCustSerialNumRelListGridContainer);
-        gridConfig.columns = this.internalCustSerialNumRelListService.getListGridColumns( this.vari[0], this.domain.snPwadmin.allowSecControlData);
+        gridConfig.columns = this.internalCustSerialNumRelListService.getListGridColumns( this.lang(), this.domain.snPwadmin.allowSecControlData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };

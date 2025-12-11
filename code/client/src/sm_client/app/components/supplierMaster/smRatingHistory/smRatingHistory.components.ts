@@ -99,7 +99,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         if (!this.domain.accessMap.tsRatingHistory7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsRatingHistory7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -157,7 +157,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
 
     getRatingHistoryGridConfig(): TipGridConfig<SupplierRatingDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.smRatingHistoryGridContainer, true);
-        gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.smRatingHistoryService.getListGridColumns(this.lang());
         gridConfig['editing'] = {
             "mode": 'row'
         };
@@ -214,7 +214,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
 
         gridConfig.stateStoring = this.smRatingHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.smRatingHistoryGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0]));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang()));
 
         return gridConfig;
     }
@@ -235,7 +235,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                     if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
                     } else {
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.lang()[data.message];
                     }
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;

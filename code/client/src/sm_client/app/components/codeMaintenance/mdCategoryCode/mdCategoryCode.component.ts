@@ -27,7 +27,6 @@ import { CategoryCodeContainerState } from 'src/sm_client/app/interfaces/categor
 export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeService: MDCategoryCodeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -55,7 +54,6 @@ export class MDCategoryCode extends MDCategoryCodeCommonController implements On
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdCategoryCodeService = mdCategoryCodeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
@@ -69,9 +67,6 @@ export class MDCategoryCode extends MDCategoryCodeCommonController implements On
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.updateContainerState();
         });

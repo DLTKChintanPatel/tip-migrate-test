@@ -95,7 +95,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
                     this.saveData(this.record, this.commentsText, this.commentEdited);
                 })
             } else {
-                this.messageDialogBoxService.show(this.vari[0].ENTER_TASK_CODE_VALID, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
+                this.messageDialogBoxService.show(this.lang().ENTER_TASK_CODE_VALID, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
                         $('#taskCode').focus();
                 });
             }
@@ -277,10 +277,10 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
                             let message = data.message;
                             this.warningMessage = this.getVariMessage(message);
                             //DUPLICATE_RECORD_IN_OTHER_BU
-                            this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+                            this.warningMessage = this.warningMessage.replace("%1%", this.lang().TASK_CODE);
 							this.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                         } else if ( data.message == "ENTER_VALID_SKILL_LEVEL" ) {
-							this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_SKILL_LEVEL,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
+							this.messageDialogBoxService.show(this.lang().ENTER_VALID_SKILL_LEVEL,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                         } else {
 							this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});                        }
                     } else {
@@ -328,7 +328,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

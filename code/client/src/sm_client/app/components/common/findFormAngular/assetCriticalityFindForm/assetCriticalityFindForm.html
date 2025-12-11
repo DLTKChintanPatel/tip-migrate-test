@@ -1,15 +1,15 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.ASSET_CRITICALITY_CODE}}" >
+<find-form [lang]="lang()"  modalTitle="{{lang()?.ASSET_CRITICALITY_CODE}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findassetClassifictaionCodes()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="assetCriticalityGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="assetCriticalityGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findassetClassifictaionCodes()" >
         </find-form-button-row>
         <br>
         <!--query fields html starts-->
         <div class="row">
             <div class="col-sm-4">
-                <label>{{lang.ASSET_CRITICALITY_CODE}}</label>
+                <label>{{lang()?.ASSET_CRITICALITY_CODE}}</label>
             </div>
             <div class="col-sm-8 input-group add-on">
                 <input id='assetCriticalityFindForm1' type="text" class="form-control input-sm" [(ngModel)]="findFormData.toolCriticalityCode" capitalize="true" name="toolCriticalityCode" autocomplete="off"/>
@@ -17,7 +17,7 @@
         </div>
         <div class="row">
             <div class="col-sm-4">
-                <label>{{lang.DESCRIPTION}}</label>
+                <label>{{lang()?.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-8 input-group add-on">
                 <input id='assetCriticalityFindForm2' type="text" class="form-control input-sm" [(ngModel)]="findFormData.toolCriticalityDesc" name="toolCriticalityDesc" autocomplete="off"/>
@@ -27,7 +27,7 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickassetCriticalityOkFunction()">
-        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="assetCriticalityGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="list" (onCancelClicked)="assetCriticalityGridClickCancel()" 
             (onOkClicked)="clickassetCriticalityOkFunction()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>

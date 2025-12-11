@@ -268,7 +268,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     getListGridConfig(): TipGridConfig<SrQicRanks> {
         let gridConfig: TipGridConfig<SrQicRanks> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], this.isSmQualitativeViewOnly);
+        gridConfig.columns = this.smQAService.getListGridColumns(this.lang(), this.isSmQualitativeViewOnly);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this)
@@ -431,7 +431,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     getAuditListGridConfig(): TipGridConfig<SrQicRanksAudit> {
         let gridConfig: TipGridConfig<SrQicRanksAudit> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], true);
+        gridConfig.columns = this.smQAService.getListGridColumns(this.lang(), true);
         gridConfig.editing =  {
             "mode": 'cell'
         };

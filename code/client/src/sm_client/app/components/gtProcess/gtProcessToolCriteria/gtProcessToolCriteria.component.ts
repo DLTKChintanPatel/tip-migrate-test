@@ -71,7 +71,6 @@ import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtTo
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessToolCriteriaService: GtProcessToolCriteriaService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: GtProcessDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -173,7 +172,6 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         this.domain = gtProcessDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
         this.sanitizer = snaitizer;
     }
 
@@ -223,7 +221,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     ngAfterViewInit() : void {
         this.gtToolCriteriaGridDataGridHelper = new GridHelper(this.angularDataService, this.gtToolCriteriaGridContainer,
             this.gtToolCriteriaGenericName, this.gtToolCriteriaGrid.getGridInstance());
-        this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
+        this.gtToolCriteriaGridConfig = this.getGridConfig(this.lang());
         this.activateCal(this);
         this.loadFindings();
         this.loadActionCodes();
@@ -341,7 +339,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             this.resultRemarksAttachSettings.isViewOnly = this.screenViewOnly;
         }
         $('#resultRemarks').attr('contenteditable', ((!this.screenViewOnly) ? 'true' : 'false'));
-        this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
+        this.gtToolCriteriaGridConfig = this.getGridConfig(this.lang());
         this.gtToolCriteriagridCanEdit = !this.screenViewOnly;
     }
 
@@ -760,7 +758,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     checkPassFail() {
         if (this.selectedCriteria && this.selectedCriteria.passFailRequired === "T" && (this.selectedCriteria.passFail == null || this.selectedCriteria.passFail == "") && this.domain.recordEdited ) {
-            this.warningMessage = this.vari[0].PASS_FAIL_VALUE_NEEDED_ON_CRIT;
+            this.warningMessage = this.lang().PASS_FAIL_VALUE_NEEDED_ON_CRIT;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
@@ -770,7 +768,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     checkResultText() {
         if (this.selectedCriteria && this.domain.gtType.reqResultText === "M" && (this.selectedCriteria.resultText == null ||  this.selectedCriteria.resultText == "") && this.domain.recordEdited) {
-            this.warningMessage = this.vari[0].RESULT_TEXT_HAS_NOT_BEEN_ENTERED_WARN;
+            this.warningMessage = this.lang().RESULT_TEXT_HAS_NOT_BEEN_ENTERED_WARN;
             this.warningMessage = this.warningMessage.replace("%1%", this.selectedCriteria.critCode);
             let warningMessage = this.warningMessage;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
@@ -786,7 +784,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 });
             return false;
         } else if (this.domain.gtType.reqResultText === "P" && (this.selectedCriteria.resultText == null ||  this.selectedCriteria.resultText == "") && this.domain.recordEdited) {
-            this.warningMessage = this.vari[0].RESULT_TEXT_HAS_NOT_BEEN_ENTERED_PRVT;
+            this.warningMessage = this.lang().RESULT_TEXT_HAS_NOT_BEEN_ENTERED_PRVT;
             this.warningMessage = this.warningMessage.replace("%1%", this.selectedCriteria.critCode);
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false;
@@ -1043,7 +1041,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 dataGrid.selectRows(this.selectedCriteria, false );
             });
         } else {
-            this.warningMessage = this.vari[0].ROW_CAN_NOT_BE_DELETED;
+            this.warningMessage = this.lang().ROW_CAN_NOT_BE_DELETED;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -1136,7 +1134,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         }
         $log.info('saveToolCriteriaRowRequestDTO', saveToolCriteriaRowRequestDTO);
         if (findingPopulatedWithoutAction) {
-            let message = this.vari[0].PLEASE_ENTER_ACTION;
+            let message = this.lang().PLEASE_ENTER_ACTION;
             this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
             return false;
         } else {
@@ -1589,7 +1587,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         if (dataList && dataList[0].toolNum) {
             let existingTools = this.criteriaToolUsageData ? this.criteriaToolUsageData.map(row => row.toolNum) : [];
             if (existingTools.includes(dataList[0].toolNum)) {
-                this.warningMessage = this.vari[0].DUPLICATE_TOOL_NUMBER_EXIST;
+                this.warningMessage = this.lang().DUPLICATE_TOOL_NUMBER_EXIST;
                 this.warningMessage = this.warningMessage.replace("%1%", dataList[0].toolNum);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return;

@@ -181,7 +181,7 @@ export class CaIdentificationService {
     }
 
     getCaLinkedDocumentGridColumns(self) {
-        let lang = self.vari[0];
+        let lang = self.lang();
         let columns:Array<TipGridColumn> = [
             {
                 "alignment": 'center',

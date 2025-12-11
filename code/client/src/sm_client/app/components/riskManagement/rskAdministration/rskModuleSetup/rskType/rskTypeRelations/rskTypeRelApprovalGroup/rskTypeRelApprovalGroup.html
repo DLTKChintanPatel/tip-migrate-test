@@ -4,25 +4,25 @@
         <div class="col-md-8 col-xs-12">
             <button id='rskTypeRelApprovalGroupButton1' class="btn btn-md btn-sm btn-primary ng-binding"
                 [disabled]="relationIsScreenReadOnly || domain.relationDataEdited"
-                (click)="insertMultipleRelation()">{{vari[0].INSERT_MULTIPLE}}</button>
+                (click)="insertMultipleRelation()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='rskTypeRelApprovalGroupButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='rskTypeRelApprovalGroupButton2' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='rskTypeRelApprovalGroupButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='rskTypeRelApprovalGroupButton3' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='rskTypeRelApprovalGroupButton4' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='rskTypeRelApprovalGroupButton4' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='rskTypeRelApprovalGroupButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='rskTypeRelApprovalGroupButton5' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -32,7 +32,7 @@
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12">
-            <label>{{vari[0].CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}</label>
+            <label>{{lang().CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}</label>
         </div>
     </div>
     <div class="row">
@@ -43,7 +43,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                     {templateName: 'groupIdViewTemplate', template: groupIdViewTemplate},
                     {templateName: 'groupIdEditTemplate', template: groupIdEditTemplate},
@@ -80,7 +80,7 @@
 </ng-template>
 
 <tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded"
-    [lang]="vari[0]"
+    [lang]="lang()"
     fromModuleScreen="RSK_APPROVALS_NO_DEFAULT"
     [approvalOnly]="true"
     [parentScope]="thisContext">

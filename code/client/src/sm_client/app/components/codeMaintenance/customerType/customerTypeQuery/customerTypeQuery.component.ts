@@ -31,7 +31,6 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
         super('customerTypeQuery', angularDataService, navigationService, customerTypeDomain, tipSharedService, router);
         
@@ -40,8 +39,6 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.customertype')) {
             this.domain.clear();
         }
@@ -78,7 +75,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('customerTypeList: ', data);
                 if ( data?.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.customerTypeList;

@@ -22,9 +22,7 @@ export class ErrorComponent extends BaseComponentController implements OnInit, O
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router, private activatedRoute: ActivatedRoute) {
         super('error', angularDataService, navigationService, null, tipSharedService, router);
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit() : void {

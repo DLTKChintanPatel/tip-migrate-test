@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang" modalTitle={{lang.FIND_REPAIR_ORDER}} >
+<find-form [lang]="lang()" modalTitle={{lang()?.FIND_REPAIR_ORDER}} >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.REPAIR_NUMBER}}</label>
+                <label>{{lang()?.REPAIR_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='repairOrderFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.repairNumber" capitalize="true" name="none" autocomplete="off"/>
@@ -16,7 +16,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.PART_NUMBER}}</label>
+                <label>{{lang()?.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='repairOrderFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.partNumber" list="repairNumberPnList" capitalize="true" name="none" autocomplete="off"/>
@@ -27,7 +27,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.PART_REVISION}}</label>
+                <label>{{lang()?.PART_REVISION}}</label>
             </div>
             <div class="col-sm-4">
                 <input id='repairOrderFindForm3' type="text" class="form-control input-sm " maxlength = "20" [(ngModel)]="findFormData.partRevision" capitalize="true" name="none" autocomplete="off"/>
@@ -35,7 +35,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.SERIAL_NUMBER}}</label>
+                <label>{{lang()?.SERIAL_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='repairOrderFindForm4' type="text" class="form-control input-sm " [(ngModel)]="findFormData.serialNumber" capitalize="true" name="none" autocomplete="off"/>
@@ -43,7 +43,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.PROBLEM_DESC}}</label>
+                <label>{{lang()?.PROBLEM_DESC}}</label>
             </div>
             <div class="col-sm-9">
                 <textarea style="width:100%;" class="form-control input-sm " rows="5" [(ngModel)]="findFormData.problemDescription"></textarea>
@@ -51,7 +51,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.CUSTOMER_NUM}}</label>
+                <label>{{lang()?.CUSTOMER_NUM}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='repairOrderFindForm5' type="text" class="form-control input-sm " list="repairNumberCustList" [(ngModel)]="findFormData.customerNumber"
@@ -63,7 +63,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.SERVICE_REQ_NUM}}</label>
+                <label>{{lang()?.SERVICE_REQ_NUM}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='repairOrderFindForm6' type="text" class="form-control input-sm " [(ngModel)]="findFormData.serviceRequestNumber"
@@ -72,7 +72,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.REQUEST_TYPE}}</label>
+                <label>{{lang()?.REQUEST_TYPE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='repairOrderFindForm7' type="text" class="form-control input-sm " [(ngModel)]="findFormData.requestType"
@@ -81,7 +81,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_CREATED}}</label>
+                <label>{{lang()?.DATE_CREATED}}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -93,7 +93,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.DATE_CLOSED}}</label>
+                <label>{{lang()?.DATE_CLOSED}}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -105,7 +105,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.RESOLVE_BY_DATE}}</label>
+                <label>{{lang()?.RESOLVE_BY_DATE}}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -117,7 +117,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.PROMISE_DATE}}</label>
+                <label>{{lang()?.PROMISE_DATE}}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -129,7 +129,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.UNIT_OF_MESURE}}</label>
+                <label>{{lang()?.UNIT_OF_MESURE}}</label>
             </div>
             <div class="col-sm-4">
                 <input id='repairOrderFindForm12' type="text" class="form-control input-sm " [(ngModel)]="findFormData.unitOfMeasure"  name="none" autocomplete="off"/>
@@ -137,7 +137,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.QUANTITY}}</label>
+                <label>{{lang()?.QUANTITY}}</label>
             </div>
             <div class="col-sm-4">
                 <input id='repairOrderFindForm13' type="number" validate-number class="form-control input-sm " [(ngModel)]="findFormData.quantity"  name="none" autocomplete="off"/>
@@ -145,7 +145,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.QTY_RECEIVED}}</label>
+                <label>{{lang()?.QTY_RECEIVED}}</label>
             </div>
             <div class="col-sm-4">
                 <input id='repairOrderFindForm14' type="number" validate-number class="form-control input-sm " [(ngModel)]="findFormData.qtyReceived"  name="none" autocomplete="off"/>
@@ -153,7 +153,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.QTY_SHIPPED}}</label>
+                <label>{{lang()?.QTY_SHIPPED}}</label>
             </div>
             <div class="col-sm-4">
                 <input id='repairOrderFindForm15' type="number" validate-number class="form-control input-sm " [(ngModel)]="findFormData.qtyShipped"  name="none" autocomplete="off"/>
@@ -161,7 +161,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{lang.QTY_IN_WIP}}</label>
+                <label>{{lang()?.QTY_IN_WIP}}</label>
             </div>
             <div class="col-sm-4">
                 <input id='repairOrderFindForm16' type="number" validate-number class="form-control input-sm " [(ngModel)]="findFormData.qtyInWip"  name="none" autocomplete="off"/>
@@ -170,7 +170,7 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>

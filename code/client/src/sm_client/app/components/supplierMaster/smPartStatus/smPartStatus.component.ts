@@ -281,7 +281,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     getListGridConfig(): TipGridConfig<PartStatusResponseDTO> {
         let gridConfig: TipGridConfig<PartStatusResponseDTO> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smPartStatusService.getListGridColumns(this.vari[0], this);
+        gridConfig.columns = this.smPartStatusService.getListGridColumns(this.lang(), this);
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = {
             "mode":          'cell',
@@ -663,7 +663,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     getDmDocumentModalListGridConfig(): TipGridConfig<DmDocumentResultDTO> {
         let gridConfig: TipGridConfig<DmDocumentResultDTO> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smPartStatusService.getDmDocumentModalListGridColumns(this.vari[0]);
+        gridConfig.columns = this.smPartStatusService.getDmDocumentModalListGridColumns(this.lang());
         return gridConfig;
     }
 

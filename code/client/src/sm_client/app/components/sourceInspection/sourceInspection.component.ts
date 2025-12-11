@@ -175,13 +175,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             this.riSetupData();
         }
 
-        this.lang = this.vari[0];
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
-        // this.siInspection = siInspection;
-        // this.labels = this.angularDataService.returnLanguage()[0];
-        if (!this.vari) {
-            this.initLanguage();
-        }
         if (this.domain.getSIAuth()) {
             this.siUserAuth = this.domain.getSIAuth();
         }
@@ -208,9 +202,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.poReject = null;
         super.activate();
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
         this.poDetailAttachSettings = {
             "isViewOnly":          true,
@@ -365,7 +357,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             };
             this.sourceInspectionService.getSupplierDefaultContacts(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    let warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.contactList.length > 0) {
@@ -544,7 +536,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             }
         } else {
             if (this.defaultContacts.length == 0) {
-                this.infoMessage = this.getVariMessage('REASSIGN_NO_INTERNAL_CONTACT_WARN');  // previously it was this.vari[0].NO_INTERNAL_CONTACTS. but it is undefined.
+                this.infoMessage = this.getVariMessage('REASSIGN_NO_INTERNAL_CONTACT_WARN');  // previously it was this.lang().NO_INTERNAL_CONTACTS. but it is undefined.
                 this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 showModal("#reassignModel");
@@ -632,7 +624,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             // }
             if (this.inspQty == null) {
                 this.requiredInspQty = true;
-                this.warningMessage = this.vari[0].INSP_QTY_REQ;
+                this.warningMessage = this.lang().INSP_QTY_REQ;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                   this.doFocus('#inspQty');
                 });
@@ -643,7 +635,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             this.validateInspQty();
             if ( this.invalidInput ) {
                 isValid = false;
-                let warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
+                let warningMessage = this.lang().SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             if (isValid && this.appliesToSiPoNumber && !this.siPoLock) {
@@ -792,7 +784,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "M":
-                    this.infoMessage = this.vari[0].NON_SERIALIZED_WARN_MSG;
+                    this.infoMessage = this.lang().NON_SERIALIZED_WARN_MSG;
                     this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                     break;
             }
@@ -1029,11 +1021,11 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.domain.headerData.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.headerData.whoResp, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.domain.headerData.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.headerData.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
@@ -1053,7 +1045,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     getPoDetailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.sourceInspectionService.getPoDetailGridColumns(this.vari[0]);
+        gridConfig.columns = this.sourceInspectionService.getPoDetailGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 200;

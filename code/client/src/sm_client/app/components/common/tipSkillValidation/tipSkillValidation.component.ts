@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { OnInit, AfterViewInit, Component, ElementRef, Output, ViewChild, EventEmitter, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -35,7 +35,7 @@ const USER = new WeakMap();
 })
 export class TipSkillValidationComponent implements OnInit, AfterViewInit {
 
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked = new EventEmitter<any>();
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("skillValidationAttachment") skillValidationAttachmentBar: TipAttachmentBarComponent;
@@ -50,7 +50,6 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     skillValidationGridData: UserSkillLevelAccessInfo[];
     skillvalidationAttachSettings: TipAttachmentSettings;
     userData: any;
-    vari: any[];
     overrideComments: any;
     supervisorPassword: string;
     supervisorLoginId: string;
@@ -71,13 +70,11 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
 
         this.skillValidationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SKILL_VALIDATION_LIST_GRID_CONTAINER;
         this.skillValidationGenericName = GRID_CONTAINERS_GENERIC_NAMES.SKILL_VALIDATION_GENERIC_NAME;
-        this.vari = this.angularDataService.returnLanguage();
         this.initAttachmentBars();
     }
 
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.languageObject;
 
         $("#supervisorOverrideId").keyup((event) => {
             let currentlyFocusedId = document?.activeElement?.id;
@@ -138,7 +135,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
             this.angularDataService.getSkillLevelValidation(params).subscribe(data => {
                 if (data?.message) {
                     let warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.vari[0][warningMessage] ? this.vari[0][warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang()[warningMessage] ? this.lang()[warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.skillValidationGridData = data?.skillList;
                     let lacksSkill = false;
@@ -195,7 +192,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
             this.angularDataService.checkSkillOverride(params).subscribe(data => {
                 if (data?.message) {
                     let warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.vari[0][warningMessage] ? this.vari[0][warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang()[warningMessage] ? this.lang()[warningMessage] : warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.skillLevelOverrideListData = data?.gSkillLevelOverrideList;
                     if (this.skillLevelOverrideListData && this.skillLevelOverrideListData.length > 0) {
@@ -264,11 +261,11 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
             }
             this.onOkClicked.emit(skillLevelValidationResponse);
             hideModal(this.supervisorOverrideComponent.nativeElement);
-            let warningMessage = this.vari[0].AUTHENTICATION_SUCCESSFUL;
+            let warningMessage = this.lang().AUTHENTICATION_SUCCESSFUL;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         } else {
             this.drawRedBorder = true;
-            this.authenticateWarningMessage = this.vari[0].SUPPERVISOR_COMMENT_WARNING;
+            this.authenticateWarningMessage = this.lang().SUPPERVISOR_COMMENT_WARNING;
             this.errorMessageShow = true;
         }
     }
@@ -291,7 +288,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                 }
             });
         } else {
-            this.authenticateWarningMessage = this.vari[0].INVALID_LOGIN_PASS;
+            this.authenticateWarningMessage = this.lang().INVALID_LOGIN_PASS;
             this.errorMessageShow = true;
             $("#loginIdInput").trigger("focus");
             if (!this.isNullOrEmptyString(this.supervisorLoginId)) {
@@ -307,8 +304,8 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
         let translatedi18nPropertyValue = "";
         if (keyFori18nTranslation) {
             translatedi18nPropertyValue = keyFori18nTranslation.trim();
-            if (this.vari[0][translatedi18nPropertyValue]) {
-                translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+            if (this.lang()[translatedi18nPropertyValue]) {
+                translatedi18nPropertyValue = this.lang()[translatedi18nPropertyValue];
             }
         }
         return translatedi18nPropertyValue;
@@ -343,7 +340,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
 
     getSkillValidationListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.skillValidationGridContainer);
-        gridConfig.columns = this.getListGridColumns(this.lang);
+        gridConfig.columns = this.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
@@ -402,7 +399,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     }
 
     drilldownLoginId(value) {
-        this.infoDrilldown.viewInfoDrilldown(value, this.lang.LOGIN_ID, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrilldown.viewInfoDrilldown(value, this.lang()?.LOGIN_ID, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     carriageReturnPressed(id) {

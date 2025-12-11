@@ -38,7 +38,6 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     mdCategoryCodeGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     listState = signal<CategoryCodeListState>({
@@ -61,7 +60,6 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
         this.domain = mdCategoryCodeDomain;
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
 
@@ -74,7 +72,6 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
         this.initializeListState();
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.updateGridConfig();
         });
 
@@ -140,7 +137,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.mdCategoryCodeListGridContainer,true);
-        gridConfig.columns = this.mdCategoryCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.mdCategoryCodeListService.getListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'standard',
             "showScrollbar": 'always',

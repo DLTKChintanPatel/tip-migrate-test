@@ -117,7 +117,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
             if ( !this.userData.menuAccessMap.SFEfrmGRouting827 && !this.planAccessType ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+                this.warningMessage = this.lang().NOT_AUTHORIZED_ROUTING;
                 this.navigate(['/error'], { "data": this.warningMessage });
             }
         }
@@ -376,7 +376,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         if (this.domain.newRouteRecord) {
             this.saveRouting();
         } else {
-            this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
+            this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
            //this.continueModelGen = this.saveRouting;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -448,7 +448,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     getHistoryRouteCodeGridConfig(self) {
         let gridConfig =  GridComponent.getGridDefaultConfig(this.historyRouteCodeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryRouteCodeColumns(this.vari[0]);
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryRouteCodeColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
@@ -476,7 +476,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     getHistoryOpStepsGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.historyOpStepsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.vari[0]);
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.lang());
         //gridConfig.columnMinWidth = 100;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -730,7 +730,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.domain.routeScreenReadOnly = true;
             return;
         }
-        this.warningMessage = this.vari[0].WOULD_YOU_LIKE_TO_APPLY_THIS_ROUTING_TO_THE_CURRENTLY_SELECTED_MANUFACTURING_PLAN;
+        this.warningMessage = this.lang().WOULD_YOU_LIKE_TO_APPLY_THIS_ROUTING_TO_THE_CURRENTLY_SELECTED_MANUFACTURING_PLAN;
        // this.continueModelGen = this.addToPlan;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -749,7 +749,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     warnMismatchPlanNumber() {
         if ((this.domain.currentSelectedRecord && this.domain.routingData.gRouteCode && this.domain.routingData.gRouteCode.planNumber > 0)
         && (this.domain.currentSelectedRecord.planNumber != this.domain.routingData.gRouteCode.planNumber)) {
-            let warnMessage = this.vari[0].ADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION;
+            let warnMessage = this.lang().ADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION;
             warnMessage = warnMessage.replace('%1%', this.domain.routingData.gRouteCode.partNumber);
             return this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -865,7 +865,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.domain.routeScreenReadOnly = true;
             return;
         }
-        this.warningMessage = this.vari[0].WARNING_THE_ROUTING_RECORD_CURRENTLY_ASSOCIATED_WITH_THIS_MANUFACTURING_PLAN_WILL_NO_LONGER_BE_ASSOCIATED_AND_ALL_PLAN_NUMBER_SPECIFIC_OPERATION_CODE_AND_SPECIFIC_INSTRUCTIONS_WILL_BE_PERMANENTLY_DELETED;
+        this.warningMessage = this.lang().WARNING_THE_ROUTING_RECORD_CURRENTLY_ASSOCIATED_WITH_THIS_MANUFACTURING_PLAN_WILL_NO_LONGER_BE_ASSOCIATED_AND_ALL_PLAN_NUMBER_SPECIFIC_OPERATION_CODE_AND_SPECIFIC_INSTRUCTIONS_WILL_BE_PERMANENTLY_DELETED;
         //this.continueModelGen = this.removeRouting;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -935,7 +935,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     getSelectRoutingStepsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.selectRouteStepsGridContainer);
-        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.vari[0]);
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'

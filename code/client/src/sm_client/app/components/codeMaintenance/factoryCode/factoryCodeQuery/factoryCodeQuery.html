@@ -4,36 +4,36 @@
         <div class="col-md-12">
             <div class="pull-right">                
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='factoryCodeQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                    <dx-check-box id='factoryCodeQueryCheckbox1' text="{{lang().INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
                 </span>
-                <dx-check-box id='factoryCodeQueryCheckbox2' [(value)]="domain.active" text="{{vari[0].ACTIVE}}"></dx-check-box> 
-                <button id='factoryCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='factoryCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <dx-check-box id='factoryCodeQueryCheckbox2' [(value)]="domain.active" text="{{lang().ACTIVE}}"></dx-check-box> 
+                <button id='factoryCodeQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='factoryCodeQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
+                <label class="wrap-lablel">{{lang().FACTORY_CODE}}</label>
                 <input id='factoryCodeQuery1' type="text" maxlength="60" class="form-control" [(ngModel)]="domain.queryData.factoryCode"
-                    capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:1')" >
+                    capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().FACTORY_CODE, 'Factory_Code', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel">{{lang().DESCRIPTION}}</label>
                 <input id='factoryCodeQuery2' type="text" maxlength="120" class="form-control" [(ngModel)]="domain.queryData.factoryDesc" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:2')" >
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '4467f5ba464d67d4e14a2a2dd41410784da99d7e1f1633251f6bbd0ad1d9fd75:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12 col-sm-6 col-md-4">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                <legend class="scheduler-border">{{lang().APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12  col-md-12">
                         <div class="row equal-margin">
@@ -110,7 +110,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='factoryCodeQueryButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='factoryCodeQueryButton3' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

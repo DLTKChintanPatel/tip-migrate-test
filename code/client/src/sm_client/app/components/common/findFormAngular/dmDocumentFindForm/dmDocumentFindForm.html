@@ -1,15 +1,15 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{modalTitle}}" >
+<find-form [lang]="lang()"  modalTitle="{{modalTitle}}" >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
 
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DM_NUMBER}}</label>
+                <label>{{lang()?.DM_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm1' type="text" class="form-control input-sm" list="dmNumberMRUList" [(ngModel)]="findFormData.dmsn"  name="none" autocomplete="off"/>
@@ -20,7 +20,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.IDENTIFIER}}</label>
+                <label>{{lang()?.IDENTIFIER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm2' type="text" class="form-control input-sm" [(ngModel)]="findFormData.identifier"  name="none" autocomplete="off"/>
@@ -28,7 +28,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.TITLE}}</label>
+                <label>{{lang()?.TITLE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm3' type="text" class="form-control input-sm " [(ngModel)]="findFormData.title"  name="none" autocomplete="off"/>
@@ -36,7 +36,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DM_TYPE}}</label>
+                <label>{{lang()?.DM_TYPE}}</label>
             </div>
             <div class="col-sm-9">
                 <select id='dmDocumentFindFormDropdown1' class="form-control" [(ngModel)]="findFormData.dmType">
@@ -46,7 +46,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DM_CATEGORY_CODE}}</label>
+                <label>{{lang()?.DM_CATEGORY_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <select id='dmDocumentFindFormDropdown2' class="form-control" [(ngModel)]="findFormData.dmCategoryCode">
@@ -56,7 +56,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DEPARTMENT_NUMBER}}</label>
+                <label>{{lang()?.DEPARTMENT_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm4' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.departmentNumber"  name="none" autocomplete="off"/>
@@ -66,7 +66,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.ASSIGNED_TO}}</label>
+                <label>{{lang()?.ASSIGNED_TO}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm5' type="text" class="form-control input-sm " [(ngModel)]="findFormData.assignedTo"  name="none" autocomplete="off"/>
@@ -76,7 +76,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.OWNER}}</label>
+                <label>{{lang()?.OWNER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm6' type="text" class="form-control input-sm " [(ngModel)]="findFormData.owner"  name="none" autocomplete="off"/>
@@ -86,7 +86,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.AUTHOR}}</label>
+                <label>{{lang()?.AUTHOR}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm7' type="text" class="form-control input-sm " toLowerCase="true" [(ngModel)]="findFormData.author"  name="none" autocomplete="off"/>
@@ -96,7 +96,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.CONTRACT}}</label>
+                <label>{{lang()?.CONTRACT}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm8' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.contract"  name="none" autocomplete="off"/>
@@ -106,7 +106,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.PROJECT}}</label>
+                <label>{{lang()?.PROJECT}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm9' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.project"  name="none" autocomplete="off"/>
@@ -116,7 +116,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.PRIORITY_RATING}}</label>
+                <label>{{lang()?.PRIORITY_RATING}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm10' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.priorityRating"  name="none" autocomplete="off"/>
@@ -124,7 +124,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.KEYWORD}}</label>
+                <label>{{lang()?.KEYWORD}}</label>
             </div>
             <div class="col-sm-9">
                 <select id='dmDocumentFindFormDropdown3' class="form-control" [(ngModel)]="findFormData.keyword">
@@ -134,7 +134,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.CUSTOMER}}</label>
+                <label>{{lang()?.CUSTOMER}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm11' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.customer"  name="none" autocomplete="off"/>
@@ -144,7 +144,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.PART_NUMBER}}</label>
+                <label>{{lang()?.PART_NUMBER}}</label>
             </div>
             <div class="col-sm-9">
                 <input type="text" id="partNumberInput" list="partNumberMRUList" class="form-control input-sm uppercase" [(ngModel)]="findFormData.partNumber"  name="none" autocomplete="off"/>
@@ -157,7 +157,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.REFERENCE_DOCUMENT}}</label>
+                <label>{{lang()?.REFERENCE_DOCUMENT}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm12' type="text" class="form-control input-sm " [(ngModel)]="findFormData.referenceDocument"  name="none" autocomplete="off"/>
@@ -165,7 +165,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.FACTORY_CODE}}</label>
+                <label>{{lang()?.FACTORY_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm13' type="text" class="form-control input-sm " [(ngModel)]="findFormData.factoryCode"  name="none" autocomplete="off"/>
@@ -175,7 +175,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.LOCATION_CODE}}</label>
+                <label>{{lang()?.LOCATION_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm14' type="text" class="form-control input-sm " [(ngModel)]="findFormData.locationCode"  name="none" autocomplete="off"/>
@@ -185,7 +185,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.PROGRAM_CODE}}</label>
+                <label>{{lang()?.PROGRAM_CODE}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='dmDocumentFindForm15' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.programCode"  name="none" autocomplete="off"/>
@@ -195,7 +195,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DATE_CREATED_FROM }}</label>
+                <label>{{lang()?.DATE_CREATED_FROM }}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -205,7 +205,7 @@
                 </tip-date-field>
             </div>
             <div class="col-sm-1">
-                <label>{{lang.DATE_CREATED_TO }}</label>
+                <label>{{lang()?.DATE_CREATED_TO }}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -217,7 +217,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DATE_PERIODIC_REVIEW_FROM }}</label>
+                <label>{{lang()?.DATE_PERIODIC_REVIEW_FROM }}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -227,7 +227,7 @@
                 </tip-date-field>
             </div>
             <div class="col-sm-1">
-                <label>{{lang.DATE_PERIODIC_REVIEW_TO }}</label>
+                <label>{{lang()?.DATE_PERIODIC_REVIEW_TO }}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -239,7 +239,7 @@
         </div>
         <div class="row">
             <div class="col-sm-3">
-                <label>{{lang.DATE_RELEASED_FROM }}</label>
+                <label>{{lang()?.DATE_RELEASED_FROM }}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -249,7 +249,7 @@
                 </tip-date-field>
             </div>
             <div class="col-sm-1">
-                <label>{{lang.DATE_RELEASED_TO_FIND_FORM }}</label>
+                <label>{{lang()?.DATE_RELEASED_TO_FIND_FORM }}</label>
             </div>
             <div class="col-sm-4">
                 <tip-date-field
@@ -263,7 +263,7 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && clickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
@@ -273,37 +273,37 @@
 </find-form>
 
 <tip-department-find-form *ngIf="departmentFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="departmentFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="departmentFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-department-find-form>
 
 <tip-login-id-find-form *ngIf="loginIdFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="loginIdFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="loginIdFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-login-id-find-form>
 
 <tip-contract-find-form *ngIf="contractFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="contractFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="contractFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-contract-find-form>
 
 <tip-project-find-form *ngIf="projectFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="projectFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="projectFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-project-find-form>
 
 <tip-customer-find-form *ngIf="customerFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="customerFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="customerFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-customer-find-form>
 
 <tip-part-number-find-form *ngIf="partNumberFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="partNumberFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="partNumberFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-part-number-find-form>
 
 <tip-factory-find-form *ngIf="factoryFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="factoryFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="factoryFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-factory-find-form>
 
 <tip-location-find-form *ngIf="locationFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="locationFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="locationFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-location-find-form>
 
 <tip-program-find-form *ngIf="programFindForm.componentLoaded"
-    [lang]="lang" (onOkClicked)="programFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
+    [lang]="lang()" (onOkClicked)="programFindFormClickOk($event)" (onCancelClicked)="childFindFormClickCancel($event)"> 
 </tip-program-find-form>

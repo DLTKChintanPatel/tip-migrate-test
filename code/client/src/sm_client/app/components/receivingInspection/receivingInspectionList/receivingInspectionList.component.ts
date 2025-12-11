@@ -260,7 +260,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                                      params.completedSourceInspection;
 
             if (!hasStatusSelected) {
-                this.messageDialogBoxService.show(this.vari[0].SELECT_INSPECTION_STATUS_FIRST, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().SELECT_INSPECTION_STATUS_FIRST, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
         }
@@ -491,14 +491,14 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     getListGridConfig(self) {
         let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = self.receivingInspectionListService.getListGridColumns(self.vari[0]);
+        gridConfig.columns = self.receivingInspectionListService.getListGridColumns(self.lang());
         gridConfig.export = {
             "enabled": true
         };
 
         gridConfig.toolbar = this.receivingInspectionGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshList.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshList.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, (() => this.openPivotGrid())));
 
         return gridConfig;
     }
@@ -512,7 +512,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     getAssigneeGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riAssigneeGridContainer);
-        gridConfig.columns = self.receivingInspectionListService.getAssignGridColumns(self.vari[0]);
+        gridConfig.columns = self.receivingInspectionListService.getAssignGridColumns(self.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -622,16 +622,16 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 let message = "";
                 let automatedReceivers = data.automatedReceivers;
                 if (!objectIsEmpty(automatedReceivers)) {
-                    message = message + this.vari[0].FOLLOWING_RECEIVER_AUTOMATED + "\n";
+                    message = message + this.lang().FOLLOWING_RECEIVER_AUTOMATED + "\n";
                     for (let receiverNum in automatedReceivers) {
                         if (automatedReceivers[receiverNum] == "SKIP_LOT") {
-                            let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_SKIP_LOT + "\n";
+                            let tempMsg = receiverNum + ": " + this.lang().RECEIVER_AUTOMATED_USING_SKIP_LOT + "\n";
                             message += tempMsg;
                         } else if (automatedReceivers[receiverNum] == "CERTIFIED_SUP_PART") {
-                            let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_CERTIFIED_SUP_PART + "\n";
+                            let tempMsg = receiverNum + ": " + this.lang().RECEIVER_AUTOMATED_USING_CERTIFIED_SUP_PART + "\n";
                             message += tempMsg;
                         } else {
-                            let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";
+                            let tempMsg = receiverNum + ": " + this.lang().RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";
                             message += tempMsg;
                         }
                     }
@@ -640,7 +640,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
                 let notAutomatedReceiver = data.notAutomatedReceiver;
                 if (!objectIsEmpty(notAutomatedReceiver)) {
-                    message = message + this.vari[0].FOLLOWING_RECEIVER_DID_NOT_AUTOMATE + "\n";
+                    message = message + this.lang().FOLLOWING_RECEIVER_DID_NOT_AUTOMATE + "\n";
                     for (let receiverNum in notAutomatedReceiver) {
                         let tempMsg = receiverNum + ": " + this.getAutomationValidationError(notAutomatedReceiver[receiverNum]) + "\n";
                         message += tempMsg;
@@ -671,8 +671,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
         if (message.indexOf("exception") >= 0 || !isJson) {
             let messageToReturn = null;
-            if (this.vari[0][message]) {
-                messageToReturn = this.vari[0][message];
+            if (this.lang()[message]) {
+                messageToReturn = this.lang()[message];
             } else {
                 messageToReturn = message;
             }
@@ -692,16 +692,16 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 if (valType == 'V' || valType == 'N') {
                     self.validData = false;
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
+                    str = self.lang()[ekey];
                     dkey = key;
                     if (str) {
-                        if (self.vari[0][dkey]) {
-                            errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        if (self.lang()[dkey]) {
+                            errorMsg += (str.replace("%1%", self.lang()[dkey]) + '\n');
                         } else {
-                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.lang()[part]).join(', ')) + '\n');
                         }
                     } else {
-                        errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
+                        errorMsg += `${ekey}\n`.replace("%1%", self.lang()[dkey]);
                     }
                 } else {
                     ekey = errors[key][1];
@@ -722,8 +722,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     let dkey = key;
                     let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
                     let createWarningMessage;
-                    if (this.vari[0][ekey]) {
-                        createWarningMessage = this.vari[0][ekey];
+                    if (this.lang()[ekey]) {
+                        createWarningMessage = this.lang()[ekey];
                     } else {
                         createWarningMessage = ekey ? ekey : 'undefined';
                     }
@@ -752,11 +752,11 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     buildAdditionalGridColumns() {
         let dataGrid = this.dataGrid.getGridInstance();
-        let columns = this.receivingInspectionListService.getListGridColumns(this.vari[0]);
+        let columns = this.receivingInspectionListService.getListGridColumns(this.lang());
 
         this.updateCustomColumnNames();
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid,
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid,
             this.domain.getListGridCurrentPageResults(), columns, [ 'RI_TRANSACT_SN' ]);
         additionalColumns = additionalColumns && additionalColumns.length > 0 ? additionalColumns : columns;
         return additionalColumns;

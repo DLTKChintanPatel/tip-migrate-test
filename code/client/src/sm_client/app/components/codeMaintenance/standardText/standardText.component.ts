@@ -29,7 +29,6 @@ import { CommonModule } from '@angular/common';
 export class StandardText extends BaseComponentController implements OnInit, OnDestroy{
     standardTextService: StandardTextService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,7 +44,6 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.standardTextService = standardTextService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -59,8 +57,8 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_TEXT);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().STANDARD_TEXT);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

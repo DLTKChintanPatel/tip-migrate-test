@@ -9,7 +9,7 @@ import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
@@ -139,14 +139,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
        this.traceableConfigList = [];
 
-       if ( this.vari ) {
-
-       } else {
+       if (isObjectNullOrEmpty(this.lang())) {
            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-               self.vari = self.angularDataService.returnLanguage();
                self.tcListGridConfig = self.getListGridConfig();
            });
-
        }
 
        if ( this.domain.isShopFloorTc ) {
@@ -298,7 +294,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     getListGridConfig () {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tcListService.getTcListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcListService.getTcListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -530,7 +526,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     getTcCompletionApprovalGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcCompletionApprovalGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.vari[0], this);
+        gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.lang(), this);
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;

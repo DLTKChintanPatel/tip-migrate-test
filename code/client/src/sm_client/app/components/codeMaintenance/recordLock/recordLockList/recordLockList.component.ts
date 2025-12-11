@@ -33,7 +33,6 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
     domain: RecordLockDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     recordLockListGridContainer: string;
     recordLockListGridGenericName: string;
     currentRecordLockGridResults: any[];
@@ -49,8 +48,6 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.recordLockListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.AC_RECORD_LOCK_LIST_GRID_CONTAINER;
         this.recordLockListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_AC_RECORD_LOCK_LIST_GRID_GENERIC_NAME;
     }
@@ -101,7 +98,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.recordLockListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.recordLockListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.recordLockListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -156,7 +153,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
     }
 
     openUnlockAllWarningModal() {
-        let warningMessage = this.vari[0]['UNLOCK_ALL_RECORD_LOCK_WARNING'];
+        let warningMessage = this.lang()['UNLOCK_ALL_RECORD_LOCK_WARNING'];
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

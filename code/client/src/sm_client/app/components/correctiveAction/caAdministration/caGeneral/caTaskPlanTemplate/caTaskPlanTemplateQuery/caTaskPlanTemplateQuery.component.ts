@@ -31,7 +31,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaTaskPlanTemplateDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -45,7 +44,6 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
         this.angularDataService = angularDataService;
         this.domain = caTaskPlanTemplateDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

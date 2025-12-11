@@ -89,7 +89,7 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
 
     getGridAgentOverwriteSettingsConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentOverwriteSettingsContainer);
-        gridConfig.columns = this.overwriteSettingsService.getGridAgentOverwriteSettingsColumns(this.vari[0]);
+        gridConfig.columns = this.overwriteSettingsService.getGridAgentOverwriteSettingsColumns(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !this.screenIsViewOnly && !this.domain.disableAgent,

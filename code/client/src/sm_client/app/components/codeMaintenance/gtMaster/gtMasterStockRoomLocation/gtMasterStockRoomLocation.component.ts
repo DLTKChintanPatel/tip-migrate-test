@@ -95,9 +95,6 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         this.tabViewOnly = this.domain.viewOnly;
         this.gridSettings = {};
         this.originalGridData = [];
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
             this.saveGtMaster();
@@ -283,7 +280,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
 
     getAssetToStockRoomLocationGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.assetToStockRoomLocationGridContainer);
-        gridConfig.columns = this.gtMasterStockRoomLocationService.getStockRoomLocationListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtMasterStockRoomLocationService.getStockRoomLocationListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

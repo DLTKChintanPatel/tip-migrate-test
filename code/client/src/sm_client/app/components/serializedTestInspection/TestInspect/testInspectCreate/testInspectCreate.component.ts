@@ -678,7 +678,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             if (results.message) {
                 if (results.message === "Invalid Supplier") {
                     if (this.dataObject.snSetup.supplierValidate === 'V' || this.dataObject.snSetup.supplierValidate === 'N') {
-                        this.validationWarningMessage = this.vari[0].ENTER_VALID_SUPPLIER_SITECODE;
+                        this.validationWarningMessage = this.lang().ENTER_VALID_SUPPLIER_SITECODE;
                         this.componentDetails.supplier = "";
                         this.supplierNumberField = true;
                         this.showOkWarningMessageForTestInspCret(this.validationWarningMessage, () => {
@@ -687,7 +687,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         });
                     }
                     if (this.dataObject.snSetup.supplierValidate === 'L') {
-                        this.validationWarningMessage = this.vari[0].YES_NO_SUPPLIER_SITECODE;
+                        this.validationWarningMessage = this.lang().YES_NO_SUPPLIER_SITECODE;
                         this.supplierNumberField = true;
                         showModal('#validationWarningMessYesNo');
                     }
@@ -807,7 +807,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
             this.showOkWarningMessageForTestInspCret(this.warningMessage);
         } else if (!this.dataObject.inspQty) {
-            this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
+            this.warningMessage = this.lang().INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
             this.showOkWarningMessageForTestInspCret(this.warningMessage);
         } else {
             this.preDoTestInspectComplete();
@@ -1116,7 +1116,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     showCompletionModal(): void {
-        this.validationWarningMessage = this.vari[0].RECORD_UPDATED_SUCCESSFULLY;
+        this.validationWarningMessage = this.lang().RECORD_UPDATED_SUCCESSFULLY;
         setTimeout(()=>{
             showModal("#validationWarningMess");
         }, 1000);
@@ -1493,7 +1493,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     //     this.addFieldsToDownloadForm(form);
 
     //     document.body.appendChild(form);
-    //     this.warningMessage = this.vari[0].CSV_CREATED;
+    //     this.warningMessage = this.lang().CSV_CREATED;
     //     angular.element('#warningMess').modal('show');
 
     //     return form;
@@ -1674,7 +1674,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
 
-        this.defaultOperationWarningMessage = this.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC || 'Use default operation code for TC?';
+        this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC || 'Use default operation code for TC?';
 
         // Assign data sources AFTER data is populated
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
@@ -1759,7 +1759,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             // Check if prompt is configured (using snSetup as fallback if snPwadmin not available)
             const promptUserForBom = (this.domain.snSetup as any)?.promptUserForBom || 'F';
             if (this.tccData.useTraceBom === 'F' && promptUserForBom === 'T') {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].DO_YOU_WANT_TO_USE_BOM, MESSAGE_DIALOG_BOX.YESNO).then((res) => {
+                this.tipSharedService.messageDialogBoxService.show(this.lang().DO_YOU_WANT_TO_USE_BOM, MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                     if (res == MESSAGE_DIALOG_BOX.YES) {
                         this.useTraceableBOM(true);
                     } else {
@@ -1783,7 +1783,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             if (data.message) {
                 if (data.message == "INVALID_OPERATION_CODE") {
                     if (this.domain.snSetup.operationValidate === 'V' || this.domain.snSetup.operationValidate === 'N') {
-                        let warningMessage = this.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+                        let warningMessage = this.lang().WARNING_ENTER_VALID_OPERATION_CODE;
                         this.tccData.operationCode = "";
                         this.operationCodeField = true;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(response => {
@@ -1791,7 +1791,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         });
                     }
                     if (this.domain.snSetup.operationValidate === 'L') {
-                        let warningMessage = this.vari[0].SOFT_OPERATION_CODE_YES_NO;
+                        let warningMessage = this.lang().SOFT_OPERATION_CODE_YES_NO;
                         this.operationCodeField = true;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -1802,7 +1802,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         });
                     }
                 } else if (data.message == "NO_TRACEABLE_BOM_FOR_PN") {
-                    let warningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    let warningMessage = this.lang().NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     this.NO_TRACEABLE_BOM_FOR_PN = true;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -1818,7 +1818,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         serial = this.failedSerialList[0]; // Always display error for first failed serial in list
                     }
                     if (this.domain.snSetup.cnfgUSnValidate === 'V') {
-                        let warningMessage = this.vari[0].PREVENT_INVALID_SERIAL_NUM;
+                        let warningMessage = this.lang().PREVENT_INVALID_SERIAL_NUM;
                         this.serialNumberValidationFailed = true;
                         warningMessage = warningMessage.replace("%1%", this.tccData.partNumber);
                         warningMessage = warningMessage.replace("%2%", serial);
@@ -1827,7 +1827,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         });
                     }
                     if (this.domain.snSetup.cnfgUSnValidate === 'L') {
-                        let warningMessage = this.vari[0].WARN_INVALID_SERIAL_NUM;
+                        let warningMessage = this.lang().WARN_INVALID_SERIAL_NUM;
                         this.serialNumberValidationFailed = true;
                         warningMessage = warningMessage.replace("%1%", this.tccData.partNumber);
                         warningMessage = warningMessage.replace("%2%", serial);
@@ -1941,17 +1941,17 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             } else {
                 //if warn is true and allowOpen is true, display warning modal to decide if they proceed.
                 if (this.operation?.warnOfOpenNc == "T" && this.operation.allowProWOpennc == "T" && !allowOpenNc) {
-                    this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
+                    this.warningMessage = this.lang().WARN_MSG_WHEN_OPEN_NC.replace("%1%", this.openNcSnList.toString());
                     showModal("#openNCSNproceedModal");
                 }   // eslint-disable-line
                 //if warn is true allowOpen is false, show "not allowed" modal
                 else if (this.operation?.warnOfOpenNc == "T" && this.operation.allowProWOpennc == "F") {
-                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
+                    this.warningMessage = this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
                     showModal("#openNCSNNotAllowedModal");
                 }  // eslint-disable-line
                 //if allowOpen is still false show "not allowed" modal
                 else if (this.operation?.warnOfOpenNc == "F" && this.operation.allowProWOpennc == "F") {
-                    this.warningMessage = this.vari[0].PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
+                    this.warningMessage = this.lang().PREVENT_PROCESS_OPEN_NC_SN.replace("%1%", this.openNcSnList.toString());
                     showModal("#openNCSNNotAllowedModal");
                 }  // eslint-disable-line
                 //if warn is false, and allow is true, just do it.
@@ -1987,20 +1987,20 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         var serialNumOpList = snOpList[i].operationList.length > 0 ? snOpList[i].operationList : null;
                         var message = "";
                         if (serialNumOpList) {
-                            message += this.vari[0].SERIAL_NUMBER + " " + serialNum + ":\n";
+                            message += this.lang().SERIAL_NUMBER + " " + serialNum + ":\n";
                             for (var j = 0; j < serialNumOpList.length; j++) {
-                                var opMessage = this.vari[0].OPERATION + ": " + serialNumOpList[j].operationCode
-                                    + this.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
-                                    + this.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
+                                var opMessage = this.lang().OPERATION + ": " + serialNumOpList[j].operationCode
+                                    + this.lang().STEP_ORDER + ": " + serialNumOpList[j].stepOrder
+                                    + this.lang().SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
                                 if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection
                                     && serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) {
-                                    opMessage += " " + this.vari[0].NEEDS_MFG_AND_INSPECTION_SIGNOFF;
+                                    opMessage += " " + this.lang().NEEDS_MFG_AND_INSPECTION_SIGNOFF;
                                 } else if (serialNumOpList[j].isNeedsOpControlInsp && !serialNumOpList[j].opControlInspection) {
-                                    opMessage += " " + this.vari[0].NEEDS_INSPECTION_SIGNOFF;
+                                    opMessage += " " + this.lang().NEEDS_INSPECTION_SIGNOFF;
                                 } else if (serialNumOpList[j].isNeedsOpControlMfg && !serialNumOpList[j].opControlManufacturing) {
-                                    opMessage += " " + this.vari[0].NEEDS_MANUFACTURE_SIGNOFF;
+                                    opMessage += " " + this.lang().NEEDS_MANUFACTURE_SIGNOFF;
                                 } else {
-                                    opMessage += " " + this.vari[0].NEEDS_TO_BE_COMPLETED;
+                                    opMessage += " " + this.lang().NEEDS_TO_BE_COMPLETED;
                                 }
                                 opMessage += "\n";
                                 message += opMessage;
@@ -2009,7 +2009,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         }
                     }
                     if (this.additionalDataMessage != "") {
-                        this.warningMessage += this.vari[0].SN_OPERATIONS_NOT_COMPLETED;
+                        this.warningMessage += this.lang().SN_OPERATIONS_NOT_COMPLETED;
                         showModal("#notCompleteSnOperations");
                     }
                     this.selectedSerialNumberListUpdate(serialNumberList);
@@ -2083,7 +2083,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     getShopToolsGridConfig(): TipGridConfig<SFEToolUsageDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.shopToolsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.testInspectCreateService.getShopDataCollectionGridColumns(this.vari[0]);
+        gridConfig.columns = this.testInspectCreateService.getShopDataCollectionGridColumns(this.lang());
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
         };
@@ -2277,7 +2277,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let data = this.dataObject;
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.multiDefectGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.testInspectCreateService.getMultDefectColumns(this.vari[0], data);
+        gridConfig.columns = this.testInspectCreateService.getMultDefectColumns(this.lang(), data);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnResizing = true;
@@ -2491,7 +2491,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         this.doFocus('partNumber');
                     });
                 } else if (!data.isValid && (this.dataObject.snSetup.componentValidate == 'V' || this.dataObject.snSetup.componentValidate == 'N')) {
-                    this.validationWarningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
+                    this.validationWarningMessage = this.lang().ENTER_VALID_PART_NUMBER;
                     this.componentDetails.partNumber = "";
                     if (this.selectedRowPartNumber) {
                         e.data.partNumber = "";
@@ -2504,7 +2504,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                     });
                 } else if (!data.isValid && this.dataObject.snSetup.componentValidate == 'L') {
                     this.gridInstanceTemp = e;
-                    this.validationWarningMessage = this.vari[0].YES_NO_PART_NUMBER;
+                    this.validationWarningMessage = this.lang().YES_NO_PART_NUMBER;
                     showModal('#validationWarningMessYesNo');
                     this.partNumberField = true;
                 }
@@ -2553,7 +2553,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
                 let str = this.getVariMessage(validation.message);
-                this.warningMessage = str.replace("%1%", this.vari[0].TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
+                this.warningMessage = str.replace("%1%", this.lang().TOOL_NUMBER + " " + this.toolNumEntry.toolNum);
                 if (validation.askToContinue) {
                     this.showYesNoWarningMessageForTestInspCret(this.warningMessage, () => this.saveToolNumEntered(this.toolNumEntry));
                 } else {
@@ -2672,7 +2672,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     geStandardTextGridConfig(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.standardTextGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.testInspectCreateService.getStandardRemarkColumns(this.vari[0]);
+        gridConfig.columns = this.testInspectCreateService.getStandardRemarkColumns(this.lang());
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -2922,9 +2922,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             };
             this.testInspectCreateService.supervisorAuthenticate(params).subscribe(data => {
                 if (data.message == "INVALID_LOGIN_PASS") {
-                    this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
+                    this.warningMessage = this.lang().INVALID_LOGIN_PASS;
                 } else if (data.message == "CONTACT_SYSTEM_ADMIN") {
-                    this.warningMessage = this.vari[0].CONTACT_SYSTEM_ADMIN;
+                    this.warningMessage = this.lang().CONTACT_SYSTEM_ADMIN;
                 } else if (data.message) {
                     this.warningMessage = data.message;
                 } else {
@@ -2933,7 +2933,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             });
         } else {
             if (!this.readOnlyPasswordField) {
-                this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
+                this.warningMessage = this.lang().INVALID_LOGIN_PASS;
             }
         }
         if(this.warningMessage) {
@@ -3277,7 +3277,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     populateWorkOrderFields(): void {
         let workOrderRecord = this.workOrderList.find( record =>  record.workOrder === this.dataObject.workOrder);
         if (!workOrderRecord) {
-            this.validationWarningMessage = this.vari[0].WORK_ORDER_NOT_FOUND;
+            this.validationWarningMessage = this.lang().WORK_ORDER_NOT_FOUND;
             this.dataObject.workOrder = null;
             showModal('#validationWarningMess');
         } else {
@@ -3304,7 +3304,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     validateInspQty(): void {
         if (this.workOrder && this.dataObject.inspQty > this.domain.stepQty) {
-            this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_WO_QTY;
+            this.warningMessage = this.lang().INSP_QTY_GREATER_THAN_WO_QTY;
             showModal('#warningMess');
             this.dataObject.inspQty = this.domain.stepQty;
         }
@@ -3313,7 +3313,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     populatePartNumberFields(): void {
         let partNumberRecord = this.partNumberList.find(record => record.partNumber === this.dataObject.partNumber);
         if (!partNumberRecord) {
-            this.validationWarningMessage = this.vari[0].RECORD_NOT_FOUND;
+            this.validationWarningMessage = this.lang().RECORD_NOT_FOUND;
             this.dataObject.partNumber = null;
             showModal('#validationWarningMess');
         } else {

@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/app/receivinginspection/receivinginspectionlist']">{{vari[0].RECEIVING_INSPECTION}}</a>
+            <a [routerLink]="['/app/receivinginspection/receivinginspectionlist']">{{lang().RECEIVING_INSPECTION}}</a>
         </li>
     </ul>
 </div>
@@ -14,39 +14,39 @@
 <div class="header-contents" style="margin: 0px;">
     <div class="hidden-xs" style="display: inline-block;">
         <span class="left-menu-icon">
-            <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vari[0].RECEIVING_INSPECTION}}">
+            <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{lang().RECEIVING_INSPECTION}}">
         </span>
     </div>
 
     <div id="purchasingDetail" style="margin-left:5px">
-        <button id='receivingInspectionButton1' class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{vari[0].PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()">{{vari[0].PURCHASING_DETAIL}}</button>
+        <button id='receivingInspectionButton1' class="btn btn-primary" type="button" (click)="openPurchasingDetail()" attr.title="{{lang().PURCHASING_DETAIL}}" [disabled]="!canViewPurchasingDetails()">{{lang().PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button id='receivingInspectionButton2' class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI?.risn || domain.riPwAdmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.readOnlyRiRecord" attr.title="{{vari[0].MODIFY_KEY_DATA}}">{{vari[0].MODIFY_KEY_DATA}}</button>
+        <button id='receivingInspectionButton2' class="btn btn-primary" type="button" (click)="showModifyKeyData()" [disabled]="domain.isScreenReadOnly || domain.recordIsEdited || !domain.currentSelectedRI?.risn || domain.riPwAdmin.allowEditKeyData != 'T' || domain.lockedByOther || domain.readOnlyRiRecord" attr.title="{{lang().MODIFY_KEY_DATA}}">{{lang().MODIFY_KEY_DATA}}</button>
     </div>
     <div id="reverseButton">
-        <button id='receivingInspectionButton3' class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{vari[0].REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{vari[0].REVERSE}}</button>
+        <button id='receivingInspectionButton3' class="btn btn-primary" type="button" (click)="clickReverseButton()" attr.title="{{lang().REVERSE}}" [disabled]="!canReverse() || domain.lockedByOther">{{lang().REVERSE}}</button>
     </div>
     <div id="previewCriteriaButtton">
-        <button id='receivingInspectionButton4' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W' || domain.isInitiationStarted" attr.title="{{vari[0].PREVIEW_CRITERIA}}">{{vari[0].PREVIEW_CRITERIA}}</button>
+        <button id='receivingInspectionButton4' class="btn btn-primary" type="button" (click)="openPreviewCriteriaModal()" [disabled]="domain.recordIsEdited || getInspStatus() != 'W' || domain.isInitiationStarted" attr.title="{{lang().PREVIEW_CRITERIA}}">{{lang().PREVIEW_CRITERIA}}</button>
     </div>
 
     <div class="pull-right">
-        <button id='receivingInspectionButton5' class="btn btn-primary" type="button" title="{{vari[0].INITIATE }}" attr.title="{{vari[0].INITIATE }}"
+        <button id='receivingInspectionButton5' class="btn btn-primary" type="button" title="{{lang().INITIATE }}" attr.title="{{lang().INITIATE }}"
             [disabled]="disabledInitiate()"
             (click)="initiateButtonClicked()">
-            <div class="fixed-length" style="width: 70px;">{{vari[0].INITIATE }}</div>
+            <div class="fixed-length" style="width: 70px;">{{lang().INITIATE }}</div>
         </button>
-        <button id='receivingInspectionButton6' class="btn btn-primary" type="button" title="{{vari[0].RECORD_SI }}" attr.title="{{vari[0].RECORD_SOURCE_INSPECTION }}"
+        <button id='receivingInspectionButton6' class="btn btn-primary" type="button" title="{{lang().RECORD_SI }}" attr.title="{{lang().RECORD_SOURCE_INSPECTION }}"
             [disabled]= "domain.isScreenReadOnly" [hidden]="!canCreateSiModule || !canCreateSiSetup" (click)="openSourceCreateModal()">
-            <div class="fixed-length">{{vari[0].RECORD_SI }}</div>
+            <div class="fixed-length">{{lang().RECORD_SI }}</div>
         </button>
         <button id='receivingInspectionButton7' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-        <button id='receivingInspectionButton8' class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
+        <button id='receivingInspectionButton8' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
 
          <tip-nav-bar 
             *ngIf = "!areNavigationButtonsHidden()"
-            [lang]= "vari[0]"
+            [lang]= "lang()"
             [currentGridState] = "domain.gridStateInfo"
             [allowPrevious] = "allowPrev()"
             [allowNext] = "allowNext()"
@@ -60,14 +60,14 @@
             <i class="glyphicon glyphicon-remove noMargin"></i>
         </button>
         <button id='auditTrailBtn'
-            class="btn" title="{{vari[0].AUDIT_TRAIL}}"
+            class="btn" title="{{lang().AUDIT_TRAIL}}"
             (click)="showRiAuditTrails()"
             [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
             <i class="fa fa-history"></i>
         </button>
         <button id='receivingInspectionButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" *ngIf="canClickDone()">
-            {{vari[0].DONE}}
+            {{lang().DONE}}
         </button>
     </div>
 </div>
@@ -76,26 +76,26 @@
     <div class="col-sm-12">
         <div class="row">
             <div class="col-sm-2">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:0')" >{{vari[0].RECEIVER_NUMBER}} :</label>
+                <label class="pull-right" (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:0')" >{{lang().RECEIVER_NUMBER}} :</label>
             </div>
             <div class="col-sm-2">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.receiverNum}}</label>
             </div>
             <div class="col-sm-2">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].QUANTITY_RECEIVED, 'Quantity_Received', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:1')" >
-                    {{vari[0].QUANTITY_RECEIVED}}/{{checkUOMForDeltekInterface() ? vari[0].INVENTORY_UOM : vari[0].PURCHASING_UOM }} :</label>
+                <label class="pull-right" (focus)="helpModalListener(lang().QUANTITY_RECEIVED, 'Quantity_Received', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:1')" >
+                    {{lang().QUANTITY_RECEIVED}}/{{checkUOMForDeltekInterface() ? lang().INVENTORY_UOM : lang().PURCHASING_UOM }} :</label>
             </div>
             <div class="col-sm-1">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.lotQty}}/{{getHeaderUOM()}}</label>
             </div>
             <div class="col-sm-2">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].INSPECTION_STATUS, 'Insp_Status_or_Source_Insp_Status', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:2')" >{{vari[0].INSPECTION_STATUS}} :</label>
+                <label class="pull-right" (focus)="helpModalListener(lang().INSPECTION_STATUS, 'Insp_Status_or_Source_Insp_Status', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:2')" >{{lang().INSPECTION_STATUS}} :</label>
             </div>
             <div class="col-sm-1">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.inspStatus}}</label>
             </div>
             <div class="col-sm-1">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:3')" >{{vari[0].SUPPLIER}} :</label>
+                <label class="pull-right" (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:3')" >{{lang().SUPPLIER}} :</label>
             </div>
             <div class="col-sm-1">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.supplier}}</label>
@@ -103,25 +103,25 @@
         </div>
         <div class="row">
             <div class="col-sm-2">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:4')" >{{vari[0].PART_NUMBER}} :</label>
+                <label class="pull-right" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:4')" >{{lang().PART_NUMBER}} :</label>
             </div>
             <div class="col-sm-2">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.partNumber}}</label>
             </div>
             <div class="col-sm-2">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:5')" >{{vari[0].PO_NUMBER}} :</label>
+                <label class="pull-right" (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:5')" >{{lang().PO_NUMBER}} :</label>
             </div>
             <div class="col-sm-1">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.poNumber}}</label>
             </div>
             <div class="col-sm-2">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:6')" >{{vari[0].PO_LINE_NUMBER}} :</label>
+                <label class="pull-right" (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:6')" >{{lang().PO_LINE_NUMBER}} :</label>
             </div>
             <div class="col-sm-1">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.lineNumber}}</label>
             </div>
             <div class="col-sm-1">
-                <label class="pull-right" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:7')" >{{vari[0].SITE_CODE}} :</label>
+                <label class="pull-right" (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:7')" >{{lang().SITE_CODE}} :</label>
             </div>
             <div class="col-sm-1">
                 <label>{{domain.modifiedRiIdentRec?.riRecord?.siteCode}}</label>
@@ -132,40 +132,40 @@
 
 <!-- <div style="clear:both;">
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-        <p>{{vari[0].RECEIVER_NUMBER}} <span class="blue-text">{{domain.currentSelectedRI.receiverNum}}</span></p>
-        <p>{{vari[0].QUANTITY_RECEIVED}} <span class="blue-text">{{domain.currentSelectedRI.lotQty}}</span></p>
+        <p>{{lang().RECEIVER_NUMBER}} <span class="blue-text">{{domain.currentSelectedRI.receiverNum}}</span></p>
+        <p>{{lang().QUANTITY_RECEIVED}} <span class="blue-text">{{domain.currentSelectedRI.lotQty}}</span></p>
     </div>
 </div> -->
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="auditList" role="presentation" routerLinkActive="active" style="max-width:7em">
-            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/receivinginspectionlist']"
+            <a id="tab_1" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/receivinginspectionlist']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].LIST}}
+                {{lang().LIST}}
             </a>
         </li>
         <li id="auditIdentification" role="presentation" routerLinkActive="active" style="max-width:12em">
-            <a id="tab_2" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/receivinginspectionidentification']"
+            <a id="tab_2" attr.title="{{lang().IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/receivinginspectionidentification']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].IDENTIFICATION}}
+                {{lang().IDENTIFICATION}}
             </a>
         </li>
         <li id="auditCriteria" role="presentation" routerLinkActive="active" style="max-width:12em">
-            <a id="tab_2" attr.title="{{vari[0].CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/receivinginspectioncriteria']"
+            <a id="tab_2" attr.title="{{lang().CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/receivinginspectioncriteria']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].CRITERIA}}
+                {{lang().CRITERIA}}
             </a>
         </li>
         <li id="auditResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="!isTraceControlled()">
-            <a id="tab_3" attr.title="{{vari[0].RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/nontraceableresult']"
+            <a id="tab_3" attr.title="{{lang().RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/nontraceableresult']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].RESULTS}}
+                {{lang().RESULTS}}
             </a>
         </li>
         <li id="auditResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="isTraceControlled()">
-            <a id="tab_4" attr.title="{{vari[0].RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/traceableresult']"
+            <a id="tab_4" attr.title="{{lang().RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/traceableresult']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].RESULTS}}
+                {{lang().RESULTS}}
             </a>
         </li>
     </ul>
@@ -177,26 +177,26 @@
     <div class="modal-dialog" role="document" style="margin-top: 40px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].INSPECTION_PLAN}}</h5>
+                <h5 class="modal-title text-center">{{lang().INSPECTION_PLAN}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-betn-divs">
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].RECEIVER_NUMBER}}</label>
+                                <label>{{lang().RECEIVER_NUMBER}}</label>
                                 <input id='receivingInspection1' type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.receiverNum"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:8')"/>
+                                    (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:8')"/>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].INSPECTION_TYPE}}</label>
+                                <label>{{lang().INSPECTION_TYPE}}</label>
                                 <select id='receivingInspectionDropdown1' [(ngModel)]="previewCriteriaFields.iitype" class="form-control" 
-                                (focus)="helpModalListener(vari[0].INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" >
+                                (focus)="helpModalListener(lang().INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" >
                                 <option *ngFor="let type of inspectionTypeList" value="{{type}}">{{type}}</option>
                             </select>
                             </div>
@@ -205,10 +205,10 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PART_NUMBER}}</label>
+                                <label>{{lang().PART_NUMBER}}</label>
                                 <input id='receivingInspection2' type="text" list="partNumberMRUList" maxlength="50" [(ngModel)]="previewCriteriaFields.partNumber"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:10')" />
+                                    (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:10')" />
                                     <datalist id="partNumberMRUList">
                                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                                     </datalist>
@@ -220,20 +220,20 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PART_REVISION}}</label>
+                                <label>{{lang().PART_REVISION}}</label>
                                 <input id='receivingInspection3' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partRevision"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" /> 
+                                    (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:11')" /> 
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PART_GROUP}}</label>
+                                <label>{{lang().PART_GROUP}}</label>
                                 <input id='receivingInspection4' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.partGroup"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].PART_GROUP, 'Part_Group', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:12')" />
+                                    (focus)="helpModalListener(lang().PART_GROUP, 'Part_Group', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:12')" />
                                     <span (click)="openPartGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -242,30 +242,30 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PO_NUMBER}}</label>
+                                <label>{{lang().PO_NUMBER}}</label>
                                 <input id='receivingInspection5' type="text" maxlength="20" [(ngModel)]="previewCriteriaFields.poNumber"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:13')" />
+                                    (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:13')" />
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PO_LINE_NUMBER}}</label>
+                                <label>{{lang().PO_LINE_NUMBER}}</label>
                                 <input id='receivingInspection6' type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lineNumber"
                                     class="form-control" validate-number
-                                    (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:14')"/>
+                                    (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:14')"/>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].COMMODITY_CODE}}</label>
+                                <label>{{lang().COMMODITY_CODE}}</label>
                                 <input id='receivingInspection7' type="text" maxlength="81" [(ngModel)]="previewCriteriaFields.commRefNum"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:15')" />
+                                    (focus)="helpModalListener(lang().COMMODITY_CODE, 'Commodity_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:15')" />
                                     <span (click)="openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -274,10 +274,10 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].SUPPLIER}}</label>
+                                <label>{{lang().SUPPLIER}}</label>
                                 <input id='receivingInspection8' type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.supplier"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:16')" />
+                                    (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:16')" />
                                     <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -286,20 +286,20 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].SITE_CODE}}</label>
+                                <label>{{lang().SITE_CODE}}</label>
                                 <input id='receivingInspection9' type="text" maxlength="15" [(ngModel)]="previewCriteriaFields.siteCode"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:17')" />
+                                    (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:17')" />
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].MANUFACTURER}}</label>
+                                <label>{{lang().MANUFACTURER}}</label>
                                 <input id='receivingInspection10' type="text" maxlength="25" [(ngModel)]="previewCriteriaFields.manufacturer"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].MANUFACTURER, 'Manufacturer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:18')" />
+                                    (focus)="helpModalListener(lang().MANUFACTURER, 'Manufacturer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:18')" />
                                     <span (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -308,10 +308,10 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PART_FAMILY}}</label>
+                                <label>{{lang().PART_FAMILY}}</label>
                                 <input id='receivingInspection11' type="text" maxlength="50" [(ngModel)]="previewCriteriaFields.partFamily"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].PART_FAMILY, 'Part_Family', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:19')" />
+                                    (focus)="helpModalListener(lang().PART_FAMILY, 'Part_Family', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:19')" />
                                     <span (click)="openPartFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -320,20 +320,20 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].LOT_QUANTITY}}</label>
+                                <label>{{lang().LOT_QUANTITY}}</label>
                                 <input id='receivingInspection12' type="text" maxlength="9" [(ngModel)]="previewCriteriaFields.lotQty"
                                     class="form-control" validate-number
-                                    (focus)="helpModalListener(vari[0].LOT_QUANTITY, 'Lot_Quantity', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:20')" />
+                                    (focus)="helpModalListener(lang().LOT_QUANTITY, 'Lot_Quantity', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:20')" />
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].CUSTOMER}}</label>
+                                <label>{{lang().CUSTOMER}}</label>
                                 <input id='receivingInspection13' type="text" maxlength="30" [(ngModel)]="previewCriteriaFields.customerNumber"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:21')" />
+                                    (focus)="helpModalListener(lang().CUSTOMER, 'Customer', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:21')" />
                                     <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -342,10 +342,10 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].WAREHOUSE}}</label>
+                                <label>{{lang().WAREHOUSE}}</label>
                                 <input id='receivingInspection14' type="text" maxlength="8" [(ngModel)]="previewCriteriaFields.warehouse"
                                     class="form-control" capitalize="true"
-                                    (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:22')" />
+                                    (focus)="helpModalListener(lang().WAREHOUSE, 'Warehouse', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:22')" />
                                     <span (click)="openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
@@ -355,14 +355,14 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="handlePreviewCriteria()">
-                    {{ vari[0].PREVIEW }}
+                <button id='receivingInspectionButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().PREVIEW }}" (click)="handlePreviewCriteria()">
+                    {{ lang().PREVIEW }}
                 </button>
-                <button id='receivingInspectionButton17' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
-                    {{ vari[0].CLEAR }}
+                <button id='receivingInspectionButton17' type="button" class="btn btn-primary" attr.title="{{lang().CLEAR }}" (click)="clearPreviewCriteriaFields()">
+                    {{ lang().CLEAR }}
                 </button>
-                <button id='receivingInspectionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
-                    {{ vari[0].CANCEL }}
+                <button id='receivingInspectionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL }}">
+                    {{ lang().CANCEL }}
                 </button>
             </div>
         </div>
@@ -373,14 +373,14 @@
     <div class="modal-dialog" role="document" style="margin-top: 40px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].CREATE_SOURCE_INSP}}</h5>
+                <h5 class="modal-title text-center">{{lang().CREATE_SOURCE_INSP}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-betn-divs">
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PART_NUMBER}}</label>
+                                <label>{{lang().PART_NUMBER}}</label>
                                 <input id='receivingInspection15' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.partNumber"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openPartNumberFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                            </div>
@@ -389,7 +389,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PART_REVISION}}</label>
+                                <label>{{lang().PART_REVISION}}</label>
                                 <input id='receivingInspection16' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.partRevision"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
@@ -398,7 +398,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].SUPPLIER}}</label>
+                                <label>{{lang().SUPPLIER}}</label>
                                 <input id='receivingInspection17' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.supplier"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openSupplierFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -408,7 +408,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].SITE_CODE}}</label>
+                                <label>{{lang().SITE_CODE}}</label>
                                 <input id='receivingInspection18' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.siteCode"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
@@ -417,7 +417,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PO_NUMBER}}</label>
+                                <label>{{lang().PO_NUMBER}}</label>
                                 <input id='receivingInspection19' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.poNumber"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
@@ -426,7 +426,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].PO_LINE_NUMBER}}</label>
+                                <label>{{lang().PO_LINE_NUMBER}}</label>
                                 <input id='receivingInspection20' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.lineNumber"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
@@ -435,7 +435,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].RELEASE_NUMBER}}</label>
+                                <label>{{lang().RELEASE_NUMBER}}</label>
                                 <input id='receivingInspection21' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.releaseNum"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
@@ -444,7 +444,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].MANUFACTURER}}</label>
+                                <label>{{lang().MANUFACTURER}}</label>
                                 <input id='receivingInspection22' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.manufacturer"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openManufacturerFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -454,7 +454,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].LOT_QUANTITY}}</label>
+                                <label>{{lang().LOT_QUANTITY}}</label>
                                 <input id='receivingInspection23' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.lotQty"
                                     class="form-control"  name="none" autocomplete="off"/>
                             </div>
@@ -463,7 +463,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].SERIALIZED_RECEIPT}}</label>
+                                <label>{{lang().SERIALIZED_RECEIPT}}</label>
                                 <input id='receivingInspection24' type="checkbox" [(ngModel)]="createSourceInspFields.serializedReceipt"
                                     ng-true-value="'T'" ng-false-value="'F'" class="form-control" />
                             </div>
@@ -472,7 +472,7 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label>{{vari[0].ASSIGNED_TO}}</label>
+                                <label>{{lang().ASSIGNED_TO}}</label>
                                 <input id='receivingInspection25' type="text" maxlength="{{element.maxlength}}" [(ngModel)]="createSourceInspFields.assignedTo"
                                     class="form-control"  name="none" autocomplete="off"/><span (click)="openLoginIdFindForm('createSourceInsp')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -483,14 +483,14 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].PREVIEW }}" (click)="previewCriteria()">
-                    {{ vari[0].PREVIEW }}
+                <button id='receivingInspectionButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().PREVIEW }}" (click)="previewCriteria()">
+                    {{ lang().PREVIEW }}
                 </button>
-                <button id='receivingInspectionButton20' type="button" class="btn btn-primary" attr.title="{{vari[0].CLEAR }}" (click)="clearPreviewCriteriaFields()">
-                    {{ vari[0].CLEAR }}
+                <button id='receivingInspectionButton20' type="button" class="btn btn-primary" attr.title="{{lang().CLEAR }}" (click)="clearPreviewCriteriaFields()">
+                    {{ lang().CLEAR }}
                 </button>
-                <button id='receivingInspectionButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
-                    {{ vari[0].CANCEL }}
+                <button id='receivingInspectionButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL }}">
+                    {{ lang().CANCEL }}
                 </button>
             </div>
         </div>
@@ -503,7 +503,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 20px !important">
         <div class="modal-content">
             <div class="modal-header">
-                {{vari[0].PURCHASING_DETAIL}}
+                {{lang().PURCHASING_DETAIL}}
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -520,7 +520,7 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label>{{ vari[0].CLAUSE_ID_NOTES }}</label>
+                                <label>{{ lang().CLAUSE_ID_NOTES }}</label>
                                 <div id="clauseIdNotesContainer"> 
                                     <dx-html-editor id='receivingInspectionHTMLEditor1'
                                     #ClauseNoteEditor
@@ -535,7 +535,7 @@
                                 <tip-attachment-bar
                                 #ClauseIdNotesAttachmentbar 
                                 class="dropdown" 
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="clauseAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -546,13 +546,13 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label>{{ vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
+                                <label>{{ lang().PURCHASE_ORDER_LINE_NOTES }}</label>
                                 <div id="poLineNotesContainer">
                                     <dx-html-editor id='receivingInspectionHTMLEditor2'
                                     #poLineTextEditor
                                     [(value)] = "poLineText"
                                     [readOnly] = "true"
-                                    (onFocusIn)="helpModalListener(vari[0].PURCHASE_ORDER_LINE_NOTES, 'Notes')" ></dx-html-editor>
+                                    (onFocusIn)="helpModalListener(lang().PURCHASE_ORDER_LINE_NOTES, 'Notes')" ></dx-html-editor>
                                 </div>
                             </div>
                         </div>
@@ -561,7 +561,7 @@
                                 <tip-attachment-bar
                                 #poLineAttachmentbar
                                 class="dropdown"
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="poLineAttachSettings"
                                  ></tip-attachment-bar>
                             </div>
@@ -572,14 +572,14 @@
                     <div class="col-xs-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label>{{ vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
+                                <label>{{ lang().PURCHASE_ORDER_HEADER_NOTES }}</label>
                                 <div id="poLineHeaderNotesContainer" >
                                 <dx-html-editor id='receivingInspectionHTMLEditor3'
                                 #poLineHeaderTextEditor
                                 #poLineHeaderTextAttachmentbar
                                 [(value)] = " poLineHeaderText"
                                 [readOnly] = "true"
-                                (onFocusIn)="helpModalListener(vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes')"></dx-html-editor>
+                                (onFocusIn)="helpModalListener(lang().PURCHASE_ORDER_HEADER_NOTES, 'Notes')"></dx-html-editor>
                                 </div>
                             </div>
                         </div>
@@ -588,7 +588,7 @@
                                 <tip-attachment-bar 
                                 class="dropdown" 
                                 [(settings)]="disableAttachSettings"
-                                [vari]="vari"
+                                [lang]="lang()"
                                 ></tip-attachment-bar>
                             </div>
                         </div>
@@ -596,9 +596,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton22' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='receivingInspectionButton22' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"
                     (click)="warningClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                    <div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -612,9 +612,9 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton23' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='receivingInspectionButton23' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"
                     (click)="warningClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                    <div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -630,11 +630,11 @@
                 {{confirmMessage}}
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton24' type="button" class="btn btn-primary" attr.title="{{vari[0].YES }}" (click)="confirmModalClickYes()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
+                <button id='receivingInspectionButton24' type="button" class="btn btn-primary" attr.title="{{lang().YES }}" (click)="confirmModalClickYes()">
+                    <div class="fixed-length" style="width: 30px;">{{ lang().YES }}</div>
                 </button>
-                <button id='receivingInspectionButton25' type="button" class="btn btn-primary" attr.title="{{vari[0].NO }}" (click)="confirmModalClickNo()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
+                <button id='receivingInspectionButton25' type="button" class="btn btn-primary" attr.title="{{lang().NO }}" (click)="confirmModalClickNo()">
+                    <div class="fixed-length" style="width: 30px;">{{ lang().NO }}</div>
                 </button>
             </div>
         </div>
@@ -646,7 +646,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].MODIFY_KEY_DATA}}</h5>
+                <h5 class="modal-title text-center">{{lang().MODIFY_KEY_DATA}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
@@ -667,7 +667,7 @@
                      [gridContainer]="keyDataGridContainer" 
                      [gridConfig]="keyDataGridConfig" 
                      [results]="domain.keyDataCurrentData"
-                     [lang]="vari[0]"
+                     [lang]="lang()"
                      [templates]="[
                      {templateName: 'keyDataSerialNumberEditTemplate', template: keyDataSerialNumberEditTemplate},
                      {templateName: 'keyDataDateCodeEditTemplate', template: keyDataDateCodeEditTemplate},
@@ -680,8 +680,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton30' type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{vari[0].OK}}</button>
-                <button id='receivingInspectionButton31' type="button" class="btn btn-primary" (click)="modifyKeyDataCancel()" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
+                <button id='receivingInspectionButton30' type="button" class="btn btn-default" (click)="modifyKeyDataClickOk()">{{lang().OK}}</button>
+                <button id='receivingInspectionButton31' type="button" class="btn btn-primary" (click)="modifyKeyDataCancel()" data-dismiss="modal" >{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -694,11 +694,11 @@
         <div class="modal-content">
             <div class="modal-header row">
                 <div class="col-md-10">
-                    <h5 class="modal-title text-left">{{vari[0].INVALID_INVENTORIES}}</h5>
+                    <h5 class="modal-title text-left">{{lang().INVALID_INVENTORIES}}</h5>
                 </div>
                 <div class="col-md-2">
                     <button id='receivingInspectionButton32' class="btn btn-md btn-sm btn-primary" data-dismiss="modal">
-                        {{vari[0].OK}}
+                        {{lang().OK}}
                     </button>
                 </div>
 
@@ -722,9 +722,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button id='receivingInspectionButton33' type="button" class="close" data-dismiss="modal">&times;</button>
-                <h5 class="modal-title text-center">{{vari[0].RI_PROCESS}}</h5>
+                <h5 class="modal-title text-center">{{lang().RI_PROCESS}}</h5>
                 <div class="modal-title text-right">
-                    <button id='receivingInspectionButton34' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='receivingInspectionButton34' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
                     <button id='receivingInspectionButton35' type="button" style="margin-left: 10px;" class="btn btn-default" (click)="emailReport()"><i class="glyphicon glyphicon-envelope noMargin"></i></button>
                     <button id='receivingInspectionButton36' type="button" class="btn-sm btn-primary" (click)="downloadReport()"><i
                             class="glyphicon glyphicon-download-alt noMargin"></i></button>
@@ -734,14 +734,14 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                            <legend class="scheduler-border">{{lang().REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
                                         <input id='receivingInspection26' type="radio" [(ngModel)]="processReport.reportOption" value="selectedCurRi" name="reportOption"
                                         (change)="onReportOptionChange()"
-                                        (focus)="helpModalListener(vari[0].PRINT_CURRENT_RECORD, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:29')" />
-                                        {{vari[0].PRINT_CURRENT_RECORD}}</label>
+                                        (focus)="helpModalListener(lang().PRINT_CURRENT_RECORD, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:29')" />
+                                        {{lang().PRINT_CURRENT_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row">
@@ -749,8 +749,8 @@
                                     <label>
                                         <input id='receivingInspection29' type="radio" [(ngModel)]="processReport.reportOption" value="selectedRi" name="reportOption"
                                         (change)="onReportOptionChange()"
-                                        (focus)="helpModalListener(vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:32')" />
-                                        {{vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
+                                        (focus)="helpModalListener(lang().PRINT_SELECTED_RECEIVING_INSPECTIONS, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:32')" />
+                                        {{lang().PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
                                 </div>
                             </div>                          
                             <div class="row">
@@ -758,8 +758,8 @@
                                     <label>
                                         <input id='receivingInspection28' type="radio" [(ngModel)]="processReport.reportOption" value="allRiInCurQuery" name="reportOption"
                                         (change)="onReportOptionChange()"
-                                        (focus)="helpModalListener(vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:31')" />
-                                        {{vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY}}</label>
+                                        (focus)="helpModalListener(lang().PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:31')" />
+                                        {{lang().PRINT_ALL_RECEIVING_INSPECTIONS_IN_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
@@ -767,22 +767,22 @@
                                     <label>
                                         <input id='receivingInspection27' type="radio" [(ngModel)]="processReport.reportOption" value="listOfAllRi" name="reportOption"
                                         (change)="onReportOptionChange()"
-                                        (focus)="helpModalListener(vari[0].PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:30')" />
-                                        {{vari[0].PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY}}</label>
+                                        (focus)="helpModalListener(lang().PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY, 'Report_Option', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:30')" />
+                                        {{lang().PRINT_LIST_OF_RECEIVING_INSPECTIONS_IN_QUERY}}</label>
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vari[0].CRITERIA_OPTIONS}}</legend>
+                            <legend class="scheduler-border">{{lang().CRITERIA_OPTIONS}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
+                                        <label>{{lang().INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
                                             <input id='receivingInspection30' type="checkbox" [(ngModel)]="processReport.includeInspectionCriteria"
                                             (change)="includeInspectionCriteriaChanged()"
-                                                (focus)="helpModalListener(vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:33')"/>
+                                                (focus)="helpModalListener(lang().INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:33')"/>
                                         </label>
                                     </div>
                                 </div>
@@ -790,18 +790,18 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
+                                        <label>{{lang().INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
                                             <input id='receivingInspection31' type="checkbox"
                                                 [(ngModel)]="processReport.includeDetailedMeasurement"
                                                 [disabled]="detailedMeasurementDisable"
-                                                (focus)="helpModalListener(vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:34')"/></label>
+                                                (focus)="helpModalListener(lang().INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:34')"/></label>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vari[0].PRINT_ONLY_CRITERIA}}
+                                        <label>{{lang().PRINT_ONLY_CRITERIA}}
                                             <input id='receivingInspection311' type="checkbox"
                                                 [(ngModel)]="processReport.printOnlyCriteria"
                                                 [disabled]="printOnlyCriteriaDisable"
@@ -813,14 +813,14 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <fieldset class="scheduler-border">
-                                        <legend class="scheduler-border">{{vari[0].MEASUREMENTS}}</legend>
+                                        <legend class="scheduler-border">{{lang().MEASUREMENTS}}</legend>
                                         <div class="row">
                                             <div class="col-sm-12">
                                                 <label><input id='receivingInspection32' type="radio" [(ngModel)]="processReport.measurements" name="measurements"
                                                         value="printWithCriteria"
                                                         [disabled]="!processReport.includeDetailedMeasurement"
-                                                        (focus)="helpModalListener(vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:35')"/>
-                                                    {{vari[0].PRINT_WITH_CRITERIA}}</label>
+                                                        (focus)="helpModalListener(lang().PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:35')"/>
+                                                    {{lang().PRINT_WITH_CRITERIA}}</label>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -828,8 +828,8 @@
                                                 <label><input id='receivingInspection33' type="radio" [(ngModel)]="processReport.measurements" name="measurements"
                                                         value="printAsCompletelist"
                                                         [disabled]="!processReport.includeDetailedMeasurement"
-                                                        (focus)="helpModalListener(vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:36')"/>
-                                                    {{vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
+                                                        (focus)="helpModalListener(lang().PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:36')"/>
+                                                    {{lang().PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
                                             </div>
                                         </div>
                                     </fieldset>
@@ -843,10 +843,10 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].PRINT_RELATED_ATTACHMENTS}}
+                                    <label>{{lang().PRINT_RELATED_ATTACHMENTS}}
                                         <input id='receivingInspection34' type="checkbox"
                                             [(ngModel)]="processReport.printRelatedAttachments"
-                                            (focus)="helpModalListener(vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:37')" />
+                                            (focus)="helpModalListener(lang().PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:37')" />
                                     </label>
                                 </div>
                             </div>
@@ -854,11 +854,11 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].INCLUDE_PURCHASING_DETAIL}}
+                                    <label>{{lang().INCLUDE_PURCHASING_DETAIL}}
                                         <input id='receivingInspection35' type="checkbox"
                                             [(ngModel)]="processReport.includePurchasingDetail"
                                             [disabled]="processReport.printOnlyCriteria"
-                                            (focus)="helpModalListener(vari[0].INCLUDE_PURCHASING_DETAIL, 'Include_Purchasing_Detail', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:38')" />
+                                            (focus)="helpModalListener(lang().INCLUDE_PURCHASING_DETAIL, 'Include_Purchasing_Detail', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:38')" />
                                     </label>
                                 </div>
                             </div>
@@ -866,11 +866,11 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER}}
+                                    <label>{{lang().PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER}}
                                         <input id='receivingInspection36' type="checkbox"
                                             [(ngModel)]="processReport.printBarcodeForEachSN"
                                             [disabled]="processReport.printOnlyCriteria"
-                                            (focus)="helpModalListener(vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER, 'Print_Barcode_for_each_SN', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:39')" />
+                                            (focus)="helpModalListener(lang().PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER, 'Print_Barcode_for_each_SN', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:39')" />
                                     </label>
                                 </div>
                             </div>
@@ -878,10 +878,10 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
+                                    <label>{{lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
                                         <input id='receivingInspection37' type="checkbox"
                                             [(ngModel)]="processReport.includeImageOnHeader"
-                                            (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:40')" />
+                                            (focus)="helpModalListener(lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:40')" />
                                     </label>
                                 </div>
                             </div>
@@ -889,7 +889,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].INCLUDE_TOOL_NUMBERS_LIST}}
+                                    <label>{{lang().INCLUDE_TOOL_NUMBERS_LIST}}
                                         <input id='receivingInspection38' type="checkbox"
                                             [(ngModel)]="processReport.includeToolNumbersList"/>
                                     </label>
@@ -899,10 +899,10 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label>{{vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                    <label>{{lang().SHOW_SQL_QUERY_ON_REPORT}}
                                         <input id='receivingInspection39' type="checkbox"
                                             [(ngModel)]="processReport.showSqlQueryOnReport"
-                                            (focus)="helpModalListener(vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:41')" 
+                                            (focus)="helpModalListener(lang().SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:41')" 
                                             [disabled]="userData.consolidatedSecurityGroup.allowShowSqlForReport != 'T'"/>
                                     </label>
                                 </div>
@@ -959,22 +959,22 @@
 
 <ri-traceable-element-select-modal *ngIf="domain.traceableElementSelectModal.componentLoaded"></ri-traceable-element-select-modal>
 <ri-initiation-modal *ngIf="domain.riInitiationModal.componentLoaded" 
-    [lang]="vari[0]" 
+    [lang]="lang()" 
     (okfunction)="RIInitiationClickOK($event)"
     (RIInitiationClickCancel)="RIInitiationClickCancel($event)">
 </ri-initiation-modal>
-<ri-select-si-modal [lang]="vari[0]" *ngIf="domain.riSelectSIModal.componentLoaded" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel()"></ri-select-si-modal>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-part-group-find-form [lang]="vari[0]" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
-<tip-commodity-find-form [lang]="vari[0]" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="domain.operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-warehouse-find-form [lang]="vari[0]" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="domain.supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-customer-find-form [lang]="vari[0]" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
-<tip-part-family-find-form  [lang]="vari[0]" *ngIf="domain.partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
-<ri-inventory-master [lang]="vari[0]" *ngIf="domain.riInventoryMasterModal.componentLoaded" (okfunction)="riInventoryMasterClickOk($event)" (cancelfunction)="riInventoryMasterClickCancel($event)"></ri-inventory-master>
-<ri-serial-number-modal [lang]="vari[0]"  
+<ri-select-si-modal [lang]="lang()" *ngIf="domain.riSelectSIModal.componentLoaded" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel()"></ri-select-si-modal>
+<tip-part-number-find-form [lang]="lang()" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-group-find-form [lang]="lang()" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
+<tip-commodity-find-form [lang]="lang()" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
+<tip-operation-find-form [lang]="lang()" [lookupParams]="operationFindFormParams" *ngIf="domain.operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-warehouse-find-form [lang]="lang()" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+<tip-supplier-find-form [lang]="lang()" *ngIf="domain.supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-customer-find-form [lang]="lang()" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-manufacturer-find-form [lang]="lang()" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+<tip-part-family-find-form  [lang]="lang()" *ngIf="domain.partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
+<ri-inventory-master [lang]="lang()" *ngIf="domain.riInventoryMasterModal.componentLoaded" (okfunction)="riInventoryMasterClickOk($event)" (cancelfunction)="riInventoryMasterClickCancel($event)"></ri-inventory-master>
+<ri-serial-number-modal [lang]="lang()"  
 *ngIf="domain.riSerialModal.componentLoaded" 
 (saveEvent)="updateSerialList($event)"
 (confirmModalYesEvent)="reinspectRecord($event)"
@@ -982,33 +982,33 @@
 ></ri-serial-number-modal>
 
 <ri-traceability-modal
-[lang]="vari[0]"
+[lang]="lang()"
 *ngIf="domain.riTraceabilityModal.componentLoaded" 
 (saveEvent) ="updateTransactList($event)"
 
 ></ri-traceability-modal>
 
-<ri-skip-lot-modal [lang]="vari[0]" *ngIf="domain.riSkipLotModal.componentLoaded" [parentScope]="thisContext"></ri-skip-lot-modal>
+<ri-skip-lot-modal [lang]="lang()" *ngIf="domain.riSkipLotModal.componentLoaded" [parentScope]="thisContext"></ri-skip-lot-modal>
 
 <ri-nc-history-modal
     *ngIf="domain.riNcHistoryModal.componentLoaded"
 ></ri-nc-history-modal>
 
 
-<source-create #sourceCreateModal [lang]="vari[0]" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
-<tip-email-report [vari]="vari"></tip-email-report>
+<source-create #sourceCreateModal [lang]="lang()" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
+<tip-email-report [lang]="lang()"></tip-email-report>
 
 <div class="modal" id="riDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-header">
-            <h5 class="modal-title text-center">{{vari[0].DOCUMENT_REVERSALS}}</h5>
+            <h5 class="modal-title text-center">{{lang().DOCUMENT_REVERSALS}}</h5>
         </div>
         <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">{{documentReversalWarning}}</div>
                 <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
-                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
+                    <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
                         <dx-html-editor id='receivingInspectionHTMLEditor4' 
                             #documentReversalCommentsContainer
@@ -1018,9 +1018,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton37' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{vari[0].CLEAR}}</button>
-                <button id='receivingInspectionButton38' type="button" class="btn btn-primary" (click)="documentReversalClickOk()">{{vari[0].OK}}</button>
-                <button id='receivingInspectionButton39' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='receivingInspectionButton37' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{lang().CLEAR}}</button>
+                <button id='receivingInspectionButton38' type="button" class="btn btn-primary" (click)="documentReversalClickOk()">{{lang().OK}}</button>
+                <button id='receivingInspectionButton39' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -1033,7 +1033,7 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
-                    <div class="row">{{vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_EDITED}}<span class="red-color">*</span></div>
+                    <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_EDITED}}<span class="red-color">*</span></div>
                     <div class="row">
                         <dx-html-editor id='receivingInspectionHTMLEditor5' 
                             #documentEditClosedCommentsContainer
@@ -1043,9 +1043,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton40' type="button" class="btn btn-primary" (click)="documentEditClosedClickRestore()">{{vari[0].RESTORE}}</button>
-                <button id='receivingInspectionButton41' type="button" [disabled]="!isEditClosedCommentValid()" class="btn btn-default" (click)="documentEditClosedClickOk()">{{vari[0].OK}}</button>
-                <button id='receivingInspectionButton42' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='receivingInspectionButton40' type="button" class="btn btn-primary" (click)="documentEditClosedClickRestore()">{{lang().RESTORE}}</button>
+                <button id='receivingInspectionButton41' type="button" [disabled]="!isEditClosedCommentValid()" class="btn btn-default" (click)="documentEditClosedClickOk()">{{lang().OK}}</button>
+                <button id='receivingInspectionButton42' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -1060,13 +1060,13 @@
                     <div class="row">{{inspectionRequiredModalWarning}}</div>
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton43' type="button" class="btn btn-primary" (click)="startInitiationProcess(true)">{{vari[0].UPDATE_CONTINUE}}</button>
-                <button id='receivingInspectionButton44' type="button" class="btn btn-primary" (click)="startInitiationProcess(false)">{{vari[0].CONTINUE}}</button>
-                <button id='receivingInspectionButton45' type="button" class="btn btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='receivingInspectionButton43' type="button" class="btn btn-primary" (click)="startInitiationProcess(true)">{{lang().UPDATE_CONTINUE}}</button>
+                <button id='receivingInspectionButton44' type="button" class="btn btn-primary" (click)="startInitiationProcess(false)">{{lang().CONTINUE}}</button>
+                <button id='receivingInspectionButton45' type="button" class="btn btn-default" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-download-file [lang]="lang()"></tip-download-file>

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef } from "@angular/core";
+﻿import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectorRef } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -177,8 +177,7 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        // Initialize language variables - this ensures vari[0] is available for UI elements
-        this.vari = this.angularDataService.returnLanguage();
+        // Initialize language variables - this ensures lang() is available for UI elements
         // Trigger change detection to update UI elements with language data
         this.cdr.detectChanges();
         this.activate();
@@ -204,11 +203,11 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
 
         this.getRiskAssessmentLevelList();
         this.apqStatuses = [
-            { "value": 'NEW', "text": this.vari[0].APQ_NEW_MULTI_SELECT },
-            { "value": 'WP', "text": this.vari[0].WP_MULTI_SELECT },
-            { "value": 'WA', "text": this.vari[0].WA_MULTI_SELECT },
-            { "value": 'WCL', "text": this.vari[0].WCL_MULTI_SELECT },
-            { "value": 'CLS', "text": this.vari[0].CLS_MULTI_SELECT }
+            { "value": 'NEW', "text": this.lang().APQ_NEW_MULTI_SELECT },
+            { "value": 'WP', "text": this.lang().WP_MULTI_SELECT },
+            { "value": 'WA', "text": this.lang().WA_MULTI_SELECT },
+            { "value": 'WCL', "text": this.lang().WCL_MULTI_SELECT },
+            { "value": 'CLS', "text": this.lang().CLS_MULTI_SELECT }
         ];
 
         this.record.apqStatus = [];
@@ -245,22 +244,22 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
 
         if (this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo) < 0) {
             result.success = false;
-            result.messages.push(this.vari[0].ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD);
+            result.messages.push(this.lang().ENTER_VALID_DATE_RANGE_FOR_DATE_CREATED_FIELD);
         }
 
         if (this.validateDates(this.record.dateDueFrom, this.record.dateDueTo) < 0) {
             result.success = false;
-            result.messages.push(this.vari[0].ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD);
+            result.messages.push(this.lang().ENTER_VALID_DATE_RANGE_FOR_DATE_DUE_FIELD);
         }
 
         if (!this.record.apqType || this.record.apqType.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING);
+            result.messages.push(this.lang().PLEASE_SELECT_FME_TYPE_BEFORE_CONTINUING);
         }
 
         if (!this.record.apqStatus || this.record.apqStatus.length < 1) {
             result.success = false;
-            result.messages.push(this.vari[0].PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING);
+            result.messages.push(this.lang().PLEASE_SELECT_FME_STATUS_BEFORE_CONTINUING);
         }
 
         return result;
@@ -368,7 +367,7 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
         };
         this.apqTrackingReportService.getRiskAssessmentLevelList(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.riskAssessmentLevelList && data.riskAssessmentLevelList.length > 0) {

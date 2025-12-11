@@ -23,7 +23,6 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
-    vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;
 
     constructor(programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,
@@ -33,7 +32,6 @@ export class ProgramToPlanApprovalRelation extends BaseComponentController imple
         this.domain = programToPlanApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

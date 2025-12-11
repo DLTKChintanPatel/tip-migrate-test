@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle={{lang.FIND_EXPORT_CLASSIFICATION}} >
+<find-form [lang]="lang()"  modalTitle={{lang()?.FIND_EXPORT_CLASSIFICATION}} >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="exportClassificationGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="exportClassificationGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
         <div class="row">
             <div class="col-sm-3">
-                <label for="exportClassification">{{lang.EXPORT_CLASSIFICATION }}</label>
+                <label for="exportClassification">{{lang()?.EXPORT_CLASSIFICATION }}</label>
             </div>
             <div class="col-sm-9">
                 <input id='exportClassificationFindForm1' type="text" class="form-control input-sm uppercase" [(ngModel)]="findFormData.exportClassification"  name="none" autocomplete="off"/>
@@ -16,7 +16,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="description">{{lang.DESCRIPTION }}</label>
+                <label for="description">{{lang()?.DESCRIPTION }}</label>
             </div>
             <div class="col-sm-9">
                 <input id='exportClassificationFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  name="none" autocomplete="off"/>
@@ -25,7 +25,7 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && exportClassificationFindFormGridClickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="exportClassificationGridClickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="exportClassificationGridClickCancel()"
             (onOkClicked)="exportClassificationFindFormGridClickOK()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>

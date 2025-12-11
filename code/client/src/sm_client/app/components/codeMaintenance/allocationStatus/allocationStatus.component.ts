@@ -29,7 +29,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class AllocationStatus extends BaseComponentController implements OnInit, OnDestroy{
     allocationStatusService: AllocationStatusService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AllocationStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,7 +44,6 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.allocationStatusService = allocationStatusService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -59,8 +57,8 @@ export class AllocationStatus extends BaseComponentController implements OnInit,
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].ALLOCATION_STATUS);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().ALLOCATION_STATUS);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

@@ -582,7 +582,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
 
     requiredToolsListGridConfig(): TipGridConfig<GtCritRequiredTools> {
         let gridConfig: TipGridConfig<GtCritRequiredTools> = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer);
-        gridConfig.columns = this.commonCalibrationDetailService.getrequiredToolsGridColumns(this.vari[0]);
+        gridConfig.columns = this.commonCalibrationDetailService.getrequiredToolsGridColumns(this.lang());
         gridConfig.height = 300;
         gridConfig.paging = {
             "enabled": false,
@@ -678,7 +678,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
 
     listGetGridConfig(): TipGridConfig<GtCommCritHistResponseDTO> {
         let gridConfig: TipGridConfig<GtCommCritHistResponseDTO> = GridComponent.getGridDefaultConfig(this.commonCalibrationHistoryListGridContainer);
-        gridConfig.columns = this.commonCalibrationDetailService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.commonCalibrationDetailService.getListGridColumns(this.lang());
         gridConfig.paging = {
             "enabled": false,
             "pageSize": 10,

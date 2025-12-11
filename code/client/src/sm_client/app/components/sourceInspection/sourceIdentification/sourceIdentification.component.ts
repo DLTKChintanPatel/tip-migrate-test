@@ -539,12 +539,12 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                                 this.invalidSerialRange = false;
                                 if (this.domain.riSetup.checkDupPnSn == "M") {
                                     this.invalidInput = false;
-                                    this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                                    this.infoMessage = this.lang().DUPLICATE_SERIAL_M;
                                     // angular.element('#confirmModalRiSerial').modal('show');
                                 }
                                 if (this.domain.riSetup.checkDupPnSn == "P") {
                                     this.invalidInput = true;
-                                    this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                                    this.warningMessage = this.lang().DUPLICATE_SERIAL_P;
                                     // angular.element('#warningMessRiSerial').modal('show');
                                 }
                                 break;
@@ -591,21 +591,21 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 this.invalidSerialRange = true;
                 switch ( data.messageCode ) {
                     case 1: {
-                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        let msg = this.lang().SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace( "%1%", data.messageText );
                         break;
                     }
                     case 2:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
                         break;
                     case 3:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
                         break;
                     case 4:
                         this.invalidSerialRange = false;
                         if ( this.siConfigData.checkDupPnSn == "M" ) {
                             this.invalidInput = false;
-                            this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                            this.infoMessage = this.lang().DUPLICATE_SERIAL_M;
                             this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(
                                 (res) => {
                                     if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -616,7 +616,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                         }
                         if ( this.siConfigData.checkDupPnSn == "P" ) {
                             this.invalidInput = true;
-                            this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                            this.warningMessage = this.lang().DUPLICATE_SERIAL_P;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         break;
@@ -624,7 +624,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
+                        this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
                         break;
                     default:
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
@@ -662,7 +662,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     }
 
     notifyUser () {
-        this.errorMessage = this.vari[0].CONTACT_ADMINISTRATION;
+        this.errorMessage = this.lang().CONTACT_ADMINISTRATION;
         if ( this.siConfigData.dfltContact1 ) {
             this.errorMessage = this.siConfigData.dfltContact1;
         }
@@ -673,15 +673,15 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     }
 
     drilldownStartedBy() {
-        this.viewInfoDrilldown(this.siRecord.startedBy, this.vari[0].STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.siRecord.startedBy, this.lang().STARTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.siRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.siRecord.whoResp, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownInspectedBy() {
-        this.viewInfoDrilldown(this.siRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.siRecord.inspBy, this.lang().INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {

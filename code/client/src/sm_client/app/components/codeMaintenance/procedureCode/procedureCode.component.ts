@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class ProcedureCode extends BaseComponentController implements OnInit, OnDestroy{
     procedureCodeService: ProcedureCodeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.procedureCodeService = procedureCodeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
         this.statusFieldName = "status";
     }
@@ -58,8 +56,8 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PROCEDURE_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().PROCEDURE_CODE);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

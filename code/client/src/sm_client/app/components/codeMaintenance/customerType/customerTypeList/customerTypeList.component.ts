@@ -33,7 +33,6 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
     domain: CustomerTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     customerTypeListGridContainer: string;
     customerTypeListGridGenericName: string;
     currentCustomerTypeGridResults: any[];
@@ -49,8 +48,6 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.customerTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_CUSTOMER_TYPE_LIST_GRID_CONTAINER;
         this.customerTypeListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_CUSTOMER_TYPE_LIST_GRID_GENERIC_NAME;
     }
@@ -98,7 +95,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customerTypeListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.customerTypeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.customerTypeListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

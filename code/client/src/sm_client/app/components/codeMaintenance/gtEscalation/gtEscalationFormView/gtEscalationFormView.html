@@ -1,35 +1,35 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     
     <div class="white-bk">
         <div class="row">
             <div class="col-md-8 col-sm-12">
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                        <label class="wrap-lablel">{{vari[0].ASSET_NUMBER}}</label>
+                        <label class="wrap-lablel">{{lang().ASSET_NUMBER}}</label>
                         <input id='gtEscalationFormView1' type="text" class="form-control" [ngModel]="record.toolNum" readonly
-                            name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number')">
+                            name="none" autocomplete="off"  (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                        <label class="wrap-lablel">{{vari[0].DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
+                        <label class="wrap-lablel">{{lang().DATE_NEXT_CALIBRATION_ESCALATION_DUE}}</label>
                         <tip-date-field
                             inputId="gtEscalationFormView2"
                             className="form-control"
                             [(value)]="record.escCalibDate"
                             (onValueChanged)="codeMaintenanceFormViewComponent.valueChanged()"
                             [readOnly]="readOnly"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
+                            (onFocusIn)="helpModalListener(lang().DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due')">
                         </tip-date-field>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                        <label class="wrap-lablel">{{vari[0].LAST_CALIBRATION_ESCALATION_ID}}</label>
+                        <label class="wrap-lablel">{{lang().LAST_CALIBRATION_ESCALATION_ID}}</label>
                         <div class="col-sm-12 input-group add-on has-feedback">
                             <input id='gtEscalationFormView3' type="text" class="form-control" [(ngModel)]="record.escCalibLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="validateEscalationId(record.escCalibLoginid)"
-                                [disabled]="readOnly" name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].LAST_ESCALATION_ID, 'Last_Calibration_Escalation_ID')">
+                                [disabled]="readOnly" name="none" autocomplete="off"  (focus)="helpModalListener(lang().LAST_ESCALATION_ID, 'Last_Calibration_Escalation_ID')">
                             <span (click)="openLoginIdFindForm('CalibId')" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -41,7 +41,7 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                        <label class="wrap-lablel">{{vari[0].DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
+                        <label class="wrap-lablel">{{lang().DATE_NEXT_TRANSACTION_ESCALATION_DUE}}</label>
                         <tip-date-field
                             inputId="gtEscalationFormView4"
                             className="form-control"
@@ -53,10 +53,10 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                        <label class="wrap-lablel">{{vari[0].LAST_TRANSACTION_ESCALATION_ID}}</label>
+                        <label class="wrap-lablel">{{lang().LAST_TRANSACTION_ESCALATION_ID}}</label>
                         <div class="col-sm-12 input-group add-on has-feedback">
                             <input id='gtEscalationFormView5' type="text" class="form-control" [(ngModel)]="record.escTransLoginid" maxlength="8" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" (blur)="validateEscalationId(record.escTransLoginid)"
-                                [disabled]="readOnly" name="none" autocomplete="off"  (focus)="helpModalListener(vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID')">
+                                [disabled]="readOnly" name="none" autocomplete="off"  (focus)="helpModalListener(lang().LAST_ESCALATION_ID, 'Last_Escalation_ID')">
                             <span (click)="openLoginIdFindForm('Trans')" *ngIf="!readOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -72,7 +72,7 @@
     
     <div class="white-bk">
         <fieldset class="scheduler-border form-group">
-            <legend class="scheduler-border">{{vari[0].PREVENTIVE_MAINTENANCE}}</legend>
+            <legend class="scheduler-border">{{lang().PREVENTIVE_MAINTENANCE}}</legend>
             <div class="row">
                 <div class="col-xs-12">
                     <tip-grid 
@@ -85,7 +85,7 @@
                             {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                             {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate},
                         ]"
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
                 </div>
             </div>
@@ -111,5 +111,5 @@
     </div>
 </ng-template>
 
-<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="findFormOkClicked($event)"></tip-login-id-find-form>
-<tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+<tip-login-id-find-form [lang]="lang()"  (onOkClicked)="findFormOkClicked($event)"></tip-login-id-find-form>
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>

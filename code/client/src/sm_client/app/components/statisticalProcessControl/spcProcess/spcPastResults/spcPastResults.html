@@ -4,44 +4,44 @@
         <div class="col-md-9 col-sm-9">
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].WORK_ORDER}}</label>
+                    <label >{{lang().WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.workOrder" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:0')">
+                    <input id='spcPastResults1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.workOrder" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:0')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].MACHINE_CODE}}</label>
+                    <label >{{lang().MACHINE_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.machine" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].MACHINE_CODE, 'Machine_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:1')">
+                    <input id='spcPastResults2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.machine" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().MACHINE_CODE, 'Machine_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:1')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].CRITERIA_CODE}}</label>
+                    <label >{{lang().CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults3' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CRITERIA_CODE, 'Criteria_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:2')">
+                    <input id='spcPastResults3' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.critCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().CRITERIA_CODE, 'Criteria_Code', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:2')">
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].PART_NUMBER}}</label>
+                    <label >{{lang().PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults4' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:3')">
+                    <input id='spcPastResults4' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:3')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].PART_REVISION}}</label>
+                    <label >{{lang().PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults5' type="text" class="form-control" maxlength = "20" [(ngModel)]="domain.currentSelectedRecord.partRevision" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
+                    <input id='spcPastResults5' type="text" class="form-control" maxlength = "20" [(ngModel)]="domain.currentSelectedRecord.partRevision" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].INSPECTION_SN}}</label>
+                    <label >{{lang().INSPECTION_SN}}</label>
                 </div>
                 <div class="col-sm-2">
                     <div class="equal-margin has-feedback">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input id='spcPastResults10' type="text" class="form-control input" [(ngModel)]="domain.currentSelectedRecord.modLinkSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INSPECTION_SN, 'Inspection_SN', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
+                            <input id='spcPastResults10' type="text" class="form-control input" [(ngModel)]="domain.currentSelectedRecord.modLinkSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().INSPECTION_SN, 'Inspection_SN', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:4')">
                             @if (domain.currentSelectedRecord.modLinkSn) {
                                 <span class="form-control-feedback">
                                     <i class="fa fa-external-link cell-external-link" (click)="navigateToLinkedDocument(domain.currentSelectedRecord)"></i>
@@ -53,30 +53,30 @@
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].OPERATION_CODE}}</label>
+                    <label >{{lang().OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults6' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.operationCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
+                    <input id='spcPastResults6' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.operationCode" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].WORK_CENTER}}</label>
+                    <label >{{lang().WORK_CENTER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults7' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
+                    <input id='spcPastResults7' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.workCenter" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:7')">
                 </div>
             </div>
             <div class="row" style="margin-top: 10px;">
                 <div class="col-sm-2 text-right">
-                    <label >{{vari[0].SPC_SESSION}}</label>
+                    <label >{{lang().SPC_SESSION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults8' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.sessionSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SPC_SESSION, 'SPC_Session', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:8')">
+                    <input id='spcPastResults8' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.sessionSn" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().SPC_SESSION, 'SPC_Session', 'b6fbd5f34f9ce537e3157f33cd3cae06eaf0d1a86f0b4f09be1cb22ab96b3555:8')">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vari[0].EMPLOYEE}}</label>
+                    <label>{{lang().EMPLOYEE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='spcPastResults9' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.employee" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].EMPLOYEE, 'Employee')">
+                    <input id='spcPastResults9' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.employee" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().EMPLOYEE, 'Employee')">
                 </div>
             </div>
         </div>
@@ -94,7 +94,7 @@
             <div class="row" style="margin-top: 5px;">
                 <div class="col-sm-12">
                     <div class="pull-right">
-                        <button id='spcPastResultsButton5' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="createCaButtonDisabled()">{{vari[0].CREATE_CA}}</button>
+                        <button id='spcPastResultsButton5' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="createCaButtonDisabled()">{{lang().CREATE_CA}}</button>
                     </div>
                 </div>
             </div>
@@ -105,21 +105,21 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_spc_past_results_query" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery']" aria-controls="tab_disposition"
+                <a id="tab_7_spc_past_results_query" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/statisticalprocesscontrol/spcpastresults/spcpastresultsquery']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_spc_past_results_list" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/statisticalprocesscontrol/spcpastresults/spcpastresultslist']" aria-controls="tab_disposition"
+                <a id="tab_7_spc_past_results_list" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/statisticalprocesscontrol/spcpastresults/spcpastresultslist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_spc_past_results_detail" attr.title="{{vari[0].SPC_PAST_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/statisticalprocesscontrol/spcpastresults/spcpastresultsdetails']" aria-controls="tab_disposition"
+                <a id="tab_7_spc_past_results_detail" attr.title="{{lang().SPC_PAST_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/statisticalprocesscontrol/spcpastresults/spcpastresultsdetails']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].SPC_PAST_RESULTS}}
+                    {{lang().SPC_PAST_RESULTS}}
                 </a>
             </li>
         </ul>
@@ -132,12 +132,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="col-sm-6">
-                    <h4 class="modal-title">{{vari[0].CREATE_CA}}</h4>
+                    <h4 class="modal-title">{{lang().CREATE_CA}}</h4>
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button id='spcPastResultsButton6' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button id='spcPastResultsButton7' class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedCaType()">{{vari[0].OK}}</button>
+                        <button id='spcPastResultsButton6' class="btn btn-md btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
+                        <button id='spcPastResultsButton7' class="btn btn-md btn-primary" data-dismiss="modal" (click)="selectedCaType()">{{lang().OK}}</button>
                     </div>
                 </div>
             </div>

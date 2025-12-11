@@ -180,7 +180,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
 
     getEventTypeListGridConfig(): TipGridConfig<SnEvent> {
         let gridConfig: TipGridConfig<SnEvent> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.tcManageIndentureEventHistoryService.getEventTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.tcManageIndentureEventHistoryService.getEventTypeListGridColumns(this.lang());
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SnEvent, SnEvent>) => {
             superOnContentReady(e);

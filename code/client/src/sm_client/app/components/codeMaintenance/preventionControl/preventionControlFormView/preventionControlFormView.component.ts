@@ -34,7 +34,6 @@ export class PreventionControlFormView extends BaseComponentController implement
     navigationService: NavigationService;
     newPreventionControlRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -65,7 +64,7 @@ export class PreventionControlFormView extends BaseComponentController implement
             let rec = this.record;
             rec.preventionControl = rec.preventionControl?.toUpperCase();
             if (!rec.preventionControl) {
-                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#preventionControl').focus();
                 });
                 result = false;
@@ -93,7 +92,7 @@ export class PreventionControlFormView extends BaseComponentController implement
                         if (data.message.includes("DUPLICATE")) {
                             let warningMessage = this.getVariMessage(data.message);
                             //DUPLICATE_RECORD_IN_OTHER_BU
-                            warningMessage = warningMessage.replace("%1%", this.vari[0].PREVENTION_CONTROL);
+                            warningMessage = warningMessage.replace("%1%", this.lang().PREVENTION_CONTROL);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 setTimeout(() => {
                                     $('#preventionControl').focus();
@@ -127,7 +126,7 @@ export class PreventionControlFormView extends BaseComponentController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

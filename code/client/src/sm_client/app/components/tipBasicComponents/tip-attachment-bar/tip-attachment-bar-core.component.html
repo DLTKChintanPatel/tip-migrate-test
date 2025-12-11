@@ -3,7 +3,7 @@
     <div class='well well-sm'>
         <tip-attachment-bar-maintenance 
             [uniqueId]="uniqueId"
-            [vari]="vari"
+            [lang]="lang()"
             [settings]="settings"
             (saveAttachment)="saveAttachment($event)"
             (deleteAttachment)="deleteAttachment($event)"
@@ -12,7 +12,7 @@
         <tip-attachment-bar-camera 
             [uniqueId]="uniqueId"
             [settings]="settings"
-            [vari]="vari"
+            [lang]="lang()"
             [attachments]="attachments"
             (saveAttachment)="saveAttachment($event)"
             (onOpen)="hideMaintenance()">
@@ -20,7 +20,7 @@
         <tip-attachment-bar-list 
             [uniqueId]="uniqueId"
             [attachments]="attachments" 
-            [vari]="vari" 
+            [lang]="lang()" 
             (onOpen)="hideMaintenance()" 
             (downloadAttachment)="downloadAttachment($event)">
         </tip-attachment-bar-list>        
@@ -28,9 +28,9 @@
         <tip-attachment-bar-content 
             [uniqueId]="uniqueId"
             [attachments]="attachments" 
-            [vari]="vari" 
+            [lang]="lang()" 
             (downloadAttachment)="downloadAttachment($event)">
         </tip-attachment-bar-content>
     </div>
 </div>
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

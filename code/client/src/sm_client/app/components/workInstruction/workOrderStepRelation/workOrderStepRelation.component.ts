@@ -62,7 +62,6 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 })
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 
-    //vari: any[];
     deletedStepRelationList: any;
     allAttachmentBarSettings: any;
     firstPaneVisible: boolean;
@@ -163,15 +162,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                   public nonconformanceService: NonconformanceService, protected router: Router, private activatedRoute: ActivatedRoute) {
         super( 'workInstructionStepRelation', domain, tipSharedService, router );
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.deletedStepRelationList = [];
         this.domain.workInstructions.specificInstructionList = [];
         this.allAttachmentBarSettings = [];
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-
-        if (!this.vari) {
-            this.initLanguage();
-        }
 
         this.subscribeToEventQueueService(this.domain, 'WO_RECORD_CHANGED', (isFromNavigation) => {
             this.activate(isFromNavigation.payload);
@@ -188,7 +182,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
         //     if (self.domain.recordEdited || self.opRecordedEdited) {
         //         event.preventDefault();
-        //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+        //         self.warningMessage = self.lang().SAVE_DATA_WARNING;
         //         angular.element('#generalRoutingOpWarningModal').modal('show');
         //     }
         // });
@@ -676,7 +670,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 }
                 if (duplicate > 1) {
                     response = false;
-                    this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
+                    this.warningMessage = this.lang().DUPLICATE_ROUTING_STEP;
                     showModal('#generalRoutingOpWarningModal');
                 }
                 // TCS-1980 Removing step hold validation
@@ -689,24 +683,24 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 // }
             } else {
                 response = false;
-                this.warningMessage = this.vari[0].BLANK_OPERATION_CODE;
+                this.warningMessage = this.lang().BLANK_OPERATION_CODE;
                 showModal('#generalRoutingOpWarningModal');
             }
         } else {
             response = false;
-            this.warningMessage = this.vari[0].BLANK_STEP_ORDER;
+            this.warningMessage = this.lang().BLANK_STEP_ORDER;
             showModal('#generalRoutingOpWarningModal');
         }
 
         if (data.opControlInspection == "T" && data.launchExternalType != "I" && data.launchExternalType != "S") {
             response = false;
-            this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
+            this.warningMessage = this.lang().OPERATION_CODE_INSPECTION;
             showModal('#generalRoutingOpWarningModal');
         }
 
         if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
-            this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
+            this.warningMessage = this.lang().OPERATION_CODE_NOT_INSPECTION;
             showModal('#generalRoutingOpWarningModal');
         }
 
@@ -733,9 +727,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     setStepQuantityWarningMessage() {
         if ((this.domain.workInstructions.selectedWo.traceByInventoryItemNumber === "T" || this.assignedSerialNumbersGridData === null || this.assignedSerialNumbersGridData.length === 0)
             && parseInt(this.domain.workInstructions.selectedWo.stepQty.toString()) !== this.domain.workInstructions.selectedWo.stepQty) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
+                this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
         } else {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
         }
     }
 
@@ -870,7 +864,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     }
                 }
                 if (doesNcExist) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().NC_RECORDS_ASSOCIATED_SO_OPERATION_STEP_CANNOT_BE_DELETED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.recordEdited = true;
                     this.selectedStep.RStatus = 'I';
@@ -899,7 +893,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     applyRequest() {
-        this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
+        this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
         this.continueModel = this.applyStepRelation;
         showModal('#yesRoutingOpWarningModal');
     }
@@ -1004,7 +998,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     cancelRequest() {
-        this.warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
+        this.warningMessage = this.lang().CANCEL_SESSION_CHANGES;
         this.continueModel = this.cancelStepRelation;
         showModal('#yesRoutingOpWarningModal');
     }
@@ -1049,7 +1043,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     woGetListGridConfigs() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.workOrderStepGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1804,7 +1798,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     getSelectCopyStepsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.selectCopyStepsGridContainer);
-        gridConfig.columns = this.getHistoryOpStepsColumns(this.vari[0]);
+        gridConfig.columns = this.getHistoryOpStepsColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'
@@ -2363,7 +2357,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     getSerialNumbersGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.getSerialNumbersGridColumns(this.vari[0]);
+        gridConfig.columns = this.getSerialNumbersGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
