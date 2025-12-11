@@ -1,7 +1,7 @@
 import { RouterModule, Router } from '@angular/router';
 'use strict';
 
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -11,7 +11,6 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { MDCategoryCodeDomain } from './mdCategoryCode.domain';
 import {MDCategoryCodeService} from './mdCategoryCode.service';
 import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controller';
-import { CategoryCodeContainerState } from 'src/sm_client/app/interfaces/categoryCodeContainer.interface';
 
 @Component({
 	selector: 'md-category-code',
@@ -32,22 +31,16 @@ export class MDCategoryCode extends MDCategoryCodeCommonController implements On
     navigationService: NavigationService;
     readOnly: boolean;
 
-    containerState = signal<CategoryCodeContainerState>({
-        allowPrev: false,
-        allowNext: false,
-        createNewDisabled: false,
-        deleteDisabled: true,
-        saveDisabled: true,
-        isInactive: false,
-        canReactivate: false,
-        screenIsViewOnly: false,
-        active: true,
-        currentSelectedRecord: null,
-        currentUserBusinessUnit: ''
+    isInactive = computed(() => {
+        const record = this.domain.currentSelectedRecordSignal();
+        return record && record.RStatus == 'I';
     });
 
-    allowPrev = computed(() => this.containerState().allowPrev);
-    allowNext = computed(() => this.containerState().allowNext);
+    canReactivate = computed(() => {
+        return this.isInactive() &&
+               !this.domain.screenIsViewOnlySignal() &&
+               this.domain.currentSelectedRecordSignal()?.businessUnit === this.userData.businessUnit;
+    });
 
     constructor(mdCategoryCodeService: MDCategoryCodeService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -61,7 +54,6 @@ export class MDCategoryCode extends MDCategoryCodeCommonController implements On
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
-        this.updateContainerState();
     }
 
     ngOnDestroy(): void {
@@ -71,31 +63,6 @@ export class MDCategoryCode extends MDCategoryCodeCommonController implements On
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.updateContainerState();
-        });
-        this.updateContainerState();
-    }
-
-    private updateContainerState(): void {
-        const isInactive = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I';
-        const canReactivate = isInactive &&
-                              !this.domain.screenIsViewOnly &&
-                              this.domain.currentSelectedRecord.businessUnit === this.userData.businessUnit;
-
-        this.containerState.set({
-            allowPrev: super.allowPrev(),
-            allowNext: super.allowNext(),
-            createNewDisabled: this.domain.createNewDisable,
-            deleteDisabled: this.domain.deleteDisable,
-            saveDisabled: this.domain.saveDataDisable,
-            isInactive: isInactive,
-            canReactivate: canReactivate,
-            screenIsViewOnly: this.domain.screenIsViewOnly,
-            active: this.domain.active,
-            currentSelectedRecord: this.domain.currentSelectedRecord,
-            currentUserBusinessUnit: this.userData.businessUnit
-        });
     }
 
     getLoginIdRelationByModule(allRelations, module) {
