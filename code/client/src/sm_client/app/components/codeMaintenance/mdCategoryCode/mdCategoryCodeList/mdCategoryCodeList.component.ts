@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -39,19 +39,15 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild(GridComponent);
 
     listState = signal<CategoryCodeListState>({
         originalGridData: [],
-        gridConfig: null,
-        selectedRecordIndex: -1,
-        deleteDisabled: true,
-        isGridReady: false
+        gridConfig: null
     });
 
     originalGridData = computed(() => this.listState().originalGridData);
     mdCategoryCodeListGridConfig = computed(() => this.listState().gridConfig);
-    deleteDisabled = computed(() => this.listState().deleteDisabled);
 
     constructor(mdCategoryCodeListService: MDCategoryCodeListService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
         super("mdCategoryCodeList", mdCategoryCodeListService,angularDataService, messageDialogBoxService,navigationService, mdCategoryCodeDomain, tipSharedService, router);
@@ -84,8 +80,8 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     }
 
     ngAfterViewInit() {
-        this.domain.dataGrid = this.dataGrid;
-        this.mdCategoryCodeGridHelper = new GridHelper(this.angularDataService, this.mdCategoryCodeListGridContainer, this.mdCategoryCodeListGenericName, this.dataGrid.getGridInstance());
+        this.domain.dataGrid = this.dataGrid();
+        this.mdCategoryCodeGridHelper = new GridHelper(this.angularDataService, this.mdCategoryCodeListGridContainer, this.mdCategoryCodeListGenericName, this.dataGrid()?.getGridInstance());
         this.originalGridDataSource = new TipGridDataSource(
             this.domain.getOriginalGridData.bind(this.domain),
             this.domain.getCurrentMDCategoryCodeGridResults.bind(this.domain),
@@ -96,10 +92,6 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
             this.domain.setCurrentRecordIndex.bind(this.domain)
         );
         this.loadData();
-        this.listState.update(current => ({
-            ...current,
-            isGridReady: true
-        }));
     }
 
     private initializeListState(): void {
@@ -109,10 +101,7 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
 
         this.listState.set({
             originalGridData: gridData,
-            gridConfig: null,
-            selectedRecordIndex: this.domain.currentRecordIndex || -1,
-            deleteDisabled: true,
-            isGridReady: false
+            gridConfig: null
         });
     }
 
@@ -167,10 +156,6 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
         gridConfig.onSelectionChanged = (e) => {
             const isDeleteDisabled = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
             this.domain.deleteDisable = isDeleteDisabled;
-            this.listState.update(current => ({
-                ...current,
-                deleteDisabled: isDeleteDisabled
-            }));
         };
 
         gridConfig.onRowClick = (e) => {
@@ -183,12 +168,6 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
 
                     const isDeleteDisabled = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
                     this.domain.deleteDisable = isDeleteDisabled;
-
-                    this.listState.update(current => ({
-                        ...current,
-                        selectedRecordIndex: this.domain.currentRecordIndex,
-                        deleteDisabled: isDeleteDisabled
-                    }));
                 }
             }
         };

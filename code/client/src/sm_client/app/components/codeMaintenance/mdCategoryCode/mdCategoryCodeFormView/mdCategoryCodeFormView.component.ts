@@ -42,13 +42,16 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     formViewState = signal<CategoryCodeFormViewState>({
         formData: null,
         viewOnly: false,
-        dataChanged: false,
-        isNewRecord: false
+        screenIsViewOnly: false,
+        isNew: false,
+        currentUserBusinessUnit: ''
     });
 
     segmentRecord = computed(() => this.formViewState().formData);
     viewOnly = computed(() => this.formViewState().viewOnly);
-    dataChanged = computed(() => this.formViewState().dataChanged);
+    screenIsViewOnly = computed(() => this.formViewState().screenIsViewOnly);
+    isNew = computed(() => this.formViewState().isNew);
+    currentUserBusinessUnit = computed(() => this.formViewState().currentUserBusinessUnit);
 
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -120,7 +123,9 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
 
         this.formViewState.update(current => ({
             ...current,
-            viewOnly: newViewOnly
+            viewOnly: newViewOnly,
+            screenIsViewOnly: this.domain.screenIsViewOnly,
+            isNew: this.domain.isNew || false
         }));
     }
 
@@ -134,8 +139,9 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         this.formViewState.set({
             formData: loadedData,
             viewOnly: false,
-            dataChanged: false,
-            isNewRecord: this.domain.isNew || false
+            screenIsViewOnly: this.domain.screenIsViewOnly,
+            isNew: this.domain.isNew || false,
+            currentUserBusinessUnit: this.userData.businessUnit
         });
 
         this.domain.saveDataDisable = true;
@@ -162,8 +168,9 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         this.formViewState.set({
             formData: newRecord,
             viewOnly: false,
-            dataChanged: false,
-            isNewRecord: true
+            screenIsViewOnly: this.domain.screenIsViewOnly,
+            isNew: true,
+            currentUserBusinessUnit: this.userData.businessUnit
         });
 
         this.domain.isNew = true;
@@ -196,14 +203,12 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     dataModified() {
-        this.formViewState.update(current => ({
-            ...current,
-            dataChanged: true
-        }));
-
         this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
+
+        // Notify container component to update its signal state
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     cancelChanges() {
@@ -213,6 +218,9 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         this.loadData();
         this.setUserAccess();
         this.domain.saveDataDisable = true;
+
+        // Notify container component to update its signal state
+        this.domain.dispatchEvent('RECORD_CHANGED');
     }
 
     setAppliesToCheckBoxForData(data: any) {
