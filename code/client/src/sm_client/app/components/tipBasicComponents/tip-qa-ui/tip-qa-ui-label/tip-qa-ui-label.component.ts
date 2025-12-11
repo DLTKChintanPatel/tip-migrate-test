@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges, input, signal, effect, computed, viewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges } from '@angular/core';
 import lodash from 'lodash';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 import { CommonModule } from '@angular/common';
@@ -17,45 +17,67 @@ import { FormsModule } from '@angular/forms';
 
 
 
-export class TipQaUiLabelComponent{
-    element = input.required<TipQaUiElement>();
-    parentSelector = input<string>();
+export class TipQaUiLabelComponent implements OnInit, OnChanges {
+    @Input() element: TipQaUiElement;
+    @Input() parentSelector: string;
     @Input() lang: Map<string, string>;
-    siblingSelectorToNegate = input<string>();
-    extraSpace = input<number>();
-    alternateLabelId = input<string>();
-    fontClass = input<string>();
+    @Input() siblingSelectorToNegate: string;
+    @Input() extraSpace: number;
+    @Input() alternateLabelId: string;
+    @Input() fontClass: string;
 
-    editableLabelElement = viewChild<ElementRef>('editableLabelElement');
+    @ViewChild('editableLabelElement', { static: false }) editableLabelElement: ElementRef;
 
-    editable = signal<boolean>(false);
+    name: string;
+    editable: boolean;
     sortableParent: any;
-    displayLabelId = computed(() => {
-        const alternateLabelIdVal = this.alternateLabelId();
-        const elementVal = this.element();
-
-        const newLabelId = alternateLabelIdVal? alternateLabelIdVal: elementVal.displayLabelID;
-        return newLabelId || '';
-    });
+    displayLabelId: string;
+    watchValue: string;
 
 
     constructor(private cdr: ChangeDetectorRef) {
-        this.editable.set(false);
+        this.name = 'tipQaUiLabel';
+        this.editable = false;
         this.sortableParent = null;
+        this.displayLabelId = '';
+    }
+
+    ngOnInit(): void {
+        this.initialize();
+    }
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (!lodash.isEqual(this.watchValue, this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID))) {
+            this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID)
+            this.setDisplayLabelId();
+            this.cdr.markForCheck();
+        }
+    }
+
+    initialize(): void {
+        this.setDisplayLabelId();
+    }
+
+    setDisplayLabelId(): void {
+        this.displayLabelId = this.alternateLabelId ? this.alternateLabelId : this.element.displayLabelID;
+    }
+
+    deNull(str: string): string {
+        return str ? str : '';
     }
 
     startLabelEdit($event: Event) {
-        const el = this.element();
-        const editableElement = this.editableLabelElement();
-        if (el.labelEditEnabled && el.localizationService) {
-            if (editableElement.nativeElement) {
-                let labelElement = $(editableElement.nativeElement);
+        if (this.element.labelEditEnabled && this.element.localizationService) {
+            if (this.editableLabelElement.nativeElement) {
+                let labelElement = $(this.editableLabelElement.nativeElement);
                 this.sortableParent = labelElement.closest('.tip-ui-sortable-container');
                 if (this.sortableParent && this.sortableParent.sortable) {
                     this.sortableParent.sortable('disable');
                 }
                 $event.stopImmediatePropagation();
-                this.editable.set(true);
+                this.editable = true;
+                // Trigger change detection for OnPush strategy
+                this.cdr.markForCheck();
             }
         }
     }
@@ -65,26 +87,22 @@ export class TipQaUiLabelComponent{
             this.sortableParent.sortable('enable');
             this.sortableParent = null;
         }
-        const el = this.element();
-        const displayId = this.displayLabelId();
-
-        if (el?.localizationService) {
-            let text = el.localizationService.modifiedLang[displayId];
+        if (this.element.localizationService) {
+            let text = this.element.localizationService.modifiedLang[this.displayLabelId];
             if (text) {
                 text = text.trim();
             }
-            el.localizationService.labelModificationCompleted(displayId, text);
+            this.element.localizationService.labelModificationCompleted(this.displayLabelId, text);
         }
-        this.editable.set(false);
+        this.editable = false;
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 
     textValueChanged(newLabel: string): void {
-        const el = this.element();
-        const displayId = this.displayLabelId();
-
-        if (el?.localizationService) {
-            el.localizationService.modifiedLang[displayId] = newLabel;
-            el.localizationService.modifyingLabel(displayId);
-        }
+        this.element.localizationService.modifiedLang[this.displayLabelId] = newLabel;
+        this.element.localizationService.modifyingLabel(this.displayLabelId);
+        // Trigger change detection for OnPush strategy
+        this.cdr.markForCheck();
     }
 }

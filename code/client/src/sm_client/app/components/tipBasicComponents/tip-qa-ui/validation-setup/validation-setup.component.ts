@@ -1,4 +1,4 @@
-import { Component, input, ChangeDetectionStrategy, Input } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipQaUiElement } from '../tip-qa-ui.types';
@@ -6,7 +6,6 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 @Component({
   selector: 'validation-setup',
   templateUrl: './validation-setup.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -14,63 +13,57 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
     ],})
 
 export class ValidationSetupComponent {
-    // ✨ Signal inputs
-    element = input.required<TipQaUiElement>();
+    @Input() element: TipQaUiElement;
     @Input() lang: any;
+    name: string;
 
-  
-    lockIconClicked(): void {
-        const el = this.element();
-        el.isLocked = el.isValidationIconDisabled ? el.isLocked : !el.isLocked;
+    constructor() {
+        this.name = 'validationSetup';
+    }
+
+    lockIconClicked() {
+        this.element.isLocked = this.element.isValidationIconDisabled ? this.element.isLocked : !this.element.isLocked; 
         this.iconChangeEvent();
     }
 
-    lookUpIconClicked(): void {
-        const el = this.element();
-        el.validationType = el.isValidationIconDisabled ? el.validationType : el.validationType == 'L' ? 'O' : 'L';
+    lookUpIconClicked() {
+        this.element.validationType = this.element.isValidationIconDisabled ? this.element.validationType : this.element.validationType == 'L' ? 'O' : 'L'; 
         this.iconChangeEvent();
     }
 
-    allowNullIconCLicked(): void {
-        const el = this.element();
-        el.validationType = el.isValidationIconDisabled ? el.validationType : el.validationType == 'N'?  'O' : 'N';
+    allowNullIconCLicked() {
+        this.element.validationType = this.element.isValidationIconDisabled ? this.element.validationType : this.element.validationType == 'N'?  'O' : 'N'; 
         this.iconChangeEvent();
     }
 
-    requiredIconCLicked(): void {
-        const el = this.element();
-        el.forceRequired = el.isValidationIconDisabled ? el.forceRequired : !el.forceRequired;
+    requiredIconCLicked() {
+        this.element.forceRequired = this.element.isValidationIconDisabled ? this.element.forceRequired : !this.element.forceRequired; 
         this.iconChangeEvent();
     }
 
-    flowOverIconCLicked(): void {
-        const el = this.element();
-        el.canFlowOver = (el.isValidationIconDisabled || el.isFlowOverIconDisabled) ? el.canFlowOver : !el.canFlowOver;
+    flowOverIconCLicked() {
+        this.element.canFlowOver = (this.element.isValidationIconDisabled || this.element.isFlowOverIconDisabled) ? this.element.canFlowOver : !this.element.canFlowOver; 
         this.iconChangeEvent();
     }
 
-    validateIconCLicked(): void {
-        const el = this.element();
-        el.validationType = el.isValidationIconDisabled ? el.validationType : el.validationType == 'V'? 'O' : 'V';
+    validateIconCLicked() {
+        this.element.validationType = this.element.isValidationIconDisabled ? this.element.validationType : this.element.validationType == 'V'? 'O' : 'V'; 
         this.iconChangeEvent();
     }
 
-    appliesToSiIconCLicked(): void {
-        const el = this.element();
-        el.appliesToSi = el.isValidationIconDisabled ? el.appliesToSi : !el.appliesToSi;
+    appliesToSiIconCLicked() {
+        this.element.appliesToSi = this.element.isValidationIconDisabled ? this.element.appliesToSi : !this.element.appliesToSi;
         this.iconChangeEvent();
     }
 
-    printIconCLicked(): void {
-        const el = this.element();
-        el.canPrint = el.isValidationIconDisabled ? el.canPrint : !el.canPrint;
+    printIconCLicked() {
+        this.element.canPrint = this.element.isValidationIconDisabled ? this.element.canPrint : !this.element.canPrint;
         this.iconChangeEvent();
     }
 
-    iconChangeEvent(): void {
-        const el = this.element();
-        if (!el.isValidationIconDisabled && el.typeCodeChangeEvent) {
-            el.typeCodeChangeEvent();
+    iconChangeEvent() {
+        if (!this.element.isValidationIconDisabled && this.element.typeCodeChangeEvent) {
+            this.element.typeCodeChangeEvent();
         }
     }
 }
