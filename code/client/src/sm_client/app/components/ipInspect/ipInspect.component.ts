@@ -2552,7 +2552,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     onDoneClick() {
         if (this.domain.stateToReturn) {
-            const routePath = this.convertStateToRoute(this.domain.stateToReturn);
+            const routePath = this.domain.stateToReturn;
             this.navigate([routePath], {"sessionSn": this.domain.sessionSn});
             this.domain.stateToReturn = null;
             this.domain.ipsn = null;

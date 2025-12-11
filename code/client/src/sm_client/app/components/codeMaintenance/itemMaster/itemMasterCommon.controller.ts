@@ -116,9 +116,9 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigateWithReload(this.convertStateToRoute(url), {reload:url});
+            this.navigateWithReload(url, {reload:url});
         } else {
-            this.navigate([this.convertStateToRoute(url)]);
+            this.navigate([url]);
         }
 
     }

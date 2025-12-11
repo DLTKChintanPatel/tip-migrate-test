@@ -45,7 +45,7 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
         super();
         this.clear();
         this.customTabSettings = this.getTabSettings();
-        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('app.chlettertype', this.customTabSettings);
+        this.tabInfoList = GenericCodeMaintenanceUtils.getCustomTabInfoList('/app/chlettertype', this.customTabSettings);
     }
 
     getTabSettings() {
