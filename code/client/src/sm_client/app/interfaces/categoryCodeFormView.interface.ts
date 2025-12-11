@@ -16,6 +16,7 @@ export interface CategoryCodeFormViewData {
 export interface CategoryCodeFormViewState {
     formData: CategoryCodeFormViewData | null;
     viewOnly: boolean;
-    dataChanged: boolean;
-    isNewRecord: boolean;
+    screenIsViewOnly: boolean;
+    isNew: boolean;
+    currentUserBusinessUnit: string;
 }
