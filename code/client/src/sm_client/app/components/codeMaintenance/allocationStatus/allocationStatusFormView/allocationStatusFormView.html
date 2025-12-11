@@ -1,21 +1,21 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
+<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
     <div class="white-bk container-fluid">
         <div class="col-sm-4" style="margin-right:60px;">
             <div class="equal-margin">
                 <label>{{ vari[0].ALLOCATION_STATUS }}</label>
-                <input id='allocationStatusFormView1' maxlength="20" type="text" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit) || !domain.newRecord" class="form-control input-sm" [disabled]="" [(ngModel)]="record.allocStatus" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" capitalize="true" name="none" autocomplete="off"
+                <input id='allocationStatusFormView1' maxlength="20" type="text" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit) || !domain.newRecord" class="form-control input-sm" [ngModel]="recordSignal().allocStatus" (ngModelChange)="onRecordPropertyChange('allocStatus', $event)" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].ALLOCATION_STATUS, 'ALLOCATION_STATUS', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:0')">
             </div><br>
             <div class="equal-margin">
-                <input id='allocationStatusFormView2' class="form-check-input" type="checkbox" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" [(ngModel)]="record.preventMaterialUsage" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input id='allocationStatusFormView2' class="form-check-input" type="checkbox" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit)" [ngModel]="recordSignal().preventMaterialUsage" (ngModelChange)="onRecordPropertyChange('preventMaterialUsage', $event)"
                 (focus)="helpModalListener(vari[0].PREVENT_USE_OF_MATERIAL, 'PREVENT_USE_OF_MATERIAL', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:1')">
                 <label class="form-check-label" >
                     {{ vari[0].PREVENT_USE_OF_MATERIAL }}
                 </label>
             </div>
             <div class="equal-margin">
-                <input id='allocationStatusFormView3' class="form-check-input" type="checkbox" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit) || domain.isDefaultNewCheckBoxReadOnly" [(ngModel)]="record.defaultForNewAlloc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
+                <input id='allocationStatusFormView3' class="form-check-input" type="checkbox" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit) || domain.isDefaultNewCheckBoxReadOnly" [ngModel]="recordSignal().defaultForNewAlloc" (ngModelChange)="onRecordPropertyChange('defaultForNewAlloc', $event)"
                 (focus)="helpModalListener(vari[0].DEFAULT_FOR_NEW_ALLOCATION, 'DEFAULT_FOR_NEW_ALLOCATION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:2')">
                 <label class="form-check-label" for="defaultCheck1">
                     {{ vari[0].DEFAULT_FOR_NEW_ALLOCATION }}
@@ -23,7 +23,7 @@
             </div>
             <div class="equal-margin" [hidden]="userData.businessUnitObj.materialTransaction == 'F' ">
                 <label>{{ vari[0].HOST_TRANSACTION_TYPE_ID }}</label>
-                <input id='allocationStatusFormView4' maxlength="50" type="text" class="form-control input-sm" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  [(ngModel)]="record.hostTransactionTypeId" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                <input id='allocationStatusFormView4' maxlength="50" type="text" class="form-control input-sm" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit)"  [ngModel]="recordSignal().hostTransactionTypeId" (ngModelChange)="onRecordPropertyChange('hostTransactionTypeId', $event)" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].HOST_TRANSACTION_TYPE_ID, 'Transaction_ID', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:3')">
             </div>
             <div class="equal-margin" [hidden]="userData.businessUnitObj.materialTransaction == 'F' ">
@@ -31,14 +31,14 @@
                 <div class="col-md-12" style="border:2px solid #dddddd;">
                     <div class="col-md-6">
                         <label class="radio-inline">
-                            <input id='allocationStatusFormView5' type="radio" [(ngModel)]="record.transactionType" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" value="P"  (ngModelChange)="transactionTypeChange()"
+                            <input id='allocationStatusFormView5' type="radio" [ngModel]="recordSignal().transactionType" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit)" value="P"  (ngModelChange)="onRecordPropertyChange('transactionType', $event); transactionTypeChange()"
                             (focus)="helpModalListener(vari[0].POSITIVE_TRANSACTION, 'POSITIVE_TRANSACTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:5')"/>
                             {{ vari[0].POSITIVE_TRANSACTION }}
                         </label>
                     </div>
                     <div class="col-md-6">
                         <label class="radio-inline">
-                            <input id='allocationStatusFormView6' type="radio" [(ngModel)]="record.transactionType" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)"  value="N" (ngModelChange)="transactionTypeChange()"
+                            <input id='allocationStatusFormView6' type="radio" [ngModel]="recordSignal().transactionType" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit)"  value="N" (ngModelChange)="onRecordPropertyChange('transactionType', $event); transactionTypeChange()"
                             (focus)="helpModalListener(vari[0].NEGATIVE_TRANSACTION, 'NEGATIVE_TRANSACTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:6')"/>
                             {{ vari[0].NEGATIVE_TRANSACTION }}
                         </label>
@@ -46,7 +46,7 @@
                 </div>
             </div>
             <div class="equal-margin">
-                <input id='allocationStatusFormView7' class="form-check-input" type="checkbox" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit) || record.transactionType == 'P'" [(ngModel)]="record.suppressHostDeAllocation" (ngModelChange)="suppressHostDeAllocationRecordClick()">
+                <input id='allocationStatusFormView7' class="form-check-input" type="checkbox" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit) || recordSignal().transactionType == 'P'" [ngModel]="recordSignal().suppressHostDeAllocation" (ngModelChange)="onRecordPropertyChange('suppressHostDeAllocation', $event); suppressHostDeAllocationRecordClick()">
                 <label class="form-check-label">
                     {{ vari[0].SUPPRESS_HOST_DEALLOCATION_RECORD }}
                 </label>
@@ -80,22 +80,22 @@
         <div class="col-sm-4">
             <div class="equal-margin">
                 <label>{{ vari[0].DESCRIPTION }}</label>
-                <input id='allocationStatusFormView8' type="text" [disabled]="readOnly || record.rstatus == 'I' || (record.businessUnit && record.businessUnit != userData.businessUnit)" class="form-control input-sm" maxlength="80" [(ngModel)]="record.description" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
+                <input id='allocationStatusFormView8' type="text" [disabled]="readOnlySignal() || recordSignal().rstatus == 'I' || (recordSignal().businessUnit && recordSignal().businessUnit != userData.businessUnit)" class="form-control input-sm" maxlength="80" [ngModel]="recordSignal().description" (ngModelChange)="onRecordPropertyChange('description', $event)" name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DESCRIPTION, 'DESCRIPTION', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:7')">
             </div>
             <div class="equal-margin">
                 <label>{{ vari[0].BUSINESS_UNIT }}</label>
-                <input id='allocationStatusFormView9' type="text" class="form-control input-sm" [disabled]="" [(ngModel)]="record.businessUnit" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" readonly name="none" autocomplete="off"
+                <input id='allocationStatusFormView9' type="text" class="form-control input-sm" [ngModel]="recordSignal().businessUnit" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:8')" >
             </div>
             <div class="equal-margin">
                 <label>{{ vari[0].REVISED_BY}}</label>
-                <input id='allocationStatusFormView10' type="text"  class="form-control input-sm" [disabled]="" [(ngModel)]="record.revisedBy" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" readonly name="none" autocomplete="off"
+                <input id='allocationStatusFormView10' type="text"  class="form-control input-sm" [ngModel]="recordSignal().revisedBy" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:9')" >
             </div>
             <div class="equal-margin">
                 <label>{{ vari[0].DATE_REVISED }}</label>
-                <input id='allocationStatusFormView11' type="text" class="form-control input-sm"  [(ngModel)]="record.revisedAt" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" readonly name="none" autocomplete="off"
+                <input id='allocationStatusFormView11' type="text" class="form-control input-sm" [ngModel]="recordSignal().revisedAt" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e55bbfa983173ac4ba32f9f89e6c20215c9fa940ac4d70856ffefc7cfc6c73b0:10')" >
             </div>
         </div>
