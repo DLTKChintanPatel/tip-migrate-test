@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,10 +12,11 @@ import * as lodash from 'lodash';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { CategoryCodeFormViewState, CategoryCodeFormViewData } from 'src/sm_client/app/interfaces/categoryCodeFormView.interface';
 
 @Component({
 	selector: 'md-category-code-form-view',
@@ -26,7 +27,8 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
@@ -34,13 +36,20 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    record: any;
     vari: any[];
     readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
-    dataChanged: boolean;
-    
+
+    formViewState = signal<CategoryCodeFormViewState>({
+        formData: null,
+        viewOnly: false,
+        dataChanged: false,
+        isNewRecord: false
+    });
+
+    segmentRecord = computed(() => this.formViewState().formData);
+    viewOnly = computed(() => this.formViewState().viewOnly);
+    dataChanged = computed(() => this.formViewState().dataChanged);
+
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -57,9 +66,11 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
             this.initNew();
         }
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -72,7 +83,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            if (!this.segmentRecord.category || this.segmentRecord.category === '') {
+            const currentData = this.formViewState().formData;
+            if (!currentData?.category || currentData.category === '') {
                 this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY"), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveFormData();
@@ -82,66 +94,113 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
             this.cancelChanges();
         });
+
         this.subscribeToEventQueueService(this.domain, "CREATE_RECORD", () => {
             this.initNew();
         });
     }
 
     setUserAccess() {
-        this.viewOnly = false;
-        if (this.segmentRecord && !isNullOrEmpty(this.segmentRecord.category)) {
+        const currentData = this.formViewState().formData;
+        let newViewOnly = false;
+
+        if (currentData && !isNullOrEmpty(currentData.category)) {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = this.domain.screenIsViewOnly ? true : false;
-            this.viewOnly = (this.segmentRecord.rstatus == 'I' || this.domain.screenIsViewOnly);
+            newViewOnly = (currentData.RStatus == 'I' || this.domain.screenIsViewOnly);
         } else {
             this.domain.deleteDisable = true;
             if (this.domain.isNew) {
                 this.domain.createNewDisable = true;
             } else {
                 this.domain.createNewDisable = this.domain.active && !this.domain.screenIsViewOnly ? false : true;
-                this.viewOnly = true;
+                newViewOnly = true;
             }
         }
+
+        this.formViewState.update(current => ({
+            ...current,
+            viewOnly: newViewOnly
+        }));
     }
 
     loadData() {
+        let loadedData: CategoryCodeFormViewData | null = null;
+
         if (this.domain.currentSelectedRecord) {
-            this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        } else {
-            this.segmentRecord = {};
+            loadedData = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
+
+        this.formViewState.set({
+            formData: loadedData,
+            viewOnly: false,
+            dataChanged: false,
+            isNewRecord: this.domain.isNew || false
+        });
+
         this.domain.saveDataDisable = true;
-        this.dataChanged = false;
     }
 
     initNew() {
-        this.segmentRecord = {};
-        this.segmentRecord.businessUnit = this.userData.businessUnit;
-        this.segmentRecord.RStatus = "A";
-        this.segmentRecord.revisedBy = this.userData.loginId;
-        this.segmentRecord.appliesToCa = 'F';
-        this.segmentRecord.appliesToApq = 'F';
-        this.segmentRecord.appliesToFme = 'F';
-        this.segmentRecord.appliesToRsk = 'F';
-        this.segmentRecord.appliesToCm = 'F';
-        this.segmentRecord.appliesToSfe = 'F';
-        this.setAppliesToCheckBox();
+        const newRecord: any = {
+            category: '',
+            categoryDesc: '',
+            businessUnit: this.userData.businessUnit,
+            revisedBy: this.userData.loginId,
+            dateRevised: '',
+            RStatus: "A",
+            appliesToCa: 'F',
+            appliesToApq: 'F',
+            appliesToFme: 'F',
+            appliesToRsk: 'F',
+            appliesToCm: 'F',
+            appliesToSfe: 'F'
+        };
+
+        this.setAppliesToCheckBoxForData(newRecord);
+
+        this.formViewState.set({
+            formData: newRecord,
+            viewOnly: false,
+            dataChanged: false,
+            isNewRecord: true
+        });
+
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
         this.setUserAccess();
     }
 
     saveFormData() {
-        if (isNullOrEmpty(this.segmentRecord.category)) {
+        const currentData = this.formViewState().formData;
+        if (!currentData) return;
+
+        if (isNullOrEmpty(currentData.category)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY_CODE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.segmentRecord.dateRevised = dateToFrmtDateDetailedWithoutAmPm(this.segmentRecord.dateRevised);
-            this.updateRecord(this.segmentRecord, "A", null);
+            const dataToSave = { ...currentData };
+            dataToSave.dateRevised = dateToFrmtDateDetailedWithoutAmPm(dataToSave.dateRevised);
+            this.updateRecord(dataToSave, "A", null);
         }
     }
 
+    onFormDataChange(property: string, value: any): void {
+        this.formViewState.update(current => ({
+            ...current,
+            formData: current.formData ? {
+                ...current.formData,
+                [property]: value
+            } : null
+        }));
+        this.dataModified();
+    }
+
     dataModified() {
-        this.dataChanged = true;
+        this.formViewState.update(current => ({
+            ...current,
+            dataChanged: true
+        }));
+
         this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
@@ -153,39 +212,36 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         }
         this.loadData();
         this.setUserAccess();
-        this.dataChanged = false;
         this.domain.saveDataDisable = true;
     }
 
-    setAppliesToCheckBox() {
+    setAppliesToCheckBoxForData(data: any) {
         switch (this.domain.module) {
             case "CA":
-                this.segmentRecord.appliesToCa = 'T';
+                data.appliesToCa = 'T';
                 break;
             case "APQ":
-                this.segmentRecord.appliesToApq  = 'T';
+                data.appliesToApq  = 'T';
                 break;
             case "FME":
-                this.segmentRecord.appliesToFme  = 'T';
+                data.appliesToFme  = 'T';
                 break;
             case "RSK":
-                this.segmentRecord.appliesToRsk  = 'T';
+                data.appliesToRsk  = 'T';
                 break;
             case "CM":
-                this.segmentRecord.appliesToCm  = 'T';
+                data.appliesToCm  = 'T';
                 break;
             case "SFE":
-                this.segmentRecord.appliesToSfe = 'T';
+                data.appliesToSfe = 'T';
                 break;
         }
     }
 
     cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -204,4 +260,3 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         triStateCheckBoxToggled(event);
     }
 }
-

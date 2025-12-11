@@ -1,12 +1,11 @@
 'use strict';
-import { Component, ViewChild} from '@angular/core';
+import { Component, viewChild, ChangeDetectionStrategy, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { PotentialAreasOfImpactQueryService } from './potentialAreasOfImpactQuery.service';
+import { Router } from '@angular/router';
+import { PotentialAreasOfImpactQueryService } from './potentialAreasOfImpactQuery.service';
 import {PotentialAreasOfImpactDomain} from '../potentialAreasOfImpact.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
@@ -23,41 +22,50 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         TipTrimSpaceModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class PotentialAreasOfImpactQuery extends BaseComponentController {
-    potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PotentialAreasOfImpactDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    constructor(potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService, angularDataService: AngularDataService, 
-        potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("potentialAreasOfImpactQuery", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService, router);
-        
-        this.potentialAreasOfImpactQueryService = potentialAreasOfImpactQueryService;
-        this.angularDataService = angularDataService;
-        this.domain = potentialAreasOfImpactDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
+export class PotentialAreasOfImpactQuery extends BaseComponentController implements OnInit, OnDestroy {
+    queryComponent = viewChild(GenericCodeMaintenanceQueryComponent);
+
+    constructor(readonly potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService, 
+        readonly angularDataService: AngularDataService, readonly domain: PotentialAreasOfImpactDomain, 
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("potentialAreasOfImpactQuery", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
-    queryData() {
-        let params: PotentialAreasOfImpactRequestDTO = {
-            businessUnit: this.userData.businessUnit
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    onQueryDataChange(property: string, value: string): void {
+        this.domain.queryDataSignal.update(q => ({ ...q, [property]: value }));
+    }
+
+    queryData(): void {
+        const params: PotentialAreasOfImpactRequestDTO = {
+            "potAreaOfImpactName": this.domain.queryData.potentialAreasOfImpact,
+            "businessUnit":        this.userData.businessUnit,
+            "rStatus":             this.domain.queryData.active ? "A" : "I",
+            "queryLbu":            this.domain.queryData.usingChildren
         };
 
         this.potentialAreasOfImpactQueryService.getPotentialAreasOfImpactList(params)
             .subscribe(data => {
                 if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.potentialAreasOfImpactList || [];
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    const queryComp = this.queryComponent();
+                    if (queryComp) {
+                        queryComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             });
     }

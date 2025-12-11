@@ -116,35 +116,6 @@ export interface UserData extends Omit<UserLoginResponseDTO, "licenseInfo"> {
     licenseInfo?: LicenseResponseDTO & {
         licenseType?: string;
     };
-    agentOptionsString?: string;
-    agentStatusPk?: number;
-    agentPk?: number;
-    agentServer?: string;
-    agentType?: string;
-    mrpType?: string;
-    interfaceOptions?: any;
-    interfaceType?: string;
-    erpProperties?: any;
-    erpPropertiesString?: string;
-    DbConnUrl?: string;
-    agentOptions?: any;
-    workCenter?: string;
-    SchemaPassword?: string;
-    SchemaName?: string;
-    InterfaceDbType?: string;
-    HostProfileName?: string;
-    timeZoneId?: string;
-    profileName?: string;
-    deleteProfile?: boolean;
-    isCreating?: boolean;
-    revisedBy?: string;
-    dateRevised?: any;
-    mrpVersion?: string;
-    dbConnUrl?: string;
-    interfaceDbType?: string;
-    timeZoneInfo?: any;
-    hostProfileName?: string;
-    notifiTemplt?: string;
 }
 
 export interface GtData {

@@ -603,11 +603,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 	updateViewsSave(): void {
 		// TODO: Fix hlog usage - $log.info('updateViews');
-		this.domain.setIsCaCreating(false);
-		this.domain.setIsCaUpdating(false);
-		if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-			this.unlockCa(this.domain.getCaRecord().casn);
-		}
+		this.caDataWasSaved();
 		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
 		this.forcedProcessCode();
 		this.formatDate();
@@ -1827,11 +1823,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.domain.setHeaderInfo(this.caRecord);
 											this.domain.setCaRecord(this.caRecord);
 											this.domain.caData.caResults = this.caRecord;
-											this.domain.setIsCaUpdating(false);
 											this.navigate(['/app/correctiveaction/caidentification'], {});
+											this.caDataWasSaved();
+											this.navigate(["/app/correctiveaction/caidentification"], {});
 										}
 									}
-									this.caDataCopy = lodash.cloneDeep(this.caData);
+									this.caDataWasSaved();
 									let isautoDisplayPopup82 = shouldCheckAutoDisplay && this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
 									if ((this.domain.addedNewLine || this.domain.firstLetterAdded) && isautoDisplayPopup82 && !isNullOrEmpty(this.caLineItem.caLetter)) {
 										this.domain.firstLetterAdded = false;

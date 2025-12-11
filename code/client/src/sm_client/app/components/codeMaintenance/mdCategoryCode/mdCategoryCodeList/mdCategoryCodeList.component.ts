@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -16,6 +16,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
 import { MDCategoryCodeListService } from './mdCategoryCodeList.service';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { CategoryCodeListState } from 'src/sm_client/app/interfaces/categoryCodeList.interface';
 import * as lodash from 'lodash';
 
 @Component({
@@ -25,47 +26,63 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         GridComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MDCategoryCodeList extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeListService: MDCategoryCodeListService;
     mdCategoryCodeListGridContainer: string;
     mdCategoryCodeListGenericName: string;
-    originalGridData: any[];
     originalGridDataSource: TipGridDataSource<any>;
     domain: MDCategoryCodeDomain;
-    mdCategoryCodeListGridConfig: TipGridConfig<any>;
     mdCategoryCodeGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
+    listState = signal<CategoryCodeListState>({
+        originalGridData: [],
+        gridConfig: null,
+        selectedRecordIndex: -1,
+        deleteDisabled: true,
+        isGridReady: false
+    });
+
+    originalGridData = computed(() => this.listState().originalGridData);
+    mdCategoryCodeListGridConfig = computed(() => this.listState().gridConfig);
+    deleteDisabled = computed(() => this.listState().deleteDisabled);
+
     constructor(mdCategoryCodeListService: MDCategoryCodeListService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
         super("mdCategoryCodeList", mdCategoryCodeListService,angularDataService, messageDialogBoxService,navigationService, mdCategoryCodeDomain, tipSharedService, router);
         this.mdCategoryCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_CONTAINER;
         this.mdCategoryCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.MD_CATEGORY_CODE_LIST_GRID_GENERIC_NAME;
         this.mdCategoryCodeListService = mdCategoryCodeListService;
-        this.originalGridData = [];
         this.domain = mdCategoryCodeDomain;
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
+        this.initializeListState();
+
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
-            this.mdCategoryCodeListGridConfig = this.listGetGridConfig();
+            this.updateGridConfig();
         });
+
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
     }
+
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
         this.mdCategoryCodeGridHelper = new GridHelper(this.angularDataService, this.mdCategoryCodeListGridContainer, this.mdCategoryCodeListGenericName, this.dataGrid.getGridInstance());
@@ -77,22 +94,52 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
             this.domain.setCurrentMDCategoryCodeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
             this.domain.setCurrentRecordIndex.bind(this.domain)
-        )
+        );
         this.loadData();
+        this.listState.update(current => ({
+            ...current,
+            isGridReady: true
+        }));
+    }
+
+    private initializeListState(): void {
+        const gridData = this.domain.originalGridData && this.domain.originalGridData.length > 0
+            ? this.domain.originalGridData
+            : [];
+
+        this.listState.set({
+            originalGridData: gridData,
+            gridConfig: null,
+            selectedRecordIndex: this.domain.currentRecordIndex || -1,
+            deleteDisabled: true,
+            isGridReady: false
+        });
+    }
+
+    private updateGridConfig(): void {
+        const config = this.listGetGridConfig();
+        this.listState.update(current => ({
+            ...current,
+            gridConfig: config
+        }));
     }
 
     loadData() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
-            this.originalGridData = this.domain.originalGridData;
-        } else {
-            this.originalGridData = [];
-            this.domain.originalGridData = [];
-        }
-        this.mdCategoryCodeListGridConfig = this.listGetGridConfig();
+        const gridData = this.domain.originalGridData && this.domain.originalGridData.length > 0
+            ? this.domain.originalGridData
+            : [];
+
+        this.listState.update(current => ({
+            ...current,
+            originalGridData: gridData
+        }));
+
+        this.domain.originalGridData = gridData;
+        this.updateGridConfig();
     }
 
     listGetGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.mdCategoryCodeListGridContainer,true); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.mdCategoryCodeListGridContainer,true);
         gridConfig.columns = this.mdCategoryCodeListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -107,20 +154,23 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
             e.component.beginUpdate();
             superOnContentReady(e);
             this.originalGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true, // to enforce at least one record is selected in the grid
-                changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
+                forceSelection: true,
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             });
-		// execute other operations if needed
             e.component.endUpdate();
-		// After all the update, store the state for persistence
             this.originalGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            this.domain.deleteDisable = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
+            const isDeleteDisabled = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
+            this.domain.deleteDisable = isDeleteDisabled;
+            this.listState.update(current => ({
+                ...current,
+                deleteDisabled: isDeleteDisabled
+            }));
         };
 
         gridConfig.onRowClick = (e) => {
@@ -130,10 +180,19 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                    this.domain.deleteDisable = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
+
+                    const isDeleteDisabled = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
+                    this.domain.deleteDisable = isDeleteDisabled;
+
+                    this.listState.update(current => ({
+                        ...current,
+                        selectedRecordIndex: this.domain.currentRecordIndex,
+                        deleteDisabled: isDeleteDisabled
+                    }));
                 }
             }
         };
+
         gridConfig.stateStoring = this.mdCategoryCodeGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.mdCategoryCodeGridHelper.getToolBarConfig(gridConfig.columns);
 
@@ -141,9 +200,10 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
     }
 
     changeSelectedRow() {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
-        GridHelper.scrollToSelectedListRowStandard(dataGrid);
+        if (this.domain.dataGrid) {
+            let dataGrid = this.domain.dataGrid.getGridInstance();
+            dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+            GridHelper.scrollToSelectedListRowStandard(dataGrid);
+        }
     }
 }
-
