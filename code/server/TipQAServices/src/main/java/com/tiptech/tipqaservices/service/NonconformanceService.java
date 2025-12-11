@@ -4835,8 +4835,8 @@ public class NonconformanceService {
             return response;
         }
 
-        BaseDTO validateDeptRespDTO = validateDepartmentResponsibleNotDefault(nonconformObj.getNcsn(), req.getBusinessUnit());
-            if (!isNullorEmpty(validateDeptRespDTO.getMessage())) {
+        BaseDTO validateDeptRespDTO = validateDepartmentResponsibleNotDefault(nonconformObj.getNcsn(), req.getBusinessUnit(), ncTypeHistObj, originalStatus);
+        if (!isNullorEmpty(validateDeptRespDTO.getMessage())) {
             setMessage(response, validateDeptRespDTO);
             return response;
         }
@@ -5209,9 +5209,12 @@ public class NonconformanceService {
 
     }
 
-    private BaseDTO validateDepartmentResponsibleNotDefault(long ncsn, String businessUnit) {
+    private BaseDTO validateDepartmentResponsibleNotDefault(long ncsn, String businessUnit, NcTypeHistDTO ncTypeHistObj, NonconformanceStatus originalStatus) {
         BaseDTO validationResult = new BaseDTO();
         try {
+            if (!isPopup13Required(ncTypeHistObj, originalStatus)) {
+                return validationResult;
+            }
             List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncsn, businessUnit);
             List<Ncline> nclineList = null;
             if(isNull(nclineDList) || nclineDList.isEmpty()){
@@ -5259,8 +5262,19 @@ public class NonconformanceService {
         return validationResult;
     }
 
+    private boolean isPopup13Required(NcTypeHistDTO ncTypeHistObj, NonconformanceStatus status) {
+        if (ncTypeHistObj == null || status == null) {
+            return false;
+        }
 
-
+        return switch (status) {
+            case NEW, SPR -> "T".equals(ncTypeHistObj.getFrcCmpltNewPop());
+            case WPD -> "T".equals(ncTypeHistObj.getFrcCmpltPrePop());
+            case WD, WCL, CLS -> "T".equals(ncTypeHistObj.getFrcCmpltDisPop());
+            case WCA -> "T".equals(ncTypeHistObj.getFrcCmpltDisPop()) || "T".equals(ncTypeHistObj.getFrcCmpltCaPop());
+            default -> false;
+        };
+    }
 
     public void setMessage(BaseDTO response, BaseDTO newResponse) {
         String message = newResponse.getMessage();
