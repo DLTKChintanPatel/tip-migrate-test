@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, OnDestroy, ViewChild, signal} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';import { CaTaskPlanTemplateQueryService } from './caTaskPlanTemplateQuery.service';
@@ -26,26 +26,27 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaTaskPlanTemplateDomain;
+    vari = signal<any[]>([]);
+    domain = signal<CaTaskPlanTemplateDomain>(null);
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
-        caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router ) {
+    constructor(caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService, angularDataService: AngularDataService,
+        caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef ) {
         super("caTaskPlanTemplateQuery", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService, router);
         this.caTaskPlanTemplateQueryService = caTaskPlanTemplateQueryService;
         this.angularDataService = angularDataService;
-        this.domain = caTaskPlanTemplateDomain;
+        this.domain.set(caTaskPlanTemplateDomain);
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
+        this.vari.set(this.angularDataService.languageObject);
     }
 
     ngOnInit(): void {
@@ -59,9 +60,9 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
     getQueryData() {
         let params: CaTemplateNameListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "templateName": this.domain.queryData.templateName,
-            "templateDesc": this.domain.queryData.templateDesc,
-            "queryLbu":     this.domain.queryData.usingChildren,
+            "templateName": this.domain().queryData.templateName,
+            "templateDesc": this.domain().queryData.templateDesc,
+            "queryLbu":     this.domain().queryData.usingChildren,
         };
         this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params)
             .subscribe(data => {
@@ -72,11 +73,17 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
                     data.templateNameList.forEach(item => {
                         item.dateModified = dateToFrmtDate(frmtDateToDate(item.dateModified));
                     });
-                    this.domain.originalGridData = lodash.get(data, 'templateNameList', []);
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = null;
+                    this.domain().originalGridData = lodash.get(data, 'templateNameList', []);
+                    this.domain().currentRecordIndex = 0;
+                    this.domain().currentSelectedRecord = null;
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    this.cdr.markForCheck();
                 }
             });
+    }
+
+    onQueryDataChange(property: string, event: any): void {
+        this.domain().queryData[property] = event;
+        this.cdr.markForCheck();
     }
 }
