@@ -89,7 +89,6 @@ import { SupplierStatusModule } from "./supplierStatus/supplierStatus.module";
 import { StandardTextModule } from "./standardText/standardText.module";
 import { KeyWordModule } from "./keyWord/keyWord.module";
 import { AssetStatusModule } from "./assetStatus/assetStatus.module";
-import { ApqVoidModule } from "./apqVoid/apqVoid.module";
 import { FmeVoidModule } from "./fmeVoid/fmeVoid.module";
 import { AllocationStatusModule } from "./allocationStatus/allocationStatus.module";
 import { InventoryStatusModule } from "./inventoryStatus/inventoryStatus.module";
@@ -223,7 +222,6 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         SupplierStatusModule,
         KeyWordModule,
         AssetStatusModule,
-        ApqVoidModule,
         FmeVoidModule,
         AllocationStatusModule,
         InventoryStatusModule,
