@@ -21,6 +21,7 @@ import { SiInitiateResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
 import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 
 @Component({
     selector: 'source-identification',
@@ -31,7 +32,9 @@ import { DxChartModule } from 'devextreme-angular/ui/chart';
         FormsModule,
         TipInfoDrilldownComponent,
         DxChartModule,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipUiSortableComponent,
+        TipQaUiComponent
     ]
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
@@ -77,7 +80,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'SI_RECORD_CHANGED', () => {
-            this.router.navigate([this.convertStateToRoute(this.stateName)]).then(() => window.location.reload());
+             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(),  {});
             this.activate();
         } );
     }
@@ -418,7 +421,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received Selected Row Data: ', data );
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                    this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.setDomainData( data );
                     this.siResultData = data;

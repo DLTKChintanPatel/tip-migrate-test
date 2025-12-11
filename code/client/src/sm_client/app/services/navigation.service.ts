@@ -29,7 +29,7 @@ import { StateInfo, StateInfoService } from '../common/stateInfoService/stateInf
  * const params = navigationService.getCurrentParams();
  * 
  * Legacy state name to route conversion (for compatibility)
- * const route = this.convertStateToRoute('app.nonconformance.list');
+ * const route = '/app/nonconformance/list';
  *
  * 
  * Integration Notes:

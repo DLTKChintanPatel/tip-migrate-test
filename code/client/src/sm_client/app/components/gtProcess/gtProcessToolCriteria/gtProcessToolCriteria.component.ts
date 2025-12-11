@@ -1549,7 +1549,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         });
                         break;
                     } else {
-                        if (!transitionInfo.goingToState.includes("app.gtprocess")) {
+                        if (!transitionInfo.goingToState.includes("/app/gtprocess")) {
                             this.clearStatusList();
                         }
                     }
