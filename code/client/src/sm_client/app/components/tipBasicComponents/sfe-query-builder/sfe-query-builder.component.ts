@@ -411,7 +411,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getSetup(): Promise<boolean> {
         return firstValueFrom(this.angularDataService.getSFQuerySetup()).then(data => {
             if (data?.message) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { queryParams: { "data": data.message } });
                 return false;
             } else {
                 this.setupWO = data?.woSetup;
@@ -520,7 +520,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getUserSavedQueries(eid?: number): Promise<void> {
         return firstValueFrom(this.angularDataService.getSFSavedQueries()).then(data => {
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 if (data.securityGroupList) {
                     this.prepareAllowedSecGrpList(data.securityGroupList);
