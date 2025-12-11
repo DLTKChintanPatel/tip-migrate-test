@@ -98,7 +98,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
 
     getNcTypeList ( refresh? ) {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.navigationService.getCurrentState().name.includes("app.nctypesetup") || refresh) {
+        if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.navigationService.getCurrentState().name.includes("/app/nctypesetup") || refresh) {
             this.ncTypeSetupNcTypeListService.getNcTypeList()
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );

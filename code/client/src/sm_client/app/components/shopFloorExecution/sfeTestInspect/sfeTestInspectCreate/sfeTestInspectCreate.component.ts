@@ -876,7 +876,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         };
 
         setTimeout(() => {
-            this.navigateToCreateNC(null, nonconformanceListDto, null, null, 'app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate');
+            this.navigateToCreateNC(null, nonconformanceListDto, null, null, '/app/shopfloorexecution/sfetestinspect/sfetestinspectnccreate');
             this.skipRetestValidation = false;
         }, 250);
     }

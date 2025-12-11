@@ -204,7 +204,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                     this.navigate(['error'], { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList.filter( (obj) => {
-                        if (this.tipSharedService.stateInfoService.getPreviousState().includes('app.testinspect')) {
+                        if (this.tipSharedService.stateInfoService.getPreviousState().includes('/app/testinspect')) {
                             if (obj.appliesToSn == 'T') {
                                 return obj;
                             }

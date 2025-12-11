@@ -93,7 +93,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
 
         this.screenIsViewOnly = true;
         if ( !isNullOrEmptyZeroAsNotNull(this.userData.suppliers) && lodash.size(this.userData.suppliers) > 0 ) {
-            this.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getPreviousState())]);
+            this.navigate([this.tipSharedService.stateInfoService.getPreviousState()]);
         } else {
         //if((this.userData.menuAccessMap.CHfrmChProcess65 && this.userData.menuAccessMap.CHfrmChProcess65!='N')){
             if ( this.vari ) {
@@ -231,8 +231,8 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
-                if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) 
-                    || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) 
+                if ( ( !transitionInfo.goingToState.includes( "/app/complainthandling" ) 
+                    || transitionInfo.goingToState.includes( "/app/complainthandling/chlist" ) ) 
                     && this.domain.chData?.chRecord?.chsn ) {
                     super.unlockCh( this.domain.chData.chRecord.chsn );
                 }

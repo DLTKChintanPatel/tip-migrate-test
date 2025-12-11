@@ -1255,7 +1255,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         "snSetup":        this.snSetup,
                         "snPwadmin":      this.snPwadmin,
                         "accessType":     "E",
-                        "stateToReturn":  "app.receivinginspection.nontraceableresult"
+                        "stateToReturn":  "/app/receivinginspection/nontraceableresult"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
                         this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);

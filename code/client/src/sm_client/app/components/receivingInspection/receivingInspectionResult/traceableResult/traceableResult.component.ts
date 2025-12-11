@@ -1158,7 +1158,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "snSetup":        this.snSetup,
             "snPwadmin":      this.snPwadmin,
             "accessType":     "E",
-            "stateToReturn":  "app.receivinginspection.traceableresult"
+            "stateToReturn":  "/app/receivinginspection/traceableresult"
         };
         this.navigate(['/app/traceableconfiguration/tcdetail'], params);
     }
