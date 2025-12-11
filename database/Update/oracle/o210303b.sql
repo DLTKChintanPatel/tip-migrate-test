@@ -87,14 +87,31 @@ BEGIN
       END;
 
       q_fiield_id := q_fiield_id + 1;
-	  
+
+	  -- Conditional logic for renamed column: MRP_ROUTE_REV → ROUTING_REVISION
+	  DECLARE
+	    v_use_new_names NUMBER := 0;
+	    v_db_field VARCHAR2(100);
 	  BEGIN
-        INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER) 
-		VALUES (q_fiield_id, 'MRP_REVISION', 'SFE_DS_EXP_GRP', 'text', 'G_WORK_ORDERS.MRP_ROUTE_REV', 'T');
-      EXCEPTION
-        WHEN DUP_VAL_ON_INDEX THEN
-          NULL;
-      END;
+	    SELECT COUNT(*) INTO v_use_new_names
+	    FROM user_tab_columns
+	    WHERE table_name = 'G_WORK_ORDERS' AND column_name = 'ROUTING_REVISION';
+
+	    IF v_use_new_names > 0 THEN
+	      v_db_field := 'G_WORK_ORDERS.ROUTING_REVISION';
+	    ELSE
+	      v_db_field := 'G_WORK_ORDERS.MRP_ROUTE_REV';
+	    END IF;
+
+	    BEGIN
+	      Execute Immediate
+	      'INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
+	       VALUES (' || q_fiield_id || ', ''MRP_REVISION'', ''SFE_DS_EXP_GRP'', ''text'', ''' || v_db_field || ''', ''T'')';
+	    EXCEPTION
+	      WHEN DUP_VAL_ON_INDEX THEN
+	        NULL;
+	    END;
+	  END;
       
       BEGIN
         INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME)
