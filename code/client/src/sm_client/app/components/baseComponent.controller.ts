@@ -1891,7 +1891,7 @@ class BaseComponentController {
             }
             if (workFlowTab == this.enums.MODULE_NAME.SFE) {
                 if (!isNullOrEmpty(sfeLoadUrl)) {
-                    this.navigate([this.convertStateToRoute(sfeLoadUrl)]);
+                    this.navigate([sfeLoadUrl]);
                 } else {
                     this.navigate(['/app/shopfloorexecution/sfelist'], { "data": this.lang().NOT_AUTHORIZED_ANY_PAGE } );
                 }

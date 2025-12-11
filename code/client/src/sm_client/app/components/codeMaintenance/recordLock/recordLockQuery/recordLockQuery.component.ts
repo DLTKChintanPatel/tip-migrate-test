@@ -46,7 +46,8 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         this.domain = recordLockDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.recordlock')) {
+
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/recordlock')) {
             this.domain.clear();
         }
     }

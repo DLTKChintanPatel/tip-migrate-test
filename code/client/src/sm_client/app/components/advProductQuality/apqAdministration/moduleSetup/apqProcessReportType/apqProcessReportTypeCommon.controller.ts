@@ -132,9 +132,9 @@ export class ApqProcessReportTypeCommonController extends BaseComponentControlle
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.apqprocessreporttype.apqprocessreporttypeintroduction',
-            'app.apqprocessreporttype.apqprocessreporttypegeneral',
-            'app.apqprocessreporttype.apqprocessreporttypebodyandclosing'
+            '/app/apqprocessreporttype/apqprocessreporttypeintroduction',
+            '/app/apqprocessreporttype/apqprocessreporttypegeneral',
+            '/app/apqprocessreporttype/apqprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

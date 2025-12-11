@@ -3575,7 +3575,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.navigate([this.convertStateToRoute(goingToState)], goingToStateParams)
+                        this.navigate([goingToState], goingToStateParams)
                     });
                     return false;
                 } else {

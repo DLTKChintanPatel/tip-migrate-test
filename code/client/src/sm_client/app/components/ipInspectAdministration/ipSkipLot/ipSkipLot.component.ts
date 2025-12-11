@@ -50,7 +50,7 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
             this.domain.isScreenReadOnly = true;
         }
 
-        if (isNullOrEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
+        if (isNullOrEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('/app/ipskiplot')) {
             this.getIpGlobalSetupParam();
         }
     }

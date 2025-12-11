@@ -168,7 +168,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
         });
@@ -186,7 +186,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
         });
@@ -1591,7 +1591,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

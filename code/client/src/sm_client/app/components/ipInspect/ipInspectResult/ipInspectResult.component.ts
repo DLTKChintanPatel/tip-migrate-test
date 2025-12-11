@@ -432,7 +432,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.ipInspectResultNonTraceGridConfig = this.getIpInspectResultNonTraceGridConfig( this.lang() );
 
             if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0
-                && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")
+                && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")
                 && this.tipSharedService.navigationService.getCurrentParams().isHistoryModalOpen) {
                 this.openIpNcHist();
             }
@@ -3575,7 +3575,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "ipsn":       this.domain.inspectDetails.ipRec.ipsn,
             "accessType": "E",
             "stateToReturn": this.fromState.indexOf('shopfloorexecution') !== -1 ?
-                'app.shopfloorexecution.sfeipinspectresult' : 'app.ipinspect.ipinspectresult'
+                '/app/shopfloorexecution/sfeipinspectresult' : '/app/ipinspect/ipinspectresult'
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
             this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);

@@ -132,9 +132,9 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
     checkShouldPreventStateChange(leavingState, goingToState) {
         let shouldPreventStateChange = false;
         let allowedState = [
-            'app.chprocessreporttype.chprocessreporttypeintroduction',
-            'app.chprocessreporttype.chprocessreporttypegeneral',
-            'app.chprocessreporttype.chprocessreporttypebodyandclosing'
+            '/app/chprocessreporttype/chprocessreporttypeintroduction',
+            '/app/chprocessreporttype/chprocessreporttypegeneral',
+            '/app/chprocessreporttype/chprocessreporttypebodyandclosing'
         ];
         if (allowedState.indexOf(leavingState) != -1) {
             shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);

@@ -17,6 +17,7 @@ export interface mdPwadminExtended extends Omit<MdPwadmin, mdPwadminBooleanKeys>
 
 @Component({
     selector: 'master-data-module',
+    standalone: true,
     templateUrl: './masterDataModule.html'
 })
 export class MasterDataModuleComponent {

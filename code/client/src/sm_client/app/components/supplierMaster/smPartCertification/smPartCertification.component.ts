@@ -126,7 +126,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -137,7 +137,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
 
@@ -153,7 +153,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -164,7 +164,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
 

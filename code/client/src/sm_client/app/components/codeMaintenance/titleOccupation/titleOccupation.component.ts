@@ -43,7 +43,7 @@ export class TitleOccupation extends TitleOccupationCommonController implements 
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
-        if (!tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.titleoccupation")) {
+        if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/titleoccupation")) {
             this.domain.clear();
         }
     }

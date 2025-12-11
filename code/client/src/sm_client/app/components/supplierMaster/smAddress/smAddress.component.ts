@@ -1461,7 +1461,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
                                 this.cancelAddress();
-                                this.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

@@ -228,7 +228,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.setSiStateData( this.siState );
             this.domain.chData.chRecord.isChViewOnly = false;
-        } else if ( this.previousStateName == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+        } else if ( this.previousStateName == "/app/shopfloorexecution/sfeipinspect/sfeipinspectresult" ) {
             this.domain.setChData( this.stateParams.chData );
             this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
             this.domain.chData.chRecord.isChViewOnly = false;
@@ -2074,7 +2074,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     }
                     $log.info( "goingtostate=", transitionInfo.goingToState );
                     // this.saveData();
-                    if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
+                    if ( ( !transitionInfo.goingToState.includes( "/app/complainthandling" ) || transitionInfo.goingToState.includes( "/app/complainthandling/chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                         super.unlockCh( this.chRecord.chsn );
                     } else {
                         // this.updateMemosTextForLetter();

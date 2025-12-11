@@ -985,7 +985,6 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     changeState(): void {
         if (this.ncRecord.ncStatus == 'CLS') {
-            // this.router.navigate(['/app/nonconformance/ncclosure']).then(() => window.location.reload());
             this.clearSelectedLetterAndLine();
             super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": false }, true );
             if (this.siState == "/app/sourceinspection/sourcenccriteriaselect") {

@@ -59,7 +59,7 @@ export class PersonnelIdFindFormComponent implements OnInit {
         this.prepareGridInfo();
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.ignoreFld = "";
-        if (lodash.get(this.stateInfoService.getTransitionInfo(),"currentState","").includes("app.accesscontrol.loginid")) {
+        if (lodash.get(this.stateInfoService.getTransitionInfo(),"currentState","").includes("/app/accesscontrol/loginid")) {
             this.ignoreFld = "LOGINID";
         }
     }

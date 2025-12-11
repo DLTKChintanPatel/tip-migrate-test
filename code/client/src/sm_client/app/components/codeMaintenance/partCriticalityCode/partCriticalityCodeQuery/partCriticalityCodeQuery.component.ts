@@ -43,7 +43,8 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         this.domain = partCriticalityCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.partcriticalitycode')) {
+
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/partcriticalitycode')) {
             this.domain.clear();
             this.setAccess();
         }

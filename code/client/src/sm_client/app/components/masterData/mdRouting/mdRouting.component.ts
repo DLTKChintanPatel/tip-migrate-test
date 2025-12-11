@@ -148,7 +148,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     }
 
     isHidden() {
-        if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdrouting.mdroutingquery' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdrouting.mdroutinglist') {
+        if (this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdrouting/mdroutingquery' || this.tipSharedService.stateInfoService.getCurrentState() == '/app/masterdata/mdrouting/mdroutinglist') {
             return true;
         } else {
             return false;
@@ -157,7 +157,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     // TFS-2093935-JMW-0003.01: Check if current tab is Query tab
     isQueryTab() {
-        return this.tipSharedService.stateInfoService.getCurrentState() === 'app.masterdata.mdrouting.mdroutingquery';
+        return this.tipSharedService.stateInfoService.getCurrentState() === '/app/masterdata/mdrouting/mdroutingquery';
     }
 
     setRecord(routingRecord: any, navigateToRecord = false): void {
@@ -260,9 +260,9 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     isNavigationHidden(): boolean {
         const currentState = this.tipSharedService.stateInfoService.getCurrentState();
         // Hide navigation on list, query, and initial routing state
-        if (currentState === 'app.masterdata.mdrouting.mdroutinglist' ||
-            currentState === 'app.masterdata.mdrouting.mdroutingquery' ||
-            currentState === 'app.masterdata.mdrouting') {
+        if (currentState === '/app/masterdata/mdrouting/mdroutinglist' ||
+            currentState === '/app/masterdata/mdrouting/mdroutingquery' ||
+            currentState === '/app/masterdata/mdrouting') {
             return true;
         }
         return false;

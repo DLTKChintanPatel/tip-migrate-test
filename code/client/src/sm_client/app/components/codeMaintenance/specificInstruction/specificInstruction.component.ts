@@ -447,7 +447,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
             };
         }
-        this.navigate([this.convertStateToRoute(state)], stateParams);
+        this.navigate([state], stateParams);
     }
 
     getStateInfoForOpCodeRedirection() : StateInfoObjectType {

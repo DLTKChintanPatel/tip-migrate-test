@@ -671,7 +671,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     }
 
     validatePopupDataBeforeSaving(): Promise<boolean> {
-        if(this.tipSharedService.stateInfoService.getCurrentState() == "app.nctypesetup.nctypesetuppopup") {
+        if(this.tipSharedService.stateInfoService.getCurrentState() == "/app/nctypesetup/nctypesetuppopup") {
             return Promise.resolve(true);
         }
 

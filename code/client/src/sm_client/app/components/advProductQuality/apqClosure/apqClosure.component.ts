@@ -181,7 +181,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     initializeUILayout(): void {
         this.loadUILayout().then(() => {
             this.initUISortingOptions();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.generalView);
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             if (this.isFromUIConfig) {
@@ -270,10 +270,10 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     removeFieldsFromAdminDrawerView() {
         let removableFields = this.getRemovableFieldsFromAdminDrawer();
-        let removeElement = this.adminDrawerView.find(item => Object.keys(removableFields).includes(item.id));
-        let index = this.adminDrawerView.indexOf(removeElement);
+        let removeElement = this.adminDrawerView().find(item => Object.keys(removableFields).includes(String(item.id)));
+        let index = this.adminDrawerView().indexOf(removeElement);
         if (!isNullOrEmpty(removeElement) && index > -1) {
-            this.adminDrawerView.splice(index, 1);
+            this.adminDrawerView.update(list => list.toSpliced(index, 1));
             this[removableFields[removeElement.id]].push(removeElement);
         }
     }
@@ -317,7 +317,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     processUILayoutString(uiLayoutObj) {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
-        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView(), this.generalView ]);
         let viewList = [ 'adminDrawerView', 'generalView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
@@ -335,7 +335,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
     
     getCombinedArrayOfAllSection(): TipQaUiElement[][] {
-        return [ this.adminDrawerView, this.generalView ];
+        return [ this.adminDrawerView(), this.generalView ];
     }
 
     initializeApqClosureFields(): void {
@@ -345,7 +345,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
         let uiLayoutString = stringifyWithCircularReference(uiLayout);
@@ -466,7 +466,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [];
+        this.adminDrawerView.set([]);
         this.generalView = [
             {
                 "id":                      "whoModified",
@@ -541,7 +541,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             }
         ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
-            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView());
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {

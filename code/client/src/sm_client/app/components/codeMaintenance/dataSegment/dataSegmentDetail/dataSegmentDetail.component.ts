@@ -898,7 +898,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.domain.deleteDisable = false;
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
-                        this.navigate([this.convertStateToRoute(this.redirectToState)]);
+                        this.navigate([this.redirectToState]);
                     }
                 }
             });
@@ -1264,7 +1264,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.navigate([this.convertStateToRoute(this.redirectToState)]);
+                    this.navigate([this.redirectToState]);
                 }
             }
         });
@@ -1360,7 +1360,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.navigate([this.convertStateToRoute(this.redirectToState)]);
+                    this.navigate([this.redirectToState]);
                 }
             }
         });

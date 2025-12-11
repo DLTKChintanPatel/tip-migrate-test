@@ -1083,9 +1083,9 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 case "stateChange":
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
-                            (transitionInfo.goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
-                            (transitionInfo.goingToState != "app.gtmaster.gtmastercalibration") &&
-                            (transitionInfo.goingToState != "app.gtmaster.gtmasteridentification")) ||
+                            (transitionInfo.goingToState != "/app/gtmaster/gtmasterpropertyrecord") &&
+                            (transitionInfo.goingToState != "/app/gtmaster/gtmastercalibration") &&
+                            (transitionInfo.goingToState != "/app/gtmaster/gtmasteridentification")) ||
                             (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;

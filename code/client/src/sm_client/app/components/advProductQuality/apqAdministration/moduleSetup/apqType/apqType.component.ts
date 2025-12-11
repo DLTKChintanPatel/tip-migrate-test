@@ -61,7 +61,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     activate() {
         super.activate();
-        if (!this.navigationService.getCurrentState().name.includes('app.apqtype.apqtypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('/app/apqtype/apqtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }

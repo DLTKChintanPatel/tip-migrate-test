@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, viewChild, AfterViewInit, ChangeDetectionStrategy, signal, ChangeDetectorRef } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InventoryStatusListService } from './inventoryStatusList.service';
@@ -23,26 +23,24 @@ import { Router } from '@angular/router';
 	selector: 'inventory-status-list',
 	templateUrl: './inventoryStatusList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceListComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inventoryStatusListService: InventoryStatusListService;
     domain: InventoryStatusDomain;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    gridInfoSignal = signal<CodeMaintenanceGridInfo<TempEmptyModel>>({});
+    codeMaintenanceListComponent = viewChild(GenericCodeMaintenanceListComponent);
 
     constructor(inventoryStatusListService: InventoryStatusListService, angularDataService: AngularDataService,
         inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
         super("inventoryStatusList", angularDataService, navigationService, inventoryStatusDomain, tipSharedService, router);
 
         this.inventoryStatusListService = inventoryStatusListService;
-
-        // Add your grid container and generic name.
-        this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_GRID_CONTAINER;
-        this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_GRID_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain = inventoryStatusDomain;
         this.angularDataService = angularDataService;
@@ -50,17 +48,31 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
     
     ngOnInit(): void {
         super.onInit();
+        this.gridInfoSignal.update(info => ({
+            ...info,
+            gridContainer: GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_GRID_CONTAINER,
+            gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_STATUS_GRID_GENERIC_NAME
+        }));
+        this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
+            this.prepareGridInfo();
+        });
     }
     
     ngAfterViewInit() {
         this.queryData().then(()=> {
-            // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-            this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, InventoryStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-                this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-                this.inventoryStatusListService.getListGridColumns(this.lang()), 
-                this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+            this.prepareGridInfo();
         });
+    }
 
+    prepareGridInfo(): void {
+        const listComp = this.codeMaintenanceListComponent();
+        if (listComp) {
+            this.gridInfoSignal.set(GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, InventoryStatusDomainEventTypes>(this.gridInfoSignal(), this.angularDataService, this.domain,
+                listComp.changeSelectedRow.bind(listComp),
+                this.inventoryStatusListService.getListGridColumns(this.lang()),
+                listComp.navToTab.bind(listComp)));
+            this.cdr.markForCheck();
+        }
     }
 
     ngOnDestroy(): void {
@@ -93,6 +105,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = {};
                     }
+                    this.cdr.markForCheck();
                     resolve();
                 } );
             });

@@ -371,11 +371,11 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     navigateToPage(pageName, params, reloadPage) {
-        let pagePath = 'app.cmvoid.' + pageName;
+        let pagePath = '/app/cmvoid/' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: { ...params, "reload": pagePath } }).then(() => window.location.reload());
+            this.navigateWithReload(pagePath,  { ...params, "reload": pagePath });
         } else {
-            this.router.navigate([this.convertStateToRoute(pagePath)], { queryParams: params });
+            this.navigateWithReload(pagePath,  params);
         }
     }
 

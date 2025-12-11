@@ -39,7 +39,11 @@ export class MDCategoryCode extends MDCategoryCodeCommonController implements On
         deleteDisabled: true,
         saveDisabled: true,
         isInactive: false,
-        canReactivate: false
+        canReactivate: false,
+        screenIsViewOnly: false,
+        active: true,
+        currentSelectedRecord: null,
+        currentUserBusinessUnit: ''
     });
 
     allowPrev = computed(() => this.containerState().allowPrev);
@@ -74,19 +78,23 @@ export class MDCategoryCode extends MDCategoryCodeCommonController implements On
     }
 
     private updateContainerState(): void {
-        const isInactive = this.domain.currentSelectedRecord?.RStatus === 'I';
+        const isInactive = this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'I';
         const canReactivate = isInactive &&
                               !this.domain.screenIsViewOnly &&
-                              this.domain.currentSelectedRecord?.businessUnit === this.userData.businessUnit;
+                              this.domain.currentSelectedRecord.businessUnit === this.userData.businessUnit;
 
         this.containerState.set({
-            allowPrev: this.allowPrev(),
-            allowNext: this.allowNext(),
+            allowPrev: super.allowPrev(),
+            allowNext: super.allowNext(),
             createNewDisabled: this.domain.createNewDisable,
             deleteDisabled: this.domain.deleteDisable,
             saveDisabled: this.domain.saveDataDisable,
             isInactive: isInactive,
-            canReactivate: canReactivate
+            canReactivate: canReactivate,
+            screenIsViewOnly: this.domain.screenIsViewOnly,
+            active: this.domain.active,
+            currentSelectedRecord: this.domain.currentSelectedRecord,
+            currentUserBusinessUnit: this.userData.businessUnit
         });
     }
 

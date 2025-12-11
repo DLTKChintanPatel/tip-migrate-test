@@ -90,7 +90,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     }
 
 	areNavigationButtonsHidden(): boolean {
-       return this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonneltoskillrelation.tmpersonneltoskillrelationlist";
+       return this.tipSharedService.stateInfoService.getCurrentState() == "/app/trainingmanagement/tmpersonneltoskillrelation/tmpersonneltoskillrelationlist";
     }
 
 	canNavigate(): boolean {
