@@ -12,9 +12,11 @@
                         <input id='imSetup1' class="form-control" type="text" value="{{domain?.currentSelectedRecord?.revision}}" readonly
                            name="none" autocomplete="off"
                            (focus)="helpModalListener(vari[0].REVISION, 'Revision', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:0')"/>
-                        <span *ngIf="domain?.currentSelectedRecord?.revision == domain?.latestRevisionSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 6%; top: 47%;">
-                            <i class="glyphicon glyphicon-download-alt noMargin"></i>
-                        </span>
+                        @if (domain?.currentSelectedRecord?.revision == domain?.latestRevisionSn) {
+                            <span class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 6%; top: 47%;">
+                                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                            </span>
+                        }
                     </div>
                 </div>
                 <div class="col-md-3">

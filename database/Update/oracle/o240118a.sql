@@ -29,15 +29,30 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	
-		
+
+		-- Conditional logic for renamed column: MRP_ROUTE_REV → ROUTING_REVISION
+		DECLARE
+		  v_use_new_names NUMBER := 0;
+		  v_alter_sql VARCHAR2(200);
+		BEGIN
+		  SELECT COUNT(*) INTO v_use_new_names
+		  FROM user_tab_columns
+		  WHERE table_name = 'G_WORK_ORDERS_AUDIT' AND column_name = 'ROUTING_REVISION';
+
+		  IF v_use_new_names > 0 THEN
+		    v_alter_sql := 'ALTER TABLE G_WORK_ORDERS_AUDIT MODIFY ROUTING_REVISION VARCHAR2(20 char)';
+		  ELSE
+		    v_alter_sql := 'ALTER TABLE G_WORK_ORDERS_AUDIT MODIFY MRP_ROUTE_REV VARCHAR2(20 char)';
+		  END IF;
+
 			--G_WORK_ORDERS_AUDIT
 			BEGIN
-				Execute IMMEDIATE 'ALTER TABLE G_WORK_ORDERS_AUDIT MODIFY MRP_ROUTE_REV VARCHAR2(20 char)';
+				Execute IMMEDIATE v_alter_sql;
 			EXCEPTION
 				WHEN table_not_exists THEN NULL;
 				WHEN column_not_exists THEN NULL;
 			END;
+		END;
 
 
 			--G_DEPARTMENTS

@@ -4,8 +4,8 @@
         <div class='col-sm-12'>
             <tip-grid #spcPastResultsGridComponent
                 [gridContainer]="spcPastResultsGridContainer"
-                [gridConfig]="spcPastResultsGridConfig"
-                [results]="domain.gridData"
+                [gridConfig]="spcPastResultsGridConfig()"
+                [results]="gridData()"
                 [stateGenericName]="spcPastResultsGridGenericName"
                 [lang]="vari[0]"
                 [templates]="[

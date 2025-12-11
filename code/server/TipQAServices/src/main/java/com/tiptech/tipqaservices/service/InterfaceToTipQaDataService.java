@@ -10920,6 +10920,7 @@ stgSpecificCriteria.getSiteCode() : null,
             if(stgClauseCodes != null) {
                 agentRecordProcessCount = stgClauseCodes.size();
             }
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
             try {
                 for (StgClauseCode stgClauseCode : stgClauseCodes) {
                     if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -10931,7 +10932,25 @@ stgSpecificCriteria.getSiteCode() : null,
 
                     GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode());
                     Boolean newRecord = !(gClauseCode.getGClauseCodePk() > 0L);
+
+                    if (newRecord) {
+                        GClauseCode existingClauseInHierarchy = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode(), businessUnitList);
+                        if (existingClauseInHierarchy != null && existingClauseInHierarchy.getGClauseCodePk() > 0L
+                            && !businessUnit.equals(existingClauseInHierarchy.getBusinessUnit())) {
+                            errorMessage = "Clause Code '" + stgClauseCode.getClauseCode() + "' already exists in " +
+                                    (existingClauseInHierarchy.getBusinessUnit().equals(businessUnit) ? "current" :
+                                    "parent or child") + " business unit: " + existingClauseInHierarchy.getBusinessUnit() +
+                                    ". Cannot create duplicate clause in business unit: " + businessUnit;
+                            stgClauseCode.setrStatus("E");
+                            ErrorHandler.handleError(ErrorHandler.getStat(false), errorMessage, stgClauseCode);
+                            interfaceAgentNotificationService.handleAgentNotifications(stgClauseCode, uniqueIdentifier, interfaceAgentLogDTO.getAgentNotifications());
+                            stgPoLineDAO.saveClauseCode(stgClauseCode, false, logId, agentInfo, logs);
+                            agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, errorMessage, logs);
+                            continue;
+                        }
+                    }
                     if ("A".equals(gClauseCode.getRStatus())) {
+                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
                         if ("D".equals(stgClauseCode.getTransType()) && !newRecord) {
                             gClauseCode.setRStatus("I");
                         }
@@ -10981,7 +11000,6 @@ stgSpecificCriteria.getSiteCode() : null,
                             gClauseCode.setAttachmentGrp(0);
                         }
 
-                        copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
                         gClauseCode.setDateRevised(dateUtils.getCurrentUTCDate());
                         gClauseCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         Boolean saveResult = true;
