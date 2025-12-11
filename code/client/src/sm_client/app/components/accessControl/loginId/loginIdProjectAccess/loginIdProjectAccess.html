@@ -2,27 +2,27 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="row col-md-4">
-            <label>{{vari[0].PROJECT_ACCESS}}</label>
+            <label>{{lang().PROJECT_ACCESS}}</label>
             <select class="form-control col-md-2" id="allow-deny"
                 [disabled]="domain.isScreenReadOnly"
                 (ngModelChange)="projectAccessChanged()"
                 [(ngModel)] = "domain.currentBusinessUnitDetail.projectAccess"
-                (focus)="helpModalListener(vari[0].PROJECT_ACCESS, 'Project_Access_Privilege', '70d9d475d005f1a0fd664bede3a8fed7566d659baa92df69b3327d811f6488b2:0')">
+                (focus)="helpModalListener(lang().PROJECT_ACCESS, 'Project_Access_Privilege', '70d9d475d005f1a0fd664bede3a8fed7566d659baa92df69b3327d811f6488b2:0')">
                 <option value = "A">A</option>
                 <option value = "D">D</option>
             </select>
             <label class="col-md-10" for="allow-deny">
                 <p>
-                    A = {{vari[0].ALLOW_ACCESS_TO_ONLY_THESE_PROJECTS}}<br>
-                    D = {{vari[0].DENY_ACCESS_TO_THESE_PROJECTS}}
+                    A = {{lang().ALLOW_ACCESS_TO_ONLY_THESE_PROJECTS}}<br>
+                    D = {{lang().DENY_ACCESS_TO_THESE_PROJECTS}}
                 </p>
             </label>
         </div>
         <div class="col-sm-12 col-md-8">
             <button id='loginIdProjectAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addProjectAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button id='loginIdProjectAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteProjectAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button id='loginIdProjectAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
-            <button id='loginIdProjectAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}">{{ vari[0].ALL_BUSINESS_UNITS }}</button>
+            <button id='loginIdProjectAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{lang().AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ lang().AUDIT_TRAIL }}</button>
+            <button id='loginIdProjectAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{lang().ALL_BUSINESS_UNITS}}">{{ lang().ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
     <div class="row">
@@ -32,7 +32,7 @@
             [gridConfig]="loginIdProjectAccessGridConfig"
             [results]="loginIdProjectAccessGridData"
             [stateGenericName]="loginIdProjectAccessGenericName"
-            [lang]="vari[0]"
+            [lang]="lang()"
             [gridHelper]="loginIdProjectAccessGridHelper"
             >
             </tip-grid>
@@ -45,7 +45,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                {{vari[0].AUDIT_TRAIL}}
+                {{lang().AUDIT_TRAIL}}
             </div>
             <div class="modal-body">
                 <tip-grid
@@ -53,13 +53,13 @@
                 [gridConfig]="projectHistoryGridConfig"
                 [results]="projectHistoryData"
                 [stateGenericName]="projectHistoryGenericName"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="projectHistoryGridHelper"
                 >
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='loginIdProjectAccessButton5' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='loginIdProjectAccessButton5' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -70,7 +70,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                {{vari[0].ALL_BUSINESS_UNITS}}
+                {{lang().ALL_BUSINESS_UNITS}}
             </div>
             <div class="modal-body">
                 <tip-grid
@@ -78,7 +78,7 @@
                 [gridConfig]="allBusinessUnitsGridConfig"
                 [results]="allBusinessUnitsData"
                 [stateGenericName]="allBusinessUnitsGenericName"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="allBusinessUnitsGridHelper"
                 >
                 </tip-grid>
@@ -86,11 +86,11 @@
                 
             </div>
             <div class="modal-footer">
-                <button id='loginIdProjectAccessButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='loginIdProjectAccessButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Project Find Form -->
-<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded"  (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-project-find-form [lang]="lang()" *ngIf="projectFindForm.componentLoaded"  (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>

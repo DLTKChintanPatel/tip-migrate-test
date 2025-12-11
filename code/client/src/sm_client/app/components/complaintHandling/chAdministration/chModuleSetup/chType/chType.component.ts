@@ -46,9 +46,6 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
         super.onInit();
 
         this.hasSavedAttachmentBars = false;
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.angularDataService.returnLanguage();
-        });
         this.domain.allAttachmentBarComponents = [];
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.chtype")) {
             this.domain.clear();

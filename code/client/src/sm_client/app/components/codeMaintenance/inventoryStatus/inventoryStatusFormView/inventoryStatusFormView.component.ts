@@ -35,7 +35,6 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     navigationService: NavigationService;
     newInventoryStatusRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -186,12 +185,12 @@ export class InventoryStatusFormView extends BaseComponentController implements 
 
     validationCheck() {
         if (!this.record.title) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_INVENTORY_STATUS_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_INVENTORY_STATUS_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         if (!this.record.desc) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -269,7 +268,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                 let self = this;
                 if (response.message) {
                     let message = response.message;
-                    let warningMessage = this.vari[0].DUPLICATE_RECORD;
+                    let warningMessage = this.lang().DUPLICATE_RECORD;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (response.tcmInventoryStatus) {
                     this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
@@ -341,7 +340,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

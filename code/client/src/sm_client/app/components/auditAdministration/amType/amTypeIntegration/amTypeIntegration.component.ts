@@ -40,13 +40,13 @@ export class AmTypeIntegrationComponent extends AmTypeCommonController implement
         this.statusCodeList = [];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
         this.getSupplierStatusList();
     }

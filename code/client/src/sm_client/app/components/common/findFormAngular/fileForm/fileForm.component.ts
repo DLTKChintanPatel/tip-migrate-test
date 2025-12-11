@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -17,7 +17,7 @@ import { NgxDropzoneModule } from 'ngx-dropzone';
     ]
 })
 export class FileFormComponent implements AfterViewInit{
-    @Input() lang: any;
+    lang = input<any>();
     @Input() fileParams: FileFormParamsType;
     @Output() onSubmitClicked = new EventEmitter<FileFormSubmitEvent>();
 

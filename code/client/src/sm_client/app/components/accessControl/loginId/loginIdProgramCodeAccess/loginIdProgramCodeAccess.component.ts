@@ -123,7 +123,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdProgramCodeAccessGridContainer);
-        gridConfig.columns = this.loginIdProgramCodeAccessService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -298,7 +298,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     getAuditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.programCodeHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProgramCodeAccessService.getHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getHistoryGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.stateStoring = this.programCodeHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.programCodeHistoryGridHelper.getToolBarConfig(gridConfig.columns);
@@ -327,7 +327,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     getAllBusinessUnitsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.allBusinessUnitsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProgramCodeAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdProgramCodeAccessService.getAllBusinessUnitsGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.stateStoring = this.allBusinessUnitsGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.allBusinessUnitsGridHelper.getToolBarConfig(gridConfig.columns);

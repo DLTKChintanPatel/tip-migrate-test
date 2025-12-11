@@ -10,7 +10,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_clien
 import { ChAging } from 'src/sm_client/app/common/dataservice/domain/chAging.model';
 import { ComplaintHandlingCommonController } from '../complaintHandlingCommon.controller';
 import * as lodash from 'lodash';
-import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmptyZeroAsNotNull, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ChBaseDTO } from 'src/sm_client/app/common/dataservice/dto/chBaseDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -96,13 +96,12 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             this.navigate([this.convertStateToRoute(this.tipSharedService.stateInfoService.getPreviousState())]);
         } else {
         //if((this.userData.menuAccessMap.CHfrmChProcess65 && this.userData.menuAccessMap.CHfrmChProcess65!='N')){
-            if ( this.vari ) {
-                this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
-            } else {
+            if (isObjectNullOrEmpty(this.lang())) {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', () => {
-                    this.vari = this.tipSharedService.angularDataService.returnLanguage();
                     this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
                 } );
+            } else {
+                this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
             }
             this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
                 this.navigateWithReload(this.router.url);
@@ -117,13 +116,12 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     }
 
     activate(): void {
-        if ( this.vari ) {
-            this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', ()=> {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
             } );
+        } else {
+            this.chActionHistoryGridConfig = this.getActionHistoryGridConfig();
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
             this.navigateWithReload(this.router.url);
@@ -160,7 +158,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
     getActionHistoryGridConfig (): TipGridConfig<ChAging> {
         this.screenIsViewOnly = true;
         let gridConfig: TipGridConfig<ChAging> = GridComponent.getGridDefaultConfig(this.chActionHistoryGridContainer);
-        gridConfig.columns = this.chActionHistoryService.getActionHistoryGridColumns( this.vari[0] );
+        gridConfig.columns = this.chActionHistoryService.getActionHistoryGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {
@@ -214,7 +212,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         if (key) {
             datagrid.byKey(key).then(data => {
                 // this.domain.findFormLoaded.tipinfodrilldownform = true;
-                this.showInfoDrillDown(this.vari[0].ACTION_BY, {
+                this.showInfoDrillDown(this.lang().ACTION_BY, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.actionBy,
                     businessUnit: data.businessUnit

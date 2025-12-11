@@ -29,7 +29,6 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
     inventoryStatusListService: InventoryStatusListService;
     domain: InventoryStatusDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -47,8 +46,6 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain = inventoryStatusDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -60,7 +57,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
             // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
             this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, InventoryStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
                 this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-                this.inventoryStatusListService.getListGridColumns(this.vari[0]), 
+                this.inventoryStatusListService.getListGridColumns(this.lang()), 
                 this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
         });
 
@@ -82,7 +79,7 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
                 .subscribe( response => {
                     // TODO: Fix hlog usage - $log.info( 'actionList: ', response );
                     if (response.message) {
-                        let warningMessage = this.vari[0][response.message] ? this.vari[0][response.message] : response.message;
+                        let warningMessage = this.lang()[response.message] ? this.lang()[response.message] : response.message;
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         for (let invStatus of response.tcmInventoryStatusList) {

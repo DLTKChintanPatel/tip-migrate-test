@@ -76,7 +76,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
             this.domain.selectedListRow.instText = removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.instText);
             if (this.domain.recordCreationInProcess) {
                 if (!this.domain.selectedListRow.critCode || this.domain.selectedListRow.critCode.trim() == '') {
-                    this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                    this.warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     this.showOkWarningMessage(this.warningMessage).then(() => {
 						this.doFocus('critCode');
 					})
@@ -95,23 +95,23 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 		let focusId: string = null;
         if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.classification) {
             isValid = false;
-            this.warningMessage = this.vari[0].ENTER_CLASSIFICATION_CODE;
+            this.warningMessage = this.lang().ENTER_CLASSIFICATION_CODE;
             focusId = 'classification';
         } else if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.inspectionLevel) {
             isValid = false;
-            this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
+            this.warningMessage = this.lang().ENTER_INSPECTION_LEVEL;
             focusId = 'inspectionLevel';
         } else if (this.checkIfNoApplies()) {
-			this.warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
+			this.warningMessage = this.lang().SPECIFY_APPLIES_TO_INSPECTION_TYPE;
             isValid = false;
         } else if (this.checkIfNoMethodSpecified()) {
-			this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+			this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
             isValid = false;
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
 			if (this.domain.selectedListRow.planCode == 'F') {
-				this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+				this.warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
             } else {
-				this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+				this.warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
             }
             isValid = false;
         } else if (this.domain.selectedListRow.preloadQtyType == 'S' && (!this.domain.selectedListRow.numberRowsPerPiece 
@@ -190,10 +190,10 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
         } else {
             this.displayToleranceWarning = true;
             if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
                 this.showOkWarningMessage(warningMessage)
             } else if (saveToDb) {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
                 this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
 					.then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {

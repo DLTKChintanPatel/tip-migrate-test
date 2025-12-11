@@ -44,7 +44,6 @@ export class AllocationStatusFormView extends BaseComponentController implements
     navigationService: NavigationService;
     newAllocationStatusRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
     reasonCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_CONTAINER;
 	reasonCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_GENERIC_NAME;
@@ -106,15 +105,15 @@ export class AllocationStatusFormView extends BaseComponentController implements
 
     validationCheck() {
         if ( !this.record.allocStatus ) {
-            let warningMessage = this.vari[0].ENTER_ALLOCATION_STATUS;
+            let warningMessage = this.lang().ENTER_ALLOCATION_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         } else if (!this.record.description) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         } else if (this.record.transactionType == 'N' && this.record.suppressHostDeAllocation == true && this.reasonCodeGridData.length == 0) {
-            let warningMessage = this.vari[0].AT_LEAST_ONE_REASON_CODE_REQUIRED;
+            let warningMessage = this.lang().AT_LEAST_ONE_REASON_CODE_REQUIRED;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -203,7 +202,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -334,7 +333,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
                     }
                 }
                 if (exists) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].DUPLICATE_REASON_CODE_EXISTS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().DUPLICATE_REASON_CODE_EXISTS, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReasonCodeChanges();
                     return Promise.reject();
                 } else {
@@ -361,9 +360,9 @@ export class AllocationStatusFormView extends BaseComponentController implements
                 }
             } else {
                 if (this.record.allocStatus) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_REASON_CODE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().ENTER_REASON_CODE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_ALLOCATION_STATUS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().ENTER_ALLOCATION_STATUS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 return Promise.reject();
                 

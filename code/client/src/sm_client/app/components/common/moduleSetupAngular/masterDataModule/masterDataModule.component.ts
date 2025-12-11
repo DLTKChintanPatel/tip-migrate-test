@@ -1,7 +1,7 @@
 // LINT_TAG AD627CD2B34C0575429DED864262C65EF7CBE9C03C1841E34ACCE37F557FEC73
 'use strict';
 
-import { Component, Input } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { MdPwadmin } from "src/sm_client/app/common/dataservice/domain/mdPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -20,9 +20,8 @@ export interface mdPwadminExtended extends Omit<MdPwadmin, mdPwadminBooleanKeys>
     templateUrl: './masterDataModule.html'
 })
 export class MasterDataModuleComponent {
-    @Input() lang: any;
+    lang = input<any>();
     userData: any;
-    vari: any;
     viewOnlyUser: boolean;
     name: string;
     parentScope: any;
@@ -35,7 +34,6 @@ export class MasterDataModuleComponent {
         this.name = 'masterDataModule';
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.masterDataModuleService = masterDataModuleService;
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {

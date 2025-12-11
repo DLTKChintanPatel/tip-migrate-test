@@ -47,7 +47,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     critAssetUsageEntryService: CritAssetUsageEntryService
     name: string;
     userData: any;
-    vari: any;
     toolNumEntry: any;
     selectedCriteriaList: any[];
     selectedAssetRecordedIndex: number;
@@ -104,7 +103,6 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         this.critAssetUsageEntryService = critAssetUsageEntryService;
         this.name = 'assetUsageEntry';
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -209,9 +207,9 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     getRecordAssetsGridSettings() {
         this.selectedCriteriaList = [this.currentSelectedInspectionCriteria];
         this.inspectionCriteriaDataGrid.getGridInstance().selectRows(this.selectedCriteriaList, false);
-        this.assetRecordedGridConfiguration = this.getAssetRecordedGridConfig(this.vari[0]);
+        this.assetRecordedGridConfiguration = this.getAssetRecordedGridConfig(this.lang());
         this.assetListingGridConfiguration = this.getAssetsListingGridConfig();
-        this.assetsRecordedGridConfiguration = this.getInspectionCriteriaGridConfig(this.vari[0]);
+        this.assetsRecordedGridConfiguration = this.getInspectionCriteriaGridConfig(this.lang());
 
         // 4/15/2016 #31946 - auto focus does not work in modal windows, so we need to set
         //focus on the window is shown instead of using auto focus in the html
@@ -267,7 +265,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     clickApply() { //Validate entered Tool Number and save.
         if (isNullOrEmpty(this.toolNumEntry.toolNum) || this.selectedCriteriaList.length == 0) {
-            this.messageDialogBoxService.show(this.vari[0].VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().VALID_ASSET_NUMBER_AND_SELECTED_INSPECTION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.validateAndSaveToolNumberEntry().then(() => {
                 this.reqToolSatisfied();
@@ -285,7 +283,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
                 this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER + " (" + this.toolNumEntry.toolNum + ")");
+                this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.lang().TOOL_NUMBER + " (" + this.toolNumEntry.toolNum + ")");
                 if (validation.askToContinue) {
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                         if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -441,7 +439,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         let rows = this.assetsRecordedDataGrid.getGridInstance().getSelectedRowsData();
         let assetRow = rows[0];
         if (assetRow) {
-            this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+            this.messageDialogBoxService.show(this.lang().DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
                 if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteToolUsage(assetRow);
                     this.reqToolSatisfied();
@@ -553,7 +551,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     getAssetsListingGridConfig () {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.assetsListingGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.critAssetUsageEntryService.getAssetListingGridColumns( self.vari[0] );
+        gridConfig.columns = this.critAssetUsageEntryService.getAssetListingGridColumns( self.lang() );
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.editing = {
             "allowUpdating": false
@@ -618,7 +616,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     listAuditTrailGetGridConfig () {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(self.assetsRecordedHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.critAssetUsageEntryService.getAuditTrailListGridColumns( this.vari[0] );
+        gridConfig.columns = this.critAssetUsageEntryService.getAuditTrailListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

@@ -68,7 +68,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             };
             this.riSpecificCriteriaService.getRiCriteriaReqToolList(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.requiredToolsList = data.riCritRequiredToolsList ?? [];
@@ -88,7 +88,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 return;
             }
             if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {
-                let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                let warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -96,7 +96,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             }
             
             if (this.checkIfInspectionTypesSelected()) {
-                let warningMessage = this.vari[0].NONE_OF_INSPECTION_TYPES_SELECTED;
+                let warningMessage = this.lang().NONE_OF_INSPECTION_TYPES_SELECTED;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.handleFocus(warningMessage);
@@ -105,7 +105,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 return;
             }
             if (this.checkIfNoMethodSpecified()) {
-                let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                let warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -114,9 +114,9 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             if (this.checkIfNoQuantityOrPercentageSpecified()) {
                 let warningMessage = "";
                 if (this.domain.record.planCode == 'F') {
-                    warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                    warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
                 } else {
-                    warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                    warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                 }
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
@@ -124,7 +124,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 return;
             }
             if (this.domain.record.preloadQtyType == 'S' && (!this.domain.record.numberRowsPerPiece || this.domain.record.numberRowsPerPiece < 1)) {
-                let warningMessage = this.vari[0].PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE;
+                let warningMessage = this.lang().PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -134,7 +134,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             if ( this.domain.isNewRecord() ) {
                 this.mergeHeaderInfoToDataToBeSaved( this.domain.record, this.domain.record );
                 if ( this.checkIfHeaderValuesEmpty() ) {
-                    let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
+                    let warningMessage = this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveDataToDb();
@@ -219,7 +219,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                     return this.riSpecificCriteriaService.getAllCustomElements(params).subscribe(data => {
                         if (data.message) {
-                            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             if (!data.elements || data.elements.length == 0) {
@@ -249,10 +249,10 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         } else {
             this.displayToleranceWarning = true;
             if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (saveToDb) {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -295,7 +295,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 let messages = ['RI_CRIT_EXIST', 'RI_CRIT_NOT_FOUND'];
                 if (data.message) {
                     if (messages.includes(data.message)) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.handleFocus(warningMessage);
                         });
@@ -345,7 +345,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             isJson = false;
         }
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
-            let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+            let warningMessage = this.lang()[message] ? this.lang()[message] : message;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
@@ -367,9 +367,9 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                     this.validData = false;
                     //
                     ekey = errors[key][1];
-                    str = this.vari[0][ekey];
+                    str = this.lang()[ekey];
                     dkey = this.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", this.vari[0][dkey] ) + '\n' );
+                    errorMsg += ( str.replace( "%1%", this.lang()[dkey] ) + '\n' );
                     if ( this.domain.focusId == "" ) {
                         this.domain.focusId = key;
                     }
@@ -383,7 +383,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             if ( !this.validData ) {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
-                let warningMessage = this.vari[0][errorMsg] ? this.vari[0][errorMsg] : errorMsg;
+                let warningMessage = this.lang()[errorMsg] ? this.lang()[errorMsg] : errorMsg;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -403,8 +403,8 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             let dkey = this.lookupObj[key];
 
             this.domain.focusId = key;
-            let warningMessage = this.vari[0][ekey];
-            warningMessage = warningMessage.replace("%1%", this.vari[0][dkey]);
+            let warningMessage = this.lang()[ekey];
+            warningMessage = warningMessage.replace("%1%", this.lang()[dkey]);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
@@ -417,22 +417,22 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     handleFocus(warningMessage: string, yesNo: boolean=false) {
         switch ( warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING:
                 this.doFocus('critCode');
                 break;
-            case this.vari[0].IP_CRIT_EXIST:
+            case this.lang().IP_CRIT_EXIST:
                 this.doFocus('operationCode');
                 break;
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
                 this.doFocus('numberRowsPerPiece');
                 break;
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.domain.userAcceptedWarnings = [];
                 break;
-            case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
+            case this.lang().DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 this.createCritFromWizard();
                 break;
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
+            case this.lang().ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
                 hideModal('#copyWizardModal');
                 break;
             default:
@@ -457,7 +457,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         };
         this.riSpecificCriteriaService.createMultipleRiCriteriaFromCopyWiz(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });

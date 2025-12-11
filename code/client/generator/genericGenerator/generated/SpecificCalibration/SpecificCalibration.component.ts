@@ -19,8 +19,6 @@ export class SpecificCalibration extends SpecificCalibrationCommonController imp
     domain: SpecificCalibrationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    vari: any[];
-
     constructor(SpecificCalibrationService: SpecificCalibrationService, angularDataService: AngularDataService, SpecificCalibrationDomain: SpecificCalibrationDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("SpecificCalibration", angularDataService, uiRouter, SpecificCalibrationDomain, tipSharedService);
@@ -30,7 +28,6 @@ export class SpecificCalibration extends SpecificCalibrationCommonController imp
         this.domain = SpecificCalibrationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

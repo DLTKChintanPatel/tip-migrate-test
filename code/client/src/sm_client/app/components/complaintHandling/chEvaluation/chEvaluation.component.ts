@@ -49,7 +49,7 @@ import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { ChLetterListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterListRequestDTO.model";
 import { CaLinkedDocumentUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caLinkedDocumentUpdateRequestDTO.model";
-import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { ChEvaluationListDTO } from "src/sm_client/app/common/dataservice/dto/chEvaluationListDTO.model";
@@ -285,7 +285,6 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         })
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         })
 
@@ -310,7 +309,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if (this.domain.isFromChUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("CHIdentificationParentId", false);
         }
-        if ( this.vari ) {
+        if (!isObjectNullOrEmpty(this.lang())) {
             this.serialAssignGridConfig = this.getSerialAssignGridConfig();
         }
 
@@ -337,10 +336,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
         }
 
-        GridHelper.updateGridColumns(this.serialAssignDataGrid, this.chEvaluationService.getSerialAssignGridColumns(this.vari[0]));
+        GridHelper.updateGridColumns(this.serialAssignDataGrid, this.chEvaluationService.getSerialAssignGridColumns(this.lang()));
     }
 
     loadData (  ): void {
@@ -367,7 +365,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         }
         // else {
         //     if (this.domain.isChUpdating || this.domain.isChCreating) {
-        //         this.warningMessage = this.vari[0].SAVE_IDENTIFICATION_FIRST;
+        //         this.warningMessage = this.lang().SAVE_IDENTIFICATION_FIRST;
         //         angular.element( '#warningMessChDiscrep' ).modal( 'show' );
         //     }
         // }
@@ -393,7 +391,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     clickOkWarnModal (): void {
         hideModal("#warningMessChDiscrep");
-        if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
+        if ( this.warningMessage == this.lang().SAVE_IDENTIFICATION_FIRST ) {
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
@@ -483,7 +481,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if (this.domain.isFromChUIConfig) {
             return;
         }
-        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+        this.showInfoDrillDown(this.lang().REVISED_BY, {
             drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chEvaluation.whoModified,
             businessUnit: this.chEvaluation.businessUnit
@@ -1081,24 +1079,24 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         if ( index < this.chData.chEvaluation.length ) {
             this.currentNumber = index;
             this.chEvaluation = this.getChEvaluation( index );
-            if ( this.isRequired( "costWorkType", this.chEvaluation.costWorkType, this.vari[0].ENTER_VALID_COST_WORK_TYPE ) ) {
+            if ( this.isRequired( "costWorkType", this.chEvaluation.costWorkType, this.lang().ENTER_VALID_COST_WORK_TYPE ) ) {
                 // this.checkModifyChEvaluation();
                 reject( "chEvaluation validation failed" );
                 return;
             }
-            if ( this.isRequired( "returnAuthNumber", this.chEvaluation.returnAuthNumber, this.vari[0].ENTER_VALID_RMA_NUMBER ) ) {
+            if ( this.isRequired( "returnAuthNumber", this.chEvaluation.returnAuthNumber, this.lang().ENTER_VALID_RMA_NUMBER ) ) {
                 // this.checkModifyChEvaluation();
                 reject( "chEvaluation validation failed" );
                 return;
             }
-            if ( this.isRequired( "defectCode", this.chEvaluation.defectCode, this.vari[0].ENTER_VALID_DEFECT_CODE ) ) {
+            if ( this.isRequired( "defectCode", this.chEvaluation.defectCode, this.lang().ENTER_VALID_DEFECT_CODE ) ) {
                 // this.checkModifyChProductComplaint();
                 reject( "chEvaluation validation failed" );
                 return;
             }
             if ( this.chEvaluation.complaintValid == "F" && isNullOrEmpty(this.chEvaluation.commentsText) ) {
                 // this.checkModifyChEvaluation();
-                this.warningMessage = this.vari[0].ENTER_COMMENT_TO_PROCEED_WITHOUT_VERIFY + ": " + this.chEvaluation.chLetter;
+                this.warningMessage = this.lang().ENTER_COMMENT_TO_PROCEED_WITHOUT_VERIFY + ": " + this.chEvaluation.chLetter;
                 this.focusId = "commentsText";
                 showModal("#warningMessChDiscrep");
                 this.checkViewUpdate();
@@ -1106,7 +1104,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 return;
             }
 
-            if ( this.isRequired( "commentsText", this.chEvaluation.commentsText, this.vari[0].CH_DESC_REQUIRED ) ) {
+            if ( this.isRequired( "commentsText", this.chEvaluation.commentsText, this.lang().CH_DESC_REQUIRED ) ) {
                 reject( "chEvaluation validation failed" );
                 return;
             } else if ( this.chTypeObject.mustEnterNonconformDesc == "M" && lodash.isEmpty( this.chEvaluation.commentsText ) ) {
@@ -1169,7 +1167,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 this.chEvaluationService.validateSerialAllotment( params )
                     .subscribe( data =>{
                         if ( data.message ) {
-                            this.warningMessage = data.avaliableSerialNums + " " + this.vari[0].UNASSIGNED_SERIAL_NUMS + " " + data.unassignedSerialNums + " " + this.vari[0].NOT_ALLOCATED;
+                            this.warningMessage = data.avaliableSerialNums + " " + this.lang().UNASSIGNED_SERIAL_NUMS + " " + data.unassignedSerialNums + " " + this.lang().NOT_ALLOCATED;
                             showModal("#warningMessChDiscrep");
                             reject( "serial allotment not valid" );
                         } else {
@@ -1270,11 +1268,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.lang()[element.displayLabelID]);
                 this.focusId = element.id as string;
             }
         } else {
@@ -1442,8 +1440,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.validData = false;
 
                     this.lookUpUIElementById.get(errors[i].fieldName).drawRedBorder = true;
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
-                    errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get(errors[i].fieldName).displayLabelID]) + '\n';
+                    str = this.lang().ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get(errors[i].fieldName).displayLabelID]) + '\n';
                     if (this.focusId == "") {
                         this.focusId = errors[i].fieldName;
                         letterHavingError = errors[i].letter;
@@ -1483,9 +1481,9 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.focusId = this.invalidField.fieldName;
             let notFoundFieldLabels: string[] = [];
             this.savedDataWarningMsgs.forEach(field => {
-                notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(field.fieldName).displayLabelID]);
+                notFoundFieldLabels.push(this.lang()[this.lookUpUIElementById.get(field.fieldName).displayLabelID]);
             });
-            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
             showModal("#warningMessYesNoValidation");
             return false;
         } else {
@@ -1864,7 +1862,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             } else if ( data.isLocked && this.domain.lockedByOther) {
                                 this.setScreenViewOnly();
                                 if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                    this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
@@ -1921,7 +1919,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     getSerialAssignGridConfig (): TipGridConfig<ChSerialEvaluation> {
         let gridConfig : TipGridConfig<ChSerialEvaluation>= GridComponent.getGridDefaultConfig(this.serialAssignGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chEvaluationService.getSerialAssignGridColumns( this.vari[0] );
+        gridConfig.columns = this.chEvaluationService.getSerialAssignGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1958,7 +1956,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     /* Trace grid */
     // getTraceGridConfig (): void {
     //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.chEvaluationService.getTraceGridColumns( this.vari[0] );
+    //     gridConfig.columns = this.chEvaluationService.getTraceGridColumns( this.lang() );
     //     gridConfig.height = 200;
     //     gridConfig.scrolling = {
     //         "mode": 'infinite'
@@ -2023,7 +2021,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel>  {
         let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdContainer);
-        gridConfig.columns = this.chEvaluationService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columns = this.chEvaluationService.getLoginIdGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -2174,7 +2172,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     /* Letter List */
     getLetterListGridConfig (): TipGridConfig<ChLetterListResponseDTO> {
         let gridConfig: TipGridConfig<ChLetterListResponseDTO> = GridComponent.getGridDefaultConfig(this.letterListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chEvaluationService.getLetterListGridColumns( this.vari[0] );
+        gridConfig.columns = this.chEvaluationService.getLetterListGridColumns( this.lang() );
         gridConfig.height = 200;
         gridConfig.scrolling = {
             "mode": 'infinite'

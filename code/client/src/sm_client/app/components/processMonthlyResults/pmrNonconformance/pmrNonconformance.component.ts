@@ -69,7 +69,7 @@ export class PmrNonconformance extends ProcessMonthlyResultsCommonController imp
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig<SupplierNCLineRecords>(this.gridListContainer);
-        gridConfig.columns = this.pmrNonconformanceService.getPODeliveryGridColumns(this.vari[0]);
+        gridConfig.columns = this.pmrNonconformanceService.getPODeliveryGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -79,7 +79,7 @@ export class PmrNonconformance extends ProcessMonthlyResultsCommonController imp
 
     listGridConfigEarlyLate(){
         let gridConfig = GridComponent.getGridDefaultConfig<SrBaseScale>(this.gridContainerEarlyLate);
-        gridConfig.columns = this.pmrNonconformanceService.getEarlyLateGridColumns(this.vari[0]);
+        gridConfig.columns = this.pmrNonconformanceService.getEarlyLateGridColumns(this.lang());
         gridConfig.wordWrapEnabled = true;
         delete gridConfig['export'];
         delete gridConfig['columnChooser'];

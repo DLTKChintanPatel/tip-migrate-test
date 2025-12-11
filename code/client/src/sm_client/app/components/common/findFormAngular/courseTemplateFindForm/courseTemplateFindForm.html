@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_COURSE_TEMPLATE}}" >
+<find-form [lang]="lang()"  modalTitle="{{lang()?.FIND_COURSE_TEMPLATE}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findCourseTemplate()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="courseTemplateGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="courseTemplateGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findCourseTemplate()" >
         </find-form-button-row>
         <br>
         <div class="row">
             <div class="col-sm-3">
-                <label for="CourseTemplate">{{lang.COURSE_ID}}</label>
+                <label for="CourseTemplate">{{lang()?.COURSE_ID}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='courseTemplateFindForm1' type="text" class="form-control input-sm" [(ngModel)]="findFormData.courseId" name="field" autocomplete="off"/>
@@ -17,7 +17,7 @@
 
         <div class="row">
             <div class="col-sm-3">
-                <label for="CourseTemplate">{{lang.DESCRIPTION}}</label>
+                <label for="CourseTemplate">{{lang()?.DESCRIPTION}}</label>
             </div>
             <div class="col-sm-9">
                 <input id='courseTemplateFindForm2' type="text" class="form-control input-sm " ng-model="findFormData.courseDesc"  name="none" autocomplete="off"/>
@@ -26,7 +26,7 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && courseTemplateGridClickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="courseTemplateGridClickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="courseTemplateGridClickCancel()"
             (onOkClicked)="courseTemplateGridClickOK()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>

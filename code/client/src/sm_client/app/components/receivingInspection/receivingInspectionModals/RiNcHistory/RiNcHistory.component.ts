@@ -88,7 +88,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
 
     getRiHistoryListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riHistoryListGridContainer);
-        gridConfig.columns = this.riNcHistoryService.getRiHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.riNcHistoryService.getRiHistoryGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -111,7 +111,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
 
     getNcHistoryListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riNcHistoryListGridContainer);
-        gridConfig.columns = this.riNcHistoryService.getNcHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.riNcHistoryService.getNcHistoryGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode": "virtual"
@@ -133,7 +133,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
     }
 
     showWarningMessages(message) {
-        message = this.vari[0][message] ? this.vari[0][message] : message;
+        message = this.lang()[message] ? this.lang()[message] : message;
         return this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 

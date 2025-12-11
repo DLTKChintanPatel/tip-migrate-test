@@ -34,7 +34,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class MdTaskCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     mdTaskCodeQueryService: MdTaskCodeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -48,7 +47,6 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
         this.angularDataService = angularDataService;
         this.domain = mdTaskCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -84,7 +82,7 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.dmTaskCodeList;

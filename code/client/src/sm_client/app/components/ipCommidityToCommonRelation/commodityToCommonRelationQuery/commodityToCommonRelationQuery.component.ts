@@ -32,7 +32,6 @@ import { Router } from '@angular/router';
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonQueryService: CommodityToCommonRelationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: IpCommodityToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -53,7 +52,6 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
         this.domain = commodityToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

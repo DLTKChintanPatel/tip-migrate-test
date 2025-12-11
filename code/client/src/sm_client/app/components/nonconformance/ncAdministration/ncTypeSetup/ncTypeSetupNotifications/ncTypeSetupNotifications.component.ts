@@ -27,10 +27,6 @@ export class NcTypeSetupNotifications extends NcTypeSetupCommonController implem
 
     ngOnInit(): void {
         super.onInit();
-
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
     }
 
     ngOnDestroy(): void {

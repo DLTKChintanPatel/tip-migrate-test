@@ -30,8 +30,6 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     angularDataService: AngularDataService;
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
-    
     constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("dmHeaderPage", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService, router);
 
@@ -40,7 +38,6 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.domain = dmHeaderPageDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
@@ -159,7 +156,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -177,7 +174,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dmHeaderPageService.deleteDmHeaderPage(params).subscribe(data => {
             if (data && data.message && data.message !== 'RECORD_DELETED') {
                 let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.vari[0].DELETE_RECORD_CONFIRM);
+                this.messageDialogBoxService.show(warningMessage, this.lang().DELETE_RECORD_CONFIRM);
             } else {
                 this.removeFromGrid();
             }
@@ -210,16 +207,16 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         // this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params: DmProcessReportRequestDTO = this.domain.currentSelectedRecord;
         if (!params.rptHeader) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_DOCUMENT_HEADER_PAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().ENTER_DOCUMENT_HEADER_PAGE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (params.rptOrder == null) {
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if ((params.dfltLinesHeader && params.dfltLinesHeader > 7) || (params.dfltLinesFooter && params.dfltLinesFooter > 7) || 
         (params.dfltLinesBody && params.dfltLinesBody > 7)) {
-            this.messageDialogBoxService.show(this.vari[0].HEADER_BODY_FOOTER_BLANK_LINES, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().HEADER_BODY_FOOTER_BLANK_LINES, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.dmHeaderPageService.updateSaveDmHeaderPage(params).subscribe(data => {
                 if (data && data.message && data.message !== 'RECORD_UPDATE' && data.message !== 'RECORD_SAVE') {
-                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().DUPLICATE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data) {
                         this.domain.currentSelectedRecordOriginalData = data.dmProcessReport;
@@ -264,7 +261,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
                 console.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

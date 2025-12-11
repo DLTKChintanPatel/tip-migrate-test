@@ -183,7 +183,7 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
             return true;
         }
@@ -221,7 +221,7 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     createNewRevision() {
         if (this.domain.selectedListRow.isActive != 'T') {
-            let warningYesNoMessage =  this.vari[0].PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION;
+            let warningYesNoMessage =  this.lang().PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION;
             this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.enableScreens();
@@ -249,7 +249,7 @@ export class IpGlobalParamsController extends BaseComponentController {
             }
             return;
         }
-        let warningYesNoMessage =  this.vari[0].DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP;
+        let warningYesNoMessage =  this.lang().DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP;
         this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
             if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.saveDataToDb();

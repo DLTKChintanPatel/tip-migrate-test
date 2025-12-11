@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Inject, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, computed, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { ValueChangedEvent } from 'devextreme/ui/date_box';
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -7,6 +7,7 @@ import {MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angu
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CommonModule } from '@angular/common';
 import { DxDateBoxModule } from 'devextreme-angular/ui/date-box';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 type AllowedTypes = 'date' | 'datetime'
 
 @Component({
@@ -87,25 +88,22 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   @Output() onValueChanged = new EventEmitter<any>();
   @Output() onFocusOut = new EventEmitter<any>();
   @Output() onFocusIn = new EventEmitter<any>();
+  
+  readonly lang = computed(() => this.tipSharedService.angularDataService?.languageObject()?.[0]);
 
   maskFormat: string = TipDateFieldComponent.getDefaultDisplayFormat("date", this.showSeconds);
   placeholder: string = TipDateFieldComponent.getDefaultPlaceHolder("date", this.showSeconds);
   showingWarning: boolean = false;
-  vari: any;
   enums: any;
   toDeregister: any;
-  constructor(private angularDataService: AngularDataService,
-    private messageDialogBoxService: MessageDialogBoxService,
-    private tipSharedService: TipSharedService) {
-    this.vari = this.angularDataService.returnLanguage();
+  constructor(readonly tipSharedService: TipSharedService) {
   }
 
   ngOnInit(): void {
-    if (this.vari) {
+    if (!isObjectNullOrEmpty(this.lang())) {
       this.setMinMaxForDateBoxConfiguration();
     }
     this.toDeregister = this.tipSharedService.appDomain.on('LANGUAGE_READY').subscribe(() => {
-      this.vari = this.angularDataService.returnLanguage();
       this.setMinMaxForDateBoxConfiguration();
     });
   }
@@ -134,7 +132,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
   showWarning(message, focusElement) {
     if (!this.showingWarning) {
       this.showingWarning = true;
-      this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
+      this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
         let validDate = this.isNullOrEmpty(this.min) ? (this.isNullOrEmpty(this.max) ? new Date() : new Date(this.max + 'T00:00:00')) : new Date(this.min + 'T00:00:00');
         this.value = validDate;
         this.valueChange.emit(validDate);
@@ -146,7 +144,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
 
   setMinMaxForDateBoxConfiguration() {
     if (!this.dateOutOfRangeMessage) {
-      this.dateOutOfRangeMessage = TipDateFieldComponent.getDefaultDateOutOfRangeMessage(this.min, this.max, this.vari[0], TipDateFieldComponent.getDefaultDateFormatForMessage(this.type, this.showSeconds));
+      this.dateOutOfRangeMessage = TipDateFieldComponent.getDefaultDateOutOfRangeMessage(this.min, this.max, this.lang(), TipDateFieldComponent.getDefaultDateFormatForMessage(this.type, this.showSeconds));
     }
   }
 

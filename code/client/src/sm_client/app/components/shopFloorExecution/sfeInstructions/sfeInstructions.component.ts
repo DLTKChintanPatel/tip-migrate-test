@@ -147,12 +147,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             
         })
 
-        if ( !this.vari ) {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
-                self.vari = self.angularDataService.returnLanguage();
-            } );
-        }
-
         this.subscribeToEventQueueService(this.domain, "FOCUS_ON_INSTRUCTION_DATA_SEGMENT", () => {
             self.setFocusFromBarcode();
         })
@@ -459,9 +453,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     element.startSessionEvent = this.startSessionEvent.bind(this);
                     element.viewPastResultsEvent = this.viewPastResultsEvent.bind(this);
                     if (element.method == '%') {
-                        element.methodDesc = this.vari[0].PERCENTAGE;
+                        element.methodDesc = this.lang().PERCENTAGE;
                     } else {
-                        element.methodDesc = this.vari[0].FIXED_SIZE;
+                        element.methodDesc = this.lang().FIXED_SIZE;
                     }
                     let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
                     if (element.method === '%') {
@@ -494,7 +488,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         };
                         this.sfeInstructionsService.getTimeLapseInfoGridData(dataFetchParams).subscribe(data => {
                             // if (data.message) {
-                            //     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            //     this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             //     angular.element('#sfeInstWarningMess').modal('show');
                             // } else {
                             //     var endTime = this.customElementInstData[element.bindValue];
@@ -596,9 +590,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     elem.drawRedBorder = elem.required;
                                     let label;
                                     if (element.assetInputType == 'assetNumber') {
-                                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                                        label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                                     } else if (element.assetInputType == 'assetFamily') {
-                                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                                        label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                                     }
                                     elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                     elem.id = element.id + "-" + j;
@@ -630,11 +624,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     // let spec = '';
                     // if (element.assetInputType === "assetNumber" ) {
                     //     element.assetNumber = element.assetNumber || element.elementSpecInputValue || '';
-                    //     label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
+                    //     label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
                     //     spec = '-an-' + element.assetNumber;
                     // } else if (element.assetInputType === 'assetFamily') {
                     //     element.assetFamily = element.assetFamily || element.elementSpecInputValue || '';
-                    //     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
+                    //     label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
                     //     spec = '-af-' + element.assetFamily;
                     // } else {
                     //     label = '""';
@@ -794,7 +788,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     getTimeLapseInfoGridConfig(): TipGridConfig<TimeLapseOperationDataRowDTO> {
         let gridConfig: TipGridConfig<TimeLapseOperationDataRowDTO> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.sfeInstructionsService.getTimeLapseInfoGridColumns(this.vari[0]);
+        gridConfig.columns = this.sfeInstructionsService.getTimeLapseInfoGridColumns(this.lang());
         gridConfig.sorting = {
             "mode": "none"
         };
@@ -1032,7 +1026,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         for (var i = 0; i < dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
-                this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
+                this.customeDatawarningMessage = this.lang().RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
                 this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
                 showModal("#customeInstDataWarningMessYesNo");
                 failed = true;
@@ -1905,7 +1899,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         for (var i = 0; i < dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
-                this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
+                this.customeDatawarningMessage = this.lang().RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
                 this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
                 showModal("#customeInstDataWarningMessYesNo");
                 failed = true;
@@ -2013,7 +2007,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     //Comment it out because the intention is to use the common method from the common controller
     // getSpcDataEntryGridConfig(element) {
     //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.sfeInstructionsService.getSpcDataEntryGridColumns(this.vari[0], element);
+    //     gridConfig.columns = this.sfeInstructionsService.getSpcDataEntryGridColumns(this.lang(), element);
     //     gridConfig.columnAutoWidth = true;
     //     gridConfig.editing = {
     //         "mode": 'cell'
@@ -2068,7 +2062,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     //     };
     //     gridConfig.stateStoring = initGridStateStoring(this, element.spcDataEntryListContainer, element.spcDataEntryGenericName);
     //     gridConfig.onToolbarPreparing = (e) => {
-    //         getToolBarConfig(e, this, element.spcDataEntryListContainer, element.spcDataEntryGenericName, this.gridConfigList, this.vari[0]);
+    //         getToolBarConfig(e, this, element.spcDataEntryListContainer, element.spcDataEntryGenericName, this.gridConfigList, this.lang());
     //     };
     //     return gridConfig;
     // }

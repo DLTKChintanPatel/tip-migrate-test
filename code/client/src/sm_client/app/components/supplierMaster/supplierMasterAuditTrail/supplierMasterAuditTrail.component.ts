@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild , input} from '@angular/core';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -80,7 +80,7 @@ const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER: string = 'N/
     ]
 })
 export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit {
-    @Input() vari: any;
+    lang = input<any>();
     @ViewChild('supplierAuditTrailModal') supplierAuditTrailModal: ElementRef;
     @ViewChild('upperListGrid') upperListGrid: GridComponent;
     @ViewChild('lowerListGrid') lowerListGrid: GridComponent;
@@ -151,51 +151,51 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     ];
         this.alertUseRateOptions = [ {
             "id":   "O01",
-            "name": this.vari[0].OVERALL_1_MONTH
+            "name": this.lang().OVERALL_1_MONTH
         },
         {
             "id":   "O03",
-            "name": this.vari[0].OVERALL_3_MONTH
+            "name": this.lang().OVERALL_3_MONTH
         },
         {
             "id":   "O06",
-            "name": this.vari[0].OVERALL_6_MONTH
+            "name": this.lang().OVERALL_6_MONTH
         },
         {
             "id":   "O12",
-            "name": this.vari[0].OVERALL_12_MONTH
+            "name": this.lang().OVERALL_12_MONTH
         },
         {
             "id":   "Q01",
-            "name": this.vari[0].QUALITY_1_MONTH
+            "name": this.lang().QUALITY_1_MONTH
         },
         {
             "id":   "Q03",
-            "name": this.vari[0].QUALITY_3_MONTH
+            "name": this.lang().QUALITY_3_MONTH
         },
         {
             "id":   "Q06",
-            "name": this.vari[0].QUALITY_6_MONTH
+            "name": this.lang().QUALITY_6_MONTH
         },
         {
             "id":   "Q12",
-            "name": this.vari[0].QUALITY_12_MONTH
+            "name": this.lang().QUALITY_12_MONTH
         },
         {
             "id":   "D01",
-            "name": this.vari[0].DELIVERY_1_MONTH
+            "name": this.lang().DELIVERY_1_MONTH
         },
         {
             "id":   "D03",
-            "name": this.vari[0].DELIVERY_3_MONTH
+            "name": this.lang().DELIVERY_3_MONTH
         },
         {
             "id":   "D06",
-            "name": this.vari[0].DELIVERY_6_MONTH
+            "name": this.lang().DELIVERY_6_MONTH
         },
         {
             "id":   "D12",
-            "name": this.vari[0].DELIVERY_12_MONTH
+            "name": this.lang().DELIVERY_12_MONTH
         }
         ];
     }
@@ -533,7 +533,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'supplierRevision',
             "caption":   tabName == TAB_NAME.ASSOCIATED_DOCUMENTS ?
-                this.vari[0].REVISION_WHERE_THE_DOCUMENT_WAS_ASSOCIATED_TO_SUPPLIER : this.vari[0].REVISION_LAST_UPDATED,
+                this.lang().REVISION_WHERE_THE_DOCUMENT_WAS_ASSOCIATED_TO_SUPPLIER : this.lang().REVISION_LAST_UPDATED,
         };
         if (tabName == TAB_NAME.ASSOCIATED_DOCUMENTS) {
             supplierRevisionColumn.calculateDisplayValue = (rowData) => {
@@ -572,7 +572,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getGeneralTabColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'vnumber',
@@ -673,7 +673,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getReportSetupTabColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "caption":   lang['FIRST_NAME'],
@@ -739,7 +739,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getCurrentRatingColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "caption":   lang['BUSINESS_UNIT'],
@@ -849,7 +849,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getSurveyTabColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "caption":   lang['DATE_LAST_SURVEYED'],
@@ -914,7 +914,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getAddressTabColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": "center",
             "dataField": "siteCode",
@@ -1064,7 +1064,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getProcessCapabilitiesColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'processCode',
@@ -1136,7 +1136,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getPnCertificationColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'siteCode',
@@ -1194,7 +1194,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getPartStatusColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'siteCode',
@@ -1265,7 +1265,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getCommodityColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'commRefNum',
@@ -1302,7 +1302,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getAssociatedDocColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'dmsn',
@@ -1372,7 +1372,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getAssociatedSubtiersColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'supplierName',
@@ -1437,7 +1437,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getStatusUpdateColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'siteCode',
@@ -1483,7 +1483,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getUpperGridColumns(): TipGridColumn[] {
-        const lang: Map<string, string> = this.vari[0];
+        const lang: Map<string, string> = this.lang();
         return [ {
             "alignment": 'center',
             "dataField": 'supplierRevision',
@@ -1526,7 +1526,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     }
 
     getVariMessage(message: string): string {
-        return getVariMessage(this.vari, message);
+        return getVariMessage(this.lang(), message);
     }
 
     openSupplierMasterAuditTrail(supplierNumber: string, siteCode: string, businessUnit: string, activateSupplierBySiteCode: boolean, srCategory: string): void {

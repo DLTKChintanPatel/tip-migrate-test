@@ -97,7 +97,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.revisionHistoryService.getRevisionHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.revisionHistoryService.getRevisionHistoryGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

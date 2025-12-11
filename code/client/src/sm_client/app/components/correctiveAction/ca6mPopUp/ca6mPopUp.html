@@ -4,19 +4,19 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px !important;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].CA_6M_POPUP}}</h5>
+                <h5 class="modal-title text-center">{{lang().CA_6M_POPUP}}</h5>
             </div>
             <div class="modal-body">
                 <div id="ca6mPopUpFormData" class="white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-md-6">
                             <button id='ca6mPopUpButton1' class="btn btn-primary" type="button" (click)="addCause()" [disabled]="isStatusViewOnly"
-                                attr.title="{{vari[0].ADD_CAUSE }}">
-                                <div class="fixed-length">{{vari[0].ADD_CAUSE }} </div>
+                                attr.title="{{lang().ADD_CAUSE }}">
+                                <div class="fixed-length">{{lang().ADD_CAUSE }} </div>
                             </button>
                             <button id='ca6mPopUpButton2' class="btn btn-primary" type="button" (click)="removeCause()" [disabled]="isStatusViewOnly"
-                                attr.title="{{vari[0].REMOVE_CAUSE }}">
-                                <div class="fixed-length">{{vari[0].REMOVE_CAUSE }}</div>
+                                attr.title="{{lang().REMOVE_CAUSE }}">
+                                <div class="fixed-length">{{lang().REMOVE_CAUSE }}</div>
                             </button>
                         </div>
                     </div>
@@ -32,7 +32,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2">
-                            <label>{{vari[0].PRIMARY_CAUSE}}</label>
+                            <label>{{lang().PRIMARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">
                             <select id='ca6mPopUpDropdown1' class="form-control" [ngClass]="{'required-field': true}" [(ngModel)]="ca6mPopupData.primaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
@@ -42,7 +42,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2">
-                            <label>{{vari[0].SECONDARY_CAUSE}}</label>
+                            <label>{{lang().SECONDARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">    
                             <select id='ca6mPopUpDropdown2' class="form-control" [(ngModel)]="ca6mPopupData.secondaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
@@ -52,7 +52,7 @@
                     </div>
                     <div class="row margin-btn-rows">        
                         <div class="col-md-2">
-                            <label>{{vari[0].TERTIARY_CAUSE}}</label>
+                            <label>{{lang().TERTIARY_CAUSE}}</label>
                         </div>
                         <div class="col-md-10">    
                             <select id='ca6mPopUpDropdown3' class="form-control" [(ngModel)]="ca6mPopupData.tertiaryCause" (ngModelChange)="dataModified()" [disabled]="isStatusViewOnly">
@@ -62,13 +62,13 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2" style="text-align:right">
-                            <label>{{vari[0].REVISED_BY}}</label>
+                            <label>{{lang().REVISED_BY}}</label>
                         </div>    
                         <div class="col-md-2">
                             <input id='ca6mPopUp1' type="input" class="form-control" [(ngModel)]="ca6mPopupData.whoModified" [disabled]="true">
                         </div> 
                         <div class="col-md-2" style="text-align:right">
-                            <label>{{vari[0].REVISED_DATE}}</label>
+                            <label>{{lang().REVISED_DATE}}</label>
                         </div>    
                         <div class="col-md-2">
                             <input id='ca6mPopUp2' type="input" class="form-control" [(ngModel)]="ca6mPopupData.dateModified" [disabled]="true">
@@ -76,12 +76,12 @@
                     </div>    
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button id='ca6mPopUpButton3' class="btn btn-default " type="button" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
-                                <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL }} </div>
+                            <button id='ca6mPopUpButton3' class="btn btn-default " type="button" data-dismiss="modal" attr.title="{{lang().CANCEL }}">
+                                <div class="fixed-length" style="width: 60px;">{{lang().CANCEL }} </div>
                             </button>
                             <button id='ca6mPopUpButton4' type="button" class="btn btn-primary" (click)="clickCa6mPopUpOkFunction()"
-                                [disabled]="saveDataDisable || isStatusViewOnly" attr.title="{{vari[0].OK }}">
-                                <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
+                                [disabled]="saveDataDisable || isStatusViewOnly" attr.title="{{lang().OK }}">
+                                <div class="fixed-length" style="width: 30px;">{{lang().OK }}</div>
                             </button>
                         </div>
                     </div>
@@ -97,14 +97,14 @@
     <div class="modal-dialog" style="width: 700;" role="document" style="margin-top: 160px;">
         <div class="modal-content" style="width: 700px;">
             <div class="modal-header">
-                <h5 class="modal-title " attr.title="{{vari[0].CA_6M_POPUP_ADD_CODES}}">
-                    <div class="fixed-length" style="width: 270px;">{{vari[0].CA_6M_POPUP_ADD_CODES}}</div>
+                <h5 class="modal-title " attr.title="{{lang().CA_6M_POPUP_ADD_CODES}}">
+                    <div class="fixed-length" style="width: 270px;">{{lang().CA_6M_POPUP_ADD_CODES}}</div>
                 </h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">        
                     <div class="col-md-2">
-                        <label>{{vari[0].CA_6M_CODE_TYPE}}</label>
+                        <label>{{lang().CA_6M_CODE_TYPE}}</label>
                     </div>
                     <div class="col-md-10">    
                         <select id='ca6mPopUpDropdown4' class="form-control" [(ngModel)]="addCodeData">
@@ -114,12 +114,12 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ca6mPopUpButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
-                    <div style="width: 35px;">{{vari[0].CANCEL}}</div>
+                <button id='ca6mPopUpButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL}}">
+                    <div style="width: 35px;">{{lang().CANCEL}}</div>
                 </button>
-                <button id='ca6mPopUpButton6' type="button" class="btn btn-primary" attr.title="{{vari[0].NEXT}}"
+                <button id='ca6mPopUpButton6' type="button" class="btn btn-primary" attr.title="{{lang().NEXT}}"
                      [disabled]="screenIsViewOnly" (click)="addCauseCodeNextClick()">
-                    <div style="width: 35px;">{{vari[0].NEXT}}</div>
+                    <div style="width: 35px;">{{lang().NEXT}}</div>
                 </button>
             </div>
         </div>
@@ -132,8 +132,8 @@
     <div class="modal-dialog" style="width: 700;" role="document" style="margin-top: 160px;">
         <div class="modal-content" style="width: 700px;">
             <div class="modal-header">
-                <h5 class="modal-title " attr.title="{{vari[0].CA_6M_POPUP_ADD_CODES}}">
-                    <div class="fixed-length" style="width: 270px;">{{vari[0].CA_6M_POPUP_ADD_CODES}}</div>
+                <h5 class="modal-title " attr.title="{{lang().CA_6M_POPUP_ADD_CODES}}">
+                    <div class="fixed-length" style="width: 270px;">{{lang().CA_6M_POPUP_ADD_CODES}}</div>
                 </h5>
             </div>
             <div class="modal-body">
@@ -149,12 +149,12 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ca6mPopUpButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">
-                    <div style="width: 35px;">{{vari[0].CANCEL}}</div>
+                <button id='ca6mPopUpButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL}}">
+                    <div style="width: 35px;">{{lang().CANCEL}}</div>
                 </button>
-                <button id='ca6mPopUpButton8' type="button" class="btn btn-primary" attr.title="{{vari[0].OK}}"
+                <button id='ca6mPopUpButton8' type="button" class="btn btn-primary" attr.title="{{lang().OK}}"
                      [disabled]="screenIsViewOnly" (click)="addCauseOkClick()">
-                    <div style="width: 35px;">{{vari[0].OK}}</div>
+                    <div style="width: 35px;">{{lang().OK}}</div>
                 </button>
             </div>
         </div>

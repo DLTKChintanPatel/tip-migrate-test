@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild , input} from '@angular/core';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
@@ -19,7 +19,7 @@ export type TipAttachmentFileRef = {
 })
 export class TipAttachmentBarFileInsertComponent implements OnInit {
   @Input() settings: TipAttachmentSettings;
-  @Input() vari: any;
+  lang = input<any>();
   @Input() attachments: ExtendedTipAttachment[];
   
   @Output() saveAttachment = new EventEmitter<ExtendedTipAttachment>()
@@ -59,14 +59,14 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
   }
 
   defaultMessageForInvalidDimension() {
-    let message: string = this.vari[0].THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS;
+    let message: string = this.lang().THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS;
     return message.replace("%1%", '' + this.settings.maxWidthSizeOfAttachment)
       .replace("%2%", '' + this.settings.maxHeightSizeOfAttachment)
   }
 
   showMessageForInvalidWidthAndHeight() {
     const message = this.settings.invalidWidthAndHeightMessage ? this.settings.invalidWidthAndHeightMessage: this.defaultMessageForInvalidDimension();
-    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
+    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.lang().ERROR + ":")
   }
 
   fileSelected($event) {
@@ -93,7 +93,7 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
           fileRefList,
           null,
           this.settings,
-          this.vari,
+          this.lang(),
           this.attachments,
           (attachment) => this.saveAttachment.emit(attachment)
         );

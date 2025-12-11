@@ -1,14 +1,14 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_PERSONNEL_TYPE}}" >
+<find-form [lang]="lang()"  modalTitle="{{lang()?.FIND_PERSONNEL_TYPE}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findPersonnelType()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="personnelTypeGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="personnelTypeGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findPersonnelType()" >
         </find-form-button-row>
         <br>
         <div class="row">
             <div class="col-sm-3">
-                <label >{{ lang.PERSONNEL_TYPE }}</label>
+                <label >{{ lang()?.PERSONNEL_TYPE }}</label>
             </div>
             <div class="col-sm-9">
                 <input id='personnelTypeFindForm1' type="text" class="form-control input-sm " [(ngModel)]="findFormData.personnelType" capitalize="true" name="none" autocomplete="off"/>
@@ -16,7 +16,7 @@
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label for="routeCode">{{ lang.DESCRIPTION }}</label>
+                <label for="routeCode">{{ lang()?.DESCRIPTION }}</label>
             </div>
             <div class="col-sm-9">
                 <input id='personnelTypeFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.personnelTypeDesc"  name="none" autocomplete="off"/>
@@ -24,7 +24,7 @@
         </div> 
     </div>
     <div list (keyup)="$event.keyCode == 13 && personnelTypeGridClickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" (onCancelClicked)="personnelTypeGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="list" (onCancelClicked)="personnelTypeGridClickCancel()" 
             (onOkClicked)="personnelTypeGridClickOK()" [isOkDisable]="isOkDisable()">
         </find-form-button-row>
         <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>

@@ -3,26 +3,26 @@
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button id='ncDiscrepancyButton1' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='ncDiscrepancyButton1' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickFirst()" attr.title="{{lang().FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='ncDiscrepancyButton2' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='ncDiscrepancyButton2' class="btn btn-default" [disabled]="allowNavPreviousLine()" (click)="clickPrevious()" attr.title="{{lang().PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='ncDiscrepancyButton3' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='ncDiscrepancyButton3' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickNext()" attr.title="{{lang().NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='ncDiscrepancyButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='ncDiscrepancyButton4' class="btn btn-default" [disabled]="allowNavNextLine()" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='ncDiscrepancyButton5' class="btn btn-default" [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit 
                     || domain.readOnlyForSupplierRestrictedUser || !domain.userHasEditAccess || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
-                    (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                    (click)="clickAdd()" attr.title="{{lang().ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button id='ncDiscrepancyButton6' class="btn btn-default" [disabled]="!domain.userHasEditAccess || !canDeleteLetter() || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit
                     || domain.lockedByOther" [hidden]="ncRecord?.ncStatus == 'WPD'"
-                    (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                    (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>
@@ -31,19 +31,19 @@
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button id='ncDiscrepancyButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData.isWebAdmin" [disabled] = "ncTypeSetupDomain.screenIsViewOnly"
-                            (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                            <button id='ncDiscrepancyButton9' class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{vari[0].TRACEABLE_HISTORY}}</button>
+                            (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
+                            <button id='ncDiscrepancyButton9' class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{lang().TRACEABLE_HISTORY}}</button>
                         <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()"
-                            id="allocatedDeallocate" [disabled]="isNcNonTraceable || !canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
+                            id="allocatedDeallocate" [disabled]="isNcNonTraceable || !canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
                         <button id='ncDiscrepancyButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="showStandardDispo()"
-                            [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{vari[0].STANDARD_DISPOSITION}}</button>
+                            [disabled]="!canEditThisStatus || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{lang().STANDARD_DISPOSITION}}</button>
                         <button id='ncDiscrepancyButton11' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()"
                             [hidden]="ncLineItem.detailTaskPlanReq == 'F' || (ncRecord?.ncStatus == 'WPD' && ncType?.activateDis == 'T') || (ncRecord?.ncStatus == 'SPR' && ncType?.activateDis == 'T')"
-                            [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{vari[0].TASK_PLANNING}}</button>
+                            [disabled]="isStatusViewOnly || !taskPlanEnable || isFromNcUIConfig || !domain.relatedNcTypeAllowsEdit || !domain.userHasEditAccess">{{lang().TASK_PLANNING}}</button>
                         <button id='ncDiscrepancyButton12' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup(ncType.typePrePopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
-                            [disabled]="isPopupDetailsDisabled()">{{vari[0].POP_UP_DETAILS}}</button>
-                            <button id='ncDiscrepancyButton13' class="btn btn-primary btn-md" [disabled] = "!domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit" type="button" name="button" (click)="openWcaComments()" *ngIf="!isStatusViewOnly && ncPwAdmin?.allowEarlyEditWclComments == 'T' &&(ncRecord?.ncStatus =='NEW' || ncRecord?.ncStatus =='SPR' ) ">{{vari[0].PRE_FILL_WCA_COMMENTS}}</button>
+                            [disabled]="isPopupDetailsDisabled()">{{lang().POP_UP_DETAILS}}</button>
+                            <button id='ncDiscrepancyButton13' class="btn btn-primary btn-md" [disabled] = "!domain.userHasEditAccess || !domain.relatedNcTypeAllowsEdit" type="button" name="button" (click)="openWcaComments()" *ngIf="!isStatusViewOnly && ncPwAdmin?.allowEarlyEditWclComments == 'T' &&(ncRecord?.ncStatus =='NEW' || ncRecord?.ncStatus =='SPR' ) ">{{lang().PRE_FILL_WCA_COMMENTS}}</button>
                     </div>
                 </div>
             </div>
@@ -52,7 +52,7 @@
             connectWith="#NCDiscrepancyParentId .tipitem"
             [elementsArray]="NCDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromNcUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsNCDrawer">
         </tip-admin-ui-drawer>
@@ -66,14 +66,14 @@
                 <div *ngFor="let element of generalView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1" *ngIf="isFromNcUIConfig || (subAssyView && subAssyView.length > 0)">
                 <div class="panel-heading">
                     <h4 class="panel-title">
-                        <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" (click)="collapsiblePanelStateChanged('#subAssayCollapse', enums.NC_DISCREPANCY_SUBASSY_PANEL)">{{vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
+                        <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed" (click)="collapsiblePanelStateChanged('#subAssayCollapse', enums.NC_DISCREPANCY_SUBASSY_PANEL)">{{lang().SUBASSY_COMPONENT_PN_INFO}}</a>
                     </h4>
                 </div>
                 <div id="subAssayCollapse" class="panel-collapse collapse">
@@ -87,7 +87,7 @@
                             <div *ngFor="let element of subAssyView"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -107,14 +107,14 @@
                     #serialAssignGrid
                     [gridContainer]="serialAssignGridContainer"
                     [gridConfig]="serialAssignGridConfig"
-                    [lang]="vari[0]"
+                    [lang]="lang()"
                     [results]="serialAssignGridData"
                     ></tip-grid>
                 </div>
                 <div *ngFor="let element of standardView"
                     class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
@@ -131,7 +131,7 @@
                     'col-xs-6 col-sm-6 col-md-6': element.isVisible && element.elementType !== 'attachmentbarWithTextarea',
                     'col-xs-12 col-sm-12 col-md-12': element.isVisible && element.elementType === 'attachmentbarWithTextarea'
                 }">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
@@ -144,19 +144,19 @@
                 <div *ngFor="let element of popupView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
         </div>
         <div class="margin-betn-divs" *ngIf="isFromNcUIConfig && userData.isWebAdmin">
-            <i class="fa fa-lock"></i>&nbsp;<label>{{vari[0].V_TYPE_LOCKED}}</label><br/>
-            <i class="fa fa-eye"></i>&nbsp;<label>{{vari[0].V_TYPE_LOOKUP}}</label><br/>
-            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
-            <i class="fa fa-registered"></i>&nbsp;<label>{{vari[0].V_TYPE_REQUIRED}}</label><br/>
-            <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
-            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
-            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
+            <i class="fa fa-lock"></i>&nbsp;<label>{{lang().V_TYPE_LOCKED}}</label><br/>
+            <i class="fa fa-eye"></i>&nbsp;<label>{{lang().V_TYPE_LOOKUP}}</label><br/>
+            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{lang().V_TYPE_ALLOW_NULL}}</label><br/>
+            <i class="fa fa-registered"></i>&nbsp;<label>{{lang().V_TYPE_REQUIRED}}</label><br/>
+            <i class="fa fa-shield"></i>&nbsp;<label>{{lang().V_TYPE_VALIDATE}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_OFF}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_DISABLED}}</label><br/>
         </div>
     </div>
 </div>
@@ -166,7 +166,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_A_LOWER_LEVEL_BOM}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_A_LOWER_LEVEL_BOM}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -179,7 +179,7 @@
                                     [stateGenericName]="llBomListGenericName"
                                     [gridHelper]="llBomListGridHelper"
                                     [gridConfig]="llBomListGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="llBomListGridData"
                                 ></tip-grid>
                             </div>
@@ -188,8 +188,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncDiscrepancyButton16' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='ncDiscrepancyButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="selectLlBom()">{{vari[0].APPLY}}</button>
+                <button id='ncDiscrepancyButton16' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='ncDiscrepancyButton17' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="selectLlBom()">{{lang().APPLY}}</button>
             </div>
         </div>
     </div>
@@ -200,7 +200,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -209,16 +209,16 @@
                             #loginIdGrid
                             [gridContainer]="loginIdContainer"
                             [gridConfig]="loginIdGridConfig"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [results]="loginIdGridData">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncDiscrepancyButton20' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button id='ncDiscrepancyButton21' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div>
+                <button id='ncDiscrepancyButton20' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{lang().CANCEL}}</button>
+                <button id='ncDiscrepancyButton21' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="loginIdModalClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -230,16 +230,16 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].UPDATE_MEMO_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().UPDATE_MEMO_TEXT}}</h5>
             </div>
             <div class="modal-body">
-                <h4>{{vari[0].DISPOSITION_COMMENTS}}</h4>
-                {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISPOSITION_COMMENTS}}
+                <h4>{{lang().DISPOSITION_COMMENTS}}</h4>
+                {{lang().REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISPOSITION_COMMENTS}}
             </div>
             <div class="modal-footer">
-                <button id='ncDiscrepancyButton22' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardDispo('R')">{{vari[0].REPLACE}}</button>
-                <button id='ncDiscrepancyButton23' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardDispo('A')">{{vari[0].APPEND }}</button>
-                <button id='ncDiscrepancyButton24' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardDispo('C')">{{vari[0].CANCEL}}</button>
+                <button id='ncDiscrepancyButton22' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardDispo('R')">{{lang().REPLACE}}</button>
+                <button id='ncDiscrepancyButton23' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{lang().APPEND }}" (click)="actuallyAppendStandardDispo('A')">{{lang().APPEND }}</button>
+                <button id='ncDiscrepancyButton24' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardDispo('C')">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -250,14 +250,14 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].STANDARD_DISPOSITION}}</h5>
+                <h5 class="modal-title text-center">{{lang().STANDARD_DISPOSITION}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
-                            <button id='ncDiscrepancyButton25' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                            <button id='ncDiscrepancyButton26' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardDispo()">{{vari[0].OK}}</button>
+                            <button id='ncDiscrepancyButton25' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                            <button id='ncDiscrepancyButton26' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardDispo()">{{lang().OK}}</button>
                         </div>
                     </div>
                 </div>
@@ -269,7 +269,7 @@
                                     #standardDispoGrid
                                     [gridContainer]="standardDispoGridContainer"
                                     [gridConfig]="standardDispoGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="standardDispoGridData">
                                 </tip-grid>
                             </div>
@@ -278,9 +278,9 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <div attr.title="{{vari[0].CONTENT}}">
+                        <div attr.title="{{lang().CONTENT}}">
                             <span>
-                                <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
+                                <label class="wrap-lablel" style="width:95px">{{lang().CONTENT}}</label>
                                 <label (click)="openZoomMemoForm(standardDispoModalValue)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                     class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
@@ -295,15 +295,15 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #standardDispoAttach
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="standardDispoAttachSettings"
                         ></tip-attachment-bar>
                     </div>
                 </div>
             </div>
             <!-- <div class="modal-footer">
-                <button id='ncDiscrepancyButton27' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='ncDiscrepancyButton28' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardDispo()">{{vari[0].OK}}</button>
+                <button id='ncDiscrepancyButton27' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='ncDiscrepancyButton28' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardDispo()">{{lang().OK}}</button>
             </div> -->
         </div>
     </div>
@@ -314,19 +314,19 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; width: 85%">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+                <h5 class="modal-title text-center">{{lang().ALLOCATE_OR_DEALLOCATE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-5">
                         <div class="row">
                             <div class="col-sm-12">
-                                <span>{{vari[0].UNASSIGNED}}</span>
+                                <span>{{lang().UNASSIGNED}}</span>
                                 <tip-grid 
                                     #traceGrid
                                     [gridContainer]="traceGridContainer"
                                     [gridConfig]="traceGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="traceGridData">
                                 </tip-grid>
                             </div>
@@ -351,12 +351,12 @@
                     <div class="col-sm-5">
                         <div class="row">
                             <div class="col-sm-12">
-                                <span>{{vari[0].ASSIGNED}}</span>
+                                <span>{{lang().ASSIGNED}}</span>
                                 <tip-grid 
                                     #assignGrid
                                     [gridContainer]="assignGridContainer"
                                     [gridConfig]="assignGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="assignGridData">
                                 </tip-grid>
                             </div>
@@ -365,8 +365,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncDiscrepancyButton31' type="button" class="btn-sm" data-dismiss="modal" (click)="clickAllocateDeallocateModalCancel()">{{vari[0].CANCEL}}</button>
-                <button id='ncDiscrepancyButton32' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickAllocateDeallocateModalSave()">{{vari[0].SAVE}}</button>
+                <button id='ncDiscrepancyButton31' type="button" class="btn-sm" data-dismiss="modal" (click)="clickAllocateDeallocateModalCancel()">{{lang().CANCEL}}</button>
+                <button id='ncDiscrepancyButton32' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickAllocateDeallocateModalSave()">{{lang().SAVE}}</button>
             </div>
         </div>
     </div>
@@ -378,88 +378,88 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content" *ngIf="popup75ObjHeader && popup75Obj">
             <div class="modal-header">
-                <h5 class="modal-title" style="font-weight: bold">{{vari[0].POP_UP_75}} - {{ gDllFormsRec?.formDesc }}</h5>
+                <h5 class="modal-title" style="font-weight: bold">{{lang().POP_UP_75}} - {{ gDllFormsRec?.formDesc }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-1">
-                        <label>{{vari[0].NCSN}}</label>
+                        <label>{{lang().NCSN}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input id='ncDiscrepancy1' type="text" [(ngModel)]="popup75ObjHeader.ncsn" class="form-control" readonly
-                        (focus)="helpModalListener(vari[0].NCSN, 'NCSN', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:0')" >
+                        (focus)="helpModalListener(lang().NCSN, 'NCSN', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:0')" >
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vari[0].REVISED_BY}}</label>                    
+                        <label>{{lang().REVISED_BY}}</label>                    
                     </div>
                     <div class="col-sm-2">
                         <input id='ncDiscrepancy2' type="text" [(ngModel)]="popup75ObjHeader.whoModified" class="form-control" readonly
-                        (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:1')" >
+                        (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:1')" >
                     </div>
                     <div class="col-sm-2">
-                        <label>{{vari[0].DATE_REVISED}}</label>                    
+                        <label>{{lang().DATE_REVISED}}</label>                    
                     </div>
                     <div class="col-sm-2">
                         <input id='ncDiscrepancy3' type="text" [(ngModel)]="popup75ObjHeader.dateModified" class="form-control" readonly
-                        (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:2')" >
+                        (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:2')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <fieldset> 
-                        <legend class="scheduler-border" attr.title="{{vari[0].ASSEMBLY_PART_INFORMATION}}">{{vari[0].ASSEMBLY_PART_INFORMATION}}</legend> 
+                        <legend class="scheduler-border" attr.title="{{lang().ASSEMBLY_PART_INFORMATION}}">{{lang().ASSEMBLY_PART_INFORMATION}}</legend> 
                         <div class="col-sm-6">
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].NONCONFORMANCE_NUMBER}}</label>
+                                    <label>{{lang().NONCONFORMANCE_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-4">
                                     <input id='ncDiscrepancy4' type="text" [(ngModel)]="popup75Obj.ncNumber" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].NONCONFORMANCE_NUMBER, 'NC_Number', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:3')" >
+                                    (focus)="helpModalListener(lang().NONCONFORMANCE_NUMBER, 'NC_Number', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:3')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].ASSEMBLY_PART_NUMBER}}</label>                    
+                                    <label>{{lang().ASSEMBLY_PART_NUMBER}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy5' type="text" [(ngModel)]="popup75Obj.assemblyPartNum" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].ASSEMBLY_PART_NUMBER, 'ASSEMBLY_PART_NUMBER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:4')" >
+                                    (focus)="helpModalListener(lang().ASSEMBLY_PART_NUMBER, 'ASSEMBLY_PART_NUMBER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:4')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
+                                    <label>{{lang().ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy6' type="text" [(ngModel)]="popup75Obj.assemblyPartDesc" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:5')" >
+                                    (focus)="helpModalListener(lang().ASSEMBLY_PART_NUMBER_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:5')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].PART_CRITICALITY_CODE}}</label>                    
+                                    <label>{{lang().PART_CRITICALITY_CODE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy7' type="text" [(ngModel)]="popup75Obj.partCriticalityCode" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:6')" >
+                                    (focus)="helpModalListener(lang().PART_CRITICALITY_CODE, 'Part_Criticality', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:6')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].PART_CRITICALITY_DESCRIPTION}}</label>                    
+                                    <label>{{lang().PART_CRITICALITY_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy8' type="text" [(ngModel)]="popup75Obj.partCriticalityDesc" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].PART_CRITICALITY_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:7')" >
+                                    (focus)="helpModalListener(lang().PART_CRITICALITY_DESCRIPTION, 'Description', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:7')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].ASSEMBLY_WORK_ORDER}}</label>                    
+                                    <label>{{lang().ASSEMBLY_WORK_ORDER}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
                                     <input id='ncDiscrepancy9' type="text" [(ngModel)]="popup75Obj.assemblyWorkOrder" class="form-control" readonly
-                                    (focus)="helpModalListener(vari[0].ASSEMBLY_WORK_ORDER, 'ASSEMBLY_WORK_ORDER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:8')" >
+                                    (focus)="helpModalListener(lang().ASSEMBLY_WORK_ORDER, 'ASSEMBLY_WORK_ORDER', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:8')" >
                                 </div>
                             </div>
                         </div>
@@ -468,7 +468,7 @@
                                 #popUp75SerialNumGrid
                                 [gridContainer]="popUp75SerialNumContainer"
                                 [gridConfig]="popUp75SerialNumGridConfig"
-                                [lang]="vari[0]"
+                                [lang]="lang()"
                                 [results]="popUp75SerialNumList">
                             </tip-grid>
                         </div>
@@ -496,7 +496,7 @@
                                     #popUp75PnGrid
                                     [gridContainer]="popUp75PnContainer"
                                     [gridConfig]="popUp75PnGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [stateGenericName]="popUp75PnGenericName"
                                     [gridHelper]="popUp75PnGridHelper"
                                     [templates]="[
@@ -511,11 +511,11 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncDiscrepancyButton37' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal">
-                    <div class="fixed-length">{{ vari[0].CANCEL }}</div>
+                <button id='ncDiscrepancyButton37' type="button" class="btn btn-default" attr.title="{{lang().CANCEL }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ lang().CANCEL }}</div>
                 </button>
-                <button id='ncDiscrepancyButton38' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" data-dismiss="modal">
-                    <div class="fixed-length">{{ vari[0].OK }}</div>
+                <button id='ncDiscrepancyButton38' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" data-dismiss="modal">
+                    <div class="fixed-length">{{ lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -527,7 +527,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].CAUSE_COMMENTS}}</h5>
+                <h5 class="modal-title text-center">{{lang().CAUSE_COMMENTS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
@@ -537,13 +537,13 @@
                     ></dx-html-editor>
                 </div>
                 <tip-attachment-bar #causeAttachment
-                    [vari]="vari"
+                    [lang]="lang()"
                     [(settings)]="causeAttachmentSettings"
                     (saveAttachmentGrp)="saveCauseAttachment($event)"
                 ></tip-attachment-bar>
             </div>
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].CORRECTIVE_ACTION_COMMENTS}}</h5>
+                <h5 class="modal-title text-center">{{lang().CORRECTIVE_ACTION_COMMENTS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
@@ -553,14 +553,14 @@
                     ></dx-html-editor>
                 </div>
                 <tip-attachment-bar #caAttachment
-                    [vari]="vari"
+                    [lang]="lang()"
                     [(settings)]="caAttachmentSettings"
                     (saveAttachmentGrp)="saveCaAttachment($event)"
                 ></tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button id='ncDiscrepancyButton39' type="button" class="btn btn-default" (click)="saveWcaComments()">{{vari[0].OK}}</button>
-                <button id='ncDiscrepancyButton40' type="button" class="btn btn-primary" data-dismiss="modal" (mousedown)="cancelWcaComments()">{{vari[0].CANCEL}}</button>
+                <button id='ncDiscrepancyButton39' type="button" class="btn btn-default" (click)="saveWcaComments()">{{lang().OK}}</button>
+                <button id='ncDiscrepancyButton40' type="button" class="btn btn-primary" data-dismiss="modal" (mousedown)="cancelWcaComments()">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -571,7 +571,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 80px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].NC_TRACEABLE_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{lang().NC_TRACEABLE_HISTORY}}</h5>
             </div>
             <div class="modal-body" style="overflow-x: hidden;">
                 <div class="row">
@@ -582,7 +582,7 @@
                                     #ncTraceableHistoryGrid
                                     [gridContainer]="ncTraceableHistoryGridContainer"
                                     [gridConfig]="ncTraceableHistoryGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [stateGenericName]="ncTraceableHistoryGenericName"
                                     [gridHelper]="ncTraceableHistoryGridHelper"
                                     [results]="ncTraceableHistoryData"
@@ -598,9 +598,9 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
                             <dx-check-box (onValueChanged)="toggleFilterPartNum()" id="clearPhysLocation" [(value)]="ncTraceableHistoryFilterPart"
-                                (focus)="helpModalListener(vari[0].FILTER_BY_COMPONENT_PART_NUMBER, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:9')">
+                                (focus)="helpModalListener(lang().FILTER_BY_COMPONENT_PART_NUMBER, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:9')">
                             </dx-check-box>
-                            <label class="wrap-lablel" attr.title="{{vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}">{{vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}</label>
+                            <label class="wrap-lablel" attr.title="{{lang().FILTER_BY_COMPONENT_PART_NUMBER}}">{{lang().FILTER_BY_COMPONENT_PART_NUMBER}}</label>
                         </div>
                     </div>
                 </div>
@@ -608,15 +608,15 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
                             <dx-check-box (onValueChanged)="toggleFilterByDisp()" id="clearPhysLocation" [(value)]="ncTraceableHistoryFilterDisp"
-                            (focus)="helpModalListener(vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:10')">
+                            (focus)="helpModalListener(lang().FILTER_BY_DISPOSITION_CODE_HISTORY, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:10')">
                             </dx-check-box>
-                            <label class="wrap-lablel" attr.title="{{vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
+                            <label class="wrap-lablel" attr.title="{{lang().FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{lang().FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncDiscrepancyButton41' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='ncDiscrepancyButton41' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -627,7 +627,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
                 <div class="pull-right">
                     <button id='ncDiscrepancyButton42' type="button" class="btn-sm" data-dismiss="modal" (mousedown)="cancelTasksUsingTemplate()">Cancel</button>
                     <button id='ncDiscrepancyButton43' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="insertTasksUsingTemplate()">Insert</button>
@@ -642,7 +642,7 @@
                                     #taskPlanTemplateUpperGrid
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
                                     [gridConfig]="taskPlanTemplateUpperGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="taskPlanTemplates">
                                 </tip-grid>
                             </div>
@@ -651,7 +651,7 @@
                                     #taskPlanTemplateLowerGrid
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
                                     [gridConfig]="taskPlanTemplateLowerGridConfig"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                     [results]="taskPlanTemplateLower">
                                 </tip-grid>
                             </div>
@@ -661,7 +661,7 @@
                                     [readOnly]="true"
                                 ></dx-html-editor>
                                 <tip-attachment-bar #ncTaskTemplateCodeAttach
-                                    [vari]="vari"
+                                    [lang]="lang()"
                                     [(settings)]="ncTaskTemplateCodeAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -673,15 +673,15 @@
     </div>
 </div>
 
-<tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
+<tip-corrective-action-find-form [lang]="lang()" *ngIf="correctiveActionFindForm.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
 
-<tip-part-number-find-form #partNumberFindFormDisc [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form #partNumberFindFormDisc [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
@@ -712,7 +712,7 @@
             <dx-validator>
                 <dxi-validation-rule 
                     type="required" 
-                    message="{{vari[0].PLEASE_ENTER_VALID_PART_NUMBER}}">
+                    message="{{lang().PLEASE_ENTER_VALID_PART_NUMBER}}">
                 </dxi-validation-rule>
             </dx-validator>
         </dx-text-box>
@@ -720,6 +720,6 @@
             class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
     </div>
 </ng-template>
-<tip-login-id-find-form #loginIdFindFormDisc [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
+<tip-login-id-find-form #loginIdFindFormDisc [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
 </tip-login-id-find-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="domain.infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-info-drill-down [lang]="lang()" *ngIf="domain.infoDrillDown.componentLoaded"></tip-info-drill-down>

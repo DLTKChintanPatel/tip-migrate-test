@@ -31,7 +31,6 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: any;
     constructor(fracasFormViewService: FracasFormViewService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -62,7 +61,7 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
             if (this.record.fracasIdentifier && this.record.fracasIdentifier != "") {
                 this.domain.dispatchEvent("SAVE_DATA", {record: this.record});
             } else {
-                let warningMessage = this.vari[0].ENTER_FRACAS_IDENTIFIER;
+                let warningMessage = this.lang().ENTER_FRACAS_IDENTIFIER;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -96,7 +95,7 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

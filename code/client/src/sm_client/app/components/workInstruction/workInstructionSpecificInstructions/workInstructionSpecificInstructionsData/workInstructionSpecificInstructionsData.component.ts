@@ -131,9 +131,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.domain = workInstructionDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        if ( !this.vari ) {
-            this.initLanguage( );
-        }
         //this.$scope = $scope;
         //this.$compile = $compile;
         this.customDataCaptureView = [];
@@ -228,7 +225,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
         //     if (self.domain.workInstructions.recordEdited == true) {
         //         event.preventDefault();
-        //         self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+        //         self.warningMessage = self.lang().SAVE_DATA_WARNING;
         //         showModal('#generalWorkInstructionDataWarningModal');
         //     }
         //     // transitionTo() promise will be rejected with
@@ -517,7 +514,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
             let message = data.message;
             if (message) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal('#generalWorkInstructionDataWarningModal');
             } else {
                 if (data.customRecordDetail) {
@@ -630,11 +627,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     setAssetSegmentPromptInputLabel() {
         if (this.segmentRecord.assetInputType === 'assetNumber') {
-            this.assetTypePromtLabel = this.vari[0].ASSET_NUMBER_TO_CAPTURE;
-            this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
+            this.assetTypePromtLabel = this.lang().ASSET_NUMBER_TO_CAPTURE;
+            this.assetTypePromtHeader = this.lang().PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-            this.assetTypePromtLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
-            this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE;
+            this.assetTypePromtLabel = this.lang().ASSET_FAMILY_TO_CAPTURE;
+            this.assetTypePromtHeader = this.lang().PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE;
         } else {
             this.assetTypeLabel = '';
             this.assetTypePromtHeader = '';
@@ -669,9 +666,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             let label = "";
             let elementAttributes = JSON.parse(elementToView.attributes);
             if (elementAttributes.assetInputType === "assetNumber") {
-                label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementToView.assetNumber || elementAttributes.assetNumber || '');
+                label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', elementToView.assetNumber || elementAttributes.assetNumber || '');
             } else if (elementAttributes.assetInputType === 'assetFamily') {
-                label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
+                label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', elementToView.assetFamily || elementAttributes.assetNumber || '');
             } else {
                 label = elementToView.label;
             }
@@ -835,7 +832,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     getTimeLapseEventListGridConfig(selectedRow) {
         let gridConfig = GridComponent.getGridDefaultConfig(selectedRow.timeLapseEventListGridConainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.getTimeLapseEventListColumns(this.vari[0]);
+        gridConfig['columns'] = this.getTimeLapseEventListColumns(this.lang());
         gridConfig['scrolling'] = {
             "mode": 'virtual',
             "useNative": true,
@@ -1072,7 +1069,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
         } else {
-            this.warningMessage = this.vari[0].DUPLICATE_CUSTOM_ELEMENT_ADDED;
+            this.warningMessage = this.lang().DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal( '#generalWorkInstructionDataWarningModal' );
         }
     }
@@ -1093,7 +1090,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.angularDataService.updateRecordsToElementsRelation( params ).pipe(map(response => response.body)).subscribe( data => {
             let message = data.message;
             if ( message ) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal( '#generalWorkInstructionDataWarningModal' );
             } else {
                 for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
@@ -1237,7 +1234,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     listAuditTrailGetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificInstructionAuditTrailListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = self.getAuditTrailListGridColumns( self.vari[0] );
+        gridConfig.columns = self.getAuditTrailListGridColumns( self.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -1322,7 +1319,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));
                 const data = result.body;
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     showModal('#generalWorkInstructionDataWarningModal');
                 } else if (data.elements && data.elements.length > 0) {
                     data.elements.forEach(element => {
@@ -1505,7 +1502,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
-        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.lang());
         gridConfig['scrolling'] = {
             "mode": 'virtual',
             "useNative": true,
@@ -1716,7 +1713,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     getRecordAssetGroupsGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.recordAssetGroupsGridContainer);
-        gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.vari[0]);
+        gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
@@ -1852,9 +1849,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 elem.drawRedBorder = elem.required;
                 let label;
                 if (this.segmentRecord.assetInputType == 'assetNumber') {
-                    label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                    label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                 } else if (this.segmentRecord.assetInputType == 'assetFamily') {
-                    label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                    label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                 }
                 elem.label = label.replace('%1%', groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
                 elem.id = elementToView.id + '-' + i;

@@ -20,6 +20,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { RiMaintenanceSerialNumber } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
 	templateUrl: './riMaintenanceTraceableCodes.html',
@@ -122,13 +123,12 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             this.updateTraceFromHost();
         });
     
-        if (this.vari) {
-            this.activate();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.activate();
          });
+        } else {
+            this.activate();
         }
 
         if (this.stateParams.focusId) {
@@ -186,7 +186,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
 
     riMaintenanceTraceableCodesSetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riMaintenanceTraceableCodesListGridContainer);
-        gridConfig.columns = this.riMaintenanceTraceableCodesService.getListGridColumns( this.vari[0], this.domain );
+        gridConfig.columns = this.riMaintenanceTraceableCodesService.getListGridColumns( this.lang(), this.domain );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -329,7 +329,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                ($(this.deleteCommentsModel.nativeElement) as any).modal('show');
                 return;
             }
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "riTransactRecord": this.domain.currentSelectedTraceableCode,
@@ -340,7 +340,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                     params.riTransactRecord.rstatus = 'I';
                     this.riMaintenanceTraceableCodesService.updateSaveRiTransact(params).subscribe(data => {
                         if (data.message) {
-                            this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] ? this.lang()[data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
 							for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                                 if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
@@ -401,7 +401,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                 delete params.riTransactRecord.manufacturerDesc;
                 this.riMaintenanceTraceableCodesService.updateSaveRiTransact(params).subscribe(data => {
                     if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] ? this.lang()[data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                             if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == data.riTransactRecord.riTransactSn) {
@@ -441,7 +441,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             };
             this.riMaintenanceTraceableCodesService.saveRiComment(params).subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang()[data.message] ? this.lang()[data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.riCommentOld = this.domain.modifiedRiIdentRec.riRecord.riComment;
                     this.domain.modifiedRiIdentRec.riRecord.auditCommentsMtsn = data.auditCommentsMtsn;

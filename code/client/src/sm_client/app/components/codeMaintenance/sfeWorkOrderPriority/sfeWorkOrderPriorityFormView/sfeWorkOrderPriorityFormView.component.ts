@@ -33,7 +33,6 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
     navigationService: NavigationService;
     newSfeWorkOrderPriorityRecord: any;
     record: SfeWorkOrderPriority;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -60,12 +59,12 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
 
     validationCheck() {
         if (!this.record.priority) {
-            let warningMessage = this.vari[0].ENTER_PRIORITY;
+            let warningMessage = this.lang().ENTER_PRIORITY;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
         if (!this.record.prioritySequence || this.record.prioritySequence == 0) {
-            let warningMessage = this.vari[0].ENTER_PRIORITY_SEQ;
+            let warningMessage = this.lang().ENTER_PRIORITY_SEQ;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -88,7 +87,7 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
             if (data.message) {
                 let message = this.getVariMessage(data.message);
                 // DUPLICATE_RECORD_IN_OTHER_BU
-                message = message.replace("%1%", this.vari[0].SFE_WORK_ORDER_PRIORITY);
+                message = message.replace("%1%", this.lang().SFE_WORK_ORDER_PRIORITY);
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
             } else if (data.sfeWorkOrderPriority) {
                 this.record = data.sfeWorkOrderPriority;
@@ -110,7 +109,7 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

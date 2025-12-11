@@ -29,7 +29,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class RepairQuery extends BaseComponentController implements OnInit, OnDestroy {
     repairQueryService: RepairQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class RepairQuery extends BaseComponentController implements OnInit, OnDe
         this.angularDataService = angularDataService;
         this.domain = repairDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     
@@ -67,7 +65,7 @@ export class RepairQuery extends BaseComponentController implements OnInit, OnDe
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.gtRepairCdList;

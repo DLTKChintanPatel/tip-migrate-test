@@ -129,7 +129,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     onConstructor(): void {
         // this.domain = workinstructiondomain;
         //this.workInstructionService = workInstructionService;
-        this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.workOrderMRUValues = [];
@@ -156,9 +155,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
             self.activate();
         } );
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.workinstruction")) {
             this.getSfeSetup();
@@ -424,7 +421,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     changeEvent() {
-        let warningMessage = this.vari[0].DO_YOU_WISH_TO_INIT_CHANGE_EVENT;
+        let warningMessage = this.lang().DO_YOU_WISH_TO_INIT_CHANGE_EVENT;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -558,7 +555,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     cancelEvent() {
-        let warningMessage = this.vari[0].DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT;
+        let warningMessage = this.lang().DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -628,7 +625,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             {
                 "alignment":      'center',
                 "dataField":      'operationStatus',
-                "caption":        this.vari[0].OPERATION_STATUS,
+                "caption":        this.lang().OPERATION_STATUS,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -656,7 +653,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "alignment":      'center',
                 "dataField":      'stepOrder',
                 "dataType":       "number",
-                "caption":        self.vari[0].STEP_ORDER,
+                "caption":        self.lang().STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -670,7 +667,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "alignment":      'center',
                 "dataField":      'stepOrderSub',
                 "dataType":       "number",
-                "caption":        self.vari[0].SUB_STEP_ORDER,
+                "caption":        self.lang().SUB_STEP_ORDER,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -683,7 +680,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             {
                 "alignment":      'center',
                 "dataField":      'stepOrderDesc',
-                "caption":        self.vari[0].STEP_ORDER_DESC,
+                "caption":        self.lang().STEP_ORDER_DESC,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -696,7 +693,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             {
                 "alignment":      'center',
                 "dataField":      'operationCode',
-                "caption":        self.vari[0].OPERATION_CODE,
+                "caption":        self.lang().OPERATION_CODE,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -709,7 +706,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             {
                 "alignment":      'center',
                 "dataField":      'altOperation',
-                "caption":        self.vari[0].OPERATION_METHOD,
+                "caption":        self.lang().OPERATION_METHOD,
                 "allowFiltering": false,
                 "cellTemplate":   function (container, options) {
                     let cellElement = $(container);
@@ -723,7 +720,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "alignment":      'center',
                 "dataField":      'changeEventNum',
                 "dataType":       "number",
-                "caption":        this.vari[0].CHANGE_EVENT,
+                "caption":        this.lang().CHANGE_EVENT,
                 "allowFiltering": true
             }
         ];

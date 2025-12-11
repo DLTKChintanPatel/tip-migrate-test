@@ -171,8 +171,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.currentInvItemNumberSelectedRecord = {};
         this.domain.createNewDisable = false;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.clickedElement = {};
@@ -289,7 +287,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
             if ( !this.domain.accessType ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
                 this.navigate(['error'], { "data": this.warningMessage });
             }
         } else {
@@ -377,7 +375,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).subscribe( data => {
                         let message = data.message;
                         if ( message ) {
-                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                             showModal( "#operationCustomDataCaptureWarningModal");
                            // angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
                         } else {
@@ -558,7 +556,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     showModal("#operationCustomDataCaptureWarningModal");
                     //angular.element('#operationCustomDataCaptureWarningModal').modal('show');
                 } else {
@@ -661,7 +659,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 "alignment":       'center',
                 "dataField":       'serialNum',
                 "allowReordering": false,
-                "caption":         this.vari[0].PIECE
+                "caption":         this.lang().PIECE
             }
         ];
         if (customDataCaptureView) {
@@ -761,9 +759,9 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     elem.isReadOnly = this.screenIsViewOnly;
                     let label;
                     if (this.segmentRecord.assetInputType == 'assetNumber') {
-                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                        label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                     } else if (this.segmentRecord.assetInputType == 'assetFamily') {
-                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                        label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                     }
                     elem.label = label.replace('%1%', groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
                     subElements.push(elem);
@@ -840,18 +838,18 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.dropDownOptions = "";
         this.submitData = { invItemNumber: '' };
         this.elementTypes = [
-            { "id": 'input', "name": this.vari[0].TEXT_FIELD },
-            { "id": 'textarea', "name": this.vari[0].TEXT_BOX },
-            { "id": 'attachmentbarWithTextarea', "name": this.vari[0].TEXT_BOX_WITH_ATTACHMENT },
-            { "id": 'number', "name": this.vari[0].NUMERIC_FIELD },
-            { "id": 'dropdown', "name": this.vari[0].DROPDOWN_SELECT },
-            { "id": 'sectionHeader', "name": this.vari[0].SECTION_HEADER },
-            { "id": 'radiogroup', "name": this.vari[0].RADIO_SELECT },
-            { "id": 'date', "name": this.vari[0].DATE },
-            { "id": 'timeControlled', "name": this.vari[0].TIME_CONTROLLED },
-            { "id": 'spcDataEntry', "name": this.vari[0].SPC_DATA_ENTRY }
+            { "id": 'input', "name": this.lang().TEXT_FIELD },
+            { "id": 'textarea', "name": this.lang().TEXT_BOX },
+            { "id": 'attachmentbarWithTextarea', "name": this.lang().TEXT_BOX_WITH_ATTACHMENT },
+            { "id": 'number', "name": this.lang().NUMERIC_FIELD },
+            { "id": 'dropdown', "name": this.lang().DROPDOWN_SELECT },
+            { "id": 'sectionHeader', "name": this.lang().SECTION_HEADER },
+            { "id": 'radiogroup', "name": this.lang().RADIO_SELECT },
+            { "id": 'date', "name": this.lang().DATE },
+            { "id": 'timeControlled', "name": this.lang().TIME_CONTROLLED },
+            { "id": 'spcDataEntry', "name": this.lang().SPC_DATA_ENTRY }
         ],
-        this.selectedElementType = { "id": 'input', "name": this.vari[0].TEXT_FIELD }; //This sets the default value of the select in the ui
+        this.selectedElementType = { "id": 'input', "name": this.lang().TEXT_FIELD }; //This sets the default value of the select in the ui
 
         if (!this.objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
             this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
@@ -982,16 +980,16 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         let dataGrid = this.recordAssetGroupsGrid.getGridInstance();
         if (this.segmentRecord.assetInputType === 'assetNumber') {
             if (dataGrid) {
-                dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
+                dataGrid.columnOption("assetValue", "caption", this.lang().ASSET_NUMBER_TO_CAPTURE);
             }
-            this.assetTypePromtLabel = this.vari[0].ASSET_NUMBER_TO_CAPTURE;
-            this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
+            this.assetTypePromtLabel = this.lang().ASSET_NUMBER_TO_CAPTURE;
+            this.assetTypePromtHeader = this.lang().PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
             if (dataGrid) {
-                dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_FAMILY_TO_CAPTURE);
+                dataGrid.columnOption("assetValue", "caption", this.lang().ASSET_FAMILY_TO_CAPTURE);
             }
-            this.assetTypePromtLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
-            this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE;
+            this.assetTypePromtLabel = this.lang().ASSET_FAMILY_TO_CAPTURE;
+            this.assetTypePromtHeader = this.lang().PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE;
         } else {
             this.assetTypeLabel = '';
             this.assetTypePromtHeader = '';
@@ -1011,7 +1009,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     //     this.angularDataService.createOrUpdateCustomElement(params).then(data => {
     //         let message = data.data.message;
     //         if (message) {
-    //             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+    //             this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
     //             angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
     //         } else {
     //             angular.element('#opCodeAssetTypeDataSegmentModal').modal('hide');
@@ -1047,11 +1045,11 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 let duplicateElement = this.isDuplicateDataSegment(selectedElements[i]);
                 let isTimeDurationElementAlreadyExist = this.customDataCaptureView.find(x => x.elementType === 'timeControlled');
                 if ( duplicateElement ) {
-                    this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_OPERATION;
+                    this.warningMessage = this.lang().DUPLICATE_DATA_SEGMENT_IN_OPERATION;
                     showModal("#operationCustomDataCaptureWarningModal");
                    // angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
                 } else if ( selectedElements[i].elementType === 'timeControlled' && isTimeDurationElementAlreadyExist ) {
-                    this.warningMessage = this.vari[0].CAN_NOT_ADD_MORE_THAN_ONE_TIME_ELEMENT;
+                    this.warningMessage = this.lang().CAN_NOT_ADD_MORE_THAN_ONE_TIME_ELEMENT;
                     showModal("#operationCustomDataCaptureWarningModal");
                    // angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
                 } else {
@@ -1247,7 +1245,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.operationCustomDataCaptureService.updateRecordsToElementsRelation( params ).subscribe( data => {
             let message = data.message;
             if ( message ) {
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal("#operationCustomDataCaptureWarningModal");
                 //angular.element( '#operationCustomDataCaptureWarningModal' ).modal( 'show' );
             } else {
@@ -1372,7 +1370,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( (this.isDataModified || !this.domain.saveDataDisable) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -1396,7 +1394,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     getTimeLapseEventListGridConfig(selectedRow) {
         let gridConfig = GridComponent.getGridDefaultConfig(selectedRow.timeLapseEventListGridConainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.operationCustomDataCaptureService.getTimeLapseEventListColumns(this.vari[0]);
+        gridConfig['columns'] = this.operationCustomDataCaptureService.getTimeLapseEventListColumns(this.lang());
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -1517,13 +1515,13 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 let attributes = customDataCaptureView[i].attributes;
                 for (var j = 0; j < attributes.length; j++) {
                     if ( !attributes[j].operationCodeCollectionPk ) {
-                        warningMessage = this.vari[0].PLEASE_ENTER_AN_OPERATION_CODE_COLLECTION_VALUE_BEFORE_CONTINUING;
+                        warningMessage = this.lang().PLEASE_ENTER_AN_OPERATION_CODE_COLLECTION_VALUE_BEFORE_CONTINUING;
                         error = true;
                     } else if ( !attributes[j].stepOrder ) {
-                        warningMessage = this.vari[0].PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING;
+                        warningMessage = this.lang().PLEASE_ENTER_AN_STEP_ORDER_VALUE_BEFORE_CONTINUING;
                         error = true;
                     } else if ( !attributes[j].subStepOrder ) {
-                        warningMessage = this.vari[0].PLEASE_ENTER_AN_SUB_STEP_ORDER_VALUE_BEFORE_CONTINUING;
+                        warningMessage = this.lang().PLEASE_ENTER_AN_SUB_STEP_ORDER_VALUE_BEFORE_CONTINUING;
                         error = true;
                     }
 
@@ -1728,7 +1726,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     getCustomDataCalcGridConfig() {
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
-        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         // gridConfig['bindingOptions'] = {
@@ -1797,7 +1795,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     getListInvItemNumberGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.invItemNumberGridContainer);
-        gridConfig.columns = self.operationCustomDataCaptureService.getInvItemNumberGridColumns(this.vari[0]);
+        gridConfig.columns = self.operationCustomDataCaptureService.getInvItemNumberGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -1918,7 +1916,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     getRecordAssetGroupsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.recordAssetGroupsGridContainer);
-        gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.vari[0]);
+        gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -2010,7 +2008,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     warningModalClickOk() {
-        if (this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE || this.warningMessage == this.vari[0].ENTER_OPERATION_CODE) {
+        if (this.warningMessage == this.lang().DUPLICATE_OPERATION_CODE || this.warningMessage == this.lang().ENTER_OPERATION_CODE) {
             hideModal("#operationCodeWarningModal");
             showModal("copyOperationCodeModal");
         }

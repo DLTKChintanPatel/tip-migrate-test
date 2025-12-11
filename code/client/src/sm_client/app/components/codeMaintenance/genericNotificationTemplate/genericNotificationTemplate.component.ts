@@ -229,7 +229,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         items.push({
             "widget":  "dxButton",
             "options": {
-                "text":        this.vari[0].INSERT_FIELD,
+                "text":        this.lang().INSERT_FIELD,
                 "stylingMode": "outlined",
                 "onClick":     () => {
                     ($(this.insertFieldModal.nativeElement) as any).modal('show');
