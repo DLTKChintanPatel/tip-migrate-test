@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 // MIGRATION: UI-Router removed
 import { Router } from '@angular/router';
@@ -17,6 +17,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'ca-escalation',
     templateUrl: './caEscalation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     CommonModule,
     GenericCodeMaintenanceComponent,
@@ -26,19 +27,19 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 })
 
 export class CaEscalation extends BaseComponentController {
-    vari: any[];
-    domain: CaEscalationDomain;
+    vari = signal<any[]>([]);
+    domain = signal<CaEscalationDomain>(null);
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(private caEscalationService: CaEscalationService,
         caEscalationDomain: CaEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("caEscalation", tipSharedService.angularDataService, navigationService, caEscalationDomain, tipSharedService, router);
-        this.domain = caEscalationDomain;
+        this.domain.set(caEscalationDomain);
         this.angularDataService =  tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
-        this.domain.onBusinessUnitUpdated(this.userData);
+        this.vari.set(this.angularDataService.returnLanguage());
+        this.domain().onBusinessUnitUpdated(this.userData);
     }
 
     onInit(): void {
