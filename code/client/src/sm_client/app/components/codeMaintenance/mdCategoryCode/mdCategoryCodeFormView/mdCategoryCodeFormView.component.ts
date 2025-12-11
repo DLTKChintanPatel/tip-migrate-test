@@ -16,7 +16,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { CategoryCodeFormViewState, CategoryCodeFormViewData } from 'src/sm_client/app/interfaces/categoryCodeFormView.interface';
+import { CategoryCodeFormViewState } from 'src/sm_client/app/interfaces/categoryCodeFormView.interface';
 
 @Component({
 	selector: 'md-category-code-form-view',
@@ -40,15 +40,17 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     readOnly: boolean;
 
     formViewState = signal<CategoryCodeFormViewState>({
-        formData: null,
+        segmentRecord: null,
         viewOnly: false,
+        dataChanged: false,
         screenIsViewOnly: false,
         isNew: false,
         currentUserBusinessUnit: ''
     });
 
-    segmentRecord = computed(() => this.formViewState().formData);
+    segmentRecord = computed(() => this.formViewState().segmentRecord);
     viewOnly = computed(() => this.formViewState().viewOnly);
+    dataChanged = computed(() => this.formViewState().dataChanged);
     screenIsViewOnly = computed(() => this.formViewState().screenIsViewOnly);
     isNew = computed(() => this.formViewState().isNew);
     currentUserBusinessUnit = computed(() => this.formViewState().currentUserBusinessUnit);
@@ -86,7 +88,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            const currentData = this.formViewState().formData;
+            const currentData = this.formViewState().segmentRecord;
             if (!currentData?.category || currentData.category === '') {
                 this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY"), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -104,7 +106,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     setUserAccess() {
-        const currentData = this.formViewState().formData;
+        const currentData = this.formViewState().segmentRecord;
         let newViewOnly = false;
 
         if (currentData && !isNullOrEmpty(currentData.category)) {
@@ -130,15 +132,16 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     loadData() {
-        let loadedData: CategoryCodeFormViewData | null = null;
+        let loadedData: any | null = null;
 
         if (this.domain.currentSelectedRecord) {
             loadedData = lodash.cloneDeep(this.domain.currentSelectedRecord);
         }
 
         this.formViewState.set({
-            formData: loadedData,
+            segmentRecord: loadedData,
             viewOnly: false,
+            dataChanged: false,
             screenIsViewOnly: this.domain.screenIsViewOnly,
             isNew: this.domain.isNew || false,
             currentUserBusinessUnit: this.userData.businessUnit
@@ -166,8 +169,9 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         this.setAppliesToCheckBoxForData(newRecord);
 
         this.formViewState.set({
-            formData: newRecord,
+            segmentRecord: newRecord,
             viewOnly: false,
+            dataChanged: false,
             screenIsViewOnly: this.domain.screenIsViewOnly,
             isNew: true,
             currentUserBusinessUnit: this.userData.businessUnit
@@ -179,7 +183,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     saveFormData() {
-        const currentData = this.formViewState().formData;
+        const currentData = this.formViewState().segmentRecord;
         if (!currentData) return;
 
         if (isNullOrEmpty(currentData.category)) {
@@ -194,8 +198,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     onFormDataChange(property: string, value: any): void {
         this.formViewState.update(current => ({
             ...current,
-            formData: current.formData ? {
-                ...current.formData,
+            segmentRecord: current.segmentRecord ? {
+                ...current.segmentRecord,
                 [property]: value
             } : null
         }));
@@ -203,6 +207,11 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     dataModified() {
+        this.formViewState.update(current => ({
+            ...current,
+            dataChanged: true
+        }));
+
         this.domain.saveDataDisable = false;
         this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
