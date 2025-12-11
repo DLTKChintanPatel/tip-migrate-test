@@ -51,16 +51,6 @@ export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implemen
     });
 
     activeStatus = signal<boolean>(true);
-    isSearching = signal<boolean>(false);
-
-    hasSearchCriteria = computed(() => {
-        const data = this.queryData();
-        return !!(data.category || data.categoryDesc);
-    });
-
-    canSearch = computed(() =>
-        this.hasSearchCriteria() && !this.isSearching()
-    );
 
     constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
         super("mdCategoryCodeQuery",mdCategoryCodeQueryService, angularDataService,messageDialogBoxService, navigationService, mdCategoryCodeDomain, tipSharedService, router);
@@ -129,7 +119,6 @@ export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implemen
     }
 
     performQuery(): void {
-        this.isSearching.set(true);
         this.syncToDomain();
 
         const data = this.queryData();
@@ -154,12 +143,10 @@ export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implemen
                         this.domain.currentSelectedRecord = null;
                         this.navigate(['/app/codemaintenance/mdcategorycode/mdcategorycodelist']);
                     }
-                    this.isSearching.set(false);
                 },
                 error: (error) => {
                     console.error('Query failed:', error);
                     this.messageDialogBoxService.show('Query failed. Please try again.', MESSAGE_DIALOG_BOX.OK);
-                    this.isSearching.set(false);
                 }
             });
     }
