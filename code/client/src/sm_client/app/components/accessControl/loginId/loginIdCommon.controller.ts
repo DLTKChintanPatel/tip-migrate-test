@@ -316,7 +316,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 this.createPersonnelRecord = true;
                 this.proceedSavingData();
             } else {
-                this.navigate(["/app/accesscontrol/loginid/loginiddetails"]);
+                this.navigate(['/app/accesscontrol/loginid/loginiddetails']);
             }
         });
     }
@@ -507,7 +507,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if (erroneousTab) {
-                        this.navigate([this.convertStateToRoute("app.accesscontrol.loginid." + erroneousTab)]);
+                        this.navigate(['/app/accesscontrol/loginid/' + erroneousTab]);
                     }
                 } else {
                     if (data.acIds) {
@@ -1103,7 +1103,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.navigate([this.convertStateToRoute(goingToState)], goingToStateParams);
+                            this.navigate([goingToState], goingToStateParams);
                         });
                     } 
                 }

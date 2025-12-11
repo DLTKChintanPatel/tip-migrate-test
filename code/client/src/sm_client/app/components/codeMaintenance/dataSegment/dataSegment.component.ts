@@ -175,7 +175,7 @@ export class DataSegment extends DataSegmentCommonController implements OnInit, 
     }
 
     hidden(): boolean {
-       return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.datasegment.datasegmentlist';
+       return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/datasegment/datasegmentlist';
 	}
 
     navigateDsRecord(data): void {

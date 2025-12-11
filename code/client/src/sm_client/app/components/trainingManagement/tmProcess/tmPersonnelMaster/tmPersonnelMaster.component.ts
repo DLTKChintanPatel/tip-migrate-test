@@ -241,7 +241,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     loadTmPmHistoryData() {
-        let fromScreen = this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.personnelmaster" ? "TM_PM" : "TM_PM_BUM";
+        let fromScreen = this.tipSharedService.stateInfoService.getCurrentState() == "/app/trainingmanagement/tmpersonnelmaster/personnelmaster" ? "TM_PM" : "TM_PM_BUM";
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.pisn > 0) {
             let params: TmPersonnelMasterAuditRequestDTO = {
                 "pisn":                this.domain.currentSelectedRecord.pisn,
@@ -378,7 +378,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     areNavigationButtonsHidden(): boolean {
-        return this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist";
+        return this.tipSharedService.stateInfoService.getCurrentState() == "/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist";
     }
 
     setDataOnNavigation(data: TipNavigationEvent): void {

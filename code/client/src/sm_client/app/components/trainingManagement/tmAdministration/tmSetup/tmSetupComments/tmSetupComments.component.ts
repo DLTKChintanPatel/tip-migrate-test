@@ -155,7 +155,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                             let goingToStateParams = transitionInfo.goingToStateParams;
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.router.navigate([this.convertStateToRoute(goingToState)], { queryParams: goingToStateParams });
+                                this.navigate([goingToState],  goingToStateParams);
                             });
                             return false;
                         }

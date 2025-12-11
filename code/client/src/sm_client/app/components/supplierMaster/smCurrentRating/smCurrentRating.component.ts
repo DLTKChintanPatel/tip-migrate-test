@@ -892,7 +892,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
                                             this.cancelClick();
-                                            this.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                                            this.navigate([this.goingToStateWithoutSaving]);
                                         });
                                     }
                                 }

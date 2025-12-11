@@ -43,7 +43,7 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
             this.navigationService = navigationService;
             this.domain.readOnly = this.userData.menuAccessMap.ACfrmGLockFile326.accessType == 'E' ? false : true;
 
-            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.codemaintenance.recordlock")) {
+            if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/recordlock")) {
                 this.domain.clear();
             }
 

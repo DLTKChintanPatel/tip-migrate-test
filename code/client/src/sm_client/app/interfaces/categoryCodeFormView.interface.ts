@@ -1,21 +1,8 @@
-export interface CategoryCodeFormViewData {
-    category?: string;
-    categoryDesc?: string;
-    businessUnit?: string;
-    revisedBy?: string;
-    dateRevised?: string;
-    RStatus?: string;
-    appliesToCa?: string;
-    appliesToApq?: string;
-    appliesToFme?: string;
-    appliesToRsk?: string;
-    appliesToCm?: string;
-    appliesToSfe?: string;
-}
-
 export interface CategoryCodeFormViewState {
-    formData: CategoryCodeFormViewData | null;
+    segmentRecord: any | null;
     viewOnly: boolean;
     dataChanged: boolean;
-    isNewRecord: boolean;
+    screenIsViewOnly: boolean;
+    isNew: boolean;
+    currentUserBusinessUnit: string;
 }

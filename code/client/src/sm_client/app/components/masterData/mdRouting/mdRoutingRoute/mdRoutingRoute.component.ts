@@ -355,7 +355,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // TFS-2093935-JMW-0005.19: If already on Operation Step Relation tab, skip validation
         // The OpStep tab's ROUTING_SAVE listener will handle the operation steps check and show PREVENT-UM-0001 warning
         const currentState = this.tipSharedService.stateInfoService.getCurrentState();
-        if (currentState === 'app.masterdata.mdrouting.mdroutingopstep') {
+        if (currentState === '/app/masterdata/mdrouting/mdroutingopstep') {
             $log.info('TFS-2093935-JMW-0005.19: Already on OpStep tab, skipping validateRecord() to let OpStep listener handle save');
             return; // Let OpStep tab's ROUTING_SAVE listener handle the save and validation
         }

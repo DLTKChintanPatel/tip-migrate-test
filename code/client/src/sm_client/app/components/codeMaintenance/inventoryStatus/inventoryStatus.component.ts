@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -22,27 +22,18 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class InventoryStatus extends BaseComponentController implements OnInit, OnDestroy{
-    inventoryStatusService: InventoryStatusService;
-    angularDataService: AngularDataService;
-    domain: InventoryStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
-    constructor(inventoryStatusService: InventoryStatusService, angularDataService: AngularDataService,
-        inventoryStatusDomain: InventoryStatusDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("inventoryStatus", angularDataService, navigationService, inventoryStatusDomain, tipSharedService, router);
+    constructor(readonly inventoryStatusService: InventoryStatusService, readonly angularDataService: AngularDataService,
+        readonly domain: InventoryStatusDomain, readonly messageDialogBoxService: MessageDialogBoxService,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("inventoryStatus", angularDataService, navigationService, domain, tipSharedService, router);
 
-        this.domain = inventoryStatusDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.inventoryStatusService = inventoryStatusService;
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -79,7 +70,10 @@ export class InventoryStatus extends BaseComponentController implements OnInit, 
                 let warningMessage = response.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.headerButtonRowComponent.removeFromGrid();
+                const headerComp = this.headerButtonRowComponent();
+                if (headerComp) {
+                    headerComp.removeFromGrid();
+                }
             }
         });
     }

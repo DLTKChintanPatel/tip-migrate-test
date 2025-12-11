@@ -275,7 +275,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 this.goingToStateParam = transitionInfo.goingToStateParmas;
                 if (this.domain.locus == 'SFE' &&
                     !this.domain.alreadyWarnedForClockOn &&
-                    (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfeipinspect")) &&
+                    (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfeipinspect")) &&
                     this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
                     doLogout = false;
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {

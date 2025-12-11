@@ -117,7 +117,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -139,7 +139,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigateWithReload(this.convertStateToRoute(this.stateName));
+                    this.navigateWithReload(this.stateName);
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -515,7 +515,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                                 this.domain.dataEdited = false;
                                 this.recordEdited = false;
                                 this.domain.isCreating = false;
-                                this.navigate([this.convertStateToRoute(transitionInfo.goingToState)]);
+                                this.navigate([transitionInfo.goingToState]);
                             });
                         }
                     });

@@ -39,7 +39,8 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
         this.domain = customerTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        if(!tipSharedService.stateInfoService.getPreviousState().includes('app.codemaintenance.customertype')) {
+
+        if(!tipSharedService.stateInfoService.getPreviousState().includes('/app/codemaintenance/customertype')) {
             this.domain.clear();
         }
     }
@@ -81,7 +82,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
                     this.domain.originalGridData = data.customerTypeList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.router.navigate([this.convertStateToRoute('app.codemaintenance.customertype.customertypelist')]);
+                    this.navigate(['/app/codemaintenance/customertype/customertypelist']);
                 }
             } );
     }

@@ -333,7 +333,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     areNavigationButtonsHidden(): boolean {
-        return  this.tipSharedService.stateInfoService.getCurrentState() == 'app.receivinginspection.receivinginspectionlist';
+        return  this.tipSharedService.stateInfoService.getCurrentState() == '/app/receivinginspection/receivinginspectionlist';
     }
 
     navigationClicked(data: TipNavigationEvent): void {

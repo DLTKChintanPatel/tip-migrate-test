@@ -191,7 +191,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSIConfig(params)).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
+                this.navigate(['error'], { "data": this.getVariMessage(data.message) });
             } else {
                 this.siConfigData = data.riSetup;
                 this.canCreateSiSetup = this.siConfigData.activateSrcInsp == 'T';
@@ -208,7 +208,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSiPwAdmin(params)).then(data => {
             $log.info('get pwadmin: ', data);
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
+                this.navigate(['error'], { "data": this.getVariMessage(data.message) });
             } else {
                 this.riPwAdmin = data.riPwAdmin;
                 this.canCreateSiModule = (this.riPwAdmin && this.riPwAdmin.recordSourceInsp == 'T');

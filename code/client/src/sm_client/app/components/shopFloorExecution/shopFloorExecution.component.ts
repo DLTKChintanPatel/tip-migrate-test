@@ -12757,7 +12757,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     navigateToSfeTcListWithState() {
         this.showFirstPane();
-        this.router.navigate(
+        this.navigate(
             ['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist'],
             { state: { accessType: this.domain.sfeViewOnly ? 'V' : 'E' } }
         );

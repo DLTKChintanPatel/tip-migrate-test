@@ -129,7 +129,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    this.navigateWithReload(this.convertStateToRoute(self.stateName));
+                    this.navigateWithReload(self.stateName);
                 }
             }
 

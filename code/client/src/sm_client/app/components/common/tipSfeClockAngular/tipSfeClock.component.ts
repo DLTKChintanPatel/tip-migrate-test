@@ -343,7 +343,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         if(this.fromAppHeader) {
             this.currentWorkOrderChargesOnly = false;
             this.currentWorkOrderChargesOnlyViewOnly = true;
-            if(!this?.navigationService?.getCurrentState()?.name?.includes('app.shopfloorexecution')) {
+            if(!this?.navigationService?.getCurrentState()?.name?.includes('/app/shopfloorexecution')) {
                 this.currentWorkOrderChargesOnlyViewOnly = true;
             } else {
                 if(this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
@@ -998,7 +998,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
         if(this.fromAppHeader) {
             this.currentWorkOrderChargesOnly = false;
-            if(!this?.navigationService?.getCurrentState()?.name?.includes('app.shopfloorexecution')) {
+            if(!this?.navigationService?.getCurrentState()?.name?.includes('/app/shopfloorexecution')) {
                 this.currentWorkOrderChargesOnlyViewOnly = true;
             } else {
                 if(this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
