@@ -1,4 +1,4 @@
-import { Component, Inject, ElementRef, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, Inject, ElementRef, OnDestroy, OnInit, ViewChild, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaVoidFormViewService } from './caVoidFormView.service';
@@ -32,19 +32,19 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     TipAttachmentBarComponent,
     DxHtmlEditorModule
   ],
-    
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CaVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caVoidFormViewService: CaVoidFormViewService;
     angularDataService: AngularDataService;
-    domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newCaVoidRecord: any;
-    record: any;
-    readOnly: boolean;
-    criticalView?: TipQaUiElement[];
-    commentsAttachSettings?: TipAttachmentSettings;
+    domain = signal<CaVoidDomain>(null);
+    record = signal<any>({});
+    readOnly = signal<boolean>(false);
+    criticalView = signal<TipQaUiElement[]>([]);
+    commentsAttachSettings = signal<TipAttachmentSettings>(undefined);
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
@@ -54,14 +54,15 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
 
     constructor(caVoidFormViewService: CaVoidFormViewService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router,
+        private cdr: ChangeDetectorRef) {
         super("caVoidFormView", angularDataService, navigationService, caVoidDomain, tipSharedService, router);
 
         this.caVoidFormViewService = caVoidFormViewService;
-        this.domain = caVoidDomain;
+        this.domain.set(caVoidDomain);
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.record = {};
+        this.record.set({});
 
         this.defaultUiFields();
     }
@@ -85,12 +86,21 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 this.getVoidAttachmentSetting();
                 showModal(this.voidCommentModal.nativeElement);
             }
+            this.cdr.markForCheck();
         });
     }
 
     voidCommentCancel() {
         hideModal('#voidCommentModal')
-        this.record.voidComment = "";
+        const currentRecord = this.record();
+        currentRecord.voidComment = "";
+        this.record.set(currentRecord);
+    }
+
+    onVoidCommentChange(value: any) {
+        const currentRecord = this.record();
+        currentRecord.voidComment = value;
+        this.record.set(currentRecord);
     }
 
     voidCommentOK() {
@@ -99,9 +109,9 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     doVoid() {
-        // TODO: Fix hlog usage - $log.info("doVoid", this.record.voidComment);
+        // TODO: Fix hlog usage - $log.info("doVoid", this.record().voidComment);
 
-        this.caVoidFormViewService.voidCorrectiveAction(this.record).subscribe( data=>{
+        this.caVoidFormViewService.voidCorrectiveAction(this.record()).subscribe( data=>{
             // TODO: Fix hlog usage - $log.info("doVoid", data);
             if ( data.message ) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -110,39 +120,43 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 if ( data.success ) {
                     this.updateDmWhereUsedList();
                     this.removeCurrentRecord();
-                    if (this.domain.currentRecordIndex > -1) {
+                    if (this.domain().currentRecordIndex > -1) {
                         this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
                     } else {
                         this.codeMaintenanceFormViewComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
                     }
                 }
             }
+            this.cdr.markForCheck();
         });
     }
 
     removeCurrentRecord() {
-        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+        const domain = this.domain();
+        let index = domain.originalGridData.indexOf(domain.currentSelectedRecord);
         if (index >= 0) {
-            this.domain.originalGridData.splice(index, 1);
+            domain.originalGridData.splice(index, 1);
         }
-        this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-        if ( this.domain.originalGridData.length > 0 ) {
-            this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        domain.currentGridResults.splice(domain.currentRecordIndex, 1);
+        if ( domain.originalGridData.length > 0 ) {
+            domain.currentRecordIndex = 0;
+            domain.currentSelectedRecord = domain.currentGridResults[domain.currentRecordIndex];
+            this.record.set(lodash.cloneDeep(domain.currentSelectedRecord));
         } else {
-            this.domain.currentRecordIndex = -1;
-            this.domain.currentSelectedRecord = {};
-            this.record = {};
+            domain.currentRecordIndex = -1;
+            domain.currentSelectedRecord = {};
+            this.record.set({});
         }
     }
 
     attachmentsSaveEvent(grp) : void {
-        this.record.attachmentGrp = grp;
+        const currentRecord = this.record();
+        currentRecord.attachmentGrp = grp;
+        this.record.set(currentRecord);
     }
 
     getVoidAttachmentSetting() {
-        this.commentsAttachSettings = {
+        const settings = {
             isViewOnly:          false,
             moduleType:          "CA",
             canInsertAttachment: false,
@@ -153,7 +167,8 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
             attachmentGrp:       0,
             viewingDoc:          false
         };
-        this.setupAttachBars(this.commentsAttachSettings);
+        this.commentsAttachSettings.set(settings);
+        this.setupAttachBars(this.commentsAttachSettings());
     }
 
     setEditorConfig() {
@@ -168,7 +183,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     defaultUiFields() {
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":             "canumber",
                 "elementType":    "input",
@@ -178,7 +193,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      10,
                 "bindValue":      "canumber",
                 "helpdoc_key":    "CA_NUMBER"
@@ -192,7 +207,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      10,
                 "bindValue":      "ncNumber",
                 "helpdoc_key":    "NC_NUMBER"
@@ -206,7 +221,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      2,
                 "bindValue":      "caRev",
                 "helpdoc_key":    "REVISION"
@@ -220,7 +235,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      3,
                 "bindValue":      "caStatus",
                 "helpdoc_key":    "CA_STATUS"
@@ -234,7 +249,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "bindValue":      "caQtyNc",
                 "helpdoc_key":    "QUANTITY_NONCONFORMING"
             },
@@ -247,7 +262,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "bindValue":      "caLotQty",
                 "helpdoc_key":    "LOT_QUANTITY"
             },
@@ -260,7 +275,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "bindValue":      "caQtyInsp",
                 "helpdoc_key":    "QUANTITY_INSPECTED"
             },
@@ -273,7 +288,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      10,
                 "bindValue":      "caWhoResp",
                 "helpdoc_key":    "ASSIGNED_TO"
@@ -287,7 +302,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      50,
                 "bindValue":      "workOrder",
                 "helpdoc_key":    "WORK_ORDER"
@@ -301,7 +316,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      255,
                 "bindValue":      "caSummary",
                 "helpdoc_key":    "SUMMARY"
@@ -315,7 +330,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      20,
                 "bindValue":      "caPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -329,7 +344,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "bindValue":      "caLn",
                 "helpdoc_key":    "PO_LINE_NUMBER"
             },
@@ -342,7 +357,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "bindValue":      "caSupplier",
                 "helpdoc_key":    "CA_SUPPLIER"
             },
@@ -355,7 +370,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      50,
                 "bindValue":      "caSupPn",
                 "helpdoc_key":    "SUPPLIER_PART_NUMBER"
@@ -369,7 +384,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "maxlength":      50,
                 "bindValue":      "caPn",
                 "helpdoc_key":    "PART_NUMBER"
@@ -383,7 +398,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "bindValue":      "caDateCreat",
                 "helpdoc_key":    "DATE_CREATED"
             },
@@ -396,7 +411,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "bindValue":      "modLinkFrom",
                 "helpdoc_key":    "LINKED_MODULE"
             },
@@ -409,11 +424,11 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.record,
+                "dataSource":     this.record(),
                 "bindValue":      "modLinkSn",
                 "helpdoc_key":    "SEQUENCE_NUMBER"
             }
-        ];
+        ]);
 
         // this.standardView = [
         //     {
@@ -461,7 +476,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
             case "stateChange":
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain().recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -476,15 +491,15 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     recordChanged(record: any) {
-        this.record = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.record.set(record);
+        this.readOnly.set(this.domain().isViewOnly() || (objectIsEmpty(record) && !this.domain().isNewRecord()));
         this.defaultUiFields();
         this.getVoidAttachmentSetting();
     }
 
     updateDmWhereUsedList(): void {
         this.attachmentBarComponent.settings.prevAttachGrp = this.attachmentBarComponent.settings.attachmentGrp;
-        this.attachmentBarComponent.settings.attachmentGrp = this.record.attachmentGrp;
+        this.attachmentBarComponent.settings.attachmentGrp = this.record().attachmentGrp;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBarComponent]);
     }
 }

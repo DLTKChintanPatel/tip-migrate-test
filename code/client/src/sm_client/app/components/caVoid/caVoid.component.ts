@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -23,12 +23,12 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
   ],
-    
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class CaVoid extends BaseComponentController implements OnInit, OnDestroy{
     caVoidService: CaVoidService;
     angularDataService: AngularDataService;
-    domain: CaVoidDomain;
+    domain = signal<CaVoidDomain>(null);
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -38,7 +38,7 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
         navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("caVoid", angularDataService, navigationService, caVoidDomain, tipSharedService, router);
 
-        this.domain = caVoidDomain;
+        this.domain.set(caVoidDomain);
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
@@ -48,7 +48,7 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
 
     ngOnInit(): void {
         super.onInit();
-        this.domain.onBusinessUnitUpdated(this.userData);
+        this.domain().onBusinessUnitUpdated(this.userData);
     }
 
     ngOnDestroy(): void {

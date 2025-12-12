@@ -61,7 +61,6 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     domain = signal<CaTaskPlanTemplateDomain>(null);
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari = signal<any[]>([]);
     relationDataEdited = signal<boolean>(false);
     caTaskPlanTemplateLowerGridConfig = signal<TipGridConfig<CaTaskPlanTemplateLowerDTO>>(null);
     caTaskPlanTemplateLowerGridHelper: GridHelper;
@@ -104,7 +103,6 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         this.caTaskPlanTemplateFormViewService = caTaskPlanTemplateFormViewService;
         this.domain.set(caTaskPlanTemplateDomain);
         this.angularDataService = angularDataService;
-        this.vari.set(this.angularDataService.languageObject);
         this.messageDialogBoxService = messageDialogBoxService;
         this.relationDataEdited.set(false);
         this.currentCaTaskPlanTemplateRelationGridData.set([]);
@@ -281,7 +279,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.caTaskPlanTemplateLowerGridContainer);
-        gridConfig.columns = this.caTaskPlanTemplateFormViewService.getListGridColumns(this.vari()[0]);
+        gridConfig.columns = this.caTaskPlanTemplateFormViewService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -407,7 +405,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari()[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -423,7 +421,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         };
         this.caTaskPlanTemplateFormViewService.deleteCaCodeTemplateData(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari()[0][data.message] ? this.vari()[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain().caTaskPlanTemplateRelationList = lodash.get(data, 'taskPlanTemplateNameData', []);
@@ -501,7 +499,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 };
                 params.taskPlanTemplateLowerData.push(caCodeRelation);
             } else {
-                warningMessage = this.getVariMessage(this.vari()[0].INVALID_TASK_CODE);
+                warningMessage = this.getVariMessage(this.lang().INVALID_TASK_CODE);
                 invalid = true;
                 break;
             }
@@ -530,7 +528,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 .then(() => {
                     this.caTaskPlanTemplateFormViewService.saveCaTaskPlanCaCodeTemplate(params).subscribe(data => {
                         if (data.message) {
-                            let warningMessage = this.vari()[0][data.message] ? this.vari()[0][data.message] : data.message;
+                            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             if (!this.multiSelectFormViewFindForm()) {
                                 this.setParamOnError();
@@ -770,7 +768,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
 
     validationCheck() {
         if (!this.record().templateName || !this.record().templateName.trim()) {
-            this.messageDialogBoxService.show(this.vari()[0].INVALID_TASK_PLAN_TEMPLATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().INVALID_TASK_PLAN_TEMPLATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('templateName');
             });
             return true;
@@ -793,7 +791,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateCaTaskPlanTemplate: ', data);
                     if (data.message) {
-                        let warningMessage = this.vari()[0][data.message] ? this.vari()[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let savedRecord = data.templateNameList.filter(item => item.templateName == this.record().templateName)[0];
@@ -818,7 +816,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.relationDataEdited() || this.domain().isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari()[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
