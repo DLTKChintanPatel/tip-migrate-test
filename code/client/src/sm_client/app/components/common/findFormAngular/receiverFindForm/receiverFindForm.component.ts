@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -43,7 +43,7 @@ export interface FindFormReceiverReqDTOForPagination extends FindFormReceiverReq
 })
 
 export class ReceiverFindFormComponent implements AfterViewInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<ReceiverFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     findFormLoaded: boolean = true;
@@ -118,49 +118,49 @@ export class ReceiverFindFormComponent implements AfterViewInit {
             {
                 alignment: 'center',
                 dataField: 'receiverNum',
-                caption:   this.lang.RECEIVER_NUMBER,
+                caption:   this.lang()?.RECEIVER_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption:   this.lang.PART_NUMBER,
+                caption:   this.lang()?.PART_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'lineNumber',
-                caption:   this.lang.LINE_NUMBER,
+                caption:   this.lang()?.LINE_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'poNumber',
-                caption:   this.lang.PO_NUMBER,
+                caption:   this.lang()?.PO_NUMBER,
             },
             {
                 alignment: 'center',
                 dataField: 'supplier',
-                caption:   this.lang.SUPPLIER,
+                caption:   this.lang()?.SUPPLIER,
             },
             {
                 alignment: 'center',
                 dataField: 'siteCode',
-                caption:   this.lang.SITE_CODE,
+                caption:   this.lang()?.SITE_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'dateRec',
                 dataType:  'date',
-                caption:   this.lang.DATE_RECEIVED,
+                caption:   this.lang()?.DATE_RECEIVED,
             },
             {
                 alignment: 'center',
                 dataField: 'dateInsp',
                 dataType:  'date',
-                caption:   this.lang.ROUTING_DATE_INSPECTION_STARTED,
+                caption:   this.lang()?.ROUTING_DATE_INSPECTION_STARTED,
             },
             {
                 alignment:    'center',
                 dataField:    'inspBy',
-                caption:      this.lang.INSPECTED_BY,
+                caption:      this.lang()?.INSPECTED_BY,
                 // cellTemplate: ( container, options ) => {
                 //     if ( options.data.inspBy ) {
                 //         container.append( `${options.data.inspBy} ` );
@@ -172,59 +172,59 @@ export class ReceiverFindFormComponent implements AfterViewInit {
                 alignment: 'center',
                 dataField: 'dueDate',
                 dataType:  'date',
-                caption:   this.lang.DATE_DUE,
+                caption:   this.lang()?.DATE_DUE,
             },
             {
                 alignment: 'center',
                 dataField: 'wdsProject',
-                caption:   this.lang.PROJECT,
+                caption:   this.lang()?.PROJECT,
             },
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
                 dataType:  'date',
-                caption:   this.lang.DATE_INSPECTION_COMPLETED,
+                caption:   this.lang()?.DATE_INSPECTION_COMPLETED,
             },
             {
                 alignment: 'center',
                 dataField: 'lotQty',
-                caption:   this.lang.LOT_QUANTITY,
+                caption:   this.lang()?.LOT_QUANTITY,
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
                 dataType:  'date',
-                caption:   this.lang.DATE_MODIFIED,
+                caption:   this.lang()?.DATE_MODIFIED,
             },
             {
                 alignment: 'center',
                 dataField: 'partGroup',
-                caption:   this.lang.PART_GROUP,
+                caption:   this.lang()?.PART_GROUP,
             },
             {
                 alignment: 'center',
                 dataField: 'commRefNum',
-                caption:   this.lang.COMMODITY_CODE,
+                caption:   this.lang()?.COMMODITY_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'programCode',
-                caption:   this.lang.PROGRAM_CODE,
+                caption:   this.lang()?.PROGRAM_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'partCriticalityCode',
-                caption:   this.lang.PART_CRITICALITY_CODE,
+                caption:   this.lang()?.PART_CRITICALITY_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'customerNumber',
-                caption:   this.lang.CUSTOMER,
+                caption:   this.lang()?.CUSTOMER,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             },
 
         ];
@@ -327,7 +327,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     }
 
     drilldownInspectedByNonGrid () {
-        this.viewInfoDrilldown( this.findFormData.inspectedBy, this.lang.INSPECTED_BY, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.viewInfoDrilldown( this.findFormData.inspectedBy, this.lang()?.INSPECTED_BY, new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     viewInfoDrilldown ( value, caption, type ) {
@@ -440,7 +440,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     performReceiverNumberQuery(params: FindFormReceiverRequestDTO) {
 		return firstValueFrom(this.angularDataService.getReceiverListWithPagination(params)).then((data) => {
 			if (data.message) {
-				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+				let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
 				this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
 			}
 

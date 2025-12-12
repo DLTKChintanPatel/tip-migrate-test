@@ -74,7 +74,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     }
 
     triggerDelete() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -96,8 +96,8 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
             .then( data => {
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().WORK_CENTER);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -106,8 +106,8 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     }
 
     triggerReactivate() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().WORK_CENTER);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -130,8 +130,8 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
                 if ( data.message ) {
                     this.domain.currentSelectedRecord.RStatus = "I";
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().WORK_CENTER);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();

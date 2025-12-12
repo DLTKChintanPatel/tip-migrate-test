@@ -4,18 +4,18 @@
         <li id="generalUiConfig" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
             <a id="tab_0" attr.title="generalUiConfig" class="inner_tab wrap-lablel" routerLink="/app/iptypeparams/iptypeparamsuiconfig/ipinspectidentuiconfigidentification"
                 aria-controls="" role="tab">
-                {{vari[0].IDENTIFICATION}}
+                {{lang().IDENTIFICATION}}
             </a>
         </li>
         <li id="createUiConfig" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
             <a id="tab_0" attr.title="createUiConfig" class="inner_tab wrap-lablel" routerLink="/app/iptypeparams/iptypeparamsuiconfig/ipinspectcreateuiuiconfigcreate"
                 aria-controls="" role="tab">
-                {{vari[0].CREATE_IP_INSPECTION}}
+                {{lang().CREATE_IP_INSPECTION}}
             </a>
         </li>
         <tip-language-options 
             [localizationService]="domain.localizationService" 
-            [lang]="vari[0]" 
+            [lang]="lang()" 
             [isVisible]="true"
             [className]="languageOptionClassName">
         </tip-language-options>

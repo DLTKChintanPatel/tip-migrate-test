@@ -40,7 +40,6 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
     angularDataService : AngularDataService;
-    vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     navigationService : NavigationService;
@@ -79,7 +78,6 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.deleteDisbaleForSkillLevelBu = true;
         this.domain.createNewDisable = false;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         let self_ = this;
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
@@ -135,7 +133,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
                 this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
@@ -168,7 +166,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     }
     skillRelationSetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.operationCodeSkillLevelRelationListGridContainer);
-        gridConfig.columns = this.operationCodeSkillLevelRelationService.getSkillRelationGridColumns( this.vari[0] );
+        gridConfig.columns = this.operationCodeSkillLevelRelationService.getSkillRelationGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -217,7 +215,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         if ( !this.domain.accessType ) {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+            this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
             this.navigate(['error'], { "data": this.warningMessage });
         }
     }
@@ -390,7 +388,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

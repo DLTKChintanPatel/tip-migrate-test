@@ -70,7 +70,7 @@ export class GlobalProductParametersDmViewerListComponent extends GlobalProductP
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmViewerGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.dmViewerListService.getDmViewerListColumns(this.vari[0]);
+        gridConfig.columns = this.dmViewerListService.getDmViewerListColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

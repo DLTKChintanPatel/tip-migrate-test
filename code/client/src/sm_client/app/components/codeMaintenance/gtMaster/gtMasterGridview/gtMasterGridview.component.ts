@@ -262,10 +262,10 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     getListGridConfigs(): TipGridConfig<ExtendedGtMaster> {
         let gridConfig = this.gtMasterListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtMasterGridViewService.getListGridColumns(this.lang());
         gridConfig.toolbar = this.gtMasterListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, () => this.openPivotGrid()));
         return gridConfig;
     }
 
@@ -430,7 +430,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.gtMasterGridViewService.queryGtAssetTrans(params).subscribe( data => {
             $log.info("queryGtAssetTrans result: ", data);
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 showModal('#warningMessGTMasterQuery');
             } else {
                 this.domain.viewTransactionListGridData = data.records;
@@ -579,8 +579,8 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     buildAdditionalGridColumns(): TipGridColumn[] {
         let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
-        const columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(),
+        const columns = this.gtMasterGridViewService.getListGridColumns(this.lang());
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), this.getGridInstance(),
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         if (!listNullOrEmpty(additionalColumns)) {

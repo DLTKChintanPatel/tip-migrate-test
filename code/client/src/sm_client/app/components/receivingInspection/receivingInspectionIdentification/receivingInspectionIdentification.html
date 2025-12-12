@@ -5,13 +5,13 @@
         <div class="row">
             <div class="row">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border"> {{vari[0].REVISION}} </legend>
+                    <legend class="scheduler-border"> {{lang().REVISION}} </legend>
                     <div class="row">
                         <div class="col-md-12 text-right">
                             <button id='receivingInspectionIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromRiUIConfig || !userData.isWebAdmin" [disabled]="isFromRiUIConfig && riParametersDomain.isScreenReadOnly"
-                                (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                                (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                             <!-- Old Audit Trail button - Commented out as new generic tip-audit-trail component is now used via history icon -->
-                            <!-- <button id='receivingInspectionIdentificationButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button> -->
+                            <!-- <button id='receivingInspectionIdentificationButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{lang().AUDIT_TRAIL}}</button> -->
                         </div>
                     </div>
                     <div>
@@ -25,7 +25,7 @@
                                  class="tip-ui-sortable-item"
                                  [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.width == null && element.isVisible}"
                                  >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -35,8 +35,8 @@
             <div class="tipitem margin-betn-divs">
                 <div class=" col-md-12">
                     <button id='receivingInspectionIdentificationButton3' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !canAddOrRemoveSerial()"
-                        (click)="openAddOrRemoveSerialModal()">{{vari[0].ADDREMOVE_SN}}</button>
-                    <button id='receivingInspectionIdentificationButton4' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !canAddOrRemoveTraceability()" (click)="openRITraceabilityModal()">{{vari[0].ADDREMOVE_TRACEABILITY}}</button>
+                        (click)="openAddOrRemoveSerialModal()">{{lang().ADDREMOVE_SN}}</button>
+                    <button id='receivingInspectionIdentificationButton4' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !canAddOrRemoveTraceability()" (click)="openRITraceabilityModal()">{{lang().ADDREMOVE_TRACEABILITY}}</button>
                 </div>
             </div>
         </div>
@@ -44,7 +44,7 @@
             connectWith="#RIIdentificationParentId .tipitem"
             [elementsArray]="RIDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromRiUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsRIDrawer">
         </tip-admin-ui-drawer>
@@ -60,7 +60,7 @@
                          class="tip-ui-sortable-item"
                          [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.width == null && element.isVisible}"
                          >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
@@ -68,50 +68,50 @@
         </div>
         <div class="row" style="margin-bottom:10px;margin-top:10px;">
             <div class="col-md-12">
-                <label>{{vari[0].DELIVERY_DATE_DETAILS}}</label>
+                <label>{{lang().DELIVERY_DATE_DETAILS}}</label>
             </div>
             <div class="col-md-12">
                 <tip-grid 
                     [gridContainer]="RIIdentDeliveryDateDetailGridContainer" 
                     [gridConfig]="RIIdentDeliveryDateDetailGridConfig" 
                     [results]="domain.riIdentRec.deliveryDateDetail" 
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
-        <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
+        <tip-validation-type-info [lang]="lang()" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
     </div>
 </div>
 
 <!-- Modal dialogs-->
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="findFormLoaded.loginId" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
+<tip-login-id-find-form [lang]="lang()" *ngIf="findFormLoaded.loginId" (onOkClicked)="loginIdFindFormGridClickOK($event)" >
 </tip-login-id-find-form>
-<tip-part-criticality-find-form [lang]="vari[0]" (onOkClicked)="partCriticalityFindFormGridClickOK($event)"
+<tip-part-criticality-find-form [lang]="lang()" (onOkClicked)="partCriticalityFindFormGridClickOK($event)"
  *ngIf="findFormLoaded.tippartcriticalityfindform"></tip-part-criticality-find-form>
-<tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)"
+<tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"
  *ngIf="findFormLoaded.tipprojectfindform"></tip-project-find-form>
-<tip-contract-find-form [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)"
+<tip-contract-find-form [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)"
  *ngIf="findFormLoaded.tipcontractfindform"></tip-contract-find-form>
-<tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)"
+<tip-factory-find-form [lang]="lang()" (onOkClicked)="factoryFindFormGridClickOK($event)"
  *ngIf="findFormLoaded.tipfactoryfindform"></tip-factory-find-form>
-<tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"
+<tip-program-find-form [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)"
  *ngIf="findFormLoaded.tipprogramfindform"></tip-program-find-form>
-<tip-warehouse-find-form [lang]="vari[0]" (onOkClicked)="warehouseFindFormGridClickOK($event)"
+<tip-warehouse-find-form [lang]="lang()" (onOkClicked)="warehouseFindFormGridClickOK($event)"
  *ngIf="findFormLoaded.tipwarehousefindform"></tip-warehouse-find-form>
-<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)" moduleType="RI"
+<tip-location-find-form [lang]="lang()" (onOkClicked)="locationFindFormGridClickOK($event)" moduleType="RI"
  *ngIf="findFormLoaded.tiplocationfindform"></tip-location-find-form>
-<tip-part-group-find-form [lang]="vari[0]" (onOkClicked)="partGroupFindFormGridClickOK($event)"
+<tip-part-group-find-form [lang]="lang()" (onOkClicked)="partGroupFindFormGridClickOK($event)"
  *ngIf="findFormLoaded.partgroup"></tip-part-group-find-form>
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]">
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="lang()">
 </tip-info-drill-down>
 
-<ri-audit-trail-modal [lang]="vari[0]" *ngIf="findFormLoaded.riaudittrailmodal"></ri-audit-trail-modal>
-<tip-model-number-info-form [lang]="vari[0]"></tip-model-number-info-form>
-<tip-zoom-memo-form [lang]='vari[0]'></tip-zoom-memo-form>
+<ri-audit-trail-modal [lang]="lang()" *ngIf="findFormLoaded.riaudittrailmodal"></ri-audit-trail-modal>
+<tip-model-number-info-form [lang]="lang()"></tip-model-number-info-form>
+<tip-zoom-memo-form [lang]='lang()'></tip-zoom-memo-form>
 
 <ri-serial-number-modal *ngIf="riSerialNumberModal.componentLoaded" [parentScope]="parentScope" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()" (warningModalOkEvent)="reinspectRecord()"></ri-serial-number-modal>
-<ri-traceability-modal *ngIf="riTraceabilityModal.componentLoaded" [lang]="vari[0]" (saveEvent)="updateTransactList($event)"></ri-traceability-modal>
+<ri-traceability-modal *ngIf="riTraceabilityModal.componentLoaded" [lang]="lang()" (saveEvent)="updateTransactList($event)"></ri-traceability-modal>
 
 <!-- Data segment find form -->
-<tip-data-segment-find-form [lang]="vari[0]"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
+<tip-data-segment-find-form [lang]="lang()"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
 </tip-data-segment-find-form>

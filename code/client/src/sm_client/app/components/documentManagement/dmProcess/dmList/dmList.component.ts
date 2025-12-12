@@ -98,9 +98,9 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 
         this.dmListGridData = this.domain.dmResults;
         this.domain.currentGridResults = lodash.cloneDeep(this.dmListGridData);
-        if (!this.vari) {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
+                this.dmListGridConfig = this.listGetGridConfig();
             });
         }
 
@@ -198,7 +198,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 
     listGetGridConfig(): TipGridConfig<DmDocument> {
         let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.dmListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmListService.getListGridColumns(this.lang());
         const superOnIninitialized = gridConfig.onInitialized;
 		gridConfig.onInitialized = (e) => {
 			superOnIninitialized(e);
@@ -246,8 +246,8 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
         };
 
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,  (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent,  (() => this.openPivotGrid())));
         return gridConfig;
     }
 
@@ -266,9 +266,9 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
 
     buildAdditionalGridColumns(): TipGridColumn[] {
         let dataGrid = this.dataGrid.getGridInstance();
-        let columns = this.dmListService.getListGridColumns(this.vari[0]);
+        let columns = this.dmListService.getListGridColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.dmListGridData, columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.dmListGridData, columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
@@ -385,7 +385,7 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        let warningMessage = this.getVariMessage(this.vari[0].WARN_ON_NAVIGATION);
+                        let warningMessage = this.getVariMessage(this.lang().WARN_ON_NAVIGATION);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

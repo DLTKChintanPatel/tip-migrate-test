@@ -44,9 +44,6 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         super.onInit();
         this.domain.currentSelectedRecord = {};
         this.domain.allAttachmentBarComponent = [];
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
         
     }
     ngOnDestroy(): void {

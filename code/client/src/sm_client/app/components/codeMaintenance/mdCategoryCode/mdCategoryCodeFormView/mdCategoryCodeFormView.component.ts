@@ -35,7 +35,6 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     segmentRecord: any;
     viewOnly: boolean;
@@ -64,9 +63,6 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
 
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.loadData();
@@ -201,7 +197,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
             case "stateChange":
                 super.cleanup()
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

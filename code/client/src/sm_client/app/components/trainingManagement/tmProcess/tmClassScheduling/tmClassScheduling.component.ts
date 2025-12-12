@@ -357,7 +357,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
     getTrainingClassAuditGridConfig(): TipGridConfig<TmTrainingClassHist> {
         let gridConfig: TipGridConfig<TmTrainingClassHist> = GridComponent.getGridDefaultConfig(this.tmTrainingClassAuditContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tmClassSchedulingService.getClassAuditColumns(this.vari[0]);
+        gridConfig.columns = this.tmClassSchedulingService.getClassAuditColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;

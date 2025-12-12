@@ -231,7 +231,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
 
     listGetGridConfig(): TipGridConfig<GItemMasterHold> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.itemMasterControlListGridContainer);
-        gridConfig.columns = this.getItemMasterControlListGridColumns(this.vari[0], false);
+        gridConfig.columns = this.getItemMasterControlListGridColumns(this.lang(), false);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -305,7 +305,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
 
     listGetAuditGridConfig(): TipGridConfig<GItemMasterHoldAudit> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.itemMasterControlAuditListGridContainer);
-        gridConfig.columns = this.getItemMasterControlListGridColumns(this.vari[0], true);
+        gridConfig.columns = this.getItemMasterControlListGridColumns(this.lang(), true);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -465,15 +465,15 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
     }
 
     drilldownRevisedBy() : void {
-        this.showInfoDrilldownFrom(this.currentAuditRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownHeldBy() : void {
-        this.showInfoDrilldownFrom(this.currentAuditRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoHeld, this.lang().HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownReleasedBy() : void {
-        this.showInfoDrilldownFrom(this.currentAuditRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentAuditRecord.whoReleased, this.lang().RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type): void {

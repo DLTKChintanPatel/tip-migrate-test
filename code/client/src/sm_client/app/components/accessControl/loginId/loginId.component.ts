@@ -36,9 +36,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
         this.domain.setUserData(this.userData);
         super.activate();
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.loginIdService.returnLanguage();
-        });
+        
 
     }
 

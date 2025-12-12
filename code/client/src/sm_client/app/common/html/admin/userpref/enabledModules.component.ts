@@ -37,7 +37,7 @@ export class EnabledModulesComponent implements OnInit {
     prepareGridConfig(): TipGridConfig<GSetupModule> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
 
-        gridConfig.columns = this.getListGridColumns(this.scope.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.scope.lang());
 		gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": true

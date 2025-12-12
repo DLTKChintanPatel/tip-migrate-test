@@ -42,7 +42,6 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     navigationService: NavigationService;
     newCaVoidRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
     criticalView?: TipQaUiElement[];
     commentsAttachSettings?: TipAttachmentSettings;
@@ -80,7 +79,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     confirmVoid() {
-        this.warningMessage = this.vari[0].CONFIRM_VOID_CA;
+        this.warningMessage = this.lang().CONFIRM_VOID_CA;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if(res == MESSAGE_DIALOG_BOX.YES) {
                 this.getVoidAttachmentSetting();
@@ -463,7 +462,7 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

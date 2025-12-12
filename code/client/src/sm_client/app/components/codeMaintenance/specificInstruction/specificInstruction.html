@@ -3,11 +3,11 @@
 <div class="page-bar" *ngIf="urlNavigateToQuery == '/app/codemaintenance/specificinstruction/specificinstructionquery'">
     <ul class="page-breadcrumb">
         <li>
-            <a (click)="goToDashboard()">{{vari[0].HOME}}</a>
+            <a (click)="goToDashboard()">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a (click)="goToQuery()">{{vari[0].SPECIFIC_INSTRUCTIONS}}</a>
+            <a (click)="goToQuery()">{{lang().SPECIFIC_INSTRUCTIONS}}</a>
         </li>
     </ul>
 </div>
@@ -16,21 +16,21 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-2 col-sm-2">
-            <h4>{{ vari[0].SPECIFIC_INSTRUCTIONS}}</h4>
+            <h4>{{ lang().SPECIFIC_INSTRUCTIONS}}</h4>
         </div>
 
         <div class="col-md-6 col-sm-6">
-            <button id='specificInstructionButton1' class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">{{vari[0].HEADER}}</button>
-            <button id='specificInstructionButton2' class="btn btn-md btn-primary" [disabled]="disableAddToPlan()"  (click)="addSpecificInstructionToPlan()" [hidden]="hideAddToPlan">{{vari[0].ADD_TO_PLAN}}</button>
-            <button id='specificInstructionButton3' class="btn btn-md btn-primary" [disabled]="domain.isCopyHeaderDisable || domain.accessType != 'E' || !domain.currentSelectedSpecificInstructionRecord.operationCode || domain.screenIsViewOnly" (click)="copyHeader()">{{vari[0].COPY_HEADER}}</button>
-            <button id='specificInstructionButton4' class="btn btn-md btn-primary" [hidden]="domain.reactivateDisable || !domain.currentSelectedSpecificInstructionRecord || domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button>
-            <button id='specificInstructionButton5' class="btn btn-md btn-primary" [hidden]="userData?.menuAccessMap?.MDfrmOperation953?.accessType == 'N'" (click)="openOperationCodeDetails()" [disabled]="domain.selectedStep && domain.selectedStep.commonOperation == 'T'">{{vari[0].OPERATION_CODE}}</button>
-            <button id='specificInstructionButton6' class="btn btn-md btn-primary" [hidden]="!isFromMfgPlan" (click)="goToRoutingOperationSteps()">{{vari[0].ROUTING}}</button>
+            <button id='specificInstructionButton1' class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">{{lang().HEADER}}</button>
+            <button id='specificInstructionButton2' class="btn btn-md btn-primary" [disabled]="disableAddToPlan()"  (click)="addSpecificInstructionToPlan()" [hidden]="hideAddToPlan">{{lang().ADD_TO_PLAN}}</button>
+            <button id='specificInstructionButton3' class="btn btn-md btn-primary" [disabled]="domain.isCopyHeaderDisable || domain.accessType != 'E' || !domain.currentSelectedSpecificInstructionRecord.operationCode || domain.screenIsViewOnly" (click)="copyHeader()">{{lang().COPY_HEADER}}</button>
+            <button id='specificInstructionButton4' class="btn btn-md btn-primary" [hidden]="domain.reactivateDisable || !domain.currentSelectedSpecificInstructionRecord || domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" (click)="reactivateSpecificInstruction()">{{lang().REACTIVATE}}</button>
+            <button id='specificInstructionButton5' class="btn btn-md btn-primary" [hidden]="userData?.menuAccessMap?.MDfrmOperation953?.accessType == 'N'" (click)="openOperationCodeDetails()" [disabled]="domain.selectedStep && domain.selectedStep.commonOperation == 'T'">{{lang().OPERATION_CODE}}</button>
+            <button id='specificInstructionButton6' class="btn btn-md btn-primary" [hidden]="!isFromMfgPlan" (click)="goToRoutingOperationSteps()">{{lang().ROUTING}}</button>
             <!-- <div [hidden] = "hideCurrentOpFilter"> -->
-                <label [hidden] = "hideCurrentOpFilter">{{vari[0].CURRENT_OPERATION}}</label>
+                <label [hidden] = "hideCurrentOpFilter">{{lang().CURRENT_OPERATION}}</label>
                 <label class="switch" [hidden] = "hideCurrentOpFilter">
                     <input id="showCurrentOp" type="checkbox" (click)="toggleShowCurrentOperation()" [(ngModel)]="domain.showCurrentOperationSelected" name="none"
-                    (focus)="helpModalListener(vari[0].CURRENT_OPERATION, 'Current_Operation', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:0')" />
+                    (focus)="helpModalListener(lang().CURRENT_OPERATION, 'Current_Operation', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:0')" />
                     <span class="slider round"></span>
                 </label>
             <!-- </div> -->
@@ -43,7 +43,7 @@
                     <i class="fa fa-lock fa-lg"></i>
             </button>
             <button id='lockRecordBtn' 
-                class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}" 
+                class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" 
                 [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && domain.accessType == 'E'" 
                 [disabled] = "isNullOrEmpty(domain.currentSelectedSpecificInstructionRecord)">
                     <i class="fa fa-unlock fa-lg"></i>
@@ -56,7 +56,7 @@
             <button id='specificInstructionButton12' class="btn" title="New" [hidden]="!domain.activeRecords" [disabled]="isCreateButtonDisabled()" (click)="createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button id='specificInstructionButton13' class="btn" title="Delete" [hidden]="!domain.activeRecords" [disabled]="isDeleteButtonDisabled() || domain.currentSelectedSpecificInstructionRecord.businessUnit != userData.businessUnit" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <!-- <button id='specificInstructionButton14' class="btn" title="Reactivate" [hidden]="domain.activeRecords" [disabled]="domain.accessType != 'E'|| domain.deleteDisable  || (isFromMfgPlan && (mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
-            || mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" (click)="reactivateSpecificInstruction()">{{vari[0].REACTIVATE}}</button> -->
+            || mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" (click)="reactivateSpecificInstruction()">{{lang().REACTIVATE}}</button> -->
             <button id='specificInstructionButton15' class="btn" title="Save" [hidden]="!domain.activeRecords" [disabled]="domain.accessType != 'E' || domain.saveDataDisable" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button id='specificInstructionButton16' class="btn" title="Cancel" [hidden]="!domain.activeRecords" [disabled]="domain.accessType != 'E' || domain.saveDataDisable" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button id='specificInstructionButton17' class="btn" title="Audit Trail" [disabled]="domain.auditTrailDisable || !domain.currentSelectedSpecificInstructionRecord" (click)="auditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"><i class="fa fa-history noMargin"></i></button>                      
@@ -66,96 +66,96 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
-                    <label>{{ vari[0].OPERATION_CODE}}</label>
+                    <label>{{ lang().OPERATION_CODE}}</label>
                     <span class="required" [hidden]="!domain.isCreatingNewSpecificInstruction">*</span>
                     <input id="operationCodeField" type="text" maxlength="15" (ngModelChange)="dataModified()" [ngClass]="{'input-white-bk': domain.isCreatingNewSpecificInstruction}"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" readonly name="operationCodeField" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:1')" >
+                    (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:1')" >
                     <span (click)="openOperationFindForm()" [hidden]="!domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin has-feedback" >
-                    <label>{{ vari[0].PART_NUMBER}}</label>
+                    <label>{{ lang().PART_NUMBER}}</label>
                     <input type="text" id="partNumberInput" list="partNumberMRUList" (ngModelChange)="dataModified()" maxlength="50" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partNumber" name="none" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction"
-                    (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:2')" >
+                    (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:2')" >
                     <datalist id="partNumberMRUList" [disabled]="!domain.isCreatingNewSpecificInstruction">
                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
                     </datalist>
                     <span (click)="openPartNumber()" [hidden]="!domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div [hidden]="domain.hideField.planNumber" class="equal-margin has-feedback" >
-                    <label>{{ vari[0].PLAN_NUMBER}}</label>
+                    <label>{{ lang().PLAN_NUMBER}}</label>
                     <input id='specificInstruction1' type="text" validate-number max="999999999" min="0" class="form-control" [ngModel]="domain.currentSelectedSpecificInstructionRecord.planNumber" readonly
-                    (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:4')" >
+                    (focus)="helpModalListener(lang().PLAN_NUMBER, 'PLAN_NUMBER', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:4')" >
                 </div>
                 <div class="equal-margin margin-btn-rows" >
-                    <label>{{ vari[0].RECORD_CHANGED}}</label>
+                    <label>{{ lang().RECORD_CHANGED}}</label>
                     <input id='specificInstruction2' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.recordChanged"  name="none"
-                        disabled (focus)="helpModalListener(vari[0].RECORD_CHANGED, 'RECORD_CHANGED', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:5')" >
+                        disabled (focus)="helpModalListener(lang().RECORD_CHANGED, 'RECORD_CHANGED', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:5')" >
                 </div>
             </div>
 
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
-                    <label>{{ vari[0].STEP_ORDER}}</label>
+                    <label>{{ lang().STEP_ORDER}}</label>
                     <input id='specificInstruction3' type="text" validate-number max="9999999999" min="1" (ngModelChange)="dataModified()" 
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrder" makeValidFloatingPointData [integerLen]="10" [floatLen]="0" name="none"
-                    class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:6')" >
+                    class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction" (focus)="helpModalListener(lang().STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:6')" >
                 </div>
                 <div class="equal-margin has-feedback">
-                    <label>{{ vari[0].PART_REVISION}}</label>
+                    <label>{{ lang().PART_REVISION}}</label>
                     <input id='specificInstruction4' type="text" maxlength="20" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.partRevision" name="none" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || domain.snSetupObj.turnOffPartRevSpecInst == 'T'"
-                    capitalize="true" (focus)="helpModalListener(vari[0].PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
+                    capitalize="true" (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:7')" >
                 </div>
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].ROUTING_NUMBER}}</label>
+                    <label>{{lang().ROUTING_NUMBER}}</label>
                     <input id='specificInstruction5' type="text" validate-number max="999999999" min="0" (ngModelChange)="dataModified()"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" name="none"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan"
-                    (focus)="helpModalListener(vari[0].ROUTING_NUMBER, 'Routing_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:8')" >
+                    (focus)="helpModalListener(lang().ROUTING_NUMBER, 'Routing_Number', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:8')" >
                 </div>
                 <div [hidden]="domain.hideField.approvalStatus" class="equal-margin has-feedback" >
-                    <label>{{ vari[0].APPROVAL_STATUS}}</label>
+                    <label>{{ lang().APPROVAL_STATUS}}</label>
                     <input id='specificInstruction6' type="text" class="form-control" [ngModel]="domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly
-                    (focus)="helpModalListener(vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:9')" >
+                    (focus)="helpModalListener(lang().APPROVAL_STATUS, 'APPROVAL_STATUS', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:9')" >
                 </div>
                 <div [hidden]="domain.hideField.approvalType" class="equal-margin has-feedback" >
-                    <label>{{ vari[0].APPROVAL_TYPE}}</label>
+                    <label>{{ lang().APPROVAL_TYPE}}</label>
                     <input id='specificInstruction7' type="text" class="form-control" [ngModel]="domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly
-                    (focus)="helpModalListener(vari[0].APPROVAL_TYPE, 'APPROVAL_TYPE', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:10')" >
+                    (focus)="helpModalListener(lang().APPROVAL_TYPE, 'APPROVAL_TYPE', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:10')" >
                 </div> 
             </div>
 
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback">
-                    <label>{{ vari[0].SUB_STEP_ORDER}}</label>
+                    <label>{{ lang().SUB_STEP_ORDER}}</label>
                     <input id='specificInstruction8' type="text" validate-number max="9999999999" min="1" (ngModelChange)="dataModified()" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.stepOrderSub" name="none" class="form-control" [readonly]="!domain.isCreatingNewSpecificInstruction"
-                    (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:11')" >
+                    (focus)="helpModalListener(lang().SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:11')" >
                 </div>
                 <div class="equal-margin has-feedback" >
-                    <label>{{ vari[0].ROUTE_CODE}}</label>
+                    <label>{{ lang().ROUTE_CODE}}</label>
                     <input type="text" id="specificInstructionRouteCodeTextField" maxlength="50" (ngModelChange)="dataModified()" capitalize="true"
                     [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan" name="specificInstructionRouteCodeTextField" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].ROUTE_CODE, 'Route_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:12')" >
+                    (focus)="helpModalListener(lang().ROUTE_CODE, 'Route_Code', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:12')" >
                     <span (click)="openRouteCodeFindForm()" [hidden]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin has-feedback">
-                    <label>{{ vari[0].WORK_ORDER}}</label>
+                    <label>{{ lang().WORK_ORDER}}</label>
                     <input id='specificInstruction9' type="text" list="workOrderMRUList" maxlength="50" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
                     [readonly]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan == true" name="none"
-                    (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:13')" >
+                    (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:13')" >
                     <datalist id="workOrderMRUList" [disabled]="!domain.isCreatingNewSpecificInstruction || isFromMfgPlan == true">
                         <option *ngFor="let mruData of workOrderMRUValues" [value]="mruData">{{mruData}}</option>
                     </datalist>
                     <span (click)="openWorkOrderFindForm()" [hidden]="!domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div [hidden]="domain.hideField.planRevision" class="equal-margin has-feedback" >
-                    <label>{{ vari[0].PLAN_REVISION}}</label>
+                    <label>{{ lang().PLAN_REVISION}}</label>
                     <input id='specificInstruction10' type="text" class="form-control" [ngModel]="domain.currentSelectedSpecificInstructionRecord.planRevision" readonly
-                    (focus)="helpModalListener(vari[0].PLAN_REVISION, 'PLAN_REVISION', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:14')" >
+                    (focus)="helpModalListener(lang().PLAN_REVISION, 'PLAN_REVISION', 'b6aa305ce27c15473111a5cc50b8f79238b220c069fc2d7a4d14be1d924c9a98:14')" >
                 </div>
             </div>
         </div>
@@ -173,7 +173,7 @@
                     [gridConfig]="operationStepsGridConfig"
                     [results]="domain.operationStepsGridData"
                     [stateGenericName]="operationStepsGridGenericName"
-                    [lang]="vari[0]"
+                    [lang]="lang()"
                     >
                 </tip-grid>
             </div>
@@ -183,27 +183,27 @@
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" routerLinkActive="active" role="presentation" style="max-width:6em">
-                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToQuery]" 
+                    <a id="tab_0" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToQuery]" 
                         aria-controls="" role="tab">
-                            {{vari[0].QUERY}}
+                            {{lang().QUERY}}
                         </a>
                 </li>
                 <li id="list" routerLinkActive="active" role="presentation" style="max-width:6em">
-                    <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToList]" 
+                    <a id="tab_1" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToList]" 
                         aria-controls="" role="tab">
-                            {{vari[0].LIST}}
+                            {{lang().LIST}}
                         </a>
                 </li>
                 <li id="specificinstruction" routerLinkActive="active" role="presentation" style="max-width:12em">
-                    <a id="tab_2_spec" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToDetails]" 
+                    <a id="tab_2_spec" attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" [routerLink]="[urlNavigateToDetails]" 
                         aria-controls="" role="tab">
-                            {{vari[0].SPECIFIC_INSTRUCTIONS}}
+                            {{lang().SPECIFIC_INSTRUCTIONS}}
                         </a>
                 </li>
                 <li id="approval" routerLinkActive="active" role="presentation" style="max-width:19em">
-                    <a id="tab_5" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="[approvalStateUrl]" 
+                    <a id="tab_5" attr.title="{{lang().APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="[approvalStateUrl]" 
                         aria-controls="" [hidden]="!isFromMfgPlan" role="tab">
-                            {{vari[0].APPROVALS}}
+                            {{lang().APPROVALS}}
                         </a>
                 </li>
             </ul>
@@ -215,16 +215,16 @@
 <!-- Tabs -->
 
 <!-- Part Number -->
-<tip-part-number-find-form [lang]='vari[0]' (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form [lang]='lang()' (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
 <!-- Operation Code -->
-<tip-operation-find-form *ngIf="operationFindFormComponent.componentLoaded" [lookupParams]="findFormParams" [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-operation-find-form *ngIf="operationFindFormComponent.componentLoaded" [lookupParams]="findFormParams" [lang]="lang()" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
 <!-- Work Order -->
-<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
 
 <!-- Route Code -->
-<tip-route-code-find-form [lang]="vari[0]" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<tip-route-code-find-form [lang]="lang()" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
 
 <!-- Warning Modal -->
 <div class="modal" id="specificInstructionWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -234,7 +234,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='specificInstructionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='specificInstructionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>

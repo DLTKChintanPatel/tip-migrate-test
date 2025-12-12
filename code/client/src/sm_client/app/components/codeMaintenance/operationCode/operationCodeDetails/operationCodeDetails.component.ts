@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -172,9 +172,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.requiredToolsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GENERIC_NAME;
         this.selectedRelationKey ={};
-        
-        this.vari = this.angularDataService.returnLanguage();
-        
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self1.initializeVariables();
             if (self1.domain?.currentSelectedOperationRecord?.goperationPk) {
@@ -209,13 +206,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             "name": ''
         }, {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
 
         this.domain.dmTemplateAttachmentBarComponent = this.dmTemplateAttachments;
@@ -250,16 +247,16 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     getCommonOperationMethods() {
         return {
-            "I": this.vari[0].OPERATION_METHOD_IN_PROCESS_INSPECTION,
-            "S": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION
+            "I": this.lang().OPERATION_METHOD_IN_PROCESS_INSPECTION,
+            "S": this.lang().OPERATION_METHOD_SIMPLE_TEST_INSPECTION
         };
     }
 
     getAllOperationMethods() {
         return  {
             ...this.getCommonOperationMethods(),
-            "N": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING,
-            "P": this.vari[0].OPERATION_METHOD_PARENT_OPERATION
+            "N": this.lang().OPERATION_METHOD_NORMAL_MANUFACTURING,
+            "P": this.lang().OPERATION_METHOD_PARENT_OPERATION
         };
     }
 
@@ -303,7 +300,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
                 this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
@@ -361,7 +358,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.elements && data.elements.length > 0) {
                     this.customDataCapture = data.elements;
                 }
@@ -377,7 +374,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         };
         this.operationCodeDetailsService.getOpRequiredToolsGridList(params).subscribe(res => {
             if (res.message) {
-              //  this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+              //  this.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.messageDialogBoxService.show(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.requiredToolsList = res.opCritRequiredToolList ? res.opCritRequiredToolList : [];
@@ -490,7 +487,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     requiredToolsListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.operationCodeDetailsService.getrequiredToolsGridColumns( this.vari[0] );
+        gridConfig.columns = this.operationCodeDetailsService.getrequiredToolsGridColumns( this.lang() );
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -677,7 +674,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             if (this.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows.selectedRows[0].toolNum;
             }).length > 0) {
-                this.warningMessage = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
+                this.warningMessage = this.lang().THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                 showModal("#operationCodeDetailsWarningModal");
                 return;
             }
@@ -697,7 +694,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             if (this.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows[0].toolFamily;
             }).length > 0) {
-                this.warningMessage = this.vari[0].THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS;
+                this.warningMessage = this.lang().THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS;
                 showModal("#operationCodeDetailsWarningModal");
                 return;
             }
@@ -929,9 +926,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     warningModalClickOk () {
-        if ( this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE ) {
+        if ( this.warningMessage == this.lang().DUPLICATE_OPERATION_CODE ) {
             this.doFocus("operationCodeField"); 
-        } else if ( this.warningMessage == this.vari[0].INVALID_APPROVAL_GROUP ) {
+        } else if ( this.warningMessage == this.lang().INVALID_APPROVAL_GROUP ) {
             this.doFocus(this.focusKey);
         }
     }
@@ -956,7 +953,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -1114,13 +1111,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         return  [ 
             {
                 "id":   'N',
-                "name": this.vari[0].NMP_NO_MESSAGE
+                "name": this.lang().NMP_NO_MESSAGE
             }, {
                 "id":   'M',
-                "name": this.vari[0].NMP_MESSAGE
+                "name": this.lang().NMP_MESSAGE
             }, {
                 "id":   'P',
-                "name": this.vari[0].NMP_PREVENT
+                "name": this.lang().NMP_PREVENT
             }
         ]
     }

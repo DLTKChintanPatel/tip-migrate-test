@@ -32,7 +32,6 @@ export class DepartmentFormView extends DepartmentCommonController implements On
     domain: DepartmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: any;
     constructor(departmentFormViewService: DepartmentFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
@@ -41,7 +40,6 @@ export class DepartmentFormView extends DepartmentCommonController implements On
         this.domain = departmentDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
@@ -91,11 +89,11 @@ export class DepartmentFormView extends DepartmentCommonController implements On
 
     validationCheck() {
         if ( !this.record.deptNumber ) {
-            let warningMessage = this.vari[0].ENTER_DEPARTMENT_NUMBER;
+            let warningMessage = this.lang().ENTER_DEPARTMENT_NUMBER;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         } else if ( !this.record.deptCode ) {
-            let warningMessage = this.vari[0].ENTER_DEPARTMENT_CODE;
+            let warningMessage = this.lang().ENTER_DEPARTMENT_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }

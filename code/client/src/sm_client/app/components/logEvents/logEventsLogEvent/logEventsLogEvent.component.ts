@@ -36,7 +36,6 @@ import {Column} from "devextreme/ui/data_grid";
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
     logEventsLogEventService : LogEventsLogEventService;
     domain : LogEventsDomain;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
     logEventsGridSettings: any;
 
@@ -48,8 +47,6 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
 
         this.logEventsLogEventService = logEventsLogEventService;
         this.domain = logEventsDomain;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_LOG_EVENT_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOG_EVENTS_LOG_EVENT_LIST_GENERIC_NAME;
 
@@ -142,7 +139,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
                 });
             }
         });
-        let columns = this.logEventsLogEventService.getListGridColumns(this.vari[0]);
+        let columns = this.logEventsLogEventService.getListGridColumns(this.lang());
         gUiElementsList.forEach(gUiElement => columns.push(this.createCustomDataSegmentColumn(gUiElement)));
         columns = columns.filter(column => column);
         dataGrid.option('columns', columns as Column[]); /// search datagrid column
@@ -241,7 +238,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
 
     getListGridConfigs () : TipGridConfig<SnLogEventDTO>{
         let gridConfig =  GridComponent.getGridDefaultConfig(this.gridInfo.gridContainer);
-        gridConfig.columns = this.logEventsLogEventService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.logEventsLogEventService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

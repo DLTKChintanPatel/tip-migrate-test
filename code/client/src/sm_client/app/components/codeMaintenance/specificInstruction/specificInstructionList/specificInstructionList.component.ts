@@ -193,7 +193,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificInstructionListGridContainer);
-        gridConfig.columns = this.specificInstructionListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.specificInstructionListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

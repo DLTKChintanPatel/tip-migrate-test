@@ -39,10 +39,6 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
 
         this.domain = workInstructionDomain;
 
-        if ( !this.vari ) {
-            this.initLanguage( );
-        }
-
         this.specificListGridData = [];
         this.specificListGridContainer = 'specificListGridContainer';
         this.specificListGridGenericName = 'specificListGridGenericName';
@@ -98,7 +94,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
 
     getSpecificListGridConfig (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificListGridContainer);
-        gridConfig.columns = this.getSpecificListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getSpecificListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

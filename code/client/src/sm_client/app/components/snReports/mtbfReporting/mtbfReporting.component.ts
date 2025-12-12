@@ -49,7 +49,6 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: MtbfReportingRecord;
-    vari: any[];
     readOnly: boolean;
     segmentTypeList: { id: string; name: string; }[];
     eventTypeList: string[];

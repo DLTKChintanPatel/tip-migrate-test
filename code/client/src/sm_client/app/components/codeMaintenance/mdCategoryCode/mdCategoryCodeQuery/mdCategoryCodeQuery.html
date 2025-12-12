@@ -6,7 +6,7 @@
                 <span *ngIf="showChildBUCheckBox()">
                     <dx-check-box
                         id='mdCategoryCodeQueryCheckbox1'
-                        text={{vari[0].INCLUDE_CHILD_BU}}
+                        text={{lang().INCLUDE_CHILD_BU}}
                         [value]="domain.queryDataSignal().usingChildren"
                         (onValueChanged)="onUsingChildrenChange($event)"
                         class="dx-check-box-font-fix">
@@ -17,12 +17,12 @@
                         id='mdCategoryCodeQueryCheckbox2'
                         [value]="domain.activeSignal()"
                         (onValueChanged)="onActiveChange($event)"
-                        (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:0')">
+                        (focus)="helpModalListener(lang().ACTIVE, 'Active_Status', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:0')">
                     </dx-check-box>
-                    <label> {{vari[0].ACTIVE}}</label>
+                    <label> {{lang().ACTIVE}}</label>
                 </div>
-                <button id='mdCategoryCodeQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
-                <button id='mdCategoryCodeQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <button id='mdCategoryCodeQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ lang().CLEAR }}</button>
+                <button id='mdCategoryCodeQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ lang().OK }}</button>
             </div>
         </div>
     </div>
@@ -30,7 +30,7 @@
         <div class="row">
             <div class="col-md-4 col-sm-6">
                 <div class="equal-margin form-group">
-                    <label class="wrap-lablel" style="width:170px;">{{vari[0].CATEGORY_CODE}}</label>
+                    <label class="wrap-lablel" style="width:170px;">{{lang().CATEGORY_CODE}}</label>
                     <input
                         id='mdCategoryCodeQuery1'
                         type="text"
@@ -41,10 +41,10 @@
                         capitalize="true"
                         name="none"
                         autocomplete="off"
-                        (focus)="helpModalListener(vari[0].CATEGORY_CODE, 'Category_Code', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:1')" />
+                        (focus)="helpModalListener(lang().CATEGORY_CODE, 'Category_Code', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:1')" />
                 </div>
                 <div class="equal-margin form-group">
-                    <label class="wrap-lablel" style="width:170px;">{{vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" style="width:170px;">{{lang().DESCRIPTION}}</label>
                     <input
                         id='mdCategoryCodeQuery2'
                         type="text"
@@ -54,7 +54,7 @@
                         maxlength="40"
                         name="none"
                         autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:2')" />
+                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '9e86de3a75bb679f7dbb1f7cd5f4384d32b3951e6c35891c6254a6d26406fd60:2')" />
                 </div>
             </div>
         </div>
@@ -66,9 +66,9 @@
                         (onValueChanged)="onAppliesToChange('appliesToCa', $event)"
                         id="appliesToCaViewer"
                         [value]="domain.queryDataSignal().appliesToCa"
-                        (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')">
+                        (focus)="helpModalListener(lang().APPLIES_TO_CA, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:3')">
                     </dx-check-box>&nbsp;
-                    <label>{{vari[0].APPLIES_TO_CA}}</label>
+                    <label>{{lang().APPLIES_TO_CA}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
@@ -78,9 +78,9 @@
                         (onValueChanged)="onAppliesToChange('appliesToApq', $event)"
                         id="appliesToApqViewer"
                         [value]="domain.queryDataSignal().appliesToApq"
-                        (focus)="helpModalListener(vari[0].APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:4')">
+                        (focus)="helpModalListener(lang().APPLIES_TO_APQ, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:4')">
                     </dx-check-box>&nbsp;
-                    <label>{{vari[0].APPLIES_TO_APQ}}</label>
+                    <label>{{lang().APPLIES_TO_APQ}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
@@ -90,9 +90,9 @@
                         (onValueChanged)="onAppliesToChange('appliesToFme', $event)"
                         id="appliesToFmeViewer"
                         [value]="domain.queryDataSignal().appliesToFme"
-                        (focus)="helpModalListener(vari[0].APPLIES_TO_FME, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')">
+                        (focus)="helpModalListener(lang().APPLIES_TO_FME, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:5')">
                     </dx-check-box>&nbsp;
-                    <label>{{vari[0].APPLIES_TO_FME}}</label>
+                    <label>{{lang().APPLIES_TO_FME}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
@@ -102,9 +102,9 @@
                         (onValueChanged)="onAppliesToChange('appliesToRsk', $event)"
                         id="appliesToRskViewer"
                         [value]="domain.queryDataSignal().appliesToRsk"
-                        (focus)="helpModalListener(vari[0].APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
+                        (focus)="helpModalListener(lang().APPLIES_TO_RSK, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:6')">
                     </dx-check-box>&nbsp;
-                    <label>{{vari[0].APPLIES_TO_RSK}}</label>
+                    <label>{{lang().APPLIES_TO_RSK}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
@@ -114,9 +114,9 @@
                         (onValueChanged)="onAppliesToChange('appliesToCm', $event)"
                         id="appliesToCmViewer"
                         [value]="domain.queryDataSignal().appliesToCm"
-                        (focus)="helpModalListener(vari[0].APPLIES_TO_CM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
+                        (focus)="helpModalListener(lang().APPLIES_TO_CM, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
                     </dx-check-box>
-                    <label>{{vari[0].APPLIES_TO_CM}}</label>
+                    <label>{{lang().APPLIES_TO_CM}}</label>
                 </div>
             </div>
             <div class="col-md-2 col-sm-3">
@@ -126,9 +126,9 @@
                         (onValueChanged)="onAppliesToChange('appliesToSfe', $event)"
                         id="appliesToSfeViewer"
                         [value]="domain.queryDataSignal().appliesToSfe"
-                        (focus)="helpModalListener(vari[0].APPLIES_TO_SFE, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
+                        (focus)="helpModalListener(lang().APPLIES_TO_SFE, 'Applies_to', 'a3c2fe82611be2468b70bcef07d19906588b2c9c2eabfb09246458fb5f4cdb3b:7')">
                     </dx-check-box>
-                    <label>{{vari[0].APPLIES_TO_SFE}}</label>
+                    <label>{{lang().APPLIES_TO_SFE}}</label>
                 </div>
             </div>
         </div>

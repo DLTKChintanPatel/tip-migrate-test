@@ -261,7 +261,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                                 return -1;
                             }
                         });
-                        this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
+                        this.gaApprovalsGridConfig = this.getApprovalsGridConfig();
                         let dataGrid = this.gaApprovalsGridComponent.getGridInstance();
                         if (dataGrid && dataGrid.getCombinedFilter()) {
                             this.gaApprovalsGridComponent.getGridInstance().clearFilter();
@@ -295,9 +295,9 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         }
     }
 
-    getApprovalsGridConfig(vari) {
+    getApprovalsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gaApprovalsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanApprovalService.getApprovalsGridColumns(vari);
+        gridConfig.columns = this.mdManufacturingPlanApprovalService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
         let self = this;
@@ -414,7 +414,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             }
         }
 
-        let message = this.vari[0].SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
+        let message = this.lang().SETTING_THIS_PLAN_FOR_READY_FOR_APPROVAL_WARNING;
         const response = await this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
             if (!this.validateOperationStepsList(this.domain.mfgPlanReportOpStepGridData) ) {

@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-list [lang]="vari[0]" [domain]="domain" [gridInfo]="gridInfo">
+<tip-code-maintenance-list [lang]="lang()" [domain]="domain" [gridInfo]="gridInfo">
 </tip-code-maintenance-list>
 
 <!-- Warning Modal -->
@@ -10,7 +10,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='massDocReassignmentListButton1' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="listWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='massDocReassignmentListButton1' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="lang().OK" (click)="listWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -24,8 +24,8 @@
                 {{warningMessageYesNo}}
             </div>
             <div class="modal-footer">
-                <button id='massDocReassignmentListButton2' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL" (click)="listWarningMessageClickCancel()"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button id='massDocReassignmentListButton3' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK" (click)="listWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='massDocReassignmentListButton2' type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="lang().CANCEL" (click)="listWarningMessageClickCancel()"><div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div></button>
+                <button id='massDocReassignmentListButton3' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="lang().OK" (click)="listWarningMessageClickYes()"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>

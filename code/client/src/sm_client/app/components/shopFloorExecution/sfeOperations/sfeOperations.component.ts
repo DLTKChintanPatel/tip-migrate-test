@@ -62,116 +62,15 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        if ( this.vari ) {
-            // this.sfeOperationsGridConfig = this.listGetGridConfig(this);
-        } else {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', ()=> {
-                this.vari = this.angularDataService.returnLanguage();
-                // self.sfeOperationsGridConfig = self.listGetGridConfig(self);
-            } );
-        }
         this.domain.sfeOperationsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridController, this.domain.sfeOperationsGenericName, 
             this.sfeOperationsDataGrid.getGridInstance());
         this.domain.sfeOperationsDataGrid = this.sfeOperationsDataGrid;
         this.domain.opGridConfig = this.opListGetGridConfig();
     }
 
-    // loadOperationsList(){
-    //     if (this.domain.originalOperationGridData) {
-    //         this.workOrderOperationsList = this.domain.originalOperationGridData;
-    //         this.sfeOperationsGridData = this.workOrderOperationsList;
-    //     }
-
-    //     this.domain.originalOperationGridData = this.workOrderOperationsList
-    // }
-
-    // listGetGridConfig(self) {
-    //     let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-    //     gridConfig['columns'] = this.sfeOperationsService.getListGridColumns(this.vari[0]);
-    //     gridConfig['columnAutoWidth'] = true;
-    //     gridConfig['wordWrapEnabled'] = true;
-    //     gridConfig['editing'] = {
-    //         mode: 'row'
-    //     }
-    //     gridConfig['export'] = {
-    //         enabled: true
-    //     }
-    //     gridConfig['paging'] = {
-    //         pageSize: 10
-    //     }
-    //     gridConfig['height'] = 500
-    //     gridConfig['bindingOptions'] = {
-    //         dataSource: 'vm.results',
-    //     }
-    //     gridConfig['onContentReady'] = (e) => {
-    //         $log.info('onContentReady', e);
-    // 	    if (this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord) {
-    //             let selectedRow = this.domain.currentOperationInfo.woOperationStepRecord;
-    //             this.changeSelectedRow(selectedRow);
-    //        }
-    //     }
-    //     gridConfig['onSelectionChanged'] = (e) => {
-    //         $log.info('onSelectionChanged', e);
-    //         // self.domain.clear();
-    //     }
-    //     gridConfig['onRowClick'] = (e) => {
-    //         $log.info('onRowClick', e);
-    //         let selectedRow = e.data;
-    //         super.setCurrentOperation(selectedRow, this.parentScope);
-    //         this.changeSelectedRow(selectedRow);
-    //     }
-    //     gridConfig['onRowRemoving'] = (e) => {
-    //         $log.info('onRowRemoving', e);
-    //     }
-    //     gridConfig['onInitNewRow'] = (e) => {
-    //         $log.info('onInitNewRow', e);
-    //     }
-    //     gridConfig['stateStoring'] = initGridStateStoring(self, self.sfeOperationsGridContainer, self.sfeOperationsListGenericName);
-    //     gridConfig['onToolbarPreparing'] = (e) => {
-    //         getToolBarConfig(e, self, self.sfeOperationsGridContainer, self.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-    //         // if ( !self.internalUserOrAdmin ) {
-    //         //     let mr = {
-    //         //         location: "after",
-    //         //         widget: "dxButton",
-    //         //         options: {
-    //         //             hint: self.vari[0].REFRESH,
-    //         //             icon: "refresh",
-    //         //             onClick: function (e) {
-    //         //                 self.refreshData();
-    //         //             }
-    //         //         }
-    //         //     };
-    //         //     e.toolbarOptions.items.push(mr);
-    //         // }
-    //     }
-    //     return gridConfig;
-    // }
-
-    // changeSelectedOpRow(selectedRow) {
-    //     $log.info("changeSelectedRow enter");
-    // 	if (this.domain.originalOperationGridData) {
-    //         let dataGrid = getGridInstance(this.domain.opGridController);
-    //         dataGrid.selectRows(selectedRow, false);
-    // 	}
-    // }
-
     openWarningModel () {
         showModal("#sfeOperationListWarnModel");
     }
-
-    //This method has no usage
-    // priorStepOrdersIncomplete ( row ) {
-    //     if ( row && this.workOrderOperationsList && this.workOrderOperationsList.length > 1 ) {
-    //         let selectedRowIndex = this.workOrderOperationsList.indexOf( row );
-    //         for ( let i = 0;i < selectedRowIndex;i++ ) {
-    //             if ( this.workOrderOperationsList[i].operationStatus != "C" ) {
-    //                 break;
-    //             }
-    //         }
-    //         return true;
-    //     }
-    //     return false;
-    // }
 
     warningClickOk (): void {
     }

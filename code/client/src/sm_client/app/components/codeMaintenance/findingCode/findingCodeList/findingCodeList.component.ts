@@ -40,7 +40,6 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
     findingCodeGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(findingCodeListService: FindingCodeListService, angularDataService: AngularDataService, findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -52,8 +51,6 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
         this.domain = findingCodeDomain;
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
-
         this.setAccess();
     }
 
@@ -101,7 +98,7 @@ export class FindingCodeList extends FindingCodeCommonController implements OnIn
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.findingCodeListGridContainer,true); //Load default config from Grid Component
-        gridConfig.columns = this.findingCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.findingCodeListService.getListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'standard',
             "showScrollbar": 'always',

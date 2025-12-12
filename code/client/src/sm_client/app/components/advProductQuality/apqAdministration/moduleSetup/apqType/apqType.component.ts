@@ -215,7 +215,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
                                 this.saveChanges();
                             });
                     } else if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.useHistory = null;

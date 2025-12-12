@@ -4,16 +4,16 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{lang.APQ_STATUS_GANTT}}</h5>
+                <h5 class="modal-title text-center">{{lang()?.APQ_STATUS_GANTT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row" *ngIf="apqRecordWithDetails">
                     <div class="col-md-4">
-                        <label>{{lang.APQ_NUMBER + ": "}}</label>
+                        <label>{{lang()?.APQ_NUMBER + ": "}}</label>
                         <span>{{apqRecordWithDetails.apqnumber}}</span>
                     </div>
                     <div class="col-md-8">
-                        <label>{{lang.PART_NUMBER}}: </label>
+                        <label>{{lang()?.PART_NUMBER}}: </label>
                         <span>{{apqRecordWithDetails.apqPn}}</span>
                         <span style="margin-left: 20px" *ngIf="apqRecordWithDetails.partDescription">{{apqRecordWithDetails.partDescription}}</span>
                     </div>
@@ -30,13 +30,13 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>{{lang.APQ_SCHEDULED_COMPLETION_DATE + ": "}}</label>
+                        <label>{{lang()?.APQ_SCHEDULED_COMPLETION_DATE + ": "}}</label>
                         <span>{{getApqScheduledDate()}}</span>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='apq-risk-status-gantt-chart.componentButton1' type="button" class="btn btn-primary" data-dismiss="modal">{{lang.OK}}</button>
+                <button id='apq-risk-status-gantt-chart.componentButton1' type="button" class="btn btn-primary" data-dismiss="modal">{{lang()?.OK}}</button>
             </div>
         </div>
     </div>
@@ -48,7 +48,7 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div class="col-md-6">
-                    <label class="wrap-lablel" title="{{lang.START_DATE}}">{{lang.START_DATE}}</label>
+                    <label class="wrap-lablel" title="{{lang()?.START_DATE}}">{{lang()?.START_DATE}}</label>
                     <tip-date-field 
                         inputId="startDate" 
                         className="form-control" 
@@ -61,7 +61,7 @@
                     </tip-date-field>
                 </div>
                 <div class="col-md-6">
-                    <label class="wrap-lablel" title="{{lang.COMPLETION_DATE}}">{{lang.COMPLETION_DATE}}</label>
+                    <label class="wrap-lablel" title="{{lang()?.COMPLETION_DATE}}">{{lang()?.COMPLETION_DATE}}</label>
                     <tip-date-field 
                         inputId="completionDate" 
                         className="form-control" 
@@ -75,8 +75,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='apq-risk-status-gantt-chart.componentButton2' type="button" (click)="hideExportToPdfModal()" class="btn btn-sm">{{lang.CANCEL}}</button>
-                <button id='apq-risk-status-gantt-chart.componentButton3' type="button" (click)="exportToPdfModalClickedOk()" class="btn btn-sm btn-primary" >{{lang.OK}}</button>
+                <button id='apq-risk-status-gantt-chart.componentButton2' type="button" (click)="hideExportToPdfModal()" class="btn btn-sm">{{lang()?.CANCEL}}</button>
+                <button id='apq-risk-status-gantt-chart.componentButton3' type="button" (click)="exportToPdfModalClickedOk()" class="btn btn-sm btn-primary" >{{lang()?.OK}}</button>
             </div>
         </div>
     </div>

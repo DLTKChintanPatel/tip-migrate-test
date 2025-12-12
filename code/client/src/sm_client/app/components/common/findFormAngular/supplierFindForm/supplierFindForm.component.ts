@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class SupplierFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<SupplierFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -85,53 +85,53 @@ export class SupplierFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'supplierNumber',
-                caption:   this.lang.SUPPLIER,
+                caption:   this.lang()?.SUPPLIER,
             },
             {
                 alignment:    'center',
                 dataField:    'siteCode',
-                caption:      this.lang.SITE_CODE,
+                caption:      this.lang()?.SITE_CODE,
                 visible:      this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
             },
             {
                 alignment: 'center',
                 dataField: 'vName',
-                caption:   this.lang.NAME,
+                caption:   this.lang()?.NAME,
             },
             {
                 alignment: 'center',
                 dataField: 'subtierType',
-                caption:   this.lang.SM_SUPPLIER_TYPE,
+                caption:   this.lang()?.SM_SUPPLIER_TYPE,
             },
             {
                 alignment: 'center',
                 dataField: 'vStatus',
-                caption:   this.lang.MRP_STATUS,
+                caption:   this.lang()?.MRP_STATUS,
             },
             {
                 alignment: 'center',
                 dataField: 'parentVNumber',
-                caption:   this.lang.PARENT_SUPPLIER_ID,
+                caption:   this.lang()?.PARENT_SUPPLIER_ID,
             },
             {
                 alignment: 'center',
                 dataField: 'toolMfgOnly',
-                caption:   this.lang.ASSET_MANUFACTURER,
+                caption:   this.lang()?.ASSET_MANUFACTURER,
             },
             {
                 alignment: 'center',
                 dataField: 'issuingAgencyCode',
-                caption:   this.lang.ISSUING_AGENCY_CODE,
+                caption:   this.lang()?.ISSUING_AGENCY_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'enterprizeIdentifier',
-                caption:   this.lang.ENTERPRISE_IDENTIFIER,
+                caption:   this.lang()?.ENTERPRISE_IDENTIFIER,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -185,7 +185,7 @@ export class SupplierFindFormComponent implements OnInit {
 
         this.angularDataService.findSupplierList(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.gVendorDataList;
