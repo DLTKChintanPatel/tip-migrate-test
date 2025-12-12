@@ -8,8 +8,7 @@ import { MessageDialogBox } from './messageDialogBox.component';
 @Injectable({
     providedIn: 'root',
 })
-
-export default class MessageDialogBoxService {
+export class MessageDialogBoxService {
     readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
     bsModalRef?: BsModalRef;
     
@@ -67,3 +66,5 @@ export default class MessageDialogBoxService {
         });
     }
 }
+
+export default MessageDialogBoxService;
