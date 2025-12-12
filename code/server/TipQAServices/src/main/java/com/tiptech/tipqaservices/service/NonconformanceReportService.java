@@ -1197,7 +1197,7 @@ public class NonconformanceReportService {
             }
             if(customerReportable) {
                 List<NclineD> dispList = nonconformanceDAO.getNclineDReportable(ncLine.getNcsn(), ncLine.getBusinessUnit(), ncLine.getNcLetter(), "T");
-                if(dispList.isEmpty()) {
+                if(dispList.isEmpty() && !shouldIncludePopup) {
                     continue;
                 }
             }
