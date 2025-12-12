@@ -67,7 +67,6 @@ export class PreventionControlQuery extends BaseComponentController {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.queryData.activeQuery = this.domain.queryData.active;
                     this.domain.originalGridData = data?.preventionControlList;
                     this.queryComponent().navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }

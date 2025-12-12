@@ -38,7 +38,7 @@ export class PreventionControlFormView extends BaseComponentController implement
     vari: any[];
     readOnly = computed(() => {
         let rec = this.record();
-        return this.domain.isViewOnly() || (objectIsEmpty(rec) && !this.domain.isNewRecord());
+        return this.domain.viewOnlySignal() || (objectIsEmpty(rec) && !this.domain.newRecordSignal());
     });
     codeMaintenanceFormViewComponent = viewChild<GenericCodeMaintenanceFormViewComponent>(GenericCodeMaintenanceFormViewComponent);
 
@@ -79,12 +79,12 @@ export class PreventionControlFormView extends BaseComponentController implement
     saveData() {
         if (this.validationCheck()) {
             let params = {
-                "isNew": this.domain.newRecord,
+                "isNew": this.domain.newRecordSignal(),
                 "preventionControl": this.record(),
                 "businessUnit": this.userData.businessUnit
             };
 
-            if (this.domain.newRecord && this.record().preventionControl) {
+            if (this.domain.newRecordSignal() && this.record().preventionControl) {
                 this.angularDataService.addMRUEntry('preventionControlMRU', this.record().preventionControl);
             }
 
@@ -128,7 +128,7 @@ export class PreventionControlFormView extends BaseComponentController implement
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEditedSignal() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -143,6 +143,6 @@ export class PreventionControlFormView extends BaseComponentController implement
     }
 
     recordChanged(record: any) {
-        this.record = record;
+        this.record.set(record);
     }
 }

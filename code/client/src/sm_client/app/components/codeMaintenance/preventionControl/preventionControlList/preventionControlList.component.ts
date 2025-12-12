@@ -58,9 +58,9 @@ export class PreventionControlList extends BaseComponentController implements On
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         let gridInfoTemp = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmePreventionControl, PreventionControlDomainEventTypes>(
             this.gridInfo(), this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent().changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.codeMaintenanceListComponent().changeSelectedRow.bind(this.codeMaintenanceListComponent()), 
             this.preventionControlListService.getListGridColumns(this.lang()), 
-            this.codeMaintenanceListComponent().navToTab.bind(this.codeMaintenanceListComponent)
+            this.codeMaintenanceListComponent().navToTab.bind(this.codeMaintenanceListComponent())
         );
         this.gridInfo.set(gridInfoTemp);
     }
