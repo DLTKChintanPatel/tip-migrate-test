@@ -35,7 +35,7 @@
         <find-form-button-row [lang]="lang()" forTab="list" (onCancelClicked)="ncTaskCodeGridClickCancel()" 
             (onOkClicked)="ncTaskCodeGridClickOK()" [isOkDisable]="isOkDisable()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <find-form-text-attachment [lang]="lang()" [editorConfig]="editorConfig"  
             [attachmentSettings]="attachmentSettings" [(memoText)]="memoText">
         </find-form-text-attachment>

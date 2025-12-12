@@ -16,6 +16,7 @@
                     [disabled]="!checkEnableLock() || isNullOrEmpty(domain.currentSelectedRecord)"><i class="fa fa-unlock fa-lg"></i></button>
                 <tip-nav-bar 
                     [hidden]="areNavigationButtonsHidden()" 
+                    [lang]="lang()"
                     [currentGridState]="domain.gridStateInfo" 
                     [allowPrevious] = "isPrevOrNextNavigationAllowed()"
                     [allowNext] = "isPrevOrNextNavigationAllowed()"

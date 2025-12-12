@@ -188,7 +188,7 @@
         <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="receiverGridClickCancel()"
             (onOkClicked)="receiverGridClickOK()">
         </find-form-button-row>
-        <find-form-grid *ngIf="findFormLoaded" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" *ngIf="findFormLoaded" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->
     </div>
 

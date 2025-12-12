@@ -190,8 +190,9 @@
         <ng-content select="beforeGrid"></ng-content>
             <div class="row margin-btn-rows">
                 <div class="col-sm-12 gt-transaction-in">
-                    <tip-tree-list 
-                        [treeListContainer]="assetNumberListGridContainer" 
+                    <tip-tree-list
+                        [lang]="lang()"
+                        [treeListContainer]="assetNumberListGridContainer"
                         [treeListConfig]="assetNumberTreeListConfig"
                         [results]="assetNumberListGridData">
                     </tip-tree-list>

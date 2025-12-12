@@ -328,7 +328,9 @@
         <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="findAssigneeModalClickCancel()"
             (onOkClicked)="assigneeGridClickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" 
+        <find-form-grid
+                        [lang]="lang()"
+                        [gridInfo]="gridInfo"
                         [multiSelect]="multiSelect"
                         [templates]="[
                         {templateName: 'loginIdInfoTemplate', template: loginIdInfoTemplate},

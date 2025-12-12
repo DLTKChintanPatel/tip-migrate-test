@@ -1,6 +1,6 @@
-import { first, map } from 'rxjs/operators';
+import { first } from 'rxjs/operators';
 import { computed, Injectable } from "@angular/core";
-import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MessageDialogBox } from './messageDialogBox.component';
@@ -10,16 +10,16 @@ import { MessageDialogBox } from './messageDialogBox.component';
 })
 
 export default class MessageDialogBoxService {
-    
+    readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
     bsModalRef?: BsModalRef;
-    readonly lang = computed(() => this.angularDataService?.languageObject?.[0]);
+    
     constructor(public modalService: BsModalService, public angularDataService: AngularDataService) {
     }
 
     show(key, modalMode, modalHeader?, { isHtmlMessage, onModalReady } = { "isHtmlMessage": false,"onModalReady": null }, preserveSpace?: boolean) : Promise<string> {
         return new Promise<string>((resolve) => {
-            let modalMessage: string = key.trim();
-            if (this.lang()[modalMessage]) {
+            let modalMessage: string = key?.trim();
+            if (modalMessage && this.lang()[modalMessage]) {
                 modalMessage = this.lang()[modalMessage];
             }
             const currentInitialState = {
