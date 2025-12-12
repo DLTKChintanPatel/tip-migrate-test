@@ -5,37 +5,37 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="row text-center">
-                    <span>{{vari[0].TRACEABLE_ELEMENT_SELECT}}</span>
+                    <span>{{lang().TRACEABLE_ELEMENT_SELECT}}</span>
                 </div>
             </div>
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-10">
                         <fieldset class="scheduler-border">
-                        <legend class="scheduler-border"> {{vari[0].CHOOSE_A_LOT_CODE_COMBINATION_TO_ADD_SERIAL_NUMBERS}} </legend>
+                        <legend class="scheduler-border"> {{lang().CHOOSE_A_LOT_CODE_COMBINATION_TO_ADD_SERIAL_NUMBERS}} </legend>
                             <div class="col-sm-12">
                                 <div class="col-sm-2">
-                                    <label>{{vari[0].LOT_CODE}}</label>
+                                    <label>{{lang().LOT_CODE}}</label>
                                 </div>
                                 <div class="col-sm-3">
                                     <input id='riTraceableElementSelect1' type="text" [disabled]="true" class="form-control input-sm uppercase" [(ngModel)]="lotCode" autocomplete="off"/>
                                 </div>
                                 <div class="col-sm-2">
-                                    <label>{{vari[0].DATE_CODE}}</label>
+                                    <label>{{lang().DATE_CODE}}</label>
                                 </div>
                                 <div class="col-sm-3">
                                     <input id='riTraceableElementSelect2' type="text" [disabled]="true" class="form-control input-sm uppercase" [(ngModel)]="dateCode" autocomplete="off"/>
                                 </div>
                                 <div class = "col-sm-2">
-                                    <button id='riTraceableElementSelectButton1' type="button" class="btn btn-md btn-sm btn-primary" (click)="openAddOrRemoveSerialModal()">{{vari[0].ADDREMOVE_SN}}</button>
+                                    <button id='riTraceableElementSelectButton1' type="button" class="btn btn-md btn-sm btn-primary" (click)="openAddOrRemoveSerialModal()">{{lang().ADDREMOVE_SN}}</button>
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-sm-2">
                         <div class="pull-right">
-                            <button id='riTraceableElementSelectButton2' class="btn btn-md btn-sm btn-primary" (click)="clickOk()">{{vari[0].OK}}</button>
-                            <button id='riTraceableElementSelectButton3' class="btn btn-md btn-sm btn-primary" (click)="clickCancel()">{{vari[0].CANCEL}}</button>
+                            <button id='riTraceableElementSelectButton2' class="btn btn-md btn-sm btn-primary" (click)="clickOk()">{{lang().OK}}</button>
+                            <button id='riTraceableElementSelectButton3' class="btn btn-md btn-sm btn-primary" (click)="clickCancel()">{{lang().CANCEL}}</button>
                         </div>
                     </div>
                 </div>
@@ -49,7 +49,7 @@
                                 [gridConfig]="riTraceableElementSelectGridConfig" 
                                 [results]="riTraceableSelectGridData" 
                                 [stateGenericName]="riTraceableElementSelectGridGenericName"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>

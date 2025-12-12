@@ -30,9 +30,6 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 	ngOnInit(): void {
 		super.onInit();
 		
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        } );
         this.subscribeToEventQueueService(this.domain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.isDataModified = false;
             this.loadDataOnScreen();
@@ -85,7 +82,7 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 
     isLoginIdSameAsRevisedBy(): boolean {
         if (this.domain.riSetup.reqApprovalDiff == "T" && this.domain.selectedListRow.whoModified == this.userData.loginId) {
-            this.warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
+            this.warningMessage = this.lang().CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
             this.showOkWarningMessage(this.warningMessage);
             return true;
         }
@@ -94,7 +91,7 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 
     isLoginIdApprGrpInRiSetupApprGrp(): boolean {
         if (this.domain.riSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.domain.riSetup.approvalGroup) == -1)) {
-            this.warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
+            this.warningMessage = this.lang().YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
             this.warningMessage = this.warningMessage.replace( "%1%", this.domain.riSetup.approvalGroup );
 			this.showOkWarningMessage(this.warningMessage);
             return true;

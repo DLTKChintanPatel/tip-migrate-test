@@ -39,7 +39,6 @@ export class DefectLocationList extends DefectLocationCommonController implement
     defectLocationGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
     constructor(defectLocationListService: DefectLocationListService, angularDataService: AngularDataService,
@@ -56,8 +55,6 @@ export class DefectLocationList extends DefectLocationCommonController implement
         this.defectLocationGridData = [];
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -104,7 +101,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.defectLocationListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.defectLocationListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

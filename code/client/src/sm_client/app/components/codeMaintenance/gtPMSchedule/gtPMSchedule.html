@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{vari[0].PM_SCHEDULE}}</h4>
+            <h4>{{lang().PM_SCHEDULE}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -17,10 +17,10 @@
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" attr.title="{{vari[0].DATE_CREATED}}">{{vari[0].DATE_CREATED}}</legend>
+                                <legend class="scheduler-border" attr.title="{{lang().DATE_CREATED}}">{{lang().DATE_CREATED}}</legend>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                                         <tip-date-field 
                                             inputId="dateCreatedFrom" 
                                             className="form-control" 
@@ -30,7 +30,7 @@
                                         </tip-date-field>
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                                         <tip-date-field 
                                             inputId="dateCreatedTo" 
                                             className="form-control" 
@@ -48,56 +48,56 @@
                             <div class="tipitem margin-betn-divs">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().ASSET_NUMBER}}">{{lang().ASSET_NUMBER}}</label>
                                         <input id='gtPMSchedule1' type="text" class="form-control" name="none" autocomplete="off" [(ngModel)]="record.toolNum"
-                                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:2')" >
+                                        (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:2')" >
                                         <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().DESCRIPTION}}">{{lang().DESCRIPTION}}</label>
                                         <input id='gtPMSchedule2' type="text" class="form-control" [(ngModel)]="record.toolNumDesc" name="none" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:3')" >
+                                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:3')" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].PROCESS_CATEGORY_CODE}}">{{vari[0].PROCESS_CATEGORY_CODE}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().PROCESS_CATEGORY_CODE}}">{{lang().PROCESS_CATEGORY_CODE}}</label>
                                         <input id='gtPMSchedule3' type="text" class="form-control" [(ngModel)]="record.category" name="none" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].PROCESS_CATEGORY_CODE, 'Category_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:4')" >
+                                        (focus)="helpModalListener(lang().PROCESS_CATEGORY_CODE, 'Category_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:4')" >
                                         <span (click)="openCategoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}">{{vari[0].STOCK_ROOM_LOCATION}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().STOCK_ROOM_LOCATION}}">{{lang().STOCK_ROOM_LOCATION}}</label>
                                         <input id='gtPMSchedule4' type="text" class="form-control" [(ngModel)]="record.location" name="none" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:5')">
+                                        (focus)="helpModalListener(lang().STOCK_ROOM_LOCATION, 'Stock_Room_Location', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:5')">
                                         <span (click)="openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].TOOL_STATUS}}">{{vari[0].TOOL_STATUS}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().TOOL_STATUS}}">{{lang().TOOL_STATUS}}</label>
                                         <input id='gtPMSchedule5' type="text" class="form-control" [(ngModel)]="record.gtStatusCode" name="none" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].TOOL_STATUS, 'Tool_Status', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:6')" >
+                                        (focus)="helpModalListener(lang().TOOL_STATUS, 'Tool_Status', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:6')" >
                                         <span (click)="openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].PROCEDURE_CODE}}">{{vari[0].PROCEDURE_CODE}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().PROCEDURE_CODE}}">{{lang().PROCEDURE_CODE}}</label>
                                         <input id='gtPMSchedule6' type="text" class="form-control" [(ngModel)]="record.commRefNum" name="none" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].PROCEDURE_CODE, 'Procedure_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:7')">
+                                        (focus)="helpModalListener(lang().PROCEDURE_CODE, 'Procedure_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:7')">
                                         <span (click)="openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].WORK_CENTER}}">{{vari[0].WORK_CENTER}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().WORK_CENTER}}">{{lang().WORK_CENTER}}</label>
                                         <input id='gtPMSchedule7' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="record.workCenter" name="none" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:8')">
+                                        (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:8')">
                                         <datalist id="workCenterMRUList">
                                             <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
                                         </datalist>
@@ -106,16 +106,16 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" attr.title="{{vari[0].LOCATION_CODE}}">{{vari[0].LOCATION_CODE}}</label>
+                                        <label class="wrap-lablel" attr.title="{{lang().LOCATION_CODE}}">{{lang().LOCATION_CODE}}</label>
                                         <input id='gtPMSchedule8' type="text" class="form-control" [(ngModel)]="record.locationCode" name="none" autocomplete="off"
-                                        (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:9')">
+                                        (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:9')">
                                         <span (click)="openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label>{{vari[0].USE_TOOL_STATUS_FILTER}}</label>
-                                        <input id='gtPMSchedule9' type="checkbox" [(ngModel)]="record.useToolFilter" (focus)="helpModalListener(vari[0].USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:10')" />
+                                        <label>{{lang().USE_TOOL_STATUS_FILTER}}</label>
+                                        <input id='gtPMSchedule9' type="checkbox" [(ngModel)]="record.useToolFilter" (focus)="helpModalListener(lang().USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:10')" />
                                     </div>
                                 </div>
                             </div>
@@ -125,79 +125,79 @@
                 <div class="col-md-4">
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="wrap-lablel" attr.title="{{vari[0].TOOL_TYPE}}">{{vari[0].ASSET_TYPE}}</label>
+                            <label class="wrap-lablel" attr.title="{{lang().TOOL_TYPE}}">{{lang().ASSET_TYPE}}</label>
                             <input id='gtPMSchedule10' type="text" class="form-control" [(ngModel)]="record.gtype" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].ASSET_TYPE, 'ASSET_TYPE', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:11')" >
+                            (focus)="helpModalListener(lang().ASSET_TYPE, 'ASSET_TYPE', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:11')" >
                             <span (click)="openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="wrap-lablel" attr.title="{{vari[0].STOCK_ROOM}}">{{vari[0].STOCK_ROOM}}</label>
+                            <label class="wrap-lablel" attr.title="{{lang().STOCK_ROOM}}">{{lang().STOCK_ROOM}}</label>
                             <input id='gtPMSchedule11' type="text" class="form-control" [(ngModel)]="record.stockRoom" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].STOCK_ROOM, 'Stock_Room_Global', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:12')" >
+                            (focus)="helpModalListener(lang().STOCK_ROOM, 'Stock_Room_Global', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:12')" >
                             <span (click)="openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" attr.title="{{vari[0].PM_TYPE}}">{{vari[0].PM_TYPE}}
+                                <legend class="scheduler-border" attr.title="{{lang().PM_TYPE}}">{{lang().PM_TYPE}}
                                 </legend>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule12' type="checkbox" [(ngModel)]="record.filterArticle"
-                                        (focus)="helpModalListener(vari[0].NEW_ARTICLE, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:13')" />
-                                        <label>{{vari[0].NEW_ARTICLE}}</label>
+                                        (focus)="helpModalListener(lang().NEW_ARTICLE, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:13')" />
+                                        <label>{{lang().NEW_ARTICLE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule13' type="checkbox" [(ngModel)]="record.filterWeekly"
-                                        (focus)="helpModalListener(vari[0].WEEKLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:14')" />
-                                        <label>{{vari[0].WEEKLY}}</label>
+                                        (focus)="helpModalListener(lang().WEEKLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:14')" />
+                                        <label>{{lang().WEEKLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule14' type="checkbox" [(ngModel)]="record.filterMonthly"
-                                        (focus)="helpModalListener(vari[0].MONTHLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:15')" />
-                                        <label>{{vari[0].MONTHLY}}</label>
+                                        (focus)="helpModalListener(lang().MONTHLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:15')" />
+                                        <label>{{lang().MONTHLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule15' type="checkbox" [(ngModel)]="record.filterQuarterly"
-                                        (focus)="helpModalListener(vari[0].QUARTERLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:16')" />
-                                        <label>{{vari[0].QUARTERLY}}</label>
+                                        (focus)="helpModalListener(lang().QUARTERLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:16')" />
+                                        <label>{{lang().QUARTERLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule16' type="checkbox" [(ngModel)]="record.filterSemiAnnual"
-                                        (focus)="helpModalListener(vari[0].SEMI_ANNUAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:17')" />
-                                        <label>{{vari[0].SEMI_ANNUAL}}</label>
+                                        (focus)="helpModalListener(lang().SEMI_ANNUAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:17')" />
+                                        <label>{{lang().SEMI_ANNUAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule17' type="checkbox" [(ngModel)]="record.filterAnnual"
-                                        (focus)="helpModalListener(vari[0].ANNUAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:18')"/>
-                                        <label>{{vari[0].ANNUAL}}</label>
+                                        (focus)="helpModalListener(lang().ANNUAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:18')"/>
+                                        <label>{{lang().ANNUAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule18' type="checkbox" [(ngModel)]="record.filterUses"
-                                        (focus)="helpModalListener(vari[0].USES, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:19')" />
-                                        <label>{{vari[0].USES}}</label>
+                                        (focus)="helpModalListener(lang().USES, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:19')" />
+                                        <label>{{lang().USES}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule19' type="checkbox" [(ngModel)]="record.filterInterval"
-                                        (focus)="helpModalListener(vari[0].INTERVAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:20')" />
-                                        <label>{{vari[0].INTERVAL}}</label>
+                                        (focus)="helpModalListener(lang().INTERVAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:20')" />
+                                        <label>{{lang().INTERVAL}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -206,19 +206,19 @@
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" attr.title="{{vari[0].REPORT_SELECTION}}">{{vari[0].REPORT_SELECTION}}</legend>
+                                <legend class="scheduler-border" attr.title="{{lang().REPORT_SELECTION}}">{{lang().REPORT_SELECTION}}</legend>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule20' type="radio" [(ngModel)]="record.reportSelection" value="D" name="dateScheduled"
-                                        (focus)="helpModalListener(vari[0].DATE_SCHEDULED, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:21')" />
-                                        <label>{{vari[0].DATE_SCHEDULED}}</label>
+                                        (focus)="helpModalListener(lang().DATE_SCHEDULED, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:21')" />
+                                        <label>{{lang().DATE_SCHEDULED}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule21' type="radio" [(ngModel)]="record.reportSelection" value="P" name="scheduleOverdue"
-                                        (focus)="helpModalListener(vari[0].PM_SCHEDULE_OVERDUE, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:22')" />
-                                        <label>{{vari[0].PM_SCHEDULE_OVERDUE}}</label>
+                                        (focus)="helpModalListener(lang().PM_SCHEDULE_OVERDUE, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:22')" />
+                                        <label>{{lang().PM_SCHEDULE_OVERDUE}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -227,26 +227,26 @@
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" attr.title="{{vari[0].REPORT_OPTION}}">{{vari[0].REPORT_OPTION}}</legend>
+                                <legend class="scheduler-border" attr.title="{{lang().REPORT_OPTION}}">{{lang().REPORT_OPTION}}</legend>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule22' type="radio" [(ngModel)]="record.reportOption" value="P" name="allGagesAssets"
-                                        (focus)="helpModalListener(vari[0].ALL_GAGES_ASSETS, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:23')" />
-                                        <label>{{vari[0].ALL_GAGES_ASSETS}}</label>
+                                        (focus)="helpModalListener(lang().ALL_GAGES_ASSETS, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:23')" />
+                                        <label>{{lang().ALL_GAGES_ASSETS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule23' type="radio" [(ngModel)]="record.reportOption" value="E" name="gtCalibratedExternally"
-                                        (focus)="helpModalListener(vari[0].GT_CALIBRATED_EXT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:24')" />
-                                        <label>{{vari[0].GT_CALIBRATED_EXT}}</label>
+                                        (focus)="helpModalListener(lang().GT_CALIBRATED_EXT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:24')" />
+                                        <label>{{lang().GT_CALIBRATED_EXT}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule24' type="radio" [(ngModel)]="record.reportOption" value="I" name="gtCalibratedInternally"
-                                        (focus)="helpModalListener(vari[0].GT_CALIBRATED_INT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:25')" />
-                                        <label>{{vari[0].GT_CALIBRATED_INT}}</label>
+                                        (focus)="helpModalListener(lang().GT_CALIBRATED_INT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:25')" />
+                                        <label>{{lang().GT_CALIBRATED_INT}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -255,26 +255,26 @@
                     <div class="row">
                         <div class="col-md-12">
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" attr.title="{{vari[0].ORDER_BY}}">{{vari[0].ORDER_BY}}</legend>
+                                <legend class="scheduler-border" attr.title="{{lang().ORDER_BY}}">{{lang().ORDER_BY}}</legend>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule25' type="radio" [(ngModel)]="record.orderBy" value="D" name="dateCalibrationDue"
-                                        (focus)="helpModalListener(vari[0].DATE_CALIBRATION_DUE, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:26')" />
-                                        <label>{{vari[0].DATE_CALIBRATION_DUE}}</label>
+                                        (focus)="helpModalListener(lang().DATE_CALIBRATION_DUE, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:26')" />
+                                        <label>{{lang().DATE_CALIBRATION_DUE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule26' type="radio" [(ngModel)]="record.orderBy" value="A" name="assetNumber"
-                                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:27')" />
-                                        <label>{{vari[0].ASSET_NUMBER}}</label>
+                                        (focus)="helpModalListener(lang().ASSET_NUMBER, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:27')" />
+                                        <label>{{lang().ASSET_NUMBER}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input id='gtPMSchedule27' type="radio" [(ngModel)]="record.orderBy" value="G" name="gtLoginId"
-                                        (focus)="helpModalListener(vari[0].GT_LOGIN_ID, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:28')" />
-                                        <label>{{vari[0].GT_LOGIN_ID}}</label>
+                                        (focus)="helpModalListener(lang().GT_LOGIN_ID, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:28')" />
+                                        <label>{{lang().GT_LOGIN_ID}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -293,7 +293,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info">
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vari[0].Export_Report}}</div>
+                    <div class="modal-title text-center">{{lang().Export_Report}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
@@ -306,9 +306,9 @@
                         <!-- Button -->
                         <div class="col-sm-12 controls">
                             <a   class="btn btn-default" data-dismiss="modal"
-                                attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                                attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                             <a   class="btn btn-primary" (click)="downloadReport()"
-                                attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                                attr.title="{{lang().OK }}">{{lang().OK}}</a>
                         </div>
                     </div>
                 </div>
@@ -319,30 +319,30 @@
 
 <!-- Find Form -->
 <tip-location-find-form 
-    [lang]="vari[0]" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)">
 </tip-location-find-form>
 <tip-asset-number-find-form 
-    [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)">
 </tip-asset-number-find-form>
 <tip-stock-room-loc-find-form 
-    [lang]="vari[0]" *ngIf="stockRoomLocFindForm.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="stockRoomLocFindForm.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)">
 </tip-stock-room-loc-find-form>
 <tip-procedure-code-find-form 
-    [lang]="vari[0]" *ngIf="procedureCodeFindForm.componentLoaded" (onOkClicked)="procedureCodeFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="procedureCodeFindForm.componentLoaded" (onOkClicked)="procedureCodeFindFormGridClickOK($event)">
 </tip-procedure-code-find-form>
 <tip-tool-type-find-form 
-    [lang]="vari[0]" *ngIf="toolTypeFindForm.componentLoaded" (onOkClicked)="toolTypeFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="toolTypeFindForm.componentLoaded" (onOkClicked)="toolTypeFindFormGridClickOK($event)">
 </tip-tool-type-find-form>
 <tip-asset-status-find-form 
-    [lang]="vari[0]" *ngIf="assetStatusFindForm.componentLoaded" (onOkClicked)="assetStatusFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="assetStatusFindForm.componentLoaded" (onOkClicked)="assetStatusFindFormGridClickOK($event)">
 </tip-asset-status-find-form>
 <tip-work-center-find-form 
-    [lang]="vari[0]" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)">
 </tip-work-center-find-form>
 <tip-stock-room-find-form 
-    [lang]="vari[0]" *ngIf="stockRoomFindForm.componentLoaded" (onOkClicked)="stockRoomFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="stockRoomFindForm.componentLoaded" (onOkClicked)="stockRoomFindFormGridClickOK($event)">
 </tip-stock-room-find-form>
 <tip-asset-category-find-form 
-    [lang]="vari[0]" *ngIf="assetCategoryFindForm.componentLoaded" (onOkClicked)="assetCategoryFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="assetCategoryFindForm.componentLoaded" (onOkClicked)="assetCategoryFindFormGridClickOK($event)">
 </tip-asset-category-find-form>
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

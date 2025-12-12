@@ -36,8 +36,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
-    processingComment?: string,
-}
+    processingComment?: string}
 
 @Component({
     selector: 'rsk-processing',
@@ -54,8 +53,7 @@ interface RskProcessingRecord extends ExtendedRskRecord {
         TipQaUiComponent,
         TipUiSortableComponent,
         TipValidationTypeInfoComponent
-    ],
-})
+    ]})
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskProcessingRecord;
     standardView: TipQaUiElement[];
@@ -149,7 +147,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -418,8 +416,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
             "businessUnit":            this.userData.businessUnit,
             "conditions":              this.getListQueryConditions(),
-            "processingCommentText":   this.rskRecord.processingComment,
-        };
+            "processingCommentText":   this.rskRecord.processingComment};
         this.formatDatesToString(rskRecordParams.rskRecord);
 
         this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
@@ -504,8 +501,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     getRemoveableFieldsFromAdminDrawer(): any {
         return {
             'dueDate':  'standardView',
-            'category': 'standardView',
-        };
+            'category': 'standardView'};
     }
 
     defaultUiFields(): void {

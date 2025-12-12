@@ -18,7 +18,7 @@ import { TestInspectDTO } from 'src/sm_client/app/common/dataservice/dto/testIns
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-list',
@@ -75,9 +75,8 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         this.disabledMessage = null;
         this.operationSetup();
 
-		if (!this.vari) {
+		if (isObjectNullOrEmpty(this.lang())) {
 			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-				this.vari = this.angularDataService.returnLanguage();
 				this.sfeTestInspectionGridConfig = this.getListGridConfig();
 			});
 		}
@@ -92,7 +91,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		if (this.vari) {
+		if (!isObjectNullOrEmpty(this.lang())) {
             this.sfeTestInspectionGridConfig = this.getListGridConfig();
         }
 	}
@@ -125,7 +124,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     getListGridConfig(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.sfeTestInspectionGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.sfeTestInspectListService.getTestInspectListColumns(this.vari[0]);
+        gridConfig['columns'] = this.sfeTestInspectListService.getTestInspectListColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
             "mode": 'row',
@@ -170,10 +169,10 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                     if (!this.userHasSkillLevel
                         && !this.domain.currentOperationInfo.hasBeenOverridden
                         && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != "C") {
-                        this.warningMessage = this.vari[0].SKILL_REQ_1 + this.selectedOperationCode + this.vari[0].SKILL_REQ_2 + this.selectedStepOrder + this.vari[0].SKILL_REQ_3 + this.selectedStepOrderSub + this.vari[0].SKILL_REQ_4;
+                        this.warningMessage = this.lang().SKILL_REQ_1 + this.selectedOperationCode + this.lang().SKILL_REQ_2 + this.selectedStepOrder + this.lang().SKILL_REQ_3 + this.selectedStepOrderSub + this.lang().SKILL_REQ_4;
 						this.showWarningMessageOk(this.warningMessage);
                     } else if (this.selectedPartOnHold) {
-                        this.warningMessage = this.vari[0].PART_ON_HOLD_ITEM_MASTER;
+                        this.warningMessage = this.lang().PART_ON_HOLD_ITEM_MASTER;
 						this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
 							if(res == MESSAGE_DIALOG_BOX.YES) {
                                 // Allow user to click & view current Part Hold details

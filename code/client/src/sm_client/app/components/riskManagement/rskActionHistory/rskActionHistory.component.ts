@@ -122,7 +122,7 @@ export class RskActionHistoryComponent extends RiskManagementCommonController im
 
     getActionHistoryGridConfig(): TipGridConfig<RskAging> {
         let gridConfig: TipGridConfig<RskAging> = GridComponent.getGridDefaultConfig(this.rskActionHistoryGridContainer);
-        gridConfig.columns = this.rskActionHistoryService.getActionHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.rskActionHistoryService.getActionHistoryGridColumns(this.lang());
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.scrolling = {
             "mode": "standard"

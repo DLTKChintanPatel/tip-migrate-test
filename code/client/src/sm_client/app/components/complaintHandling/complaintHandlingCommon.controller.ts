@@ -461,7 +461,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             if (message.indexOf("exception") >= 0) {
                 return message;
             } else {
-                return this.vari[0][message];
+                return this.lang()[message];
             }
         } else {
             return null;
@@ -505,7 +505,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             return firstValueFrom(this.complainthandlingservice.complaintHandlingLock(params)).then( result => {
                 $log.info("lockCh result: ", result);
                 if ( result && result && result.lockStatus ) {
-                    self.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.lockStatus);
+                    self.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result.lockStatus);
                     if ( result && result && result.lockStatus && result.lockStatus.lockedBy == self.userData.loginId) {
                         if (result.lockStatus.lockedInOtherSession === 'T') {
                             return self.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), MESSAGE_DIALOG_BOX.YESNO)
@@ -578,10 +578,10 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         return firstValueFrom(this.complainthandlingservice.recordLockStatus(params)).then( result => {
             if (result) {
                 if ( result.isLocked && result.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result);
                     this.updateLockStatus(0, true);
                 } else if ( result.isLocked && result.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result);
                     if (result.lockedInOtherSession === 'T') {
                         return this.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE"), MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
@@ -618,12 +618,12 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     onNotificationArrived(data: RecordLockStatusDTO): void {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenViewOnly(true);
-            let message: string = generateRecordLockInfoMessage(this.vari, data);
+            let message: string = generateRecordLockInfoMessage(this.lang(), data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
@@ -699,11 +699,11 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     navigateToPage(pageName: string, params?: any, reloadPage?: boolean): void {
         let pagePath: string = lodash.cloneDeep(this.currentStateName);
         if (pagePath.indexOf('app/complainthandling') != -1) {
-            pagePath = 'app.complainthandling.' + pageName;
+            pagePath = '/app/complainthandling/' + pageName;
         } else {
-            pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
+            pagePath = '/app/shopfloorexecution/sfecomplainthandling/sfe' + pageName;
         }
-        const targetRoute = this.convertStateToRoute(pagePath);
+        const targetRoute = pagePath;
         if (reloadPage) {
             this.navigateWithReload(targetRoute, params);
         } else {

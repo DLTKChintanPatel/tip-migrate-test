@@ -20,9 +20,9 @@
             [stateGenericName]="smAssociatedSubtiersGenericName"
             [gridHelper]="smAssociatedSubtiersGridHelper"
             [results]="smAssociatedSubtiersGridData"
-            [lang]="vari[0]">
+            [lang]="lang()">
         </tip-grid>
     </div>
 </div>
 
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>

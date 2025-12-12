@@ -38,7 +38,7 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CHfrmViewPersonOrApprGrp508';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.chpersonorapprovalgroup");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/chpersonorapprovalgroup");
         this.tabInfoList.pop();
         this.clear();
     }

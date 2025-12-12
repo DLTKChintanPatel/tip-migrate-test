@@ -200,7 +200,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         this.smAssociatedDocumentsService.getDmDocumentList(associatedDocumentsRequestDTO).subscribe(data => {
             if (data.message) {
                 if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
-                    this.warningMessage =this.vari[0][data.message];
+                    this.warningMessage =this.lang()[data.message];
                     this.performClickOk = this.navToAddressTab;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.clickedOk();
@@ -232,7 +232,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
 
     getListGridConfig(): TipGridConfig<DmDocumentResultDTO> {
         let gridConfig: TipGridConfig<DmDocumentResultDTO> = GridComponent.getGridDefaultConfig(this.smAssociatedDocumentsGridContainer);
-        gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns(this.lang());
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = { 
             "mode": 'row',
@@ -433,7 +433,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
 
     getDocumentsSubmittalListGridConfig(): TipGridConfig<smDocumentDTO> {
         let gridConfig: TipGridConfig<smDocumentDTO> = GridComponent.getGridDefaultConfig(this.smDocumentsSubmittalGridContainer);
-        gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.vari[0]);
+        gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'cell',
         };

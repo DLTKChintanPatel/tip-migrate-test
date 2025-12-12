@@ -42,7 +42,6 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     gtProcessIdentService: GtProcessIdentService;
     domain: GtProcessDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     sro: boolean;
     commentAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
@@ -57,8 +56,6 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
         this.domain = gtProcessDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

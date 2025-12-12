@@ -208,7 +208,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     getFmeTaskPlanGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTaskPlanGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.vari[0], this );
+        gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.lang(), this );
         this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
@@ -409,7 +409,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     getFmeTaskPlanRecordsForCaGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTaskPlanRecordsForCaGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.fmeTaskPlanService.getTaskPlanRecordsForCaColumns(this.vari[0]);
+        gridConfig.columns = this.fmeTaskPlanService.getTaskPlanRecordsForCaColumns(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": false,
@@ -1407,7 +1407,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     taskPlanDrilldownAssignedTo(drilldownValue: string): void {
-        this.viewInfoDrilldown(drilldownValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(drilldownValue, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     onKeyPressValueChanged(options, event): void {

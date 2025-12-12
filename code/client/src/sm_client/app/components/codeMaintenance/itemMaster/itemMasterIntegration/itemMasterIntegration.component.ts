@@ -88,13 +88,13 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
 
         this.tcmOverConsumptionValidationArray = [{
             "id": 'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id": 'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id": 'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         }];
         this.loadDataOnScreen();
 
@@ -223,7 +223,7 @@ export class ItemMasterIntegration extends ItemMasterCommonController implements
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

@@ -22,7 +22,6 @@ export class GenericCodeMaintenanceComponent extends GenericCodeMaintenanceCommo
 	titleLabel = input<string>("");
     customTitleLabel = input<boolean>(false);
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	lang = input.required<Map<string, string>>();
     ignoreAccessCheck = input<boolean>(false);
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, router: Router) {

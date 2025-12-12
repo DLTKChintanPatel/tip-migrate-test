@@ -98,7 +98,6 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -312,17 +311,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.shopToolsGridData = [];
         this.tempPercent = 100.00
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         var self = this;
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            self.vari = self.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain,  'RECORD_CHANGED', ()=> {
             self.loadData();
@@ -456,7 +449,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             case "stateChange":
                 super.cleanup()
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -582,7 +575,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
             this.traceableElementTransactionsFormViewService.getSnSpecInstructionsForSnTransHist(params).subscribe(data =>{
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let specInsData = data ? data : null;
@@ -633,7 +626,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     getHistoryListGridConfig (  ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.historyListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.traceableElementTransactionsFormViewService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.traceableElementTransactionsFormViewService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -983,9 +976,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     element.startSessionEventName = 'startSessionEvent';
                     element.viewPastResultsEventName = 'viewPastResultsEvent';
                     if (element.method == '%') {
-                        element.methodDesc = this.vari[0].PERCENTAGE;
+                        element.methodDesc = this.lang().PERCENTAGE;
                     } else {
-                        element.methodDesc = this.vari[0].FIXED_SIZE;
+                        element.methodDesc = this.lang().FIXED_SIZE;
                     }
                     let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
                     if (element.method === '%') {
@@ -1014,7 +1007,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         };
                         this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridData(dataFetchParams).subscribe(data => {
                             // if (data.message) {
-                            //     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            //     this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             //     angular.element('#sfeWarningMess').modal('show');
                             // } else {
                             //     var endTime = this.customElementData[element.bindValue];
@@ -1031,7 +1024,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                             // }
 
                             if (data.message) {
-                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                                showModal('#sfeInstWarningMess');
                             } else {
                                 if (data.timeLapseOperationDataList && data.timeLapseOperationDataList.length > 0) {
@@ -1081,7 +1074,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     };
                     this.traceableElementTransactionsFormViewService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
                         if (data.message) {
-                            let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            let message = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.groupNoToAssetVal = [];
@@ -1115,9 +1108,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                     elem.drawRedBorder = elem.required;
                                     let label;
                                     if (element.assetInputType == 'assetNumber') {
-                                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                                        label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                                     } else if (element.assetInputType == 'assetFamily') {
-                                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                                        label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                                     }
                                     elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                     elem.id = element.id + "-" + j;
@@ -1149,11 +1142,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     // let spec = '';
                     // if (element.assetInputType === "assetNumber" ) {
                     //     element.assetNumber = element.assetNumber || element.elementSpecInputValue || '';
-                    //     label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
+                    //     label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
                     //     spec = '-an-' + element.assetNumber;
                     // } else if (element.assetInputType === 'assetFamily') {
                     //     element.assetFamily = element.assetFamily || element.elementSpecInputValue || '';
-                    //     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
+                    //     label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
                     //     spec = '-af-' + element.assetFamily;
                     // } else {
                     //     label = '""';
@@ -1169,12 +1162,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             var fillElements = document.getElementsByClassName("customElement");
             for (var n = 0; n < fillElements.length; n++) {
                 // if (fillElements[n].id != 0) { //*TODO
-                //     let html = angular.element(`<span *ngFor="let element of customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+                //     let html = angular.element(`<span *ngFor="let element of customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="lang()"></tipqaui>${this.extraElementArguments()}</span>`);
                 //     //let element = document.getElementById(fillElements[n].id);
                 //     if (isNaN(fillElements[n].id)) {
                 //         html = angular.element(`<span *ngFor="let element of customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true">
-                //         <button class="btn btn-primary" *ngIf="element.toleranceValidation == 'P'" (click)="getDataSegmentSupOverrideList(element, true)">{{vari[0].VIEW_OVERRIDE}}</button><br>
-                //         <tipqaui element="element" lang="vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
+                //         <button class="btn btn-primary" *ngIf="element.toleranceValidation == 'P'" (click)="getDataSegmentSupOverrideList(element, true)">{{lang().VIEW_OVERRIDE}}</button><br>
+                //         <tipqaui element="element" lang="lang()"></tipqaui>${this.extraElementArguments()}</span>`);
                 //     }
                 //     let element = fillElements[n];
                 //     element = angular.element(element);
@@ -1182,11 +1175,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 //     html = self.$compile(html)(self.$scope);
                 // }
                 if (this.getElementIdFromID(fillElements[n].id) != 0) { //*TODO
-                    let html = `<span *ngFor="let element of customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>${this.extraElementArguments()}</span>`;
+                    let html = `<span *ngFor="let element of customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>${this.extraElementArguments()}</span>`;
                     if (isNaN(this.getElementIdFromID(fillElements[n].id))) {
                         html = `<span *ngFor="let element of customDataCaptureInstView | filter:{id:'${fillElements[n].id}'}:true">
-                        <button class="btn btn-primary" *ngIf="element.toleranceValidation == 'P'" (click)="getDataSegmentSupOverrideList(element, true)">{{vari[0].VIEW_OVERRIDE}}</button><br>
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>${this.extraElementArguments()}</span>`;
+                        <button class="btn btn-primary" *ngIf="element.toleranceValidation == 'P'" (click)="getDataSegmentSupOverrideList(element, true)">{{lang().VIEW_OVERRIDE}}</button><br>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>${this.extraElementArguments()}</span>`;
                     }
                     let element = document.getElementById(fillElements[n].id);
                     element.append(html);
@@ -1238,11 +1231,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         <div class="margin-btn-rows" style="margin:5px;" *ngIf="element.elementType === 'timeLapseEvent'">
             <div class="row">
                 <div class="col-sm-9">
-                    <h3><strong>{{vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                    <h3><strong>{{lang().TIME_LAPSE_EVENT}}</strong></h3>
                 </div>
                 <div class="col-sm-3">
                     <div class="row">
-                        <label>{{vari[0].BATCH_NUMBER}}</label>
+                        <label>{{lang().BATCH_NUMBER}}</label>
                     </div>
                     <div class="row">
                         <input class="col-sm-12" type="text" [readonly]="true" [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber" />
@@ -1251,21 +1244,21 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             </div>
             <div class="row">
                 <div class="col-sm-3">
-                    <label (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', 'Operation_Code_1')" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].OPERATION_CODE}}</label>
+                    <label (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', 'Operation_Code_1')" (mouseleave)="cleanHelpTimer(timer)">{{lang().OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-2" style="padding: 0px">
                     <div class="col-sm-6">
-                        <label (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'Step_Order_Sub_Step_Order_1')" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].STEP_ORDER}}</label>
+                        <label (focus)="helpModalListener(lang().STEP_ORDER, 'Step_Order_Sub_Step_Order', 'Step_Order_Sub_Step_Order_1')" (mouseleave)="cleanHelpTimer(timer)">{{lang().STEP_ORDER}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <label>{{vari[0].SUB_DASH_STEP_ORDER}}</label>
+                        <label>{{lang().SUB_DASH_STEP_ORDER}}</label>
                     </div>
                 </div>
                 <div class="col-sm-3">
-                    <label>{{vari[0].SEGMENT_NAME}}</label>
+                    <label>{{lang().SEGMENT_NAME}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <label>{{vari[0].COMPLETION_DATE_TIME}}</label>
+                    <label>{{lang().COMPLETION_DATE_TIME}}</label>
                 </div>
             </div>
             <div class="row">
@@ -1292,7 +1285,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 <div class="col-sm-8">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label (mouseenter)="openHelpInfo('End_Time', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].END_TIME}}</label>
+                            <label (mouseenter)="openHelpInfo('End_Time', vm)" (mouseleave)="cleanHelpTimer(timer)">{{lang().END_TIME}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -1301,10 +1294,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         </div>
                         <div class="col-sm-1">
                             <button class="btn btn-default btn-sm" *ngIf="!customElementInstData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
-                                {{vari[0].STAMP}}
+                                {{lang().STAMP}}
                             </button>
                             <button class="btn btn-default btn-sm" *ngIf="customElementInstData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent(element)">
-                                {{vari[0].UN_STAMP}}
+                                {{lang().UN_STAMP}}
                             </button>
                         </div>
                     </div>
@@ -1318,7 +1311,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                         [gridConfig]="timeLapseInfoGridConfig"
                         [results]="timeLapseInfoGridDataCollection[element.id]" 
                         [stateGenericName]="sfeTimeLapseInfoGridGenericName" 
-                        [lang]="vari[0]"
+                        [lang]="lang()"
                         [gridHelper]="sfeTimeLapseInfoGridHelper"
                     >
                     </tip-grid>
@@ -1330,7 +1323,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     getTimeLapseInfoGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.sfeTimeLapseInfoGridContainer);
-        gridConfig.columns = this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridColumns(this.vari[0]);
+        gridConfig.columns = this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridColumns(this.lang());
         gridConfig.sorting = {
             "mode": "none"
         };
@@ -1457,7 +1450,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     return data.stepSn;
@@ -1485,7 +1478,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     showModal('#sfeWarningMess')
                 } else {
                     this.elementIdSn = data.stepSn;
@@ -1509,7 +1502,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             return this.traceableElementTransactionsFormViewService.getSavedCustomElementDataForSn(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     showModal('#sfeInstWarningMess');
                 } else {
                     if (data.customElementsData) {
@@ -1774,7 +1767,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     getShopToolsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.shopToolsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.traceableElementTransactionsFormViewService.getShopDataCollectionGridColumns(this.vari[0]);
+        gridConfig.columns = this.traceableElementTransactionsFormViewService.getShopDataCollectionGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;

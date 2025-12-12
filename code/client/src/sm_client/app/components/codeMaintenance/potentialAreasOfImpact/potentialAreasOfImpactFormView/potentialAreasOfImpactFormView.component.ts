@@ -76,7 +76,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].POTENTIAL_AREAS_OF_IMPACT);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().POTENTIAL_AREAS_OF_IMPACT);
                     this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         this.doFocus("potAreaOfImpact")
                     })

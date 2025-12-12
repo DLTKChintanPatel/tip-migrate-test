@@ -300,13 +300,13 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     validateSapProfile(data) {
         let errorMessage = "";
         if (!data.dbConnUrl) {
-            errorMessage = this.vari[0].PLEASE_ENTER_WEBSERVICE_URL + "<br>";
+            errorMessage = this.lang().PLEASE_ENTER_WEBSERVICE_URL + "<br>";
         }
         if (!data.erpProperties || !data.erpProperties.sapClientId) {
-            errorMessage += this.vari[0].PLEASE_ENTER_SAP_CLIENT_ID + "<br>";
+            errorMessage += this.lang().PLEASE_ENTER_SAP_CLIENT_ID + "<br>";
         }
         if (!data.erpProperties || !data.erpProperties.sapNamespace) {
-            errorMessage += this.vari[0].PLEASE_ENTER_SAP_NAMESPACE;
+            errorMessage += this.lang().PLEASE_ENTER_SAP_NAMESPACE;
         }
         return errorMessage;
     }
@@ -314,16 +314,16 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     validateeD365Profile(data) {
         let errorMessage = "";
         if (!data.dbConnUrl) {
-            errorMessage = this.vari[0].ENTER_FNO_URL + "\n";
+            errorMessage = this.lang().ENTER_FNO_URL + "\n";
         }
         if (!data.erpProperties || !data.erpProperties.tenantId) {
-            errorMessage += this.vari[0].ENTER_TENANT_ID + "\n";
+            errorMessage += this.lang().ENTER_TENANT_ID + "\n";
         }
         if (!data.erpProperties || !data.erpProperties.clientId) {
-            errorMessage += this.vari[0].ENTER_APPLICATION_ID + "\n";
+            errorMessage += this.lang().ENTER_APPLICATION_ID + "\n";
         }
         if (!data.erpProperties || !data.erpProperties.clientSecret) {
-            errorMessage += this.vari[0].ENTER_CLIENT_SECRET + "\n";
+            errorMessage += this.lang().ENTER_CLIENT_SECRET + "\n";
         }
         return errorMessage;
     }
@@ -331,16 +331,16 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     validateDeltekProfile(data) {
         let errorMessage = "";
         if (!data.dbConnUrl) {
-            errorMessage = this.vari[0].PLEASE_ENTER_WEBSERVICE_URL + "<br>";
+            errorMessage = this.lang().PLEASE_ENTER_WEBSERVICE_URL + "<br>";
         }
         if ((!data.erpProperties || !data.erpProperties.sessionTokenRequestUrl) && data.erpProperties.authorizationType == 'bearerSamlToken') {
-            errorMessage += this.vari[0].PLEASE_ENTER_SESSION_TOKEN_REQUEST_URL;
+            errorMessage += this.lang().PLEASE_ENTER_SESSION_TOKEN_REQUEST_URL;
         }
         if ((!data.erpProperties || !data.erpProperties.samlTokenRequestUrl) && data.erpProperties.authorizationType == 'bearerSamlToken') {
-            errorMessage += this.vari[0].PLEASE_ENTER_SAML_TOKEN_REQUEST_URL;
+            errorMessage += this.lang().PLEASE_ENTER_SAML_TOKEN_REQUEST_URL;
         }
         if ((!data.erpProperties || !data.erpProperties.redirectUrl) && data.erpProperties.authorizationType == 'bearerSamlToken') {
-            errorMessage += this.vari[0].PLEASE_ENTER_SAML_REDIRECT_URL;
+            errorMessage += this.lang().PLEASE_ENTER_SAML_REDIRECT_URL;
         }
         return errorMessage;
     }
@@ -417,7 +417,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
                 }
             });
         } else {
-             let warningMessage = this.vari[0].PROFILE_NAME;
+             let warningMessage = this.lang().PROFILE_NAME;
              this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
         }
@@ -472,7 +472,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     removeQuery(query) {
-        let message = this.vari[0].DELETE_INTERFACE_PROFILE_WARN_MSG;
+        let message = this.lang().DELETE_INTERFACE_PROFILE_WARN_MSG;
         message = message.replace('%1%', query.profileName);
         let profileToDelete = this.getSelectedInterfaceProfile(query.profileName);
         this.showDeleteWarningMessage(message).then( confirm => {
@@ -776,11 +776,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
                 }
 
                 if (data.message === "CONNECTION_SUCCESS_TO_SOAP" ) {
-                    let warningMessage = this.vari[0].CONNECTION_SUCCESS_TO_SOAP;
+                    let warningMessage = this.lang().CONNECTION_SUCCESS_TO_SOAP;
                      this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else if (data.message === "UNABLE_TO_CONNECT_TO_SOAP") {
-                    let warningMessage = this.vari[0].UNABLE_TO_CONNECT_TO_SOAP;
+                    let warningMessage = this.lang().UNABLE_TO_CONNECT_TO_SOAP;
                      this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
                 } else {
@@ -868,15 +868,15 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     changeInterfaceConfigurationLabel(mrpType?: string) {
         if (mrpType === 'SAP') {
-            this.usernameLabel = this.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME;
-            this.passwordLable = this.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD;
-            this.connectionLabel = this.vari[0].SAP_WEBSERVICE_URL;
+            this.usernameLabel = this.lang().WEBSERVICE_SECURITY_TOKEN_USERNAME;
+            this.passwordLable = this.lang().WEBSERVICE_SECURITY_TOKEN_PASSWORD;
+            this.connectionLabel = this.lang().SAP_WEBSERVICE_URL;
         } if (mrpType === 'D365') {
-            this.connectionLabel = this.vari[0].FNO_URL;
+            this.connectionLabel = this.lang().FNO_URL;
         } else {
-            this.usernameLabel = this.vari[0].SCHEMA_NAME;
-            this.passwordLable = this.vari[0].PASSWORD;
-            this.connectionLabel = this.vari[0].CONNECTION_URL;
+            this.usernameLabel = this.lang().SCHEMA_NAME;
+            this.passwordLable = this.lang().PASSWORD;
+            this.connectionLabel = this.lang().CONNECTION_URL;
         }
     }
 

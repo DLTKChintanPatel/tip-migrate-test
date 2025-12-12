@@ -5,7 +5,7 @@
         <div class="col-xs-12 col-md-4" style="padding-top:10px">
             <div class="tipitem margin-betn-divs" style="border:0px">
                 <div class="{'form-group  col-xs-12 }" *ngFor="let element of traceableView1">
-                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                    <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                 </div>
             </div>
         </div>
@@ -18,19 +18,19 @@
                                 <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                             </button>
                         </div>
-                        <label>{{vari[0].INSPECTOR_REMARKS}}</label>
+                        <label>{{lang().INSPECTOR_REMARKS}}</label>
                     </div>
                 </div>
             <div class="col-xs-12">
                 <div class="col-xs-12" id="resultInstructionsContainer">
-                    <div (focus)="helpModalListener(vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:0')">
+                    <div (focus)="helpModalListener(lang().INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:0')">
                         <dx-html-editor id='ipInspectResultHTMLEditor1' #inspectorRemarksEditor
                             [(value)]="currentInspectorRemarks"
                         ></dx-html-editor>
                     </div>
                     <tip-attachment-bar
                         #inspectorRemarksAttach
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="inspectorRemarksAttachSettings"
                         (saveAttachmentGrp)="saveinspectorRemarksAttachments($event)">
                     </tip-attachment-bar>
@@ -40,7 +40,7 @@
         <div class="col-xs-12 col-md-4" style="padding-top:10px">
             <div class="tipitem margin-betn-divs" style="border:0px">
                 <div class="{'form-group  col-xs-12 }" *ngFor="let element of traceableView2">
-                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                    <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                 </div>
             </div>
         </div>
@@ -48,66 +48,66 @@
         <div class="row margin-btn-rows">
             <div class="col-md-4">
                 <div class="col-md-6" style="padding-top:10px" >
-                    <button id='ipInspectResultButton2' type="button" (click)="addStandardRemarks()" [disabled]="!canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')" class="btn btn-primary " attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{vari[0].STANDARD_REMARKS}}</div></button>
+                    <button id='ipInspectResultButton2' type="button" (click)="addStandardRemarks()" [disabled]="!canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')" class="btn btn-primary " attr.title="{{lang().STANDARD_REMARKS}}"><div class="fixed-length" style="width: 125px; font-size:12px" >{{lang().STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button id='ipInspectResultButton3' type="button" class="btn btn-primary " attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showIpAuditTrails()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length" style="width: 135px; font-size:12px">{{vari[0].AUDIT_TRAIL}}</div></button>
+                    <button id='ipInspectResultButton3' type="button" class="btn btn-primary " attr.title="{{lang().AUDIT_TRAIL}}" (click)="showIpAuditTrails()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length" style="width: 135px; font-size:12px">{{lang().AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button id='ipInspectResultButton4' type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData?.consolidatedSecurityGroup?.allowAcLabelPrint === 'F')" [disabled]="!allowPrintLabel || inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{vari[0].PRINT_LABEL}}</div></button>
+                    <button id='ipInspectResultButton4' type="button" class="btn btn-primary " attr.title="{{lang().PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData?.consolidatedSecurityGroup?.allowAcLabelPrint === 'F')" [disabled]="!allowPrintLabel || inspectionViewOnly"><div class="fixed-length" style="width: 125px; font-size:12px">{{lang().PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button id='ipInspectResultButton5' type="button" class="btn btn-primary " attr.title="{{vari[0].IP_NC_HISTORY}}" (click)="openIpNcHist()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{vari[0].IP_NC_HISTORY}}</div></button>
+                    <button id='ipInspectResultButton5' type="button" class="btn btn-primary " attr.title="{{lang().IP_NC_HISTORY}}" (click)="openIpNcHist()"><div class="fixed-length" style="width: 135px;" style="font-size:12px">{{lang().IP_NC_HISTORY}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="col-md-8" style="padding-top:10px">
-                    <button id='ipInspectResultButton6' type="button" class="btn btn-primary btn-block" (click)="AcceptAllTraceable()" attr.title="{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo?.partIsOnHold =='T' && domain.step?.opControlInspection=='T' && domain.preventIPInspectionCompletion ) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width: 100%; font-size:12px" >{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button id='ipInspectResultButton6' type="button" class="btn btn-primary btn-block" (click)="AcceptAllTraceable()" attr.title="{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo?.partIsOnHold =='T' && domain.step?.opControlInspection=='T' && domain.preventIPInspectionCompletion ) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width: 100%; font-size:12px" >{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
-                    <button id='ipInspectResultButton7' type="button" class="btn btn-primary btn-block" attr.title="{{vari[0].CREATE_NC}}" (click)="createNCFromIP()"  [disabled]="isCreateNcDisabled() || !canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{vari[0].CREATE_NC}}</div></button>
+                    <button id='ipInspectResultButton7' type="button" class="btn btn-primary btn-block" attr.title="{{lang().CREATE_NC}}" (click)="createNCFromIP()"  [disabled]="isCreateNcDisabled() || !canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && this.domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F')"><div class="fixed-length" style="width: 100%;"div style="font-size:12px">{{lang().CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-8" style="padding-top:10px">
-                    <button id='ipInspectResultButton8' type="button" class="btn btn-primary btn-block" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons" (click)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{vari[0].INSP_COMPLETE}}</div></button>
+                    <button id='ipInspectResultButton8' type="button" class="btn btn-primary btn-block" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons" (click)="completionsClick()" attr.title="{{lang().INSP_COMPLETE}}"><div class="fixed-length" style="width: 100%;" style="font-size:12px">{{lang().INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-4" style="padding-top:10px">
-                    <button id='ipInspectResultButton9' type="button" class="btn btn-primary btn-block" attr.title="{{vari[0].SPLIT}}" [disabled]="!canEditIP() || serializedRecord || !canSplitRecord()" (click)="splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{vari[0].SPLIT}}</div></button>
+                    <button id='ipInspectResultButton9' type="button" class="btn btn-primary btn-block" attr.title="{{lang().SPLIT}}" [disabled]="!canEditIP() || serializedRecord || !canSplitRecord()" (click)="splitRecord()"><div class="fixed-length" style="width: 100%; font-size:12px">{{lang().SPLIT}}</div></button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="row col-md-12">
                     <div class="col-md-4" style="padding-top:10px">
-                        <button id='ipInspectResultButton10' type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
+                        <button id='ipInspectResultButton10' type="button" class="btn btn-primary" attr.title="{{lang().TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickConfiguration()">{{lang().CONFIGURATION}}</button>
                     </div>
                     <div class="col-md-6" style="padding-top:10px">
-                        <button id='ipInspectResultButton11' type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()">{{vari[0].VIEW_SPC_PAST_RESULTS}}</button>
+                        <button id='ipInspectResultButton11' type="button" class="btn btn-primary" attr.title="{{lang().VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()">{{lang().VIEW_SPC_PAST_RESULTS}}</button>
                     </div>
                     <div class="col-md-2" style="padding-top:10px">
-                        <button id='ipInspectResultButton12' type="button" class="btn btn-primary" attr.title="{{vari[0].HISTORY}}" [disabled]="multipleSelected != 1" (click)="openTraceableHistory()">
-                            {{vari[0].HISTORY}}
+                        <button id='ipInspectResultButton12' type="button" class="btn btn-primary" attr.title="{{lang().HISTORY}}" [disabled]="multipleSelected != 1" (click)="openTraceableHistory()">
+                            {{lang().HISTORY}}
                         </button>
                     </div>
                     <div class="col-md-4" style="padding-top:10px">
-                        <button id='ipInspectResultButton13' type="button" class="btn btn-primary" attr.title="{{vari[0].UID}}" [disabled]="!uidEnabled || !canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" (click)="openUidForm()">{{vari[0].UID}}</button>
+                        <button id='ipInspectResultButton13' type="button" class="btn btn-primary" attr.title="{{lang().UID}}" [disabled]="!uidEnabled || !canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" (click)="openUidForm()">{{lang().UID}}</button>
                     </div>
                 </div>
                 <!-- <div class="col-md-6" style="padding-top:10px">
-                    <button id='ipInspectResultButton14' type="button" class="btn btn-primary" attr.title="{{vari[0].REVERSE}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{vari[0].REVERSE}}</div></button>
+                    <button id='ipInspectResultButton14' type="button" class="btn btn-primary" attr.title="{{lang().REVERSE}}"><div class="fixed-length" style="width: 60px;" style="font-size:12px">{{lang().REVERSE}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button id='ipInspectResultButton15' type="button" class="btn btn-primary" attr.title="{{vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vari[0].MODIFY_KEY_DATA}}</div></button>
+                    <button id='ipInspectResultButton15' type="button" class="btn btn-primary" attr.title="{{lang().MODIFY_KEY_DATA}}"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{lang().MODIFY_KEY_DATA}}</div></button>
                 </div> -->
                 <div class="col-md-3" style="padding-top:10px">
-                    <button id='ipInspectResultButton16' type="button" class="btn btn-primary" attr.title="{{vari[0].ACCEPT}}" [disabled]="!canEditIP() || !nonOpenAllowed() || !canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('A','qtyAccepted')"><div class="fixed-length" style="width: 60px; font-size:12px">{{vari[0].ACCEPT}}</div></button>
+                    <button id='ipInspectResultButton16' type="button" class="btn btn-primary" attr.title="{{lang().ACCEPT}}" [disabled]="!canEditIP() || !nonOpenAllowed() || !canEditIP() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('A','qtyAccepted')"><div class="fixed-length" style="width: 60px; font-size:12px">{{lang().ACCEPT}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button id='ipInspectResultButton17' type="button" class="btn btn-primary" attr.title="{{vari[0].NCR}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('N','qtyMrb')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].NCR}}</div></button>
+                    <button id='ipInspectResultButton17' type="button" class="btn btn-primary" attr.title="{{lang().NCR}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('N','qtyMrb')"><div class="fixed-length" style="width: 50px; font-size:12px">{{lang().NCR}}</div></button>
                 </div>
                 <div class="col-md-3" style="padding-top:10px">
-                    <button id='ipInspectResultButton18' type="button" class="btn btn-primary" attr.title="{{vari[0].SCRAP}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('S','qtyScrap')"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].SCRAP}}</div></button>
+                    <button id='ipInspectResultButton18' type="button" class="btn btn-primary" attr.title="{{lang().SCRAP}}" [disabled]="!canEditIP() || !nonOpenAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="actionOnTraceable('S','qtyScrap')"><div class="fixed-length" style="width: 50px; font-size:12px">{{lang().SCRAP}}</div></button>
                 </div>                
                 <div class="col-md-3" style="padding-top:10px">
-                    <button id='ipInspectResultButton19' type="button" class="btn btn-primary" attr.title="{{vari[0].OPEN}}" [disabled]="!canEditIP() || !openAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{vari[0].OPEN}}</div></button>    
+                    <button id='ipInspectResultButton19' type="button" class="btn btn-primary" attr.title="{{lang().OPEN}}" [disabled]="!canEditIP() || !openAllowed() || (domain?.inspectDetails?.ipRec?.inspStatus == 'C' && (domain.inspectDetails?.ipPwadmin?.editClosedQty == 'F' || domain.inspectDetails?.ipPwadmin?.editClosedInsp == 'F'))" (click)="openTraceable()"><div class="fixed-length" style="width: 50px; font-size:12px">{{lang().OPEN}}</div></button>    
                 </div>
             </div>
         </div>
@@ -117,7 +117,7 @@
                     [gridContainer]= "ipInspectResultGridContainer" 
                     [gridConfig]= "ipInspectResultGridConfig" 
                     [results]= "ipInspectResultGridData"
-                    [lang]= "vari[0]">
+                    [lang]= "lang()">
                 </tip-grid>
             </div>
         </div>
@@ -128,35 +128,35 @@
     <div id="IPInspectResult" class="white-bk">
             <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
                 <div class="{'form-group  col-xs-12 col-sm-6 col-md-4}" *ngFor="let element of nonTraceableView1">
-                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                    <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                 </div>
             </div>
         <div style="padding-top:10px">               
             <div class="tipitem margin-betn-divs" style="border:0px; clear: both;">
                 <div class="{'form-group col-xs-12 col-sm-4 col-md-4}" *ngFor="let element of nonTraceableView2">
-                    <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                    <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class='col-md-4'>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
-                    <button id='ipInspectResultButton20' (click)="addStandardRemarks()" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" type="button" class="btn btn-primary" attr.title="{{vari[0].STANDARD_REMARKS}}"><div class="fixed-length" >{{vari[0].STANDARD_REMARKS}}</div></button>
+                    <button id='ipInspectResultButton20' (click)="addStandardRemarks()" [disabled]="!canEditIP() || domain?.inspectDetails?.ipRec?.inspStatus == 'C'" type="button" class="btn btn-primary" attr.title="{{lang().STANDARD_REMARKS}}"><div class="fixed-length" >{{lang().STANDARD_REMARKS}}</div></button>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
-                    <button id='ipInspectResultButton21' type="button" class="btn btn-primary " (click)="completionsClick()" attr.title="{{vari[0].INSP_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length">{{vari[0].INSP_COMPLETE}}</div></button>
+                    <button id='ipInspectResultButton21' type="button" class="btn btn-primary " (click)="completionsClick()" attr.title="{{lang().INSP_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C' || domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length">{{lang().INSP_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
-                    <button id='ipInspectResultButton22' type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')" [disabled]="!canEditIP() || !allowPrintLabel || inspectionViewOnly"><div class="fixed-length">{{vari[0].PRINT_LABEL}}</div></button>
+                    <button id='ipInspectResultButton22' type="button" class="btn btn-primary " attr.title="{{lang().PRINT_LABEL}}" (click)="printLabel()" *ngIf="!(userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F')" [disabled]="!canEditIP() || !allowPrintLabel || inspectionViewOnly"><div class="fixed-length">{{lang().PRINT_LABEL}}</div></button>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
-                    <button id='ipInspectResultButton23' type="button" class="btn btn-primary " (click)="openIpNcHist()" attr.title="{{vari[0].IP_NC_HISTORY}}"><div class="fixed-length">{{vari[0].IP_NC_HISTORY}}</div></button>
+                    <button id='ipInspectResultButton23' type="button" class="btn btn-primary " (click)="openIpNcHist()" attr.title="{{lang().IP_NC_HISTORY}}"><div class="fixed-length">{{lang().IP_NC_HISTORY}}</div></button>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
-                    <button id='ipInspectResultButton24' type="button" class="btn btn-primary " (click)="showIpAuditTrails()" attr.title="{{vari[0].AUDIT_TRAIL}}" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length">{{vari[0].AUDIT_TRAIL}}</div></button>
+                    <button id='ipInspectResultButton24' type="button" class="btn btn-primary " (click)="showIpAuditTrails()" attr.title="{{lang().AUDIT_TRAIL}}" *ngIf="!(userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F')"><div class="fixed-length">{{lang().AUDIT_TRAIL}}</div></button>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-12" style="padding-top:10px">
-                    <button id='ipInspectResultButton25' type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickOnNonTraceableConfiguration()">{{vari[0].CONFIGURATION}}</button>
+                    <button id='ipInspectResultButton25' type="button" class="btn btn-primary" attr.title="{{lang().TRACEABLE_CONFIGURATION}}" [disabled]="!canEditIP() || !canCreateConfig" (click)="clickOnNonTraceableConfiguration()">{{lang().CONFIGURATION}}</button>
                 </div>
                 <div class="col-xs-12">
                         <div class="col-xs-12" style="padding-top:10px">
@@ -166,18 +166,18 @@
                                     <i class="glyphicon glyphicon-fullscreen noMargin"></i>
                                 </button>
                             </div>
-                            <label>{{vari[0].INSPECTOR_REMARKS}}</label>
+                            <label>{{lang().INSPECTOR_REMARKS}}</label>
                         </div>
                     </div>
                 <div class="col-xs-12">
                     <div class="col-xs-12" id="resultInstructionsContainer">
-                        <div (focus)="helpModalListener(vari[0].INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:1')">
+                        <div (focus)="helpModalListener(lang().INSPECTOR_REMARKS, 'Inspectors_Remarks', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:1')">
                             <dx-html-editor id='ipInspectResultHTMLEditor2' #inspectorRemarksEditor
                                 [(value)]="currentInspectorRemarks"
                             ></dx-html-editor>
                         </div>
                         <tip-attachment-bar #inspectorRemarks
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="inspectorRemarksAttachSettings"
                             (saveAttachmentGrp)="saveinspectorRemarksAttachments($event)">
                         </tip-attachment-bar>
@@ -186,25 +186,25 @@
             </div>
             <div class='col-md-4'>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button id='ipInspectResultButton27' type="button" class="btn btn-primary" (click)="AcceptAllNonTraceable()" attr.title="{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C'|| domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width:200px;">{{vari[0].ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
+                    <button id='ipInspectResultButton27' type="button" class="btn btn-primary" (click)="AcceptAllNonTraceable()" attr.title="{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}" [disabled]="!canEditIP() || (domain.woInfo.partIsOnHold =='T' && domain.step.opControlInspection=='T' && domain.preventIPInspectionCompletion) || domain?.inspectDetails?.ipRec?.inspStatus == 'C'|| domain.inspectDetails?.ipPwadmin?.allowCompleteInspection == 'F' || disableIpCompletionButtons"><div class="fixed-length" style="width:200px;">{{lang().ACCEPT_ALL_OPEN_AND_COMPLETE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button id='ipInspectResultButton28' type="button" class="btn btn-primary" attr.title="{{vari[0].CREATE_NC}}" (click)="createNCFromIP()" [disabled]="isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{vari[0].CREATE_NC}}</div></button>
+                    <button id='ipInspectResultButton28' type="button" class="btn btn-primary" attr.title="{{lang().CREATE_NC}}" (click)="createNCFromIP()" [disabled]="isCreateNcDisable" ><div class="fixed-length" style="width:200px;">{{lang().CREATE_NC}}</div></button>
                 </div>
                 <div class="col-md-6" style="padding-top:10px">
-                    <button id='ipInspectResultButton29' type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()">{{vari[0].VIEW_SPC_PAST_RESULTS}}</button>
+                    <button id='ipInspectResultButton29' type="button" class="btn btn-primary" attr.title="{{lang().VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()">{{lang().VIEW_SPC_PAST_RESULTS}}</button>
                 </div>
                 <!-- <div class="col-md-12" style="padding-top:10px;">
-                    <button id='ipInspectResultButton30' type="button" class="btn btn-primary" [disabled]="true" attr.title="{{vari[0].REVERSE}}"><div class="fixed-length" style="width:200px;">{{vari[0].REVERSE}}</div></button>
+                    <button id='ipInspectResultButton30' type="button" class="btn btn-primary" [disabled]="true" attr.title="{{lang().REVERSE}}"><div class="fixed-length" style="width:200px;">{{lang().REVERSE}}</div></button>
                 </div>
                 <div class="col-md-12" style="padding-top:10px;">
-                    <button id='ipInspectResultButton31' type="button" class="btn btn-primary" [disabled]="true" attr.title="{{vari[0].MODIFY_KEY_DATA}}"><div class="fixed-length" style="width:200px;">{{vari[0].MODIFY_KEY_DATA}}</div></button>
+                    <button id='ipInspectResultButton31' type="button" class="btn btn-primary" [disabled]="true" attr.title="{{lang().MODIFY_KEY_DATA}}"><div class="fixed-length" style="width:200px;">{{lang().MODIFY_KEY_DATA}}</div></button>
                 </div> -->
             </div>
             <div class='col-md-4'>
                 <div class="tipitem margin-betn-divs" style="border:0px;">
                     <div class="{'form-group  col-xs-12}" *ngFor="let element of nonTraceableView3">
-                        <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                        <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                     </div>
                 </div>
             </div>
@@ -215,7 +215,7 @@
                     [gridContainer]="ipInspectResultNonTraceGridContainer" 
                     [gridConfig]="ipInspectResultNonTraceGridConfig" 
                     [results]="ipInspectResultNonTraceGridData" 
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -230,7 +230,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton32' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='ipInspectResultButton32' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
@@ -242,7 +242,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{ vari[0].EXISTING_NONCOFORMANCES }}</h5>
+                <h5 class="modal-title text-center">{{ lang().EXISTING_NONCOFORMANCES }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -252,9 +252,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton33' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].CANCEL }}</button>
-                <button id='ipInspectResultButton34' type="button" class="btn-sm" (click)="addToExistingNc()">{{ vari[0].ADD_TO_EXISTING }}</button>
-                <button id='ipInspectResultButton35' type="button" class="btn-sm" data-dismiss="modal" (click)="createNewNC()">{{ vari[0].CREATE_NEW_NC }}</button> 
+                <button id='ipInspectResultButton33' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ lang().CANCEL }}</button>
+                <button id='ipInspectResultButton34' type="button" class="btn-sm" (click)="addToExistingNc()">{{ lang().ADD_TO_EXISTING }}</button>
+                <button id='ipInspectResultButton35' type="button" class="btn-sm" data-dismiss="modal" (click)="createNewNC()">{{ lang().CREATE_NEW_NC }}</button> 
             </div>
         </div>
     </div>
@@ -265,7 +265,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title ">{{ vari[0].SELECT_CRITERIA_TO_CREATE_NC }}</h5>
+                <h5 class="modal-title ">{{ lang().SELECT_CRITERIA_TO_CREATE_NC }}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -275,8 +275,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton36' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ vari[0].CANCEL }}</button>
-                <button id='ipInspectResultButton37' type="button" class="btn-sm" data-dismiss="modal" (click)="addToExistingNcOrCreateNC()" [disabled]="!hasSelected">{{ vari[0].CREATE_NC }}</button> 
+                <button id='ipInspectResultButton36' type="button" class="btn-sm btn-primary" data-dismiss="modal" >{{ lang().CANCEL }}</button>
+                <button id='ipInspectResultButton37' type="button" class="btn-sm" data-dismiss="modal" (click)="addToExistingNcOrCreateNC()" [disabled]="!hasSelected">{{ lang().CREATE_NC }}</button> 
             </div>
         </div>
     </div>
@@ -288,7 +288,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_AN_NC_TYPE}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_AN_NC_TYPE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -298,8 +298,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton38' type="button" class="btn-sm" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
-                <button id='ipInspectResultButton39' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false" (click)="ncTypeSelectClickOk()">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton38' type="button" class="btn-sm" data-dismiss="modal" >{{lang().CANCEL}}</button>
+                <button id='ipInspectResultButton39' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false" (click)="ncTypeSelectClickOk()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -360,16 +360,16 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                {{vari[0].TRACEABLE_SPLIT_QTY}}
+                {{lang().TRACEABLE_SPLIT_QTY}}
             </div>
             <div class="modal-body" style="white-space:pre-line;">
-                <label>{{vari[0].QUANTITY}}</label>
+                <label>{{lang().QUANTITY}}</label>
                 <input type="text" validate-number id="splitCountInput" class="form-control" [(ngModel)]="splitCount"
-                (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:7')">
+                (focus)="helpModalListener(lang().QUANTITY, 'Quantity', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:7')">
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton41' type="button" class="btn btn-md btn-sm btn-primary" (click)="executeSplit()">{{vari[0].OK}}</button>
-                <button id='ipInspectResultButton42' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='ipInspectResultButton41' type="button" class="btn btn-md btn-sm btn-primary" (click)="executeSplit()">{{lang().OK}}</button>
+                <button id='ipInspectResultButton42' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -383,8 +383,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton43' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalContinue()">{{vari[0].YES}}</button>
-                <button id='ipInspectResultButton44' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalNo()">{{vari[0].NO}}</button>
+                <button id='ipInspectResultButton43' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalContinue()">{{lang().YES}}</button>
+                <button id='ipInspectResultButton44' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalNo()">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -397,7 +397,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton45' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warnClick()">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton45' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warnClick()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -408,24 +408,24 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].TRACEABLE_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{lang().TRACEABLE_HISTORY}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-6 form-group">
-                        <label>{{vari[0].SERIAL_NUMBER}}</label>
+                        <label>{{lang().SERIAL_NUMBER}}</label>
                         <input id='ipInspectResult4' type="text" class="form-control" [ngModel]="ipResultTransRow.serialNum" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:8')" >
+                        (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:8')" >
                     </div>
                     <div class="col-sm-6 form-group">
-                        <label>{{vari[0].PART_NUMBER}}</label>
+                        <label>{{lang().PART_NUMBER}}</label>
                         <input id='ipInspectResult5' type="text" class="form-control" [ngModel]="ipResultTransRow.partNumber" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:9')">
+                        (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:9')">
                     </div>
                     <div class="col-sm-6 form-group">
-                        <label>{{vari[0].WORK_ORDER}}</label>
+                        <label>{{lang().WORK_ORDER}}</label>
                         <input id='ipInspectResult6' type="text" class="form-control" [ngModel]="inspectionData.ipRec.workOrder" readonly name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:10')" >
+                        (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:10')" >
                     </div>    
                 </div>
                 <div class="row">
@@ -443,7 +443,7 @@
                             <textarea id="traceHistoryMemo" [(ngModel)]="traceHistoryMemoText" class="form-control textssarea-smaller" readonly></textarea>
                             <!-- <attachmentbar settings="traceHistoryAttachSettings"></attachmentbar> -->
                             <tip-attachment-bar #traceHistoryAttach
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="traceHistoryAttachSettings">
                             </tip-attachment-bar>
                         </div>
@@ -451,7 +451,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton46' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton46' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -462,7 +462,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].IP_AUDIT_TRAIL}}</h5>
+                <h5 class="modal-title text-center">{{lang().IP_AUDIT_TRAIL}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -476,7 +476,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton47' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton47' type="button" class="btn-sm btn-primary" data-dismiss="modal" [disabled]="false">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -496,8 +496,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton48' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="validateRequiredTools(true)">{{vari[0].YES}}</button>
-                <button id='ipInspectResultButton49' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='ipInspectResultButton48' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="validateRequiredTools(true)">{{lang().YES}}</button>
+                <button id='ipInspectResultButton49' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -516,7 +516,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton50' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton50' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -526,23 +526,23 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header" >
-                <span style="font-size:170%">{{vari[0].TRACE_CONFIG_CREATE}}</span>
+                <span style="font-size:170%">{{lang().TRACE_CONFIG_CREATE}}</span>
             </div>
             <div class="modal-body">
                 <div class="row">
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
                         <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccTopView">
-                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                            <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
                 </div>
-                <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
+                <div class="col-sm-12">{{lang().NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
                         <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccMiddleView">
-                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                            <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
@@ -550,7 +550,7 @@
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
                         <div class="{'form-group  col-xs-12 col-sm-6}" *ngFor="let element of tccBottomView">
-                            <tip-qa-ui [element]="element" [lang]="vari[0]"></tip-qa-ui>
+                            <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
@@ -558,8 +558,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton51' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
-                <button id='ipInspectResultButton52' type="button" class="btn btn-primary" (click)="retrivePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
+                <button id='ipInspectResultButton51' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang().CANCEL}}">{{ lang().CANCEL }}</button>
+                <button id='ipInspectResultButton52' type="button" class="btn btn-primary" (click)="retrivePartRev()" attr.title="{{lang().OK}}">{{ lang().APPLY }}</button>
             </div>
         </div>
     </div>
@@ -573,8 +573,8 @@
                 {{defaultOperationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton53' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='ipInspectResultButton54' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='ipInspectResultButton53' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='ipInspectResultButton54' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -588,8 +588,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton55' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='ipInspectResultButton56' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='ipInspectResultButton55' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='ipInspectResultButton56' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -603,7 +603,7 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton57' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton57' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -615,8 +615,8 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton58' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{vari[0].YES}}</button>
-                <button id='ipInspectResultButton59' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].NO}}</button>
+                <button id='ipInspectResultButton58' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{lang().YES}}</button>
+                <button id='ipInspectResultButton59' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -627,22 +627,22 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].BOM_PART_REV}}</h5>
+                <h5 class="modal-title text-center">{{lang().BOM_PART_REV}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4"> 
-                        <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                        <label>{{lang().UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
                         <input id='ipInspectResult7' type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].UPPER_LEVEL_PART_REVISION, 'UPPER_LEVEL_PART_REVISION', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:11')">
+                        (focus)="helpModalListener(lang().UPPER_LEVEL_PART_REVISION, 'UPPER_LEVEL_PART_REVISION', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:11')">
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <label>{{vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
+                        <label>{{lang().INFO_SELECT_PART_REV_FROM_LIST}}</label>
                     </div>
                 </div>
                 <br/>
@@ -652,14 +652,14 @@
                             [gridContainer]="selectBOMPartRevContainer"
                             [gridConfig]="bomPartRevGridConfig"
                             [results]="snBOMUpperList"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton60' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
-                <button id='ipInspectResultButton61' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton60' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{lang().CANCEL}}</button>
+                <button id='ipInspectResultButton61' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -673,8 +673,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton62' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button id='ipInspectResultButton63' type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button id='ipInspectResultButton62' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{lang().YES}}</button>
+                <button id='ipInspectResultButton63' type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -688,8 +688,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton64' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button id='ipInspectResultButton65' type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button id='ipInspectResultButton64' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{lang().YES}}</button>
+                <button id='ipInspectResultButton65' type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -700,26 +700,26 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].FAI_COMPLETE_INFO}}</h5>
+                <h5 class="modal-title text-center">{{lang().FAI_COMPLETE_INFO}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4 pull-right"> 
-                        <label>{{vari[0].FAI_COMPLETE}}</label>
+                        <label>{{lang().FAI_COMPLETE}}</label>
                     </div>
                     <div class="col-sm-3 pull-right"> 
                         <input id='faiComplete' type="checkbox" [(ngModel)]="faiComplete" style="margin-right: 0px;" class="pull-right"
-                        (focus)="helpModalListener(vari[0].FAI_COMPLETE, 'FAI_COMPLETE', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:12')" />
+                        (focus)="helpModalListener(lang().FAI_COMPLETE, 'FAI_COMPLETE', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:12')" />
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-4 pull-right"> 
-                        <label>{{vari[0].PART_TYPE}}</label>
+                        <label>{{lang().PART_TYPE}}</label>
                     </div>
                     <div class="col-sm-8"> 
                         <select id='ipInspectResultDropdown1'  [(ngModel)]="faiPartType" class="form-control" 
-                        (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:13')" >
+                        (focus)="helpModalListener(lang().PART_TYPE, 'Part_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:13')" >
                             <option *ngFor="let temp of faiPartTypes" [value]="temp.id">{{temp.name}}</option>
                         </select>
                     </div>
@@ -727,11 +727,11 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-4 pull-right"> 
-                        <label>{{vari[0].FAI_TYPE}}</label>
+                        <label>{{lang().FAI_TYPE}}</label>
                     </div>
                     <div class="col-sm-8"> 
                         <select id='ipInspectResultDropdown2'  [(ngModel)]="faiFaiType" class="form-control"
-                        (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:14')" >
+                        (focus)="helpModalListener(lang().FAI_TYPE, 'FAI_Type', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:14')" >
                             <option *ngFor="let temp of faiFaiTypes" [value]="temp.id">{{temp.name}}</option>
                         </select>
                     </div>
@@ -739,56 +739,56 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-4 pull-right"> 
-                        <label>{{vari[0].SERIAL_NUMBER}}</label>
+                        <label>{{lang().SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8"> 
                         <input id="faiSerialNumber" type="text" class="form-control" [(ngModel)]="faiSerialNumber" maxlength="40" name="faiSerialNumber" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:15')" >
+                        (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Serial_Number_Global', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:15')" >
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-4 pull-right"> 
-                        <label>{{vari[0].FAI_SUPPLIER}}</label>
+                        <label>{{lang().FAI_SUPPLIER}}</label>
                     </div>
                     <div class="col-sm-8"> 
                         <input id='ipInspectResult9' type="text" class="form-control" [(ngModel)]="faiSupplierCode" maxlength="30" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:16')" >
+                        (focus)="helpModalListener(lang().FAI_SUPPLIER, 'FAI_SUPPLIER', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:16')" >
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-4 pull-right"> 
-                        <label>{{vari[0].PO_NUMBER}}</label>
+                        <label>{{lang().PO_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8"> 
                         <input id='ipInspectResult10' type="text" class="form-control" [(ngModel)]="faiPONumber" maxlength="20" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:17')" >
+                        (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:17')" >
                     </div>
                 </div>
                 <br/>
                 <div class="row">
                     <div class="col-sm-4 pull-right"> 
-                        <label>{{vari[0].FAI_FULL_PARTIAL_REASON}}</label>
+                        <label>{{lang().FAI_FULL_PARTIAL_REASON}}</label>
                     </div>
                     <div class="col-sm-8"> 
                         <input id="faiPartialReason" type="text" class="required-field form-control" [(ngModel)]="faiPartialReason" maxlength="30" name="faiPartialReason" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].FAI_FULL_PARTIAL_REASON, 'Reason_for_Full_or_Partial_FAI', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:18')" >
+                        (focus)="helpModalListener(lang().FAI_FULL_PARTIAL_REASON, 'Reason_for_Full_or_Partial_FAI', 'a1c309474a6f028812068e8e9b90a1e3082b9016b803f60cf51ab2bec36a6201:18')" >
                     </div>
                 </div>
                 <br/>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton66' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='ipInspectResultButton67' type="button" class="btn btn-md btn-sm btn-primary" (click)="faiCompletionOK()">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton66' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='ipInspectResultButton67' type="button" class="btn btn-md btn-sm btn-primary" (click)="faiCompletionOK()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-info-drill-down [lang]='vari[0]'></tip-info-drill-down>
+<tip-info-drill-down [lang]='lang()'></tip-info-drill-down>
 <!-- MemoText Find Form -->
-<tip-memo-text-find-form *ngIf="memoTextFindForm.componentLoaded" [lang]='vari[0]' [isStandardText]="true" 
+<tip-memo-text-find-form *ngIf="memoTextFindForm.componentLoaded" [lang]='lang()' [isStandardText]="true" 
 [moduleType]="moduleTypeForStandardRemark" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
 
 <!-- IP/NC History -->
@@ -797,18 +797,18 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="row">
-                    <h5 class="modal-title text-center">{{vari[0].IP_NC_HISTORY}}</h5>
+                    <h5 class="modal-title text-center">{{lang().IP_NC_HISTORY}}</h5>
                 </div>
                 <div *ngIf="showLimitedRecord" class="row">
                     <div class="col-xs-9 col-md-9 col-lg-9">
-                        <label>{{vari[0].OPEN_CLOSED_HISTORY_RECORDS}} </label>
+                        <label>{{lang().OPEN_CLOSED_HISTORY_RECORDS}} </label>
                     </div>
                     <div class="col-xs-3 col-md-3 col-lg-3">
-                        <button id='ipInspectResultButton68' type="button" class="btn-sm btn-primary pull-right" (click)="getAllHistory(self)" data-dismiss="modal" [disabled]="false">{{vari[0].ALL_HISTORY}}</button>
+                        <button id='ipInspectResultButton68' type="button" class="btn-sm btn-primary pull-right" (click)="getAllHistory(self)" data-dismiss="modal" [disabled]="false">{{lang().ALL_HISTORY}}</button>
                     </div>
                 </div>
                 <div *ngIf="!showLimitedRecord" style="display: inline-block" class="pull-right">
-                    <button id='ipInspectResultButton69' type="button" class="btn-sm btn-primary" (click)="getLimitedHistory(self)" data-dismiss="modal" [disabled]="false">{{vari[0].LIMIT_HISTORY}}</button>
+                    <button id='ipInspectResultButton69' type="button" class="btn-sm btn-primary" (click)="getLimitedHistory(self)" data-dismiss="modal" [disabled]="false">{{lang().LIMIT_HISTORY}}</button>
                 </div>
             </div>
             <div class="modal-body">
@@ -824,18 +824,18 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ipInspectResultButton70' type="button" class="btn-sm btn-primary" (click)="closeHistoryModal()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{vari[0].OK}}</button>
+                <button id='ipInspectResultButton70' type="button" class="btn-sm btn-primary" (click)="closeHistoryModal()" data-dismiss="modal" [disabled]="false" style="margin-right: 15px;">{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-zoom-memo-form [lang]='vari[0]' ></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]='lang()' ></tip-zoom-memo-form>
 
-<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>
 
-<tip-uid-form [lang]="vari[0]"></tip-uid-form>
+<tip-uid-form [lang]="lang()"></tip-uid-form>
 
-<spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded"></spc-past-results-details-standalone>
+<spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded" [lang]="lang()"></spc-past-results-details-standalone>

@@ -297,7 +297,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inventoryMasterListGridContainer);
-        gridConfig.columns = this.inventoryMasterListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.inventoryMasterListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -369,7 +369,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
         gridConfig.stateStoring = this.inventoryMasterListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.inventoryMasterListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.lang(), this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
         }));
 
@@ -485,7 +485,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     getInventoryMasterMassUpdateListGridConfig(self) {
         //Load default config from Grid Component
         let inventoryMasterMassUpdateListGridConfig = GridComponent.getGridDefaultConfig(this.inventoryMasterMassListGridContainer);
-        inventoryMasterMassUpdateListGridConfig.columns = this.inventoryMasterListService.getInventoryMasterMassGridColumns(self.vari[0]);
+        inventoryMasterMassUpdateListGridConfig.columns = this.inventoryMasterListService.getInventoryMasterMassGridColumns(self.lang());
         inventoryMasterMassUpdateListGridConfig.wordWrapEnabled = true;
         inventoryMasterMassUpdateListGridConfig.height = 400;
         inventoryMasterMassUpdateListGridConfig.scrolling = {
@@ -582,7 +582,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 this.inventoryMasterMassListGridConfig = this.getInventoryMasterMassUpdateListGridConfig(this);
                 showModal("#inventoryMassUpdateModal");
             } else {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().MULTIPLE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("MIXED_STATUS_TYPE"), this.enums.MESSAGE_DIALOG_BOX.OK);

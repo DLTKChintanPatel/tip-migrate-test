@@ -60,7 +60,6 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
         this.mdManufacturingPlanListService = mdManufacturingPlanService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
         let self = this;
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER;
@@ -204,8 +203,8 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
-        gridConfig.columns = this.getListGridColumns(this.vari ? this.vari[0] : {});
+        //When user reload the page then lang is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

@@ -94,7 +94,6 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         super('auditProcess', auditProcessService, domain, tipSharedService, notificationService, router);
         this.amTypeListGridContainer = 'amTypeListGridContainer';
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
         this.processReport = {
             useEmail: false,
@@ -103,13 +102,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             printRelatedAttachments: false,
             businessUnit: this.userData.businessUnit
         };
-
-        if (!this.vari) {
-            this.initLanguage();
-        }
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
         this.domain.isAuditReadOnly = true;
         this.domain.hasEdit = false;
@@ -141,7 +134,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
     }
 
     drilldownAssignedTo() {
-        this.viewInfoDrilldown(this.domain.assignedTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.assignedTo, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     canDeleteAudit() {
@@ -347,7 +340,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     getAmTypeListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.amTypeListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.auditProcessService.getAmTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.auditProcessService.getAmTypeListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

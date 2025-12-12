@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, input } from "@angular/core";
 import { TipPaginatedGridStateInfo } from '../grid/grid.types';
 import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -11,7 +11,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 
-	@Input() lang: any;
+	lang = input<any>();
 	@Input() currentGridState: TipPaginatedGridStateInfo;
 	@Input() allowPrevious: boolean;
 	@Input() allowNext: boolean;

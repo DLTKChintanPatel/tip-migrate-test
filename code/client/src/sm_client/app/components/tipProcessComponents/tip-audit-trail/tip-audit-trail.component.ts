@@ -1,4 +1,4 @@
-import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren , input} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -52,7 +52,7 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
 
 })
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
-  @Input() vari: any[];
+  lang = input<any>();
   @ViewChild('auditTrailGrid') auditTrailGridModal: ElementRef;
   @ViewChildren('auditGrid') auditGridComponents: QueryList<GridComponent>;
   auditTrailWarningMessage: string = null;
@@ -221,8 +221,8 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       let response = data;
       let message = response.message;
       if (message) {
-        if (this.vari[0][message]) {
-          this.auditTrailWarningMessage = this.vari[0][message];
+        if (this.lang()[message]) {
+          this.auditTrailWarningMessage = this.lang()[message];
         } else {
           this.auditTrailWarningMessage = message;
         }
@@ -443,15 +443,15 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     let dataFromDb = this.allAuditTrails[index];
 
     if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Identification Audit Trail') {
-      return this.riAuditTrailService.getRiIdentAuditTrailListGridColumns(this.vari[0]);
+      return this.riAuditTrailService.getRiIdentAuditTrailListGridColumns(this.lang());
     }
 
     if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Result Audit Trail') {
-      return this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.vari[0]);
+      return this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.lang());
     }
 
     if (this.auditTrailModule === 'RI' && dataFromDb.tableName === 'Receiving Inspection Criteria Audit Trail') {
-      return this.riAuditTrailService.getRiCriteriaAuditTrailListGridColumns(this.vari[0]);
+      return this.riAuditTrailService.getRiCriteriaAuditTrailListGridColumns(this.lang());
     }
 
     return this.getAuditTrailCaptions(dataFromDb.columnNames);
@@ -542,7 +542,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 		};
 		this.tipSharedService.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
 			if (data.message) {
-				this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.vari,  data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+				this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.lang(),  data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else if (!listNullOrEmpty(data.elements)) {
 				for (let element of data.elements) {
 					let elementToView: TipQaUiElement = this.prepareElementToDisplay(element);
@@ -673,7 +673,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 			};
 			return firstValueFrom(this.tipSharedService.angularDataService.getSavedCustomElementData(params).pipe(map(response => response.body))).then(data => {
 				if (data.message) {
-					this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.vari, data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+					this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.lang(), data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					this.auditCustomElementDataListByAuditIndex.set(auditTrailIndex, data.customElementsData ?? []);
 				}

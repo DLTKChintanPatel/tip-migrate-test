@@ -25,7 +25,6 @@ import * as lodash from 'lodash';
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     domain: BinLocationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     userData: any;
@@ -37,15 +36,12 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.binLocationService = binlocationservice;
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
 
         super.activate();
         this.setAccess();
   
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {
@@ -83,7 +79,7 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     }
 
     triggerDelete() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSegment();
             }
@@ -106,8 +102,8 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
         this.binLocationService.deleteOrReactivateBinLocation( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().BIN_LOCATION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                 } else {
                     this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);
@@ -131,8 +127,8 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().BIN_LOCATION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -148,8 +144,8 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
                         .subscribe( data => {
                             if ( data.message ) {
                                 params.binRecord.RStatus = "I";
-                                let warningMessage = this.vari[0][data.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
+                                let warningMessage = this.lang()[data.message];
+                                warningMessage = warningMessage.replace("%1%", this.lang().BIN_LOCATION);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                             } else {
                                 this.domain.originalGridDataResults.splice(this.domain.currentRecordIndex, 1);

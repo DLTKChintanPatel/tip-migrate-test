@@ -1,9 +1,9 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" (recordChange)="recordChanged($event)">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" (recordChange)="recordChanged($event)">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_defectToFactory">
         <div class="row">
             <div class="col-md-9 text-center">
-                <button id='tmJobToSkillRelationButton1' class="btn btn-primary" type="button" (click)="openInsertMultiple()" [disabled]="!canInsert()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='tmJobToSkillRelationButton1' class="btn btn-primary" type="button" (click)="openInsertMultiple()" [disabled]="!canInsert()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-3 text-right">
                 <button id='tmJobToSkillRelationButton2' class="btn" title="New" [disabled]="!canInsert()" (click)="createNewTmJobToSkillRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
@@ -24,7 +24,7 @@
                         {templateName: 'skillLevelViewTemplate', template: skillLevelViewTemplate},
                         {templateName: 'skillLevelEditTemplate', template: skillLevelEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -53,6 +53,6 @@
     </ng-template>
     
     <tip-skill-level-find-form 
-    [lang]="vari[0]" [moduleType]="moduleType" (onOkClicked)="skillLevelFindFormGridClickOK($event)"> 
+    [lang]="lang()" [moduleType]="moduleType" (onOkClicked)="skillLevelFindFormGridClickOK($event)"> 
     </tip-skill-level-find-form>
 </tip-code-maintenance-form-view>

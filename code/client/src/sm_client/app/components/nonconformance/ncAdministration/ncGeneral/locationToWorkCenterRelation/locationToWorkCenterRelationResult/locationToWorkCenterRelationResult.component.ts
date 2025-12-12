@@ -106,7 +106,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
 
     getRelationGridConfig(): TipGridConfig<LocationWorkCenterRelDTO> {
         let gridConfig: TipGridConfig<LocationWorkCenterRelDTO> = GridComponent.getGridDefaultConfig(this.relationGridContainer);
-        gridConfig.columns = this.relationService.getRelationListGridColumns(this.vari[0]);
+        gridConfig.columns = this.relationService.getRelationListGridColumns(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,

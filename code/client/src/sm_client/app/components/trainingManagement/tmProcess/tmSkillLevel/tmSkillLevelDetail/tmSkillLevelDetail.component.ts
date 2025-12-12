@@ -40,7 +40,6 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     domain: TmSkillLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     commentAttachmentSetting: TipAttachmentSettings;
     commentsText: string;
     dateModified?: string;

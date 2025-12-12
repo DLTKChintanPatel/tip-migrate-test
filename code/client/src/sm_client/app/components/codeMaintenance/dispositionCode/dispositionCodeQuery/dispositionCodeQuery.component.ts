@@ -29,7 +29,6 @@ import { Router } from '@angular/router';
   })
 export class DispositionCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DispositionCodeDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -41,7 +40,6 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
         this.angularDataService = angularDataService;
         this.domain = dispositionCodeDomain;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -72,7 +70,7 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'dispositionCodeList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.dispositionCodeList;
