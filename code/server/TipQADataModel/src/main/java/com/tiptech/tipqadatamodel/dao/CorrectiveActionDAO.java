@@ -655,6 +655,21 @@ public class CorrectiveActionDAO extends BaseDAO {
             filterString = filterCriteria.getFilterString();
             filterParams = filterCriteria.getParameters();
             filterString = filterString.replace("#compositeKey", compositeKeyExpression);
+            filterString = filterString.replace("#delayHours", "(SELECT SUM(CA_AGING.DELAY_MIN) FROM CA_AGING WHERE CA_AGING.CASN = CORRECT.CASN AND CA_AGING.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT)");
+            filterString = filterString.replace("#delayDays", "(SELECT SUM(CA_AGING.DELAY_MIN) FROM CA_AGING WHERE CA_AGING.CASN = CORRECT.CASN AND CA_AGING.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT)");
+            for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+                if (entry.getValue() instanceof String) {
+                    String value = (String) entry.getValue();
+                    if (value.contains("day") || value.contains("hr") || value.contains("min")) {
+                        try {
+                            int totalMinutes = parseDelayStringToMinutes(value);
+                            filterParams.put(entry.getKey(), totalMinutes);
+                        } catch (Exception e) {
+                            logger.warn("Failed to parse delay string: " + value, e);
+                        }
+                    }
+                }
+            }
         }
         if (loadOptions.size() > 0 && !isNull(loadOptions.get("take"))) {
             takeRows = Long.parseLong(loadOptions.get("take"));
@@ -743,6 +758,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 paginationUtilDAO.getSkipAndTakeRowQueryString(loadOptions, sql);
             }
 
+            // Bug 2535446: Log full SQL to debug conversion error
+            // System.out.println("========== Bug 2535446 - SQL Query Length: " + sql.length() + " characters");
+            // System.out.println("========== Bug 2535446 - SQL contains TRY_CAST: " + sql.toString().contains("TRY_CAST"));
+            // logger.info("Bug 2535446 - Full CA List SQL: {}", sql.toString());
+
             NativeQuery query = session.createNativeQuery(sql.toString());
             if(!isNull(customer) && !customer.isEmpty()) {
                 query.setParameter("customer", customer);
@@ -763,7 +783,12 @@ public class CorrectiveActionDAO extends BaseDAO {
                 query.setParameter(key, dates.get(key));
             }
 
+            // Bug 2535446: Log filter parameters to check data types
             for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+                String paramType = entry.getValue() != null ? entry.getValue().getClass().getName() : "null";
+                System.out.println("========== Bug 2535446 - Filter param: " + entry.getKey() + " = " + entry.getValue() + " (type: " + paramType + ")");
+                logger.info("Bug 2535446 - Filter param: {} = {} (type: {})",
+                    entry.getKey(), entry.getValue(), paramType);
                 query.setParameter(entry.getKey(), entry.getValue());
             }
 
@@ -4929,5 +4954,35 @@ public class CorrectiveActionDAO extends BaseDAO {
             WHERE RankedQuery.rn = 1
         )
         """, newCteName, currentCteName);
+    }
+
+    private int parseDelayStringToMinutes(String delayString) {
+        int totalMinutes = 0;
+
+        // Extract days if present
+        java.util.regex.Pattern daysPattern = java.util.regex.Pattern.compile("(\\d+)\\s*day");
+        java.util.regex.Matcher daysMatcher = daysPattern.matcher(delayString);
+        if (daysMatcher.find()) {
+            int days = Integer.parseInt(daysMatcher.group(1));
+            totalMinutes += days * 24 * 60;  // Convert days to minutes
+        }
+
+        // Extract hours if present
+        java.util.regex.Pattern hoursPattern = java.util.regex.Pattern.compile("(\\d+)\\s*hr");
+        java.util.regex.Matcher hoursMatcher = hoursPattern.matcher(delayString);
+        if (hoursMatcher.find()) {
+            int hours = Integer.parseInt(hoursMatcher.group(1));
+            totalMinutes += hours * 60;  // Convert hours to minutes
+        }
+
+        // Extract minutes if present
+        java.util.regex.Pattern minutesPattern = java.util.regex.Pattern.compile("(\\d+)\\s*min");
+        java.util.regex.Matcher minutesMatcher = minutesPattern.matcher(delayString);
+        if (minutesMatcher.find()) {
+            int minutes = Integer.parseInt(minutesMatcher.group(1));
+            totalMinutes += minutes;  // Add minutes directly
+        }
+
+        return totalMinutes;
     }
 }
