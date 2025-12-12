@@ -47,6 +47,7 @@
                         <hr />
                         <div id="showChart" [hidden]="showChartView == 'F'">
                             <tip-tree-list
+                                    [lang]="lang()"
                                     [treeListConfig]="treeListOptions"
                                     [treeListContainer]="treeViewListGridContainer"
                                     [results]="dmTreeGridList">

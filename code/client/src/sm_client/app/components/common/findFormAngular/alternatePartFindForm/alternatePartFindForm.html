@@ -138,7 +138,10 @@
             </div>
         </find-form-button-row>
 
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"
+        <find-form-grid
+                        [lang]="lang()"
+                        [gridInfo]="gridInfo"
+                        [multiSelect]="multiSelect"
                         [templates]="[
                             {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
                         ]"

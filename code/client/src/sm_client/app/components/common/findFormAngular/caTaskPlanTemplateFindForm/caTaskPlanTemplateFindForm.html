@@ -31,8 +31,8 @@
         <find-form-button-row [lang]="lang()" forTab="list" (onCancelClicked)="caTaskPlanTemplateGridClickCancel()" 
             (onOkClicked)="caTaskPlanTemplateGridClickOK()" [isOkDisable]="isOkDisable()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="caTaskPlanTemplateUpperGridInfo" [multiSelect]="multiSelect"></find-form-grid>
-        <find-form-grid [gridInfo]="caTaskPlanTemplateLowerGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="caTaskPlanTemplateUpperGridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="caTaskPlanTemplateLowerGridInfo" [multiSelect]="multiSelect"></find-form-grid>
     </div>
 
 </find-form>

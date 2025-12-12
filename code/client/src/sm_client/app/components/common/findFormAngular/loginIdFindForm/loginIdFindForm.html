@@ -72,7 +72,11 @@
         <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="clickOK()">
         </find-form-button-row>
-        <find-form-grid *ngIf="findFormLoaded" [gridInfo]="gridInfo" [multiSelect]="multiSelect"
+        <find-form-grid
+                        [lang]="lang()"
+                        *ngIf="findFormLoaded"
+                        [gridInfo]="gridInfo"
+                        [multiSelect]="multiSelect"
                         [templates]="[
                             {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                             {templateName: 'partBuyerViewTemplate', template: partBuyerViewTemplate},
