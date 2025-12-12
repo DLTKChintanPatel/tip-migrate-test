@@ -3,7 +3,6 @@ import { Component, OnDestroy, OnInit, computed, ChangeDetectionStrategy } from 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from './apqVoid.domain';
 import {ApqVoidService} from './apqVoid.service';
@@ -23,11 +22,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 })
 export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidService: ApqVoidService;
-    angularDataService: AngularDataService;
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
 
     // Signal-based computed properties
     canNavigatePrev = computed(() => {
@@ -45,7 +42,6 @@ export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestro
         super("apqVoid", apqVoidDomain, tipSharedService, router);
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.angularDataService = tipSharedService.angularDataService;
         this.apqVoidService = apqVoidService;
         this.tipSharedService = tipSharedService;
         super.activate();
@@ -57,7 +53,6 @@ export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestro
 
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.angularDataService.returnLanguage();
         this.domain.onBusinessUnitUpdated(this.userData);
     }
 

@@ -1,12 +1,10 @@
 import { ApqVoidQueryService } from './apqVoidQuery.service';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
-import { Component, OnInit, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
-import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -39,21 +37,81 @@ interface ApqVoidQueryData {
 })
 export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
-    angularDataService: AngularDataService;
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    lookUpUIElementById: any;
-    vari: any[];
 
     // Signal-based properties
     query = signal<ApqVoidQueryData>({});
-    criticalView = signal<TipQaUiElement[]>([]);
+
+    // Computed signal that rebuilds UI elements when query changes
+    criticalView = computed<TipQaUiElement[]>(() => {
+        const queryData = this.query(); // Subscribe to query signal
+        return [
+            {
+                "id":             "apqNumber",
+                "elementType":    "input",
+                "displayLabelID": "APQ_NUMBER",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     queryData,
+                "bindValue":      "apqNumber",
+                "maxlength":      10,
+                "helpdoc_key":    "APQ_Number"
+            },
+            {
+                "id":                "apqStatus",
+                "elementType":       "dropdownMultiButtons",
+                "displayLabelID":    "APQ_STATUS",
+                "showLabel":         true,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSource":        queryData,
+                "dropdownselection": "statusList",
+                "bindValue":         "apqStatus",
+                "allOpenEvent":      this.allOpenAPQStatus.bind(this),
+                "maxlength":         3,
+                "clearEvent":        this.clearAPQStatus.bind(this)
+            },
+            {
+                "id":             "apqPo",
+                "elementType":    "input",
+                "displayLabelID": "PO_NUMBER",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     queryData,
+                "maxlength":      20,
+                "bindValue":      "apqPo",
+                "helpdoc_key":    "PO_NUMBER"
+            },
+            {
+                "id":             "apqLn",
+                "elementType":    "number",
+                "displayLabelID": "PO_LINE_NUMBER",
+                "showLabel":      true,
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSource":     queryData,
+                "maxlength":      10,
+                "bindValue":      "apqLn",
+                "helpdoc_key":    "PO_LINE_NUMBER"
+            }
+        ];
+    });
 
     constructor(apqVoidQueryService: ApqVoidQueryService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, router: Router) {
         super("apqVoidQuery", apqVoidDomain, tipSharedService, router);
         this.apqVoidQueryService = apqVoidQueryService;
-        this.angularDataService = tipSharedService.angularDataService;
         this.domain = apqVoidDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.navigationService = tipSharedService.navigationService;
@@ -62,8 +120,7 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
 
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.angularDataService.returnLanguage();
-        this.clearQuery(); //* need to be set after language is set
+        this.clearQuery();
     }
 
     ngOnDestroy(): void {
@@ -88,77 +145,6 @@ export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnD
             apqStatus: statusList.map(item => item.id), // All status codes
             statusList: statusList
         });
-        this.initializeFields();
-    }
-
-    initializeFields() {
-        this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.criticalView() ];
-        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
-    }
-
-    defaultUiFields() {
-        this.criticalView.set([
-            {
-                "id":             "apqNumber",
-                "elementType":    "input",
-                "displayLabelID": "APQ_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.query(),
-                "bindValue":      "apqNumber",
-                "maxlength":      10,
-                "helpdoc_key":    "APQ_Number"
-            },
-            {
-                "id":                "apqStatus",
-                "elementType":       "dropdownMultiButtons",
-                "displayLabelID":    "APQ_STATUS",
-                "showLabel":         true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.query(),
-                "dropdownselection": "statusList",
-                "bindValue":         "apqStatus",
-                "allOpenEvent":      this.allOpenAPQStatus.bind(this),
-                "maxlength":         3,
-                "clearEvent":        this.clearAPQStatus.bind(this)
-            },
-            {
-                "id":             "apqPo",
-                "elementType":    "input",
-                "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.query(),
-                "maxlength":      20,
-                "bindValue":      "apqPo",
-                "helpdoc_key":    "PO_NUMBER"
-            },
-            {
-                "id":             "apqLn",
-                "elementType":    "number",
-                "displayLabelID": "PO_LINE_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.query(),
-                "maxlength":      10,
-                "bindValue":      "apqLn",
-                "helpdoc_key":    "PO_LINE_NUMBER"
-            }
-        ]);
     }
 
     runQuery() {
