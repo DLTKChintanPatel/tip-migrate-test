@@ -100,7 +100,7 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
 
     getListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig<GWorkCenter>(this.gridListContainer);
-        gridConfig.columns = this.workCenterListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.workCenterListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {

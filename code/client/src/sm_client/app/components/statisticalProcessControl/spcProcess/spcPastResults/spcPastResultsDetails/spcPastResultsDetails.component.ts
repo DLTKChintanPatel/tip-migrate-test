@@ -409,14 +409,14 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             let params = { "businessUnit": this.userData.businessUnit };
             firstValueFrom(this.spcPastResultsDetailsService.getSpcSetup(params)).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     resolve(false);
                 } else if (data.spcSetupList.length > 0) {
                     this.setup = data.spcSetupList[0];
                     resolve(true);
                 } else {
-                    //this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    //this.messageDialogBoxService.show(this.lang().NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                     // resolve(false);
                 }
             }).catch(err => reject(err));
@@ -450,7 +450,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].XUCL} ${this.xucl}`
+                            "text":                `${this.lang().XUCL} ${this.xucl}`
                         }
                     });
                 }
@@ -463,7 +463,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].XLCL} ${this.xlcl}`
+                            "text":                `${this.lang().XLCL} ${this.xlcl}`
                         }
                     });
                 }
@@ -477,7 +477,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_A} ${this.xucl}`
+                            "text":                `${this.lang().ZONE_A} ${this.xucl}`
                         }
                     });
                 }
@@ -490,7 +490,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_A} ${this.xlcl}`
+                            "text":                `${this.lang().ZONE_A} ${this.xlcl}`
                         }
                     });
                 }
@@ -503,7 +503,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
+                            "text":                `${this.lang().ZONE_B} ${zoneBUpper}`
                         }
                     });
                 }
@@ -516,7 +516,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBLower}`
+                            "text":                `${this.lang().ZONE_B} ${zoneBLower}`
                         }
                     });
                 }
@@ -529,7 +529,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
+                            "text":                `${this.lang().ZONE_C} ${zoneCUpper}`
                         }
                     });
                 }
@@ -542,7 +542,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCLower}`
+                            "text":                `${this.lang().ZONE_C} ${zoneCLower}`
                         }
                     });
                 }
@@ -556,7 +556,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             "label":     {
                 "position":            'outside',
                 "horizontalAlignment": 'right',
-                "text":                `${this.vari[0].XBARBAR} ${this.xbarBar}`
+                "text":                `${this.lang().XBARBAR} ${this.xbarBar}`
             }
         });
 
@@ -638,7 +638,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].SPEC_MAX} ${this.specMax}`
+                        "text":                `${this.lang().SPEC_MAX} ${this.specMax}`
                     }
                 };
                 histogramConstantLines.push(maxLine);
@@ -652,7 +652,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].SPEC_MIN} ${this.specMin}`
+                        "text":                `${this.lang().SPEC_MIN} ${this.specMin}`
                     }
                 };
                 histogramConstantLines.push(minLine);
@@ -666,7 +666,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].TARGET} ${this.target}`
+                        "text":                `${this.lang().TARGET} ${this.target}`
                     }
                 };
                 histogramConstantLines.push(targetLine);
@@ -734,7 +734,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         //         "hoverMode":     "allArgumentPoints",
         //         "selectionMode": "allArgumentPoints"
         //     },
-        //     "title":  this.vari[0].HISTOGRAM_CHART,
+        //     "title":  this.lang().HISTOGRAM_CHART,
         //     "series": [
         //         {
         //             "name":       'YAXIS',
@@ -806,7 +806,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].RUCL} ${this.rucl}`
+                            "text":                `${this.lang().RUCL} ${this.rucl}`
                         }
                     });
                 }
@@ -819,7 +819,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].RLCL} ${this.rlcl}`
+                            "text":                `${this.lang().RLCL} ${this.rlcl}`
                         }
                     });
                 }
@@ -833,7 +833,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_A} ${this.rucl}`
+                            "text":                `${this.lang().ZONE_A} ${this.rucl}`
                         }
                     });
                 }
@@ -846,7 +846,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_A} ${this.rlcl}`
+                            "text":                `${this.lang().ZONE_A} ${this.rlcl}`
                         }
                     });
                 }
@@ -859,7 +859,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
+                            "text":                `${this.lang().ZONE_B} ${zoneBUpper}`
                         }
                     });
                 }
@@ -872,7 +872,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBLower}`
+                            "text":                `${this.lang().ZONE_B} ${zoneBLower}`
                         }
                     });
                 }
@@ -885,7 +885,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
+                            "text":                `${this.lang().ZONE_C} ${zoneCUpper}`
                         }
                     });
                 }
@@ -898,7 +898,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                         "label":     {
                             "position":            'outside',
                             "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCLower}`
+                            "text":                `${this.lang().ZONE_C} ${zoneCLower}`
                         }
                     });
                 }
@@ -912,7 +912,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             "label":     {
                 "position":            'outside',
                 "horizontalAlignment": 'right',
-                "text":                `${this.vari[0].RBAR} ${this.rbar}`
+                "text":                `${this.lang().RBAR} ${this.rbar}`
             }
         });
         this.commonSeriesSettingsRangeData = {
@@ -979,7 +979,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         //         "selectionMode": "allArgumentPoints",
         //         "color":         "#00ced1"
         //     },
-        //     "title":  this.vari[0].RANGE_CHART,
+        //     "title":  this.lang().RANGE_CHART,
         //     "series": [
         //         {
         //             "name":       'YAXIS',
@@ -1043,7 +1043,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].SPEC_MAX} ${this.specMax}`
+                        "text":                `${this.lang().SPEC_MAX} ${this.specMax}`
                     }
                 };
                 runChartConstantLines.push(maxLine);
@@ -1057,7 +1057,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].SPEC_MIN} ${this.specMin}`
+                        "text":                `${this.lang().SPEC_MIN} ${this.specMin}`
                     }
                 };
                 runChartConstantLines.push(minLine);
@@ -1071,7 +1071,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                     "label":     {
                         "position":            'outside',
                         "horizontalAlignment": 'right',
-                        "text":                `${this.vari[0].TARGET} ${this.target}`
+                        "text":                `${this.lang().TARGET} ${this.target}`
                     }
                 };
                 runChartConstantLines.push(targetLine);
@@ -1141,7 +1141,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         //         "selectionMode": "allArgumentPoints",
         //         "color":         "#00ced1"
         //     },
-        //     "title":  this.vari[0].RUN_CHART,
+        //     "title":  this.lang().RUN_CHART,
         //     "series": [
         //         {
         //             "name":       'YAXIS',

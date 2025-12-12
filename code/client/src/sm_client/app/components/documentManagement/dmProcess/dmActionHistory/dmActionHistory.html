@@ -8,7 +8,7 @@
                 [results]="dmActionHistoryData" 
                 [stateGenericName]="dmActionHistoryGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [templates]="[
                     {
                         templateName: 'departmentViewTemplate',
@@ -31,7 +31,7 @@
     <div>
         <div class="row">
             <div class="col-sm-12">
-                {{vari[0].COMMENTS}}
+                {{lang().COMMENTS}}
             </div>
         </div>
         <div class="row">
@@ -43,7 +43,7 @@
                     [height]="250">
                 </dx-html-editor>
                 <tip-attachment-bar #dmActionHistoryAttachment
-                    [vari]="vari"
+                    [lang]="lang()"
                     [(settings)]="commentsAttachSettings">
                 </tip-attachment-bar>
             </div>
@@ -54,22 +54,22 @@
 <ng-template #departmentViewTemplate let-options="options">
     <div class="cell-findform-editbox" >
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].DEPARTMENT_DETAILS, this.enums.INFO_DRILLDOWN_TYPE.DEPARTMENT)"></i>
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().DEPARTMENT_DETAILS, this.enums.INFO_DRILLDOWN_TYPE.DEPARTMENT)"></i>
     </div>
 </ng-template>
 
 <ng-template #actionByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
     </div>
 </ng-template>
 
 <ng-template #afterRespViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].AFTER_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().AFTER_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
     </div>
 </ng-template>
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

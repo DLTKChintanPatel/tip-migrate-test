@@ -2,13 +2,13 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{vari[0].RSK_PLANNING_TRACKING}}</h4>
+            <h4>{{lang().RSK_PLANNING_TRACKING}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
                 <button id='rskTrackingReportButton1' class="btn btn-md" (click)="resetFields()"
-                        attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
-                <button id='rskTrackingReportButton2' class="btn" attr.title="{{vari[0].DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
+                        attr.title="{{lang().CLEAR}}">{{lang().CLEAR}}</button>
+                <button id='rskTrackingReportButton2' class="btn" attr.title="{{lang().DOWNLOAD_REPORT}}" (click)="triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -16,7 +16,7 @@
     <div class="row">
         <!-- Column-1 -->
         <div class="col-md-1" style="height: 600px">
-            <label class="wrap-lablel" attr.title="{{vari[0].RSK_TYPE}}">{{vari[0].RSK_TYPE}}</label>
+            <label class="wrap-lablel" attr.title="{{lang().RSK_TYPE}}">{{lang().RSK_TYPE}}</label>
             <select id='rskTrackingReportDropdown1' [(ngModel)]="record.rskType" style="height:inherit" multiple class="form-control">
                 <option *ngFor="let x of rskTypes" [value]="x">{{x}}</option>
             </select>
@@ -30,28 +30,28 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].DATE_CREATED}}">
-                                        {{vari[0].DATE_CREATED}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{lang().DATE_CREATED}}">
+                                        {{lang().DATE_CREATED}}</legend>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                            <label class="wrap-lablel" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                                             <tip-date-field
                                                     inputId="dateCreatedFrom"
                                                     className="form-control"
                                                     min="1900-01-01"
                                                     max="9999-12-31"
-                                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'From')"
+                                                    (onFocusIn)="helpModalListener(lang().FROM, 'From')"
                                                     [(value)]="record.dateCreatedFrom">
                                             </tip-date-field>
                                         </div>
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                            <label class="wrap-lablel" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                                             <tip-date-field
                                                     inputId="dateCreatedTo"
                                                     className="form-control"
                                                     min="1900-01-01"
                                                     max="9999-12-31"
-                                                    (onFocusIn)="helpModalListener(vari[0].TO, 'To')"
+                                                    (onFocusIn)="helpModalListener(lang().TO, 'To')"
                                                     [(value)]="record.dateCreatedTo">
                                             </tip-date-field>
                                         </div>
@@ -62,25 +62,25 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].BUYER}}">{{vari[0].BUYER}}</label>
+                                       attr.title="{{lang().BUYER}}">{{lang().BUYER}}</label>
                                 <input id='rskTrackingReport1' type="text" class="form-control uppercase" [(ngModel)]="record.partBuyer"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUYER, 'Buyer')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().BUYER, 'Buyer')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].PLANNER}}">{{vari[0].PLANNER}}</label>
+                                       attr.title="{{lang().PLANNER}}">{{lang().PLANNER}}</label>
                                 <input id='rskTrackingReport2' type="text" class="form-control uppercase" [(ngModel)]="record.planner"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PLANNER, 'Planner')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().PLANNER, 'Planner')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                                       attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
                                 <input id='rskTrackingReport3' type="text" class="form-control uppercase" [(ngModel)]="record.partNumber" (blur)="loadPartNumberDetails(record.partNumber)"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number')" />
                                 <span (click)="openPartFind()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -89,9 +89,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].END_USE_PART_MODEL_NUM}}">{{vari[0].END_USE_PART_MODEL_NUM}}</label>
+                                       attr.title="{{lang().END_USE_PART_MODEL_NUM}}">{{lang().END_USE_PART_MODEL_NUM}}</label>
                                 <input id='rskTrackingReport4' type="text" class="form-control uppercase" [(ngModel)]="record.modelNumber"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_Number')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().END_USE_PART_MODEL_NUMBER, 'End_Use_Part_Model_Number')" />
                                 <span (click)="openModelNumberFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -100,9 +100,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].OWNER}}">{{vari[0].OWNER}}</label>
+                                       attr.title="{{lang().OWNER}}">{{lang().OWNER}}</label>
                                 <input id='rskTrackingReport5' type="text" class="form-control" [(ngModel)]="record.owner" name="none"
-                                       autocomplete="off" (focus)="helpModalListener(vari[0].OWNER, 'Owner')" />
+                                       autocomplete="off" (focus)="helpModalListener(lang().OWNER, 'Owner')" />
                                 <span (click)="openPersonApprovalGroupModal()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -111,10 +111,10 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].CUSTOMER}}">{{vari[0].CUSTOMER}}</label>
+                                       attr.title="{{lang().CUSTOMER}}">{{lang().CUSTOMER}}</label>
                                 <input id='rskTrackingReport6' type="text" class="form-control uppercase" [(ngModel)]="record.customer"
                                        [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().CUSTOMER, 'Customer')" />
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openCustomerFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -123,9 +123,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].SUPPLIER}}">{{vari[0].SUPPLIER}}</label>
+                                       attr.title="{{lang().SUPPLIER}}">{{lang().SUPPLIER}}</label>
                                 <input id='rskTrackingReport7' type="text" class="form-control uppercase" [(ngModel)]="record.supplierNumber"
-                                       name="none" autocomplete="off" (blur)="getSiteCodeList()" (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier')" />
+                                       name="none" autocomplete="off" (blur)="getSiteCodeList()" (focus)="helpModalListener(lang().SUPPLIER, 'Supplier')" />
                                 <span (click)="openSupplierFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -134,8 +134,8 @@
                         <div class="row">
                             <div class="col-md-12 form-group has-feedback">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].SITE_CODE}}">{{vari[0].SITE_CODE}}</label>
-                                <select id='rskTrackingReportDropdown2' [(ngModel)]="record.siteCode" class="form-control" (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code')">
+                                       attr.title="{{lang().SITE_CODE}}">{{lang().SITE_CODE}}</label>
+                                <select id='rskTrackingReportDropdown2' [(ngModel)]="record.siteCode" class="form-control" (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code')">
                                     <option *ngFor="let x of siteCodeList" value="{{x}}">{{x}}</option>
                                 </select>
                             </div>
@@ -143,9 +143,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].PO_NUMBER}}">{{vari[0].PO_NUMBER}}</label>
+                                       attr.title="{{lang().PO_NUMBER}}">{{lang().PO_NUMBER}}</label>
                                 <input id='rskTrackingReport8' type="text" class="form-control uppercase" [(ngModel)]="record.poNumber"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number')" />
                                 <span (click)="openPoNumberFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -154,9 +154,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].DRAWING_NUMBER}}">{{vari[0].DRAWING_NUMBER}}</label>
+                                       attr.title="{{lang().DRAWING_NUMBER}}">{{lang().DRAWING_NUMBER}}</label>
                                 <input id='rskTrackingReport9' type="text" class="form-control uppercase" [(ngModel)]="record.rskDrawNum"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DRAWING_NUMBER, 'Drawing_Number')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().DRAWING_NUMBER, 'Drawing_Number')" />
                             </div>
                         </div>
                     </div>
@@ -166,28 +166,28 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].DATE_DUE}}">
-                                        {{vari[0].DATE_DUE}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{lang().DATE_DUE}}">
+                                        {{lang().DATE_DUE}}</legend>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel" attr.title="{{vari[0].FROM}}">{{vari[0].FROM}}</label>
+                                            <label class="wrap-lablel" attr.title="{{lang().FROM}}">{{lang().FROM}}</label>
                                             <tip-date-field
                                                     inputId="dateDueFrom"
                                                     className="form-control"
                                                     min="1900-01-01"
                                                     max="9999-12-31"
-                                                    (onFocusIn)="helpModalListener(vari[0].FROM, 'From')"
+                                                    (onFocusIn)="helpModalListener(lang().FROM, 'From')"
                                                     [(value)]="record.dateDueFrom">
                                             </tip-date-field>
                                         </div>
                                         <div class="col-md-6">
-                                            <label class="wrap-lablel" attr.title="{{vari[0].TO}}">{{vari[0].TO}}</label>
+                                            <label class="wrap-lablel" attr.title="{{lang().TO}}">{{lang().TO}}</label>
                                             <tip-date-field
                                                     inputId="dateDueTo"
                                                     className="form-control"
                                                     min="1900-01-01"
                                                     max="9999-12-31"
-                                                    (onFocusIn)="helpModalListener(vari[0].TO, 'To')"
+                                                    (onFocusIn)="helpModalListener(lang().TO, 'To')"
                                                     [(value)]="record.dateDueTo">
                                             </tip-date-field>
                                         </div>
@@ -198,9 +198,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].PART_CRITICALITY_CODE}}">{{vari[0].PART_CRITICALITY_CODE}}</label>
+                                       attr.title="{{lang().PART_CRITICALITY_CODE}}">{{lang().PART_CRITICALITY_CODE}}</label>
                                 <input id='rskTrackingReport10' type="text" class="form-control uppercase"
-                                       [(ngModel)]="record.partCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_CRITICALITY, 'Part_Criticality')" />
+                                       [(ngModel)]="record.partCriticalityCode" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_CRITICALITY, 'Part_Criticality')" />
                                 <span (click)="openPartCriticalityForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -209,9 +209,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].COMMODITY_CODE}}">{{vari[0].COMMODITY_CODE}}</label>
+                                       attr.title="{{lang().COMMODITY_CODE}}">{{lang().COMMODITY_CODE}}</label>
                                 <input id='rskTrackingReport11' type="text" class="form-control uppercase" [(ngModel)]="record.commRefNum"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().COMMODITY_CODE, 'Commodity_Code')" />
                                 <span (click)="openCommodityFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -220,9 +220,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].PRODUCT_GROUP}}">{{vari[0].PRODUCT_GROUP}}</label>
+                                       attr.title="{{lang().PRODUCT_GROUP}}">{{lang().PRODUCT_GROUP}}</label>
                                 <input id='rskTrackingReport12' type="text" class="form-control uppercase" [(ngModel)]="record.productGroup"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PRODUCT_GROUP, 'Product_Group')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().PRODUCT_GROUP, 'Product_Group')" />
                                 <span (click)="openProdGroupFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -231,9 +231,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].PROGRAM_CODE}}">{{vari[0].PROGRAM_CODE}}</label>
+                                       attr.title="{{lang().PROGRAM_CODE}}">{{lang().PROGRAM_CODE}}</label>
                                 <input id='rskTrackingReport13' type="text" class="form-control uppercase" [(ngModel)]="record.programCode"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROGRAM_CODE, 'Program_Code')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().PROGRAM_CODE, 'Program_Code')" />
                                 <span (click)="openProgramFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -242,18 +242,18 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].SALES_ORDER}}">{{vari[0].SALES_ORDER}}</label>
+                                       attr.title="{{lang().SALES_ORDER}}">{{lang().SALES_ORDER}}</label>
                                 <input id='rskTrackingReport14' type="text" class="form-control uppercase" [(ngModel)]="record.salesOrder"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SALES_ORDER, 'Sales_Order')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().SALES_ORDER, 'Sales_Order')" />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].PROJECT}}">{{vari[0].PROJECT}}</label>
+                                       attr.title="{{lang().PROJECT}}">{{lang().PROJECT}}</label>
                                 <input id='rskTrackingReport15' type="text" class="form-control uppercase" [(ngModel)]="record.project"
                                        [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().PROJECT, 'Project')" />
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openProjectFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -262,10 +262,10 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].CONTRACT}}">{{vari[0].CONTRACT}}</label>
+                                       attr.title="{{lang().CONTRACT}}">{{lang().CONTRACT}}</label>
                                 <input id='rskTrackingReport16' type="text" class="form-control uppercase" [(ngModel)]="record.contract"
                                        [disabled] = "domain.supplierRestrictionObj.supplierRestricted"
-                                       name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CONTRACT, 'Contract')" />
+                                       name="none" autocomplete="off" (focus)="helpModalListener(lang().CONTRACT, 'Contract')" />
                                 <span (click)="!domain.supplierRestrictionObj.supplierRestricted && openContractFindForm()"
                                       style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                       class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -274,9 +274,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
-                                       attr.title="{{vari[0].PO_LINE_NUMBER}}">{{vari[0].PO_LINE_NUMBER}}</label>
+                                       attr.title="{{lang().PO_LINE_NUMBER}}">{{lang().PO_LINE_NUMBER}}</label>
                                 <input id='rskTrackingReport17' type="number" validate-number min="0" class="form-control"
-                                       [(ngModel)]="record.poLine" (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number')" />
+                                       [(ngModel)]="record.poLine" (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number')" />
                             </div>
                         </div>
                     </div>
@@ -286,63 +286,63 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].GROUP_BY}}">
-                                        {{vari[0].GROUP_BY}}
+                                    <legend class="scheduler-border" attr.title="{{lang().GROUP_BY}}">
+                                        {{lang().GROUP_BY}}
                                     </legend>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="row">
                                                 <div class="col-md-12">
-                                                    <input id='rskTrackingReport18' type="radio" [(ngModel)]="record.groupBy" value="rskType" (focus)="helpModalListener(vari[0].BY_RSK_TYPE, 'By_RSK_Type')" />
-                                                    <label>{{vari[0].BY_RSK_TYPE }}</label>
+                                                    <input id='rskTrackingReport18' type="radio" [(ngModel)]="record.groupBy" value="rskType" (focus)="helpModalListener(lang().BY_RSK_TYPE, 'By_RSK_Type')" />
+                                                    <label>{{lang().BY_RSK_TYPE }}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
-                                                    <input id='rskTrackingReport19' type="radio" [(ngModel)]="record.groupBy" value="customer" (focus)="helpModalListener(vari[0].BY_CUSTOMER, 'By_Customer')" />
-                                                    <label>{{vari[0].BY_CUSTOMER }}</label>
+                                                    <input id='rskTrackingReport19' type="radio" [(ngModel)]="record.groupBy" value="customer" (focus)="helpModalListener(lang().BY_CUSTOMER, 'By_Customer')" />
+                                                    <label>{{lang().BY_CUSTOMER }}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='rskTrackingReport20' type="radio" [(ngModel)]="record.groupBy"
-                                                           value="drawingNumber"  (focus)="helpModalListener(vari[0].BY_DRAWING_NUMBER, 'By_Drawing_Number')" />
-                                                    <label>{{vari[0].BY_DRAWING_NUMBER }}</label>
+                                                           value="drawingNumber"  (focus)="helpModalListener(lang().BY_DRAWING_NUMBER, 'By_Drawing_Number')" />
+                                                    <label>{{lang().BY_DRAWING_NUMBER }}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
-                                                    <input id='rskTrackingReport21' type="radio" [(ngModel)]="record.groupBy" value="owner"  (focus)="helpModalListener(vari[0].BY_OWNER, 'By_Owner')" />
-                                                    <label>{{vari[0].BY_OWNER }}</label>
+                                                    <input id='rskTrackingReport21' type="radio" [(ngModel)]="record.groupBy" value="owner"  (focus)="helpModalListener(lang().BY_OWNER, 'By_Owner')" />
+                                                    <label>{{lang().BY_OWNER }}</label>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="row">
                                                 <div class="col-md-12">
-                                                    <input id='rskTrackingReport22' type="radio" [(ngModel)]="record.groupBy" value="partNumber" (focus)="helpModalListener(vari[0].BY_PART_NUMBER, 'By_Part_Number')" />
-                                                    <label>{{vari[0].BY_PART_NUMBER }}</label>
+                                                    <input id='rskTrackingReport22' type="radio" [(ngModel)]="record.groupBy" value="partNumber" (focus)="helpModalListener(lang().BY_PART_NUMBER, 'By_Part_Number')" />
+                                                    <label>{{lang().BY_PART_NUMBER }}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='rskTrackingReport23' type="radio" [(ngModel)]="record.groupBy"
-                                                           value="risk" (focus)="helpModalListener(vari[0].BY_RISK, 'BY_RISK')" />
-                                                    <label>{{vari[0].BY_RISK}}</label>
+                                                           value="risk" (focus)="helpModalListener(lang().BY_RISK, 'BY_RISK')" />
+                                                    <label>{{lang().BY_RISK}}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='rskTrackingReport24' type="radio" [(ngModel)]="record.groupBy"
-                                                           value="ptAreasOfImp" (focus)="helpModalListener(vari[0].BY_POTENTIAL_AREAS_OF_IMPACT, 'BY_POTENTIAL_AREAS_OF_IMPACT')" />
-                                                    <label>{{vari[0].BY_POTENTIAL_AREAS_OF_IMPACT}}</label>
+                                                           value="ptAreasOfImp" (focus)="helpModalListener(lang().BY_POTENTIAL_AREAS_OF_IMPACT, 'BY_POTENTIAL_AREAS_OF_IMPACT')" />
+                                                    <label>{{lang().BY_POTENTIAL_AREAS_OF_IMPACT}}</label>
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <input id='rskTrackingReport25' type="radio" [(ngModel)]="record.groupBy"
-                                                           value="riskRatio" (focus)="helpModalListener(vari[0].BY_RISK_RATIO, 'BY_RISK_RATIO')" />
-                                                    <label>{{vari[0].BY_RISK_RATIO}}</label>
+                                                           value="riskRatio" (focus)="helpModalListener(lang().BY_RISK_RATIO, 'BY_RISK_RATIO')" />
+                                                    <label>{{lang().BY_RISK_RATIO}}</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -353,14 +353,14 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <fieldset class="scheduler-border">
-                                    <legend class="scheduler-border" attr.title="{{vari[0].RSK_STATUS}}">
-                                        {{vari[0].RSK_STATUS}}</legend>
+                                    <legend class="scheduler-border" attr.title="{{lang().RSK_STATUS}}">
+                                        {{lang().RSK_STATUS}}</legend>
                                     <div class="row">
                                         <div class="col-md-12">
                                             <button id='rskTrackingReportButton3' class="btn btn-md" (click)="setRskStatus()"
-                                                    attr.title="{{vari[0].ALL_OPEN}}">{{vari[0].ALL_OPEN}}</button>
+                                                    attr.title="{{lang().ALL_OPEN}}">{{lang().ALL_OPEN}}</button>
                                             <button id='rskTrackingReportButton4' class="btn btn-md" (click)="clearRskStatus()"
-                                                    attr.title="{{vari[0].CLEAR}}">{{vari[0].CLEAR}}</button>
+                                                    attr.title="{{lang().CLEAR}}">{{lang().CLEAR}}</button>
                                         </div>
                                     </div>
                                     <br>
@@ -382,60 +382,60 @@
     </div>
     <div class="row">
         <div class="col-md-2">
-            <input id='rskTrackingReport26' type="checkbox" [(ngModel)]="record.includeInactive" (ngModelChange)="includeExcludeInactiveRskTypes()"  (focus)="helpModalListener(vari[0].INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" />
-            <label>{{vari[0].INCLUDE_INACTIVE_TYPES}}</label>
+            <input id='rskTrackingReport26' type="checkbox" [(ngModel)]="record.includeInactive" (ngModelChange)="includeExcludeInactiveRskTypes()"  (focus)="helpModalListener(lang().INCLUDE_INACTIVE_TYPES, 'Include_Inactive_Types')" />
+            <label>{{lang().INCLUDE_INACTIVE_TYPES}}</label>
         </div>
     </div>
 </div>
 
 <!-- Find Form -->
 <tip-part-number-find-form
-        [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
 </tip-part-number-find-form>
 
 <tip-commodity-find-form
-        [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)">
 </tip-commodity-find-form>
 
 <tip-po-number-find-form
-        [lang]="vari[0]" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)">
 </tip-po-number-find-form>
 
 <tip-supplier-find-form
-        [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
 </tip-supplier-find-form>
 
 <tip-customer-find-form
-        [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
 </tip-customer-find-form>
 
 <tip-contract-find-form
-        [lang]="vari[0]" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)">
 </tip-contract-find-form>
 
 <tip-project-find-form
-        [lang]="vari[0]" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)">
 </tip-project-find-form>
 
 <tip-program-find-form
-        [lang]="vari[0]" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)">
 </tip-program-find-form>
 
 <tip-model-number-find-form
-        [lang]="vari[0]" *ngIf="modelNumberFindForm.componentLoaded" (onOkClicked)="modelNumberFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="modelNumberFindForm.componentLoaded" (onOkClicked)="modelNumberFindFormGridClickOK($event)">
 </tip-model-number-find-form>
 
 <tip-part-criticality-find-form
-        [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
 </tip-part-criticality-find-form>
 
 <tip-product-group-find-form
-        [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)">
+        [lang]="lang()" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)">
 </tip-product-group-find-form>
 
 <tip-reassignee-find-form
-        [lang]="vari[0]" *ngIf="reassigneeFindForm.componentLoaded" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP"
+        [lang]="lang()" *ngIf="reassigneeFindForm.componentLoaded" [parentScope]="this" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP"
         (onOkClicked)="approvalGroupFindFormGridClickOK($event)">
 </tip-reassignee-find-form>
 
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

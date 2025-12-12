@@ -14,7 +14,7 @@ import { Router, RouterModule } from '@angular/router';import { isNullOrEmpty, o
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -28,8 +28,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 interface FmeClosureFmeRecord extends ExtendedFmeRecord {
-    closureComment?: string,
-}
+    closureComment?: string}
 
 @Component({
     selector: 'fme-closure',
@@ -135,7 +134,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "fmeTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -428,7 +427,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     }
 
     drilldownRevisedBy(): void {
-        this.showInfoDrilldownFrom(this.fmeRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.fmeRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {

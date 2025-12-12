@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { Router, RouterModule } from '@angular/router';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -74,20 +74,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.focusId = "";
         this.domain.allAttachmentBarSettings = [];
-        if (!this.vari) {
-            this.initLanguage();
-        }
 
         this.domain.viewOnly = false;
         this.getAssetStatusList();
         this.getStockRoomLocationsList();
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnDestroy(): void {
@@ -145,7 +139,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         showModal('#cmWarningDelete');
     }
 
@@ -236,11 +230,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             .then(data => {
                 $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     warningMessage += ' (' + data.toolNums.join(',') + ')';
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.reloadScreenAfterDeleteOrReactivate();
@@ -269,7 +263,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             .then(data => {
                 $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     warningMessage += ' (' + data.toolNums.join(',') + ')';
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message) {
@@ -359,12 +353,12 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     validNewGtMasterRecord() {
         let warningMessage = null;
         if (this.domain.copyWizardNewRecordAssetNumber.toUpperCase() === "") {
-            warningMessage = this.vari[0].EMPTY_ASSET_NUMBER_WARNING_MESSAGE;
+            warningMessage = this.lang().EMPTY_ASSET_NUMBER_WARNING_MESSAGE;
         }
         if(this.domain.copyWizardNewRecordAssetNumber !== this.getDefaultToolNum()) {
             this.domain.getListGridCurrentPageResults().forEach(element => {
                 if (element.toolNum === this.domain.copyWizardNewRecordAssetNumber.toUpperCase()) {
-                    warningMessage = this.vari[0].DUPLICATE;
+                    warningMessage = this.lang().DUPLICATE;
                 }
             });
         }
@@ -420,7 +414,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                 let message = data.message;
                 if (message) {
                     if (message == "DUPLICATE_GTMASTER") {
-                        this.warningMessage = this.vari[0].DUPLICATE_GTMASTER;
+                        this.warningMessage = this.lang().DUPLICATE_GTMASTER;
                         showModal('#warningMessGTMasterIdentification');
                     } else {
                         let isFromCopyWizard = true;
@@ -428,7 +422,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                     }
                 } else {
                     this.domain.copyWizardNewRecordList.push(newGtMasterRecord);
-                    let warningMessage = this.vari[0].ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED;
+                    let warningMessage = this.lang().ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED;
                     warningMessage = warningMessage.replace("%1%", this.domain.copyWizardNewRecordAssetNumber.toUpperCase());
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -438,7 +432,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     discardAllCopy() {
-        let warningMessage = this.vari[0].CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED;
+        let warningMessage = this.lang().CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -458,23 +452,23 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             'copyWizardGtMasterRecordList': this.domain.copyWizardNewRecordList,
             'businessUnit':                 this.userData.businessUnit
         };
-        let warningMessage = this.vari[0].GT_MASTER_COPY_WIZARD_END_SESSION_WARNING_MESSAGE;
+        let warningMessage = this.lang().GT_MASTER_COPY_WIZARD_END_SESSION_WARNING_MESSAGE;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 this.gtMasterService.saveCopyWizardGtMasterRecords(params).subscribe(result => {
                     let data = result as any;
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (data.responseMessages && data.responseMessages.length > 0) {
-                            let message = this.vari[0].COPY_STATUS + "\n";
+                            let message = this.lang().COPY_STATUS + "\n";
                             // let errorMsg = JSON.parse(data.message);
                             data.responseMessages.forEach(response => {
-                                message += "\n" + this.vari[0].TOOL_NUMBER;
+                                message += "\n" + this.lang().TOOL_NUMBER;
                                 message += ": " + response.toolNum;
                                 message += "  Status: ";
-                                message += response.message ? this.vari[0].FAIL : this.vari[0].PASS;
+                                message += response.message ? this.lang().FAIL : this.lang().PASS;
                             });
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();

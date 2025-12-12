@@ -44,7 +44,6 @@ export class StandardTextFormView extends StandardTextCommonController implement
     navigationService: NavigationService;
     newStandardTextRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
     memoLoading: boolean = false;
     dmTemplateToolbarSettings: TipAttachmentSettings
@@ -155,7 +154,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
         if (standardTextCommentsRequestDto.mtsn != null && standardTextCommentsRequestDto.mtsn != 0) {
             this.standardTextFormViewService.getMemoText( standardTextCommentsRequestDto ).subscribe( data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if(data?.memoHtml !== null && data?.memoHtml !== "") {
@@ -190,7 +189,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
     validationCheck() {
         if (!this.record.shortDesc) {
-            let warningMessage = this.vari[0].DESCRIPTION_CAN_NOT_BE_NULL ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'DESCRIPTION_CAN_NOT_BE_NULL';
+            let warningMessage = this.lang().DESCRIPTION_CAN_NOT_BE_NULL ? this.lang().PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'DESCRIPTION_CAN_NOT_BE_NULL';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return false
         }
@@ -212,7 +211,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
             this.standardTextFormViewService.updateSaveStandardText(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.standardText) {
                     this.record = lodash.cloneDeep(data.standardText);
@@ -238,7 +237,7 @@ export class StandardTextFormView extends StandardTextCommonController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

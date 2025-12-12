@@ -5,25 +5,25 @@
             <!-- Remove if not necessary -->
             <button id='dmAssociatedPartNumbersButton1' class="btn btn-md btn-sm btn-primary ng-binding"
                 [disabled]="relationIsScreenReadOnly || domain.relationDataEdited"
-                (click)="insertMultipleRelation()">{{vari[0].INSERT_MULTIPLE}}</button>
+                (click)="insertMultipleRelation()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='dmAssociatedPartNumbersButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='dmAssociatedPartNumbersButton2' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='dmAssociatedPartNumbersButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='dmAssociatedPartNumbersButton3' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='dmAssociatedPartNumbersButton4' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='dmAssociatedPartNumbersButton4' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='dmAssociatedPartNumbersButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='dmAssociatedPartNumbersButton5' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -39,7 +39,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                     {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
                     {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
@@ -56,9 +56,9 @@
             <div class="modal-header">
                 <h4 class="modal-title" style="font-weight: bold">
                     @if (isDeletingAssociatedPN) {
-                        {{vari[0].ASSOCIATED_PART_NUMBER_DELETION_FROM_DM_WARNING}}
+                        {{lang().ASSOCIATED_PART_NUMBER_DELETION_FROM_DM_WARNING}}
                     } @else {
-                        {{vari[0].FIND_SUPPIERS_TO_ASSOCIATE_TO_THE_DM_RECORD}}
+                        {{lang().FIND_SUPPIERS_TO_ASSOCIATE_TO_THE_DM_RECORD}}
                     }
                 </h4>
             </div>
@@ -69,7 +69,7 @@
                             <div class="row">
                                 <div class="col-sm-6">
                                     <div class="row">
-                                        <div class="col-sm-12">{{vari[0].PART_NUMBER}}</div>
+                                        <div class="col-sm-12">{{lang().PART_NUMBER}}</div>
                                         <div class="col-sm-12">
                                             <input type="text" class="form-control" id="SupplierPartNumberModalPnId" [ngModel]="gridData[selectedRelationIndex].partNumber" readonly>
                                         </div>
@@ -77,7 +77,7 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="row">
-                                        <div class="col-sm-12">{{vari[0].PART_NUMBER_DESCRIPTION}}</div>
+                                        <div class="col-sm-12">{{lang().PART_NUMBER_DESCRIPTION}}</div>
                                         <div class="col-sm-12">
                                             <input type="text" class="form-control" id="SupplierPartNumberModalPnDescriptionId" [ngModel]="gridData[selectedRelationIndex].partDesc" readonly>
                                         </div>
@@ -89,16 +89,16 @@
                     <div class="col-sm-12">
                         <label>
                             @if (isDeletingAssociatedPN) {
-                                {{vari[0].SUPPLIER_ASSOCIATION}}
+                                {{lang().SUPPLIER_ASSOCIATION}}
                             } @else {
-                                {{vari[0].SUPPLIER_LIST}}
+                                {{lang().SUPPLIER_LIST}}
                             }
                         </label>
                         <tip-grid
                             #supplierPartNumberGrid
                             [gridContainer]="supplierPartNumberGridContainer"
                             [gridConfig]="supplierPartNumberGridConfig"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [results]="supplierPartNumberGridData"
                         ></tip-grid>
                     </div>
@@ -106,9 +106,9 @@
             </div>
             <div class="modal-footer">
                 <button id='dmAssociatedPartNumbersButton7' type="button" class="btn btn-md btn-primary" data-dismiss="modal" 
-                    (click)="associateSupplierSiteCodeWithDM()">{{vari[0].OK}}</button>
+                    (click)="associateSupplierSiteCodeWithDM()">{{lang().OK}}</button>
                 <button id='dmAssociatedPartNumbersButton6' type="button" class="btn btn-md btn-primary" data-dismiss="modal"
-                    (click)="supplierPartNumberModalClosed()">{{vari[0].CANCEL}}</button>
+                    (click)="supplierPartNumberModalClosed()">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -132,6 +132,6 @@
     </div>
 </ng-template>
 
-<tip-part-number-find-form  [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" 
+<tip-part-number-find-form  [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" 
     (onOkClicked)="partNumberFindFormGridClickOK($event)" (onCancelClicked)="partNumberFindFormClickCancel()">
 </tip-part-number-find-form>

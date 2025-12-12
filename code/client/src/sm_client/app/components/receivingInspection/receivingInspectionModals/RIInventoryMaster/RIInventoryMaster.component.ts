@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -25,7 +25,6 @@ import { map } from 'rxjs/operators';
     ]
 })
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
-    @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() cancelfunction= new EventEmitter<any>();
     riInventoryListGridContainer: string;
@@ -74,7 +73,7 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
 
     getRiInventoryListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riInventoryListGridContainer);
-        gridConfig.columns = this.riInventoryMasterService.getRiInventoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.riInventoryMasterService.getRiInventoryGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

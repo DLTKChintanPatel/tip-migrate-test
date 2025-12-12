@@ -28,7 +28,6 @@ export class PreventionControlList extends BaseComponentController implements On
     preventionControlListService: PreventionControlListService;
     domain: PreventionControlDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo = signal<CodeMaintenanceGridInfo<FmePreventionControl>>({});
     codeMaintenanceListComponent = viewChild<GenericCodeMaintenanceListComponent>(GenericCodeMaintenanceListComponent);
 
@@ -49,8 +48,6 @@ export class PreventionControlList extends BaseComponentController implements On
 
         this.domain = preventionControlDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -62,7 +59,7 @@ export class PreventionControlList extends BaseComponentController implements On
         let gridInfoTemp = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmePreventionControl, PreventionControlDomainEventTypes>(
             this.gridInfo(), this.angularDataService, this.domain,
             this.codeMaintenanceListComponent().changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.preventionControlListService.getListGridColumns(this.vari[0]), 
+            this.preventionControlListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent().navToTab.bind(this.codeMaintenanceListComponent)
         );
         this.gridInfo.set(gridInfoTemp);

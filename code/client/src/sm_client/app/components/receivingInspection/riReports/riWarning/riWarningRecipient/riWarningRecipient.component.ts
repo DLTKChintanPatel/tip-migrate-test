@@ -94,7 +94,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             "disableCancel": true
         };
 
-        this.userData = {};
+        this.queryData = {};
         this.tRIWarningOptions = {};
         this.selectedRelation = {};
         this.selectedRelationIndex = 0;
@@ -130,7 +130,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
 
         this.riWarningRecipientService.getAgentDetail(params).subscribe(data => {
             if (data.agentInfoList && data.agentInfoList.length > 0) {
-                this.userData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
                 this.tRIWarningOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.riWarningRecipientService.getLoginIdDetailList({ "loginids": this.tRIWarningOptions.EmailRecipient.split(';') })
                 .subscribe(data => {
@@ -152,7 +152,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
 
     getGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer); 
-        let gridColumns = this.riWarningRecipientService.getGridColumns(this.vari[0]);
+        let gridColumns = this.riWarningRecipientService.getGridColumns(this.lang());
         gridConfig.columns = gridColumns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -305,7 +305,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
         };
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
-            "agentStatusPk":  this.userData.agentStatusPk,
+            "agentStatusPk":  this.queryData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,

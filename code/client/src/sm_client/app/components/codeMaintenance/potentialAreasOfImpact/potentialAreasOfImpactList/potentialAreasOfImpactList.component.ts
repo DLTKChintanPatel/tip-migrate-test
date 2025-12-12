@@ -38,7 +38,6 @@ export class PotentialAreasOfImpactList extends BaseComponentController implemen
             gridGenericName: GRID_CONTAINERS_GENERIC_NAMES.POTENTIAL_AREAS_OF_IMPACT_GRID_GENERIC_NAME
         }));
         this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.prepareGridInfo();
         });
     }
@@ -56,7 +55,7 @@ export class PotentialAreasOfImpactList extends BaseComponentController implemen
         if (listComp) {
             this.gridInfoSignal.set(GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes>(this.gridInfoSignal(), this.angularDataService, this.domain,
                 listComp.changeSelectedRow.bind(listComp),
-                this.potentialAreasOfImpactListService.getListGridColumns(this.vari[0]),
+                this.potentialAreasOfImpactListService.getListGridColumns(this.lang()),
                 listComp.navToTab.bind(listComp)));
         }
     }

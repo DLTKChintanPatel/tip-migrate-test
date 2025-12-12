@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class ChangeClassificationQuery extends BaseComponentController {
     changeClassificationQueryService: ChangeClassificationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -39,7 +38,6 @@ export class ChangeClassificationQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = changeClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

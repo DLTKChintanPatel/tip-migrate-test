@@ -17,6 +17,7 @@ import * as lodash from 'lodash';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'serial-num-assignments-list',
@@ -74,13 +75,12 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
             this.domain.setCurrentRecordIndex.bind(this.domain),
        );
 
-        if (this.vari) {
-            this.serialNumAssignmentsListGridConfig = this.listGetGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.serialNumAssignmentsListGridConfig = this.listGetGridConfig();
             });
+        } else {
+            this.serialNumAssignmentsListGridConfig = this.listGetGridConfig();
         }
         
         this.loadListData();
@@ -94,7 +94,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
 
     listGetGridConfig(): TipGridConfig<SerialNumberAssignmentsQueryResultObj> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.serialNumAssignmentsListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.serialNumAssignmentsListService.getListGridColumns(this.vari[0], this.domain.snPwadmin.allowSecControlData);
+        gridConfig.columns = this.serialNumAssignmentsListService.getListGridColumns(this.lang(), this.domain.snPwadmin.allowSecControlData);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
@@ -187,7 +187,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
                 super.cleanup();
                 if (this.domain.dataChanged && !transitionInfo.goingToState.includes("serialnumassignments")) {
                     doLogout = false;
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

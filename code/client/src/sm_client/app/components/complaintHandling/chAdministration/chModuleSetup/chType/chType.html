@@ -4,26 +4,26 @@
         <div class="col-md-8 col-sm-8">
             <div class="row" style="margin-bottom: 10px !important;">
                 <div class="col-sm-2">
-                    <label>{{vari[0].CH_TYPE}}</label>
+                    <label>{{lang().CH_TYPE}}</label>
                 </div>
                 <div class="col-sm-1">
                     <input id='chType1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.chType" capitalize="true" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:0')" >
+                    (focus)="helpModalListener(lang().CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:0')" >
                 </div>
                 <div class="col-sm-4">
                     <input id='chType2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:1')" >
+                    (focus)="helpModalListener(lang().CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:1')" >
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <label>{{lang().BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input id='chType3' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:2')" >
+                    (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:2')" >
                 </div>
                 <div class="col-sm-1">
-                    <button id='chTypeButton1' class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
-                    <button id='chTypeButton2' class="btn btn-primary" *ngIf="domain.showHistory" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
+                    <button id='chTypeButton1' class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{lang().HISTORY}}" (click)="toggleHistory()">{{lang().HISTORY}}</button>
+                    <button id='chTypeButton2' class="btn btn-primary" *ngIf="domain.showHistory" title="{{lang().CURRENT}}" (click)="toggleHistory()">{{lang().CURRENT}}</button>
                 </div>
             </div>
         </div>
@@ -47,61 +47,61 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CH_TYPE_LIST}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypelist']" aria-controls="tab_disposition" role="tab">
-                    {{domain.showHistory ? vari[0].HISTORY : vari[0].CH_TYPE_LIST}}
+                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? lang().HISTORY : lang().CH_TYPE_LIST}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypelist']" aria-controls="tab_disposition" role="tab">
+                    {{domain.showHistory ? lang().HISTORY : lang().CH_TYPE_LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chactivation']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].ACTIVATION}}
+                <a id="nav_tab_activation" attr.title="{{lang().ACTIVATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chactivation']" aria-controls="tab_disposition" role="tab">
+                    {{lang().ACTIVATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypeuiconfig']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].UI_CONFIG}}
+                <a id="tab_0" attr.title="{{lang().UI_CONFIG}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypeuiconfig']" aria-controls="tab_disposition" role="tab">
+                    {{lang().UI_CONFIG}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chintegration']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].INTEGRATION}}
+                <a id="nav_tab_integration" attr.title="{{lang().INTEGRATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chintegration']" aria-controls="tab_disposition" role="tab">
+                    {{lang().INTEGRATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <span [routerLink]="['/app/chtype/chcodeusage']" style="display: none"></span>
-                <a id="nav_tab_code_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chcodeusage/chforcecodeusage']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].CODE_USAGE}}
+                <a id="nav_tab_code_usage" attr.title="{{lang().CODE_USAGE}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chcodeusage/chforcecodeusage']" aria-controls="tab_disposition" role="tab">
+                    {{lang().CODE_USAGE}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <span [routerLink]="['/app/chtype/chtypepopup']" style="display: none"></span>
-                <a id="nav_tab_code_usage" attr.title="{{vari[0].POP_UP_DETAILS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypepopup']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].POP_UP_DETAILS}}
+                <a id="nav_tab_code_usage" attr.title="{{lang().POP_UP_DETAILS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypepopup']" aria-controls="tab_disposition" role="tab">
+                    {{lang().POP_UP_DETAILS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chvoidrevisionreassignment']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].VOID_REVISION_REASSIGNMENT}}
+                <a id="nav_tab_void_revision_reassignment" attr.title="{{lang().VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chvoidrevisionreassignment']" aria-controls="tab_disposition" role="tab">
+                    {{lang().VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">                                                               
-                <a id="nav_tab_escalation" attr.title="{{vari[0].ESCALATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chescalation']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].ESCALATION}}
+                <a id="nav_tab_escalation" attr.title="{{lang().ESCALATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chescalation']" aria-controls="tab_disposition" role="tab">
+                    {{lang().ESCALATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_defaults" attr.title="{{vari[0].DEFAULTS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chdefaults']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].DEFAULTS}}
+                <a id="nav_tab_defaults" attr.title="{{lang().DEFAULTS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chdefaults']" aria-controls="tab_disposition" role="tab">
+                    {{lang().DEFAULTS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_ca_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypecomments']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].COMMENTS}}
+                <a id="nav_tab_ca_type_comments" attr.title="{{lang().COMMENTS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypecomments']" aria-controls="tab_disposition" role="tab">
+                    {{lang().COMMENTS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <span [routerLink]="['/app/chtype/chtyperelations']" style="display: none"></span>
-                <a id="nav_tab_ch_relations" attr.title="{{vari[0].CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtyperelations/chtyperelcatype']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].CH_TYPE_RELATIONS}}
+                <a id="nav_tab_ch_relations" attr.title="{{lang().CH_TYPE_RELATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtyperelations/chtyperelcatype']" aria-controls="tab_disposition" role="tab">
+                    {{lang().CH_TYPE_RELATIONS}}
                 </a>
             </li>
         </ul>

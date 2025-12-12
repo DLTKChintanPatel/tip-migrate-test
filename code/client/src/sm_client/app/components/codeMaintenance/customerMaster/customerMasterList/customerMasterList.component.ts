@@ -91,7 +91,7 @@ export class CustomerMasterList extends CustomerMasterCommonController implement
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.customerMasterListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.customerMasterListService.getListGridColumns(this.lang());
         gridConfig.keyExpr = 'gcustomerPk';
         gridConfig.editing = {
             "mode": 'row'

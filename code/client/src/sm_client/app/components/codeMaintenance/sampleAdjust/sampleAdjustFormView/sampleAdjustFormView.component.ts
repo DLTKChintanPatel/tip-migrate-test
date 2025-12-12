@@ -39,7 +39,6 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
     navigationService: NavigationService;
     newSampleAdjustRecord: GAutoLevelDTO;
     record: GAutoLevelDTO;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -83,8 +82,8 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
 
     buildMethods(plans: GSamplePlans[]) {
         let result = [];
-        result.push({ "id": "%", "name": "% -- " + this.vari[0].PERCENTAGE });
-        result.push({ "id": "F", "name": "F -- " + this.vari[0].FIXED_QUANTITY });
+        result.push({ "id": "%", "name": "% -- " + this.lang().PERCENTAGE });
+        result.push({ "id": "F", "name": "F -- " + this.lang().FIXED_QUANTITY });
         if (plans) {
             for (let i = 0; i < plans.length; i++) {
                 let plan = plans[i].planCode;
@@ -234,7 +233,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

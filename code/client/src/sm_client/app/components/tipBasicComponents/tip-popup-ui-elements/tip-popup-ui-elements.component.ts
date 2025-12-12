@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, Output, EventEmitter, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, Input, Output, EventEmitter, ViewChild, input } from "@angular/core";
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -40,9 +40,8 @@ import { DxTextAreaModule } from 'devextreme-angular/ui/text-area';
 
 export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;
-    @Input() lang: any;
+    lang = input<any>();
     name: string;
-    vari: Array<Map<string, string>>
 
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -66,7 +65,6 @@ export class TipPopupUiElements implements AfterViewInit {
     gridKey: any;
     constructor(angularDataService: AngularDataService, tipSharedService :TipSharedService) {
         this.name = 'tipPopupUi';
-        this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
         this.angularDataService = angularDataService;
     }

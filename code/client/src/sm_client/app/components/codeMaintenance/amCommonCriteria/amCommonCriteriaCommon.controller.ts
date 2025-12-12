@@ -24,7 +24,7 @@ export class AmCommonCriteriaCommonController extends BaseCommonCriteriaControll
 
         return firstValueFrom(this.amCommonCriteriaService.getAmCommonCriteriaList( params )).then( data => {
             if ( data.message ) {
-                let message = this.vari[0][data.message] || data.message;
+                let message = this.lang()[data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                 return null;
              } else {

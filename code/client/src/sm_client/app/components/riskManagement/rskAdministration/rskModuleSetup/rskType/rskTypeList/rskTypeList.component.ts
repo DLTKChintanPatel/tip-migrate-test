@@ -111,9 +111,9 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     handleGridColumnOnRskShowHistoryChanged(): void {
         let gridInstance: dxDataGrid = this.dataGrid.getGridInstance();
         let state = gridInstance.state();
-        let columns: TipGridColumn[] = this.rskTypeListService.getRskTypeListCurrentGridColumns(this.vari[0]);
+        let columns: TipGridColumn[] = this.rskTypeListService.getRskTypeListCurrentGridColumns(this.lang());
         if (this.domain.showHistory) {
-            let additionalColumns: TipGridColumn[] = this.rskTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
+            let additionalColumns: TipGridColumn[] = this.rskTypeListService.getAdditionalGridColumnsForHistory(this.lang());
             gridInstance.option("columns", [ ...columns, ...additionalColumns ] as Column[]);
         } else {
             gridInstance.option("columns", columns as Column[]);
@@ -123,9 +123,9 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
 
     getRskTypeListGridConfig(): TipGridConfig<RskTypeHist> {
         let gridConfig: TipGridConfig<RskTypeHist> = GridComponent.getGridDefaultConfig(this.rskTypeListGridContainer);
-        gridConfig.columns = this.rskTypeListService.getRskTypeListCurrentGridColumns(this.vari[0]);
+        gridConfig.columns = this.rskTypeListService.getRskTypeListCurrentGridColumns(this.lang());
         if (this.domain.showHistory) {
-            let additionalColumns: TipGridColumn[] = this.rskTypeListService.getAdditionalGridColumnsForHistory(this.vari[0]);
+            let additionalColumns: TipGridColumn[] = this.rskTypeListService.getAdditionalGridColumnsForHistory(this.lang());
             gridConfig.columns.push(...additionalColumns);
         }
 

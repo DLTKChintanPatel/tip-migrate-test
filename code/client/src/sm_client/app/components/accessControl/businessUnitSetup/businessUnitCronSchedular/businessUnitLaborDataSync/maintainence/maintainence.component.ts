@@ -94,7 +94,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     ngAfterViewInit(): void {
         
         this.initializeGridPaginatedDataSource();
-        this.getAgentMaintenanceGridColumns(this.vari[0]);
+        this.getAgentMaintenanceGridColumns(this.lang());
 
     }
     ngOnDestroy(): void {
@@ -215,7 +215,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 let index = this.editedGridRows.get(agent)
                 if (index !== e.rowIndex) {
                     e.component.selectRowsByIndexes([index]);
-                    let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
+                    let message = this.lang().PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
@@ -295,7 +295,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 this.agentParentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
-                this.gridLabel[agent.grid] = this.vari[0].EXTERNAL_CLOCK_DATA;
+                this.gridLabel[agent.grid] = this.lang().EXTERNAL_CLOCK_DATA;
                 break;
             default:
                 break;
@@ -791,7 +791,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             let rowsToValidate = (fromResend || fromPurge) ? rows : editedRows;
             let validationResult = this.getUpdatedRowsValidationResult(rowsToValidate);
             if (validationResult) {
-                let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
+                let warningMessage = this.lang().INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }

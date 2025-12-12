@@ -28,7 +28,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
     countryCodeService: CountryCodeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.countryCodeService = countryCodeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
         if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/codemaintenance/countrycode")) {
@@ -61,8 +59,8 @@ export class CountryCode extends BaseComponentController implements OnInit, OnDe
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].COUNTRY_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().COUNTRY_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

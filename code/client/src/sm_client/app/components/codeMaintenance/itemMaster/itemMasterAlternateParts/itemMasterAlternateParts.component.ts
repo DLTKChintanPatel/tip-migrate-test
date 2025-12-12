@@ -111,7 +111,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
 
     listGetGridConfig(): TipGridConfig<GAltItem> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.alternatePartsListGridContainer)
-        gridConfig.columns = this.itemMasterAlternatePartsService.getAlternatePartsListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterAlternatePartsService.getAlternatePartsListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -172,7 +172,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

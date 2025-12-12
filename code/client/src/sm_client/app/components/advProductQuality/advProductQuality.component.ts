@@ -9,7 +9,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
-import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -155,18 +155,17 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     ngAfterViewInit(): void {
         this.apqTypeListGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
         
-        // Check if vari exists before using it in grid configuration
-        if (this.vari) {
-            this.apqTypeListGridConfig = this.getApqTypeListGrid();
-        } else {
+        // Check if lang exists before using it in grid configuration
+        if (isObjectNullOrEmpty(this.lang())) {
             // Wait for language to be ready, then initialize
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 const gridConfig = this.getApqTypeListGrid();
                 if (gridConfig) {
                     this.apqTypeListGridConfig = gridConfig;
                 }
             });
+        } else {
+            this.apqTypeListGridConfig = this.getApqTypeListGrid();
         }
         
         this.setEditorConfigDocRev();
@@ -184,7 +183,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     drilldownAssignedTo() {
         this.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
+                element.showInfoDrilldown(this.lang().ASSIGNED_TO, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getApqRecord().apqWhoResp,
                     businessUnit: this.userData.businessUnit
@@ -198,7 +197,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         }
         this.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                element.showInfoDrilldown(this.lang().REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getApqRecord().whoModified,
                     businessUnit: this.userData.businessUnit
@@ -276,7 +275,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                 if (data.apqTypeList && data.apqTypeList.length > 0) {
                     this.showApqTypeModal();
                 } else {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NO_VALID_APQ_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().NO_VALID_APQ_TYPES, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
@@ -285,13 +284,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     getApqTypeListGrid() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqTypeListGridContainer);
         
-        // Safety check to prevent errors if vari is not yet loaded
-        if (!this.vari || !this.vari[0]) {
-            console.warn('Language variables not loaded yet for APQ Type List Grid');
-            return null;
-        }
-        
-        gridConfig.columns = this.advProductQualityService.getApqTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.advProductQualityService.getApqTypeListGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -381,7 +374,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     deleteApqRecord() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteRecord();
             }
@@ -863,7 +856,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         const {newWhoResp, reassignComntText, ccLoginId} = event;
         let apqRecord = this.domain.getApqRecord();
         if (!isNullOrEmpty(apqRecord?.apqWhoResp) && apqRecord?.apqWhoResp == newWhoResp) {
-            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            this.warningMessage = this.lang().SAME_WHO_RESP_REASSIGN_WARN;
             this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(apqRecord?.apqsn)) {
@@ -881,7 +874,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else if (!data?.valid) {
-                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else {
@@ -897,7 +890,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         if (data?.message) {
                             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (data?.apqData) {
-                            let message = this.vari[0].APQ_REASSIGNED_TO + " " + data.apqData.apqRecord?.apqWhoResp;
+                            let message = this.lang().APQ_REASSIGNED_TO + " " + data.apqData.apqRecord?.apqWhoResp;
                             this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.domain.setApqData(data.apqData);
                             this.domain.setSelectedListRow(data.apqData.apqRecord);
@@ -1019,17 +1012,17 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
         if(dateAndAssgnToList.length > 0 || assignToList.length > 0  || dateList.length > 0){         
             if(dateAndAssgnToList.length > 0){
-                validationMessage +=  this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage +=  this.lang().DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                        + dateAndAssgnToList.toString() + "\n" ;
             }
     
             if(assignToList.length > 0){
-                validationMessage += this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                      + assignToList.toString() + "\n";
             }
     
             if(dateList.length > 0 ){
-                validationMessage += this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
                                      + dateList.toString() + "\n";
             }
         }

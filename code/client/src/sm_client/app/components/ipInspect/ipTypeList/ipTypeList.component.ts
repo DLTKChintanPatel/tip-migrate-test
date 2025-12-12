@@ -64,7 +64,7 @@ export class IpTypeList extends IpInspectCommonController implements OnInit, OnD
 
     getIpTypeListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig<IpType>(this.ipTypeListGridContainerUI);
-        gridConfig.columns = this.ipTypeListService.getIpTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.ipTypeListService.getIpTypeListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

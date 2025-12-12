@@ -35,7 +35,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class RiMasterRelationList extends RiMasterRelationCommonController implements AfterViewInit {
     domain: RiMasterRelationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiMasterQueryResultRecordDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     multipleSelection: boolean;
@@ -51,7 +50,6 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
 
         this.domain = riMasterRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
         this.multipleSelection = false;
         this.riMasterRelationList = this.domain.currentGridResults ? this.domain.currentGridResults : [];
         this.setMassUpdateParams();
@@ -65,7 +63,7 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiMasterQueryResultRecordDTO, RiMasterRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riMasterRelationListService.getListGridColumns(this.vari[0]), 
+            this.riMasterRelationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
@@ -134,11 +132,11 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
             this.toggleSelection();
         } else {
             if (!this.massUpdateParams.skipFrequency) {
-                this.messageDialogBoxService.show(this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.lang().SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("skipLotsFld");
                 });
             } else if (!this.massUpdateParams.skipChngReason) {
-                this.messageDialogBoxService.show(this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.lang().MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus("skipChngReasonFld");
                 });
             }
@@ -146,9 +144,9 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
     }
 
     handleWarningClick(warningMessage: string) {
-        if (warningMessage == this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO) {
+        if (warningMessage == this.lang().SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO) {
             this.doFocus("skipLotsFld");
-        } else if (warningMessage == this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING) {
+        } else if (warningMessage == this.lang().MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING) {
             this.doFocus("skipChngReasonFld");
         }
     }

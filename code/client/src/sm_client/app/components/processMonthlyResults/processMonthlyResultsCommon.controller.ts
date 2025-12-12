@@ -175,7 +175,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
                         this.domain.month12Summary = spRatingResult.blendMonth12Summary;
 
                         if (params.supplier == "%") {
-                            this.warningMessage = this.vari[0].CALC_MASS_SUPPLIER_PERFORM;
+                            this.warningMessage = this.lang().CALC_MASS_SUPPLIER_PERFORM;
                             this.showWarningMessage(this.warningMessage);
                         }
                     }

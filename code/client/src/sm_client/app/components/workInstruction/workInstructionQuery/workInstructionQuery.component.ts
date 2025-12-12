@@ -196,10 +196,6 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.domain = this.workInstructionDomain;
         this.stateParam = this.tipSharedService.navigationService.getCurrentParams();
 
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
-
         if (!this.domain.workInstructions || !this.domain.workInstructions.queryType) {
             this.domain.workInstructions.queryType = "workOrder";
         }
@@ -247,19 +243,19 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.workOrderStatusList = [
             {
                 "key":     "REL",
-                "display": this.vari[0].RELEASED
+                "display": this.lang().RELEASED
             },
             {
                 "key":     "WIP",
-                "display": this.vari[0].STARTED
+                "display": this.lang().STARTED
             },
             {
                 "key":     "CLS",
-                "display": this.vari[0].CANCELLED
+                "display": this.lang().CANCELLED
             },
             {
                 "key":     "CMP",
-                "display": this.vari[0].COMPLETE
+                "display": this.lang().COMPLETE
             }
         ];
 
@@ -613,11 +609,11 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     drilldownPlanner() {
-        this.viewInfoDrilldown(this.domain.dataObject.mdPlanner as string, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.viewInfoDrilldown(this.domain.dataObject.mdPlanner as string, this.lang().PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     drilldownSupervisor() {
-        this.viewInfoDrilldown(this.domain.dataObject.mdWorkSupervisor as string, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+        this.viewInfoDrilldown(this.domain.dataObject.mdWorkSupervisor as string, this.lang().WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
 
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {

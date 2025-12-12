@@ -1,5 +1,5 @@
 'use strict';
-import { OnInit, Component, Input, ViewChild } from '@angular/core';
+import { OnInit, Component, Input, ViewChild , input} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SfeClockSubDTO } from 'src/sm_client/app/common/dataservice/domain/sfeClockSubDTO.model';
@@ -25,7 +25,7 @@ import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 export class TipSfeMultiOpClockComponent implements OnInit {
     @Input() parentScope: any;
     @Input() gridData: SfeClockSubDTO[];
-    @Input() vari: any;
+    lang = input<any>();
     @ViewChild(GridComponent) multipleOperationClockOnWarningGrid: GridComponent;
     multipleOperationClockOnWarningGridConfig: TipGridConfig<SfeClockSubDTO>;
     multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
@@ -65,38 +65,38 @@ export class TipSfeMultiOpClockComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   this.vari[0].WORK_ORDER
+                "caption":   this.lang().WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'clockInOutTime',
                 "dataType":  'datetime',
-                "caption":   this.vari[0].CLOCK_IN_OUT
+                "caption":   this.lang().CLOCK_IN_OUT
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   this.vari[0].STEP_ORDER
+                "caption":   this.lang().STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   this.vari[0].SUB_STEP_ORDER
+                "caption":   this.lang().SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   this.vari[0].STEP_ORDER_DESC
+                "caption":   this.lang().STEP_ORDER_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   this.vari[0].OPERATION_CODE
+                "caption":   this.lang().OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   this.vari[0].OPERATION_METHOD
+                "caption":   this.lang().OPERATION_METHOD
             }
         ];
     }
@@ -134,7 +134,7 @@ export class TipSfeMultiOpClockComponent implements OnInit {
                         message = "CLOCKED_OFF_RECORDS_SUCCESS";
                     }
                     if (message) {
-                        this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.vari, message), MESSAGE_DIALOG_BOX.OK).then(() => resolve());
+                        this.tipSharedService.messageDialogBoxService.show(getVariMessage(this.lang(), message), MESSAGE_DIALOG_BOX.OK).then(() => resolve());
                     } else {
                         resolve();
                     }

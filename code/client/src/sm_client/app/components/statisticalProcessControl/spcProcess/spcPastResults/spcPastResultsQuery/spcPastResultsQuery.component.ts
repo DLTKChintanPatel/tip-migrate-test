@@ -155,12 +155,12 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
         this.spcPastResultsQueryService.listSpcSubgroups(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('spcPastResultList: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.spcPastResultsQueryService.listSpcPoints(params).subscribe(pointsData => {
                     if (pointsData.message) {
-                        let warningMessage = this.vari[0][pointsData.message] ? this.vari[0][pointsData.message] : pointsData.message;
+                        let warningMessage = this.lang()[pointsData.message] ? this.lang()[pointsData.message] : pointsData.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.gridData = data.spcSubgroupList;

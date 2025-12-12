@@ -2,7 +2,7 @@
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit , input} from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -49,12 +49,12 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     ]
   })
 export class MassUpdateWorkOrderController implements AfterViewInit {
+    lang = input<any>();
 
     angularDataService: AngularDataService;
     userData: any;
     enums: Enums = new Enums();
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any;
     upperGridContainer: string;
     lowerGridContainer: string;
     specificInstruction: any;
@@ -90,7 +90,6 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.upperGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_CONTAINER;
         this.upperGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_GENERIC_NAME;
@@ -225,7 +224,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     getWorkOrderGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.upperGridContainer);
         gridConfig.height = 300;
-        gridConfig.columns = this.getWorkOrderGridColumns(this.vari[0]);
+        gridConfig.columns = this.getWorkOrderGridColumns(this.lang());
         // gridConfig.bindingOptions = {
         //     "dataSource": 'vm.results'
         // };
@@ -265,7 +264,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     getVariMessage(msg) {
-        return this.vari[0][msg] ? this.vari[0][msg] : msg;
+        return this.lang()[msg] ? this.lang()[msg] : msg;
     }
 
     loadWorkOrder() {
@@ -362,7 +361,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     getWorkOrderOperationStepsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.lowerGridContainer);
         gridConfig.height = 300;
-        gridConfig.columns = this.getWorkOrderOperationStepsColumns(this.vari[0]);
+        gridConfig.columns = this.getWorkOrderOperationStepsColumns(this.lang());
         // gridConfig.bindingOptions = {
         //     "dataSource": 'vm.results'
         // };

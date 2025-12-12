@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, OnInit, ViewChild , input} from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -34,9 +34,9 @@ let parentScope = {};
     ]
 })
 export class MassUpdateWorkOrderComponent implements OnInit{
+    lang = input<any>();
     angularDataService: AngularDataService;
     userData: any;
-    vari: any;
     messageDialogBoxService: any;
     tipSharedService: TipSharedService;
     upperGridContainer: string;
@@ -69,7 +69,6 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     constructor(navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
            this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.enums = new Enums();
@@ -194,7 +193,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     getWorkOrderGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.upperGridContainer);
         gridConfig.height = 300;
-        gridConfig.columns = this.getWorkOrderGridColumns(this.vari[0]);
+        gridConfig.columns = this.getWorkOrderGridColumns(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true
@@ -225,7 +224,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     }
 
     getVariMessage(msg) {
-        return this.vari[0][msg] ? this.vari[0][msg] : msg;
+        return this.lang()[msg] ? this.lang()[msg] : msg;
     }
 
     loadWorkOrder() {
@@ -296,7 +295,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     getWorkOrderOperationStepsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.lowerGridContainer);
         gridConfig.height = 300;
-        gridConfig.columns = this.getWorkOrderOperationStepsColumns(this.vari[0]);
+        gridConfig.columns = this.getWorkOrderOperationStepsColumns(this.lang());
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);

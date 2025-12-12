@@ -257,7 +257,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "ipTypeParamsDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -794,8 +794,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
                 "helpdoc_key":             "OPERATION_CODE",
-                "maxlength":                15,
-            },
+                "maxlength":                15},
             {
                 "id":                "currentOperation",
                 "elementType":       "input",
@@ -1245,7 +1244,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     viewInfoDrilldown() {
         this.domain.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                element.showInfoDrilldown(this.lang().REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.inspectDetails.ipRec.whoModified,
                     businessUnit: this.userData.businessUnit
@@ -1445,7 +1444,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             this.updateCreateUi(adminDrawerView, criticalView);
@@ -1550,7 +1549,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -1866,11 +1865,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     getInspectionIdentProcessCodeConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<IpRecordToProcDTO>(this.inspectionIdentProcessCodeGridContainer);
-        gridConfig.columns = this.getInspectionIdentProcessCodeColumns( this.vari[0] );
+        gridConfig.columns = this.getInspectionIdentProcessCodeColumns( this.lang() );
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'virtual',
-        };
+            "mode": 'virtual'};
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -1883,33 +1881,27 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             {
                 "alignment": "center",
                 "dataField": "processCode",
-                "caption":   lang["PROCESS_CODE"],
-            },
+                "caption":   lang["PROCESS_CODE"]},
             {
                 "alignment": "center",
                 "dataField": "processDesc",
-                "caption":   lang["DESCRIPTION"],
-            },
+                "caption":   lang["DESCRIPTION"]},
             {
                 "alignment": "center",
                 "dataField": "processSpec",
-                "caption":   lang["SPECIFICATION"],
-            },
+                "caption":   lang["SPECIFICATION"]},
             {
                 "alignment": "center",
                 "dataField": "customerApproval",
-                "caption":   lang["CUSTOMER_APPROVAL_VARIFICATION"],
-            },
+                "caption":   lang["CUSTOMER_APPROVAL_VARIFICATION"]},
             {
                 "alignment": "center",
                 "dataField": "specialProcess",
-                "caption":   lang["SPECIAL_PROCESS_SUPPLIER_CODE"],
-            },
+                "caption":   lang["SPECIAL_PROCESS_SUPPLIER_CODE"]},
             {
                 "alignment": "center",
                 "dataField": "whoModified",
-                "caption":   lang["REVISED_BY"],
-            },
+                "caption":   lang["REVISED_BY"]},
             {
                 "alignment": "center",
                 "dataField": "dateModified",
@@ -1942,11 +1934,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     getInspectionIdentSerialConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<SerialDTO>(this.inspectionIdentSerialGridContainer);
-        gridConfig.columns = this.getInspectionIdentSerialColumns( this.vari[0] );
+        gridConfig.columns = this.getInspectionIdentSerialColumns( this.lang() );
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'virtual',
-        };
+            "mode": 'virtual'};
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -1959,23 +1950,19 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             {
                 "alignment": "center",
                 "dataField": "serialNum",
-                "caption":   lang["SERIAL_NUMBER"],
-            },
+                "caption":   lang["SERIAL_NUMBER"]},
             {
                 "alignment": "center",
                 "dataField": "partNumber",
-                "caption":   lang["PART_NUMBER"],
-            },
+                "caption":   lang["PART_NUMBER"]},
             {
                 "alignment": "center",
                 "dataField": "mrpStatus",
-                "caption":   lang["MRP_STATUS"],
-            },
+                "caption":   lang["MRP_STATUS"]},
             {
                 "alignment": "center",
                 "dataField": "businessUnit",
-                "caption":   lang["BUSINESS_UNIT"],
-            }
+                "caption":   lang["BUSINESS_UNIT"]}
     ];
         return columns;
     }
@@ -2001,7 +1988,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if ( duplicateElement ) {
-                    this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
+                    this.warningMessage = this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let newElementToAdd = lodash.cloneDeep( selectedElements[i] );
@@ -2118,7 +2105,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             return firstValueFrom(this.ipInspectIdentService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];

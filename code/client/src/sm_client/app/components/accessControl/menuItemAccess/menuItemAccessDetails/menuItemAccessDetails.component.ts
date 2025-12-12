@@ -191,12 +191,6 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     ngOnInit(): void {
         super.onInit();
         super.activate();
-        this.vari = this.angularDataService.returnLanguage();
-        if (!this.vari) {
-            setTimeout(()=>{
-                this.initLanguage();
-            });
-        }
         this.defaultAccessType = "N";
         this.viewonlyAccessType = "V";
         this.setAccessOptions();
@@ -218,10 +212,10 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.currentSelectedMenuItemAccessRecord = null;
         this.currentRecordIndex = 0;
         this.menuTypeDefinition = {
-            'M': this.vari[0].MAIN_MENU,
-            'S': this.vari[0].SUBMENU,
-            'F': this.vari[0].FORM,
-            'T': this.vari[0].TABSHEET
+            'M': this.lang().MAIN_MENU,
+            'S': this.lang().SUBMENU,
+            'F': this.lang().FORM,
+            'T': this.lang().TABSHEET
         };
 
         this.domain.isCreatingNewSecurityGroup = false;
@@ -266,10 +260,10 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             this.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") {
             this.accessTypeOptions = [ {
                 "id":   'V',
-                "name": this.vari[0].VIEW_ONLY_ACCESS
+                "name": this.lang().VIEW_ONLY_ACCESS
             }, {
                 "id":   'N',
-                "name": this.vari[0].NO_ACCESS
+                "name": this.lang().NO_ACCESS
             } ];
             this.accessTypes = [
                 { "dbValue": "V", "dispValue": "View Only Access" },
@@ -279,13 +273,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         } else {
             this.accessTypeOptions = [ {
                 "id":   'E',
-                "name": this.vari[0].EDIT_ACCESS
+                "name": this.lang().EDIT_ACCESS
             }, {
                 "id":   'V',
-                "name": this.vari[0].VIEW_ONLY_ACCESS
+                "name": this.lang().VIEW_ONLY_ACCESS
             }, {
                 "id":   'N',
-                "name": this.vari[0].NO_ACCESS
+                "name": this.lang().NO_ACCESS
             } ];
             this.accessTypes = [
                 { "dbValue": "E", "dispValue": "Edit Access" },
@@ -304,7 +298,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     }
 
     confirmCancelChanges() {
-        let confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
+        let confirmMessage = this.lang().CANCEL_CURRENT_CHANGES;
         this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -420,7 +414,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             };
             this.menuItemAccessDetailsService.saveMenuItemAccessList(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.moduleAccessChanges) {
@@ -447,7 +441,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     loadMenuItemAccessList() {
         if (this.domain.currentSelectedModule == 'GT' && this.domain.gtTool.menuGtAccessRecord?.gtype == '') {
-            this.warningNoStockroom = this.vari[0].WARNING_STOCKROOM_TOOLTYPE_RELATION;
+            this.warningNoStockroom = this.lang().WARNING_STOCKROOM_TOOLTYPE_RELATION;
             this.tipSharedService.messageDialogBoxService.show(this.warningNoStockroom, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.menuItemAccessListGridConfig = this.listGetGridConfig();
             this.unChangedMenuItemAccessData = [];
@@ -465,7 +459,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.menuItemAccessList) {
@@ -490,7 +484,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.menuItemAccessListGridContainer);
-        gridConfig.columns = this.menuItemAccessDetailsService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.menuItemAccessDetailsService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = false;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = false;

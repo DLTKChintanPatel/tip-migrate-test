@@ -5,25 +5,25 @@
             <!-- Remove if not necessary -->
             <button id='ncLoginIdRelationButton1' class="btn btn-md btn-sm btn-primary ng-binding"
                 [disabled]="relationIsScreenReadOnly || domain.relationDataEdited"
-                (click)="insertMultipleRelation()">{{vari[0].INSERT_MULTIPLE}}</button>
+                (click)="insertMultipleRelation()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='ncLoginIdRelationButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='ncLoginIdRelationButton2' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='ncLoginIdRelationButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='ncLoginIdRelationButton3' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='ncLoginIdRelationButton4' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='ncLoginIdRelationButton4' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='ncLoginIdRelationButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='ncLoginIdRelationButton5' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -39,7 +39,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                 {templateName: 'loginIdViewTemplate', template: loginIdViewTemplate},
                 {templateName: 'loginIdEditTemplate', template: loginIdEditTemplate}
@@ -75,5 +75,5 @@
     </div>
 </ng-template>
 
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>

@@ -153,7 +153,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
 
     getAuditListGridConfig(self): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.gtResultsService.getAuditListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtResultsService.getAuditListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

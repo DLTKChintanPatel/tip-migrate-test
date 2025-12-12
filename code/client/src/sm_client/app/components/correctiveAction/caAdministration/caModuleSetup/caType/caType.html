@@ -4,49 +4,49 @@
         <div class="col-md-8 col-sm-8">
             <div class="row" style="margin-bottom: 10px !important;">
                 <div class="col-sm-2">
-                    <label>{{vari[0].CA_TYPE}}</label>
+                    <label>{{lang().CA_TYPE}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input id='caType1' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.type" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].CA_TYPE, 'CA_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:0')" >
+                    (focus)="helpModalListener(lang().CA_TYPE, 'CA_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:0')" >
                 </div>
                 <div class="col-sm-4">
                     <input id='caType2' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].CA_TYPE, 'CA_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:1')" >
+                    (focus)="helpModalListener(lang().CA_TYPE, 'CA_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:1')" >
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vari[0].BUSINESS_UNIT}}</label>
+                    <label>{{lang().BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input id='caType3' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:2')">
+                    (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:2')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-2">
-                    <label>{{vari[0].REVISION}}</label>
+                    <label>{{lang().REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input id='caType4' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].REVISION, 'Revision', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:3')" >
+                    (focus)="helpModalListener(lang().REVISION, 'Revision', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:3')" >
                 </div>
                 <div class="col-sm-1 text-right">
-                    <label>{{vari[0].REVISED_BY}}</label>
+                    <label>{{lang().REVISED_BY}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input id='caType5' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:4')" >
+                    (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:4')" >
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label>{{vari[0].DATE_REVISED}}</label>
+                    <label>{{lang().DATE_REVISED}}</label>
                 </div>
                 <div class="col-sm-4">
                     <input id='caType6' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.revDate" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:5')" >
+                    (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:5')" >
                 </div>
                 <div class="col-sm-1">
-                    <button id='caTypeButton1' class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{vari[0].HISTORY}}" (click)="toggleHistory()">{{vari[0].HISTORY}}</button>
-                    <button id='caTypeButton2' class="btn btn-primary" *ngIf="domain.showHistory" title="{{vari[0].CURRENT}}" (click)="toggleHistory()">{{vari[0].CURRENT}}</button>
+                    <button id='caTypeButton1' class="btn btn-default" *ngIf="!domain.showHistory || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="domain.relationDataEdited || domain.recordEdited" title="{{lang().HISTORY}}" (click)="toggleHistory()">{{lang().HISTORY}}</button>
+                    <button id='caTypeButton2' class="btn btn-primary" *ngIf="domain.showHistory" title="{{lang().CURRENT}}" (click)="toggleHistory()">{{lang().CURRENT}}</button>
                 </div>
             </div>
         </div>
@@ -70,72 +70,72 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].CA_TYPE_LIST}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catypelist']" aria-controls="tab_disposition"
+                <a id="nav_tab_ca_type_list" attr.title="{{domain.showHistory ? lang().HISTORY : lang().CA_TYPE_LIST}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catypelist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{domain.showHistory ? vari[0].HISTORY : vari[0].CA_TYPE_LIST}}
+                    {{domain.showHistory ? lang().HISTORY : lang().CA_TYPE_LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/activation']" aria-controls="tab_disposition"
+                <a id="nav_tab_activation" attr.title="{{lang().ACTIVATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/activation']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].ACTIVATION}}
+                    {{lang().ACTIVATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/integration']" aria-controls="tab_disposition"
+                <a id="nav_tab_integration" attr.title="{{lang().INTEGRATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/integration']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].INTEGRATION}}
+                    {{lang().INTEGRATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_cude_usage" attr.title="{{vari[0].CODE_USAGE}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/codeusage']" aria-controls="tab_disposition"
+                <a id="nav_tab_cude_usage" attr.title="{{lang().CODE_USAGE}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/codeusage']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].CODE_USAGE}}
+                    {{lang().CODE_USAGE}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_pop_up" attr.title="{{vari[0].POP_UP}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/capopup']" aria-controls="tab_disposition"
+                <a id="nav_tab_pop_up" attr.title="{{lang().POP_UP}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/capopup']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].POP_UP}}
+                    {{lang().POP_UP}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <span [routerLink]="['/app/catype/canotifications']" style="display: none"></span>
-                <a id="nav_tab_notification" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/canotifications/notification']" aria-controls="tab_disposition"
+                <a id="nav_tab_notification" attr.title="{{lang().NOTIFICATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/canotifications/notification']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].NOTIFICATIONS}}
+                    {{lang().NOTIFICATIONS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_integration" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/validation']" aria-controls="tab_disposition"
+                <a id="nav_tab_integration" attr.title="{{lang().VALIDATION}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/validation']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].VALIDATION}}
+                    {{lang().VALIDATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <span [routerLink]="['/app/catype/catypeuiconfig']" style="display: none"></span>
-                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/app/catype/catypeuiconfig/caidentification']"
+                <a id="tab_0" attr.title="{{lang().UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/app/catype/catypeuiconfig/caidentification']"
                     aria-controls="" role="tab">
-                    {{vari[0].UI_CONFIG}}
+                    {{lang().UI_CONFIG}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/voidrevisionreassignment']" aria-controls="tab_disposition"
+                <a id="nav_tab_void_revision_reassignment" attr.title="{{lang().VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/voidrevisionreassignment']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].VOID_REVISION_REASSIGNMENT}}
+                    {{lang().VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <span [routerLink]="['/app/catype/catyperelations']" style="display: none"></span>
-                <a id="nav_tab_ca_type_relations" attr.title="{{vari[0].CA_TYPE_RELATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catyperelations/catyperelapprovalgroup']" aria-controls="tab_disposition"
+                <a id="nav_tab_ca_type_relations" attr.title="{{lang().CA_TYPE_RELATIONS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catyperelations/catyperelapprovalgroup']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].CA_TYPE_RELATIONS}}
+                    {{lang().CA_TYPE_RELATIONS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_ca_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catypecomments']" aria-controls="tab_disposition"
+                <a id="nav_tab_ca_type_comments" attr.title="{{lang().COMMENTS}}" class="inner_tab wrap-label" [routerLink]="['/app/catype/catypecomments']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].COMMENTS}}
+                    {{lang().COMMENTS}}
                 </a>
             </li>
         </ul>

@@ -33,8 +33,6 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     gridContainerGenericName: string;
     gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
@@ -50,8 +48,6 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
         this.domain = workOrderTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_TYPE_LIST_GRID_CONTAINER;
         this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME;
     }
@@ -102,7 +98,7 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer) //Load default config from Grid Component
-        gridConfig.columns = this.workOrderTypeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.workOrderTypeListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

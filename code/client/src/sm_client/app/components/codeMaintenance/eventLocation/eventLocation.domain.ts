@@ -35,7 +35,7 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CHfrmChEventLocation509';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.eventlocation", "EVENT_LOCATION");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/eventlocation", "EVENT_LOCATION");
         this.clear();
     }
 

@@ -179,10 +179,6 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         this.specificCalibrationHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CALIBRATION_HISTORY_LIST_GRID_CONTAINER;
         this.specificCalibrationHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CALIBRATION_HISTORY_LIST_GENERIC_NAME;
 
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, 'UPDATE_DOMAIN_OBJ', () => {
             this.updateDomainCritObjectOnTabChange();
         });
@@ -322,7 +318,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     requiredToolsListGridConfig(): TipGridConfig<OpCritRequiredTools> {
         let gridConfig: TipGridConfig<OpCritRequiredTools> = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.specificCalibrationDetailService.getrequiredToolsGridColumns(this.vari[0]);
+        gridConfig.columns = this.specificCalibrationDetailService.getrequiredToolsGridColumns(this.lang());
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -981,7 +977,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     listGetGridConfig (): TipGridConfig<GtCalCriteriahstResponseDTO> {
         let gridConfig: TipGridConfig<GtCalCriteriahstResponseDTO> = GridComponent.getGridDefaultConfig(this.specificCalibrationHistoryListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.specificCalibrationDetailService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.specificCalibrationDetailService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

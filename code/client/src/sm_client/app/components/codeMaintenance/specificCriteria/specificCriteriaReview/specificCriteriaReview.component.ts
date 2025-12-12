@@ -33,7 +33,6 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     specificCriteriaReviewService: SpecificCriteriaReviewService;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -116,7 +115,7 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     }
     isLoginIdSameAsRevisedBy() {
         if (this.domain.ipSetup.reqApprovalDiff == "T" && this.critRecord.whoModified == this.userData.loginId) {
-            let warningMessage = this.vari[0].CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
+            let warningMessage = this.lang().CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -124,7 +123,7 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     }
     isLoginIdApprGrpInIPSetupApprGrp() {
         if (this.domain.ipSetup.approvalGroup && (this.userData.approvalGroups.IP.indexOf(this.domain.ipSetup.approvalGroup) == -1)) {
-            let warningMessage = this.vari[0].YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
+            let warningMessage = this.lang().YOU_DO_NOT_BELONG_TO_THE_APPROVAL_GROUP_AS_REQUIRED_IN_THE_SETUP_PARAMETERS;
             warningMessage = warningMessage.replace( "%1%", this.domain.ipSetup.approvalGroup );
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;

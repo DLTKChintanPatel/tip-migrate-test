@@ -129,7 +129,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdProjectAccessGridContainer);
-        gridConfig.columns = this.loginIdProjectAccessService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdProjectAccessService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -281,7 +281,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
             const isFirst = this.loginIdProjectAccessGridData && this.loginIdProjectAccessGridData.length;
 
             if (isDuplicate) {
-                let warningMessage = this.vari[0].DUPLICATE_PROJECT_FOR_LOGIN ? this.vari[0].DUPLICATE_PROJECT_FOR_LOGIN : 'DUPLICATE_PROJECT_FOR_LOGIN';
+                let warningMessage = this.lang().DUPLICATE_PROJECT_FOR_LOGIN ? this.lang().DUPLICATE_PROJECT_FOR_LOGIN : 'DUPLICATE_PROJECT_FOR_LOGIN';
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 const newProjectAccess = {
@@ -316,7 +316,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     getAuditTrailGridConfig() {
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.projectHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProjectAccessService.getHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdProjectAccessService.getHistoryGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.stateStoring = this.projectHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.projectHistoryGridHelper.getToolBarConfig(gridConfig.columns);
@@ -345,7 +345,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
     getAllBusinessUnitsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.allBusinessUnitsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.loginIdProjectAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
+        gridConfig.columns = this.loginIdProjectAccessService.getAllBusinessUnitsGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.stateStoring = this.allBusinessUnitsGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.allBusinessUnitsGridHelper.getToolBarConfig(gridConfig.columns);
