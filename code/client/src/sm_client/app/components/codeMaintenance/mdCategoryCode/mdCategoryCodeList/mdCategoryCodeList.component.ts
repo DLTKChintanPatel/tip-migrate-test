@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -51,15 +51,19 @@ export class MDCategoryCodeList extends MDCategoryCodeCommonController implement
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
         this.setAccess();
+
+        effect(() => {
+            this.lang();
+            if (this.mdCategoryCodeGridHelper) {
+                this.mdCategoryCodeListGridConfig = this.listGetGridConfig();
+            }
+        });
     }
     ngOnDestroy(): void {
         super.onDestroy();
     }
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.mdCategoryCodeListGridConfig = this.listGetGridConfig();
-        });
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.changeSelectedRow();
         });
