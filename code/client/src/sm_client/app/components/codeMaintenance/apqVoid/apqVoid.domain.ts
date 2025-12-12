@@ -1,10 +1,11 @@
-'use strict';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import { ApqVoidDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidDTO.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
+import { UserData } from 'src/sm_client/app/common/user/user';
+
 export type ApqVoidDomainEventTypes = 'CREATE_DATA' |
     'APQ_VOID_CHANGED' |
     'CANCEL_DATA' |
@@ -15,50 +16,55 @@ export type ApqVoidDomainEventTypes = 'CREATE_DATA' |
     providedIn: 'root',
 })
 export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, any> implements DomainInterface{
-    memoMap: Map<any,any>;
-    active: boolean;
-    queryData:  Query;
-    originalGridData: (ApqVoidDTO) [];
-    currentGridResults: (ApqVoidDTO) [];
-    booleanFields: (string)[];
-    currentSelectedRecord: ApqVoidDTO;
-    saveDataDisable: boolean;
-    currentRecordIndex: number;
-    newRecord: any;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    module: any;
+    // Signal-based properties
+    readonly originalGridData = signal<ApqVoidDTO[]>([]);
+    readonly currentGridResults = signal<ApqVoidDTO[]>([]);
+    readonly currentSelectedRecord = signal<ApqVoidDTO | null>(null);
+    readonly currentRecordIndex = signal<number>(-1);
+    readonly saveDataDisable = signal<boolean>(true);
+    readonly deleteDisable = signal<boolean>(true);
+    readonly createNewDisable = signal<boolean>(true);
+    readonly readOnly = signal<boolean>(false);
+    readonly active = signal<boolean>(true);
+    readonly recordEdited = signal<boolean>(false);
+    readonly newRecord = signal<boolean>(false);
+
+    // Non-signal properties (not frequently changed or accessed)
+    booleanFields: string[];
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
     gridSettings: any;
     mapSource?: DataSource;
-    recordEdited: any;
     usingChildren: boolean;
-    readOnly: boolean;
 
     constructor() {
         super();
         this.clear();
     }
-    onBusinessUnitUpdated(userData: any) {
+
+    onBusinessUnitUpdated(userData: UserData) {
         this.businessUnit = userData.businessUnit
     }
-    shouldClear(userData: any): boolean {
+
+    shouldClear(userData: UserData): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
+
     getOriginalGridData() {
-        return this.originalGridData;
+        return this.originalGridData();
     }
+
     getCurrentGridResults() {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
+
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndex;
+        return this.currentRecordIndex();
     }
 
     getGridSetting() {
@@ -66,19 +72,19 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
     }
 
     setOriginalGridData(originalGridData: ApqVoidDTO[]) {
-        this.originalGridData = originalGridData;
+        this.originalGridData.set(originalGridData);
     }
 
     setCurrentGridResults(currentGridResults: ApqVoidDTO[]) {
-        this.currentGridResults = currentGridResults;
+        this.currentGridResults.set(currentGridResults);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: ApqVoidDTO) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord.set(currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex = currentRecordIndex;
+        this.currentRecordIndex.set(currentRecordIndex);
     }
 
     setGridSetting(gridSetting) {
@@ -86,35 +92,33 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
     }
 
     createRecord() {
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
+        this.recordEdited.set(true);
+        this.newRecord.set(true);
+        this.saveDataDisable.set(false);
     }
 
     recordIsEdited() {
-        this.recordEdited = true;
-        this.saveDataDisable = false;
+        this.recordEdited.set(true);
+        this.saveDataDisable.set(false);
     }
 
     saveCancel() {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
+        this.saveDataDisable.set(true);
     }
+
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store":    this.originalGridData().slice(),
             "paginate": false
         });
     }
+
     clear() {
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentSelectedRecord = {};
-        this.currentRecordIndex = -1;
+        this.originalGridData.set([]);
+        this.currentGridResults.set([]);
+        this.currentSelectedRecord.set(null);
+        this.currentRecordIndex.set(-1);
     }
-}
-interface Query {
-    jobCode?: string, 
-    jobCodeDesc?: string, 
 }

@@ -1,11 +1,8 @@
-'use strict';
-
-import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, signal, computed, ChangeDetectionStrategy} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -27,34 +24,33 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         CommonModule,
         GridComponent,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidListService: ApqVoidListService;
     apqVoidListGridContainer: string;
     apqVoidListGenericName: string;
-    originalGridData: any[];
     originalGridDataSource: TipGridDataSource<any>;
     domain: ApqVoidDomain;
-    apqVoidListGridConfig: TipGridConfig<any>;
     apqVoidGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
+    vari: any[];
 
-    constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,
-        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("apqVoidList", apqVoidListService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
+    // Signal-based properties
+    originalGridData = computed(() => this.domain.originalGridData());
+    apqVoidListGridConfig = signal<TipGridConfig<any> | null>(null);
+
+    constructor(apqVoidListService: ApqVoidListService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, router: Router) {
+        super("apqVoidList", apqVoidDomain, tipSharedService, router);
         this.apqVoidListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
         this.apqVoidListGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_VOID_LIST_GENERIC_NAME;
         this.apqVoidListService = apqVoidListService;
-        this.originalGridData = [];
         this.domain = apqVoidDomain;
-        this.navigationService = navigationService;
-        this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
+        this.navigationService = tipSharedService.navigationService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.setAccess();
     }
 
@@ -64,6 +60,7 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
 
     ngOnInit(): void {
         super.onInit();
+        this.vari = this.angularDataService.returnLanguage();
         this.subscribeToEventQueueService(this.domain, "APQ_VOID_CHANGED", () => {
             this.changeSelectedRow();
         });
@@ -85,13 +82,10 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     loadData() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
-            this.originalGridData = this.domain.originalGridData;
-        } else {
-            this.originalGridData = [];
-            this.domain.originalGridData = [];
+        if (this.domain.originalGridData().length === 0) {
+            this.domain.originalGridData.set([]);
         }
-        this.apqVoidListGridConfig = this.getListGridConfig();
+        this.apqVoidListGridConfig.set(this.getListGridConfig());
     }
 
     getListGridConfig() {
@@ -130,9 +124,9 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
                 if (gridDoubleClick(e)) {
                     this.navToFormTab();
                 } else {
-                    this.domain.currentSelectedRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
-                    this.domain.deleteDisable = (lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit);
+                    this.domain.currentSelectedRecord.set(e.data);
+                    this.domain.currentRecordIndex.set(this.domain.originalGridData().indexOf(e.data));
+                    this.domain.deleteDisable.set((lodash.get(this.domain, "currentSelectedRecord.businessUnit", "") != this.userData.businessUnit));
                 }
             }
         };
@@ -144,7 +138,7 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
 
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord() as any[], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 

@@ -1,5 +1,4 @@
-'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,16 +10,19 @@ import * as lodash from 'lodash';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxCheckBoxModule, DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.types';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { ApqVoidRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidRequestDTO.model';
 
 @Component({
 	selector: 'apq-void-form-view',
@@ -28,11 +30,14 @@ import { Router } from '@angular/router';
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,
         FormsModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
         TipAttachmentBarComponent,
-        TipQaUiComponent
-    ]
+        TipQaUiSignalComponent,
+        TipAttributeDirectivesModule,
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidFormService: ApqVoidFormService;
@@ -40,31 +45,50 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    segmentRecord: any;
     viewOnly: boolean;
-    dataChanged: boolean;
-    userData: any;
-    query: any;
-    criticalView: TipQaUiElement[];
-    commentsAttachSettings?: TipAttachmentSettings;
-    apqType?: ApqTypeHist;
+
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     lookUpUIElementById: any;
+    vari: any[];
 
-    constructor(apqVoidFormService: ApqVoidFormService, angularDataService: AngularDataService,
-        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("apqVoidForm", apqVoidFormService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
+    // Signal-based properties
+    apqVoidRecord = signal<ApqVoidRequestDTO>({});
+    criticalView = signal<TipQaUiElement[]>([]);
+    commentsAttachSettings = signal<TipAttachmentSettings | undefined>(undefined);
+    apqType = signal<ApqTypeHist | undefined>(undefined);
+    dataChanged = signal<boolean>(false);
+
+    canVoid = computed(() => {
+        const currentRecord = this.domain.currentSelectedRecord();
+        const type = this.apqType();
+
+        if (!currentRecord || !type) {
+            return false;
+        }
+
+        switch(currentRecord.apqStatus) {
+            case "NEW":
+                return type.alwVdFromNew === "T";
+            case "WP":
+                return type.alwVdFromWp === "T";
+            case "WA":
+                return type.alwVdFromWa === "T";
+            case "WCL":
+                return type.alwVdFromWcl === "T";
+            case "CLS":
+                return type.alwVdFromCls === "T";
+            default:
+                return false;
+        }
+    });
+
+    constructor(apqVoidFormService: ApqVoidFormService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, router: Router) {
+        super("apqVoidForm", apqVoidDomain, tipSharedService, router);
         this.apqVoidFormService = apqVoidFormService;
-        this.angularDataService = angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = apqVoidDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.angularDataService.getUser().getUserData();
-        this.initialize();
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.setAccess();
     }
 
@@ -74,6 +98,8 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
 
     ngOnInit(): void {
         super.onInit();
+        this.vari = this.angularDataService.returnLanguage();
+        this.initializeFormView();
         this.loadApqType();
 
         this.subscribeToEventQueueService(this.domain, "APQ_VOID_CHANGED", () => {
@@ -83,50 +109,43 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     loadApqType(): void {
+        const currentRecord = this.domain.currentSelectedRecord();
+        if (!currentRecord) {
+            return;
+        }
+
         let params: ApqTypeRequestDTO = {
-            type: this.domain.currentSelectedRecord.apqType,
-            typeRev: this.domain.currentSelectedRecord.typeRev,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            type: currentRecord.apqType,
+            typeRev: currentRecord.typeRev,
+            businessUnit: currentRecord.businessUnit
         }
 
         this.apqVoidFormService.getApqTypeHist(params).subscribe(data => {
-            this.apqType = data.apqTypeHist;
+            if(data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.apqType.set(data.apqTypeHist);
+            }
         });
     }
 
-    canVoidApq(): boolean {
-        switch(this.domain.currentSelectedRecord.apqStatus) {
-            case "NEW":
-                return this.apqType?.alwVdFromNew === "T";
-            case "WP":
-                return this.apqType?.alwVdFromWp === "T";
-            case "WA":
-                return this.apqType?.alwVdFromWa === "T";
-            case "WCL":
-                return this.apqType?.alwVdFromWcl === "T";
-            case "CLS":
-                return this.apqType?.alwVdFromCls === "T";
-            default:
-                return false;
-        }
-    }
 
     ngAfterViewInit(): void {
         this.setMemoAndAttachment();
         this.setEditorConfig();
     }
 
-    initialize() {
+    initializeFormView() {
         if ( this.domain ) {
-            this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.apqVoidRecord.set(lodash.cloneDeep(this.domain.currentSelectedRecord()));
         } else {
-            this.query = {};
+            this.apqVoidRecord.set({});
         }
         this.setMemoAndAttachment();
         this.defaultUiFields();
-        let combinedArrayOfAllSection = [ this.criticalView ];
+        let combinedArrayOfAllSection = [ this.criticalView() ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
     }
 
     setMemoAndAttachment() {
@@ -135,7 +154,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     defaultUiFields () {
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":             "apqNumber",
                 "elementType":    "input",
@@ -145,7 +164,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord(),
                 "maxlength":      10,
                 "bindValue":      "apqnumber",
                 "helpdoc_key":    "APQ_NUMBER"
@@ -159,7 +178,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord(),
                 "maxlength":      10,
                 "bindValue":      "apqType",
                 "helpdoc_key":    "APQ_TYPE"
@@ -173,7 +192,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord(),
                 "maxlength":      3,
                 "bindValue":      "apqStatus",
                 "helpdoc_key":    "APQ_STATUS"
@@ -187,7 +206,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord(),
                 "maxlength":      50,
                 "bindValue":      "apqPn",
                 "helpdoc_key":    "PART_NUMBER"
@@ -201,7 +220,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord(),
                 "maxlength":      20,
                 "bindValue":      "apqPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -215,7 +234,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord(),
                 "maxlength":      255,
                 "bindValue":      "apqSummary",
                 "helpdoc_key":    "SUMMARY"
@@ -229,7 +248,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord(),
                 "maxlength":      10,
                 "bindValue":      "apqWhoResp",
                 "helpdoc_key":    "ASSIGNED_TO"
@@ -243,7 +262,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":    this.apqVoidRecord(),
                 "maxlength":      10,
                 "bindValue":      "whoModified",
                 "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
@@ -257,7 +276,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord    (),
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
             },
@@ -270,27 +289,25 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource": this.query,
+                "dataSource":     this.apqVoidRecord(),
                 "maxlength":      3,
                 "bindValue":      "businessUnit",
                 "helpdoc_key":    "BUSINESS_UNIT"
             }
-        ];
+        ]);
     }
 
     confirmVoid() {
-        let warningMessage = this.vari[0].APQ_VOID_WARNING;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.getVoidAttachmentSetting();
-                    showModal('#voidCommentModal');
-                }
-            });
+        this.messageDialogBoxService.show(this.getVariMessage("APQ_VOID_WARNING"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.getVoidAttachmentSetting();
+                showModal('#voidCommentModal');
+            }
+        });
     }
 
     getVoidAttachmentSetting() {
-        this.commentsAttachSettings = {
+        this.commentsAttachSettings.set({
             "isViewOnly":          false,
             "moduleType":          "APQ",
             "canInsertAttachment": false,
@@ -300,50 +317,64 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
-        this.setupAttachBars(this.commentsAttachSettings);
+        });
+        this.setupAttachBars(this.commentsAttachSettings());
     }
 
-    commentsAttachmentSaveEvent(grp) {
-        this.query.voidAttachmentGrp = grp;
+    commentsAttachmentSaveEvent(grp?: number) {
+        this.apqVoidRecord.update(q => ({
+            ...q,
+            voidAttachmentGrp: grp
+        }));
+    }
+
+    onVoidCommentChange(event: any) {
+        this.apqVoidRecord.update(q => ({
+            ...q,
+            voidComment: event.value
+        }));
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
-            .then(() => {
-                hideModal('#voidCommentModal');
-                this.query.voidComment = "";
-            })
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
+            hideModal('#voidCommentModal');
+            this.apqVoidRecord.update(q => ({
+                ...q,
+                voidComment: ""
+            }));
+        })
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
-            .then(() => {
-                hideModal('#voidCommentModal');
-                this.doVoid();
-            });
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
+            hideModal('#voidCommentModal');
+            this.doVoid();
+        });
     }
 
     removeCurrentRecord() {
-        this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-        if ( this.domain.originalGridData.length > 0 ) {
-            this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-            this.query = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        const gridData = [...this.domain.originalGridData()];
+        gridData.splice(this.domain.currentRecordIndex(), 1);
+        this.domain.originalGridData.set(gridData);
+
+        if ( gridData.length > 0 ) {
+            this.domain.currentRecordIndex.set(0);
+            this.domain.currentSelectedRecord.set(gridData[0]);
+            this.apqVoidRecord.set(lodash.cloneDeep(gridData[0]));
         } else {
-            this.domain.currentRecordIndex = -1;
-            this.domain.currentSelectedRecord = {};
-            this.query = {};
+            this.domain.currentRecordIndex.set(-1);
+            this.domain.currentSelectedRecord.set(null);
+            this.apqVoidRecord.set({});
         }
     }
 
     changeSelectedRow() {
-        this.initialize();
+        this.initializeFormView();
     }
 
     doVoid() {
         var self = this;
-        this.apqVoidFormService.voidApq(this.query).subscribe( data=>{
+        this.apqVoidFormService.voidApq(this.apqVoidRecord()).subscribe( data=>{
             if ( data.message ) {
                 let warningMessage = self.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -351,7 +382,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
                 if ( data.success ) {
                     this.updateDmWhereUsedList();
                     self.removeCurrentRecord();
-                    if (self.domain.currentRecordIndex > -1) {
+                    if (self.domain.currentRecordIndex() > -1) {
                         this.navigateToPage("apqvoidlist", null, true);
                     } else {
                         this.navigateToPage("apqvoidquery", null, true);
@@ -367,13 +398,6 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            // quillInstane.on('text-change', (delta, oldDelta, source) => {
-            //     if (source == 'user') {
-            //         if (!this.memoLoading) {
-            //             this.commentsUpdated();
-            //         }
-            //     }
-            // });
             removeFontOnPasteFromHtml(quillInstane);
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
@@ -381,20 +405,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
 
     updateDmWhereUsedList(): void {
         this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
+        this.commentsAttachmentBar.settings.attachmentGrp = this.apqVoidRecord().voidAttachmentGrp;
         TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
     }
-
-    // getEditorConfig() {
-    //     let self = this;
-    //     let editorConfig = this.getDefaultHtmlEditorConfig();
-    //     editorConfig.height = 350;
-    //     editorConfig.readOnly = 'false';
-    //     editorConfig.bindingOptions = {
-    //         "value":    'query.voidComment',
-    //         "readOnly": 'false',
-    //         "disabled": 'false'
-    //     };
-    //     return editorConfig;
-    // }
 }
