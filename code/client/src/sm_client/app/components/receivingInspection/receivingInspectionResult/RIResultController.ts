@@ -1138,12 +1138,17 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             self.resultAcceptedWarnings = [];
         }
         self.faiSave = fai ? true : false;
+        // Bug 2514684: Filter transactList to only include records matching current receiverNum
+        const filteredTransactList = (self.domain.currentRITraceableResultList || []).filter(t =>
+            t.receiverNum === self.domain.modifiedRiIdentRec.riRecord.receiverNum
+        );
+
         let params: RiResultSaveRequestDTO = {
             "risn":                 lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord.risn),
             "businessUnit":         lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord.businessUnit),
             "riRecord":             lodash.cloneDeep(self.domain.modifiedRiIdentRec.riRecord),
             "inspectorMemoChanged": false,
-            "transactList":         lodash.cloneDeep(self.convertDateForRiTransactRecord(self.domain.currentRITraceableResultList)),
+            "transactList":         lodash.cloneDeep(self.convertDateForRiTransactRecord(filteredTransactList)),
             "userAcceptedWarnings": lodash.cloneDeep(self.resultAcceptedWarnings),
             "approvalToggle":       approvalToggle ? true : false
         };

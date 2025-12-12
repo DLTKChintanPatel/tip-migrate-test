@@ -10,6 +10,10 @@ import com.tiptech.tipqaservices.dto.AllCombineAttachmentRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.CombineAttachmentResponseDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,7 +70,10 @@ public class AttachmentController {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
-    
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     @LoggableAttachment
     @RequestMapping(value = "/getAttachmentList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -330,7 +337,26 @@ public class AttachmentController {
         //this end-point is being called from tip-attachment-bar
         try {
             if (req != null && req.validate()) {
-                if(attachmentFile != null) {
+                if(attachmentFile != null && !attachmentFile.isEmpty()) {
+                    // Server-side validation against MAX_ATTACHMENT_SIZE from G_SETUP
+                    GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
+
+                    if (gSetup.getMaxAttachmentSize() != null && gSetup.getMaxAttachmentSize() > 0) {
+                        long maxSizeBytes = gSetup.getMaxAttachmentSize() * 1048576L; // Convert MB to bytes
+                        long fileSizeBytes = attachmentFile.getSize();
+
+                        if (fileSizeBytes > maxSizeBytes) {
+                            response = new AttachmentResponseDTO();
+                            long fileSizeMB = (long) Math.ceil((double) fileSizeBytes / 1048576L);
+                            String message = PropertyUtil.getString("FILE_SIZE_OF_THE_FILE_BEING_SAVED_IS_GREATER_THAN_THE_MAXIMUM_ATTACHMENT_FILE_SIZE")
+                                .replace("%1%", String.valueOf(fileSizeMB))
+                                .replace("%2%", String.valueOf(gSetup.getMaxAttachmentSize()));
+                            response.setMessage(message);
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                            return response;
+                        }
+                    }
+
                     req.setAttachment(attachmentFile.getBytes());
                 }
                 return attachmentsService.updateAttachment(req);

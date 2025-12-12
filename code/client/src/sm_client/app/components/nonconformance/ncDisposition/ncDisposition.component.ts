@@ -653,7 +653,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
         setTimeout(() => {
             if(isFromChildNc) {
-                this.domain.childNcNotSaved = false;
+                this.domain.childNcNotSaved = false;            
+                this.updateChildNcFieldsVisibility();
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
             }
             this.dataLoading = false;
@@ -1280,7 +1281,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "id":             "childNcStatus",
                 "elementType":    "input",
                 "displayLabelID": "STATUS",
-                "isVisible":      true,
+                "isVisible":      this.shouldShowChildNcFields(),
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSource":     this.ncLineItem.childNc,
@@ -1292,7 +1293,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "id":             "ncWhoResp",
                 "elementType":    "input",
                 "displayLabelID": "ASSIGNED_TO",
-                "isVisible":      true,
+                "isVisible":      this.shouldShowChildNcFields(),
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSource":     this.ncLineItem.childNc,
@@ -1304,7 +1305,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "id":                    "childNcsn",
                 "elementType":           "input",
                 "displayLabelID":        "CHILD_NC",
-                "isVisible":             true,
+                "isVisible":             this.shouldShowChildNcFields(),
                 "isReadOnly":            true,
                 "isRequired":            false,
                 "dataSource":            this.ncLineItem,
@@ -6300,6 +6301,36 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     hasChildNc(): boolean {
         return !!(this.ncLineItem?.childDocNcsn && this.ncLineItem.childDocNcsn > 0) ||
                !!(this.ncLineItem?.childNc);
+    }
+
+    /**
+     * Determines if child NC fields should be visible.
+     * This is a getter function used for reactive visibility evaluation.
+     * @returns boolean indicating if child NC fields should be shown
+     */
+    shouldShowChildNcFields(): boolean {
+        return this.isFromNcUIConfig || !isNullOrUndefined(this.ncLineItem?.childNc);
+    }
+
+    /**
+     * Updates the visibility of child NC fields dynamically.
+     * Call this method after child NC data is loaded to show/hide the fields.
+     */
+    updateChildNcFieldsVisibility(): void {
+        const shouldShow = this.shouldShowChildNcFields();
+
+        // Update visibility for each child NC field
+        const childNcFieldIds = ['childNcStatus', 'ncWhoResp', 'childNcsn'];
+
+        childNcFieldIds.forEach(fieldId => {
+            const element = this.childView?.find(el => el.id === fieldId);
+            if (element) {
+                element.isVisible = shouldShow;
+            }
+        });
+
+        // Trigger UI update to reflect the visibility changes
+        this.updateUiElementDataSource();
     }
 
     /**

@@ -718,7 +718,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
             loadOptions.put("filter", "[{\"field\":\"ncStatus\",\"operator\":\"=\",\"value\":\"NEW\"}]");
             
             // Mock the filter string processing to return a valid filter
-            when(paginationUtilDAO.getFilterString(anyString(), any(Map.class))).thenReturn("NC_STATUS = 'NEW'");
+            when(paginationUtilDAO.getFilterStringWithParameterBinding(anyString(), any(Map.class),anyString())).thenReturn("NC_STATUS = 'NEW'");
             
             // Note: Filter transformation methods are internal to the implementation
             // We test the overall behavior rather than mocking internal methods
@@ -734,7 +734,7 @@ class NonconformanceListDAOTest extends BaseDAOTest {
 
             // Assert
             assertNotNull(result, "Result should not be null");
-            verify(paginationUtilDAO, times(1)).getFilterString(eq("[{\"field\":\"ncStatus\",\"operator\":\"=\",\"value\":\"NEW\"}]"), any(Map.class));
+            verify(paginationUtilDAO, times(1)).getFilterStringWithParameterBinding(eq("[{\"field\":\"ncStatus\",\"operator\":\"=\",\"value\":\"NEW\"}]"), any(Map.class),eq("NONCONFORMANCE"));
         }
 
         @Test

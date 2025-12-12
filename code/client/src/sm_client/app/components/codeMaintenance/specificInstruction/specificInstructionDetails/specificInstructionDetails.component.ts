@@ -1340,11 +1340,42 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.originalTimeLapseEvents = [];
         this.customRecordRev = null;
         this.customDataCaptureView = [];
+
+        // If this specific instruction is linked to an operation (goperationPk exists),
+        // we need to load data segments from the operation code to get the latest updates
+        let useOperationData = false;
+        let operationData: any = null;
+
+        if (instruction.goperationPk && instruction.goperationPk != 0) {
+            // Query the operation code directly to get its current custom data elements
+            // We use the operation's own goperationPk and pass 0 for revision to get active/latest
+            let operationParams = {
+                "moduleFk":   instruction.goperationPk,
+                "moduleRev":  0,  // Pass 0 to attempt getting latest, or we need to query operation record first
+                "moduleName": "SN",
+                "screenName": "specificInstructions"
+            };
+            $log.info("Attempting to load data segments from linked Operation Code - params: ", operationParams);
+            try {
+                // Try to load from operation - if it has data segments, use them
+                const opResult = await firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(operationParams));
+                if (opResult && !opResult.message && (opResult.elements || opResult.customRecordDetail)) {
+                    operationData = opResult;
+                    useOperationData = true;
+                    $log.info("Successfully loaded data segments from Operation Code: ", operationData);
+                }
+            } catch (error) {
+                $log.warn("Could not load from Operation Code, will fall back to Specific Instruction: ", error);
+            }
+        }
+
+        // Also load from the Specific Instruction itself (for non-operation-linked elements or as fallback)
         let params = {
             "moduleFk":   instruction.snSpecInstructionsPk,
             "moduleRev":  instruction.specInstRev,
             "moduleName": "SNS",
-            "screenName": "specificInstructions"
+            "screenName": "specificInstructions",
+            "goperationPk": instruction.goperationPk  // Pass the operation PK so backend can merge if needed
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             $log.info("params: ", params);
@@ -1355,7 +1386,22 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal("#operationCustomDataCaptureWarningModal");
             } else {
-                if (data.customRecordDetail) {
+                // If we successfully loaded from operation, use that data
+                if (useOperationData && operationData) {
+                    if (operationData.customRecordDetail) {
+                        this.enableCustomDataCaptureOriginal = operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                        this.enableCustomDataCapture = operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                        this.dateModified = operationData.customRecordDetail.dateModified;
+                        this.whoModified = operationData.customRecordDetail.whoModified;
+                        this.customRecordRev = operationData.customRecordDetail.revision;
+                    }
+                    // Use operation elements
+                    if (operationData.elements && operationData.elements.length > 0) {
+                        data.elements = operationData.elements;
+                        $log.info("Using data segments from linked Operation Code");
+                    }
+                } else if (data.customRecordDetail) {
+                    // Fallback to specific instruction data
                     this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
                     this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
                     this.dateModified = data.customRecordDetail.dateModified;
