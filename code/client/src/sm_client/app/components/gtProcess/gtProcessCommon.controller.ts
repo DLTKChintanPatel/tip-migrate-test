@@ -110,8 +110,8 @@ export class GtProcessCommonController extends BaseComponentController {
 
     init() : void {
         this.calibrationTypeList = [
-            { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
-            { "id": 'N', "name": this.vari[0].NEW_ARTICLE }];
+            { "id": 'I', "name": this.lang().INSPECTION_CALIBRATION },
+            { "id": 'N', "name": this.lang().NEW_ARTICLE }];
         this.resetPmTypeList();
         this.defaultPmType = null;
         this.temperature = null;
@@ -150,14 +150,14 @@ export class GtProcessCommonController extends BaseComponentController {
             return this.gtProcessService.getGtType(params).subscribe(data => {
                 data = lodash.cloneDeep(data);
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.gtType = data.gtType;
                     this.domain.criteriaTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
-                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].CRITERIA) : this.vari[0].TOOL_CRITERIA;
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.lang().CRITERIA) : this.lang().TOOL_CRITERIA;
                     this.domain.resultTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
-                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].RESULTS) : this.vari[0].CALIBRATION_RESULTS;
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.lang().RESULTS) : this.lang().CALIBRATION_RESULTS;
                 }
             });
         }
@@ -193,8 +193,8 @@ export class GtProcessCommonController extends BaseComponentController {
         if (this.domain.processChoice == 'C') { //Calibration
             if (this.checkIfCalibrationAllowed()) {
                 this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
-                this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
-                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
+                this.initModalLabel = this.lang().SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
+                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.lang().TYPE;
                 showModal('#initCalModal');
             }
         } else { //PM
@@ -215,11 +215,11 @@ export class GtProcessCommonController extends BaseComponentController {
         if (gtTypeCalibParam == "N" || !gtTypeCalibParam) {
             return true;
         } else if (gtTypeCalibParam == "I" && !gtStatusIn.includes(this.domain.gtSelectRow.gtStatusCode)) {
-            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION_NOT_IN_STATUS;
+            let warning = this.lang().CANNOT_PERFORM_CALIBRATION_NOT_IN_STATUS;
             this.messageDialogBoxService.show(warning, MESSAGE_DIALOG_BOX.OK);
             return false;
         }  else if (gtTypeCalibParam == "P" && this.domain.listOfPreventStatusCode.includes(this.domain.gtSelectRow.gtStatusCode)) {
-            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION_FOR_PREVENT_STATUS;
+            let warning = this.lang().CANNOT_PERFORM_CALIBRATION_FOR_PREVENT_STATUS;
             this.messageDialogBoxService.show(warning.replace("%1%", this.domain.gtSelectRow.gtStatusCode), MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -262,9 +262,9 @@ export class GtProcessCommonController extends BaseComponentController {
                     let warnings = [];
                     for (let warning of data.warning) {
                         if (warning && warning.includes("STD_TOOL_INVALID_FAILED=")) {
-                            warnings.push(this.formatFailedValidation(warning, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM));
+                            warnings.push(this.formatFailedValidation(warning, this.lang().FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM));
                         } else if (warning && warning.includes("STD_TOOL_DUE_DATE_FAILED=")) {
-                            warnings.push(this.formatFailedValidation(warning, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE));
+                            warnings.push(this.formatFailedValidation(warning, this.lang().STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE));
                         }
                     }
                     this.messageDialogBoxService.show(warnings.join("\n"), MESSAGE_DIALOG_BOX.OK);
@@ -349,7 +349,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
     getProcedureListGridConfigs () : TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.gtProcessService.getProcedureListGridColumns( this.vari[0] );
+        gridConfig.columns = this.gtProcessService.getProcedureListGridColumns( this.lang() );
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -538,8 +538,8 @@ export class GtProcessCommonController extends BaseComponentController {
                 this.isInit = false;
                 this.assetNumber = this.domain.gtSelectRow.toolNum;
                 this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
-                this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
-                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
+                this.initModalLabel = this.lang().SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
+                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.lang().TYPE;
                 showModal('#initCalModal');
             } else {
                 this.runPreviewCrit();
@@ -575,7 +575,7 @@ export class GtProcessCommonController extends BaseComponentController {
     getGtPreviewCritGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = self.gtProcessService.getGtCriteriaColumns(self.vari[0]);
+        gridConfig.columns = self.gtProcessService.getGtCriteriaColumns(self.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
@@ -614,7 +614,7 @@ export class GtProcessCommonController extends BaseComponentController {
             this.gtPreviewCritGridConfig = this.getGtPreviewCritGridConfig(this);
             this.getPreviewCrit();
         } else {
-            this.gtInspectMessage = this.vari[0].ONLY_WAITING_INSP_PREVIEW_WARRING;
+            this.gtInspectMessage = this.lang().ONLY_WAITING_INSP_PREVIEW_WARRING;
             this.messageDialogBoxService.show(this.getVariMessage(this.gtInspectMessage), MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -794,16 +794,16 @@ export class GtProcessCommonController extends BaseComponentController {
     reverseGT() {
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.inspStatus) {
             if (this.domain.gtSelectRow.inspStatus == "C") {
-                this.gtInspectMessage = this.vari[0].COMPLETED_CALIBRATION_REVERSE_WARN;
+                this.gtInspectMessage = this.lang().COMPLETED_CALIBRATION_REVERSE_WARN;
                 this.messageDialogBoxService.show(this.gtInspectMessage, MESSAGE_DIALOG_BOX.OK);
                 return;
             } else if (this.domain.gtSelectRow.inspStatus == "S") {
                 if (this.domain.gtSelectRow.ncsn) {
-                    this.gtInspectMessage = this.vari[0].LINKED_NC_REVERSE_WARN;
+                    this.gtInspectMessage = this.lang().LINKED_NC_REVERSE_WARN;
                     this.messageDialogBoxService.show(this.gtInspectMessage, MESSAGE_DIALOG_BOX.OK);
                     return;
                 } else if (this.domain.gtSelectRow.ncsn == null || this.domain.gtSelectRow.ncsn == 0) {
-                    this.gtProcessYesNoMessage = this.vari[0].REVERSE_CALIBRATION_TO_W_WARNING;
+                    this.gtProcessYesNoMessage = this.lang().REVERSE_CALIBRATION_TO_W_WARNING;
                     this.ynSelect = "statusSToWWarn";
                     this.messageDialogBoxService.show(this.gtProcessYesNoMessage, MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {

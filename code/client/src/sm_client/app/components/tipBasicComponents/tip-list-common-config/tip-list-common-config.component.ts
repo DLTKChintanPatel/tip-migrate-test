@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, input } from "@angular/core";
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 import * as lodash from 'lodash';
@@ -16,7 +16,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class TipListCommonConfigComponent implements OnInit {
   @Input() listHelper: TipDxListHelper;
-  @Input() lang: any;
+  lang = input<any>();
   @Input() container: string;
   @Input() listType: "grid" | "tree" | "pivot";
 

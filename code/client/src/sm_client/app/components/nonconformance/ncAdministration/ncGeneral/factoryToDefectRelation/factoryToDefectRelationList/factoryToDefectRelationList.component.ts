@@ -26,7 +26,6 @@ export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonCo
     factoryToDefectRelationListService: FactoryToDefectRelationListService;
     domain: FactoryToDefectRelationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -44,7 +43,6 @@ export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonCo
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.FACTORY_TO_DEFECT_CODE_GRID_GENERIC_NAME;
         this.domain = factoryToDefectRelationDomain;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -54,7 +52,7 @@ export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonCo
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralFactoryDataDTO, FactoryToDefectRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.factoryToDefectRelationListService.getListGridColumns(this.vari[0]),
+            this.factoryToDefectRelationListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

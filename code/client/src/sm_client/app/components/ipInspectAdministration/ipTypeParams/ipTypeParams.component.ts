@@ -51,33 +51,29 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.accessType = this.userData.menuAccessMap?.IPfrmIpType478?.accessType;
         this.domain.onBusinessUnitUpdated(this.userData);
 
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
-
         this.domain.messageTypeArray = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
 
         this.domain.validateOptions = [ {
             "id":   'O',
-            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+            "name": this.lang().O_TO_TURN_VALIDATIONS_OFF
         }, {
             "id":   'L',
-            "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
+            "name": this.lang().L_TO_TURN_LOOKUPS_ON
         }, {
             "id":   'V',
-            "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
+            "name": this.lang().V_TO_TURN_VALIDATIONS_ON
         }, {
             "id":   'N',
-            "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
+            "name": this.lang().N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
         } ];
 
         this.subscribeToEventQueueService(this.domain, "PREVENT_ADDING_EMPTY_INSPECTION_TYPE", () => {
@@ -87,10 +83,6 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         if (this.stateInfoService.getPreviousState().includes("iptypeparams")) {
            this.resetFlags();
         }
-
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
 
         this.getOperationStatusList();
     }
@@ -176,7 +168,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     checkIfUnsavedDataAvailable () {
         if ( this.domain.dataChanged || this.isLanguageEdited() ) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -206,7 +198,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     }
 
     deleteWarning() {
-        let warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningYesNoMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRecord();
@@ -216,7 +208,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     deleteRecord() {
         if (this.userData.businessUnitObj.ipTypeCodeDefault == this.domain.selectedListRow.typeCode) {
-            let warningMessage = this.vari[0].CANNOT_DELETE_THIS_IP_TYPE_AS_IT_IS_BEING_USED_AS_INTERFACE_IP_TYPE_FOR_BUSINESS_UNIT;
+            let warningMessage = this.lang().CANNOT_DELETE_THIS_IP_TYPE_AS_IT_IS_BEING_USED_AS_INTERFACE_IP_TYPE_FOR_BUSINESS_UNIT;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.saveDataToDb(true);

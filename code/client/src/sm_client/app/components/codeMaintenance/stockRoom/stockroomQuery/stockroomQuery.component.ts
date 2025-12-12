@@ -29,7 +29,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class StockroomQuery extends BaseComponentController implements OnInit, OnDestroy {
     stockroomQueryService: StockroomQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: StockroomDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class StockroomQuery extends BaseComponentController implements OnInit, O
         this.angularDataService = angularDataService;
         this.domain = stockroomDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -66,7 +64,7 @@ export class StockroomQuery extends BaseComponentController implements OnInit, O
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listStockRoom: ', data );
                 if ( data?.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data?.gtStockRoomList;

@@ -6,7 +6,7 @@
                 <div class="pull-right">
                     <button id='itemMasterPartNumberButton1' class="btn btn-sm btn-primary" type="button" name="button" *ngIf="isFromUIConfig"
                             [disabled]="!userData.isWebAdmin || (itemmasteruiconfigdomain && itemmasteruiconfigdomain.viewOnly) || (!itemmasteruiconfigdomain || !itemmasteruiconfigdomain.securityGroupRecord || itemmasteruiconfigdomain.securityGroupRecord.rstatus != 'A')"
-                            (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                            (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -14,7 +14,7 @@
                 connectWith="#ItemMasterPartNumberParentId .tipitem"
                 [elementsArray]="adminDrawerView"
                 [isVisible]="true"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 *ngIf="isFromUIConfig && userData.isWebAdmin"
                 [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
@@ -30,7 +30,7 @@
                     <div *ngFor="let element of generalView"
                          class="tip-ui-sortable-item {{element.width}}"
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
@@ -46,7 +46,7 @@
                     <div *ngFor="let element of durationView"
                          class="tip-ui-sortable-item {{element.width}}"
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
@@ -59,7 +59,7 @@
                     <div *ngFor="let element of temperatureControlView"
                          class="tip-ui-sortable-item {{element.width}}"
                          [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
@@ -76,7 +76,7 @@
                         <div *ngFor="let element of revisionView"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
@@ -91,7 +91,7 @@
                         <div *ngFor="let element of traceView"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
@@ -106,7 +106,7 @@
                         <div *ngFor="let element of extraView"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
@@ -128,7 +128,7 @@
                         <div *ngFor="let element of fleetManagementView"
                              class="tip-ui-sortable-item {{element.width}}"
                              [ngClass]="{'form-group col-md-12': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}">
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
@@ -155,23 +155,23 @@
 </div>
 
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
-<tip-product-group-find-form [lang]="vari[0]" *ngIf="productGroupFindForm.componentLoaded"
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-product-group-find-form [lang]="lang()" *ngIf="productGroupFindForm.componentLoaded"
                              (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
-<tip-product-sub-group-find-form [lang]="vari[0]" *ngIf="productSubGroupFindForm.componentLoaded"
+<tip-product-sub-group-find-form [lang]="lang()" *ngIf="productSubGroupFindForm.componentLoaded"
                                  (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
-<tip-route-code-find-form [lang]="vari[0]" *ngIf="routeCodeFindForm.componentLoaded"
+<tip-route-code-find-form [lang]="lang()" *ngIf="routeCodeFindForm.componentLoaded"
                           (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
-<tip-part-group-find-form [lang]="vari[0]" *ngIf="partGroupFindForm.componentLoaded"
+<tip-part-group-find-form [lang]="lang()" *ngIf="partGroupFindForm.componentLoaded"
                           (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
-<tip-factory-find-form [lang]="vari[0]" *ngIf="factoryFindForm.componentLoaded"
+<tip-factory-find-form [lang]="lang()" *ngIf="factoryFindForm.componentLoaded"
                        (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-commodity-find-form [lang]="vari[0]" *ngIf="commodityFindForm.componentLoaded"
+<tip-commodity-find-form [lang]="lang()" *ngIf="commodityFindForm.componentLoaded"
                          (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
-<tip-part-criticality-find-form [lang]="vari[0]" *ngIf="partCriticalityFindForm.componentLoaded"
+<tip-part-criticality-find-form [lang]="lang()" *ngIf="partCriticalityFindForm.componentLoaded"
                                 (onOkClicked)="partCriticalityFindFormGridClickOK($event)"></tip-part-criticality-find-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded"
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded"
                             (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 

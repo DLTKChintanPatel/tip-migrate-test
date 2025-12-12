@@ -36,7 +36,6 @@ export class CharManagementList extends CharManagementCommonController implement
     charManagementListService: CharManagementListService;
     domain: CharManagementDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GCharMangMentQueryDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -55,8 +54,6 @@ export class CharManagementList extends CharManagementCommonController implement
 
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -112,7 +109,7 @@ export class CharManagementList extends CharManagementCommonController implement
 
     getCharManagementListGridConfigs(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(self.gridListContainer);//Load default config from Grid Component
-        gridConfig.columns = this.charManagementListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.charManagementListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

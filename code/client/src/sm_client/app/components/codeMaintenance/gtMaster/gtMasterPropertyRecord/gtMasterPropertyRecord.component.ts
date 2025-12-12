@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -138,10 +138,6 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.navigateWithReload(this.stateName, {});
         } );
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
         });
@@ -166,7 +162,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -189,8 +185,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.sortableOptionsGTDrawer = {
             "stop":        () => {
                 this.updateGtType();
-            },
-        };
+            }};
         this.sortableOptionsCriticalView = {
             "stop":        () => {
                 this.updateGtType();
@@ -254,17 +249,13 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsContractView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsInventoryView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -335,11 +326,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID] || element.label);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID] || element.label);
                 this.focusId = element.id + "";
             }
         } else {
@@ -368,7 +359,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         }
 
         if (!this.domain.gtMaster.toolNum) {
-            this.showWarningMessageWithFocus(this.vari[0].TOOL_NUM_REQUIRED);
+            this.showWarningMessageWithFocus(this.lang().TOOL_NUM_REQUIRED);
             return false;
         }
 
@@ -1071,7 +1062,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });

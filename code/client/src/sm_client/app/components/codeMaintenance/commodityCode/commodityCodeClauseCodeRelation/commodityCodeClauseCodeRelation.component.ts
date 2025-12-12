@@ -47,7 +47,6 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: GCommCode;
-    vari: any[];
     readOnly: boolean;
     clauseList: GClauseCode[];
     clauseListMap: Map<string, GClauseCode> = new Map<string, GClauseCode>();
@@ -149,7 +148,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
             
             if (message) {
                 if (message.indexOf("exception") < 0) {
-                    message = this.vari[0][message];
+                    message = this.lang()[message];
                 }
                 this.showOkWarning(message);
 
@@ -194,7 +193,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
 
     commodityCodeClauseCodeRelationSetGridConfig (  ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
-        gridConfig.columns = this.commodityCodeClauseCodeRelationService.getListGridColumns( this.vari[0], this.clauseList );
+        gridConfig.columns = this.commodityCodeClauseCodeRelationService.getListGridColumns( this.lang(), this.clauseList );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -339,7 +338,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
                 };
                 this.commodityCodeClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.showOkWarning(warningMessage);
                     } else {
                         let found = false;
@@ -359,7 +358,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
                                     this.clauseCode = keyData.clauseCode;
                                     this.saveData(origBusinessUnit);
                                 } else if (count > 1) {
-                                    let warningMessage = this.vari[0].DUPLICATE_CLAUSE_CODE_RELATION;
+                                    let warningMessage = this.lang().DUPLICATE_CLAUSE_CODE_RELATION;
                                     let clickOkAction = () => {
                                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                         dataGrid.editCell(rowIndex, "clauseCode");
@@ -371,7 +370,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
                             }
                         }
                         if (!found) {
-                            let warningMessage = this.vari[0].INVALID_CLAUSE_CODE;
+                            let warningMessage = this.lang().INVALID_CLAUSE_CODE;
                             let clickOkAction = () => {
                                 let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                 dataGrid.editCell(rowIndex, "clauseCode");
@@ -398,7 +397,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
             };
             this.commodityCodeClauseCodeRelationService.saveUpdateCommodityCodeClauseCodeRelation(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.showOkWarning(warningMessage);
                 } else {
                     this.setRelationDataEdit(false);
@@ -413,7 +412,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     }
 
     triggerDeleteRelation() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if(response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -433,7 +432,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
             };
             this.commodityCodeClauseCodeRelationService.saveUpdateCommodityCodeClauseCodeRelation(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.showOkWarning(warningMessage);
                 } else {
                     this.setRelationDataEdit(false);
@@ -493,7 +492,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdit && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

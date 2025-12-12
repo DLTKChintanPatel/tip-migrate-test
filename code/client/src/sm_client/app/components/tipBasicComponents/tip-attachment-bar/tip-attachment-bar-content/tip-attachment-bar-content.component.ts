@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output , input} from '@angular/core';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 import { CommonModule } from '@angular/common';
@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
 })
 export class TipAttachmentBarContentComponent implements OnInit {
   @Input() attachments: ExtendedTipAttachment[];
-  @Input() vari: any[];
+  lang = input<any>();
   @Input() uniqueId: string;
   @Output() downloadAttachment = new EventEmitter<ExtendedTipAttachment>()
 
@@ -41,7 +41,7 @@ export class TipAttachmentBarContentComponent implements OnInit {
       title = attachment.filename.includes('file:///') ? attachment.filename.substring('file:///'.length) : attachment.filename;
       title += " - ";
     }
-    title += this.vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT
+    title += this.lang().CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT
     return title
   }
 

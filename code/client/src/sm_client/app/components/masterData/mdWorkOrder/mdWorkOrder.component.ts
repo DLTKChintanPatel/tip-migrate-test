@@ -79,7 +79,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         //As work order menu item can be accessed from both sfe and md
         //that's why if both the access is restricted, then redirect to the error state
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
         if (this.domain.accessType == "V") {
@@ -91,7 +91,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         // if ( this.userData.menuAccessMap.MDfrmWorkOrder953.accessType == "V" || !this.userData.menuAccessMap.MDfrmWorkOrder953.accessType ) {
         //     this.domain.screenIsViewOnly = true;
         //     if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
-        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+        //         this.warningMessage = this.lang().NOT_AUTHORIZED_ROUTING;
         //         this.navigate(['error'], { "data": this.warningMessage });
         //     }
         // }
@@ -203,7 +203,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                     }
                 });
         } else {
-            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(
                 (response) => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -358,8 +358,8 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     }
 
     reactiveWorkOrder(): void {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_ORDER);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().WORK_ORDER);
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -286,8 +286,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain, router: Router) {
         super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService, router);
-
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.updateNcTabUrls();
 
@@ -305,9 +303,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.subscriptionIdentifiers = [];
         this.thisContext = this;
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.ncWorkflowUpdated = false;
 
         // Needed for NC Report
@@ -330,9 +325,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         this.moduleName = "NC";
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
-		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
+		
 		this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
 			this.dataModified();
 		});
@@ -363,9 +356,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.clearProcessReportTypeLists();
         }
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
+        
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'CUSTOM_DATE_TIME_MODIFIED', () => {
             this.dataModified();
@@ -488,7 +479,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     saveLabelData(): void {
         if (!this.validateRequestData("Label")) {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_REQUEST, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.lang().INVALID_REQUEST, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         let ncDfctCSVData = this.prepParamsForCsv();
@@ -501,7 +492,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if ( data.message ) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_DFCT_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().NC_DFCT_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -940,7 +931,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         // Navigate back to the originating module (like IP Inspection)
                         let params = { "ncsn": null, "ncNumber": null, "ncStatus": null };
                         let stateToGo = this.domain.stateToReturn;
-                        const routePath = this.convertStateToRoute(stateToGo);
+                        const routePath = stateToGo;
                         this.navigate([routePath], params);
                         this.domain.stateToReturn = null;
                         this.domain.previousStateToReturn = null;
@@ -986,7 +977,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     childNcCreationDone() {
-        const routePath = this.convertStateToRoute(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState);
+        const routePath = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState;
         this.navigate([routePath], {});
     }
 
@@ -1181,7 +1172,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
                                 this.domain.isNcUpdating = false;
-                                const currentRoute = this.convertStateToRoute(this.tipSharedService.stateInfoService.getCurrentState());
+                                const currentRoute = this.tipSharedService.stateInfoService.getCurrentState();
                                 this.navigate([currentRoute], {});
                                 this.domain.setProcessEnabled(true);
                                 if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
@@ -1203,7 +1194,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     getForceReassignGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.forceReassignContainer);
-        gridConfig.columns = this.nonconformanceService.getForceReassignGridColumns(this.vari[0]);
+        gridConfig.columns = this.nonconformanceService.getForceReassignGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1441,7 +1432,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (this.splitBySerial) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
-            this.splitLabel = this.vari[0].SELECT_SERIAL_TO_SPLIT;
+            this.splitLabel = this.lang().SELECT_SERIAL_TO_SPLIT;
             this.splitGridData = lodash.cloneDeep(this.domain.getNcData().serialMaster);
             if (!this.splitGridConfig) {
                 this.splitGridConfig = this.getTraceableSplitGridConfig(false);
@@ -1453,7 +1444,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else if (this.splitByLot) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
-            this.splitLabel = this.vari[0].SELECT_TRACEABLE_TO_SPLIT;
+            this.splitLabel = this.lang().SELECT_TRACEABLE_TO_SPLIT;
             this.splitGridData = lodash.cloneDeep(this.domain.getNcData().serialMaster);
             if (!this.splitGridConfig) {
                 this.splitGridConfig = this.getTraceableSplitGridConfig(false);
@@ -1465,7 +1456,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else if (this.splitByLetter) {
             // prep and open serial/lot split
             this.splitSelectCount = 0;
-            this.splitLabel = this.vari[0].SELECT_LETTERS_TO_SPLIT;
+            this.splitLabel = this.lang().SELECT_LETTERS_TO_SPLIT;
             this.splitLetterData = this.prepareSplitLetterList();
             if (!this.splitLetterConfig) {
                 this.splitLetterConfig = this.getTraceableSplitGridConfig(true);
@@ -1566,32 +1557,32 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   this.vari[0].QUANTITY
+                "caption":   this.lang().QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   this.vari[0].SERIAL_NUMBER
+                "caption":   this.lang().SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   this.vari[0].LOT_CODE
+                "caption":   this.lang().LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   this.vari[0].DATE_CODE
+                "caption":   this.lang().DATE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   this.vari[0].HEAT_CODE
+                "caption":   this.lang().HEAT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceCode',
-                "caption":   this.vari[0].TRACE_CODE
+                "caption":   this.lang().TRACE_CODE
             }
         ];
         return columns;
@@ -1602,32 +1593,32 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 "alignment": 'center',
                 "dataField": 'lineQty',
-                "caption":   this.vari[0].QUANTITY
+                "caption":   this.lang().QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   this.vari[0].LETTER
+                "caption":   this.lang().LETTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'disposition',
-                "caption":   this.vari[0].DISPOSITION_CODE
+                "caption":   this.lang().DISPOSITION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'causeCode',
-                "caption":   this.vari[0].CAUSE_CODE
+                "caption":   this.lang().CAUSE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectCode',
-                "caption":   this.vari[0].DEFECT_CODE
+                "caption":   this.lang().DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   this.vari[0].DEFECT_LOCATION
+                "caption":   this.lang().DEFECT_LOCATION
             }
         ];
         return columns;
@@ -1685,7 +1676,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let selected = grid.getSelectedRowsData();
         // validate
         if (this.splitGridData.length == this.splitSelectCount) {
-            let message = this.vari[0].AT_LEAST_ONE_UNSELECTED;
+            let message = this.lang().AT_LEAST_ONE_UNSELECTED;
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockNc(this.domain.ncData.ncsn, false);
             return;
@@ -1705,9 +1696,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (selected.length > 1) {
             let message;
             if (this.splitBySerial) {
-                message = this.vari[0].SERIAL_TO_SINGLE_QUESTION;
+                message = this.lang().SERIAL_TO_SINGLE_QUESTION;
             } else {
-                message = this.vari[0].TRACEABLE_TO_SINGLE_QUESTION;
+                message = this.lang().TRACEABLE_TO_SINGLE_QUESTION;
             }
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1856,7 +1847,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let sm = nc.serialMaster.find( (item) => {
                 return item.transactSn == tsn;
             });
-            message = this.vari[0].SERIAL_SELECTED_CANNOT_BE_SPLIT;
+            message = this.lang().SERIAL_SELECTED_CANNOT_BE_SPLIT;
             let tname;
             if (sm.serialNumber) {
                 tname = sm.serialNumber;
@@ -1980,7 +1971,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.isFromChildNc = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData);
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     let stateToGo = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState;
-                    const routePath = this.convertStateToRoute(stateToGo);
+                    const routePath = stateToGo;
                     this.navigateWithReload(routePath, params);
                     if(this.domain.previousStateToReturn) {
                         this.domain.stateToReturn = this.domain.previousStateToReturn;
@@ -2017,7 +2008,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
 
             let params = {"ncsn": this.domain.partSerialModalParentNc, "fromPartSerialModal": true, "stateToReturn":  this.domain.stateToReturn};
-            const routePath = this.convertStateToRoute(stateToGo);
+            const routePath = stateToGo;
             this.navigate([routePath], params);
             this.domain.fromPartSerialModal = false;
             this.domain.partSerialModalParentNc = 0;
@@ -2037,7 +2028,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
             let stateToGo = this.domain.previousState;
-            const routePath = this.convertStateToRoute(stateToGo);
+            const routePath = stateToGo;
             this.navigate([routePath], params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC" && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
@@ -2058,7 +2049,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else {
             if ((this.domain.getNcData().ncRecord.modLinkFrom == "NC" || objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) && isNullOrUndefined(this.domain.parentncsn)) {
                 if (this.isEditingRecord()) {
-                    let message = this.vari[0]["UNSAVED_QUERIES"];
+                    let message = this.lang()["UNSAVED_QUERIES"];
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.domain.childNcNotSaved = true;
@@ -2071,7 +2062,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             } else if (this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = '/app/complainthandling/chidentification';
-                const routePath = this.convertStateToRoute(stateToGo);
+                const routePath = stateToGo;
             this.navigate([routePath], params);
             } else if (this.domain.parentncsn != null) {
                 this.navigateToParentNc(this.domain.parentncsn);
@@ -2098,7 +2089,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = {'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     let stateToGo = this.domain.stateToReturn;
-                    const routePath = this.convertStateToRoute(stateToGo);
+                    const routePath = stateToGo;
                     this.navigateWithReload(routePath, params);
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
@@ -2196,7 +2187,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     getKeyDataGridConfig(): TipGridConfig<NcKeyDataDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.keyDataGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.nonconformanceService.getKeyDataGridColumns(this.vari[0]);
+        gridConfig.columns = this.nonconformanceService.getKeyDataGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -2409,7 +2400,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     drilldownAssignedTo(): void {
-        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+        this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.domain.headerInfo.ncWhoResp,
             businessUnit: this.userData.businessUnit
@@ -2417,7 +2408,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     drilldownRevisedBy(): void {
-        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+        this.showInfoDrillDown(this.lang().REVISED_BY, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.domain.headerInfo.whoModified,
             businessUnit: this.userData.businessUnit
@@ -2703,88 +2694,88 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   this.vari[0].LETTER,
+                "caption":   this.lang().LETTER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   this.vari[0].LINE_NUMBER,
+                "caption":   this.lang().LINE_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'discLineQty',
-                "caption":   this.vari[0].DISC_LINE_QTY,
+                "caption":   this.lang().DISC_LINE_QTY,
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'discCauseCode',
-                "caption":   this.vari[0].DISC_CAUSE_CODE,
+                "caption":   this.lang().DISC_CAUSE_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'discDisposition',
-                "caption":   this.vari[0].DISC_DISPOSITION,
+                "caption":   this.lang().DISC_DISPOSITION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectCode',
-                "caption":   this.vari[0].DISC_DEFECT_CODE,
+                "caption":   this.lang().DISC_DEFECT_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectQty',
-                "caption":   this.vari[0].DISC_DEFECT_QTY,
+                "caption":   this.lang().DISC_DEFECT_QTY,
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   this.vari[0].DISC_DEFECT_LOCATION,
+                "caption":   this.lang().DISC_DEFECT_LOCATION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'complaintCode',
-                "caption":   this.vari[0].DISC_COMPLAINT_CODE,
+                "caption":   this.lang().DISC_COMPLAINT_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   this.vari[0].DISC_PROCESS_CODE,
+                "caption":   this.lang().DISC_PROCESS_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'corrCode',
-                "caption":   this.vari[0].CACO_CORR_CODE,
+                "caption":   this.lang().CACO_CORR_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'caCode',
-                "caption":   this.vari[0].CACO_CA_CODE,
+                "caption":   this.lang().CACO_CA_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dispCauseCode',
-                "caption":   this.vari[0].DISP_CAUSE_CODE,
+                "caption":   this.lang().DISP_CAUSE_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dispDisposition',
-                "caption":   this.vari[0].DISP_DISPOSITION,
+                "caption":   this.lang().DISP_DISPOSITION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dispLineQty',
-                "caption":   this.vari[0].DISP_LINE_QTY,
+                "caption":   this.lang().DISP_LINE_QTY,
             },
             {
                 "alignment": 'center',
                 "dataField": 'costOfQuality',
-                "caption":   this.vari[0].DISP_COST_OF_QUALITY,
+                "caption":   this.lang().DISP_COST_OF_QUALITY,
             },
             {
                 "alignment": 'center',
                 "dataField": 'physicalQty',
-                "caption":   this.vari[0].WCLS_PHYSICAL_QTY,
+                "caption":   this.lang().WCLS_PHYSICAL_QTY,
             }
         ];
         return columns;
@@ -2971,113 +2962,113 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 "alignment": 'center',
                 "dataField": 'receiverNumber',
-                "caption":   this.vari[0].RECEIVER_NUMBER,
+                "caption":   this.lang().RECEIVER_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.vari[0].PO_NUMBER,
+                "caption":   this.lang().PO_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption":   this.vari[0].PO_LINE,
+                "caption":   this.lang().PO_LINE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
                 "dataType":  'date',
-                "caption":   this.vari[0].DATE_RECEIVED,
+                "caption":   this.lang().DATE_RECEIVED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'transactionType',
-                "caption":   this.vari[0].TRANSACTION_TYPE,
+                "caption":   this.lang().TRANSACTION_TYPE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   this.vari[0].PROJECT,
+                "caption":   this.lang().PROJECT,
             },
             {
                 "alignment": 'center',
                 "dataField": 'poDistributionId',
-                "caption":   this.vari[0].PO_DISTRIBUTION_ID,
+                "caption":   this.lang().PO_DISTRIBUTION_ID,
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectId',
-                "caption":   this.vari[0].PROJECT_ID,
+                "caption":   this.lang().PROJECT_ID,
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskId',
-                "caption":   this.vari[0].TASK_ID,
+                "caption":   this.lang().TASK_ID,
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "caption":   this.vari[0].LOT_QUANTITY,
+                "caption":   this.lang().LOT_QUANTITY,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyOrdered',
-                "caption":   this.vari[0].QUANTITY_ORDERED,
+                "caption":   this.lang().QUANTITY_ORDERED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyDelivered',
-                "caption":   this.vari[0].QUANTITY_DELIVERED,
+                "caption":   this.lang().QUANTITY_DELIVERED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
-                "caption":   this.vari[0].QUANTITY_CANCELED,
+                "caption":   this.lang().QUANTITY_CANCELED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyOpen',
-                "caption":   this.vari[0].QUANTITY_OPEN,
+                "caption":   this.lang().QUANTITY_OPEN,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyAccepted',
-                "caption":   this.vari[0].QUANTITY_ACCEPTED,
+                "caption":   this.lang().QUANTITY_ACCEPTED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyRejected',
-                "caption":   this.vari[0].QUANTITY_REJECTED,
+                "caption":   this.lang().QUANTITY_REJECTED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyScrap',
-                "caption":   this.vari[0].QUANTITY_SCRAPPED,
+                "caption":   this.lang().QUANTITY_SCRAPPED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyMrb',
-                "caption":   this.vari[0].QUANTITY_MRB,
+                "caption":   this.lang().QUANTITY_MRB,
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyDestroyed',
-                "caption":   this.vari[0].QUANTITY_DESTROYED,
+                "caption":   this.lang().QUANTITY_DESTROYED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostMrpType',
-                "caption":   this.vari[0].HOST_MRP_TYPE,
+                "caption":   this.lang().HOST_MRP_TYPE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostLastImportDate',
-                "caption":   this.vari[0].HOST_LAST_IMP_DATE,
+                "caption":   this.lang().HOST_LAST_IMP_DATE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   this.vari[0].HOST_ORGANIZATION,
+                "caption":   this.lang().HOST_ORGANIZATION,
             }
         ];
         return columns;
@@ -3265,17 +3256,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if(dateAndAssgnToList.length > 0 || assignToList.length > 0  || dateList.length > 0){
 
             if(dateAndAssgnToList.length > 0){
-                validationMessage +=  this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage +=  this.lang().DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                       + dateAndAssgnToList.toString() + "\n" ;
             }
 
             if(assignToList.length > 0){
-                validationMessage += this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                      + assignToList.toString() + "\n";
             }
 
             if(dateList.length > 0 ){
-                validationMessage += this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
                                     + dateList.toString() + "\n" ;
             }
 
@@ -3527,7 +3518,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
                     this.domain.isNcCreating = false;
-                    this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
+                    this.warningMessage = this.lang().NC_REQUIRES_SERIAL_NUMBERS;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("NC_REQUIRES_SERIAL_NUMBERS"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }

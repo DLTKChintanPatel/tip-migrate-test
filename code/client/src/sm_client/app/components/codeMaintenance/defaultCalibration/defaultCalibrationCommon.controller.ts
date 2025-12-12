@@ -21,8 +21,8 @@ export class DefaultCalibrationCommonController extends BaseComponentController 
 
     checkGoingToStateToSaveModifiedData (transitionInfo?: StateTransitionInfo) {
         let goingToState = transitionInfo.goingToState;
-        if ( goingToState == "app.specificcalibration.specificcalibrationdetail"
-            || goingToState == "app.specificcalibration.specificcalibrationreview" ) {
+        if ( goingToState == "/app/specificcalibration/specificcalibrationdetail"
+            || goingToState == "/app/specificcalibration/specificcalibrationreview" ) {
             return false;
         }
         return true;

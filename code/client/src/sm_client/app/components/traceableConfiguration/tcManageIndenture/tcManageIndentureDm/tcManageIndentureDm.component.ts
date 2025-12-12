@@ -62,7 +62,7 @@ export class TcManageIndentureDmComponent extends TcManageIndentureCommmonContro
 
     getDmListGridConfig () : TipGridConfig<any>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.tcManageIndentureDmService.getTcDmListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcManageIndentureDmService.getTcDmListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

@@ -4,24 +4,24 @@
         <div class="col-md-8 col-xs-12">
             <button id='locationToFactoryRelationResultButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()" 
                 (click)="insertMultipleRelation()">
-                {{vari[0].INSERT_MULTIPLE}}
+                {{lang().INSERT_MULTIPLE}}
             </button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='locationToFactoryRelationResultButton2' class="btn" [attr.title]="vari[0].NEW" [disabled]="disabledCreateRelation()"
+                <button id='locationToFactoryRelationResultButton2' class="btn" [attr.title]="lang().NEW" [disabled]="disabledCreateRelation()"
                     (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='locationToFactoryRelationResultButton3' class="btn" [attr.title]="vari[0].DELETE" [disabled]="disabledDeleteRelation()"
+                <button id='locationToFactoryRelationResultButton3' class="btn" [attr.title]="lang().DELETE" [disabled]="disabledDeleteRelation()"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='locationToFactoryRelationResultButton4' class="btn" [attr.title]="vari[0].SAVE" [disabled]="disableSaveRelation()"
+                <button id='locationToFactoryRelationResultButton4' class="btn" [attr.title]="lang().SAVE" [disabled]="disableSaveRelation()"
                     (click)="saveButtonClicked()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='locationToFactoryRelationResultButton5' class="btn" [attr.title]="vari[0].CANCEL" [disabled]="disableSaveRelation()"
+                <button id='locationToFactoryRelationResultButton5' class="btn" [attr.title]="lang().CANCEL" [disabled]="disableSaveRelation()"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -40,7 +40,7 @@
                     {templateName: 'factoryCodeViewTemplate', template: factoryCodeViewTemplate},
                     {templateName: 'factoryCodeEditTemplate', template: factoryCodeEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -73,5 +73,5 @@
 </ng-template>
 
 <tip-factory-find-form *ngIf="factoryFindForm.componentLoaded"
-    [lang]="vari[0]" (onOkClicked)="factoryFindFormGridClickOK($event)">
+    [lang]="lang()" (onOkClicked)="factoryFindFormGridClickOK($event)">
 </tip-factory-find-form>

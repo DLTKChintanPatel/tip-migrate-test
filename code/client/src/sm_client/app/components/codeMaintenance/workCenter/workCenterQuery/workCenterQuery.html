@@ -4,24 +4,24 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='workCenterQueryCheckbox1' text="{{vari[0].INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
+                    <dx-check-box id='workCenterQueryCheckbox1' text="{{lang().INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.queryData.usingChildren"></dx-check-box>
                 </span>
                 <label>
-                    <dx-check-box id='workCenterQueryCheckbox2' [(value)]="domain.active" text="{{ vari[0].ACTIVE }}"
-                        (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:0')" >
+                    <dx-check-box id='workCenterQueryCheckbox2' [(value)]="domain.active" text="{{ lang().ACTIVE }}"
+                        (focus)="helpModalListener(lang().ACTIVE, 'Active_Status', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:0')" >
                     </dx-check-box>
                 </label>
-                <button id='workCenterQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{vari[0].CLEAR}}</button>
-                <button id='workCenterQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{vari[0].OK}}</button>
+                <button id='workCenterQueryButton1' class="btn btn-md btn-primary" (click)="clearQuery()">{{lang().CLEAR}}</button>
+                <button id='workCenterQueryButton2' class="btn btn-md btn-primary" (click)="queryData()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vari[0].WORK_CENTER}}</label>
+                <label>{{lang().WORK_CENTER}}</label>
                 <input id='workCenterQuery1' type="text" maxlength="30" class="form-control uppercase" list="workCenterMRUList" [(ngModel)]="domain.queryData.workCenter" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].WORK_CENTER, 'Work_Center', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:1')" >
+                (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:1')" >
                 <datalist id="workCenterMRUList">
                     <option *ngFor="let workCenterMRUData of workCenterMRUValues" [value]="workCenterMRUData"></option>
                 </datalist>
@@ -31,9 +31,9 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label>{{vari[0].DESCRIPTION}}</label>
+                <label>{{lang().DESCRIPTION}}</label>
                 <input id='workCenterQuery2' type="text" maxlength="255" class="form-control" [(ngModel)]="domain.queryData.wcDesc" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:2')" >
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'b71f4b223f0b4ea49f12d62744aea32c6a67bdcbe32f4a87d135a2ac2b245c8b:2')" >
             </div>
         </div>
     </div>

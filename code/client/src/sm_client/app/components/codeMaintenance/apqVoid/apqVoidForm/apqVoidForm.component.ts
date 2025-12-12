@@ -41,7 +41,6 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
-    vari: any[];
     readOnly: boolean;
     segmentRecord: any;
     viewOnly: boolean;
@@ -279,7 +278,7 @@ export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDe
     }
 
     confirmVoid() {
-        let warningMessage = this.vari[0].APQ_VOID_WARNING;
+        let warningMessage = this.lang().APQ_VOID_WARNING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

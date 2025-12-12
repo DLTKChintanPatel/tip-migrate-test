@@ -165,7 +165,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 let found = this.allRelatedSegmentList.find(row1 => row1.elementId == row.elementId && row1.origBusinessUnit == row.businessUnit);
                 if (found) {
                     if (found.rstatus == "I") {
-                        let warningMessage = this.vari[0].INACTIVE_RELATED_SEGMENT_EXISTS;
+                        let warningMessage = this.lang().INACTIVE_RELATED_SEGMENT_EXISTS;
                         warningMessage = warningMessage.replace("%1%", row.label);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                             if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -259,7 +259,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
 
     listGetGridConfig(): TipGridConfig<ItemMasterRelSegmentDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.relatedSegmentListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.itemMasterRelatedSegmentsService.getRelatedSegmentsListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterRelatedSegmentsService.getRelatedSegmentsListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -384,7 +384,7 @@ export class ItemMasterRelatedSegments extends ItemMasterCommonController implem
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

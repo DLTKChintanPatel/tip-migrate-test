@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild , input} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
 import * as lodash from 'lodash';
@@ -176,7 +176,7 @@ export class TipAttachmentBarComponent implements OnChanges {
     @Input() settings: TipAttachmentSettings;
     // So far only viewing doc property will be updated by this output.
     @Output() settingsChange = new EventEmitter<TipAttachmentSettings>();
-    @Input() vari: any
+    lang = input<any>()
 
     @Output() saveAttachmentGrp = new EventEmitter<TipAttachmentBarSaveAttachmentGrpEvent>()
 
@@ -259,8 +259,8 @@ export class TipAttachmentBarComponent implements OnChanges {
         }
         attachmentBars[0].attachmentService.updateDmWhereUsedList(req).subscribe(data => {
           if (data.message) {
-            let message: string = attachmentBars[0].vari[0][data.message];
-            attachmentBars[0].attachmentService.showGenericErrorInModal(message ?? data.message, attachmentBars[0].vari);
+            let message: string = attachmentBars[0].lang()[data.message];
+            attachmentBars[0].attachmentService.showGenericErrorInModal(message ?? data.message, attachmentBars[0].lang());
           }
         });
       }

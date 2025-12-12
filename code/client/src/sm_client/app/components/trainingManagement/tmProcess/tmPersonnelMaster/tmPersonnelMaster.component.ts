@@ -160,7 +160,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
             .subscribe(data => {
                 $log.info('saveOrUpdatePersonnelMaster: ', data);
                 if (data && data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
@@ -208,7 +208,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                         .subscribe(data => {
                             $log.info('saveOrUpdatePersonnelMaster: ', data);
                             if (data && data.message) {
-                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
@@ -241,7 +241,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     loadTmPmHistoryData() {
-        let fromScreen = this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.personnelmaster" ? "TM_PM" : "TM_PM_BUM";
+        let fromScreen = this.tipSharedService.stateInfoService.getCurrentState() == "/app/trainingmanagement/tmpersonnelmaster/personnelmaster" ? "TM_PM" : "TM_PM_BUM";
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.pisn > 0) {
             let params: TmPersonnelMasterAuditRequestDTO = {
                 "pisn":                this.domain.currentSelectedRecord.pisn,
@@ -251,7 +251,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
             this.tmPersonnelMasterService.getTmPmHistoryList(params).subscribe(data =>{
                 if (data && data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if(data) {
                     let gridData: TmPersonnelAudit[] | TmPersonnelBumAudit[] = [];
@@ -290,9 +290,9 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     getTmPmHistoryGridConfig(fromScreen: string): TipGridConfig<TmPersonnelBumAudit | TmPersonnelAudit> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmPmHistoryListGridContainer); //Load default config from Grid Component
         if (fromScreen == "TM_PM") {
-            gridConfig.columns = this.tmPersonnelMasterService.getTmPmRecHistoryListGridColumns(this.vari[0]);
+            gridConfig.columns = this.tmPersonnelMasterService.getTmPmRecHistoryListGridColumns(this.lang());
         } else if (fromScreen == "TM_PM_BUM") {
-            gridConfig.columns = this.tmPersonnelMasterService.getTmPmBumHistoryListGridColumns(this.vari[0]);
+            gridConfig.columns = this.tmPersonnelMasterService.getTmPmBumHistoryListGridColumns(this.lang());
         }
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -378,7 +378,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     areNavigationButtonsHidden(): boolean {
-        return this.tipSharedService.stateInfoService.getCurrentState() == "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist";
+        return this.tipSharedService.stateInfoService.getCurrentState() == "/app/trainingmanagement/tmpersonnelmaster/tmpersonnelmasterlist";
     }
 
     setDataOnNavigation(data: TipNavigationEvent): void {

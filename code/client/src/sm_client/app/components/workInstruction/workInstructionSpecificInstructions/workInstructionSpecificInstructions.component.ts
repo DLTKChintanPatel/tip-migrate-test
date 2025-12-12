@@ -85,9 +85,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     onConstructor(): void {
         this.domain.allAttachmentBars = [];
-        if ( !this.vari ) {
-            this.initLanguage( );
-        }
 
         if (!this.domain.workInstructions.specificInstructionsHeader) {
             this.domain.workInstructions.specificInstructionsHeader = null;
@@ -287,7 +284,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         showModal('#generalWorkInstructionDataWarningModal');
                     } else {
                         this.domain.customDataCaptureView = [];
@@ -510,7 +507,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     generalWorkSpecInstructionWarningModalClickOK(): void {
-        if (this.warningMessage == this.vari[0].PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING) {
+        if (this.warningMessage == this.lang().PLEASE_ENTER_A_VALID_ROUTE_CODE_ROUTING_NUMBER_COMBINATION_BEFORE_CONTINUING) {
             setTimeout(()=> {
                 $('#workInstructionSpecificInstructionRouteCode').focus();
             }, 200);
@@ -518,7 +515,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     deleteSpecificInstruction(): void {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.requestServerToDeleteSpecificInstruction();

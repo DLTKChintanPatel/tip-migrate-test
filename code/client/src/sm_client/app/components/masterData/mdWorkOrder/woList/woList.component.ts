@@ -10,7 +10,7 @@ import { TipGridConfig,TipGridConfigPreparationParams } from "src/sm_client/app/
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOListService } from "./woList.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
@@ -77,13 +77,12 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     ngAfterViewInit(): void {
 
        this.woListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woListGridContainer, this.woListGridGenericName,this.woListGridComponent.getGridInstance());
-       if ( this.vari ) { 
-        this.woListGridConfig = this.listGetGridConfig();
-        } else {   
+       if (isObjectNullOrEmpty(this.lang())) {   
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.woListGridConfig = this.listGetGridConfig();
             })
+        } else {
+            this.woListGridConfig = this.listGetGridConfig();
         }
         if (!isNullOrEmpty(this.domain.query.businessUnit) || !isNullOrUndefined(this.domain.query.businessUnit) || this.domain.isGridUninitializedAfterRecordCreation) {
             this.setupGrid(); 
@@ -162,7 +161,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     }
     listGetGridConfig ( ): TipGridConfig<WorkOrderQueryResultMod> {
         let gridConfig = this.woListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams()); //Load default config from Grid Component
-        gridConfig.columns = this.woListService.getListGridColumns( this.vari[0], this.domain.isBUOracleERPIntegrated );
+        gridConfig.columns = this.woListService.getListGridColumns( this.lang(), this.domain.isBUOracleERPIntegrated );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -287,7 +286,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         let dataGrid = this.woListGridComponent.getGridInstance();
         let selectedWorkOrderList = dataGrid.getSelectedRowsData();
         if (this.clearExisting == false && isNullOrEmpty(this.sfeWoPriority)) {
-            let warnMessage = this.vari[0].PLEASE_MAKE_A_SELECTION_BEFORE_CONTINUING;
+            let warnMessage = this.lang().PLEASE_MAKE_A_SELECTION_BEFORE_CONTINUING;
             this.tipSharedService.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('#sfeWoPriorityId');
             });
@@ -375,9 +374,9 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     }
     buildAdditionalGridColumns() {
         let dataGrid = this.woListGridComponent.getGridInstance();
-        let columns = this.woListService.getListGridColumns(this.vari[0],this.domain.isBUOracleERPIntegrated);
+        let columns = this.woListService.getListGridColumns(this.lang(),this.domain.isBUOracleERPIntegrated);
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }

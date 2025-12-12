@@ -16,14 +16,14 @@ export class SampleMethodToSampleSizeCommonController extends BaseComponentContr
     }
 
     navToFormViewTab(): void {
-        this.router.navigate(['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizeformview']);
+        this.navigate(['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizeformview']);
     }
 
     navToQueryTab(): void {
-        this.router.navigate(['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizequery']);
+        this.navigate(['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizequery']);
     }
 
     navToListTab(): void {
-        this.router.navigate(['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizelist']);
+        this.navigate(['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizelist']);
     }
 }

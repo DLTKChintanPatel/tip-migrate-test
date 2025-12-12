@@ -27,7 +27,6 @@ export class ContractToLocationRelationList extends ContractToLocationRelationCo
     contractToLocationRelationListService: ContractToLocationRelationListService;
     domain: ContractToLocationRelationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralContractDataDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -45,7 +44,6 @@ export class ContractToLocationRelationList extends ContractToLocationRelationCo
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONTRACT_TO_LOCATION_GRID_GENERIC_NAME;
         this.domain = contractToLocationRelationDomain;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -55,7 +53,7 @@ export class ContractToLocationRelationList extends ContractToLocationRelationCo
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<NcGeneralContractDataDTO, ContractToLocationRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.contractToLocationRelationListService.getListGridColumns(this.vari[0]),
+            this.contractToLocationRelationListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

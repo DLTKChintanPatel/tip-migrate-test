@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild , input} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -112,7 +112,7 @@ export type LinkedCaRecordCreateDataInfo = {
 })
 export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit {
 
-	@Input() vari: any;
+	lang = input<any>();
 	@Output() cancelCreationUnlock = new EventEmitter();
 
 	@ViewChild('caTypeModal', { static: false }) caTypeModal: ElementRef;
@@ -143,25 +143,6 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 	
-	protected convertStateToRoute(state: string): string {
-		if (!state) {
-			return '/app/corrective-action/identification'; // Default fallback
-		}
-		
-		// Convert corrective action states
-		const stateMap: { [key: string]: string } = {
-			'app.correctiveaction.caidentification': '/app/corrective-action/identification',
-			'app.correctiveaction.cacausecorrectiveaction': '/app/corrective-action/cause-corrective-action',
-			'app.correctiveaction.cadiscrepancy': '/app/corrective-action/discrepancy',
-			'app.correctiveaction.caapprovals': '/app/corrective-action/approvals',
-			'app.correctiveaction.caclosure': '/app/corrective-action/closure',
-			'app.correctiveaction.cataskplan': '/app/corrective-action/task-plan',
-			'app.correctiveaction.calist': '/app/corrective-action/list'
-		};
-		
-		// Return mapped route or convert dots to slashes as fallback
-		return stateMap[state] || state.replace('app.', '/app/').replace(/\./g, '/');
-	}
 
 	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private stateInfoService: StateInfoService, router: Router) {
   		this.router = router;
@@ -230,7 +211,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	getLetterDataGridConfig(): TipGridConfig<LinkedCaCreationLineLetterType> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.letterDataGridContainer);
-		gridConfig.columns = this.getLetterDataGridColumns(this.vari[0], this.params.letterFieldName);
+		gridConfig.columns = this.getLetterDataGridColumns(this.lang(), this.params.letterFieldName);
 		gridConfig.selection = {
 			"mode": "multiple"
 		};
@@ -244,7 +225,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			this.selectedLetters = rows;
 			this.initCA();
 		} else {
-			this.tipSharedService.messageDialogBoxService.show(this.vari[0].AT_LEAST_ONE_ROW, MESSAGE_DIALOG_BOX.OK);
+			this.tipSharedService.messageDialogBoxService.show(this.lang().AT_LEAST_ONE_ROW, MESSAGE_DIALOG_BOX.OK);
 		}
 	}
 
@@ -543,7 +524,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.router.navigate([this.convertStateToRoute('app.correctiveaction.caidentification')], { queryParams: { 
+		this.tipSharedService.navigationService.navigate(['/app/correctiveaction/caidentification'],  { 
 				"caType": caType, 
 				"caReturnState": this.stateInfoService.getCurrentState(),
 				"fromModule": this.parentModule, 
@@ -551,7 +532,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 				"isCreateFromOtherMod": true, 
 				"flowOverItemMasterDataSegments": true,
 				"stateToReturnFromParent": this.params.stateToReturnFromParent
-			}});
+			});
 
 	}
 
@@ -641,7 +622,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	getCaTypeListGridConfigs(): TipGridConfig<CaType> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.caTypeGridContainerLinkedCa);
-		gridConfig.columns = this.getCaTypeListGridColumns(this.vari[0]);
+		gridConfig.columns = this.getCaTypeListGridColumns(this.lang());
 		gridConfig.columnAutoWidth = true;
 		gridConfig.wordWrapEnabled = true;
 		gridConfig.editing = {

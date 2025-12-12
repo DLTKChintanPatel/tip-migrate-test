@@ -89,7 +89,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
 
     getListGridConfigs(): TipGridConfig<TmTrainingClassRecord> {
         let gridConfig: TipGridConfig<TmTrainingClassRecord> = GridComponent.getGridDefaultConfig(this.tmTrainingClassListGridContainer);///Load default config from Grid Component
-        gridConfig.columns = this.classSchedulingListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.classSchedulingListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

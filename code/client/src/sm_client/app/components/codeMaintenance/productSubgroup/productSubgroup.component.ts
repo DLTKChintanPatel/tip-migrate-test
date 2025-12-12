@@ -28,8 +28,6 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(productSubgroupService: ProductSubgroupService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super('productSubgroupQuery', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService, router);
@@ -37,12 +35,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.productSubgroupService = productSubgroupService;
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
-
-        if ( !this.vari ) {
-            this.initLanguage( );
-        }
     }
 
     ngOnInit() {

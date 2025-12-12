@@ -100,9 +100,6 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes('serialnumassignments')) {
             this.initializeVariables();
@@ -339,7 +336,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 super.cleanup();
                 if (this.domain.dataChanged && !transitionInfo.goingToState.includes("serialnumassignments")) {
                     doLogout = false;
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

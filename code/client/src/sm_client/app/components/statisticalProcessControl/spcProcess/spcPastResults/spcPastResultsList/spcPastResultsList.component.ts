@@ -90,7 +90,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     getGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.spcPastResultsGridContainer);
-        gridConfig.columns = self.spcPastResultsListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.spcPastResultsListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

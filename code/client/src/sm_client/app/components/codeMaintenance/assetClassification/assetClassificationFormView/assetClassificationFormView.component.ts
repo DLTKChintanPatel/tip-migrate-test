@@ -29,7 +29,6 @@ export class AssetClassificationFormView extends BaseComponentController impleme
     domain: AssetClassificationDomain;
     navigationService: NavigationService;
     record: GtToolClass;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
@@ -53,7 +52,7 @@ export class AssetClassificationFormView extends BaseComponentController impleme
 
     validationCheck() {
         if (!this.record.toolClass || !this.record.toolClass.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_CLASSIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_CLASSIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('toolClass');
             });
             return true;
@@ -77,8 +76,8 @@ export class AssetClassificationFormView extends BaseComponentController impleme
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetClassification: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().ASSET_CLASSIFICATION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
@@ -99,7 +98,7 @@ export class AssetClassificationFormView extends BaseComponentController impleme
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

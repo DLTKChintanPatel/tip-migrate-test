@@ -78,7 +78,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         if (this.modalParams.isTraceControlled) {
             let dataGrid = this.riTransactAuditGrid.getGridInstance();
             let state = dataGrid.state();
-            let gridColumns = this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.vari[0], this.modalParams.riSetup);
+            let gridColumns = this.riAuditTrailService.getRiTransactAuditTrailListGridColumns(this.lang(), this.modalParams.riSetup);
 
             dataGrid.option("columns", gridColumns as Column[]);
             dataGrid.state(state);
@@ -120,7 +120,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     getRiIdentAuditGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.riIdentAuditGridContainer);
-        gridConfig.columns = self.riAuditTrailService.getRiIdentAuditTrailListGridColumns(self.vari[0]);
+        gridConfig.columns = self.riAuditTrailService.getRiIdentAuditTrailListGridColumns(self.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
@@ -167,7 +167,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     getRiTransactAuditGridConfig(self) {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.riTransactAuditGridContainer);
-        gridConfig.columns = self.riAuditTrailService.getRiTransactAuditTrailListGridColumns(self.vari[0]);
+        gridConfig.columns = self.riAuditTrailService.getRiTransactAuditTrailListGridColumns(self.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;

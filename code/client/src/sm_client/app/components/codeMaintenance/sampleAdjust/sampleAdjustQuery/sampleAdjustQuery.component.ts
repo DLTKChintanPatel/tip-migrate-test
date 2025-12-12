@@ -32,7 +32,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class SampleAdjustQuery extends BaseComponentController {
     sampleAdjustQueryService: SampleAdjustQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: SampleAdjustDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,7 +44,6 @@ export class SampleAdjustQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = sampleAdjustDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

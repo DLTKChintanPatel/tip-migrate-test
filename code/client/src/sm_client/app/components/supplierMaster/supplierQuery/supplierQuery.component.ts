@@ -105,16 +105,14 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
         this.smListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.smListGridContainer, 
             this.smListGenericName, this.getGridInstance());
 
-        if (this.vari) {
-            this.smListGridConfig = this.getListGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.smListGridConfig = this.getListGridConfig();
             });
+        } else {
+            this.smListGridConfig = this.getListGridConfig();
         }
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.smListGridConfig = this.getListGridConfig();
         });
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
@@ -129,10 +127,10 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
 
     getListGridConfig(): TipGridConfig<SupplierListResultDTO> {
         let gridConfig = this.smListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
+        gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.lang(), this.userData.activateSupplierBySiteCode);
         gridConfig.toolbar = this.smListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, () => this.openPivotGrid()));
         return gridConfig;
     }
     
@@ -149,8 +147,8 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     buildAdditionalGridColumns(): TipGridColumn[] {
-        const columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.vari[0], this.userData.activateSupplierBySiteCode);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(), 
+        const columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.lang(), this.userData.activateSupplierBySiteCode);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), this.getGridInstance(), 
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;

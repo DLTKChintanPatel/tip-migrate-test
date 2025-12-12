@@ -3,11 +3,11 @@
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
             <div class="col-md-3">
-                <label>{{vari[0].WAREHOUSE}}</label>
+                <label>{{lang().WAREHOUSE}}</label>
             </div>
             <div class="col-md-5">
                 <input id='warehouse1' type="text" class="form-control" readonly [value]="(domain.newRecord || !domain.currentSelectedRecord.warehouse) ? '' : domain.currentSelectedRecord.warehouse" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].WAREHOUSE, 'Warehouse', 'ec4115b8cda26f4677fb12114bd76e75ca35b9002449f4cf1345cda94bd15d12:0')" >
+                (focus)="helpModalListener(lang().WAREHOUSE, 'Warehouse', 'ec4115b8cda26f4677fb12114bd76e75ca35b9002449f4cf1345cda94bd15d12:0')" >
             </div>
         </div>
         <div class="col-md-8 col-sm-8">
@@ -34,7 +34,7 @@
                 <button id='warehouseButton9' class="btn btn-primary" title="Reactivate"
                     [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit || domain.readOnly"
                     [hidden]="!domain.currentSelectedRecord.rstatus || domain.currentSelectedRecord.rstatus != 'I'"
-                    (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }}</button>
+                    (click)="reactivateSelectedRecord()"> {{ lang().REACTIVATE }}</button>
             </div>
         </div>
     </div>
@@ -43,7 +43,7 @@
             <ul class="nav nav-tabs" role="tablist">
                 <li role="presentation" routerLinkActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy" [hidden]="tabInfo.name == 'partnumber' && !showPartNumberRelation">
                     <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" [routerLink]="[tabInfo.url]" role="tab">
-                        {{vari[0][tabInfo.title]}}
+                        {{lang()[tabInfo.title]}}
                     </a>
                 </li>
             </ul>

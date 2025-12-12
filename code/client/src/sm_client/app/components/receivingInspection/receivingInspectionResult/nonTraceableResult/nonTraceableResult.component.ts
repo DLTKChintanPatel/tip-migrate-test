@@ -297,7 +297,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.loadRIResultUILayout();
         this.setEditorConfigForLotRes();
         this.setEditorConfigForScopeFai();
-        this.bomPartRevGridConfig = this.getBomPartRevisionGrid(this.vari[0]);
+        this.bomPartRevGridConfig = this.getBomPartRevisionGrid(this.lang());
         this.failedCriteriaListGridConfig = this.getFailedCriteriaListGridConfigs();
 
         this.RiResultControllerFunctionalities();
@@ -382,7 +382,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     getListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.RINonTraceableResultGridContainer);
-        gridConfig.columns = self.nonTraceableResultService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.nonTraceableResultService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -815,8 +815,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
             "bindValue":           "locationAccept",
             "ngChangeEvent":       this.valueChanged.bind(this),
-            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
-        }
+            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this)}
     ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
             [ ...this.inspectedQuantityView, ...this.quantityView, ...this.criticalView ].forEach(element => {
@@ -853,10 +852,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "riParametersDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
 
-        GridHelper.updateGridColumns(this.RINonTraceableResultGrid, this.nonTraceableResultService.getListGridColumns(this.vari[0]));
+        GridHelper.updateGridColumns(this.RINonTraceableResultGrid, this.nonTraceableResultService.getListGridColumns(this.lang()));
     }
 
     // change events for quantity view
@@ -1211,17 +1210,13 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         };
         if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsInspQualityView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsQualityView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -1238,8 +1233,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     clickConfiguration() {
         let params = {
             "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-            "businessUnit":   this.userData.businessUnit,
-        };
+            "businessUnit":   this.userData.businessUnit};
         return firstValueFrom(this.nonTraceableResultService.getConfigurationForNonTraceableRI( params )).then( data =>{
             if ( data.message ) {
                 if ( data.message == "NO_RECORD_FOUND" ) {
@@ -1255,7 +1249,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         "snSetup":        this.snSetup,
                         "snPwadmin":      this.snPwadmin,
                         "accessType":     "E",
-                        "stateToReturn":  "app.receivinginspection.nontraceableresult"
+                        "stateToReturn":  "/app/receivinginspection/nontraceableresult"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
                         this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail'], params);
@@ -1302,12 +1296,12 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
         let self = this;
-        this.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+        this.defaultOperationWarningMessage = self.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
         this.getUserPreference().then(() => {
             if (self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited) {
                 showModal(this.warningMessYesNoUseDefaultOperation.nativeElement);
-                self.defaultOperationWarningMessage = self.vari[0].USE_DEFAULT_OPERATION_CODE_FOR_TC;
+                self.defaultOperationWarningMessage = self.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
             } else if (self.enableDefaultOperationCodeForNewTC) {
                 self.useDefaultOpCode(true);
             } else if (!self.enableDefaultOperationCodeForNewTC) {
@@ -1351,10 +1345,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
-                    this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.partRevWarningMessage = this.lang().NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     showModal(this.noTcBomWarningMessYesNo.nativeElement);
                 } else if (data.message == "SINGLE_TC_BOM_FOUND") {
-                    this.partRevWarningMessage = this.vari[0].SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
+                    this.partRevWarningMessage = this.lang().SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
                     this.partRevWarningMessage = this.partRevWarningMessage.replace("%1%", this.configurationPartRev);
                     showModal(this.singleTcBomWarningMessYesNo.nativeElement);
                 } else if (data.message == "MULTIPLE_TC_BOM_FOUND") {
@@ -1394,8 +1388,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     getUserPreference() {
         let params = {
-            "loginId": this.userData.loginId,
-        };
+            "loginId": this.userData.loginId};
         return  firstValueFrom(this.nonTraceableResultService.getUserPref(params)).then(result => {
             if (result.ldata) {
                 let userPrefdata = JSON.parse(result.ldata);
@@ -1440,7 +1433,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (!useTraceableBomConfirmed) {
             if (this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T') {
                 showModal(this.warningMessYesNoUseTraceableBom.nativeElement);
-                this.warningMessage = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
+                this.warningMessage = this.lang().DO_YOU_WANT_TO_USE_BOM;
                 return;
             }
         }
@@ -1462,18 +1455,18 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             if (data.message) {
                 if (data.message == "INVALID_OPERATION_CODE") {
                     if (self.snSetup.operationValidate === 'V' || self.snSetup.operationValidate === 'N') {
-                        self.validationWarningMessage = self.vari[0].WARNING_ENTER_VALID_OPERATION_CODE;
+                        self.validationWarningMessage = self.lang().WARNING_ENTER_VALID_OPERATION_CODE;
                         self.tccData.operationCode = "";
                         self.operationCodeField = true;
                         showModal(this.validationWarningMess.nativeElement);
                     }
                     if (self.snSetup.operationValidate === 'L') {
-                        self.validationWarningMessage = self.vari[0].SOFT_OPERATION_CODE_YES_NO;
+                        self.validationWarningMessage = self.lang().SOFT_OPERATION_CODE_YES_NO;
                         self.operationCodeField = true;
                         showModal(this.validationWarningMessYesNo.nativeElement);
                     }
                 } else if (data.message == "NO_TRACEABLE_BOM_FOR_PN") {
-                    self.validationWarningMessage = self.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
+                    self.validationWarningMessage = self.lang().NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     self.NO_TRACEABLE_BOM_FOR_PN = true;
                     showModal(this.validationWarningMessYesNo.nativeElement);
                 } else {
@@ -1548,7 +1541,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (this.getInspStatus() == 'C') {
             this.actuallyViewSpcPastResults();
         } else {
-            this.messageDialogBoxService.show(this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            this.messageDialogBoxService.show(this.lang().INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
                 if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.actuallyViewSpcPastResults();
                 }
@@ -1577,8 +1570,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.isConfigurationCreated = false;
         let params = {
             "receiverNumber": this.domain.currentSelectedRI.receiverNum,
-            "businessUnit":   this.userData.businessUnit,
-        };
+            "businessUnit":   this.userData.businessUnit};
 
         firstValueFrom(this.nonTraceableResultService.getConfigurationForNonTraceableRI( params )).then( data =>{
             if ( data.message ) {

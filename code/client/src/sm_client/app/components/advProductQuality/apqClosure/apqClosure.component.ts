@@ -33,8 +33,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { TipValidationTypeInfoComponent } from '../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 interface ApqClosureApqRecord extends ExtendedApqRecord {
-    closureComment?: string,
-}
+    closureComment?: string}
 
 @Component({
 	selector: 'apq-closure',
@@ -50,8 +49,7 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
         TipUiSortableComponent,
         TipInfoDrilldownComponent,
         TipValidationTypeInfoComponent
-    ],    
-  })
+    ]})
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqClosureApqRecord;
     generalView: TipQaUiElement[] = [];
@@ -176,14 +174,14 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "apqTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
     initializeUILayout(): void {
         this.loadUILayout().then(() => {
             this.initUISortingOptions();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.generalView);
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             if (this.isFromUIConfig) {
@@ -272,10 +270,10 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     removeFieldsFromAdminDrawerView() {
         let removableFields = this.getRemovableFieldsFromAdminDrawer();
-        let removeElement = this.adminDrawerView.find(item => Object.keys(removableFields).includes(item.id));
-        let index = this.adminDrawerView.indexOf(removeElement);
+        let removeElement = this.adminDrawerView().find(item => Object.keys(removableFields).includes(String(item.id)));
+        let index = this.adminDrawerView().indexOf(removeElement);
         if (!isNullOrEmpty(removeElement) && index > -1) {
-            this.adminDrawerView.splice(index, 1);
+            this.adminDrawerView.update(list => list.toSpliced(index, 1));
             this[removableFields[removeElement.id]].push(removeElement);
         }
     }
@@ -319,7 +317,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     processUILayoutString(uiLayoutObj) {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
-        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView, this.generalView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView(), this.generalView ]);
         let viewList = [ 'adminDrawerView', 'generalView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
@@ -337,7 +335,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
     
     getCombinedArrayOfAllSection(): TipQaUiElement[][] {
-        return [ this.adminDrawerView, this.generalView ];
+        return [ this.adminDrawerView(), this.generalView ];
     }
 
     initializeApqClosureFields(): void {
@@ -347,7 +345,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
         let uiLayoutString = stringifyWithCircularReference(uiLayout);
@@ -362,7 +360,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -374,7 +372,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     drilldownRevisedBy() {
-        this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
@@ -468,7 +466,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [];
+        this.adminDrawerView.set([]);
         this.generalView = [
             {
                 "id":                      "whoModified",
@@ -543,7 +541,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             }
         ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
-            uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+            uiLayoutUtils.disableValidationIcons(this.adminDrawerView());
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {

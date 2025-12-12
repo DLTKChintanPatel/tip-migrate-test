@@ -28,7 +28,7 @@ import { NCApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservi
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { GApprGroupsToLoginRel } from "src/sm_client/app/common/dataservice/domain/gApprGroupsToLoginRel.model";
-import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { NcSortApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncSortApprovalRequestDTO.model";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
@@ -154,13 +154,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	ngAfterViewInit(): void {
 		this.setEditorConfig();
 		this.loadData();
-		if (this.vari) {
-			this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
-		} else {
+		if (isObjectNullOrEmpty(this.lang())) {
 			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-				this.vari = this.tipSharedService.angularDataService.returnLanguage();
 				this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
 			});
+		} else {
+			this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
 		}
 	}
 
@@ -188,7 +187,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 						this.setIsStatusViewOnly(false);
 						if (data.lockedBy != this.userData.loginId) {
                             this.isStatusViewOnly = true;
-							let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+							let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
 							this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						}
 					} else {
@@ -204,7 +203,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.activate();
         } else {
             if (this.domain.isNcUpdating || this.domain.isNcCreating) {
-				this.showNcApprovalsWarning(this.vari[0].SAVE_IDENTIFICATION_FIRST);
+				this.showNcApprovalsWarning(this.lang().SAVE_IDENTIFICATION_FIRST);
             }
         }
     }
@@ -261,7 +260,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
         if (!this.userData.menuAccessMap.NCtsApprovals349) {
-			this.tipSharedService.messageDialogBoxService.show(this.vari[0].NOT_AUTHORIZED_NC_WA, this.enums.MESSAGE_DIALOG_BOX.OK);
+			this.tipSharedService.messageDialogBoxService.show(this.lang().NOT_AUTHORIZED_NC_WA, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (this.userData.menuAccessMap.NCtsApprovals349.accessType == "E") {
             this.setIsStatusViewOnly(false);
         } else if (this.userData.menuAccessMap.NCtsApprovals349.accessType == "V") {
@@ -295,7 +294,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     getApprovalsGridConfig(): TipGridConfig<NcAppr> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncApprovalsGridContainer);
-        gridConfig.columns = this.ncApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncApprovalsService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -501,7 +500,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 // Clear flag if processing doesn't proceed
                 this.isProcessing = false;
                 if (processButtonPressed) {
-                    this.warningMessage = this.vari[0].ALL_RECORDS_MUST_BE_APPROVED;
+                    this.warningMessage = this.lang().ALL_RECORDS_MUST_BE_APPROVED;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -579,8 +578,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.ncApprovalsService.getApprovalData(params)
                 .subscribe(appData => {
                     if (appData.message) {
-                        if (this.vari[0][appData.message]) {
-                            this.warningMessage = this.vari[0][appData.message];
+                        if (this.lang()[appData.message]) {
+                            this.warningMessage = this.lang()[appData.message];
                         } else {
                             this.warningMessage = appData.message;
                         }
@@ -605,7 +604,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer);
-        gridConfig.columns = this.ncApprovalsService.getLoginIdGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncApprovalsService.getLoginIdGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -677,9 +676,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                             // Clear flag on error
                             this.isProcessing = false;
-                            this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
+                            this.warningMessage = this.lang().DISPOSITION_PREVENT_CLOSURE_ON_WCL;
                             this.showNcApprovalsWarning();
-                        } else if (data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        } else if (data.message.includes(this.lang().A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                             // Clear flag on error
                             this.isProcessing = false;
                             this.warningMessage = data.message;
@@ -691,12 +690,12 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         } else {
                             // Clear flag on error
                             this.isProcessing = false;
-                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                            this.warningMessage = this.lang().COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                             this.showNcApprovalsWarning();
                         }
                     } else {
                         if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                            this.warningMessage = this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
+                            this.warningMessage = this.lang().IP_MOD_LINK_CAN_NOT_BE_COMPLETED;
                             this.showNcApprovalsWarning();
                         }
                         let reqParams: NonconformanceGetRequestDTO = {
@@ -774,7 +773,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.lang()[message];
                 }
                 this.showNcApprovalsWarning();
             } else {
@@ -924,7 +923,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
                         } else if (data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL") {
-                            let warningMessage = this.vari[0][data.message];
+                            let warningMessage = this.lang()[data.message];
                             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
@@ -996,8 +995,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.ncApprovalsService.getApprovalData(params)
             .subscribe(appData =>  {
                 if (appData.message) {
-                    if (self.vari[0][appData.message]) {
-                        self.warningMessage = self.vari[0][appData.message];
+                    if (self.lang()[appData.message]) {
+                        self.warningMessage = self.lang()[appData.message];
                     } else {
                         self.warningMessage = appData.message;
                     }
@@ -1110,7 +1109,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(this.selectedRowData.presp, "REJ");
                         } else if (data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL") {
-                            let warningMessage = this.vari[0][data.message];
+                            let warningMessage = this.lang()[data.message];
                             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
@@ -1268,7 +1267,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             };
             this.ncApprovalsService.getSupplierDefaultContacts(params).subscribe(data =>{
                 if (data.message) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.showNcApprovalsWarning();
                 } else {
                     this.domain.defaultContacts = [];
@@ -1302,7 +1301,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].TRANSACTED_BY, {
+                this.showInfoDrillDown(this.lang().TRANSACTED_BY, {
 					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 					drilldownValue: data.approvedby,
 					businessUnit: data.businessUnit
@@ -1316,7 +1315,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.showInfoDrillDown(this.vari[0].RESP_FOR_APPROVAL, {
+                this.showInfoDrillDown(this.lang().RESP_FOR_APPROVAL, {
 					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
 					drilldownValue: data.presp,
 					businessUnit: data.businessUnit

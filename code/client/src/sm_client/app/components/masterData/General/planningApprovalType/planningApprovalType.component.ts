@@ -70,10 +70,10 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
     deleteOrReactiveRecord(btnName) {
         let warningMessage;
         if (btnName == 'Delete') {
-            warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         } else {
-            warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-            warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_APPROVAL_TYPE);
+            warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+            warningMessage = warningMessage.replace("%1%", this.lang().PLANNING_APPROVAL_TYPE);
         }
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
@@ -87,8 +87,8 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
                         .deleteOrReactivateApprovalType(params).subscribe(response2 => {
                             if (response2.message) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
-                                let warningMessage = this.vari[0][response2.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_APPROVAL_TYPE);
+                                let warningMessage = this.lang()[response2.message];
+                                warningMessage = warningMessage.replace("%1%", this.lang().PLANNING_APPROVAL_TYPE);
                                 this.messageDialogBoxService.show(warningMessage,
                                     this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {

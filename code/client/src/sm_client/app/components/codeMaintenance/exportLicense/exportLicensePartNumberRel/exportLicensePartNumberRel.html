@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div role="tabpanel" class="tab-pane active white-bk" id="tab_factoryCodeToLocation">
         <div class="row ">
             <div class="col-md-12">
@@ -13,7 +13,7 @@
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
                     <button id='exportLicensePartNumberRelButton3' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="disabledCreateRelation()"
-                (click)="openPartNumberFindForm(null, false, false, true)">{{vari[0].INSERT_MULTIPLE}}</button> 
+                (click)="openPartNumberFindForm(null, false, false, true)">{{lang().INSERT_MULTIPLE}}</button> 
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
                         {templateName: 'partNumberViewTemplate', template: partNumberViewTemplate},
                         {templateName: 'partNumberEditTemplate', template: partNumberEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -62,7 +62,7 @@
                         {templateName: 'lowerPartNumberViewTemplate', template: lowerPartNumberViewTemplate},
                         {templateName: 'lowerPartNumberEditTemplate', template: lowerPartNumberEditTemplate},
                     ]"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -119,12 +119,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].BOM_PART_REV}}</h5>
+                <h5 class="modal-title text-center">{{lang().BOM_PART_REV}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4"> 
-                        <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                        <label>{{lang().UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
                         <input id='exportLicensePartNumberRel1' type="text" class="form-control" maxlength = "20" [ngModel]="BOMPartRevRowSelectedData.ulPartRev" readonly name="none" autocomplete="off">
@@ -133,7 +133,7 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <label>{{vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
+                        <label>{{lang().INFO_SELECT_PART_REV_FROM_LIST}}</label>
                     </div>
                 </div>
                 <br/>
@@ -146,17 +146,17 @@
                             [results]="snBOMUpperList"
                             [stateGenericName]="bomPartRevListGenericName"
                             [gridHelper]="bomPartRevListGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='exportLicensePartNumberRelButton6' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="cancelPartRevSelectOrLowerLevelAdd()">{{vari[0].CANCEL}}</button>
-                <button id='exportLicensePartNumberRelButton7' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="getAllLowerLevelPartList()">{{vari[0].OK}}</button>
+                <button id='exportLicensePartNumberRelButton6' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="cancelPartRevSelectOrLowerLevelAdd()">{{lang().CANCEL}}</button>
+                <button id='exportLicensePartNumberRelButton7' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="getAllLowerLevelPartList()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>

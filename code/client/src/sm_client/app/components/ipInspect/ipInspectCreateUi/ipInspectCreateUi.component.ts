@@ -34,7 +34,7 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         TipUiSortableComponent,
         TipValidationTypeInfoComponent,
         TipZoomMemoFormComponent
-    ],})
+    ]})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
     ipIdentService: ipInspectCreateUiService;
     iptypeparamsdomain: IpTypeParamsDomain;
@@ -96,7 +96,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "iptypeparamsdomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -534,8 +534,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSource":     this.domain.inspectDetails.ipRec,
-                "bindValue":      "ipsn",
-            },
+                "bindValue":      "ipsn"},
             {
                 "id":                "inspStatus",
                 "elementType":       "input",
@@ -574,8 +573,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "commRefNum",
                 "ngClickEventName":  "openCommodityFind",
-                "ngChangeEventName": "valChanged",
-            },
+                "ngChangeEventName": "valChanged"},
             {
                 "id":                "productGroup",
                 "elementType":       "searchableinput",
@@ -602,8 +600,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "productSubgroup",
                 "ngClickEventName":  "openProdSubGroupFind",
-                "ngChangeEventName": "valChanged",
-            },
+                "ngChangeEventName": "valChanged"},
             {
                 "id":                "currentOperation",
                 "elementType":       "input",
@@ -767,8 +764,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "ngClickEventName":        "findSuper",
                 "ngChangeEventName":       "valChanged",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownWorkSupervisor",
-            },
+                "drilldownClickEventName": "drilldownWorkSupervisor"},
             {
                 "id":                "mfgProcessRef",
                 "elementType":       "input",
@@ -846,7 +842,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             return firstValueFrom(this.ipIdentService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -950,7 +946,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });

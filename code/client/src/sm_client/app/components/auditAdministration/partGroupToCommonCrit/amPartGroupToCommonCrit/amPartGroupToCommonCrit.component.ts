@@ -45,7 +45,6 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     newPartGroupToCommonCritRecord: AmPgrpToCrit;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -120,7 +119,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -172,7 +171,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.partGuoupToCommCritRelationGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.partGroupToCommonCritFormViewService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.partGroupToCommonCritFormViewService.getListGridColumns(this.lang());
 
         gridConfig['height'] = 500;
 
@@ -245,7 +244,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                     // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
                     if (currentCritCodes.includes(args.value)) {
-                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                        this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         e.row.data.critCode = args.value;
@@ -333,7 +332,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
             const hasDuplicate = selectedCriterias.some(crit => currentCritCodes.includes(crit.critCode));
 
             if (hasDuplicate) {
-                this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                this.warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
@@ -433,7 +432,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
