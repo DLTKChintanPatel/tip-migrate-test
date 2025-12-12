@@ -36,7 +36,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { StandardToolUsedHistoryObj } from 'src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryObj.model';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { Subscription } from 'rxjs';
 import { LinkedNcCreationParams, LinkedNcCreationParentRecordType, LinkedNcEmittedEventsType, TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
@@ -189,13 +189,12 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     ngAfterViewInit(): void {
         this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
         this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.stdToolNumHistoryDataGrid.getGridInstance());
-        if ( this.vari ) {
-            this.stdToolNumGridConfig = this.getListGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.stdToolNumGridConfig = this.getListGridConfig();
             });
+        } else {
+            this.stdToolNumGridConfig = this.getListGridConfig();
         }
         this.setAttachmentSettings();
         this.setEditorConfig();
@@ -210,8 +209,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.domain.recordEdited = false;
         this.completeLabel = this.domain.gtType.calScreenDesc ?  (this.domain.gtType.calScreenDesc + " " + this.getVariMessage('COMPLETE')) : this.getVariMessage('COMPLETE');
         this.downloadOptions = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
         ];
         this.reportType = this.downloadOptions[0];
         this.loadData();
@@ -380,7 +379,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     getListGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.stdToolNumGridContainer);
-        gridConfig.columns = this.gtResultsService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtResultsService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

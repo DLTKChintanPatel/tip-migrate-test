@@ -25,7 +25,6 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
     riSpecificCriteriaListService: RiSpecificCriteriaListService;
     domain: RiSpecificCriteriaDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -37,7 +36,6 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_SPECIFIC_CRITERIA_LIST_GENERIC_NAME;
         this.domain = riSpecificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -48,7 +46,7 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiCriteria, RiSpecificCriteriaDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riSpecificCriteriaListService.getListGridColumns(this.vari[0]), 
+            this.riSpecificCriteriaListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
@@ -70,7 +68,7 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
             };
             return firstValueFrom(this.riSpecificCriteriaListService.getSpecificCriteriaList(params)).then(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

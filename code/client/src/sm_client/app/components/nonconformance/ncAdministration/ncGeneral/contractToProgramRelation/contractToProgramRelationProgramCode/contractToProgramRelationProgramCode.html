@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            <button id='contractToProgramRelationProgramCodeButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="isCreateRelationDisabled()" (click)="openProgramFindForm()">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='contractToProgramRelationProgramCodeButton1' class="btn btn-md btn-sm btn-primary" title="Insert Multiple" [disabled]="isCreateRelationDisabled()" (click)="openProgramFindForm()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -37,7 +37,7 @@
                     {templateName: 'programCodeViewTemplate', template: programCodeViewTemplate},
                     {templateName: 'programCodeEditTemplate', template: programCodeEditTemplate},
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -66,6 +66,6 @@
 </ng-template>
 
 <tip-program-find-form 
-    [lang]="vari[0]" (onOkClicked)="findFormOkClicked($event)"> 
+    [lang]="lang()" (onOkClicked)="findFormOkClicked($event)"> 
 </tip-program-find-form>
 

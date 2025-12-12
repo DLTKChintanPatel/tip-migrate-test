@@ -73,7 +73,7 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
             };
             this.riSpecificCriteriaUsageService.getRiCriteriaUsageList(params).subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.riSpecificCriteriaUsage = data.criteriaUsageList;
@@ -84,7 +84,7 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
 
     getRiSpecificCriteriaUsageGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riSpecificCriteriaUsageGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaUsageService.getRiSpecificCriteriaUsageGridColumns( this.vari[0] );
+        gridConfig.columns = this.riSpecificCriteriaUsageService.getRiSpecificCriteriaUsageGridColumns( this.lang() );
         gridConfig.editing = {
             mode:           'cell',
             allowUpdating:  false

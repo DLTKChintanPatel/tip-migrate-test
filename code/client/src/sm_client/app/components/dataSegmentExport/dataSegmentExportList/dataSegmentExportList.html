@@ -4,7 +4,7 @@
         <div class="col-xs-12">
             <tip-query-builder 
                 [queryBuilderConfig]="domain.queryArg" 
-                [lang]="vari[0]"
+                [lang]="lang()"
                 (query)="queryData($event)">
             </tip-query-builder>
         </div>
@@ -34,7 +34,7 @@
                 [stateGenericName]="dataSegmentExportListGridGenericName"
                 [results]="domain.dataSegmentExportListGridData"
                 [gridHelper]="dataSegmentExportListGridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid >
         </div>
     </div>

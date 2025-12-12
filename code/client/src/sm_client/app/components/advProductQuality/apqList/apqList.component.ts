@@ -11,7 +11,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
@@ -179,19 +179,18 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
     ngAfterViewInit(): void {
         this.apqListGridHelper = new GridHelper(this.angularDataService, this.apqListGridContainer, this.apqListGenericName, this.apqListGrid.getGridInstance());
-        if ( this.vari ) {
-            this.apqListGridConfig = this.getListGridConfig(this.vari);
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
-                this.apqListGridConfig = this.getListGridConfig(this.vari);
+                this.apqListGridConfig = this.getListGridConfig();
             } );
+        } else {
+            this.apqListGridConfig = this.getListGridConfig();
         }
     }
 
-    getListGridConfig ( vari ) {
+    getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqListGridContainer, true);
-        gridConfig.columns = this.apqListService.getListGridColumns( vari[0] );
+        gridConfig.columns = this.apqListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -286,7 +285,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             "location": "after",
             "widget":   "dxButton",
             "options":  {
-                "hint":    this.vari[0].REFRESH,
+                "hint":    this.lang().REFRESH,
                 "icon":    "refresh",
                 "onClick": () => {
                     this.refreshData();
@@ -373,7 +372,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             addon = this.apqListGridData[0].additionalFields;
         }
 
-        let columns = this.apqListService.getListGridColumns(this.vari[0]);
+        let columns = this.apqListService.getListGridColumns(this.lang());
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();
@@ -422,10 +421,10 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     addOrRemoveTaskPlanColumns(columns) {
         let dataGrid = this.apqListGrid.getGridInstance();
         if (isNullOrUndefined(columns) || columns.length == 0) {
-            columns = this.apqListService.getListGridColumns(this.vari[0]);
+            columns = this.apqListService.getListGridColumns(this.lang());
         }
         if (this.domain.showTaskPlanningDetail) {
-            columns = columns.concat(this.apqListService.getTaskPlanColumns(this.vari[0]));
+            columns = columns.concat(this.apqListService.getTaskPlanColumns(this.lang()));
         }
 
         let state = dataGrid.state();

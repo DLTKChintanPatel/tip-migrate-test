@@ -76,8 +76,7 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
         this.isAddingApprovalGroupRelation = true;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -130,7 +129,7 @@ export class RskTypeRelApprovalGroup extends RskTypeCommonController implements 
     }
 
     getGridConfig(): TipGridConfig<RskTypeApprGroupRelDTO> {
-        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns: TipGridColumn[] = this.relationService.getGridColumns(this.lang());
         let gridConfig: TipGridConfig<RskTypeApprGroupRelDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<RskTypeApprGroupRelDTO,
             RskTypeDomain, RskTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 

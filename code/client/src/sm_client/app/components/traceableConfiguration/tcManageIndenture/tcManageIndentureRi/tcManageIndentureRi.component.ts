@@ -69,7 +69,7 @@ export class TcManageIndentureRiComponent extends TcManageIndentureCommmonContro
 
     getIpListGridConfig () : TipGridConfig<RiRecord>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.tcManageIndentureRiService.getTcRiListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcManageIndentureRiService.getTcRiListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

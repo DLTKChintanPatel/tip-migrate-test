@@ -176,8 +176,8 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     reactivateSelectedRecord(): void {
-        let warningMessage: string = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PART_NUMBER);
+        let warningMessage: string = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().PART_NUMBER);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -187,7 +187,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     deleteSelectedRecord(): void {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -264,7 +264,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     saveRecord(): void {
         if (this.domain.headerData.manufacturingPlanRequired == 'T' && !this.domain.headerData.planningApprovalType) {
-            this.warningMessage = this.vari[0].PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE_TO_BE_USED_AS_THE_DEFAULT_FOR_THE_MANUFACTURING_PLAN;
+            this.warningMessage = this.lang().PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE_TO_BE_USED_AS_THE_DEFAULT_FOR_THE_MANUFACTURING_PLAN;
             this.showWarningMessage(this.warningMessage).then(() => {
                 this.setFocusOnPlanningApprovalType();
             });
@@ -303,30 +303,30 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 this.itemMasterService.createOrUpdateItemMaster(params).subscribe(data => {
                     if (data.message) {
                         if (data.message == "ITEM_MASTER_RECORD_NOT_FOUND") {
-                            this.showWarningMessage(this.vari[0][data.message]);
+                            this.showWarningMessage(this.lang()[data.message]);
                         } else if (data.message == "BUSINESS_UNIT_BLANK") {
-                            this.showWarningMessage(this.vari[0][data.message]);
+                            this.showWarningMessage(this.lang()[data.message]);
                         } else if (data.message.includes("SN_MATCH_PATTERN")) {
-                            this.showWarningMessage(this.vari[0][data.message]).then(() => {
+                            this.showWarningMessage(this.lang()[data.message]).then(() => {
                                 this.domain.dispatchEvent('ERROR_ON_SAVE', data.message);
                             });
                         } else if (data.message.includes("ENTER_START_SN")) {
-                            this.showWarningMessage(this.vari[0][data.message]).then(() => {
+                            this.showWarningMessage(this.lang()[data.message]).then(() => {
                                 this.domain.dispatchEvent('ERROR_ON_SAVE', data.message);
                             });
                         } else if (data.message.includes("ENTER_SN_FORMAT")) {
-                            this.showWarningMessage(this.vari[0][data.message]).then(() => {
+                            this.showWarningMessage(this.lang()[data.message]).then(() => {
                                 this.domain.dispatchEvent('ERROR_ON_SAVE', data.message);
                             });
                         } else if (data.message.includes("ENTER_VALID_WO_DASH_NUMBER")) {
-                            this.showWarningMessage(this.vari[0][data.message]).then(() => {
+                            this.showWarningMessage(this.lang()[data.message]).then(() => {
                                 this.domain.dispatchEvent('ERROR_ON_SAVE', data.message);
                                 setTimeout(() =>this.doFocus("dashNumSuff"), 0);
                             });
                         } else if (data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
                             let key = data.message.substr(0, 45);
                             let variable = data.message.substr(-1);
-                            let message = this.vari[0][key];
+                            let message = this.lang()[key];
                             if (variable == 'A') {
                                 message = message.replace('%1%', 'Active');
                             } else if (variable == 'I') {
@@ -454,7 +454,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     getUpdateTcBomGridConfig(): TipGridConfig<SnLowerLevelByPnDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.updateTcBomGridContainer);
-        gridConfig.columns = this.itemMasterService.getUpdateTcBomListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterService.getUpdateTcBomListGridColumns(this.lang());
         gridConfig.height = 400;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -668,15 +668,15 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     }
 
     drilldownRevisedBy(): void {
-        this.showInfoDrilldownFrom(this.currentHoldRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentHoldRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownHeldBy(): void {
-        this.showInfoDrilldownFrom(this.currentHoldRecord.whoHeld, this.vari[0].HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentHoldRecord.whoHeld, this.lang().HELD_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownReleasedBy(): void {
-        this.showInfoDrilldownFrom(this.currentHoldRecord.whoReleased, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.currentHoldRecord.whoReleased, this.lang().RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type): void {

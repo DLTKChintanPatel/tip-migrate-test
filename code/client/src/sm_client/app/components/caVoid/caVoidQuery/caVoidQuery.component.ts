@@ -46,7 +46,6 @@ import { FormsModule } from '@angular/forms';
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     caVoidQueryService: CaVoidQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -70,8 +69,6 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.domain = caVoidDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.defaultUiFields();
         this.domain.queryData.statusList = this.buildStatusList();
         this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
@@ -104,7 +101,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 params.caStatus = [ this.domain.queryData.caStatus ];
             }
         } else {
-            this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
+            this.warningMessage = this.lang().MUST_SELECT_STATUS;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }

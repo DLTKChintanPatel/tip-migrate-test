@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   })
 export class CaTaskPlanTemplate extends BaseComponentController {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -37,8 +36,6 @@ export class CaTaskPlanTemplate extends BaseComponentController {
         this.domain = caTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
-
         // Initialize domain in constructor to prevent data clearing issues
         this.domain.onBusinessUnitUpdated(this.userData);
     }

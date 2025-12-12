@@ -34,14 +34,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.domain.selectedListRow = {} as ExtendedRiCommCrit;
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.vari = this.angularDataService.returnLanguage();
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.domain.requiredToolsList = [];
-		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
         this.getRiSetup();
         this.gridCanEdit = false;
         this.isCritCreated = false;
@@ -70,7 +63,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     checkIfUnsavedDataAvailable(): boolean {
         if (this.domain.recordModfied) {
-            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.warningMessage = this.lang().SAVE_DATA_WARNING;
             this.showOkWarningMessage(this.warningMessage);
             return true;
         }
@@ -163,7 +156,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 			if (data.message) {
 				this.showOkWarningMessage(data.message);
 			} else if (this.domain.riSetup.reqCritApproval != 'T' || data.isValid === true) {
-				let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+				let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
 				this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
 					.then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -171,7 +164,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 						}
 					});
 			} else {
-				let warningMessage = this.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+				let warningMessage = this.lang().USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
 				this.showOkWarningMessage(this.getVariMessage(warningMessage).replace("%1%", this.domain.riSetup.approvalGroup));
 			}
 		});

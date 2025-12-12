@@ -28,7 +28,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class SfeWorkOrderPriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
         this.domain = sfeWorkOrderPriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

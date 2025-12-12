@@ -1,8 +1,8 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{lang.FIND_DEFECT_LOCATION}}" >
+<find-form [lang]="lang()"  modalTitle="{{lang()?.FIND_DEFECT_LOCATION}}" >
 
     <div query (keyup)="$event.keyCode == 13 && findDefectLocation()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="clickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="clickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="findDefectLocation()" >
         </find-form-button-row>
         <br>
@@ -10,7 +10,7 @@
         <div id="findDefectLocationQuery" class="tabcontent white-bk" style="display: block;">
             <div class="row">
                 <div class="col-sm-3">
-                    <label for="DefectLocation">{{lang.DEFECT_LOCATION}}</label>
+                    <label for="DefectLocation">{{lang()?.DEFECT_LOCATION}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='defectLocationFindForm1' type="text" class="form-control input-sm " list="defectLocationMRUList" [(ngModel)]="findFormData.defectLocation"  name="none" autocomplete="off" capitalize="true"/>
@@ -21,7 +21,7 @@
             </div>  
             <div class="row">
                 <div class="col-sm-3">
-                    <label for="DefectLocation">{{lang.DESCRIPTION}}</label>
+                    <label for="DefectLocation">{{lang()?.DESCRIPTION}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='defectLocationFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findFormData.description"  autocomplete="off"  name="none"/>
@@ -32,10 +32,10 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && defectLocationGridClickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="clickCancel()"
             (onOkClicked)="defectLocationGridClickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
         <!-- <find-form-text-attachment></find-form-text-attachment>-->
     </div>
 

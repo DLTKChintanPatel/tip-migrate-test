@@ -79,7 +79,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     }
 
     loadTraceableElementGrid() {
-        this.riTraceableElementSelectGridConfig = this.getTraceableElementGridConfig(this.vari[0]);
+        this.riTraceableElementSelectGridConfig = this.getTraceableElementGridConfig(this.lang());
         this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
         this.riTraceableSelectGridData = lodash.cloneDeep(this.uniqueTraceableElementList);
     }

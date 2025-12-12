@@ -12,6 +12,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { WOPickListService } from "./woPickList.service";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'work-order-pick-list',
@@ -67,13 +68,12 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
         this.woPickListGridContainer = 'woPickListGridContainer';
         this.woPickListGridCanEdit = this.gridCanEdit;
         
-        if ( this.vari ) {
-            this.woPickListGridConfig = this.listGetGridConfig( );
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain,  'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.woPickListGridConfig = this.listGetGridConfig();
             } );
+        } else {
+            this.woPickListGridConfig = this.listGetGridConfig( );
         }
 
         this.loadPickList();
@@ -107,7 +107,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
     
     listGetGridConfig (): TipGridConfig<GWorkOrdersPickList> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woPickListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woPickListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.woPickListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

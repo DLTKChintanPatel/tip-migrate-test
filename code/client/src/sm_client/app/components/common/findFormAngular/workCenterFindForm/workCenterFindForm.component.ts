@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,7 @@ import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservi
 })
 
 export class WorkCenterFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<WorkCenterFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -72,17 +72,17 @@ export class WorkCenterFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'workCenter',
-                caption:   this.lang.WORK_CENTER,
+                caption:   this.lang()?.WORK_CENTER,
             },
             {
                 alignment: 'center',
                 dataField: 'wcDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption:   this.lang()?.DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -105,7 +105,7 @@ export class WorkCenterFindFormComponent implements OnInit {
 
         this.angularDataService.findWorkCenterListFindForm(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.workCenterList;  

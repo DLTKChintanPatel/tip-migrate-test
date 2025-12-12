@@ -27,7 +27,6 @@ import { CommonModule } from '@angular/common';
 export class CommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     commodityToCommonCritService: CommodityToCommonCritService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CommodityToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class CommodityToCommonCrit extends BaseComponentController implements On
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.commodityToCommonCritService = commodityToCommonCritService;
-        this.vari = this.angularDataService.returnLanguage();
         this.uiRouter = tipSharedService.navigationService;
     }
 
@@ -57,8 +55,8 @@ export class CommodityToCommonCrit extends BaseComponentController implements On
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_TO_COMMON_CRIT);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().COMMODITY_TO_COMMON_CRIT);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

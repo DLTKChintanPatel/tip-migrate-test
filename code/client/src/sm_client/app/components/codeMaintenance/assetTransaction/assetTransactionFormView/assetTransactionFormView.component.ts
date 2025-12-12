@@ -119,7 +119,7 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
                 };
                 self.assetTransactionComponent.saveData(params);
             } else {
-                self.warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI; //ENTER_CATEGORY_CODE;
+                self.warningMessage = self.lang().PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI; //ENTER_CATEGORY_CODE;
                 self.warningMessOkClickAction = () => {
                     setTimeout(() => {
                         this.doFocus("toolNum");
@@ -194,8 +194,8 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
     }
 
     updateCheckInOutMemo(fromInComment) {
-        this.updateCommentsHeader = fromInComment ? this.vari[0].ADDITIONAL_CHECK_IN_COMMENTS :
-            this.vari[0].ADDITIONAL_CHECK_OUT_COMMENTS;
+        this.updateCommentsHeader = fromInComment ? this.lang().ADDITIONAL_CHECK_IN_COMMENTS :
+            this.lang().ADDITIONAL_CHECK_OUT_COMMENTS;
         this.fromInComments = fromInComment;
         this.updateComments = '';
         showModal('#updateCommentsModal');

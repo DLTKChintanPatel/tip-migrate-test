@@ -73,7 +73,7 @@ export class TcManageIndentureRoutingComponent extends TcManageIndentureCommmonC
 
     getIpListGridConfig () : TipGridConfig<WorkOrderOperationsResponseDTO>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.tcManageIndentureRoutingService.getTcRoutingListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcManageIndentureRoutingService.getTcRoutingListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'

@@ -30,7 +30,6 @@ import { CommonModule } from '@angular/common';
 export class Stockroom extends BaseComponentController implements OnInit, OnDestroy{
     stockroomService: StockroomService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: StockroomDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -46,7 +45,6 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.stockroomService = stockroomService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -60,8 +58,8 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].STOCKROOM);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().STOCKROOM);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -92,8 +90,8 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
                 // TODO: Fix hlog usage - $log.info('deleteStockRoom: ', data);
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().STOCK_ROOM);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

@@ -54,7 +54,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class RiDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy{
     riDefaultCriteriaService: RiDefaultCriteriaService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiDefaultCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -130,7 +129,6 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riDefaultCriteriaService = riDefaultCriteriaService;
-        this.vari = this.angularDataService.returnLanguage();
         // this.uiRouter = tipSharedService.navigationService;
     }
 
@@ -362,7 +360,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 this.dependentListPopulateDefault();
                 this.oldClassification = this.critRecord.classification;
             } else {
-                this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                this.warningMessage = this.lang().CLASSCODE_REQUIRED_1916;
                 this.okExecute = "classCodeReset";
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
             }
@@ -422,7 +420,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         this.critRecord.instText = this.removeHeadAndBodyTagsFromHTML(this.critRecord.instText);
         if (this.domain.recordCreationInProcess) {
             if (!this.critRecord.critCode || this.critRecord.critCode.trim() == '') {
-                this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                this.warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -550,7 +548,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     methodChanged() {
         if (this.critRecord.planCode == "1916") {
             if (!this.critRecord.classification || !this.getFieldValue("classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList)) {
-                this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
+                this.warningMessage = this.lang().CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 return;
@@ -815,21 +813,21 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         let isValid = true;
         if (this.critRecord.planCode == '1916' && !this.critRecord.classification) {
             isValid = false;
-            this.warningMessage = this.vari[0].ENTER_CLASSIFICATION_CODE;
+            this.warningMessage = this.lang().ENTER_CLASSIFICATION_CODE;
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
         } else if (this.critRecord.planCode == '1916' && !this.critRecord.inspectionLevel) {
             isValid = false;
-            this.warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
+            this.warningMessage = this.lang().ENTER_INSPECTION_LEVEL;
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
         } else if (this.checkIfNoMethodSpecified()) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
             isValid = false;
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
             if (this.critRecord.planCode == 'F') {
-                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                this.warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
             } else {
-                this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                this.warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
             }
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
             isValid = false;
@@ -892,7 +890,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     listGetGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riDefaultCriteriaHistoryListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.riDefaultCriteriaService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.riDefaultCriteriaService.getListGridColumns(this.lang());
         gridConfig.height = 300;
         //gridConfig.width = "100%";
         gridConfig.columnAutoWidth = true;

@@ -55,7 +55,6 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingRouteService = mdRoutingRouteService;
-        this.vari = this.angularDataService.returnLanguage();
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
             this.isBUOracleERPIntegrated = data;
         });
@@ -89,10 +88,6 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                     this.routeCode.hostMrpType = '';
                 }
             });
-        }
-
-        if ( !this.vari ) {
-            this.initLanguage();
         }
 
         // TFS-2093935-JMW-0005.12: Load Host Organization dropdown list
@@ -198,7 +193,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         //     this.domain.screenIsViewOnly = true;
         //     // this.domain.deleteDisable = true;
         //     if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
-        //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+        //         this.warningMessage = this.lang().NOT_AUTHORIZED_ROUTING;
         //         this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
         //     } else if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" ) {
         //         // this.domain.createNewDisable = true;
@@ -360,21 +355,21 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // TFS-2093935-JMW-0005.19: If already on Operation Step Relation tab, skip validation
         // The OpStep tab's ROUTING_SAVE listener will handle the operation steps check and show PREVENT-UM-0001 warning
         const currentState = this.tipSharedService.stateInfoService.getCurrentState();
-        if (currentState === 'app.masterdata.mdrouting.mdroutingopstep') {
+        if (currentState === '/app/masterdata/mdrouting/mdroutingopstep') {
             $log.info('TFS-2093935-JMW-0005.19: Already on OpStep tab, skipping validateRecord() to let OpStep listener handle save');
             return; // Let OpStep tab's ROUTING_SAVE listener handle the save and validation
         }
 
         // Validate Route Code
         if ( !this.routeCode.routeCode ) {
-            this.warningMessage = this.vari[0].BLANK_ROUTE_CODE;
+            this.warningMessage = this.lang().BLANK_ROUTE_CODE;
             this.focusId = "routeCode";
             showModal("#generalRoutingRouteWarningModal");
             return;
         }
         // Validate Route Number
         if ( !this.routeCode.routeNumber ) {
-            this.warningMessage = this.vari[0].BLANK_ROUTE_NUMBER;
+            this.warningMessage = this.lang().BLANK_ROUTE_NUMBER;
             this.focusId = "routeNumber";
             showModal("#generalRoutingRouteWarningModal");
             return;
@@ -383,7 +378,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // TFS-2093935-JMW-0005.15: PREVENT-UM-0005
         // If Host Managed is checked, Host Organization is required
         if (this.routeCode.hostManaged === 'T' && (!this.routeCode.hostOrganization || !this.routeCode.hostOrganization.trim())) {
-            this.warningMessage = this.vari[0].HOST_ORG_REQUIRED;
+            this.warningMessage = this.lang().HOST_ORG_REQUIRED;
             this.focusId = "hostOrganizationDropdown";
             showModal("#generalRoutingRouteWarningModal");
             return;
@@ -392,7 +387,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // TFS-2093935-JMW-0005.16: PREVENT-UM-0006
         // If Host Managed is checked, Routing Revision (MRP Revision) is required
         if (this.routeCode.hostManaged === 'T' && (!this.routeCode.routingRevision || !this.routeCode.routingRevision.trim())) {
-            this.warningMessage = this.vari[0].ROUTING_REVISION_REQUIRED;
+            this.warningMessage = this.lang().ROUTING_REVISION_REQUIRED;
             this.focusId = "mdRoutingRoute5";
             showModal("#generalRoutingRouteWarningModal");
             return;
@@ -448,11 +443,11 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
-                        this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
+                        this.warningMessage = this.lang().DUPLICATE_ROUTING;
                         this.focusId = "routeCode";
                         showModal("#generalRoutingRouteWarningModal");
                     } else if ( data.message == "ROUTING_HISTORY_EXISTS" ) {
-                        this.warningMessage = this.vari[0].ROUTING_HISTORY_EXISTS;
+                        this.warningMessage = this.lang().ROUTING_HISTORY_EXISTS;
                         this.historyRecord = data.routeCode;
                         this.focusId = "routeCode";
                         showModal("#duplicateRoutingRouteWarningModal");
@@ -513,7 +508,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                     if (transitionInfo.goingToState === '/app/masterdata/mdrouting/mdroutingopstep') {
                         // Continue with navigation - don't block
                     } else {
-                        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                        let warningMessage = this.lang().SAVE_DATA_WARNING;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     }

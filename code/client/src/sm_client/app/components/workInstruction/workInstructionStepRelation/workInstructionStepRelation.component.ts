@@ -39,10 +39,6 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
     constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
         super( 'workInstructionStepRelation', domain, tipSharedService, router );
 
-        if ( !this.vari ) {
-            this.initLanguage( );
-        }
-
         this.subscribeToEventQueueService(this.domain, 'OP_STEP_CHANGED', () => {
             this.opStepChanged();
         } );
@@ -74,7 +70,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             this.opListGridData = this.domain.workInstructions.opListGridData ?? [];
         }
         this.opListGridConfig = this.getOpListGridConfig(this);
-        if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.workinstruction.workinstructionsteprelation")) {
+        if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/workinstruction/workinstructionsteprelation")) {
             this.firstPaneVisible = true;
             this.secondPaneVisible = true;
         }
@@ -82,7 +78,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
 
     getOpListGridConfig (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.opListGridContainer);
-        gridConfig.columns = this.getOpListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getOpListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

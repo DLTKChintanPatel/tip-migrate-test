@@ -37,7 +37,6 @@ import { CommonModule } from '@angular/common';
 export class MassDocReassignment extends BaseComponentController implements OnInit, OnDestroy{
     massDocReassignmentService: MassDocReassignmentService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -55,7 +54,6 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.massDocReassignmentService = massDocReassignmentService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -69,8 +67,8 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].MASS_DOC_REASSIGNMENT);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().MASS_DOC_REASSIGNMENT);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

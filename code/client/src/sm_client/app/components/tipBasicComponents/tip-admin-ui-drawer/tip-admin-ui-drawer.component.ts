@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, input } from "@angular/core";
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from '../tip-ui-sortable/tip-ui-sortable.component';
 import { TipUiSortableComponent } from '../tip-ui-sortable/tip-ui-sortable.component';
@@ -16,7 +16,7 @@ export type HandleClickedEvent = { "showPanel": boolean }
 })
 export class TipAdminUiDrawerComponent implements OnInit {
   @Input() elementsArray: TipQaUiElement[] = [];
-  @Input() lang: any;
+  lang = input<any>();
   @Input() isVisible: boolean;
   @Input() connectWith: string;
   @Input() sortableOptions: TipUiSortableOptions;

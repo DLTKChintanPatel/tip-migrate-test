@@ -166,6 +166,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     cancelSubtierClick(): void {
         this.selectedSubtierSiteCode = null; // Clear on cancel
         window.location.reload();
+        this.navigateWithReload("/app/suppliermaster/smassociatedsubtiers")
     }
 
     isGridEditable(): boolean {
@@ -181,7 +182,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         this.smAssociatedSubtiersService.getSupplierSubtiersList(associatedSubtiersRequestDTO).subscribe(data => {
             if (data.message) {
                 if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
-                    this.warningMessage =this.vari[0][data.message];
+                    this.warningMessage =this.lang()[data.message];
                     this.performClickOk = this.navToAddressTab;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.clickedOk();
@@ -206,7 +207,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
 
     getListGridConfig(): TipGridConfig<SubtierSupplierListItemDTO> {
         let gridConfig: TipGridConfig<SubtierSupplierListItemDTO> = GridComponent.getGridDefaultConfig(this.smAssociatedSubtiersGridContainer);
-        gridConfig.columns = this.smAssociatedSubtiersService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.smAssociatedSubtiersService.getListGridColumns(this.lang());
         gridConfig.selection =  { "mode": 'single' };
         gridConfig.editing = { "mode": 'row' };
         let superOnContentReady = gridConfig.onContentReady;
@@ -295,7 +296,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         this.smAssociatedSubtiersService.addSupplierSubtier(SubtierSupplierAddDTO).subscribe(data => {
             if (data.message) {
                 let tmp: string = data.message;
-                this.warningMessage = this.vari[0][tmp];
+                this.warningMessage = this.lang()[tmp];
                 if (!this.warningMessage) {
                     this.warningMessage = tmp;
                     dataGrid.cancelEditData();

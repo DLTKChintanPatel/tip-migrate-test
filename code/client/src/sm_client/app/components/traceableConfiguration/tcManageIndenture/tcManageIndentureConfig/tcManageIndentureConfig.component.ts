@@ -35,7 +35,6 @@ import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureConfigService : TcManageIndentureConfigService;
     domain : TraceableConfigurationDomain;
-    vari: any[];
     isScreenViewOnly: boolean;
 
     manageIndenturedConfig: GSerialAssign;
@@ -58,7 +57,6 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
 
         this.tcManageIndentureConfigService = tcManageIndentureConfigService;
         this.domain = traceableConfigurationDomain;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

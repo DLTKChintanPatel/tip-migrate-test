@@ -38,7 +38,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class RskEscalationQuery extends BaseComponentController {
     rskEscalationQueryService: RskEscalationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RskEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -57,8 +56,7 @@ export class RskEscalationQuery extends BaseComponentController {
         this.domain = rskEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-        this.toggleBtn = this.vari[0].CLEAR;
+        this.toggleBtn = this.lang().CLEAR;
         this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
         this.getRSKTypeList();
     }
@@ -67,7 +65,7 @@ export class RskEscalationQuery extends BaseComponentController {
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
-            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.toggleBtn = this.lang().ALL_OPEN;
             this.allOpenStatusSelected = false;
         });
     }
@@ -134,10 +132,10 @@ export class RskEscalationQuery extends BaseComponentController {
         if (!this.allOpenStatusSelected) {
             this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
             this.allOpenStatusSelected = true;
-            this.toggleBtn = this.vari[0].CLEAR;
+            this.toggleBtn = this.lang().CLEAR;
         } else {
             this.domain.queryData.selectedStatus = undefined;
-            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.toggleBtn = this.lang().ALL_OPEN;
             this.allOpenStatusSelected = false;
         }
     }

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef} from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
@@ -29,7 +29,7 @@ import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
 import { QueryOperationDTO } from 'src/sm_client/app/common/dataservice/dto/queryOperationDTO.model';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 interface IDropdownSettingsExtend extends IDropdownSettings {
@@ -53,8 +53,6 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
         TipAttributeDirectivesModule
     ],})
 export class SfeQueryBuilderComponent extends BaseComponentController implements OnInit, OnDestroy {
-    @Input() lang: {[key: string]: string};
-
     @Output() query = new EventEmitter<SfeQueryEvent>();
     @Output() saveSessionVars = new EventEmitter<void>();
     @Output() queryPopReady = new EventEmitter<TipBooleanType[]>();
@@ -137,28 +135,19 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             idField:          'acIdSecGrpPk',
             textField:        'label'
         };
-        this.vari = this.angularDataService.returnLanguage();
         this.setCurrentQuery({});
     }
 
 	ngOnInit(): void {
-        if (this.vari) {
-            this.initData();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.languageReadySubscription = this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.initData();
             });
+        } else {
+            this.initData();
         }
 
         this.updateLangSubscription = this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-            // Array bounds safety check for vari
-            if (this.vari && this.vari.length > 0) {
-                this.lang = this.vari[0];
-            } else {
-                this.lang = {}; // Fallback to empty object
-            }
             this.initData();
         });
 	}
@@ -411,7 +400,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getSetup(): Promise<boolean> {
         return firstValueFrom(this.angularDataService.getSFQuerySetup()).then(data => {
             if (data?.message) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { queryParams: { "data": data.message } });
                 return false;
             } else {
                 this.setupWO = data?.woSetup;
@@ -428,7 +417,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             return {
                 id:             item.id,
                 name:           this.getVariMessage(item.displayKey),
-                group:          this.lang[item.groupingKey],
+                group:          this.lang()[item.groupingKey],
                 qOpGroupName:   item.qOpGroupName,
                 forceUpper:     item.forceUpper
             }
@@ -438,7 +427,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getNewQueryOperation(item: QueryOperationDTO): QueryFieldType {
         return {
             id:             parseInt(item.id),
-            name:           this.lang[item.displayKey],
+            name:           this.lang()[item.displayKey],
             qOpGroupName:   item.qOpGroupName,
             valAllowed:     item.valueAllowed,
             valType:        item.valueType
@@ -520,7 +509,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getUserSavedQueries(eid?: number): Promise<void> {
         return firstValueFrom(this.angularDataService.getSFSavedQueries()).then(data => {
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": data.message } });
+                this.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 if (data.securityGroupList) {
                     this.prepareAllowedSecGrpList(data.securityGroupList);

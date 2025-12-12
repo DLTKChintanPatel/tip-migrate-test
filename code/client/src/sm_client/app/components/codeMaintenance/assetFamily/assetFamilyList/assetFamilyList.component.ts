@@ -29,7 +29,6 @@ export class AssetFamilyList extends BaseComponentController implements OnInit, 
     assetFamilyListService: AssetFamilyListService;
     domain: AssetFamilyDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtToolFamilyResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -46,8 +45,6 @@ export class AssetFamilyList extends BaseComponentController implements OnInit, 
 
         this.domain = assetFamilyDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -64,7 +61,7 @@ export class AssetFamilyList extends BaseComponentController implements OnInit, 
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtToolFamilyResponseDTO, AssetFamilyDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.assetFamilyListService.getListGridColumns(this.vari[0]), 
+            this.assetFamilyListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

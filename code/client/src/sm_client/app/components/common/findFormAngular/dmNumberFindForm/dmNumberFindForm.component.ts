@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
@@ -26,7 +26,7 @@ import { FindFormDmNumberRecordDTO } from 'src/sm_client/app/common/dataservice/
 })
 
 export class DmNumberFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() customQueryParams: any;
     @Output() onOkClicked= new EventEmitter<DmNumberFindFormEvent>();
     multiSelect: boolean = false;
@@ -68,49 +68,49 @@ export class DmNumberFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'dmsn',
-                "caption":   this.lang.DM_NUMBER,
+                "caption":   this.lang()?.DM_NUMBER,
                 "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'docTitle',
-                "caption":   this.lang.TITLE,
+                "caption":   this.lang()?.TITLE,
                 "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'docRev',
-                "caption":   this.lang.DOCUMENT_REVISION,
+                "caption":   this.lang()?.DOCUMENT_REVISION,
                 "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmCategory',
-                "caption":   this.lang.DM_CATEGORY_CODE,
+                "caption":   this.lang()?.DM_CATEGORY_CODE,
                 "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmTypeCode',
-                "caption":   this.lang.DM_TYPE_CODE,
+                "caption":   this.lang()?.DM_TYPE_CODE,
                 "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmReferenceDoc',
-                "caption":   this.lang.REFERENCE_DOCUMENT,
+                "caption":   this.lang()?.REFERENCE_DOCUMENT,
                 "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   this.lang.FACTORY_CODE,
+                "caption":   this.lang()?.FACTORY_CODE,
                 "cssClass":  'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.LOCATION,
+                "caption":   this.lang()?.LOCATION,
                 "cssClass":  'readonly'
             }
     ];
@@ -135,7 +135,7 @@ export class DmNumberFindFormComponent implements OnInit {
         };
         this.angularDataService.findDmNumberList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.dmDocumentList;

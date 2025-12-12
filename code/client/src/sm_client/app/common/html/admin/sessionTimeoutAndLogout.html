@@ -3,13 +3,13 @@
 <div class="modal" id="loggedoutMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" attr.title="{{scope?.vari?.[0]?.LOGIN_EXPIRED_RELOGIN}}">
-                {{scope?.vari?.[0]?.LOGIN_EXPIRED_RELOGIN ? scope?.vari?.[0]?.LOGIN_EXPIRED_RELOGIN : 'Invalid login id or Password or Access'}}
+            <div class="modal-body" style="font-size:16px;" attr.title="{{scope?.lang()?.LOGIN_EXPIRED_RELOGIN}}">
+                {{scope?.lang()?.LOGIN_EXPIRED_RELOGIN ? scope?.lang()?.LOGIN_EXPIRED_RELOGIN : 'Invalid login id or Password or Access'}}
                 <br/>
             </div>
             <div class="modal-footer">
                 <button id='sessionTimeoutAndLogoutButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="Ok" (click)="scope.goHome()">
-                    <div class="fixed-length" style="width:30px;">{{scope?.vari?.[0]?.OK ? scope?.vari?.[0]?.OK : 'OK'}}</div>
+                    <div class="fixed-length" style="width:30px;">{{scope?.lang()?.OK ? scope?.lang()?.OK : 'OK'}}</div>
                 </button>
             </div>
         </div>
@@ -22,15 +22,15 @@
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
-                {{scope?.vari?.[0]?.YOUR_SESSION_WILL_TIMEOUT_IN}} &nbsp {{scope.sessionTimoutCounter}} &nbsp {{scope?.vari?.[0]?.SECONDS}}
+                {{scope?.lang()?.YOUR_SESSION_WILL_TIMEOUT_IN}} &nbsp {{scope.sessionTimoutCounter}} &nbsp {{scope?.lang()?.SECONDS}}
                 <br/>
             </div>
             <div class="modal-footer">
                 <button id='sessionTimeoutAndLogoutButton2' type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.extendSession()">
-                    <div class="fixed-length">{{scope?.vari?.[0]?.EXTEND_MY_SESSION}}</div>
+                    <div class="fixed-length">{{scope?.lang()?.EXTEND_MY_SESSION}}</div>
                 </button>
                 <button id='sessionTimeoutAndLogoutButton3' type="button" class="btn btn-primary" data-dismiss="modal" (click)="scope.logout()">
-                    <div class="fixed-length">{{scope?.vari?.[0]?.LOGOUT_NOW}}</div>
+                    <div class="fixed-length">{{scope?.lang()?.LOGOUT_NOW}}</div>
                 </button>
             </div>
         </div>

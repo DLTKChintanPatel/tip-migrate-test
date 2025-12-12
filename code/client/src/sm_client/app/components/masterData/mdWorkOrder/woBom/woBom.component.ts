@@ -12,6 +12,7 @@ import { WoBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/woBOMR
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'work-order-bom',
@@ -67,13 +68,12 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
         this.woBOMGridGenericName = 'woBOMGridGeneric';
         this.woBOMGridCanEdit = this.gridCanEdit;
 
-        if ( this.vari ) {
-            this.woBOMGridConfig = this.listGetGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.woBOMGridConfig = this.listGetGridConfig( );
             } );
+        } else {
+            this.woBOMGridConfig = this.listGetGridConfig();
         }
         this.loadBom();
     }
@@ -85,7 +85,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
 
     listGetGridConfig (): TipGridConfig<SnBomLower> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woBOMGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woBOMService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.woBOMService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

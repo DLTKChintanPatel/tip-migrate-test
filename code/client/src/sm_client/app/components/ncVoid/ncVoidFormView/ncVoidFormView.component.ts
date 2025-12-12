@@ -41,7 +41,6 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     navigationService: NavigationService;
     newNcVoidRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -116,7 +115,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     confirmVoid() {
-        this.warningMessage = this.vari[0].CONFIRM_VOID_NC;
+        this.warningMessage = this.lang().CONFIRM_VOID_NC;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if(res == MESSAGE_DIALOG_BOX.YES) {
                 showModal(this.voidCommentModal.nativeElement);
@@ -500,7 +499,7 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

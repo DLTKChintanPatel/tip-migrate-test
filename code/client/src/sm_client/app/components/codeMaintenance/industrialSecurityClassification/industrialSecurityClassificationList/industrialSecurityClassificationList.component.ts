@@ -24,7 +24,6 @@ export class IndustrialSecurityClassificationList extends BaseComponentControlle
     industrialSecurityClassificationListService: IndustrialSecurityClassificationListService;
     domain: IndustrialSecurityClassificationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GtIndustrialSecClassResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -39,8 +38,6 @@ export class IndustrialSecurityClassificationList extends BaseComponentControlle
 
         this.domain = industrialSecurityClassificationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -51,7 +48,7 @@ export class IndustrialSecurityClassificationList extends BaseComponentControlle
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GtIndustrialSecClassResponseDTO, IndustrialSecurityClassificationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.industrialSecurityClassificationListService.getListGridColumns(this.vari[0]), 
+            this.industrialSecurityClassificationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

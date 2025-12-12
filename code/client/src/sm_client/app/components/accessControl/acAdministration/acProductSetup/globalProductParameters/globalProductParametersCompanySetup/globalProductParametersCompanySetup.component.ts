@@ -67,7 +67,7 @@ export class GlobalProductParametersCompanySetupComponent extends GlobalProductP
 
 	getListGridConfig() : TipGridConfig<GSetupModule> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-		gridConfig.columns = this.globalProductParametersCompanySetupService.getListGridColumns(this.vari[0], this.domain.viewOnly);
+		gridConfig.columns = this.globalProductParametersCompanySetupService.getListGridColumns(this.lang(), this.domain.viewOnly);
 		gridConfig.columnAutoWidth = true;
 		gridConfig.wordWrapEnabled = true;
 		gridConfig.export = {

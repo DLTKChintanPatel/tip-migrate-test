@@ -38,7 +38,6 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
     acWorkDayListService: AcWorkDayListService;
     domain: AcWorkDayDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     dateStart: string;
     dateEnd: string;
     messageDialogBoxService: MessageDialogBoxService;
@@ -59,8 +58,6 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
         this.domain = acWorkDayDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -72,7 +69,7 @@ export class AcWorkDayList extends BaseComponentController implements OnInit, On
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, AcWorkDayDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.acWorkDayListService.getListGridColumns(this.vari[0]), 
+            this.acWorkDayListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

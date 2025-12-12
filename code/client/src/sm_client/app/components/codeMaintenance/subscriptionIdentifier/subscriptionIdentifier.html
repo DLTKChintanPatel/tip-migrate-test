@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].SUBSCRIPTION_IDENTIFIER}}</h4>
+            <h4>{{ lang().SUBSCRIPTION_IDENTIFIER}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -27,7 +27,7 @@
 
                 <button id='subscriptionIdentifierButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
                     *ngIf="domain.currentSelectedRecord?.rstatus == 'I'"
-                    (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }} </button>
+                    (click)="reactivateSelectedRecord()"> {{ lang().REACTIVATE }} </button>
             </div>
         </div>
     </div>
@@ -38,19 +38,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_subs_ident_query" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/subscriptionidentifier/subscriptionidentifierquery']"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_subs_ident_list" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/subscriptionidentifier/subscriptionidentifierlist']"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_subs_ident_form" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/subscriptionidentifier/subscriptionidentifierformview']"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SUBSCRIPTION_IDENTIFIER}}
+                    {{lang().SUBSCRIPTION_IDENTIFIER}}
                 </a>
             </li>
         </ul>

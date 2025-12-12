@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -28,8 +28,7 @@ import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSe
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 interface CmClosureApqRecord extends ExtendedCmRecord {
-    closureComment?: string,
-}
+    closureComment?: string}
 
 @Component({
     selector: 'cm-closure',
@@ -133,7 +132,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -317,7 +316,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -434,7 +433,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     }
 
     drilldownRevisedBy(): void {
-        this.showInfoDrilldownFrom(this.cmRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.cmRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {

@@ -157,7 +157,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                 this.securityGroupListService.getSecurityGroupListData(params).subscribe(data => {
                     if (data.securityGroupList) {
                         data.securityGroupList = data.securityGroupList.map((row:any) => {
-                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                            row.securityDesc = this.lang()[row.securityDesc] ? this.lang()[row.securityDesc] : row.securityDesc;
                             row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false;
                           
                             return row;
@@ -208,7 +208,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         this.securityGroupListService.saveLoginIdSecurityGroupList(params).subscribe(data=>{
             let message = data.message;
             if (message) {
-                message = this.vari[0][message] ? this.vari[0][message] : message;
+                message = this.lang()[message] ? this.lang()[message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.isEditMode = false;
@@ -223,7 +223,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.securityGroupListGridContainer);
-        gridConfig.columns = this.securityGroupListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.securityGroupListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -356,7 +356,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
             if (isDuplicate) {
                 let message = 'DUPLICATE_SECURITY_GROUP_EXISTS';
-                message = this.vari[0][message] ? this.vari[0][message] : message;
+                message = this.lang()[message] ? this.lang()[message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 const deletedIndex = this.deletedSecurityGroups.findIndex(group => group.securityGroup === selectedRows[0].securityGroup);
@@ -371,7 +371,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                     securityGroup.securityGroup = selectedRows[0].securityGroup;
                     securityGroup.allowMaintainPublicGrids = false;
                     securityGroup.businessUnit = selectedRows[0].businessUnit;
-                    securityGroup.securityDesc = this.vari[0][selectedRows[0].securityDesc] ? this.vari[0][selectedRows[0].securityDesc] : selectedRows[0].securityDesc;
+                    securityGroup.securityDesc = this.lang()[selectedRows[0].securityDesc] ? this.lang()[selectedRows[0].securityDesc] : selectedRows[0].securityDesc;
                     securityGroup.primarySecGroup = this.domain.securityGroupGridData.length == 0 ? 'T' : 'F';
                     this.domain.securityGroupGridData.push(securityGroup);
                     this.domain.isEditMode = true;
@@ -405,12 +405,12 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         this.securityGroupListService.getAllBusinessUnitsData(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                message = this.vari[0][message] ? this.vari[0][message] : message;
+                message = this.lang()[message] ? this.lang()[message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.allBusinessUnitsData) {
                     this.allBusinessUnitsData = data.allBusinessUnitsData.map(row => {
-                        row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                        row.securityDesc = this.lang()[row.securityDesc] ? this.lang()[row.securityDesc] : row.securityDesc;
                         return row;
                     });
                 } else {
@@ -423,7 +423,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
 
     getGridConfigForAllBusinessUnits() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.allBusinessUnitsGridContainer);
-        gridConfig.columns = this.securityGroupListService.getAllBusinessUnitsGridColumns(this.vari[0]);
+        gridConfig.columns = this.securityGroupListService.getAllBusinessUnitsGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.columnChooser = {
             "enabled": false,
@@ -440,12 +440,12 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         this.securityGroupListService.getAuditTrailData(params).subscribe(data => {
             let message = data.message;
             if (message) {
-                message = this.vari[0][message] ? this.vari[0][message] : message;
+                message = this.lang()[message] ? this.lang()[message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.auditTrail) {
                     data.auditTrail = data.auditTrail.map((row:any) => {
-                        row.securityDesc = this.vari[0][row.securityDesc];
+                        row.securityDesc = this.lang()[row.securityDesc];
                         row.managePublicGridSettings = (row.managePublicGridSettings == 'T') ? true : false;
                         return row;
                     });
@@ -461,7 +461,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     getGridConfigForAuditTrail() {
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditTrailGridContainer);
-        gridConfig.columns = this.securityGroupListService.getAuditTrailGridColumns(this.vari[0]);
+        gridConfig.columns = this.securityGroupListService.getAuditTrailGridColumns(this.lang());
         gridConfig.height = 350;
         gridConfig.stateStoring = this.auditTrailGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.auditTrailGridHelper.getToolBarConfig(gridConfig.columns);

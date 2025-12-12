@@ -3,52 +3,52 @@
     <div class="modal-dialog" role="document" style="width: 75%;top:-60px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].TOOL_USAGE_ENTRY}}</h5>
+                <h5 class="modal-title text-center">{{lang().TOOL_USAGE_ENTRY}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label for="txtToolNumber">{{vari[0].TOOL_NUMBER }}:</label>
+                        <label for="txtToolNumber">{{lang().TOOL_NUMBER }}:</label>
                     </div>
                     <div class="col-sm-4">
                         <input type="text" class="form-control" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [readOnly]="toolNumEntry.toolBeingValidated" capitalize="true" 
                         (keyup)="($event.keyCode == 13 || $event.keyCode == 9) && triggerClickApply($event)" name="txtToolNumber" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].TOOL_NUMBER, 'Tool_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:19')" maxlength='32'>
+                        (focus)="helpModalListener(lang().TOOL_NUMBER, 'Tool_Number', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:19')" maxlength='32'>
                         <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4">
-                        <button id='critAssetUsageEntry.componentButton1' type="button" [disabled]="disableDefaultBtn()" class="btn btn-sm btn-primary" (click)="clickDefaultAll()">{{vari[0].DEFAULT_ALL}}</button>
-                        <button id='critAssetUsageEntry.componentButton2' type="button" class="btn btn-sm btn-primary" (click)="clickApply()">{{vari[0].APPLY}}</button>
+                        <button id='critAssetUsageEntry.componentButton1' type="button" [disabled]="disableDefaultBtn()" class="btn btn-sm btn-primary" (click)="clickDefaultAll()">{{lang().DEFAULT_ALL}}</button>
+                        <button id='critAssetUsageEntry.componentButton2' type="button" class="btn btn-sm btn-primary" (click)="clickApply()">{{lang().APPLY}}</button>
                     </div>
                     <div class="pull-right">
-                        <button id='critAssetUsageEntry.componentButton3' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
+                        <button id='critAssetUsageEntry.componentButton3' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">
                             <i class="fa fa-history noMargin"></i>
                         </button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-8">
-                        <label>{{ vari[0].INSPECTION_CRITERIA }}</label>
+                        <label>{{ lang().INSPECTION_CRITERIA }}</label>
                         <div style="height: 300px">
                             <tip-grid #inspectionCriteriaDataGrid
                                 [gridContainer]="inspectionCriteriaGridContainer" 
                                 [gridConfig]="assetsRecordedGridConfiguration" 
                                 [results]="inspectionCriteriaListData"
                                 [stateGenericName]="inspectionCriteriaGenericName" 
-                                [lang]="vari[0]" 
+                                [lang]="lang()" 
                             >
                             </tip-grid>
                         </div>
                     </div>
                     <div class="col-sm-4">
-                        <label>{{ vari[0].REQUIRED_TOOLS_LISTING }}</label>
+                        <label>{{ lang().REQUIRED_TOOLS_LISTING }}</label>
                         <div style="height: 300px">
                             <tip-grid #assetsListingDataGrid
                                 [gridContainer]="assetsListingGridContainer"
                                 [stateGenericName]="assetsListingGenericName"
                                 [gridConfig]="assetListingGridConfiguration"
                                 [results]="requiredAssetListingData" 
-                                [lang]="vari[0]"
+                                [lang]="lang()"
                                 [templates]="[{templateName: 'reqSatisfiedViewTemplate', template: reqSatisfiedViewTemplate}]" 
                             >
                             </tip-grid>
@@ -57,7 +57,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-7">
-                        <label>{{ vari[0].ASSETS_RECORDED }}</label>
+                        <label>{{ lang().ASSETS_RECORDED }}</label>
                     </div>
                     <div class="col-sm-5">
                         <button id='critAssetUsageEntry.componentButton4' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -74,7 +74,7 @@
                             [stateGenericName]="assetsRecordedGenericName"
                             [gridConfig]="assetRecordedGridConfiguration"
                             [results]="assetRecordedGridData" 
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                         >
                         </tip-grid>
                     </div>
@@ -82,22 +82,22 @@
             </div>
             <div class="modal-footer">
                 <div class="pull-right">
-                    <button id='critAssetUsageEntry.componentButton9' type="button" class="btn btn-sm btn-primary" (click)="cancelClicked()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button id='critAssetUsageEntry.componentButton10' type="button" class="btn btn-sm btn-primary" (click)="okClicked()" data-dismiss="modal">{{vari[0].OK}}</button>
+                    <button id='critAssetUsageEntry.componentButton9' type="button" class="btn btn-sm btn-primary" (click)="cancelClicked()" data-dismiss="modal">{{lang().CANCEL}}</button>
+                    <button id='critAssetUsageEntry.componentButton10' type="button" class="btn btn-sm btn-primary" (click)="okClicked()" data-dismiss="modal">{{lang().OK}}</button>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 
 <!-- Audit Trail Modal -->
 <div class="modal" id="recordAssetAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].RECORD_ASSET_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{lang().RECORD_ASSET_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                 <div class="row">
@@ -107,7 +107,7 @@
                             [stateGenericName]="assetsRecordedHistoryGenericName"
                             [gridConfig]="assetsRecordedAuditTrailListGridConfig" 
                             [results]="assetsRecordedAuditTrailListGridData" 
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [gridHelper]="assetsRecordedHistoryGridHelper"
                         >
                         </tip-grid> 
@@ -115,7 +115,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='critAssetUsageEntry.componentButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='critAssetUsageEntry.componentButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>

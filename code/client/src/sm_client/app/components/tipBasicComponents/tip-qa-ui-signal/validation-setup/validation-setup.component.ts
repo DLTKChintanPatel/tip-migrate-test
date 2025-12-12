@@ -16,7 +16,7 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 export class ValidationSetupComponent {
     // ✨ Signal inputs
     element = input.required<TipQaUiElement>();
-    @Input() lang: any;
+    lang = input<Map<string, string>>();
 
   
     lockIconClicked(): void {

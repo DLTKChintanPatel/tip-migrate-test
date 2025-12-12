@@ -205,7 +205,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
     getListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.viewTransactionsListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.viewTransactionsListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -234,7 +234,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
         gridConfig.stateStoring = this.viewTransactionsListGridHelper.initGridStateStoring(this.domain.getGridSetting);
         gridConfig.toolbar = this.viewTransactionsListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.lang(), this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
         }));
         gridConfig.onRowPrepared = (e) => {
@@ -323,7 +323,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
     getMaterialExpirViewOverrideGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.viewTransactionsListService.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
+        gridConfig.columns = this.viewTransactionsListService.getMaterialExpirViewOverrideGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, input } from "@angular/core";
 import { DxTreeListComponent } from 'devextreme-angular';
 import { ShownEvent } from 'devextreme/ui/popup';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
@@ -29,7 +29,7 @@ export class TipTreeListComponent implements OnInit {
   @Input() treeListConfig: TipTreeListConfig<any>;
   @Input() treeListContainer: string;
   @Input() stateGenericName: string;
-  @Input() lang: any;
+  lang = input<any>();
   @Input() treeHelper?: TipTreeListHelper;
   @Input() templates?: TipGridDxTemplates[];
   @ViewChild(DxTreeListComponent) treeListComponent: DxTreeListComponent;

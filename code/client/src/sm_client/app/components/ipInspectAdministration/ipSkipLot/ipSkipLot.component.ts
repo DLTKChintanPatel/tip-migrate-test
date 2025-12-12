@@ -28,7 +28,6 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 })
 export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
     domain: IpSkipLotDomain;
-    vari: any[];
     scope: any;
     ipSkipLotPk: any;
     businessUnit: string;
@@ -51,7 +50,7 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
             this.domain.isScreenReadOnly = true;
         }
 
-        if (isNullOrEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('app.ipskiplot')) {
+        if (isNullOrEmpty(this.domain.ipGlobalSetup) || !this.prevState.includes('/app/ipskiplot')) {
             this.getIpGlobalSetupParam();
         }
     }
