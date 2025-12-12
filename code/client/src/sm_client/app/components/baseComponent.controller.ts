@@ -37,6 +37,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
 import { DomainInterface } from '../interfaces/domain.interface';
+import { linkedSignal } from '@angular/core';
 
 export type StateTransitionInfo = {
     leavingState: string,
@@ -52,7 +53,13 @@ const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", 
 
 class BaseComponentController {
     private static isProcessingLogout: boolean = false;
-    vari:any;
+
+    // Linked signal for the first element of the language object - can be overridden by child components.
+    readonly lang = linkedSignal(() => {
+        const langObj = this.angularDataService?.languageObject();
+        return langObj ? langObj[0] : {};
+    });
+
     userData: UserData;
     messageHandler: any;
     stateTransitionList: string[];
@@ -71,7 +78,6 @@ class BaseComponentController {
     config: any;
     tempLayoutArray: any;
     warningMessage: any;
-    lang: any;
     deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
@@ -104,8 +110,7 @@ class BaseComponentController {
                 }
             }
         }
-        this.vari = this.angularDataService.returnLanguage();
-        if (!this.vari) {
+        if (isObjectNullOrEmpty(this.lang())) {
            this.initLanguage();
         }
 
@@ -164,8 +169,8 @@ class BaseComponentController {
                 // Unlock will happen in unloadHandler when page actually unloads
 
                 // Show browser confirmation dialog
-                const confirmationMessage = this.vari && this.vari[0] && this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
-                    ? this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
+                const confirmationMessage = this.lang()?.UNSAVED_CHANGES_EXIT_WARNING
+                    ? this.lang().UNSAVED_CHANGES_EXIT_WARNING
                     : "You have unsaved changes. Are you sure you want to exit?";
 
                 // Modern browsers ignore custom messages, but we set it anyway for older browsers
@@ -193,7 +198,6 @@ class BaseComponentController {
         this.registerDefaultTransitionStart();
         this.initModal();
         this.addLogoutEventListener();
-        this.updateLanguageListener();
     }
 
     onDestroy(): void {
@@ -254,7 +258,7 @@ class BaseComponentController {
     }
 
     initLanguage(): Promise<void> {
-        if (!this.angularDataService.returnLanguage()) {
+        if (isObjectNullOrEmpty(this.angularDataService.returnLanguage()?.[0])) {
             let hasLangObj = this.angularDataService.getUser() ?  this.angularDataService.getUser().getUserData().hasLangObj : false;
             if (!hasLangObj || (!this.angularDataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
                 let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
@@ -288,12 +292,9 @@ class BaseComponentController {
                                 } else {
                                     this.hasLanguageLoadedForUnAuthenticated = true;
                                 }
-                                this.setLanguage();
                                 this.waitForLanguage(1);
                         });
                 });
-            } else {
-                this.setLanguage();
             }
         } else {
             return Promise.resolve();
@@ -302,7 +303,7 @@ class BaseComponentController {
 
     waitForLanguage(loop) {
         $log.info("waitForLanguage", loop);
-        if (!this.angularDataService.returnLanguage() && loop < 20) {
+        if (isObjectNullOrEmpty(this.angularDataService.returnLanguage()?.[0]) && loop < 20) {
             setTimeout(() => {
                 this.waitForLanguage(++loop);
             }, 100);
@@ -313,10 +314,6 @@ class BaseComponentController {
 
     languageReady() {
         this.appDomain.dispatchEvent('LANGUAGE_READY');
-    }
-
-    setLanguage() {
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     /**
@@ -530,14 +527,14 @@ class BaseComponentController {
         let self = pageScope;
         hideModal('#' + gridContainer + 'DeletePrompt');
         if (!confirm &&  self.gridConfigList[gridContainer].length > 0 && self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk) {
-            this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
+            this.warningMessage = this.lang().DELETE_CONFIG_WARN;
             showModal('#' + gridContainer + 'DeletePrompt');
             this.selectedGridColumnsWithOriginalOrder = gridColumns;
             return;
         }
         if (self.selectedGridLayoutConfig[gridContainer] && self.selectedGridLayoutConfig[gridContainer].configPk && !self.selectedGridLayoutConfig[gridContainer].canEdit && self.gridConfigList[gridContainer].length > 0) {
             $log.warn('You can not delete this public config.');
-            this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
+            this.warningMessage = this.lang().CAN_NOT_DELETE_WARN;
             showModal('#' + gridContainer + 'Warn');
             return;
         }
@@ -665,77 +662,6 @@ class BaseComponentController {
         self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
     }
 
-    // found no usage
-    // saveTreeListConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
-    //     hideModal('#' + gridContainer + 'Config');
-    //     hideModal('#' + gridContainer + 'SavePrompt');
-    //     let self = pageScope;
-    //     for (let config in self.configListMap[gridContainer]) {
-    //         if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
-    //             if (!confirm) {
-    //                 this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
-    //                 showModal('#' + gridContainer + 'SavePrompt');
-    //                 return;
-    //             } else {
-    //                 if (!self.configListMap[gridContainer][config].canEdit) {
-    //                     this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
-    //                     showModal('#' + gridContainer + 'Warn');
-    //                     return;
-    //                 }
-    //             }
-    //         }
-    //     }
-
-    //     // let gridSetting = getTreeListInstance(gridContainer).state();
-    //     //Create list of security group in which grid config is set as public
-    //     let securityGroups = [];
-    //     for (var element in self.securityGroups[gridContainer]) {
-    //         if (self.securityGroups[gridContainer][element]) {
-    //             securityGroups.push(element);
-    //         }
-    //     }
-    //     if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
-    //         this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
-    //         showModal('#' + gridContainer + 'Warn');
-    //         return;
-    //     }
-    //     //Save the settings in database
-    //     self.angularDataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
-    //         if (!result.data.message && result.data.success) {
-    //             let newConfig = {
-    //                 "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
-    //                 "gUserSettingsPk": result.data.gUserSettingsPk,
-    //                 "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
-    //                 "ldata":           gridSetting,
-    //                 "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
-    //                 "securityGroups":  securityGroups
-    //             };
-    //             //Update the map with changed configuration
-    //             delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
-    //             self.configListMap[gridContainer][result.data.gUserSettingsPk] = newConfig;
-    //             self.selectedGridLayoutConfig[gridContainer].configPk = result.data.gUserSettingsPk;
-
-    //             //If created config is new then add it in dropdown selection list
-    //             let found = false;
-    //             for (var elem in self.gridConfigList[gridContainer]) {
-    //                 if (self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
-    //                     found = true;
-    //                 }
-    //             }
-    //             if (!found) {
-    //                 self.gridConfigList[gridContainer].push({
-    //                     "value": self.selectedGridLayoutConfig[gridContainer].configPk,
-    //                     "text":  self.selectedGridLayoutConfig[gridContainer].configName
-    //                 });
-    //                 //Update the selectbox datasource
-    //                 self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
-    //                 //Set current config as active in select box
-    //                 self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
-    //             }
-    //         }
-    //     });
-    // }
-
     /* Grid stuff ends*/
 
     /** Return true when current loginId matches with assignedTo loginId or valid member of assigned to approval group*/
@@ -788,7 +714,7 @@ class BaseComponentController {
     }
 
     getVariMessage(keyFori18nTranslation) {
-        return getVariMessage(this.vari, keyFori18nTranslation)
+        return getVariMessage(this.lang(), keyFori18nTranslation)
     }
 
     IsJsonString(str) {
@@ -934,7 +860,7 @@ class BaseComponentController {
     }
 
     navigateToUnAuthorizedState(errorMsg) {
-        let message = errorMsg ? this.getVariMessage(errorMsg) : this.vari[0].NOT_AUTHORIZED;
+        let message = errorMsg ? this.getVariMessage(errorMsg) : this.lang().NOT_AUTHORIZED;
         this.navigate(['/error'], { "data": message } );
     }
 
@@ -1152,8 +1078,8 @@ class BaseComponentController {
             $log.info("Set isProcessingLogout flag to true");
 
             // Get confirmation message
-            const confirmationMessage = this.vari && this.vari[0] && this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
-                ? this.vari[0].UNSAVED_CHANGES_EXIT_WARNING
+            const confirmationMessage = this.lang() && this.lang() && this.lang().UNSAVED_CHANGES_EXIT_WARNING
+                ? this.lang().UNSAVED_CHANGES_EXIT_WARNING
                 : "You have unsaved changes. Are you sure you want to exit?";
 
             if (!confirm(confirmationMessage)) {
@@ -1214,12 +1140,6 @@ class BaseComponentController {
      */
     fillUpFromToDatesIfNull(record, fromField, toField) {
         fillUpFromToDatesIfNull(record, fromField, toField)
-    }
-
-    updateLanguageListener() {
-        this.subscribeToEventQueueService(this.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
     }
 
     updateUserData(BU) {
@@ -1422,7 +1342,7 @@ class BaseComponentController {
                 opStepIndex++;
                 while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
                     if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
-                        let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
+                        let warningMessage = this.lang().VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
                         warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
                             .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
                         warningMessages.push(warningMessage);
@@ -1819,19 +1739,19 @@ class BaseComponentController {
         this.workOrderStatusList = [
             {
                 "key":     "REL",
-                "display": this.vari[0].RELEASED
+                "display": this.lang().RELEASED
             },
             {
                 "key":     "WIP",
-                "display": this.vari[0].STARTED
+                "display": this.lang().STARTED
             },
             {
                 "key":     "CLS",
-                "display": this.vari[0].CANCELLED
+                "display": this.lang().CANCELLED
             },
             {
                 "key":     "CMP",
-                "display": this.vari[0].COMPLETE
+                "display": this.lang().COMPLETE
             }
         ];
 
@@ -1842,19 +1762,19 @@ class BaseComponentController {
             },
             {
                 "key":     "REL",
-                "display": this.vari[0].RELEASED
+                "display": this.lang().RELEASED
             },
             {
                 "key":     "WIP",
-                "display": this.vari[0].STARTED
+                "display": this.lang().STARTED
             },
             {
                 "key":     "CLS",
-                "display": this.vari[0].CANCELLED
+                "display": this.lang().CANCELLED
             },
             {
                 "key":     "CMP",
-                "display": this.vari[0].COMPLETE
+                "display": this.lang().COMPLETE
             }
         ];
     }
@@ -1862,7 +1782,7 @@ class BaseComponentController {
     getSFEUrlFromSFEMenuItem(menuItem) {
         let sfeLoadUrl = "";
         for (let item of menuItem) {
-            if (item.menuName != this.vari[0].SET_UP) {
+            if (item.menuName != this.lang().SET_UP) {
                 sfeLoadUrl = this.findAndSetSFELoadURL(item.ul, null);
                 if (!isNullOrEmpty(sfeLoadUrl)) {
                     break;
@@ -1891,13 +1811,13 @@ class BaseComponentController {
         }
 
         navigateToModuleWhileLogInOrChangeBU(workFlowTab, sfeLoadUrl) {
-            if ( (this.vari[0].DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
+            if ( (this.lang().DEMO_ENVIRONMENT == 'TRUE' || workFlowTab != this.enums.MODULE_NAME.SFE) && this.userData.showDashboard ) {
                 document.title = "TIPQA";
                 this.navigate(['/app/dashboard'], {});
                 return;
             }
             if ( workFlowTab == this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SFEfrmSfeProcess822 && this.userData.licenseInfo.sfe) {
-                document.title = "TIPSFE - " + this.vari[0].SHOP_FLOOR_EXECUTION;
+                document.title = "TIPSFE - " + this.lang().SHOP_FLOOR_EXECUTION;
                 this.navigate(['/app/shopfloorexecution/sfelist'], {});
                 return;
             }
@@ -1967,12 +1887,12 @@ class BaseComponentController {
             }
             if (workFlowTab == this.enums.MODULE_NAME.SFE) {
                 if (!isNullOrEmpty(sfeLoadUrl)) {
-                    this.navigate([this.convertStateToRoute(sfeLoadUrl)]);
+                    this.navigate([sfeLoadUrl]);
                 } else {
-                    this.navigate(['/app/shopfloorexecution/sfelist'], { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } );
+                    this.navigate(['/app/shopfloorexecution/sfelist'], { "data": this.lang().NOT_AUTHORIZED_ANY_PAGE } );
                 }
             } else {
-                this.navigate(['/app/dashboard'], { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE } );
+                this.navigate(['/app/dashboard'], { "data": this.lang().NOT_AUTHORIZED_ANY_PAGE } );
             }
         }
 
@@ -2076,7 +1996,7 @@ class BaseComponentController {
         sourceSerialList.splice(0, sourceSerialList.length, ...validSerialList);
 
         if (supressedSerialList.length > 0 ) {
-            let suppressMessage: string = this.vari[0].THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED;
+            let suppressMessage: string = this.lang().THE_FOLLOWING_DUPLICATE_SERIALS_WERE_SUPPRESSED;
             let suppressedSerials: string = supressedSerialList.join(", ");
 
             suppressMessage = suppressMessage.replace("%1%", suppressedSerials);
@@ -2111,7 +2031,7 @@ class BaseComponentController {
             return firstValueFrom(this.angularDataService.lockRecord(params).pipe(map(result => result.body))).then( data => {
                 if (data && data.lockStatus) {
                     if (data.lockStatus.lockedBy == this.userData.loginId) {
-                        domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
+                        domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data.lockStatus);
                         if (data.lockStatus.lockedInOtherSession === 'T') {
                             return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -2127,7 +2047,7 @@ class BaseComponentController {
                             this.updateLockStatus(sn, false, domain);
                         }
                     } else {
-                        domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
+                        domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data.lockStatus);
                         this.updateLockStatus(0, true, domain);
                     }
                     return data.lockStatus;
@@ -2149,7 +2069,7 @@ class BaseComponentController {
         return firstValueFrom(this.angularDataService.updateRecordLockWithNewSession(params).pipe(map(result => result.body))).then(data => {
             if (data) {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn, false, domain);
@@ -2176,7 +2096,7 @@ class BaseComponentController {
     onNotificationArrived(data, topic, domain) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenReadOnly(domain);
-            let message = generateRecordLockInfoMessage(this.vari, data);
+            let message = generateRecordLockInfoMessage(this.lang(), data);
             domain.recordLockStatusMessage = lodash.cloneDeep(message);
             domain.lockedByOther = true;
             domain.lockedSn = 0;
@@ -2251,7 +2171,7 @@ class BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
                     this.setScreenReadOnly(domain);
-                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                    let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.manageSubscription(domain.recordLockModuleCode + sn + this.userData.businessUnit, this, domain.topicSubscribers, notificationService);
@@ -2289,10 +2209,10 @@ class BaseComponentController {
         return firstValueFrom(this.angularDataService.recordLockStatus(params).pipe(map(result => result.body))).then( data => {
             if (data) {
                 if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+                    domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
                     this.updateLockStatus(0, true, domain);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
-                    domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+                    domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
                     if (data.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -2356,7 +2276,7 @@ class BaseComponentController {
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = !isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        let message = !isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.lang().RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
         message = message.replace('%3%', dateToFrmtDateDetailed(frmtDateToDate(recordLockInfoObj.dateLocked)));

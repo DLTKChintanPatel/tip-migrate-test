@@ -72,7 +72,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                 } else if (data.isLocked && this.domain.lockedByOther ) {
                     this.domain.setScreenViewOnly(true);
                     if (data.lockedBy != this.userData.loginId) {
-                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                         this.showWarningMessage(warningMessage);
                     }
                 } else {
@@ -81,7 +81,6 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             }
         });
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
@@ -117,7 +116,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
 
     getTreeListGridConfig(): TipTreeListConfig<DocumentFamilyTreeView> {
         let gridConfig = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig['columns'] = this.dmReleasedDocumentService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.dmReleasedDocumentService.getIndentureGridColumns(this.lang());
         gridConfig['height'] = 550;
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
@@ -216,7 +215,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     }
 
     updateNodeViewData(index: number): void {
-        this.nodeViewPage = this.vari[0].REVISION_OF.replace('%1%', this.currentNodeViewRecIndex + 1).replace('%2%', this.dmNodeViewList.length);
+        this.nodeViewPage = this.lang().REVISION_OF.replace('%1%', this.currentNodeViewRecIndex + 1).replace('%2%', this.dmNodeViewList.length);
         this.tipNodeViewComponent.updateChart(this.dmNodeViewList[this.currentNodeViewRecIndex] as TipChartNode);
     }
 
@@ -247,7 +246,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

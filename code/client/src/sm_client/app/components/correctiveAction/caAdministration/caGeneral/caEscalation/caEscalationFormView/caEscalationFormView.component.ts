@@ -50,7 +50,6 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     domain: CaEscalationDomain;
     navigationService: NavigationService;
     record: Correct;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -95,7 +94,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
 
     getTaskPlanGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanGridContainer);
-        gridConfig.columns = this.caEscalationFormViewService.getListGridColumns( this.vari[0], this.readOnly );
+        gridConfig.columns = this.caEscalationFormViewService.getListGridColumns( this.lang(), this.readOnly );
         gridConfig.editing = {
             "mode": 'cell',
             allowUpdating: !this.readOnly,
@@ -175,13 +174,13 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message && data.messageType === 'ERROR' ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.caTaskPlanGridData = data.caTaskPlans;
                     this.orignalCaTaskPlanGridData = lodash.cloneDeep(this.caTaskPlanGridData);
                     if ( data.message && data.messageType === 'INFO' ) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
@@ -199,10 +198,10 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                     .subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
-                                let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                                let warningMessage = this.lang().ENTER_VALID_LOGINID;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                             resolve(false);
@@ -235,8 +234,8 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateCaEscalation: ', data);
                             if (data.message) {
-                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].CA_ESCALATION);
+                                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                                warningMessage = warningMessage.replace("%1%", this.lang().CA_ESCALATION);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
@@ -268,7 +267,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -329,6 +328,6 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
 	}
 
      drilldownEscalationId () {
-        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrilldown.viewInfoDrilldown( this.record.lastEscLoginid, this.lang().LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 }

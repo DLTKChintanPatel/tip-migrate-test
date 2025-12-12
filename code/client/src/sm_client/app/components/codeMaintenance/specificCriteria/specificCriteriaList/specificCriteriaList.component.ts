@@ -25,7 +25,6 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
     specificCriteriaListService: SpecificCriteriaListService;
     domain: SpecificCriteriaDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<IpCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -38,7 +37,6 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_LIST_GENERIC_NAME;
         this.domain = specificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
         if(this.domain.fromWorkInstruction){
             this.domain.menuAccessKey = 'SFEfrmSfeWorkInstructions822';
         }else{
@@ -55,7 +53,7 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<IpCriteria, SpecificCriteriaDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.specificCriteriaListService.getListGridColumns(this.vari[0]), 
+            this.specificCriteriaListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
         
         if (this.domain.fromWorkInstruction) {
@@ -90,7 +88,7 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
             };
             return firstValueFrom(this.specificCriteriaListService.getSpecificCriteriaList(params)).then(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

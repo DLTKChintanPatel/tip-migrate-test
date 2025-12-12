@@ -665,7 +665,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                         $('#containerInput').focus();
                                     } else if (data.message === "THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED") {
                                         let userInfo = data.riLockedBy + (data.fname ? ", " + data.fname + " " + data.lname : "");
-                                        let warningMessage = this.vari[0].THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED.replace("%1%", userInfo);
+                                        let warningMessage = this.lang().THE_ASSOCIATED_RECIVER_IS_CURRENTLY_BEING_EDITED.replace("%1%", userInfo);
                                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                                                 this.clearRecordMultipleCopyChanges();
@@ -895,7 +895,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 } else if (!inventory.container) {
                     resolve({ "warningMessage": "ENTER_VALID_CONTAINER", "data": false, "focusElement": '#containerInput' });
                 } else if (!inventory.partNumber) {
-                    let warningMessage = this.vari[0].ENTER_VALID_PART_NUMBER;
+                    let warningMessage = this.lang().ENTER_VALID_PART_NUMBER;
                     resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#partNumberField' });
                 } else if ( (!inventory.workOrder && !inventory.receiverNumber) && (inventory.poLine === null || inventory.poReleaseNum === null)) {
                     resolve({ "warningMessage": "PO_VALIDATION_MESSAGE", "data": false, "focusElement": '#poNumberInput' });
@@ -953,19 +953,19 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                             "businessUnit": this.userData.businessUnit
                         }));
                     } else {
-                        let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
+                        let warningMessage = this.lang().PO_VALIDATION_MESSAGE;
                         resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
                     }
                 })
                 .then(data => {
                     if (data.valid === false) {
                         if (this.domain.imSetup.toolNumValidate === 'V') {
-                            let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
+                            let warningMessage = this.lang().ENTER_A_VALID_STORAGE_LOCATION;
                             resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
                         } else if (this.domain.imSetup.toolNumValidate === 'O') {
                             resolve({ "data": true });
                         } else {
-                            let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
+                            let warningMessage = this.lang().TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
                             return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -992,12 +992,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             }).subscribe(data =>{
                 if (data.valid === false) {
                     if (this.domain.imSetup.toolNumValidate === 'V') {
-                        let warningMessage = this.vari[0].ENTER_A_VALID_STORAGE_LOCATION;
+                        let warningMessage = this.lang().ENTER_A_VALID_STORAGE_LOCATION;
                         resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
                     } else if (this.domain.imSetup.toolNumValidate === 'O') {
                         resolve({ "data": true });
                     } else {
-                        let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
+                        let warningMessage = this.lang().TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
                         return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1027,7 +1027,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         };
         return firstValueFrom(this.inventoryService.tcmWarningOverdueFreezerOrCoolerCalibrations(params)).then(data => {
             if (data.message === "THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE") {
-                let warningMessage = this.vari[0].THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE;
+                let warningMessage = this.lang().THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE;
                 return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         return true;
@@ -1381,7 +1381,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                     }
                 } else {
                     this.record.partNumber = "";
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_PN, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().INVALID_PN, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
@@ -1407,7 +1407,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                     this.record.toolNum = "";
                     this.gtLocationList = [];
                     if(this.domain.imSetup.toolNumValidate !== 'O') {
-                        this.tipSharedService.messageDialogBoxService.show(this.vari[0].INVALID_TOOL_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.tipSharedService.messageDialogBoxService.show(this.lang().INVALID_TOOL_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
                     this.filterStockRoomLocationDropDownList(data.gtMasterList[0]);
@@ -1471,27 +1471,27 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         switch (fieldName) {
             case "PLANNER":
                 value = this.record.partPlanner;
-                caption = this.vari[0].PLANNER;
+                caption = this.lang().PLANNER;
                 type = this.enums.INFO_DRILLDOWN_TYPE.PLANNER;
                 break;
             case "BUYER":
                 value = this.record.partBuyer;
-                caption = this.vari[0].BUYER;
+                caption = this.lang().BUYER;
                 type = this.enums.INFO_DRILLDOWN_TYPE.BUYER;
                 break;
             case "RECEIVED_BY":
                 value = this.record.receivedBy;
-                caption = this.vari[0].RECEIVED_BY;
+                caption = this.lang().RECEIVED_BY;
                 type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 break;
             case "INSPECTED_BY":
                 value = this.record.inspectedBy;
-                caption = this.vari[0].INSPECTED_BY;
+                caption = this.lang().INSPECTED_BY;
                 type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 break;
             case "REVISED_BY":
                 value = this.record.revisedBy;
-                caption = this.vari[0].ASSIGNED_TO;
+                caption = this.lang().ASSIGNED_TO;
                 type = this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 break;
             default:

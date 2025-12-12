@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,7 +36,6 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
     ]
 })
 export class RITraceability extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Input() lang: any;
     @Output() saveEvent= new EventEmitter<any>();
     @Output() cancelTraceableModal= new EventEmitter<any>();
     riTraceabilityGridContainer: string;
@@ -296,7 +295,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             let decimalPercision = 0;
             for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {
                     qtySum += this.riTraceGridData[rowIndex].qtySn;
@@ -313,7 +312,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             }
             qtySum = qtySum.toFixed(decimalPercision);
             if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().SUM_OF_QTY_LESS_OR_EQUAL_LOT_WITH_QTYS.replace('%1%', qtySum).replace('%2%', this.domain.modifiedRiIdentRec.riRecord.lotQty), this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
         }
@@ -326,7 +325,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             let dataGrid = this.dataGrid?.getGridInstance();
             let row = dataGrid.getSelectedRowsData();
             if (row[0].inventoryItemNumber != this.inventoryItemNumber) {
-                this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
+                this.warningMessage = this.lang().RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -369,13 +368,13 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     traceability() {
         if (this.isSerialized()) {
             // TODO: Fix hlog usage - $log.info("traceability serialized screen");
-            this.traceabilityTitle = this.vari[0].SERIALIZED_TRACEABLE_TITLE;
+            this.traceabilityTitle = this.lang().SERIALIZED_TRACEABLE_TITLE;
         } else {
             // TODO: Fix hlog usage - $log.info("traceability non-serialized screen");
-            this.traceabilityTitle = this.vari[0].NONSERIAL_TRACEABLE_TITLE;
+            this.traceabilityTitle = this.lang().NONSERIAL_TRACEABLE_TITLE;
         }
         if (!this.ipTraceGridConfig) {
-            this.ipTraceGridConfig = this.getTraceGridConfig(this.vari[0], true);
+            this.ipTraceGridConfig = this.getTraceGridConfig(this.lang(), true);
         }
     }
 
@@ -414,7 +413,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                 if (gridCountInventoryItemNumber.length > 0) {
                     e.newData.inventoryItemNumber = null;
                     // Going to need to create a custom warning modal for this.
-                    this.warningMessage = this.vari[0].RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
+                    this.warningMessage = this.lang().RI_INVENTORY_ITEM_NUMBER_DUPLICATE;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }

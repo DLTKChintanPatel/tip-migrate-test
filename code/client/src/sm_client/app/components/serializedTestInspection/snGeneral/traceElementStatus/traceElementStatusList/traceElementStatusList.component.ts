@@ -28,7 +28,6 @@ export class TraceElementStatusList extends BaseComponentController implements O
     traceElementStatusListService: TraceElementStatusListService;
     domain: TraceElementStatusDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TraceElementQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -43,8 +42,6 @@ export class TraceElementStatusList extends BaseComponentController implements O
 
         this.domain = traceElementStatusDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class TraceElementStatusList extends BaseComponentController implements O
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.traceElementStatusListService.getListGridColumns(this.vari[0]), 
+            this.traceElementStatusListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

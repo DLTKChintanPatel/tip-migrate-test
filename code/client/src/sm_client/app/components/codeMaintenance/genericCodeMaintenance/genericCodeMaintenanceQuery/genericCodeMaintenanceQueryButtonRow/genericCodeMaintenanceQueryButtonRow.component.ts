@@ -24,8 +24,7 @@ import { GenericCodeMaintenanceCommonController } from '../../genericCodeMainten
 })
 export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	lang = input.required<Map<string, string>>();
-    showActiveCheckBox = input<boolean>(true);
+	showActiveCheckBox = input<boolean>(true);
     showChildQueryCheckBox = input<boolean>(true);
 
     onQuery = output<void>();

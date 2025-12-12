@@ -18,6 +18,7 @@ import { NcActionHistoryService } from "./ncActionHistory.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'nc-action-history',
@@ -62,7 +63,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (this.notificationService) {
@@ -94,13 +95,12 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     activate() {
         this.ncData = this.domain.getNcData();
         this.ncRec = this.ncData ? this.ncData.ncRecord : {};
-        if (this.vari) {
-            this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
             });
+        } else {
+            this.ncActionHistoryGridConfig = this.getActionHistoryGridConfig();
         }
         this.loadData();
     }
@@ -137,7 +137,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
 
     getActionHistoryGridConfig(): TipGridConfig<NcAging> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncActionHistoryGridContainer);
-        gridConfig.columns = this.ncActionHistoryService.getActionHistoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncActionHistoryService.getActionHistoryGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {

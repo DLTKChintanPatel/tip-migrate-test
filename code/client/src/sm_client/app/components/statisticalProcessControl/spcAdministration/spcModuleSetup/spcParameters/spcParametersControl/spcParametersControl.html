@@ -5,8 +5,8 @@
             <input id='spcParametersControl1' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isFieldReadOnly()"
                    [ngModel]="domain.currentSelectedRecord.activateControlRules"
                    (ngModelChange)="onCheckboxChange('activateControlRules', $event)"
-                   (focus)="helpModalListener(vari[0].ACTIVATE_CONTROL_CHARTS_RULES_NOTIFICATIONS, 'Activate_Control_Charts_Rules_Notifications')">
-            <label>{{vari[0].ACTIVATE_CONTROL_CHART_RULES_NOTIFICATION}}</label>
+                   (focus)="helpModalListener(lang().ACTIVATE_CONTROL_CHARTS_RULES_NOTIFICATIONS, 'Activate_Control_Charts_Rules_Notifications')">
+            <label>{{lang().ACTIVATE_CONTROL_CHART_RULES_NOTIFICATION}}</label>
         </div>
     </div>
     <fieldset class="scheduler-border">
@@ -16,8 +16,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco1OutsideZoneA"
                        (ngModelChange)="onCheckboxChange('weco1OutsideZoneA', $event)"
-                       (focus)="helpModalListener(vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT, 'A_Single_Point_Falls_Outside_The_3_Sigma_Limit')">
-                <label>{{vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT}}<sup
+                       (focus)="helpModalListener(lang().A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT, 'A_Single_Point_Falls_Outside_The_3_Sigma_Limit')">
+                <label>{{lang().A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT}}<sup
                     style="vertical-align: super; font-size: 9px; color:blue;">(W* N*)</sup></label>
             </div>
         </div>
@@ -27,8 +27,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco2Of3SuccInZoneA"
                        (ngModelChange)="onCheckboxChange('weco2Of3SuccInZoneA', $event)"
-                       (focus)="helpModalListener(vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE, 'Successive_Points_Fall_In_Zone_A_Or_Beyond_The_Odd_Point_May_Be_Anywhere')">
-                <label>{{vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE}}<sup
+                       (focus)="helpModalListener(lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE, 'Successive_Points_Fall_In_Zone_A_Or_Beyond_The_Odd_Point_May_Be_Anywhere')">
+                <label>{{lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE}}<sup
                     style="vertical-align: super; font-size: 9px; color:blue;">(W* N*)</sup></label>
             </div>
         </div>
@@ -38,8 +38,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco4Of5SuccInZoneB"
                        (ngModelChange)="onCheckboxChange('weco4Of5SuccInZoneB', $event)"
-                       (focus)="helpModalListener(vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE, 'Successive_Points_Fall_In_Zone_B_Or_Beyond_The_Odd_Point_May_Be_Anywhere')">
-                <label>{{vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE}}<sup
+                       (focus)="helpModalListener(lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE, 'Successive_Points_Fall_In_Zone_B_Or_Beyond_The_Odd_Point_May_Be_Anywhere')">
+                <label>{{lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE}}<sup
                     style="vertical-align: super; font-size: 9px; color:blue;">(W* N*)</sup></label>
             </div>
         </div>
@@ -49,8 +49,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco8SuccInZoneC"
                        (ngModelChange)="onCheckboxChange('weco8SuccInZoneC', $event)"
-                       (focus)="helpModalListener(vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND, 'Successive_Points_Fall_In_Zone_C_Or_Beyond')">
-                <label>{{vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND}}<sup
+                       (focus)="helpModalListener(lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND, 'Successive_Points_Fall_In_Zone_C_Or_Beyond')">
+                <label>{{lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND}}<sup
                     style="vertical-align: super; font-size: 9px; color:blue;">(W*)</sup></label>
             </div>
         </div>
@@ -60,8 +60,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco9SuccInZoneC"
                        (ngModelChange)="onCheckboxChange('weco9SuccInZoneC', $event)"
-                       (focus)="helpModalListener(vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND, 'Nine_Successive_Points_Fall_In_Zone_C_Or_Beyond')">
-                <label>{{vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND}}<sup
+                       (focus)="helpModalListener(lang().NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND, 'Nine_Successive_Points_Fall_In_Zone_C_Or_Beyond')">
+                <label>{{lang().NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND}}<sup
                     style="vertical-align: super; font-size: 9px; color:blue;">(N*)</sup></label>
             </div>
         </div>
@@ -71,8 +71,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco6ConsTrend"
                        (ngModelChange)="onCheckboxChange('weco6ConsTrend', $event)"
-                       (focus)="helpModalListener(vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN, 'Six_Consecutive_Points_Trending_Up_Or_Down')">
-                <label>{{vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN}}<sup
+                       (focus)="helpModalListener(lang().SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN, 'Six_Consecutive_Points_Trending_Up_Or_Down')">
+                <label>{{lang().SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN}}<sup
                     style="vertical-align: super; font-size: 9px; color:blue;">(W* N*)</sup></label>
             </div>
         </div>
@@ -82,8 +82,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco14ConsAlt"
                        (ngModelChange)="onCheckboxChange('weco14ConsAlt', $event)"
-                       (focus)="helpModalListener(vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN, 'Fourteen_Consecutive_Points_Trending_Up_Or_Down')">
-                <label>{{vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN}}<sup
+                       (focus)="helpModalListener(lang().FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN, 'Fourteen_Consecutive_Points_Trending_Up_Or_Down')">
+                <label>{{lang().FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN}}<sup
                     style="vertical-align: super; font-size: 9px; color:blue;">(W* N*)</sup></label>
             </div>
         </div>
@@ -93,8 +93,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco8ConsNotInZoneC"
                        (ngModelChange)="onCheckboxChange('weco8ConsNotInZoneC', $event)"
-                       (focus)="helpModalListener(vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C, 'More_Consecutive_Points_Occurring_On_Either_Side_Of_The_Center_Line_And_Do_Not_Enter_Zone_C')">
-                <label>{{vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C}}
+                       (focus)="helpModalListener(lang().MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C, 'More_Consecutive_Points_Occurring_On_Either_Side_Of_The_Center_Line_And_Do_Not_Enter_Zone_C')">
+                <label>{{lang().MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C}}
                     <sup style="vertical-align: super; font-size: 9px; color:blue;">(W* N*)</sup></label>
             </div>
         </div>
@@ -104,8 +104,8 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.weco15ConsInZoneC"
                        (ngModelChange)="onCheckboxChange('weco15ConsInZoneC', $event)"
-                       (focus)="helpModalListener(vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C, 'More_Consecutive_Points_Occurring_In_The_Zone_C')">
-                <label>{{vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C}}<sup
+                       (focus)="helpModalListener(lang().MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C, 'More_Consecutive_Points_Occurring_In_The_Zone_C')">
+                <label>{{lang().MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C}}<sup
                     style="vertical-align: super; font-size: 9px; color:blue;">(W* N*)</sup></label>
             </div>
         </div>
@@ -115,11 +115,11 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.sendRiViolationEmail"
                        (ngModelChange)="onCheckboxChange('sendRiViolationEmail', $event)"
-                       (focus)="helpModalListener(vari[0].SEND_RI_RULES_VIOLATION_EMAIL, 'Send_RI_Rules_Violation_Email')">
-                <label>{{vari[0].SEND_RI_RULES_VIOLATION_EMAIL}}</label>
+                       (focus)="helpModalListener(lang().SEND_RI_RULES_VIOLATION_EMAIL, 'Send_RI_Rules_Violation_Email')">
+                <label>{{lang().SEND_RI_RULES_VIOLATION_EMAIL}}</label>
             </div>
             <div class="col-sm-2">
-                <label>{{vari[0].RI_EMAIL_RECIPIENT}}</label>
+                <label>{{lang().RI_EMAIL_RECIPIENT}}</label>
             </div>
             <div class="col-sm-3">
                 <input id='spcParametersControl12' type="text" class="form-control input-sm"
@@ -127,7 +127,7 @@
                        [ngModel]="domain.currentSelectedRecord.riEmailRecipient"
                        (ngModelChange)="onTextInputChange('riEmailRecipient', $event)"
                        name="none" autocomplete="off"
-                       (focus)="helpModalListener(vari[0].RI_EMAIL_RECIPIENT, 'RI_Email_Recipient')">
+                       (focus)="helpModalListener(lang().RI_EMAIL_RECIPIENT, 'RI_Email_Recipient')">
                 @if (!isActiveControlRulesFieldDisabled()) {
                     <span (click)="openLoginIdForm('riEmailRecipient')"
                           style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -142,11 +142,11 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.sendIpViolationEmail"
                        (ngModelChange)="onCheckboxChange('sendIpViolationEmail', $event)"
-                       (focus)="helpModalListener(vari[0].SEND_IP_TI_RULES_VIOLATION_EMAIL, 'Send_IP_TI_RULES_VIOLATION_EMAIL')">
-                <label>{{vari[0].SEND_IP_TI_RULES_VIOLATION_EMAIL}}</label>
+                       (focus)="helpModalListener(lang().SEND_IP_TI_RULES_VIOLATION_EMAIL, 'Send_IP_TI_RULES_VIOLATION_EMAIL')">
+                <label>{{lang().SEND_IP_TI_RULES_VIOLATION_EMAIL}}</label>
             </div>
             <div class="col-sm-2">
-                <label>{{vari[0].IP_TI_EMAIL_RECIPIENT}}</label>
+                <label>{{lang().IP_TI_EMAIL_RECIPIENT}}</label>
             </div>
             <div class="col-sm-3">
                 <input id='spcParametersControl14' type="text" class="form-control input-sm"
@@ -154,7 +154,7 @@
                        [ngModel]="domain.currentSelectedRecord.ipEmailRecipient"
                        (ngModelChange)="onTextInputChange('ipEmailRecipient', $event)"
                        name="none" autocomplete="off"
-                       (focus)="helpModalListener(vari[0].IP_TI_EMAIL_RECIPIENT, 'IP_TI_Email_Recipient')">
+                       (focus)="helpModalListener(lang().IP_TI_EMAIL_RECIPIENT, 'IP_TI_Email_Recipient')">
                 @if (!isActiveControlRulesFieldDisabled()) {
                     <span (click)="openLoginIdForm('ipEmailRecipient')"
                           style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -169,11 +169,11 @@
                        [disabled]="isActiveControlRulesFieldDisabled()"
                        [ngModel]="domain.currentSelectedRecord.sendShopViolationEmail"
                        (ngModelChange)="onCheckboxChange('sendShopViolationEmail', $event)"
-                       (focus)="helpModalListener(vari[0].SEND_SHOP_RULES_VIOLATION_EMAIL, 'Send_Shop_Rules_Violation_Email')">
-                <label>{{vari[0].SEND_SHOP_RULES_VIOLATION_EMAIL}}</label>
+                       (focus)="helpModalListener(lang().SEND_SHOP_RULES_VIOLATION_EMAIL, 'Send_Shop_Rules_Violation_Email')">
+                <label>{{lang().SEND_SHOP_RULES_VIOLATION_EMAIL}}</label>
             </div>
             <div class="col-sm-2">
-                <label>{{vari[0].SHOP_EMAIL_RECIPIENT}}</label>
+                <label>{{lang().SHOP_EMAIL_RECIPIENT}}</label>
             </div>
             <div class="col-sm-3">
                 <input id='spcParametersControl16' type="text" class="form-control input-sm"
@@ -181,7 +181,7 @@
                        [ngModel]="domain.currentSelectedRecord.shopEmailRecipient"
                        (ngModelChange)="onTextInputChange('shopEmailRecipient', $event)"
                        name="none" autocomplete="off"
-                       (focus)="helpModalListener(vari[0].SHOP_EMAIL_RECIPIENT, 'Shop_Email_Recipient')">
+                       (focus)="helpModalListener(lang().SHOP_EMAIL_RECIPIENT, 'Shop_Email_Recipient')">
                 @if (!isActiveControlRulesFieldDisabled()) {
                     <span (click)="openLoginIdForm('shopEmailRecipient')"
                           style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -194,8 +194,8 @@
         <div class="row equal-margin">
             <div class="col-sm-6">
                 <h6 style="color:blue; font-weight: bold">
-                    (W*): {{vari[0].APPLIES_TO_WESTERN_ELECTRONIC_CONTROL_RULES}}</h6>
-                <h6 style="color:blue; font-weight: bold">(N*): {{vari[0].APPLIES_TO_NELSON_CONTROL_RULES}}</h6>
+                    (W*): {{lang().APPLIES_TO_WESTERN_ELECTRONIC_CONTROL_RULES}}</h6>
+                <h6 style="color:blue; font-weight: bold">(N*): {{lang().APPLIES_TO_NELSON_CONTROL_RULES}}</h6>
             </div>
         </div>
     </fieldset>
@@ -204,7 +204,7 @@
 <!-- Find Form -->
 @if (loginIdFindForm.componentLoaded) {
     <tip-login-id-find-form
-        [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)">
+        [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)">
     </tip-login-id-find-form>
 }
 

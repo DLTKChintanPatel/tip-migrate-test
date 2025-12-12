@@ -188,7 +188,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     createFaiButton(): void {
         if ( this.tipSharedService.stateInfoService.getCurrentState() == '/app/rifai/rifaiinspect' ) {
             if ( this.domain.currentModified ) {
-                this.faiWarningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                this.faiWarningMessage = this.lang().WARN_ON_NAVIGATION;
                 this.showYesNoWarningMessage(this.faiWarningMessage, () => {
                     this.domain.currentModified = false;
                     this.createFaiButton();
@@ -205,7 +205,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
 
     deleteFaiButton(): void {
         // confirm delete
-        this.faiWarningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.faiWarningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.showYesNoWarningMessage(this.faiWarningMessage, this.deleteRecord.bind(this));
     }
 
@@ -240,7 +240,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                         }
                     } else {
                         // we failed to delete for some reason...
-                        this.faiWarningMessage = this.vari[0].DELETE_FAILED;
+                        this.faiWarningMessage = this.lang().DELETE_FAILED;
                         this.showOkWarningMessage(this.faiWarningMessage);
                     }
                 }

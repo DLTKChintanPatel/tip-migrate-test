@@ -54,7 +54,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: ExtendedAmCommCrit;
-    vari: any[];
     readOnly: boolean;
     skillLevelDesc: string;
     skillLevelList: GInspSkillLevel[];
@@ -110,7 +109,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     prepareGridInfo() {
         this.gridInfo = {
             "gridContainer":    'amCommCriteriaHistoryGridContainer',
-            "gridConfig":       this.getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.amCommonCriteriaFormViewService.getGridColumns(this.vari[0])),
+            "gridConfig":       this.getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.amCommonCriteriaFormViewService.getGridColumns(this.lang())),
             "gridData":         []
         }
     }
@@ -158,7 +157,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.record.reviewText = this.removeHeadAndBodyTagsFromHTML( this.record.reviewText );
             if ( this.domain.isNewRecord() ) {
                 if ( !this.record.critCode || this.record.critCode.trim() == '' ) {
-                    let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                    let warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                      return;
                 }
@@ -182,13 +181,13 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
-                        let warningMessage = this.vari[0][data.message];
+                        let warningMessage = this.lang()[data.message];
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else if ( data.message == "AM_CRIT_NOT_FOUND" ) {
-                        let warningMessage = this.vari[0][data.message];
+                        let warningMessage = this.lang()[data.message];
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else if (data.message == "USE_AM_COMM_HISTORY") {
-                        let warningYesNoMessage = this.vari[0][data.message];
+                        let warningYesNoMessage = this.lang()[data.message];
                         this.messageDialogBoxService.show(warningYesNoMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if(response == MESSAGE_DIALOG_BOX.YES) {
                                 //todo
@@ -234,9 +233,9 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                     this.validData = false;
                     //
                     ekey = errors[key][1];
-                    str = this.vari[0][ekey];
+                    str = this.lang()[ekey];
                     dkey = this.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", this.vari[0][dkey] ) + '\n' );
+                    errorMsg += ( str.replace( "%1%", this.lang()[dkey] ) + '\n' );
                     if ( this.domain.focusId == "" ) {
                         this.domain.focusId = key;
                     }
@@ -265,8 +264,8 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.lookupObj[key];
             this.domain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
-            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            let createWarningMessage = this.lang()[ekey];
+            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.lang()[dkey] );
             this.messageDialogBoxService.show(warningYesNoMessage, MESSAGE_DIALOG_BOX.YESNO);
             return false;
         } else {
@@ -511,7 +510,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

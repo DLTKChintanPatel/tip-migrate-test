@@ -26,8 +26,6 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
     angularDataService: AngularDataService;
     domain: InspectionLevelToLotQtyDomain;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(inspectionLevelToLotQtyService: InspectionLevelToLotQtyService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
                 navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("inspectionLevelToLotQty", angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService, router);
@@ -36,21 +34,15 @@ export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonContro
         this.angularDataService = angularDataService;
         this.domain = inspectionLevelToLotQtyDomain;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.vari) {
-            this.initLanguage();
-        }
 
         super.activate();
         let self = this;
     
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', (event) => {
             this.removeOrAddListeners(false);

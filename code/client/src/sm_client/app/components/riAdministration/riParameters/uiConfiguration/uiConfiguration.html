@@ -3,27 +3,27 @@
     <div class="audit-process-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="identificationTab" role="presentation" routerLinkActive="active">
-                <a id="tab_01" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration/identification"
+                <a id="tab_01" attr.title="{{lang().IDENTIFICATION}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration/identification"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].IDENTIFICATION}}
+                    {{lang().IDENTIFICATION}}
                 </a>
             </li>
             <li id="identificationTab" role="presentation" routerLinkActive="active">
-                <a id="tab_01" attr.title="{{vari[0].NONTRACEABLE_RESULTS}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration/nontraceableresult"
+                <a id="tab_01" attr.title="{{lang().NONTRACEABLE_RESULTS}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration/nontraceableresult"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].NONTRACEABLE_RESULTS}}
+                    {{lang().NONTRACEABLE_RESULTS}}
                 </a>
             </li>
             <li id="identificationTab" role="presentation" routerLinkActive="active">
-                <a id="tab_01" attr.title="{{vari[0].TRACEABLE_RESULTS}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration/traceableresult"
+                <a id="tab_01" attr.title="{{lang().TRACEABLE_RESULTS}}" class="inner_tab wrap-lablel" routerLink="/app/riparameters/uiconfiguration/traceableresult"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].TRACEABLE_RESULTS}}
+                    {{lang().TRACEABLE_RESULTS}}
                 </a>
             </li>
-            <!-- <tip-language-options localization-service="domain.localizationService" lang="vari[0]" is-visible="true" class-name="pull-right form-inline"></tip-language-options> -->
+            
             <tip-language-options 
                 [localizationService]="domain.localizationService" 
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [isVisible]="true"
                 [className]="languageOptionClassName">
             </tip-language-options>

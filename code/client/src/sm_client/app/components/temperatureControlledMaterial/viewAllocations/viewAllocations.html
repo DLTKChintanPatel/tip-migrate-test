@@ -3,16 +3,16 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            <label>{{vari[0].WORK_ORDER_ALLOCATIONS}}</label>
+            <label>{{lang().WORK_ORDER_ALLOCATIONS}}</label>
         </div>
         <div class="col-md-4">
             <button id='viewAllocationsButton1' class="btn btn-md bg-primary" type="button" [disabled]="domain.isViewOnly()" *ngIf="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'T'"
                 (click)="printMultipleLabel()">
-                {{vari[0].PRINT_LABEL}}
+                {{lang().PRINT_LABEL}}
             </button>
             <button id='viewAllocationsButton2' class="btn btn-primary" [disabled]="!allowViewOverride()" 
                 (click)="showViewOverrideList()">
-                {{vari[0].VIEW_OVERRIDE}}</button>
+                {{lang().VIEW_OVERRIDE}}</button>
         </div>
     </div>
 </div>
@@ -23,7 +23,7 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_1" class="inner_tab wrap-lablel" routerLink="/app/viewallocations/viewallocationslist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
         </ul>

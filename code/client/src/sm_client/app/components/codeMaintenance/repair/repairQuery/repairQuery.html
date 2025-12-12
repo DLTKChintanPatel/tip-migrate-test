@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
@@ -9,18 +9,18 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].REPAIR_CODE }}">{{vari[0].REPAIR_CODE}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().REPAIR_CODE }}">{{lang().REPAIR_CODE}}</label>
                         <input id='repairQuery1' type="text" maxlength="8" class="form-control" [(ngModel)]="domain.queryData.repairCode" capitalize="true" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].REPAIR_CODE, 'Repair_Code', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:1')">
+                        (focus)="helpModalListener(lang().REPAIR_CODE, 'Repair_Code', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:1')">
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" attr.title="{{vari[0].DESCRIPTION}}">{{vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel" attr.title="{{lang().DESCRIPTION}}">{{lang().DESCRIPTION}}</label>
                         <input id='repairQuery2' type="text" maxlength="40" class="form-control" [(ngModel)]="domain.queryData.repairDesc" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:2')" >
+                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'f2726259c5962ce944db8c78bc384a9983171f58e90c427da0db8d9c950cbf96:2')" >
                     </div>
                 </div>
             </div>

@@ -116,7 +116,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     ngOnInit(): void {
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.caSupplierRecoveryPopupData = {};
         this.selectedRecord = {};
     }
@@ -540,7 +539,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     getCaSupplierRecoveryPopUpGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.caSupplierRecoveryContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getCaSupplierRecoveryPopUpGridColumns(this.vari[0]);
+        gridConfig.columns = this.getCaSupplierRecoveryPopUpGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;

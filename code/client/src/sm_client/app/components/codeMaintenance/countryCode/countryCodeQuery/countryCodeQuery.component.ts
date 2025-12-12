@@ -32,7 +32,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class CountryCodeQuery extends BaseComponentController {
     countryCodeQueryService: CountryCodeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,7 +44,6 @@ export class CountryCodeQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = countryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

@@ -3,11 +3,11 @@
     <div id="ncApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='ncApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || domain.pwAdmin?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button id='ncApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.pwAdmin?.apprOverride == 'F' || selectedRowData?.markNoNaAppr == 'T' || isApprovalActionDisabled()" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button id='ncApprovalsButton3' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button id='ncApprovalsButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button id='ncApprovalsButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
+                <button id='ncApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || domain.pwAdmin?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit" (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
+                <button id='ncApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.pwAdmin?.apprOverride == 'F' || selectedRowData?.markNoNaAppr == 'T' || isApprovalActionDisabled()" (click)="markNotApplicable()">{{lang().MARK_NOT_APPLICABLE}}</button>
+                <button id='ncApprovalsButton3' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsApprove()">{{lang().MARK_AS_APPROVED}}</button>
+                <button id='ncApprovalsButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsReject()">{{lang().MARK_AS_REJECT}}</button>
+                <button id='ncApprovalsButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit" (click)="addMemoText()">{{lang().COMMENTS}}</button>
             </div>
         </div>
 
@@ -16,7 +16,7 @@
                 #ncApprovalsGrid
                 [gridContainer]="ncApprovalsGridContainer"
                 [gridConfig]="ncApprovalsGridConfig"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [results]="ncApprovalsGridData"
                 [templates]="[
                         {
@@ -43,7 +43,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <tip-attachment-bar #commentsAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="commentsAttachSettings"
                     ></tip-attachment-bar>
                 </div>
@@ -71,7 +71,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #updateCommentsAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="updateCommentsAttachSettings"
                             (saveAttachmentGrp)="saveCommentAttachments($event)"
                         ></tip-attachment-bar>
@@ -79,8 +79,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncApprovalsButton6' type="button" class="btn btn-default" (click)="clearComments();unlockRecord();" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button id='ncApprovalsButton7' type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ncApprovalsButton6' type="button" class="btn btn-default" (click)="clearComments();unlockRecord();" data-dismiss="modal" attr.title="{{lang().CANCEL}}"><div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div></button>
+                <button id='ncApprovalsButton7' type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -92,7 +92,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{lang().CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -111,8 +111,8 @@
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a   class="btn btn-success" (click)="changeAppr()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
-                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a   class="btn btn-success" (click)="changeAppr()" attr.title="{{lang().OK }}">{{lang().OK}}</a>
+                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -127,7 +127,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{lang().CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -146,8 +146,8 @@
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a   class="btn btn-success" (click)="changeRej()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
-                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a   class="btn btn-success" (click)="changeRej()" attr.title="{{lang().OK }}">{{lang().OK}}</a>
+                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -161,7 +161,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -170,7 +170,7 @@
                             #loginIdGrid
                             [gridContainer]="loginIdContainer"
                             [gridConfig]="loginIdGridConfig"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [results]="loginIdGridData"
                             [templates]="[
                                 {
@@ -186,9 +186,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncApprovalsButton8' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button id='ncApprovalsButton9' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}
+                <button id='ncApprovalsButton8' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{lang().CANCEL}}</button>
+                <button id='ncApprovalsButton9' type="button" class="btn btn-primary"  attr.title="{{lang().OK }}" (click)="loginIdModalClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{lang().OK }}
                     </div>
                 </button>
             </div>
@@ -202,7 +202,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{lang().CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -221,8 +221,8 @@
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a class="btn btn-success" (click)="changeLogin()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
-                            <a class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a class="btn btn-success" (click)="changeLogin()" attr.title="{{lang().OK }}">{{lang().OK}}</a>
+                            <a class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -232,7 +232,7 @@
     </div>
 </div>
 
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="NC_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-reassignee-find-form [lang]="lang()" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="NC_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
 
 <ng-template #approvedbyDrillDown let-options="options">
     <div class="cell-findform-editbox">

@@ -713,7 +713,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         };
         this.angularDataService.findPersonnelIdList(params).subscribe(data => {
             if (data.message) {
-                this.showWarningMessage(this.lang[data.message]);
+                this.showWarningMessage(data.message);
             } else if(!data.personnelIdList || data.personnelIdList.length == 0) {
                 this.showWarningMessage('PLEASE_ENTER_A_VALID_INSTRUCTOR_ID', 'tmClass7');
             }
@@ -732,7 +732,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     validateDates(dateFrom, dateTo, focusId) {
         if (this.validateDateRange(dateFrom, dateTo) < 0) {
-            this.messageDialogBoxService.show(this.vari[0].PLANNED_END_DATE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_PLANNED_START_DATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().PLANNED_END_DATE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_PLANNED_START_DATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $(focusId).trigger('focus');
             });
             return false;

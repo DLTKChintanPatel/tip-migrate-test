@@ -196,7 +196,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     getRskTaskPlanGridConfig(): TipGridConfig<RskTaskPlanDTO> {
         let gridConfig: TipGridConfig<RskTaskPlanDTO> = GridComponent.getGridDefaultConfig(this.rskTaskPlanGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.rskTaskPlanService.getRskTaskPlanGridColumns(this.vari[0], this);
+        gridConfig.columns = this.rskTaskPlanService.getRskTaskPlanGridColumns(this.lang(), this);
         this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
@@ -423,7 +423,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     getRskTaskPlanRecordsForCaGridConfig(): TipGridConfig<RskTaskPlanDTO> {
         let gridConfig: TipGridConfig<RskTaskPlanDTO> = GridComponent.getGridDefaultConfig(this.rskTaskPlanForCaGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.rskTaskPlanService.getTaskPlanRecordsForCaColumns(this.vari[0], this);
+        gridConfig.columns = this.rskTaskPlanService.getTaskPlanRecordsForCaColumns(this.lang(), this);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": false,

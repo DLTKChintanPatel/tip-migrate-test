@@ -42,7 +42,7 @@ import { GtCalibStdToolSaveUpdateRequestDTO } from 'src/sm_client/app/common/dat
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -189,15 +189,14 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     ngAfterViewInit(): void {
         this.stdToolNumGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.stdToolNumGridContainer, this.stdToolNumGenericName, this.stdToolNumDataGrid.getGridInstance());
         this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyDataGrid.getGridInstance());
-        if (this.vari) {
-            this.stdToolNumGridConfig = this.getListGridConfig(this);
-            this.maintSchedulingGridConfig = this.getMaintScheGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
                 this.stdToolNumGridConfig = this.getListGridConfig(this);
                 this.maintSchedulingGridConfig = this.getMaintScheGridConfig();
             });
+        } else {
+            this.stdToolNumGridConfig = this.getListGridConfig(this);
+            this.maintSchedulingGridConfig = this.getMaintScheGridConfig();
         }
         this.setAttachmentSettings();
         this.setEditorConfig();
@@ -388,7 +387,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     getListGridConfig(self): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.stdToolNumGridContainer);
-        gridConfig.columns = this.gtResultsService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtResultsService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -679,7 +678,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         // according to TQ-2935 date PM Complete is allowed to be prior day of start date
         // if (this.currentPrevMaintRec.startDate && this.currentPrevMaintRec.completeDate &&
         //     (this.currentPrevMaintRec.startDate > this.currentPrevMaintRec.completeDate)) {
-        //     this.warningMessage = this.vari[0].COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
+        //     this.warningMessage = this.lang().COMPLETION_DATE_CANNOT_PRECEDE_START_DATE;
         //     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
         //     return false;
         // }
@@ -1236,7 +1235,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     //Maint Scheduling grid
     getMaintScheGridConfig(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.maintSchedulingContainer);
-        gridConfig.columns = this.gtResultsService.getMaintSchedulingListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtResultsService.getMaintSchedulingListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

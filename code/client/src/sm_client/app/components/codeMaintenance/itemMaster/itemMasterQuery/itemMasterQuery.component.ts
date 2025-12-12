@@ -128,7 +128,6 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     stateInfoService: StateInfoService;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    vari: any[];
     zoomElement: TipQaUiElement;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
@@ -248,7 +247,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [lang];
+            this.lang.set(lang);
         }
     }
 
@@ -297,8 +296,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             "prvntWoCloseView": prvntWoCloseView,
             "exportView": exportView,
             "snControlView": snControlView,
-            "adminDrawerView": adminDrawerView,
-        };
+            "adminDrawerView": adminDrawerView};
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
@@ -311,7 +309,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.showWarningMessage(this.warningMessage);
             }
         });
@@ -469,20 +467,15 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             !this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
             || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
             this.sortableOptionsAdminDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsGeneralView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsRevisionView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsDurationView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsTraceView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsExtraView = {
                 "disabled": true
             };
@@ -1209,8 +1202,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
-                "isValidationIconVisible": false,
-            },
+                "isValidationIconVisible": false},
             {
                 "id": "availableForMtbfReporting",
                 "elementType": "tristatecheckbox",
@@ -1226,8 +1218,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isRequiredIconVisible": false,
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
-                "isValidationIconVisible": false,
-            },
+                "isValidationIconVisible": false},
             {
                 "id": "segmentName",
                 "elementType": "searchableinput",
@@ -2958,11 +2949,11 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     drilldownPartBuyer(): void {
-        this.showInfoDrilldownFrom(this.domain.queryData.partBuyer, this.vari[0].BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.showInfoDrilldownFrom(this.domain.queryData.partBuyer, this.lang().BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPartPlanner(): void {
-        this.showInfoDrilldownFrom(this.domain.queryData.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.showInfoDrilldownFrom(this.domain.queryData.partPlanner, this.lang().PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type): void {
@@ -2990,7 +2981,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

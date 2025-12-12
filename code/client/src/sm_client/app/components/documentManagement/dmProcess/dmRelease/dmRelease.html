@@ -3,47 +3,47 @@
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-5">
-                <label>{{ vari[0].DOCUMENT_REVISION}}</label>
+                <label>{{ lang().DOCUMENT_REVISION}}</label>
                 <input type="text" id="docRev" [value]="domain.dmData.dmRecord.docRev" class="form-control" [disabled]="true"  name="docRev" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DOCUMENT_REVISION, 'Document_Revision', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:0')" />
+                (focus)="helpModalListener(lang().DOCUMENT_REVISION, 'Document_Revision', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:0')" />
             </div>
             <div class="col-sm-3">
                 <label>&nbsp;</label>
                 <button id='dmReleaseButton1' style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()" 
-                [disabled]="readOnlyDmDocument() || !allowTaskPlanning()">{{vari[0].TASK_PLANNING}}</button>
+                [disabled]="readOnlyDmDocument() || !allowTaskPlanning()">{{lang().TASK_PLANNING}}</button>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" [attr.title]="vari[0].REVISION">{{vari[0].REVISION}}</legend>
+                    <legend class="scheduler-border" [attr.title]="lang().REVISION">{{lang().REVISION}}</legend>
                     <div class="has-feedback col-md-4">
-                        <label for="programCode">{{vari[0].REVISION}}</label>
+                        <label for="programCode">{{lang().REVISION}}</label>
                         <div class="row">
                             <div class="col-md-6">
                                 <input id='dmRelease1' class="form-control input-sm" [disabled]="true" [value]="domain.dmData.dmRecord.revision" 
-                                (focus)="helpModalListener(vari[0].REVISION, 'Revision', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:1')" >
+                                (focus)="helpModalListener(lang().REVISION, 'Revision', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:1')" >
                             </div>
                             <div class="col-md-6">
                                 <button id='dmReleaseButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" 
-                                [attr.title]="vari[0].AUDIT_TRAIL" [disabled]="" (click)="showAuditTrail()">
-                                    {{vari[0].AUDIT_TRAIL}}
+                                [attr.title]="lang().AUDIT_TRAIL" [disabled]="" (click)="showAuditTrail()">
+                                    {{lang().AUDIT_TRAIL}}
                                 </button>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased">{{vari[0].REVISED_BY}}</label>
+                        <label for="dateReleased">{{lang().REVISED_BY}}</label>
                         <input id='dmRelease2' type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData.dmRecord.whoModified"
-                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:2')" >
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:2')" >
                             <span (click)="drilldownAssignedTo(domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased">{{vari[0].DATE_REVISED}}</label>
+                        <label for="dateReleased">{{lang().DATE_REVISED}}</label>
                         <input id='dmRelease3' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateModified"
                             readonly name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:3')" >
+                            (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:3')" >
                     </div>
                 </fieldset>
             </div>
@@ -52,19 +52,19 @@
         <div class="row">
             <div class="col-md-12">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border" [attr.title]="vari[0].DOCUMENT_REVIEW_REVISION">{{vari[0].DOCUMENT_REVIEW_REVISION}}</legend>
+                    <legend class="scheduler-border" [attr.title]="lang().DOCUMENT_REVIEW_REVISION">{{lang().DOCUMENT_REVIEW_REVISION}}</legend>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
                         <label>
                             <input id='dmRelease4' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"  [(ngModel)]="domain.dmData.dmRecord.revSupersedesPreRev"
                                 [disabled]="readOnlyDmDocument() || domain.dmType?.lockSupersededFld === 'T' || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" name="revSupersedesPreRev"
                                 (ngModelChange)="dataUpdated()"
-                                (focus)="helpModalListener(vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS, 'Revision_Supersedes_Previous', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:4')" />
-                            {{vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS}}
+                                (focus)="helpModalListener(lang().REVISION_SUPERSEDES_PREVIOUS_REVISIONS, 'Revision_Supersedes_Previous', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:4')" />
+                            {{lang().REVISION_SUPERSEDES_PREVIOUS_REVISIONS}}
                         </label>
                     </div>
                     <div class="col-md-4">
-                        <label for="docReviewDate">{{vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
+                        <label for="docReviewDate">{{lang().DATE_PERIODIC_REVIEW_DUE}}</label>
                         <tip-date-field type="date" 
                             class-name="form-control input-sm"
                             [elementId]="'docReviewDateElementId'"
@@ -74,7 +74,7 @@
                             [min]="currentDate"
                             max="9999-12-31"
                             [showMessageInModal]="true"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_PERIODIC_REVIEW_DUE, 'Date_Document_Expires', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:5')">
+                            (onFocusIn)="helpModalListener(lang().DATE_PERIODIC_REVIEW_DUE, 'Date_Document_Expires', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:5')">
                         </tip-date-field>
                     </div>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
@@ -82,37 +82,37 @@
                             <input id='dmRelease5' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.isVerified" name="isVerified"
                                 (ngModelChange)="verifyNoUpdate()"
-                                (focus)="helpModalListener(vari[0].VERIFIED_NO_UPDATE_NEEDED, 'Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:6')" />
-                            {{vari[0].VERIFIED_NO_UPDATE_NEEDED}}
+                                (focus)="helpModalListener(lang().VERIFIED_NO_UPDATE_NEEDED, 'Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:6')" />
+                            {{lang().VERIFIED_NO_UPDATE_NEEDED}}
                         </label>
                     </div>
                     <div class="col-md-4">
-                        <label for="verifiedBy">{{vari[0].VERIFIED_BY}}</label>
+                        <label for="verifiedBy">{{lang().VERIFIED_BY}}</label>
                         <input id='dmRelease6' type="text" class="form-control open-assignTo input-sm" [value]="domain.dmData.dmRecord.verifiedBy"
-                            readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].VERIFIED_BY, 'Verified_By', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:7')" >
+                            readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().VERIFIED_BY, 'Verified_By', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:7')" >
                             <span (click)="drilldownAssignedTo(domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 
                     </div>
                     <div class="col-md-4">
-                        <label for="dateVerified">{{vari[0].DATE_VERIFIED}}</label>
+                        <label for="dateVerified">{{lang().DATE_VERIFIED}}</label>
                         <input id='dmRelease7' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateVerified"
                             readonly name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].DATE_VERIFIED, 'Date_Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:8')" >
+                            (focus)="helpModalListener(lang().DATE_VERIFIED, 'Date_Verified', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:8')" >
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased">{{vari[0].DATE_LAST_RELEASED}}</label>
+                        <label for="dateReleased">{{lang().DATE_LAST_RELEASED}}</label>
                         <input id='dmRelease8' type="text" class="form-control input-sm" [value]="domain.dmData.dmRecord.dateReleased"
                             readonly name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].DATE_LAST_RELEASED, 'Date_Last_Released', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:9')" >
+                            (focus)="helpModalListener(lang().DATE_LAST_RELEASED, 'Date_Last_Released', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:9')" >
                     </div>
                     <div class="col-md-4">
                         <label>
                             <input id='dmRelease9' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.allowViewFromPortal" name="allowViewFromPortal"
                                 (ngModelChange)="dataUpdated()"
-                                (focus)="helpModalListener(vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL, 'Allow_Released_Document_To_Be_Viewed_By_All_Portal_Users', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:10')" />
-                            {{vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL}}
+                                (focus)="helpModalListener(lang().ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL, 'Allow_Released_Document_To_Be_Viewed_By_All_Portal_Users', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:10')" />
+                            {{lang().ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL}}
                         </label>
                     </div>
                     <div class="col-md-4">
@@ -120,8 +120,8 @@
                             <input id='dmRelease10' type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="readOnlyDmDocument() || (domain.dmData.dmType?.lockReleaseSecdOnly === 'T' && domain.dmData.dmRecord.alwReleaseSecdOnly === 'T') || domain.selectedListRow?.dmStatus === 'VD'"
                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.dmData.dmRecord.alwReleaseSecdOnly" name="alwReleaseSecdOnly"
                                 (ngModelChange)="dataUpdated()"
-                                (focus)="helpModalListener(vari[0].RELEASE_THE_SECONDARY_INSTEAD, 'RELEASE_THE_SECONDARY_INSTEAD', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:11')" />
-                            {{vari[0].RELEASE_THE_SECONDARY_INSTEAD}}
+                                (focus)="helpModalListener(lang().RELEASE_THE_SECONDARY_INSTEAD, 'RELEASE_THE_SECONDARY_INSTEAD', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:11')" />
+                            {{lang().RELEASE_THE_SECONDARY_INSTEAD}}
                         </label>
                     </div>
                 </fieldset>
@@ -130,7 +130,7 @@
         <div class="row">
             <div class="form-group col-xs-12 col-sm-6 col-md-6" >
                 <fieldset class="scheduler-border tipitem">
-                    <legend class="scheduler-border" [attr.title]="vari[0].NOTIFICATION">{{vari[0].NOTIFICATION}}</legend>
+                    <legend class="scheduler-border" [attr.title]="lang().NOTIFICATION">{{lang().NOTIFICATION}}</legend>
                     <div class="row">
                         <div class="col-sm-8 pull-right">
                             <div class="pull-right">
@@ -158,7 +158,7 @@
                         [gridContainer]="dmReleaseGridContainer" 
                         [gridConfig]="dmReleaseGridConfig"
                         [results]="dmReleaseGridData"
-                        [lang]="vari[0]"
+                        [lang]="lang()"
                         [templates]="[{
                                 templateName: 'approvalGroupLoginIdViewTemplate',
                                 template: approvalGroupLoginIdViewTemplate
@@ -188,12 +188,12 @@
             </div>
             <div class=" col-sm-6 col-md-6 col-xs-12">
                 <fieldset class="scheduler-border tipitem">
-                    <legend class="scheduler-border" [attr.title]="vari[0].COMMENTS">{{vari[0].COMMENTS}}</legend>
+                    <legend class="scheduler-border" [attr.title]="lang().COMMENTS">{{lang().COMMENTS}}</legend>
                     <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="domain.dmData.dmRecord.relStringMtsn" name="relStringMtsn"
                     (ngModelChange)="commentChanged()" [disabled]="readOnlyDmDocument() || domain.selectedListRow?.dmStatus === 'VD'"
-                    (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:12')" ></textarea>
+                    (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global', '5625ae08bff84b2638c7c120fe4fecb93d235dbaa752a66145b3ac8d12239eec:12')" ></textarea>
                     <tip-attachment-bar #dmReleaseAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="commentAttachSettings"
                         (saveAttachmentGrp)="saveCommentAttachments($event)">
                     </tip-attachment-bar>
@@ -205,7 +205,7 @@
 </div>
 
 <!-- audit trail -->
-<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 
 <ng-template #approvalGroupLoginIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
@@ -261,10 +261,10 @@
     </div>
 </ng-template>
 
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
 
-<tip-customer-find-form  [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+<tip-customer-find-form  [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 
 <tip-reassignee-find-form
-    [lang]="vari[0]" (onOkClicked)="approvalGroupClickOk($event)" [parentScope]="this">
+    [lang]="lang()" (onOkClicked)="approvalGroupClickOk($event)" [parentScope]="this">
 </tip-reassignee-find-form>

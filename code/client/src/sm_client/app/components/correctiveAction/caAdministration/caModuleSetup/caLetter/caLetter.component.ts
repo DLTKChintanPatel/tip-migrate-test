@@ -71,7 +71,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
     let curBusinessUnit = this.userData.businessUnit;
     this.caLetterService.getCaLetterList(params).subscribe(data => {
         if (data.message) {
-            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.caLetterList = data.caLetterList;
@@ -100,7 +100,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
         if (caLetterintroTextRequestDto.mtsn != null && caLetterintroTextRequestDto.mtsn != 0) {
             this.caLetterService.getMemoText( caLetterintroTextRequestDto ).subscribe( data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.introLoading = true;
@@ -129,7 +129,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
         if (caLetterCloseTextRequestDto.mtsn != null && caLetterCloseTextRequestDto.mtsn != 0) {
             this.caLetterService.getMemoText( caLetterCloseTextRequestDto ).subscribe( data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.closeLoading = true;
@@ -169,7 +169,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
 
     this.caLetterService.updateSaveCaLetterRecord(params).subscribe(data => {
         if (data.message) {
-            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.caLetterList.push(data.caLetterRecord);
@@ -190,7 +190,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
 
     this.caLetterService.updateSaveCaLetterRecord(params).subscribe(data => {
         if (data.message) {
-            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.caLetterList[this.currentSelectedRecordIndex] = data.caLetterRecord;
@@ -302,7 +302,7 @@ export class CaLetter extends BaseComponentController implements OnInit, OnDestr
             super.cleanup()
             // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
             if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                let warningMessage = this.lang().SAVE_DATA_WARNING;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             }

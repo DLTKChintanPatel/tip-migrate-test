@@ -269,10 +269,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
         this.activate();
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", () => {
             this.dataModified();
         });
@@ -313,7 +309,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
         }
     }
 
@@ -516,9 +511,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.focusId = key;
                 let notFoundFieldLabels: string[] = [];
                 this.savedDataWarningMsgs.forEach(key => {
-                    notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+                    notFoundFieldLabels.push(this.lang()[this.lookUpUIElementById.get(key).displayLabelID]);
                 });
-                this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+                this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
             }
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if(response == MESSAGE_DIALOG_BOX.YES) {
@@ -561,7 +556,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     } else {
                         this.lookUpUIElementById.get(key).drawRedBorder = true;
                         str = this.getVariMessage("ENTER_VALID_VARIABLE");
-                        errorMsg += str.replace("%1%", this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]) + '\n';
+                        errorMsg += str.replace("%1%", this.lang()[this.lookUpUIElementById.get(key).displayLabelID]) + '\n';
                         if (this.focusId == "") {
                             this.focusId = key;
                         }
@@ -803,11 +798,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.lang()[element.displayLabelID]);
                 this.focusId = element.id as string;
             }
         } else {
@@ -1136,21 +1131,21 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.invalidSerialRange = true;
                 switch (data.messageCode) {
                     case 1: {
-                        let msg = this.vari[0].SN_END_MATCH_EXPECTED;
+                        let msg = this.lang().SN_END_MATCH_EXPECTED;
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
                         break;
                     }
                     case 2:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_START_MATCH_PATTERN;
                         break;
                     case 3:
-                        this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
+                        this.invalidSerialRangeMessage = this.lang().SN_END_MATCH_PATTERN;
                         break;
                     case 5:
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
                     case 6:
-                        this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
+                        this.invalidSerialRangeMessage = this.lang()[data.message] + " " + data.messageText;
                         break;
                     default:
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
@@ -1243,7 +1238,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         } else if (this.traceBySerialGridData.length < this.chRecord.chQtyCh) {
             hideModal("#warningMessForSerial");
             if (this.traceBySerialGridData.length == 0) {
-                // this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;
+                // this.warningMessForSerialRequired = this.lang().SERIAL_REQUIRED;
                 // angular.element('#warningMessForSerialRequired').modal('show');
                 this.messageDialogBoxService.show(this.getVariMessage("NO_SERIAL_NUMBER_WARN"), MESSAGE_DIALOG_BOX.YESNO).then(response=>{
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1322,7 +1317,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                             } else if ( data.isLocked && this.domain.lockedByOther) {
                                 this.setScreenViewOnly();
                                 if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                    this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
@@ -2494,7 +2489,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     getTraceBySerialGridConfig(): TipGridConfig<TraceSerialGridRecod> {
         let gridConfig: TipGridConfig<TraceSerialGridRecod> = GridComponent.getGridDefaultConfig(this.traceBySerialGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chIdentificationService.getTraceBySerialGridColumns(this.vari[0]);
+        gridConfig.columns = this.chIdentificationService.getTraceBySerialGridColumns(this.lang());
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -2590,7 +2585,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.resetEditFlags();
-                this.navigate([this.convertStateToRoute(this.goingToStateWithoutSaving)]);
+                this.navigate([this.goingToStateWithoutSaving]);
             });
         }
     }
@@ -2617,7 +2612,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     super.cleanup();
                     $log.info("goingtostate=", transitionInfo.goingToState);
                     // this.saveDataAfterValidation();
-                    if ((!transitionInfo.goingToState.includes("app.complainthandling") || transitionInfo.goingToState.includes("app.complainthandling.chlist")) && this.chRecord && this.chRecord.chsn > 0) {
+                    if ((!transitionInfo.goingToState.includes("/app/complainthandling") || transitionInfo.goingToState.includes("/app/complainthandling/chlist")) && this.chRecord && this.chRecord.chsn > 0) {
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;
                     }
@@ -2668,7 +2663,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     drilldownAuthor(): void {
-        this.showInfoDrillDown(this.vari[0].AUTHOR, {
+        this.showInfoDrillDown(this.lang().AUTHOR, {
             drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chRecord.chAuthor,
             businessUnit: this.chRecord.businessUnit
@@ -2676,7 +2671,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     drilldownSupervisor() {
-        this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
+        this.showInfoDrillDown(this.lang().WORK_SUPERVISOR, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chRecord.workSupervisor,
             businessUnit: this.chRecord.businessUnit
@@ -2684,7 +2679,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     drilldownBuyer() {
-        this.showInfoDrillDown(this.vari[0].PART_BUYER, {
+        this.showInfoDrillDown(this.lang().PART_BUYER, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
             drilldownValue: this.chRecord.ncBuyer,
             businessUnit: this.chRecord.businessUnit
@@ -2692,7 +2687,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     }
 
     drilldownPlanner() {
-        this.showInfoDrillDown(this.vari[0].PART_PLANNER, {
+        this.showInfoDrillDown(this.lang().PART_PLANNER, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER,
             drilldownValue: this.chRecord.planner,
             businessUnit: this.chRecord.businessUnit
@@ -2720,9 +2715,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     // getTraceableGridConfig(tracebilityMode) {
     //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
     //     if (tracebilityMode == 'RI') {
-    //         gridConfig.columns = this.chIdentificationService.getTraceGridColumnsRI(this.vari[0]);
+    //         gridConfig.columns = this.chIdentificationService.getTraceGridColumnsRI(this.lang());
     //     } else {
-    //         gridConfig.columns = this.chIdentificationService.getTraceGridColumnsWO(this.vari[0]);
+    //         gridConfig.columns = this.chIdentificationService.getTraceGridColumnsWO(this.lang());
     //     }
 
     //     gridConfig.height = 200;
@@ -2757,7 +2752,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     // getSelectChLetterGridConfig() {
     //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.chIdentificationService.getSelectChLetterGridColumns(this.vari[0]);
+    //     gridConfig.columns = this.chIdentificationService.getSelectChLetterGridColumns(this.lang());
     //     gridConfig.height = 200;
     //     gridConfig.scrolling = {
     //         "mode": 'infinite'
@@ -2781,7 +2776,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     //             this.saveAssociatedTracebility();
     //         }
     //     } else {
-    //         this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_SN;
+    //         this.warningMessage = this.lang().SELECT_AT_LEAST_ONE_SN;
     //         angular.element("#warningMessChIdent").modal("show");
     //     }
     // }

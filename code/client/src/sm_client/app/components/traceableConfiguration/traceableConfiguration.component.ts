@@ -42,10 +42,6 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
 
         this.domain.allAttachmentBarSettings = [];
 
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
-
         // if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfetraceableconfiguration.sfetclist")) {
         //     showFirstPane("ShopFloorSplitter");
         // }

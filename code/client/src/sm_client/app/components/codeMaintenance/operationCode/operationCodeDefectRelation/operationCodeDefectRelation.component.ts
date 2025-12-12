@@ -1,4 +1,4 @@
-// LINT_TAG A69DF2BFB942AEF8B0E8A3B0974E44FE11C46DFFE120B6FC3DDA7C578F75DCBC
+﻿// LINT_TAG A69DF2BFB942AEF8B0E8A3B0974E44FE11C46DFFE120B6FC3DDA7C578F75DCBC
 import $log from 'hlog';
 import lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
@@ -71,8 +71,6 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.domain.createNewDisable = false;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
-
-        this.vari = this.angularDataService.returnLanguage();
         let self_ = this;
 
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
@@ -129,7 +127,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
                 this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
@@ -165,7 +163,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
 
     defectRelationSetGridConfig ( self ) {
         let gridConfig = GridComponent.getGridDefaultConfig(self.operationCodeDefectRelationListGridContainer);
-        gridConfig.columns = this.operationCodeDefectRelationService.getDefectRelationGridColumns( this.vari[0] );
+        gridConfig.columns = this.operationCodeDefectRelationService.getDefectRelationGridColumns( this.lang() );
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -354,7 +352,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -1,8 +1,8 @@
 <!-- --ignore-html-conversion -->
-<find-form [lang]="lang"  modalTitle="{{title ?? lang.FIND_PERSONAL_ID}}" >
+<find-form [lang]="lang()"  modalTitle="{{title ?? lang()?.FIND_PERSONAL_ID}}" >
 
     <div query (keyup)="$event.keyCode == 13 && queryFindFormData()">
-        <find-form-button-row [lang]="lang" forTab="query" (onCancelClicked)="personnelIdGridClickCancel()" 
+        <find-form-button-row [lang]="lang()" forTab="query" (onCancelClicked)="personnelIdGridClickCancel()" 
             (onClearClicked)="clearFields()" (onQueryClicked)="queryFindFormData()" >
         </find-form-button-row>
         <br>
@@ -10,7 +10,7 @@
         <div id="findPersonnelIdQuery" class="tabcontent white-bk" style="display: block;">
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.PERSONNEL_ID}}</label>
+                    <label >{{lang()?.PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='personnelIdFindForm1' type="text" maxlength="50" class="form-control input-sm " [(ngModel)]="findForm.personnelId" capitalize="true" name="personnelId" autocomplete="off"/>
@@ -18,7 +18,7 @@
             </div>  
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.LOGIN_ID}}</label>
+                    <label >{{lang()?.LOGIN_ID}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='personnelIdFindForm2' type="text" class="form-control input-sm " [(ngModel)]="findForm.loginId" [disabled]="ignoreFld == 'LOGINID'" name="loginId" autocomplete="off"/>
@@ -26,7 +26,7 @@
             </div> 
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.FIRST_NAME}}</label>
+                    <label >{{lang()?.FIRST_NAME}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='personnelIdFindForm3' type="text" class="form-control input-sm " [(ngModel)]="findForm.firstName"  name="firstName" autocomplete="off"/>
@@ -34,7 +34,7 @@
             </div>   
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.LAST_NAME}}</label>
+                    <label >{{lang()?.LAST_NAME}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='personnelIdFindForm4' type="text" class="form-control input-sm " [(ngModel)]="findForm.lastName"  name="lastName" autocomplete="off"/>
@@ -42,7 +42,7 @@
             </div>   
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.DEPARTMENT_NUMBER}}</label>
+                    <label >{{lang()?.DEPARTMENT_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='personnelIdFindForm5' type="text" class="form-control input-sm " [disabled]="shouldDisableDept()" [(ngModel)]="findForm.deptNumber"  name="deptNumber" autocomplete="off"/>
@@ -50,7 +50,7 @@
             </div>       
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.SUPERVISOR}}</label>
+                    <label >{{lang()?.SUPERVISOR}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='personnelIdFindForm6' type="text" class="form-control input-sm " [(ngModel)]="findForm.supervisor"  name="supervisor" autocomplete="off"/>
@@ -58,7 +58,7 @@
             </div>  
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.JOB_CODE}}</label>
+                    <label >{{lang()?.JOB_CODE}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='personnelIdFindForm7' type="text" class="form-control input-sm " [(ngModel)]="findForm.jobCode"  name="jobCode" autocomplete="off"/>
@@ -66,7 +66,7 @@
             </div>   
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.INSTRUCTOR_TYPE}}</label>
+                    <label >{{lang()?.INSTRUCTOR_TYPE}}</label>
                 </div>
                 <div class="col-sm-9">
                     <select id='personnelIdFindFormDropdown1' [(ngModel)]="findForm.instructorType" class="form-control">
@@ -78,7 +78,7 @@
             </div>   
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label >{{lang.SUPPLIER}}</label>
+                    <label >{{lang()?.SUPPLIER}}</label>
                 </div>
                 <div class="col-sm-9">
                     <input id='personnelIdFindForm8' type="text" class="form-control input-sm " list="supplierMRUList" [(ngModel)]="findForm.supplier"  name="none" autocomplete="off"/>
@@ -92,10 +92,10 @@
     </div>
 
     <div list (keyup)="$event.keyCode == 13 && personnelIdGridClickOK()">
-        <find-form-button-row [lang]="lang" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="personnelIdGridClickCancel()"
+        <find-form-button-row [lang]="lang()" forTab="list" [isOkDisable]="isOkDisable()" (onCancelClicked)="personnelIdGridClickCancel()"
             (onOkClicked)="personnelIdGridClickOK()">
         </find-form-button-row>
-        <find-form-grid [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
+        <find-form-grid [lang]="lang()" [gridInfo]="gridInfo" [multiSelect]="multiSelect"></find-form-grid>
     </div>
 
 </find-form>

@@ -325,7 +325,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 return firstValueFrom(this.correctiveActionService.getAllCustomElements(params)).then(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         this.showWarningMessage(this.warningMessage);
                     } else {
                         this.customDataDivArray = [];
@@ -352,7 +352,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     getCaTypeListGrid(container: string, gridComponent: GridComponent, gridHelper: GridHelper): TipGridConfig<CaType> {
         let gridConfig = GridComponent.getGridDefaultConfig(container);
-        gridConfig.columns = this.correctiveActionService.getCaTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.correctiveActionService.getCaTypeListGridColumns( this.lang() );
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -479,7 +479,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             return firstValueFrom(this.correctiveActionService.getSavedCustomElementDataForCa(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.showWarningMessage(this.warningMessage);
                 } else {
                     if (data.customElementsData) {
@@ -680,7 +680,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     //             data = data.data;
     //             let message = data.message;
     //             if (message) {
-    //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+    //                 this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
     //                 showModal('#warningMessCa');
     //             } else {
     //                 if (data.customElementsData) {
@@ -707,7 +707,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             return firstValueFrom(this.correctiveActionService.saveCustomElementDataForCa(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.showWarningMessage(this.warningMessage);
                     return Promise.reject();
                 }
@@ -919,7 +919,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.correctiveActionService.updateRecordsToElementsRelation(params).subscribe(result => {
                 let message = result.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.showWarningMessage(this.warningMessage);
                 } else {
                     //
@@ -1016,7 +1016,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             return firstValueFrom(this.correctiveActionService.getSavedCustomElementDataForCa(params)).then(data => {
                 let message = data?.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.customElementsData) {
@@ -1149,7 +1149,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             };
             return firstValueFrom(this.correctiveActionService.lockCa(params)).then(result => {
                 if (result && result && result.lockStatus) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result.lockStatus);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result.lockStatus);
                     if (result.lockStatus.lockedBy == this.userData.loginId) {
                         this.domain.setSelectedViewOnlyStatus(false);
                         if (result.lockStatus.lockedInOtherSession === 'T') {
@@ -1181,7 +1181,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.reassignFindForm.unloadComponent();
         let caRecord = this.domain.getCaRecord();
         if (!isNullOrEmpty(caRecord?.caWhoResp) && caRecord?.caWhoResp == event.newWhoResp) {
-            this.warningMessage = this.vari[0].SAME_WHO_RESP_REASSIGN_WARN;
+            this.warningMessage = this.lang().SAME_WHO_RESP_REASSIGN_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockCa(caRecord.casn);
         } else if ( !isNullOrEmpty( caRecord?.casn ) && caRecord?.casn != 0 ) {
@@ -1199,7 +1199,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.unlockCa(caRecord.casn);
                 } else if (!data?.valid) {
-                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.unlockCa(caRecord.casn);
                 } else {
@@ -1218,7 +1218,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.updateCaRecordFieldAfterReassign(data?.caRecord );
-                            this.warningMessage = this.vari[0].CA_REASSIGNED_TO + " " + data.caRecord?.caWhoResp;
+                            this.warningMessage = this.lang().CA_REASSIGNED_TO + " " + data.caRecord?.caWhoResp;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.domain.dispatchEvent('CA_REASSIGNED');
                         }
@@ -1227,7 +1227,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 }
             });
         } else {
-            this.warningMessage = this.vari[0].SAVE_CA_FIRST;
+            this.warningMessage = this.lang().SAVE_CA_FIRST;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.unlockCa(caRecord.casn);
         }
@@ -1276,7 +1276,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return firstValueFrom(this.correctiveActionService.updateRecordLockWithNewSession(params)).then(data => {
             if (data) {
                 if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.recordLock) {
                     this.updateLockStatus(data.recordLock.lockSn, false);
@@ -1292,14 +1292,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
-                this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
             } else {
-                this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
             }
             if (element.isCustomElement) {
                 this.warningMessage = this.warningMessage.replace("%1%", element.label);
             } else {
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID]);
             }
         } else {
             this.lookUpUIElementById.get(element.id).drawRedBorder = false;
@@ -1320,10 +1320,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return firstValueFrom(this.correctiveActionService.recordLockStatus(params)).then( result => {
             if (result) {
                 if (result.isLocked && result.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result);
                     this.updateLockStatus(0, true);
                 } else if (result.isLocked && result.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), result);
                     if (result.lockedInOtherSession === 'T') {
                         return this.tipSharedService.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1354,7 +1354,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     onNotificationArrived(data) {
         if (data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenViewOnly(true);
-            let message = generateRecordLockInfoMessage(this.vari, data);
+            let message = generateRecordLockInfoMessage(this.lang(), data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1549,14 +1549,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
-                warningMess = this.vari[0].ENTER_VALID_QUANTITY;
+                warningMess = this.lang().ENTER_VALID_QUANTITY;
             } else {
-                warningMess = this.vari[0].ENTER_VALID_VARIABLE;
+                warningMess = this.lang().ENTER_VALID_VARIABLE;
             }
             if (element.isCustomElement) {
                 warningMess = warningMess.replace("%1%", element.label) + " for letter:" + chLetter;
             } else {
-                warningMess = warningMess.replace("%1%", this.vari[0][element.displayLabelID]);
+                warningMess = warningMess.replace("%1%", this.lang()[element.displayLabelID]);
             }
         } else {
             this.lookUpUIElementById.get(element.id).drawRedBorder = false;
@@ -1566,7 +1566,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     getLoginIdGridConfig(container: string, gridComponent: GridComponent): TipGridConfig<AcIds> {
         let gridConfig = GridComponent.getGridDefaultConfig(container);//Load default config from Grid Component
-        gridConfig.columns = this.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columns = this.getLoginIdGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1916,7 +1916,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         };
         this.correctiveActionService.getCaRecord(params).subscribe(data => {
             if (data?.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.setCaData(data);

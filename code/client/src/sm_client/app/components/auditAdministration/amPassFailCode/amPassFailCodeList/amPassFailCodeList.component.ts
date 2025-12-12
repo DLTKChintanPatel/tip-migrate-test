@@ -25,7 +25,6 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
     amPassFailCodeListService: AmPassFailCodeListService;
     domain: AmPassFailCodeDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AmPfCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
 
         this.domain = amPassFailCodeDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<AmPfCodes, AmPassFailCodeDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.amPassFailCodeListService.getListGridColumns(this.vari[0]), 
+            this.amPassFailCodeListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

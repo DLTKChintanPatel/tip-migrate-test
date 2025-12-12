@@ -90,7 +90,7 @@ export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDe
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqVoidListGridContainer,true); //Load default config from Grid Component
-        gridConfig.columns = this.apqVoidListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.apqVoidListService.getListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'standard',
             "showScrollbar": 'always',

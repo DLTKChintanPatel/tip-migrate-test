@@ -220,11 +220,11 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
 
     loadDefaultData(): void {
         this.workOrderStatusList = [
-            { "id": "REL", "name": this.vari[0].RELEASED },
-            { "id": "WIP", "name": this.vari[0].STARTED },
-            // { "id": "CLS", "name": this.vari[0].CANCELLED, "disabled": true },
-            { "id": "CLS", "name": this.vari[0].CANCELLED },
-            { "id": "CMP", "name": this.vari[0].COMPLETE }
+            { "id": "REL", "name": this.lang().RELEASED },
+            { "id": "WIP", "name": this.lang().STARTED },
+            // { "id": "CLS", "name": this.lang().CANCELLED, "disabled": true },
+            { "id": "CLS", "name": this.lang().CANCELLED },
+            { "id": "CMP", "name": this.lang().COMPLETE }
         ];
         let params = {
             "businessUnit": this.userData.businessUnit
@@ -288,20 +288,20 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 this.setFieldFocus("routingRevision");  // TFS-2506375
             });
         } else if ((!this.workOrderData.orderQty && this.workOrderData.orderQty !== 0) || this.workOrderData.orderQty == 0) {
-            let warningMessage = this.vari[0].ENTER_ORDER_QTY;
+            let warningMessage = this.lang().ENTER_ORDER_QTY;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.okClick();
             })
             this.isOrderQtyBlank = true;
         } else if (this.workOrderData.orderQty < 0) {
-            let warningMessage = this.vari[0].ENTER_POSITIVE_ORDER_QTY;
+            let warningMessage = this.lang().ENTER_POSITIVE_ORDER_QTY;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.okClick();
             })
             this.isOrderQtyBlank = true;
         } else if (!this.skipPartValidation && this.pnChanged && !this.isPnMessageFromSave) {
             this.isPnMessageFromSave = true;
-            let warningMessage = this.vari[0].YES_NO_PART_NUMBER;
+            let warningMessage = this.lang().YES_NO_PART_NUMBER;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.partNumValidateYes();
@@ -332,14 +332,14 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 // TODO: Fix hlog usage - $log.info('woList: ', data);
                 if (data.message) {
                     if (data.message == "DUPLICATE_WORK_ORDER") {
-                        let warningMessage = this.vari[0].DUPLICATE_WORK_ORDER_EXISTS;
+                        let warningMessage = this.lang().DUPLICATE_WORK_ORDER_EXISTS;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.okClick();
                         })
                         this.duplicateWO = true;
                     } else if (data.message == "WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE") {
                         let routeCode = data.routeCodeSn;
-                        let warningMessage = this.vari[0].WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE;
+                        let warningMessage = this.lang().WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE;
                         warningMessage = warningMessage.replace("%1%", routeCode);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                             if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -377,7 +377,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     };
                     this.workOrderService.getWorkOrder(params1).subscribe(data1 => {
                         if (data1.message) {
-                            let warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
+                            let warningMessage = this.lang()[data1.message] ? this.lang()[data1.message] : data1.message;
                             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 this.okClick();
                             })
@@ -506,7 +506,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     useRoutingTmplt(): void {
         this.useWorkOrderRouting = false;
         this.useRoutingTemp = true;
-        let warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
+        let warningMessage = this.lang().ROUTING_ALREADY_EXISTS;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
             if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.createRoutingYes();
@@ -519,7 +519,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     useWorkOrderRoutingTmplt(): void {
         this.useRoutingTemplate = false;
         this.useWORouting = true;
-        let warningMessage = this.vari[0].ROUTING_ALREADY_EXISTS;
+        let warningMessage = this.lang().ROUTING_ALREADY_EXISTS;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
             if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.createRoutingYes();
@@ -580,7 +580,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 })
             } else {
                 if (data.isValid == false) {
-                    let warningMessage = this.vari[0].YES_NO_PART_NUMBER;
+                    let warningMessage = this.lang().YES_NO_PART_NUMBER;
                     this.skipPartValidation = false;
                     this.mfgPlan = null;
                     // this. validPnQuestionAsked = true;
@@ -666,7 +666,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     } else if (data.workOrder) {
                         let woData = data.workOrder;
                         this.domain.currentWorkOrderData.workOrderTemplateUsed = woData.workOrder;  // TFS-2506375: Renamed from woRoutingTemplate
-                        let warningMessage = this.vari[0].OPERATION_STEP_APPLIED_WO;
+                        let warningMessage = this.lang().OPERATION_STEP_APPLIED_WO;
                         warningMessage = warningMessage.replace("%1%", woData.workOrder);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.okClick();
@@ -764,10 +764,10 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     }
                 }
                 if (doesNcExist) {
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].NC_RECORDS_ASSOCIATED_SO_ROUTE_CODE_CANNOT_BE_CHANGED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().NC_RECORDS_ASSOCIATED_SO_ROUTE_CODE_CANNOT_BE_CHANGED, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let routeCodeRowData = rows[0];
-                    let warningMessage = this.vari[0].ROUTING_TEMPLATE_APPLIED_WO;
+                    let warningMessage = this.lang().ROUTING_TEMPLATE_APPLIED_WO;
                     warningMessage = warningMessage.replace("%1%", routeCodeRowData.routeCode);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.okClick();
@@ -796,11 +796,11 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     }
 
     drilldownSupervisor(): void {
-        this.viewInfoDrilldown(this.workOrderData.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+        this.viewInfoDrilldown(this.workOrderData.workSupervisor, this.lang().WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
     }
 
     drilldownPlanner(): void {
-        this.viewInfoDrilldown(this.workOrderData.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.viewInfoDrilldown(this.workOrderData.planner, this.lang().PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
@@ -875,7 +875,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                         this.workOrderData.workOrderStatus = "CMP";
                         this.saveRecord();
                     } else if (!completeWorkOrder && this.woCanClose == "Y") {
-                        let warningMessage = this.vari[0].WORK_ORDER_CAN_BE_CLOSED;
+                        let warningMessage = this.lang().WORK_ORDER_CAN_BE_CLOSED;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.okClick();
                         })
@@ -948,7 +948,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -38,7 +38,6 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     defectCodeRowData: any;
-    vari: any[];
     defectCodeGridHelper: GridHelper;
     defectCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -101,7 +100,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
-        gridConfig.columns = this.defectCodeListService.getListGridColumns(this.vari[0], this);
+        gridConfig.columns = this.defectCodeListService.getListGridColumns(this.lang(), this);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

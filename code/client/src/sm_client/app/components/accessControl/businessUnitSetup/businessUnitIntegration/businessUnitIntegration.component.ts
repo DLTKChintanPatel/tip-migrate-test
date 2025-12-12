@@ -70,13 +70,13 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
      
         this.contractTypeArray = [ {
             "id":   'O',
-            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+            "name": this.lang().O_TO_TURN_VALIDATIONS_OFF
         }, {
             "id":   'L',
-            "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
+            "name": this.lang().L_TO_TURN_LOOKUPS_ON
         }, {
             "id":   'V',
-            "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
+            "name": this.lang().V_TO_TURN_VALIDATIONS_ON
         } ];
         this.limitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
@@ -101,14 +101,14 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
 
     showWarningMessage(): void {
         if (this.domain.currentBuRecord.activateSnSpecialChars == 'T') {
-            let warningMessage = this.vari[0].SPECIAL_CHARACTER_CHANGE_WARNING;
+            let warningMessage = this.lang().SPECIAL_CHARACTER_CHANGE_WARNING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
     showSMWarningMessage(): void {
          if (this.domain.currentBuRecord.activateSupplierBySiteCode == 'F') {
-            let warningYesNoMessage = this.vari[0].ACTIVATE_SUPPLIER_MANAGEMENT_WARNING;
+            let warningYesNoMessage = this.lang().ACTIVATE_SUPPLIER_MANAGEMENT_WARNING;
             this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).
             then(res => {
                 if(res === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -170,7 +170,7 @@ export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonCon
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

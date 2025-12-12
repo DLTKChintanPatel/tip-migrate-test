@@ -89,7 +89,6 @@ export class DmProcessCommonController extends BaseComponentController {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
 	    if (!this.domain.startMs) {
             this.domain.startMs = tipSharedService.angularDataService.getStartMs();
         }
@@ -124,10 +123,10 @@ export class DmProcessCommonController extends BaseComponentController {
         return firstValueFrom(this.dmProcessService.recordLockStatus(params)).then(data => {
             if (data) {
                 if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
                     this.updateLockStatus(0, true);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
+                    this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data);
                     if (data.lockedInOtherSession === 'T') {
                         return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -167,7 +166,7 @@ export class DmProcessCommonController extends BaseComponentController {
             return firstValueFrom(this.dmProcessService.lockRecord(params)).then(data => {
                 if (data && data.lockStatus) {
                     if (data.lockStatus.lockedBy == this.userData.loginId) {
-                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
+                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data.lockStatus);
                         if (data.lockStatus.lockedInOtherSession === 'T') {
                             return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -183,7 +182,7 @@ export class DmProcessCommonController extends BaseComponentController {
                             this.updateLockStatus(lockSn, false);
                         }
                     } else {
-                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data.lockStatus);
+                        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), data.lockStatus);
                         this.updateLockStatus(0, true);
                     }
                     return data.lockStatus;
@@ -862,7 +861,7 @@ export class DmProcessCommonController extends BaseComponentController {
             let str = "";
             let errorMsg = "";
             if(validationFailed){
-                errorMsg = this.vari[0].DM_AUTO_SAVE_VALIDATION_ERROR + ':\n';
+                errorMsg = this.lang().DM_AUTO_SAVE_VALIDATION_ERROR + ':\n';
             }
             for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
@@ -874,10 +873,10 @@ export class DmProcessCommonController extends BaseComponentController {
                         label = this.getDisplayLabel(errors[i].fieldName);
                     }
                     if(validationFailed){
-                        errorMsg += this.vari[0][label] + '\n';
+                        errorMsg += this.lang()[label] + '\n';
                     }else{
-                        str = this.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", this.vari[0][label]) + '\n';
+                        str = this.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", this.lang()[label]) + '\n';
                     }
 
                     this.focusId = errors[i].fieldName;
@@ -922,9 +921,9 @@ export class DmProcessCommonController extends BaseComponentController {
                 } else {
                     label = this.getDisplayLabel(fieldName);
                 }
-                notFoundFieldLabels.push(this.vari[0][label]);
+                notFoundFieldLabels.push(this.lang()[label]);
             });
-            let errorMsg = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            let errorMsg = prepareSingularMessage(notFoundFieldLabels, this.lang());
             this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -946,14 +945,14 @@ export class DmProcessCommonController extends BaseComponentController {
     showNextWarningMessage(savedDataWarningMsgs: string[]): void {
         if (savedDataWarningMsgs.length) {
             let fieldName = savedDataWarningMsgs.pop();
-            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            let errorMsg = this.lang().YES_NO_VARIABLE;
             let label = '';
             if (this.lookUpUIElementById) {
                 label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
             } else {
                 label = this.getDisplayLabel(fieldName);
             }
-            errorMsg = errorMsg.replace("%1%", this.vari[0][label]);
+            errorMsg = errorMsg.replace("%1%", this.lang()[label]);
             this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1035,7 +1034,7 @@ export class DmProcessCommonController extends BaseComponentController {
 
     getLoginIdGridConfig(): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getLoginIdGridColumns(this.vari[0]);
+        gridConfig.columns = this.getLoginIdGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -1084,7 +1083,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 this.domain.viewOnlyMethod();
             }
             this.setScreenReadOnly();
-            let message = generateRecordLockInfoMessage(this.vari, data);
+            let message = generateRecordLockInfoMessage(this.lang(), data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1177,7 +1176,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     this.domain.setScreenViewOnly(false);
                     if (data.lockedBy != this.userData.loginId) {
                         this.domain.setScreenViewOnly(true);
-                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {

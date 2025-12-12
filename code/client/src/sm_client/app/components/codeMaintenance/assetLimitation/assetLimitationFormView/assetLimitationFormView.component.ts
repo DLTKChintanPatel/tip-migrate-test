@@ -33,7 +33,6 @@ export class AssetLimitationFormView extends BaseComponentController implements 
     navigationService: NavigationService;
     newAssetLimitationRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -62,7 +61,7 @@ export class AssetLimitationFormView extends BaseComponentController implements 
         if(!isNullOrEmptyZeroAsNotNull(this.record.toolLimitationCode)){
             this.saveData();
         } else {
-            let warningMessage = this.vari[0].ENTER_ASSET_LIMITATION_CODE;
+            let warningMessage = this.lang().ENTER_ASSET_LIMITATION_CODE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#toolLimitationCode').trigger( "focus" );
             });
@@ -80,8 +79,8 @@ export class AssetLimitationFormView extends BaseComponentController implements 
 
         this.assetLimitationFormViewService.saveUpdateAssetLimitation(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_LIMITATION);
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.lang().ASSET_LIMITATION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#toolLimitationCode').trigger( "focus" );
                 });
@@ -110,7 +109,7 @@ export class AssetLimitationFormView extends BaseComponentController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -43,16 +43,13 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnDestroy {
     // ✨ Signal input for element (read-only from component perspective, but can mutate properties)
     element = input.required<TipQaUiElement>();
     refreshDataSource = input<boolean>();
-
-    // Keep lang as @Input (user requirement - don't convert to signal)
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
 
     name = 'tipQaUi';
     uniqueGroups: string[];
     groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
-    vari: Array<Map<string, string>>
 
     // ✨ Signal ViewChild
     attachmentBarComponent = viewChild<TipAttachmentBarComponent>(TipAttachmentBarComponent);
@@ -62,7 +59,6 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnDestroy {
     private changeTimeout: any;
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
-        this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
         // ✨ Effect for backward compatibility with components using old mutation pattern
         // With immutable signal updates, element() changes automatically trigger updates

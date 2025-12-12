@@ -18,7 +18,7 @@
             [results]="operationCodeSkillRelationListData"
             [stateGenericName]="operationCodeSkillLevelRelationListGenericName"
             [gridHelper]="gridHelper"
-            [lang]="vari[0]"
+            [lang]="lang()"
             >
         </tip-grid>
         </div>
@@ -31,7 +31,7 @@ deletestate="onGridConfigDeleteClick"
  selectedgridlayoutconfig="selectedGridLayoutConfig[operationCodeSkillLevelRelationListGridContainer]"-->
 
 <!-- Reassign and Find Skill Level model -->
-<tip-inspection-skill-level-find-form [lang]='vari[0]' (onOkClicked)="inspSkillLevelFindFormGridClickOK($event)"></tip-inspection-skill-level-find-form>
+<tip-inspection-skill-level-find-form [lang]='lang()' (onOkClicked)="inspSkillLevelFindFormGridClickOK($event)"></tip-inspection-skill-level-find-form>
 
 <!-- Warning Modal -->
 <div class="modal" id="operationCodeSkillRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -41,7 +41,7 @@ deletestate="onGridConfigDeleteClick"
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='operationCodeSkillLevelRelationButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='operationCodeSkillLevelRelationButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>

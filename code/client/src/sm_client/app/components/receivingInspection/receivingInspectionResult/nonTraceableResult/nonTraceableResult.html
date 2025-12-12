@@ -4,15 +4,15 @@
         <div class="row">
             <div class="col-md-12 text-right">
                 <button id='nonTraceableResultButton1' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromRiUIConfig || !userData.isWebAdmin" [disabled]="isFromRiUIConfig && riParametersDomain.isScreenReadOnly"
-                    (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 <!-- Old Audit Trail button - Commented out as new generic tip-audit-trail component is now used via history icon -->
-                <!-- <button id='nonTraceableResultButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{vari[0].AUDIT_TRAIL}}</button> -->
+                <!-- <button id='nonTraceableResultButton2' class="btn btn-primary" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="isFromRiUIConfig" (click)="viewAuditTrail()">{{lang().AUDIT_TRAIL}}</button> -->
             </div>
         </div>
         <div class="row">
             <div class="col-md-7">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border"> {{vari[0].DISPOSITION_QUANTITIES}} </legend>
+                    <legend class="scheduler-border"> {{lang().DISPOSITION_QUANTITIES}} </legend>
 
                     <div class="row">
                         <div class="col-xs-12 col-md-12" style="padding-top:10px">
@@ -25,7 +25,7 @@
                                         class="tip-ui-sortable-item"
                                         [ngClass]="{'col-xs-4': element.isVisible}"
                                         >
-                                    <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                                 </div>
                                 <div style="clear: both;"></div>
                             </tip-ui-sortable>
@@ -44,7 +44,7 @@
                                         class="tip-ui-sortable-item"
                                         [ngClass]="{'col-xs-4': element.isVisible}"
                                         >
-                                    <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                                 </div>
                                 <div style="clear: both;"></div>
                             </tip-ui-sortable>
@@ -54,12 +54,12 @@
                     <div style="margin-top:5px; margin-bottom:5px;">
                         <div class="row">
                             <div class="col-sm-12">
-                                <tip-qa-ui-label *ngIf="inspectionRemarksLabelElement" [element]="inspectionRemarksLabelElement" [lang]="vari[0]" parentSelector=".col-sm-12" class="tipui-label tipui-checkbox-label" ></tip-qa-ui-label>
+                                <tip-qa-ui-label *ngIf="inspectionRemarksLabelElement" [element]="inspectionRemarksLabelElement" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label tipui-checkbox-label" ></tip-qa-ui-label>
                                 <label id="lotResultContainerZoom" (click)="openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
                                 <dx-html-editor id='nonTraceableResultHTMLEditor1' #lotResultEditor
                                     [(value)]="domain.modifiedRiIdentRec.riRecord.resultText"
                                     [readOnly]="fieldReadOnly"
-                                    (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:0')"
+                                    (focus)="helpModalListener(lang().INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:0')"
                                 ></dx-html-editor>
                             </div>
                         </div>
@@ -67,10 +67,10 @@
                             <div class="col-sm-12" style="height:24px;">
                                 <tip-attachment-bar #inspectorsRemarksAttachment
                                     class="dropdown"
-                                    [vari]="vari"
+                                    [lang]="lang()"
                                     [(settings)]="inspectorsRemarksSettings"
                                     (saveAttachmentGrp)="inspectorsRemarksSaveEvent($event)"
-                                    (focus)="helpModalListener(vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:1')">
+                                    (focus)="helpModalListener(lang().INSPECTORS_REMARKS, 'Inspectors_Remarks', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:1')">
                                 </tip-attachment-bar>
                             </div>
                         </div>
@@ -86,7 +86,7 @@
                             [gridConfig]="RINonTraceableResultGridConfig" 
                             [results]="domain.RINonTraceableResultData" 
                             [stateGenericName]="RINonTraceableResultGenericName"
-                            [lang]="vari[0]"
+                            [lang]="lang()"
                             [templates]="[
                                 {
                                     templateName: 'ncNumberViewTemplate',
@@ -107,7 +107,7 @@
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'col-xs-6': element.isVisible}"
                                 >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
@@ -116,35 +116,35 @@
             <div class="row">
                     <div class="col-sm-12">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border" attr.title="{{vari[0].GENERAL}}">{{vari[0].REVIEW_APPROVAL}}</legend>
+                            <legend class="scheduler-border" attr.title="{{lang().GENERAL}}">{{lang().REVIEW_APPROVAL}}</legend>
                             <div class="row">
                                 <div class="col-md-5">
                                     <div class="equal-margin has-feedback" [hidden]="domain.modifiedRiIdentRec.riRecord.riApproved == 'T'">
-                                        <button id='nonTraceableResultButton3' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwApproveInsp != 'T' || domain.riSetup.reqApprPriorComplete != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_APPROVED}} </button>
+                                        <button id='nonTraceableResultButton3' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwApproveInsp != 'T' || domain.riSetup.reqApprPriorComplete != 'T'" (click)="markRiApproved()"> {{lang().MARK_AS_APPROVED}} </button>
                                     </div>
                                     <div class="equal-margin has-feedback" [hidden]="domain.modifiedRiIdentRec.riRecord.riApproved != 'T'">
-                                        <button id='nonTraceableResultButton4' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwUnapproveInsp != 'T'" (click)="markRiApproved()"> {{vari[0].MARK_AS_UNAPPROVED}} </button>
+                                        <button id='nonTraceableResultButton4' type="button" class="btn btn-primary" style="margin: 1px;" [disabled]="getInspStatus() != 'S' || fieldReadOnly || domain.riPwadmin.alwUnapproveInsp != 'T'" (click)="markRiApproved()"> {{lang().MARK_AS_UNAPPROVED}} </button>
                                     </div>
                                 </div>
                                 <div class="col-md-7">
                                     <div class="equal-margin has-feedback">
                                         <input id="riApproved" type="checkbox" [disabled]="true" [readOnly]="true"
                                             tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.riApproved"/>
-                                        <tip-qa-ui-label *ngIf="inspectionApprovedLabelElement" [element]="inspectionApprovedLabelElement" [lang]="vari[0]" parentSelector=".equal-margin" class="tipui-label tipui-checkbox-label" sibling-selector-to-negate="#riApproved"></tip-qa-ui-label>
+                                        <tip-qa-ui-label *ngIf="inspectionApprovedLabelElement" [element]="inspectionApprovedLabelElement" [lang]="lang()" parentSelector=".equal-margin" class="tipui-label tipui-checkbox-label" sibling-selector-to-negate="#riApproved"></tip-qa-ui-label>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="equal-margin has-feedback tipui-has-feedback">
-                                        <tip-qa-ui-label *ngIf="approvedByLabelElement" [element]="approvedByLabelElement" [lang]="vari[0]" parentSelector=".equal-margin" class="tipui-label"></tip-qa-ui-label>
+                                        <tip-qa-ui-label *ngIf="approvedByLabelElement" [element]="approvedByLabelElement" [lang]="lang()" parentSelector=".equal-margin" class="tipui-label"></tip-qa-ui-label>
                                         <input id='nonTraceableResult1' type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.approvedBy" readonly name="none" autocomplete="off"/>
                                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="drilldownApprovedBy()"><i class="glyphicon glyphicon-info-sign"></i></span>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="equal-margin has-feedback">
-                                        <tip-qa-ui-label *ngIf="dateApprovedLabelElement" [element]="dateApprovedLabelElement" [lang]="vari[0]" parentSelector=".equal-margin" class="tipui-label" ></tip-qa-ui-label>
+                                        <tip-qa-ui-label *ngIf="dateApprovedLabelElement" [element]="dateApprovedLabelElement" [lang]="lang()" parentSelector=".equal-margin" class="tipui-label" ></tip-qa-ui-label>
                                         <input id='nonTraceableResult2' type="text" class="form-control" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.dateApproved" readonly name="none" autocomplete="off"/>
                                     </div>
                                 </div>
@@ -158,34 +158,34 @@
                 connectWith="#RINonTraceableResultParentId .tipitem"
                 [elementsArray]="RIDrawerView"
                 [isVisible]="true"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 *ngIf="isFromRiUIConfig && userData.isWebAdmin"
                 [sortableOptions]="sortableOptionsRIDrawer">
             </tip-admin-ui-drawer>
         </div>
         <div class="row" style="margin-top:5px; margin-bottom:5px;">
             <div class="col-md-12">
-                <button id='nonTraceableResultButton5' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly" (click)="openStandardRemarks()"> {{vari[0].STANDARD_REMARK}} </button>
-                <button id='nonTraceableResultButton6' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !domain.riSetup.dispRiNcBthHst || objectIsEmpty(domain.modifiedRiIdentRec) || domain.riSetup.dispRiNcBthHst == 'N'" (click)="openRiNcHistoryModal()"> {{vari[0].RI_NC_HISTORY}} </button>
+                <button id='nonTraceableResultButton5' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly" (click)="openStandardRemarks()"> {{lang().STANDARD_REMARK}} </button>
+                <button id='nonTraceableResultButton6' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !domain.riSetup.dispRiNcBthHst || objectIsEmpty(domain.modifiedRiIdentRec) || domain.riSetup.dispRiNcBthHst == 'N'" (click)="openRiNcHistoryModal()"> {{lang().RI_NC_HISTORY}} </button>
                 <!-- Old Audit Trail button - Commented out as new generic tip-audit-trail component is now used via history icon -->
-                <!-- <button id='nonTraceableResultButton7' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="viewAuditTrail()"> {{vari[0].AUDIT_TRAIL}} </button> -->
-                <button id='nonTraceableResultButton8' type="button" class="btn btn-primary " attr.title="{{vari[0].PRINT_LABEL}}" (click)="printLabel()" [disabled]="isFromRiUIConfig || (getInspStatus() != 'C' && domain.riSetup.allowLblPrintingStarted != 'T')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || domain.riSetup.labelSn == 0">{{vari[0].PRINT_LABEL}}</button>
-                <button id='nonTraceableResultButton9' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !allowGenerateNc() || fieldReadOnly" (click)="generateNc()"> {{vari[0].GENERATE_NC}} </button>
-                <button id='nonTraceableResultButton10' type="button" class="btn btn-primary" attr.title="{{vari[0].TRACEABLE_CONFIGURATION}}" [disabled]="(getInspStatus() != 'S' && !(getInspStatus() == 'C' && domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !canCreateConfig || domain.lockedByOther" (click)="clickConfiguration()">{{vari[0].CONFIGURATION}}</button>
-                <button id='nonTraceableResultButton11' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="applyAndComplete()"> {{vari[0].INSPECTION_COMPLETE}} </button>
-                <button id='nonTraceableResultButton12' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="acceptAllOpenComplete()"> {{vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
-                <button id='nonTraceableResultButton13' type="button" class="btn btn-primary" attr.title="{{vari[0].VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()" [disabled]="isFromRiUIConfig"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
-                <button id='nonTraceableResultButton14' type="button" class="btn btn-primary" attr.title="{{vari[0].ADD_SUB_TIER_SUPPORT}}" (click)="openRIAssociatedSubTierModal()" [disabled]="isFromRiUIConfig || disableAddToSupplier() || fieldReadOnly">{{vari[0].ADD_SUB_TIER_SUPPORT}}</button>
+                <!-- <button id='nonTraceableResultButton7' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" (click)="viewAuditTrail()"> {{lang().AUDIT_TRAIL}} </button> -->
+                <button id='nonTraceableResultButton8' type="button" class="btn btn-primary " attr.title="{{lang().PRINT_LABEL}}" (click)="printLabel()" [disabled]="isFromRiUIConfig || (getInspStatus() != 'C' && domain.riSetup.allowLblPrintingStarted != 'T')" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || domain.riSetup.labelSn == 0">{{lang().PRINT_LABEL}}</button>
+                <button id='nonTraceableResultButton9' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !allowGenerateNc() || fieldReadOnly" (click)="generateNc()"> {{lang().GENERATE_NC}} </button>
+                <button id='nonTraceableResultButton10' type="button" class="btn btn-primary" attr.title="{{lang().TRACEABLE_CONFIGURATION}}" [disabled]="(getInspStatus() != 'S' && !(getInspStatus() == 'C' && domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !canCreateConfig || domain.lockedByOther" (click)="clickConfiguration()">{{lang().CONFIGURATION}}</button>
+                <button id='nonTraceableResultButton11' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="applyAndComplete()"> {{lang().INSPECTION_COMPLETE}} </button>
+                <button id='nonTraceableResultButton12' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || getInspStatus() != 'S' || fieldReadOnly || (domain.riSetup.reqApprPriorComplete == 'T' && domain.modifiedRiIdentRec.riRecord.riApproved != 'T')" (click)="acceptAllOpenComplete()"> {{lang().ACCEPT_ALL_OPEN_COMPLETE}} </button>
+                <button id='nonTraceableResultButton13' type="button" class="btn btn-primary" attr.title="{{lang().VIEW_SPC_PAST_RESULTS}}" (click)="viewSpcPastResults()" [disabled]="isFromRiUIConfig"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{lang().VIEW_SPC_PAST_RESULTS}}</div></button>
+                <button id='nonTraceableResultButton14' type="button" class="btn btn-primary" attr.title="{{lang().ADD_SUB_TIER_SUPPORT}}" (click)="openRIAssociatedSubTierModal()" [disabled]="isFromRiUIConfig || disableAddToSupplier() || fieldReadOnly">{{lang().ADD_SUB_TIER_SUPPORT}}</button>
             </div>
         </div>
-        <tip-validation-type-info [vari]="vari" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
+        <tip-validation-type-info [lang]="lang()" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
     </div>
 </div>
 
 <ng-template #ncNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="fa fa-external-link pull-right cell-external-link" (click)="navigateToLinkedDocument(options.rowIndex, vari[0].AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        <i *ngIf="options.value" class="fa fa-external-link pull-right cell-external-link" (click)="navigateToLinkedDocument(options.rowIndex, lang().AFTER_RESP, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
     </div>
 </ng-template>
 
@@ -194,28 +194,28 @@
     <div class="modal-dialog modal-dialog-wide" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].FAI_COMPLETE_INFO}}</h5>
+                <h5 class="modal-title text-center">{{lang().FAI_COMPLETE_INFO}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-6">
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].FAI_COMPLETE}}</label>
+                                <label>{{lang().FAI_COMPLETE}}</label>
                             </div>
                             <div class="col-sm-3 pull-right">
                                 <input id='faiComplete' style="margin-right: 0px;" class="pull-right" type="checkbox" [(ngModel)]="riFirstArticle.faiComplete" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                (focus)="helpModalListener(vari[0].FAI_COMPLETE, 'FAI_COMPLETE', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:2')" />
+                                (focus)="helpModalListener(lang().FAI_COMPLETE, 'FAI_COMPLETE', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:2')" />
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].PART_TYPE}}</label>
+                                <label>{{lang().PART_TYPE}}</label>
                             </div>
                             <div id="faiType" class="col-sm-8">
                                 <select id='nonTraceableResultDropdown1' [(ngModel)]="riFirstArticle.partType" class="form-control" 
-                                (focus)="helpModalListener(vari[0].PART_TYPE, 'Part_Type', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:3')">
+                                (focus)="helpModalListener(lang().PART_TYPE, 'Part_Type', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:3')">
                                     <option *ngFor="let temp of faiPartTypes" [value]="temp.id">{{temp.name}}</option>
                                 </select>
                             </div>
@@ -223,11 +223,11 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].FAI_TYPE}}</label>
+                                <label>{{lang().FAI_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <select id='nonTraceableResultDropdown2' [(ngModel)]="riFirstArticle.faiType" class="form-control" 
-                                (focus)="helpModalListener(vari[0].FAI_TYPE, 'FAI_Type', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:4')">
+                                (focus)="helpModalListener(lang().FAI_TYPE, 'FAI_Type', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:4')">
                                     <option *ngFor="let temp of faiFaiTypes" [value]="temp.id">{{temp.name}}</option>
                                 </select>
                             </div>
@@ -235,21 +235,21 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].FAI_SUPPLIER}}</label>
+                                <label>{{lang().FAI_SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input id='nonTraceableResult4' type="text" class="form-control" [(ngModel)]="riFirstArticle.vnumber" maxlength="30" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:5')" >
+                                (focus)="helpModalListener(lang().FAI_SUPPLIER, 'FAI_SUPPLIER', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:5')" >
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].SITE_CODE}}</label>
+                                <label>{{lang().SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <select id='nonTraceableResultDropdown3' [(ngModel)]="riFirstArticle.siteCode" class="form-control" 
-                                (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:6')">
+                                (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:6')">
                                     <option *ngFor="let temp of siteCodeList" [value]="temp">{{temp}}</option>
                                 </select>
                             </div>
@@ -257,32 +257,32 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].PO_NUMBER}}</label>
+                                <label>{{lang().PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input id='nonTraceableResult5' type="text" class="form-control" [(ngModel)]="riFirstArticle.poNumber" maxlength="20" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:7')" >
+                                (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:7')" >
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].PO_LINE_NUMBER}}</label>
+                                <label>{{lang().PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input id='nonTraceableResult6' type="text" validate-number class="form-control" [(ngModel)]="riFirstArticle.poLine" maxlength="20"
-                                (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:8')">
+                                (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:8')">
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4 pull-right">
-                                <label>{{vari[0].FAI_FULL_PARTIAL_REASON}}</label>
+                                <label>{{lang().FAI_FULL_PARTIAL_REASON}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input id="faiPartialReason" type="text" class="required-field form-control" [(ngModel)]="riFirstArticle.reason"
                                     maxlength="30" name="faiPartialReason" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].FAI_FULL_PARTIAL_REASON, 'Reason_for_Full_Partial_FAI', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:9')" >
+                                    (focus)="helpModalListener(lang().FAI_FULL_PARTIAL_REASON, 'Reason_for_Full_Partial_FAI', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:9')" >
                             </div>
                         </div>
                     </div>
@@ -290,7 +290,7 @@
                         <div style="margin-top:5px; margin-bottom:5px;">
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label>{{ vari[0].SCOPE_FAI }}</label>
+                                    <label>{{ lang().SCOPE_FAI }}</label>
                                     <dx-html-editor id='nonTraceableResultHTMLEditor2' #scopeMemoTextEditor
                                         [(value)]="scopeMemoText"
                                         [readOnly]="false"
@@ -301,7 +301,7 @@
                                 <div class="col-sm-12" style="height:24px;">
                                     <tip-attachment-bar #faiScopeAttachment
                                         class="dropdown"
-                                        [vari]="vari"
+                                        [lang]="lang()"
                                         [(settings)]="faiScopeSettings"
                                         (saveAttachmentGrp)="faiScopeAttachSaveEvent($event)">
                                     </tip-attachment-bar>
@@ -313,8 +313,8 @@
                 <br />
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton15' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="resetTraceableRiQuantitiesAndActionCode()">{{vari[0].CANCEL}}</button>
-                <button id='nonTraceableResultButton16' type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(this, true)">{{vari[0].OK}}</button>
+                <button id='nonTraceableResultButton15' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="resetTraceableRiQuantitiesAndActionCode()">{{lang().CANCEL}}</button>
+                <button id='nonTraceableResultButton16' type="button" class="btn btn-md btn-sm btn-primary" (click)="saveRiResult(this, true)">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -326,23 +326,23 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header" >
-                <span style="font-size:170%">{{vari[0].TRACE_CONFIG_CREATE}}</span>
+                <span style="font-size:170%">{{lang().TRACE_CONFIG_CREATE}}</span>
             </div>
             <div class="modal-body">
                 <div class="row">
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
                         <div *ngFor="let element of tccTopView" class="form-group col-xs-12 col-sm-6">
-                                <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
                 </div>
-                <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
+                <div class="col-sm-12">{{lang().NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
                         <div *ngFor="let element of tccMiddleView" class="form-group col-xs-12 col-sm-6">
-                            <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
@@ -350,7 +350,7 @@
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
                         <div *ngFor="let element of tccBottomView" class="form-group col-xs-12 col-sm-6">
-                            <tip-qa-ui [lang]="vari[0]" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
@@ -358,8 +358,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton17' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{ vari[0].CANCEL }}</button>
-                <button id='nonTraceableResultButton18' type="button" class="btn btn-primary" (click)="retrivePartRev()" attr.title="{{vari[0].OK}}">{{ vari[0].APPLY }}</button>
+                <button id='nonTraceableResultButton17' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang().CANCEL}}">{{ lang().CANCEL }}</button>
+                <button id='nonTraceableResultButton18' type="button" class="btn btn-primary" (click)="retrivePartRev()" attr.title="{{lang().OK}}">{{ lang().APPLY }}</button>
             </div>
         </div>
     </div>
@@ -370,12 +370,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].BOM_PART_REV}}</h5>
+                <h5 class="modal-title text-center">{{lang().BOM_PART_REV}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-4"> 
-                        <label>{{vari[0].UPPER_LEVEL_PART_REVISION}}</label>
+                        <label>{{lang().UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-sm-3"> 
                         <input id='nonTraceableResult7' type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
@@ -384,7 +384,7 @@
                 <br/>
                 <div class="row">
                     <div class="col-sm-12"> 
-                        <label>{{vari[0].INFO_SELECT_PART_REV_FROM_LIST}}</label>
+                        <label>{{lang().INFO_SELECT_PART_REV_FROM_LIST}}</label>
                     </div>
                 </div>
                 <br/>
@@ -394,14 +394,14 @@
                             [gridContainer]="selectBOMPartRevContainer" 
                             [gridConfig]="bomPartRevGridConfig" 
                             [results]="snBOMUpperList" 
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton19' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{vari[0].CANCEL}}</button>
-                <button id='nonTraceableResultButton20' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{vari[0].OK}}</button>
+                <button id='nonTraceableResultButton19' type="button" class="btn btn-md btn-sm btn-primary" (mousedown)="cancelPartRevSelect()">{{lang().CANCEL}}</button>
+                <button id='nonTraceableResultButton20' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="partRevFromModal()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -415,8 +415,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton21' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button id='nonTraceableResultButton22' type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button id='nonTraceableResultButton21' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{lang().YES}}</button>
+                <button id='nonTraceableResultButton22' type="button" class="btn btn-md btn-sm btn-primary" (click)="noTcBomWarningResponse()">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -430,8 +430,8 @@
                 {{partRevWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton23' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{vari[0].YES}}</button>
-                <button id='nonTraceableResultButton24' type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{vari[0].NO}}</button>
+                <button id='nonTraceableResultButton23' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{lang().YES}}</button>
+                <button id='nonTraceableResultButton24' type="button" class="btn btn-md btn-sm btn-primary" (click)="singleTcBomWarningResponse()">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -445,8 +445,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton25' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='nonTraceableResultButton26' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='nonTraceableResultButton25' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="useTraceableBOM(true)"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='nonTraceableResultButton26' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="useTraceableBOM(false)"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -460,8 +460,8 @@
                 {{defaultOperationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton27' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='nonTraceableResultButton28' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='nonTraceableResultButton27' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='nonTraceableResultButton28' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="useDefaultOpCode(false)"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -475,7 +475,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton29' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='nonTraceableResultButton29' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
@@ -491,9 +491,9 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton30' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"
+                <button id='nonTraceableResultButton30' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"
                     (click)="warningClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                    <div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div>
                 </button>
             </div>
         </div>
@@ -507,8 +507,8 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton31' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].YES}}</button>
-                <button id='nonTraceableResultButton32' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='nonTraceableResultButton31' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{lang().YES}}</button>
+                <button id='nonTraceableResultButton32' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -523,13 +523,13 @@
                 {{confirmMessage}}
             </div>
             <div class="modal-footer">
-                <button id='nonTraceableResultButton33' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"
+                <button id='nonTraceableResultButton33' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().YES }}"
                     (click)="confirmModalClickYes()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
+                    <div class="fixed-length" style="width: 30px;">{{ lang().YES }}</div>
                 </button>
-                <button id='nonTraceableResultButton34' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"
+                <button id='nonTraceableResultButton34' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().NO }}"
                     (click)="confirmModalClickNo()">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
+                    <div class="fixed-length" style="width: 30px;">{{ lang().NO }}</div>
                 </button>
             </div>
         </div>
@@ -541,12 +541,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="col-sm-6">
-                    <h4 class="modal-title">{{vari[0].SELECT_FAILED_CRITERIA}}</h4>
+                    <h4 class="modal-title">{{lang().SELECT_FAILED_CRITERIA}}</h4>
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button id='nonTraceableResultButton35' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button id='nonTraceableResultButton36' class="btn btn-md btn-primary" data-dismiss="modal" (click)="generateSelectedNc()">{{vari[0].OK}}</button>
+                        <button id='nonTraceableResultButton35' class="btn btn-md btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
+                        <button id='nonTraceableResultButton36' class="btn btn-md btn-primary" data-dismiss="modal" (click)="generateSelectedNc()">{{lang().OK}}</button>
                     </div>
                 </div>
             </div>
@@ -557,7 +557,7 @@
                         [gridConfig]="failedCriteriaListGridConfig" 
                         [results]="failedCriteriaListGridData" 
                         [stateGenericName]="failedCriteriaGenericName"
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
                 </div>
                 <div style="clear: both;"></div>
@@ -571,31 +571,31 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="col-sm-6">
-                    <h4 class="modal-title">{{vari[0].ADJUST_QUANTITIES}}</h4>
+                    <h4 class="modal-title">{{lang().ADJUST_QUANTITIES}}</h4>
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button id='nonTraceableResultButton37' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button id='nonTraceableResultButton38' class="btn btn-md btn-primary" (click)="adjustQtysForFailedCriteria()">{{vari[0].OK}}</button>
+                        <button id='nonTraceableResultButton37' class="btn btn-md btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
+                        <button id='nonTraceableResultButton38' class="btn btn-md btn-primary" (click)="adjustQtysForFailedCriteria()">{{lang().OK}}</button>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
                 <div class='col-sm-12'>
                     <div class="equal-margins">
-                        <label>{{vari[0].LOT}}</label>
+                        <label>{{lang().LOT}}</label>
                         <input id='nonTraceableResult8' type="text" validate-number class="form-control" [disabled]="true" [(ngModel)]="domain.riIdentRec.riRecord.lotQty"
-                        (focus)="helpModalListener(vari[0].LOT, 'Lot_Quantity', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:10')" >
+                        (focus)="helpModalListener(lang().LOT, 'Lot_Quantity', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:10')" >
                     </div>
                     <div class="equal-margins">
-                        <label>{{vari[0].INSPECTED}}</label>
+                        <label>{{lang().INSPECTED}}</label>
                         <input id='nonTraceableResult9' type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyInsp"
-                        (focus)="helpModalListener(vari[0].INSPECTED, 'Quantity_Inspected', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:11')">
+                        (focus)="helpModalListener(lang().INSPECTED, 'Quantity_Inspected', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:11')">
                     </div>
                     <div class="equal-margins">
-                        <label>{{vari[0].NCR}}</label>
+                        <label>{{lang().NCR}}</label>
                         <input id='nonTraceableResult10' type="text" validate-number class="form-control" min="0" step="1" [(ngModel)]="failedCriteriaQtyMrb"
-                        (focus)="helpModalListener(vari[0].NCR, 'Quantity_NCR', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:12')" >
+                        (focus)="helpModalListener(lang().NCR, 'Quantity_NCR', '19c7e956d11377df07778169bc6de70874f7a3f8b534ceb3e5f388adf899f2d3:12')" >
                     </div>
                 </div>
                 <div style="clear: both;"></div>
@@ -617,7 +617,7 @@
                         [gridContainer]="inventoryGridContainer" 
                         [gridConfig]="inventoryGridConfig" 
                         [results]="inventoryGridData" 
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
                 </div>
                 <div style="clear: both;"></div>
@@ -627,7 +627,7 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="pull-right">
-                        <button id='nonTraceableResultButton39' class="btn btn-md btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                        <button id='nonTraceableResultButton39' class="btn btn-md btn-primary" data-dismiss="modal">{{lang().OK}}</button>
                     </div>
                 </div>
             </div>
@@ -635,24 +635,24 @@
     </div>
 </div>
 
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="opFindParams" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
-<tip-linked-nc-creation-prompt [lang]="vari[0]" *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-prompt>
-<tip-location-find-form [lang]="vari[0]" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"
+<tip-operation-find-form [lang]="lang()" [lookupParams]="opFindParams" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="lang()"></tip-info-drill-down>
+<tip-linked-nc-creation-prompt [lang]="lang()" *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-prompt>
+<tip-location-find-form [lang]="lang()" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"
  *ngIf="locationFindForm.componentLoaded"></tip-location-find-form>
 <!-- Old RiAuditTrail modal - Commented out as new generic tip-audit-trail component is now used via history icon -->
-<!-- <ri-audit-trail-modal [lang]="vari[0]" *ngIf="riAuditTrail.componentLoaded"></ri-audit-trail-modal> -->
-<tip-zoom-memo-form [lang]="vari[0]" *ngIf="zoomMemo.componentLoaded"></tip-zoom-memo-form>
+<!-- <ri-audit-trail-modal [lang]="lang()" *ngIf="riAuditTrail.componentLoaded"></ri-audit-trail-modal> -->
+<tip-zoom-memo-form [lang]="lang()" *ngIf="zoomMemo.componentLoaded"></tip-zoom-memo-form>
 <ri-nc-history-modal *ngIf="riNcHistoryModal.componentLoaded"></ri-nc-history-modal>
-<spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded"></spc-past-results-details-standalone>
+<spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded" [lang]="lang()"></spc-past-results-details-standalone>
 <tip-linked-nc-creation-modal *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-modal>
 <ri-associated-subtier-suppliers-listing-modal (okfunction)="RIAssocaitedSubTierSuppliersCLickOk()" (cancelfunction)="RIAssociatedSubTierSuppliersClickCancel" *ngIf="riAssociatedSubTierSuppliersListing.componentLoaded"></ri-associated-subtier-suppliers-listing-modal>
-<ri-label-modal [lang]="vari[0]" *ngIf="riLabel.componentLoaded"></ri-label-modal>
+<ri-label-modal [lang]="lang()" *ngIf="riLabel.componentLoaded"></ri-label-modal>
 <tip-memo-text-find-form *ngIf="memoTextFindForm.componentLoaded" 
-    [lang]="vari[0]" moduleType="appliesToRiResult" [isStandardText]="true" 
+    [lang]="lang()" moduleType="appliesToRiResult" [isStandardText]="true" 
     (onOkClicked)="memoTextFindFormGridClickOK($event)">
 </tip-memo-text-find-form>
 
 <!-- Data segment find form -->
-<tip-data-segment-find-form [lang]="vari[0]"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
+<tip-data-segment-find-form [lang]="lang()"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
 </tip-data-segment-find-form>

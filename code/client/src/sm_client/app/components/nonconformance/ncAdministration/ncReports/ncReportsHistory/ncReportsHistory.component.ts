@@ -66,7 +66,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class NcReportsHistory extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsHistoryService: NcReportsHistoryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -171,7 +170,6 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsHistoryService = ncReportsHistoryService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -214,8 +212,8 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
         ];
         return options;
     }
@@ -226,7 +224,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         if (dateDifference >= 0) {
             this.chooseDownloadReportType();
         } else {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -344,7 +342,7 @@ export class NcReportsHistory extends NcReportsCommonController implements OnIni
         this.record.groupBy = "partNumber";
         this.record.includeInactive = false;
         this.record.showSqlQuery = false;
-        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
+        this.domain.reportType = { 'value': 'PDF', 'text': this.lang().PDF_FILE };
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }

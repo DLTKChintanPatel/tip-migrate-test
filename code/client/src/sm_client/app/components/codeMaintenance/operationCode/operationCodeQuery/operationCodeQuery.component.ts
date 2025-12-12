@@ -39,7 +39,6 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
 
     operationCodeQueryService : OperationCodeQueryService;
     angularDataService : AngularDataService;
-    vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     warningMessage:string;
@@ -116,27 +115,19 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().accessType) {
             this.domain.accessType = this.navigationService.getCurrentParams().accessType;
         }
-        
-        this.vari = this.angularDataService.returnLanguage();
-
-        let self1 = this;
-        
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            self1.vari = this.angularDataService.returnLanguage();
-        });
 
         this.nmpOptions = [ {
             "id":   '',
             "name": ''
         }, {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
 
         let currentParams = this.navigationService.getCurrentParams();
@@ -152,21 +143,21 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     }
 
     initializeVariables() {
-        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
         this.segmentTypeList = this.segmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
       
         this.operationMethodList = [
-            { "value": '', "name": this.vari[0].BLANK },
-            { "value": 'I', "name": this.vari[0].OPERATION_METHOD_IN_PROCESS_INSPECTION },
-            { "value": 'N', "name": this.vari[0].OPERATION_METHOD_NORMAL_MANUFACTURING },
-            { "value": 'P', "name": this.vari[0].OPERATION_METHOD_PARENT_OPERATION },
-            { "value": 'S', "name": this.vari[0].OPERATION_METHOD_SIMPLE_TEST_INSPECTION }            
+            { "value": '', "name": this.lang().BLANK },
+            { "value": 'I', "name": this.lang().OPERATION_METHOD_IN_PROCESS_INSPECTION },
+            { "value": 'N', "name": this.lang().OPERATION_METHOD_NORMAL_MANUFACTURING },
+            { "value": 'P', "name": this.lang().OPERATION_METHOD_PARENT_OPERATION },
+            { "value": 'S', "name": this.lang().OPERATION_METHOD_SIMPLE_TEST_INSPECTION }            
         ]
         this.reqSfeWitnessList = [
             { "value": '', "name": '' },
-            { "value": 'N', "name": this.vari[0].NMP_NO_MESSAGE },
-            { "value": 'M', "name": this.vari[0].WARNING_MESSAGE },
-            { "value": 'P', "name": this.vari[0].PREVENT_MESSAGE }
+            { "value": 'N', "name": this.lang().NMP_NO_MESSAGE },
+            { "value": 'M', "name": this.lang().WARNING_MESSAGE },
+            { "value": 'P', "name": this.lang().PREVENT_MESSAGE }
         ];
         this.launchExternalType = "";
         this.activeRecords = true;
