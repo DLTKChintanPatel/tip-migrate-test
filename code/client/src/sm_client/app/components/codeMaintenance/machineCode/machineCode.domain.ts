@@ -2,7 +2,7 @@
 import DataSource from 'devextreme/data/data_source';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { Injectable } from '@angular/core';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import { SpcMachines } from 'src/sm_client/app/common/dataservice/domain/spcMachines.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
@@ -19,7 +19,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     originalGridDataResults: (SpcMachines)[];
     isScreenReadOnly: boolean;
     dataGrid: GridComponent;
-    queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
+    queryData: WritableSignal<{ active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string}>;
     currentRecordIndex: number;
     businessUnit: string;
     mapSource: DataSource;
@@ -44,12 +44,12 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
-        this.queryData = {
+        this.queryData = signal({
             "allowQueryLbu": false,
             "active":        true,
             "machine": null,
             "machineDesc": null
-        };
+        });
         this.mapSource = undefined;
     }
 
