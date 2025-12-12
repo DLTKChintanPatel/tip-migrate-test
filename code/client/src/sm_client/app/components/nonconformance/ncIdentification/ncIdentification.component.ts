@@ -752,9 +752,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.setPartExtendedCost();
                 this.locationFactoryWorkCenterChanged();
                 this.getWorkOrder();
-                if (this.isSfeLinkedSerializedNc() && this.stateParams && this.stateParams.stateToReturn !== "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate") {
-                    this.handleLinkedSerializedAssignment(true);
-                }
             } else if (this.stateParams.isCreateFromOtherMod) {
                 this.assignDataFromOtherModToNc();
             } else if (this.domain.isNcCreating && this.ncType.activateDispositionManager === 'T') {
@@ -817,16 +814,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.workOrder = null;
                 }
             });
-        }
-    }
-
-    isSfeLinkedSerializedNc(): boolean {
-        return this.domain.isShopFloorNc && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
-    }
-
-    handleLinkedSerializedAssignment(forceUseWoSerial: boolean): void {    //Always use work order serials if NC is created from SFE
-        if (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial) {
-            this.openAllocateDeallocateWorkOrderModal(this.ncRecord.workOrder, false);
         }
     }
 
@@ -901,18 +888,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (this.domain.isNcCreating && (!this.serialsAlreadyAssigned && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
                     if (pprom) {
                         pprom.then(() => {
-                            if (this.isSfeLinkedSerializedNc()) {
-                                this.handleLinkedSerializedAssignment(true);
-                            } else {
-                                this.popUpTracebilityModal();
-                            }
+                            this.popUpTracebilityModal();
                         });
                     } else {
-                        if (this.isSfeLinkedSerializedNc()) {
-                            this.handleLinkedSerializedAssignment(true);
-                        } else {
-                            this.popUpTracebilityModal();
-                        }
+                        this.popUpTracebilityModal();
                     }
                 } else {
                     this.saveNcDataToDb();
@@ -3202,7 +3181,23 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     checkNcQuantity(): void {
-        if (this.workOrder && this.stepQty > 0 && listNullOrEmpty(this.associatedWoListGridData)) {
+        // Bug 2522419 Fix: Handle multiple associated work orders
+        if (!listNullOrEmpty(this.associatedWoListGridData)) {
+            // Calculate total lot qty from all associated work orders
+            let totalLotQty = 0;
+            this.associatedWoListGridData.forEach(wo => {
+                if (wo.addedWoQty && wo.addedWoQty > 0) {
+                    totalLotQty += wo.addedWoQty;
+                }
+            });
+
+            // Preserve the calculated total lot qty (allow user to manually increase if needed)
+            // Bug 2509100: Don't force lot qty to match total - allow it to be greater
+            if (totalLotQty > 0 && (!this.ncRecord.ncLotQty || this.ncRecord.ncLotQty < totalLotQty)) {
+                this.ncRecord.ncLotQty = totalLotQty;
+            }
+        } else if (this.workOrder && this.stepQty > 0) {
+            // Original logic for single work order
             if (!this.ncRecord.ncLotQty) {
                 // default to WO orderQty if not already filled
                 this.ncRecord.ncLotQty = this.stepQty;
@@ -3213,16 +3208,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (this.ncRecord.ncRecNum == "1") {
                 this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
             }
-            // keep from being bigger than WO OrderQty
-            if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.stepQty) {
-                this.ncRecord.ncLotQty = this.stepQty;
-            }
-            if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.stepQty) {
-                this.ncRecord.ncQtyInsp = this.stepQty;
-            }
-            if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.stepQty) {
-                this.ncRecord.ncQtyNc = this.stepQty;
-            }
+            // Bug 2509100 Fix: Remove validation that prevents lot qty from exceeding WO qty
+            // Customers need ability to set lot qty higher than work order qty (as in v10.18)
+            // Commented out the following validations:
+            // if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.stepQty) {
+            //     this.ncRecord.ncLotQty = this.stepQty;
+            // }
+            // if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.stepQty) {
+            //     this.ncRecord.ncQtyInsp = this.stepQty;
+            // }
+            // if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.stepQty) {
+            //     this.ncRecord.ncQtyNc = this.stepQty;
+            // }
         }
 
         this.setPartExtendedCost();
@@ -7028,16 +7025,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
 
-        if (this.domain.isNcCreating && this.isSfeLinkedSerializedNc()) {
-            this.addLinkedSerials(serialNumbers);
-        } else {
-            this.woQtyToAdd = this.assignGridData.length;
-            if ( this.assocWo ) {
-                this.assocWo.addedWoQty = this.woQtyToAdd;
-                this.appendAssocWO(this.assocWo);
-            }
-            this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+        this.woQtyToAdd = this.assignGridData.length;
+        if ( this.assocWo ) {
+            this.assocWo.addedWoQty = this.woQtyToAdd;
+            this.appendAssocWO(this.assocWo);
         }
+        this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
     }
 
     autoAllocateWorkOrderTracebility(workOrder: string): void {
@@ -7061,16 +7054,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 for (let i = 0; i < serials.length; i++) {
                     serialNumbers.push(serials[i].serialnum);
                 }
-                if (this.isSfeLinkedSerializedNc()) {
-                    this.addLinkedSerials(serialNumbers);
-                } else {
-                    let selectedNcLetterLines = [];
-                    if (!listNullOrEmpty(this.ncData.nclines)) {
-                        selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
-                    }
-                    this.appendAssocWO(this.assocWo);
-                    this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+                let selectedNcLetterLines = [];
+                if (!listNullOrEmpty(this.ncData.nclines)) {
+                    selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
                 }
+                this.appendAssocWO(this.assocWo);
+                this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
             }
         });
     }
