@@ -44,7 +44,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class IpMasterRelationQuery extends IpMasterRelationCommonController implements OnInit, OnDestroy {
     ipMasterRelationQueryService: IpMasterRelationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: IpMasterRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -68,7 +67,6 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
         this.domain = ipMasterRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

@@ -3,25 +3,25 @@
     <div id="CHProductComplaintParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-4">
-                <button id='chProductComplaintButton1' class="btn btn-default" (click)="clickFirst()" [disabled] = "!allowPrev()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='chProductComplaintButton1' class="btn btn-default" (click)="clickFirst()" [disabled] = "!allowPrev()" attr.title="{{lang().FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='chProductComplaintButton2' class="btn btn-default" (click)="clickPrevious()" [disabled] = "!allowPrev()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='chProductComplaintButton2' class="btn btn-default" (click)="clickPrevious()" [disabled] = "!allowPrev()" attr.title="{{lang().PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='chProductComplaintButton3' class="btn btn-default" (click)="clickNext()" [disabled] = "!allowNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='chProductComplaintButton3' class="btn btn-default" (click)="clickNext()" [disabled] = "!allowNext()" attr.title="{{lang().NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='chProductComplaintButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='chProductComplaintButton4' class="btn btn-default" (click)="clickLast()" [disabled] = "!allowNext()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd(true)" attr.title="{{vari[0].ADD_LETTER}}">
+                <button id='chProductComplaintButton5' class="btn btn-default" [disabled]="isStatusViewOnly" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickAdd(true)" attr.title="{{lang().ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button id='chProductComplaintButton6' class="btn btn-default" [disabled]="!canDeleteLetter()" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                <button id='chProductComplaintButton6' class="btn btn-default" [disabled]="!canDeleteLetter()" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button id='chProductComplaintButton7' class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickCancel()" attr.title="{{vari[0].CANCEL}}">
+                <button id='chProductComplaintButton7' class="btn btn-default" [disabled]="isStatusViewOnly || hasDependency" [hidden]="chRecord?.chStatus == 'WPD'" (click)="clickCancel()" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -36,15 +36,15 @@
                             *ngIf="isPreFillClosureButtonVisible()"
                             [disabled]="isPreFillClosureButtonDisabled()"
                             (click)="openClosureComments()" 
-                        >{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
-                        <button id='chProductComplaintButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{vari[0].STANDARD_TEXT}}</button>
-                        <button id='chProductComplaintButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="domain.isFromChUIConfig">{{vari[0].VIEW_LETTER_LIST}}</button>
+                        >{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        <button id='chProductComplaintButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!domain.isFromChUIConfig || userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (domain.chType && (domain.chTypeObject.businessUnit != userData.businessUnit)) || !userData.isWebAdmin" (click) ="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
+                        <button class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="isChNonTraceable || isStatusViewOnly">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button id='chProductComplaintButton9' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openStandardTextFind()" [disabled]="isStatusViewOnly">{{lang().STANDARD_TEXT}}</button>
+                        <button id='chProductComplaintButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="viewLetterList()" [disabled]="domain.isFromChUIConfig">{{lang().VIEW_LETTER_LIST}}</button>
                         <button id='popUpDetailsBtn' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(chTypeObject.typeCompPopup)"
                         [ngClass]="{'required-button': chTypeObject?.frcCmpltCompPop == 'T'}"
                         [hidden]="chTypeObject?.typeCompPopup === 0"
-                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{vari[0].POP_UP_DETAILS}}</button>
+                        [disabled]="domain.isFromChUIConfig || chRecord?.chStatus == 'VD' || isStatusViewOnly">{{lang().POP_UP_DETAILS}}</button>
                     </div>
                 </div>
             </div>
@@ -53,7 +53,7 @@
             connectWith="#CHProductComplaintParentId .tipitem"
             [elementsArray]="CHDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="domain.isFromChUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsCHDrawer">
         </tip-admin-ui-drawer>
@@ -67,7 +67,7 @@
                 <div *ngFor="let element of generalView"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                 </div>
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
@@ -80,20 +80,20 @@
                     [results]="serialAssignGridData" 
                     [stateGenericName]="serialAssignGridGenericName" 
                     [gridHelper]="serialAssignGridHelper"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
             <div [ngClass]="{'col-md-12' : isChNonTraceable, 'col-md-10' : !isChNonTraceable}">
                 <div>
                     <ul class="nav nav-tabs" role="tablist">
                         <li id="productTab" role="presentation" class="productComplaintTablinks active"  (click)="openTab($event, 'product', 'productComplaintTab', 'productComplaintTablinks')" *ngIf="domain.userCanViewProduct">
-                            <a id="productTabId" attr.title="{{vari[0].PRODUCT}}" (click)="productComplaintTabChanged(false)" class="inner_tab wrap-lablel " aria-controls="">
-                                {{vari[0].PRODUCT}}
+                            <a id="productTabId" attr.title="{{lang().PRODUCT}}" (click)="productComplaintTabChanged(false)" class="inner_tab wrap-lablel " aria-controls="">
+                                {{lang().PRODUCT}}
                             </a>
                         </li>
                         <li id="complaintTab" role="presentation" class="productComplaintTablinks" (click)="openTab($event, 'complaint', 'productComplaintTab', 'productComplaintTablinks')" *ngIf="domain.userCanViewComplaint">
-                            <a id="complaintTabId" attr.title="{{vari[0].COMPLAINT}}" (click)="productComplaintTabChanged(true)" class="inner_tab wrap-lablel " aria-controls="">
-                                {{vari[0].COMPLAINT}}
+                            <a id="complaintTabId" attr.title="{{lang().COMPLAINT}}" (click)="productComplaintTabChanged(true)" class="inner_tab wrap-lablel " aria-controls="">
+                                {{lang().COMPLAINT}}
                             </a>
                         </li>
                     </ul>
@@ -107,7 +107,7 @@
                             <div *ngFor="let element of productInfoView"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -120,7 +120,7 @@
                             <div *ngFor="let element of productCommentView"
                                 class="tip-ui-sortable-item {{element.width}} form-group"
                                 [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'{{element.width}}': element.width != null && element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui> 
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui> 
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -135,7 +135,7 @@
                             <div *ngFor="let element of complaintView"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -148,7 +148,7 @@
                             <div *ngFor="let element of problemDescriptionView"
                                 class="tip-ui-sortable-item {{element.width}}"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -158,13 +158,13 @@
         </div>
 
         <div class="margin-betn-divs" *ngIf="domain.isFromChUIConfig && userData.isWebAdmin">
-            <i class="fa fa-lock"></i>&nbsp;<label>{{vari[0].V_TYPE_LOCKED}}</label><br/>
-            <i class="fa fa-eye"></i>&nbsp;<label>{{vari[0].V_TYPE_LOOKUP}}</label><br/>
-            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
-            <i class="fa fa-registered"></i>&nbsp;<label>{{vari[0].V_TYPE_REQUIRED}}</label><br/>
-            <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
-            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
-            &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
+            <i class="fa fa-lock"></i>&nbsp;<label>{{lang().V_TYPE_LOCKED}}</label><br/>
+            <i class="fa fa-eye"></i>&nbsp;<label>{{lang().V_TYPE_LOOKUP}}</label><br/>
+            <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{lang().V_TYPE_ALLOW_NULL}}</label><br/>
+            <i class="fa fa-registered"></i>&nbsp;<label>{{lang().V_TYPE_REQUIRED}}</label><br/>
+            <i class="fa fa-shield"></i>&nbsp;<label>{{lang().V_TYPE_VALIDATE}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_OFF}}</label><br/>
+            &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_DISABLED}}</label><br/>
         </div>
     </div>
 </div>
@@ -177,7 +177,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='chProductComplaintButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                <button id='chProductComplaintButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="clickOkWarnModal()"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -191,8 +191,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='chProductComplaintButton13' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='chProductComplaintButton14' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='chProductComplaintButton13' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='chProductComplaintButton14' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -205,11 +205,11 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-wrap;">{{warningMessage}}</div>
             <div class="modal-footer">
-                <button id='chProductComplaintButton15' type="button" class="btn btn-default" attr.title="{{vari[0].YES}}" (click)="clickWarningYesValidation()">
-                    <div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div>
+                <button id='chProductComplaintButton15' type="button" class="btn btn-default" attr.title="{{lang().YES}}" (click)="clickWarningYesValidation()">
+                    <div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div>
                 </button>
-                <button id='chProductComplaintButton16' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNoValidation()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div>
+                <button id='chProductComplaintButton16' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="clickWarningNoValidation()">
+                    <div class="fixed-length" style="width: 30px;">{{lang().NO}}</div>
                 </button>
             </div>
         </div>
@@ -224,8 +224,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='chProductComplaintButton17' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickDelete(true)"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='chProductComplaintButton18' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='chProductComplaintButton17' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="clickDelete(true)"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='chProductComplaintButton18' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" data-dismiss="modal"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -236,7 +236,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -247,14 +247,14 @@
                             [results]="loginIdGridData" 
                             [stateGenericName]="loginIdGridGenericName" 
                             [gridHelper]="loginIdGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                    <button id='chProductComplaintButton19' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button id='chProductComplaintButton20' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                    <button id='chProductComplaintButton19' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{lang().CANCEL}}</button>
+                <button id='chProductComplaintButton20' type="button" class="btn btn-primary"  attr.title="{{lang().OK }}" (click)="loginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -265,21 +265,21 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].ALLOCATE_OR_DEALLOCATE}}</h5>
+                <h5 class="modal-title text-center">{{lang().ALLOCATE_OR_DEALLOCATE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-5">
                         <div class="row">
                             <div class="col-sm-12">
-                                <span>{{vari[0].UNASSIGNED}}</span>
+                                <span>{{lang().UNASSIGNED}}</span>
                                 <tip-grid #traceGrid
                                     [gridContainer]="traceGridContainer" 
                                     [gridConfig]="traceGridConfig"
                                     [results]="traceGridData" 
                                     [stateGenericName]="traceGridGenericName" 
                                     [gridHelper]="traceGridHelper"
-                                    [lang]="vari[0]">
+                                    [lang]="lang()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -303,14 +303,14 @@
                     <div class="col-sm-5">
                         <div class="row">
                             <div class="col-sm-12">
-                                <span>{{vari[0].ASSIGNED}}</span>
+                                <span>{{lang().ASSIGNED}}</span>
                                 <tip-grid #assignGrid
                                     [gridContainer]="assignGridContainer" 
                                     [gridConfig]="assignGridConfig"
                                     [results]="assignGridData" 
                                     [stateGenericName]="assignGridGenericName" 
                                     [gridHelper]="assignGridHelper"
-                                    [lang]="vari[0]">
+                                    [lang]="lang()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -318,8 +318,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='chProductComplaintButton25' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='chProductComplaintButton26' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{vari[0].SAVE}}</button>
+                <button id='chProductComplaintButton25' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='chProductComplaintButton26' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="closeAllocateDeallocate()">{{lang().SAVE}}</button>
             </div>
         </div>
     </div>
@@ -330,7 +330,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].CH_LETTER_LIST}}</h5>
+                <h5 class="modal-title text-center">{{lang().CH_LETTER_LIST}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -341,13 +341,13 @@
                             [results]="letterListGridData" 
                             [stateGenericName]="letterListGridGenericName" 
                             [gridHelper]="letterListGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='chProductComplaintButton27' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CLOSE}}</button>
+                <button id='chProductComplaintButton27' type="button" class="btn-sm" data-dismiss="modal">{{lang().CLOSE}}</button>
             </div>
         </div>
     </div>
@@ -357,7 +357,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].CLOSURE_COMMENTS}}</h5>
+                <h5 class="modal-title text-center">{{lang().CLOSURE_COMMENTS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
@@ -368,7 +368,7 @@
                 </div>
                 <div class="row">
                     <tip-attachment-bar #closureAttachmentBarComponent
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="closureAttachmentSettings"
                         (saveAttachmentGrp)="saveClosureAttachment($event)"
                     ></tip-attachment-bar>
@@ -377,28 +377,28 @@
             <div class="modal-footer">
                 <button id='saveClosureCommentsButtonId' type="button" class="btn btn-default" 
                     (click)="saveClosureComments()"
-                >{{vari[0].OK}}</button>
+                >{{lang().OK}}</button>
                 <button id='cancelClosureCommentsButtonId' type="button" class="btn btn-primary" 
                     data-dismiss="modal" ng-mousedown="cancelClosureComments()"
-                >{{vari[0].CANCEL}}</button>
+                >{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-corrective-action-find-form [lang]="vari[0]" *ngIf="correctiveActionFindFormComponent.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
+<tip-corrective-action-find-form [lang]="lang()" *ngIf="correctiveActionFindFormComponent.componentLoaded" (onOkClicked)="correctiveActionFindFormGridClickOK($event)"></tip-corrective-action-find-form>
 
-<tip-part-number-find-form #partNumberFindFormFromChProdComp [lang]="vari[0]" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-part-number-find-form #partNumberFindFormFromChProdComp [lang]="lang()" *ngIf="partNumberFindFormComponent.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindFormComponent.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-<tip-location-find-form [lang]="vari[0]" *ngIf="locationFindFormComponent.componentLoaded" moduleType="CH" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-project-find-form [lang]="vari[0]" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-contract-find-form [lang]="vari[0]" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-alternate-part-find-form [lang]="vari[0]" *ngIf="alternateFindFormComponent.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
-<tip-program-find-form [lang]="vari[0]" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
-<tip-manufacturer-find-form [lang]="vari[0]" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+<tip-work-order-find-form [lang]="lang()" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-location-find-form [lang]="lang()" *ngIf="locationFindFormComponent.componentLoaded" moduleType="CH" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-project-find-form [lang]="lang()" *ngIf="projectFindFormComponent.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-contract-find-form [lang]="lang()" *ngIf="contractFindFormComponent.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-alternate-part-find-form [lang]="lang()" *ngIf="alternateFindFormComponent.componentLoaded" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
+<tip-program-find-form [lang]="lang()" *ngIf="programFindFormComponent.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+<tip-manufacturer-find-form [lang]="lang()" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
 

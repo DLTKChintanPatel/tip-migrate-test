@@ -1,4 +1,4 @@
-// LINT_TAG BF88693152831D303FA436A2F84EB33986CF42416220E4C03A7C00B94F351596
+﻿// LINT_TAG BF88693152831D303FA436A2F84EB33986CF42416220E4C03A7C00B94F351596
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -48,7 +48,6 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
         this.operationCodeApprovalsService = operationCodeApprovalsService;
         this.domain = operationcodedomain;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
        // this.$scope = $scope;
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
@@ -97,7 +96,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             if (!this.domain.accessType) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
+                this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
                 this.navigate(['error'], { "data": this.warningMessage });
             } else if (this.domain.accessType == "V") {
                 this.domain.createNewDisable = true;

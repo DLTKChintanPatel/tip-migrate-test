@@ -1,7 +1,7 @@
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { Router } from '@angular/router';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -31,7 +31,6 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 })
 
 export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Input() lang: any;
     @Output() cancelfunction= new EventEmitter<any>();
     @Output() okfunction= new EventEmitter<any>();
     assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>;
@@ -109,7 +108,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
     getAssociatedSubTierSupplierGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.associatedSubTierSuppliersGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.riAssociatedSubTierSuppliersListingService.getAssociatedSubTierSuppliersGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.riAssociatedSubTierSuppliersListingService.getAssociatedSubTierSuppliersGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['export'] = {
@@ -258,7 +257,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                 }
                 this.setSupplierNumberOrName(riSubTierList);
                 if (!data.isValid && data.message == "THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE") {
-                    let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
+                    let warnMessage = this.lang().THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
                     return this.tipSharedService.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         if (res === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
@@ -307,7 +306,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
         return new Promise((resolve, reject) => {
             if (valid === false) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
                         resolve(false);
                     });

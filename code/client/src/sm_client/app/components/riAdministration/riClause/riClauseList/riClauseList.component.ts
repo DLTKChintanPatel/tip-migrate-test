@@ -27,7 +27,6 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
     riClauseListService: RiClauseListService;
     domain: RiClauseDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GClauseCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -43,8 +42,6 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
 
         this.domain = riClauseDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GClauseCode, RiClauseDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riClauseListService.getListGridColumns(this.vari[0]), 
+            this.riClauseListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

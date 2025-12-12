@@ -12,6 +12,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { SnTransCurr } from "src/sm_client/app/common/dataservice/domain/snTransCurr.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'work-order-serial-numbers',
@@ -55,13 +56,12 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
 
     ngAfterViewInit(): void {
         this.woSerialNumbersGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woSerialNumbersGridContainer, this.woSerialNumbersGridGenericName, this.woSerialNumbersGridComponent.getGridInstance());
-        if ( this.vari ) {
-            this.woSerialNumbersGridConfig = this.listGetGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.woSerialNumbersGridConfig = this.listGetGridConfig( );
             } );
+        } else {
+            this.woSerialNumbersGridConfig = this.listGetGridConfig();
         }
     }
 
@@ -86,7 +86,7 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
 
     listGetGridConfig (): TipGridConfig<SnTransCurr> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woSerialNumbersGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woSerialNumbersService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.woSerialNumbersService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

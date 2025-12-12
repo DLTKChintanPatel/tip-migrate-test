@@ -26,7 +26,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
   export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidService: ApqVoidService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,7 +40,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.apqVoidService = apqVoidService;
-        this.vari = this.angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
         super.activate();
 
@@ -54,9 +52,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     allowPrev() {

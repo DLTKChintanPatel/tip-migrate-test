@@ -3,25 +3,25 @@
     <div id="CADiscrepancyParentId" class="white-bk">
          <div class="row">
             <div class="col-sm-4">
-                <button id='caDiscrepancyButton1' class="btn btn-default" [disabled]= "!allowFirst() || isFromCaUIConfig" (click)="clickFirst()" attr.title="{{vari[0].FIRST_LETTER}}">
+                <button id='caDiscrepancyButton1' class="btn btn-default" [disabled]= "!allowFirst() || isFromCaUIConfig" (click)="clickFirst()" attr.title="{{lang().FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='caDiscrepancyButton2' class="btn btn-default" [disabled]= "!allowPrevious() || isFromCaUIConfig" (click)="clickPrevious()" attr.title="{{vari[0].PREVIOUS_LETTER}}">
+                <button id='caDiscrepancyButton2' class="btn btn-default" [disabled]= "!allowPrevious() || isFromCaUIConfig" (click)="clickPrevious()" attr.title="{{lang().PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='caDiscrepancyButton3' class="btn btn-default" [disabled]= "!allowNext() || isFromCaUIConfig" (click)="clickNext()" attr.title="{{vari[0].NEXT_LETTER}}">
+                <button id='caDiscrepancyButton3' class="btn btn-default" [disabled]= "!allowNext() || isFromCaUIConfig" (click)="clickNext()" attr.title="{{lang().NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='caDiscrepancyButton4' class="btn btn-default" [disabled]= "!allowLast() || isFromCaUIConfig" (click)="clickLast()" attr.title="{{vari[0].LAST_LETTER}}">
+                <button id='caDiscrepancyButton4' class="btn btn-default" [disabled]= "!allowLast() || isFromCaUIConfig" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='caDiscrepancyButton5' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickAdd()" attr.title="{{vari[0].ADD_LETTER}}">
+                <button id='caDiscrepancyButton5' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickAdd()" attr.title="{{lang().ADD_LETTER}}">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button id='caDiscrepancyButton6' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{vari[0].DELETE_LETTER}}">
+                <button id='caDiscrepancyButton6' class="btn btn-default" [disabled]="isStatusViewOnly || caRecord?.caStatus != 'NEW'" (click)="clickDelete()" attr.title="{{lang().DELETE_LETTER}}">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <button id='caDiscrepancyButton7' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{vari[0].CANCEL}}">
+                <button id='caDiscrepancyButton7' class="btn btn-default" (click)="clickCancel()" [disabled]="isStatusViewOnly" attr.title="{{lang().CANCEL}}">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button>
             </div>
@@ -34,11 +34,11 @@
                             [ngClass]="{'required-field': caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup > 0 && caData?.caTypes?.frcCmpltDisPop == 'T'}"
                             [disabled]="!(caData?.caTypes?.typeDisPopup != null && caData?.caTypes?.typeDisPopup > 0) || caLineItem?.caLetter == null"
                             *ngIf="!isFromCaUIConfig"
-                        >{{vari[0].POP_UP}}</button>
-                        <button id='caDiscrepancyButton9' class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()" *ngIf="!isStatusViewOnly && caRecord?.caStatus == 'NEW'">{{vari[0].STANDARD_TEXT}}</button>
-                        <button id='caDiscrepancyButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" *ngIf="!isStatusViewOnly && domain.getCaPwadmin()?.allowEarlyEditWclComments == 'T' && caRecord?.caStatus =='NEW'">{{vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
+                        >{{lang().POP_UP}}</button>
+                        <button id='caDiscrepancyButton9' class="btn btn-primary btn-md" type="button" name="button" (click)="showStandardText()" *ngIf="!isStatusViewOnly && caRecord?.caStatus == 'NEW'">{{lang().STANDARD_TEXT}}</button>
+                        <button id='caDiscrepancyButton10' class="btn btn-primary btn-md" type="button" name="button" (click)="openClosureComments()" *ngIf="!isStatusViewOnly && domain.getCaPwadmin()?.allowEarlyEditWclComments == 'T' && caRecord?.caStatus =='NEW'">{{lang().PRE_FILL_CLOSURE_COMMENTS}}</button>
                         <button id='caDiscrepancyButton11' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromCaUIConfig || !userData.isWebAdmin || (caTypeDomain && caTypeDomain.isScreenReadOnly == true)"
-                                (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                                (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                     </div>
                 </div>
             </div>
@@ -47,7 +47,7 @@
             connectWith="#CADiscrepancyParentId .tipitem"
             [elementsArray]="adminDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromCaUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
@@ -57,11 +57,11 @@
             [(list)]="generalView"
             [options]="sortableOptionsGeneralView"
             *ngIf="isFromCaUIConfig || (generalView && generalView.length > 0)">
-            <b>{{vari[0].GENERAL}}</b><br/><br/>
+            <b>{{lang().GENERAL}}</b><br/><br/>
             <div *ngFor="let element of generalView"
                 class="tip-ui-sortable-item  {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
             <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -72,11 +72,11 @@
             [(list)]="responseActionView"
             [options]="sortableOptionsResponseActionView"
             *ngIf="caType?.emergencyResponse == 'T' && (isFromCaUIConfig || (responseActionView && responseActionView.length > 0))">
-            <b><span *ngIf="caType?.typeStyle === 'T'">D0 </span>{{vari[0].EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
+            <b><span *ngIf="caType?.typeStyle === 'T'">D0 </span>{{lang().EMERGENCY_RESPONSE_ACTION}}</b><br/><br/>
             <div *ngFor="let element of responseActionView"
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -86,11 +86,11 @@
             [(list)]="containmentActionView"
             [options]="sortableOptionsContainmentActionView"
             *ngIf="caType?.containment == 'T' && caType?.caTypeExt?.tabOptForContainmentAction == 'D' && (isFromCaUIConfig || ( containmentActionView && containmentActionView.length > 0))">
-            <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{vari[0].CONTAINMENT_ACTION}}</b><br/><br/>
+            <b><span *ngIf="caType?.typeStyle === 'T'">D3 </span>{{lang().CONTAINMENT_ACTION}}</b><br/><br/>
             <div *ngFor="let element of containmentActionView"
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -100,11 +100,11 @@
             [(list)]="riskAssessmentView"
             [options]="sortableOptionsRiskAssessmentView"
             *ngIf="caType?.useRiskAssessment == 'T' && (isFromCaUIConfig || ( riskAssessmentView && riskAssessmentView.length > 0))">
-            <b>{{vari[0].RISK_ASSESSMENT}}</b><br/><br/>
+            <b>{{lang().RISK_ASSESSMENT}}</b><br/><br/>
             <div *ngFor="let element of riskAssessmentView"
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
         <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -118,11 +118,11 @@
         <div *ngFor="let element of popupView"
             class="tip-ui-sortable-item {{element.width}}"
             [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}" >
-            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
         </div>
     <div style="clear: both;"></div>
     </tip-ui-sortable>
-    <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+    <tip-validation-type-info [lang]="lang()" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
     </div>
 </div>
 
@@ -130,13 +130,13 @@
 <div class="modal2" id="warnOnUnSavedData" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
     <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" attr.title="{{vari[0].SERIAL_SELECT_WARNING }} {{vari[0].DO_YOU_STILL_WANT_TO_CONTINUE}}">
+            <div class="modal-body" style="font-size:16px;" attr.title="{{lang().SERIAL_SELECT_WARNING }} {{lang().DO_YOU_STILL_WANT_TO_CONTINUE}}">
                 {{warningMessage}}
                 <br/>
             </div>
             <div class="modal-footer">
-                <button id='caDiscrepancyButton14' class="btn btn-primary" type="button" data-dismiss="modal" (click)="contWithoutSave()" attr.title="{{vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vari[0].YES}}</div></button>
-                <button id='caDiscrepancyButton15' class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vari[0].NO}}</div></button>
+                <button id='caDiscrepancyButton14' class="btn btn-primary" type="button" data-dismiss="modal" (click)="contWithoutSave()" attr.title="{{lang().YES}}"><div class="fixed-length" style="width: 35px;">{{lang().YES}}</div></button>
+                <button id='caDiscrepancyButton15' class="btn btn-primary" type="button" data-dismiss="modal" attr.title="{{lang().NO}}"><div class="fixed-length" style="width: 35px;">{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -147,7 +147,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].STANDARD_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().STANDARD_TEXT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
@@ -167,7 +167,7 @@
                                 #standardTextListGrid
                                 [gridContainer]="standardTextGridContainer"
                                 [gridConfig]="standardTextGridConfig"
-                                [lang]="vari[0]"
+                                [lang]="lang()"
                                 [results]="standardTextGridData"
                             ></tip-grid>
                             </div>
@@ -177,9 +177,9 @@
 
                 <div class="row">
                     <div class="col-sm-12">
-                        <div attr.title="{{vari[0].CONTENT}}">
+                        <div attr.title="{{lang().CONTENT}}">
                             <span>
-                                <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
+                                <label class="wrap-lablel" style="width:95px">{{lang().CONTENT}}</label>
                                 <label (click)="openZoomMemoFormCaDiscripancy($event, disStdTextElement)"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                     class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
@@ -195,7 +195,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #standardTextAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="standardTextAttachSettings"
                     ></tip-attachment-bar>
                     </div>
@@ -210,7 +210,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_CA_TYPE}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_CA_TYPE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -223,7 +223,7 @@
                                     [results]="caTypeListGridData"
                                     [stateGenericName]="caTypeListConfigGenericName" 
                                     [gridHelper]="caTypeListGridHelper"
-                                    [lang]="vari[0]">
+                                    [lang]="lang()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -231,8 +231,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='caDiscrepancyButton20' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='caDiscrepancyButton21' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="changeDocumentType()">{{vari[0].OK}}</button>
+                <button id='caDiscrepancyButton20' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='caDiscrepancyButton21' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="changeDocumentType()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -243,7 +243,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -252,14 +252,14 @@
                         [gridContainer]="loginIdContainer"
                         [gridConfig]="loginIdGridConfig"
                         [results]="loginIdGridData"
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='caDiscrepancyButton22' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button id='caDiscrepancyButton23' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='caDiscrepancyButton22' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{lang().CANCEL}}</button>
+                <button id='caDiscrepancyButton23' type="button" class="btn btn-primary"  attr.title="{{lang().OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -270,7 +270,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].CLOSURE_COMMENTS}}</h5>
+                <h5 class="modal-title text-center">{{lang().CLOSURE_COMMENTS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row">
@@ -280,14 +280,14 @@
                     ></dx-html-editor>
                 </div>
                 <tip-attachment-bar #closureAttachment
-                    [vari]="vari"
+                    [lang]="lang()"
                     [(settings)]="closureAttachmentSettings"
                     (saveAttachmentGrp)="saveClosureAttachment($event)"
                 ></tip-attachment-bar>
             </div>
             <div class="modal-footer">
-                <button id='caDiscrepancyButton24' type="button" class="btn btn-default" (click)="saveClosureComments()">{{vari[0].OK}}</button>
-                <button id='caDiscrepancyButton25' type="button" class="btn btn-primary" data-dismiss="modal" ng-mousedown="cancelClosureComments()">{{vari[0].CANCEL}}</button>
+                <button id='caDiscrepancyButton24' type="button" class="btn btn-default" (click)="saveClosureComments()">{{lang().OK}}</button>
+                <button id='caDiscrepancyButton25' type="button" class="btn btn-primary" data-dismiss="modal" ng-mousedown="cancelClosureComments()">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -298,26 +298,26 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].UPDATE_MEMO_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().UPDATE_MEMO_TEXT}}</h5>
             </div>
             <div class="modal-body">
-                <h4>{{vari[0].DISCREPANCY_COMMENTS}}</h4>
-                {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISCREPANCY_COMMENTS}}
+                <h4>{{lang().DISCREPANCY_COMMENTS}}</h4>
+                {{lang().REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISCREPANCY_COMMENTS}}
             </div>
             <div class="modal-footer">
-                <button id='caDiscrepancyButton26' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('R')">{{vari[0].REPLACE}}</button>
-                <button id='caDiscrepancyButton27' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardText('A')">{{vari[0].APPEND }}</button>
-                <button id='caDiscrepancyButton28' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('C')">{{vari[0].CANCEL}}</button>
+                <button id='caDiscrepancyButton26' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('R')">{{lang().REPLACE}}</button>
+                <button id='caDiscrepancyButton27' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{lang().APPEND }}" (click)="actuallyAppendStandardText('A')">{{lang().APPEND }}</button>
+                <button id='caDiscrepancyButton28' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('C')">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
-<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="vari[0]"
+<tip-reassignee-find-form *ngIf="reassignFindForm.componentLoaded" [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"
@@ -326,5 +326,5 @@
     (onReassign)="reassignCa($event)"
     [parentScope]="thisContext"></tip-reassignee-find-form>
 
-<tip-ca6m-popup [lang]="vari[0]" (onOkClicked)="popupDataOkclicked()" *ngIf="ca6mPopUpFindForm.componentLoaded"></tip-ca6m-popup>
+<tip-ca6m-popup [lang]="lang()" (onOkClicked)="popupDataOkclicked()" *ngIf="ca6mPopUpFindForm.componentLoaded"></tip-ca6m-popup>
 <ca-supplier-recovery-popUp (onOkClicked)="popupDataOkclicked()"></ca-supplier-recovery-popUp>

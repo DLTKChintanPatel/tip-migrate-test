@@ -61,7 +61,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
             if (this.record.productGroup && this.record.productGroup != "") {
                 this.saveData(this.record);
             } else {
-                this.messageDialogBoxService.show(this.vari[0].ENTER_PRODUCT_GROUP, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().ENTER_PRODUCT_GROUP, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
 
@@ -117,7 +117,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_GROUP);
+                    warningMessage = warningMessage.replace("%1%", this.lang().PRODUCT_GROUP);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let productGroupRecord = data.productGroupRecord;
@@ -150,7 +150,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

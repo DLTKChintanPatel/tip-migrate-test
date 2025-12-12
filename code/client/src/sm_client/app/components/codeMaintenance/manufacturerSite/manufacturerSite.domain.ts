@@ -34,7 +34,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
         super();
         this.buIndependent = false;
         this.menuAccessKey = 'CHfrmChManufacturerSite509';
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.codemaintenance.manufacturersite", "MANUFACTURER_SITE");
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/codemaintenance/manufacturersite", "MANUFACTURER_SITE");
         this.clear();
     }
 

@@ -4,7 +4,7 @@
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)">
             </tip-query-builder>
@@ -19,7 +19,7 @@
                     [results]="customStore"
                     [stateGenericName]="auditListGenericName"
                     [gridHelper]="auditListGridHelper"
-                    [lang]="vari[0]"
+                    [lang]="lang()"
                     [currentGridState]="domain.gridStateInfo">
                 </tip-grid>
             </div>
@@ -34,5 +34,5 @@
     [pivotGridConfig]="pivotGridConfig"
     [results]="pivotDataSource"
     [pivotGridHelper]="pivotGridHelper"
-    [lang]="vari[0]">
+    [lang]="lang()">
 </tip-pivot-grid>

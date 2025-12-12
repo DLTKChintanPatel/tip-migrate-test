@@ -1,4 +1,4 @@
-import { Router, RouterModule } from '@angular/router';
+﻿import { Router, RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -57,11 +57,6 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.valueChanged = false;
-        this.vari = this.angularDataService.returnLanguage();
-
-        if (!this.vari) {
-            this.initLanguage();
-        }
     }
 
     ngOnInit(): void {
@@ -71,9 +66,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         this.domain.onBusinessUnitUpdated(this.userData);
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
         this.getPwadmin();
         super.activate();

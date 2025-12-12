@@ -3,15 +3,15 @@
     <div class="row ">
         <div class="col-md-8">
             <div class="col-md-1">
-                    <label>{{vari[0].SECURITY_GROUP}}</label>
+                    <label>{{lang().SECURITY_GROUP}}</label>
             </div>
             <div class="col-md-4">
                 <input id='acSecurityGroup1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.securityGroup" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', '5af5426cae4e4e26220a4a97755b82556888fe925940d5ed6f40c4310e0cd996:0')" >
+                (focus)="helpModalListener(lang().SECURITY_GROUP, 'Security_Group', '5af5426cae4e4e26220a4a97755b82556888fe925940d5ed6f40c4310e0cd996:0')" >
             </div>
             <div class="col-md-6">
                 <input id='acSecurityGroup2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.securityDesc" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].SECURITY_GROUP, 'Security_Group', '5af5426cae4e4e26220a4a97755b82556888fe925940d5ed6f40c4310e0cd996:1')" >
+                (focus)="helpModalListener(lang().SECURITY_GROUP, 'Security_Group', '5af5426cae4e4e26220a4a97755b82556888fe925940d5ed6f40c4310e0cd996:1')" >
             </div>
         </div>
         <div class="col-md-4">
@@ -20,11 +20,11 @@
                 <button id='acSecurityGroupButton2' class="btn" title="Back" [disabled]="!allowPrev() || isLanguageEdited()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button id='acSecurityGroupButton3' class="btn" title="Forward" [disabled]="!allowNext() || isLanguageEdited()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button id='acSecurityGroupButton4' class="btn" title="End" [disabled]="!allowNext() || isLanguageEdited()" (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button id='acSecurityGroupButton5' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.recordEdited || isLanguageEdited() || domain.viewOnly" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="addSecurityGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='acSecurityGroupButton6' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="domain.recordEdited || isLanguageEdited() || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='acSecurityGroupButton7' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='acSecurityGroupButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelSecurityGroup()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button id='acSecurityGroupButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSelectedRecord()"> {{ vari[0].REACTIVATE }} </button>
+                <button id='acSecurityGroupButton5' class="btn" attr.title="{{lang().NEW}}" [disabled]="domain.recordEdited || isLanguageEdited() || domain.viewOnly" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="addSecurityGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='acSecurityGroupButton6' class="btn" attr.title="{{lang().DELETE}}" [disabled]="domain.recordEdited || isLanguageEdited() || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='acSecurityGroupButton7' class="btn" attr.title="{{lang().SAVE}}" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (click)="saveAllChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='acSecurityGroupButton8' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="(domain.saveDataDisable && !isLanguageEdited()) || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" [hidden]="domain.currentSelectedRecord.RStatus == 'I'" (mousedown)="cancelSecurityGroup()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='acSecurityGroupButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" [hidden]="domain.currentSelectedRecord.RStatus != 'I'" (click)="reactivateSelectedRecord()"> {{ lang().REACTIVATE }} </button>
             </div>
         </div>
     </div>
@@ -34,111 +34,111 @@
         <div class="col-md-12">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a id="tab_0" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupquery']"
+                    <a id="tab_0" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupquery']"
                         aria-controls="" role="tab">
-                        {{vari[0].QUERY}}
+                        {{lang().QUERY}}
                     </a>
                 </li>
                 <li id="list" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygrouplist']"
+                    <a attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygrouplist']"
                         aria-controls="" role="tab">
-                        {{vari[0].LIST}}
+                        {{lang().LIST}}
                     </a>
                 </li>
                 <li id="securityView" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].SECURITY_VIEW}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupsecurityview']"
+                    <a attr.title="{{lang().SECURITY_VIEW}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupsecurityview']"
                         aria-controls="" role="tab">
-                        {{vari[0].SECURITY_VIEW}}
+                        {{lang().SECURITY_VIEW}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].APPROVAL_GROUP_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupapprovalrel']"
+                    <a attr.title="{{lang().APPROVAL_GROUP_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupapprovalrel']"
                         aria-controls="" role="tab">
-                        {{vari[0].APPROVAL_GROUP_RELATION}}
+                        {{lang().APPROVAL_GROUP_RELATION}}
                     </a>
                 </li>
                 <li id="loginId" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].LOGIN_ID_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygrouploginid']"
+                    <a attr.title="{{lang().LOGIN_ID_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygrouploginid']"
                         aria-controls="" role="tab">
-                        {{vari[0].LOGIN_ID_LIST}}
+                        {{lang().LOGIN_ID_LIST}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].NC_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupnctyperel']"
+                    <a attr.title="{{lang().NC_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupnctyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].NC_TYPE_RELATION}}
+                        {{lang().NC_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].CA_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupcatyperel']"
+                    <a attr.title="{{lang().CA_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupcatyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].CA_TYPE_RELATION}}
+                        {{lang().CA_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].AM_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupamtyperel']"
+                    <a attr.title="{{lang().AM_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupamtyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].AM_TYPE_RELATION}}
+                        {{lang().AM_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].DM_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupdmtyperel']"
+                    <a attr.title="{{lang().DM_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupdmtyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].DM_TYPE_RELATION}}
+                        {{lang().DM_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].CH_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupchtyperel']"
+                    <a attr.title="{{lang().CH_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupchtyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].CH_TYPE_RELATION}}
+                        {{lang().CH_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].SPR_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupsprtyperel']"
+                    <a attr.title="{{lang().SPR_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupsprtyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].SPR_TYPE_RELATION}}
+                        {{lang().SPR_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].STOCK_ROOM_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupgttyperel']"
+                    <a attr.title="{{lang().STOCK_ROOM_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupgttyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].STOCK_ROOM_RELATION}}
+                        {{lang().STOCK_ROOM_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].NC_DISP_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupdispcdrel']"
+                    <a attr.title="{{lang().NC_DISP_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupdispcdrel']"
                         aria-controls="" role="tab">
-                        {{vari[0].NC_DISP_RELATION}}
+                        {{lang().NC_DISP_RELATION}}
                     </a>
                 </li>
                 <li id="validation" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" *ngIf="userData.isWebAdmin">
-                    <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/itemmasteruiconfig']"
+                    <a id="tab_0" attr.title="{{lang().UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/itemmasteruiconfig']"
                         aria-controls="" role="tab">
-                        {{vari[0].ITEM_MASTER_UI_CONFIG}}
+                        {{lang().ITEM_MASTER_UI_CONFIG}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].APQ_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupapqtyperel']"
+                    <a attr.title="{{lang().APQ_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupapqtyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].APQ_TYPE_RELATION}}
+                        {{lang().APQ_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].FME_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupfmetyperel']"
+                    <a attr.title="{{lang().FME_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupfmetyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].FME_TYPE_RELATION}}
+                        {{lang().FME_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].RSK_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygrouprsktyperel']"
+                    <a attr.title="{{lang().RSK_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygrouprsktyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].RSK_TYPE_RELATION}}
+                        {{lang().RSK_TYPE_RELATION}}
                     </a>
                 </li>
                 <li id="approvalRel" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:18em">
-                    <a attr.title="{{vari[0].CM_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupcmtyperel']"
+                    <a attr.title="{{lang().CM_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/acsecuritygroup/acsecuritygroupcmtyperel']"
                         aria-controls="" role="tab">
-                        {{vari[0].CM_TYPE_RELATION}}
+                        {{lang().CM_TYPE_RELATION}}
                     </a>
                 </li>
             </ul>

@@ -32,8 +32,6 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
     domain: MachineCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-    
     machineCodeRowData: any;
     machineCodeGridData: any[];
     machineCodeGridConfig: TipGridConfig<any>;
@@ -51,8 +49,6 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
             this.domain = machineCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
-            this.vari = this.angularDataService.languageObject;
-
             this.machineCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MACHINE_CODE_GRID_CONTAINER;
             this.machineCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MACHINE_CODE_GRID_GENERIC_NAME;
     }
@@ -100,7 +96,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.machineCodeGridContainer);
-        gridConfig.columns = this.machineCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.machineCodeListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

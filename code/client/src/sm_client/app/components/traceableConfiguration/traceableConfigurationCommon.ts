@@ -63,7 +63,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             return firstValueFrom(this.traceableConfigurationService.getSnSetup()).then( data => {
                 let message = data.message;
                 if ( message ) {
-                    self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
+                    self.warningMessage = self.lang()[message] ? self.lang()[message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     self.domain.snSetup = data.snSetup;
@@ -192,52 +192,52 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         return;
                     }
                     if ( element.traceBySerialNumber == "T" && isNullOrEmptyString(element.llSerialNumber) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_SERIAL_NUMBER;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_SERIAL_NUMBER;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "llSerialNumber"};
                     }
                     if ( element.traceByLotCode == "T" && isNullOrEmptyString(element.lotCode) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_LOT_CODE;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_LOT_CODE;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "lotCode"};
                     }
                     if ( element.traceByDateCode == "T" && isNullOrEmptyString(element.dateCode) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_DATE_CODE;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_DATE_CODE;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "dateCode"};
                     }
                     if ( element.traceByReceiverNumber == "T" && isNullOrEmptyString(element.receiverNumber) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_RECEIVER_NUMBER;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_RECEIVER_NUMBER;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "receiverNumber"};
                     }
                     if ( element.traceByHeatCode == "T" && isNullOrEmptyString(element.heatCode) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_HEAT_CODE;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_HEAT_CODE;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "heatCode"};
                     }
                     if ( element.traceByTraceCode == "T" && isNullOrEmptyString(element.traceCode) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_TRACE_CODE;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_TRACE_CODE;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "traceCode"};
                     }
                     if ( element.traceByWorkOrder == "T" && isNullOrEmptyString(element.workOrder) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_WORK_ORDER;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_WORK_ORDER;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "workOrder"};
                     }
                     if (this.domain.snSetup.ignoreTraceByUid == "F" && element.traceByUid == "T" && isNullOrEmptyString(element.storedUid)) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_UID;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_UID;
                         traceByList.push(traceby);
                         cellToFocus = cellToFocus ?? {left: element.id, right: "storedUid"};
                     }
                     if ( element.traceByShelfLife == "T" && isNullOrEmptyString(element.shelfLifeExpiration) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_SHELF_LIFE;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_SHELF_LIFE;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "shelfLifeExpiration"};
                     }
                     if ( element.traceByInventoryItemNumber == "T" && isNullOrEmptyString(element.inventoryItemNumber) ) {
-                        let traceby = element.llPartNumber + ": " + this.vari[0].TRACE_BY_INVENTORY_ITEM_NUMBER;
+                        let traceby = element.llPartNumber + ": " + this.lang().TRACE_BY_INVENTORY_ITEM_NUMBER;
                         traceByList.push( traceby );
                         cellToFocus = cellToFocus ?? {left: element.id, right: "inventoryItemNumber"};
                     }
@@ -245,7 +245,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
                 if ( traceByList.length > 0 ) {
                     if (!failSilent) {
-                        this.warningMessage = this.domain.snSetup.invokeTraceControl == "M" ?  this.vari[0].TC_REQUIRED_ASSOCIATED_FIELD_YES_NO : this.vari[0].TC_REQUIRED_ASSOCIATED_FIELD;
+                        this.warningMessage = this.domain.snSetup.invokeTraceControl == "M" ?  this.lang().TC_REQUIRED_ASSOCIATED_FIELD_YES_NO : this.lang().TC_REQUIRED_ASSOCIATED_FIELD;
                         this.warningMessage += '\n\n';
                         for (let item of traceByList) {
                             this.warningMessage += '    - ' + item + '\n';
@@ -320,7 +320,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 } );
                 if ( elementList.length > 0 ) {
                     if (!failSilent) {
-                        this.warningMessage = this.vari[0].DESIGN_AND_BUILD_REV_MISMATCH;
+                        this.warningMessage = this.lang().DESIGN_AND_BUILD_REV_MISMATCH;
                         this.warningMessage = this.warningMessage.replace( "%1%", elementList.toString() );
                         this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
                             this.domain.tcLowerLevelGrid?.getGridInstance().selectRows([failedRowKey], false);
@@ -353,7 +353,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             } );
             if ( softwareList.length > 0 ) {
                 if (!failSilent) {
-                    this.warningMessage = this.vari[0].TC_SOFTWARE_NAME_AND_VERSION_REQUIRED;
+                    this.warningMessage = this.lang().TC_SOFTWARE_NAME_AND_VERSION_REQUIRED;
                     this.warningMessage = this.warningMessage.replace("%1%", softwareList.toString());
                     this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.domain.tcLowerLevelGrid?.getGridInstance().selectRows([failedRowKey], false);
@@ -384,13 +384,13 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         } else if ( data.lowerLevelCompleted) {
                             resolve( true );
                         } else if ( this.domain.snSetup.validateLowerLevelComplete == "M" ) {
-                            this.warningMessage = this.vari[0].ONE_OR_MORE_LL_TC_IS_NOT_COMPLETED;
+                            this.warningMessage = this.lang().ONE_OR_MORE_LL_TC_IS_NOT_COMPLETED;
                             this.warningMessage = this.warningMessage.replace( "%1%", data.records.toString() );
                             this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                                 resolve(res == this.enums.MESSAGE_DIALOG_BOX.YES);
                             });
                         } else {
-                            this.warningMessage = this.vari[0].TC_LL_TC_NOT_COMPLETED;
+                            this.warningMessage = this.lang().TC_LL_TC_NOT_COMPLETED;
                             this.warningMessage = this.warningMessage.replace( "%1%", data.records.toString() );
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             resolve(false);
@@ -703,7 +703,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         return firstValueFrom(this.traceableConfigurationService.validateStockRoomLocation(params))
             .then(data => {
                 if (data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.message === "LOCATION_RELATION_INVALID") {
-                    let warningMessage = this.vari[0][data.message];
+                    let warningMessage = this.lang()[data.message];
                     warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData.toolNum);
                     return  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     
@@ -711,7 +711,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         return false;
                     });
                 } else if (data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
-                    let warningMessage = this.vari[0][data.message];
+                    let warningMessage = this.lang()[data.message];
                     return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then( response => {
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             return true;
@@ -730,7 +730,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         let params = this.prepParamsForReport();
         this.traceableConfigurationService.getValidationResultForUpplorLevel(params).subscribe( data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
               this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (this.validateReportRequestData()) {
@@ -885,7 +885,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     //     let params = this.prepParamsForReport();
     //     this.traceableConfigurationService.getValidationResultForUpplorLevel(params).subscribe( data => {
     //         if (data.message) {
-    //             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+    //             this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
     //           this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     //         } else {
     //             if (this.validateReportRequestData()) {

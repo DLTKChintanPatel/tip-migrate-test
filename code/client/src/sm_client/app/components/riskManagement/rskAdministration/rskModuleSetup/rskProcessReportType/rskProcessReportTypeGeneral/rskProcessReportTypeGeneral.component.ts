@@ -28,8 +28,6 @@ export class RskProcessReportTypeGeneral extends RskProcessReportTypeCommonContr
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
-    vari: any[];
-
     constructor(rskProcessReportTypeGeneralService: RskProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {

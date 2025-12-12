@@ -46,7 +46,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SfeDashboard } from "src/sm_client/app/components/sfeDashboard/sfeDashboard.component";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { map } from "rxjs/operators";
 import { MdPwadminResponseDTO } from "src/sm_client/app/common/dataservice/dto/mdPwadminResponseDTO.model";
@@ -222,7 +222,6 @@ export class DashboardComponent
         $("#dashboard").addClass("active");
         $("#woStatus,#nonconformance,#tc,#ipInspection").removeClass("active");
         this.userData = this.angularDataService.getUser().getUserData();
-        this.setLanguage();
         this.domain.allowDashboardConfig =
             this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T";
 
@@ -231,9 +230,6 @@ export class DashboardComponent
         this.previousStateName =
             this.tipSharedService.stateInfoService.getPreviousState();
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.actionCountGridContainter =
             GRID_CONTAINERS_GENERIC_NAMES.DASHBOARD_CNT_GRID_CONTAINER;
         this.actionCountGridGenericName =
@@ -282,13 +278,10 @@ export class DashboardComponent
             this.dashboardService.getColumnsForCountAssignedRecords();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.prepareGridConfigs();
         });
 
-        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
         this.subscribeToEventQueueService(
             this.tipSharedService.appDomain,
@@ -383,7 +376,7 @@ export class DashboardComponent
         this.initUiSortableOptions();
         this.getSupervisedLoginIdList();
 
-        if (this.vari) {
+        if (!isObjectNullOrEmpty(this.lang())) {
             this.prepareGridConfigs();
         }
     }
@@ -393,7 +386,7 @@ export class DashboardComponent
     }
 
     shouldLoadSfeGrid() {
-        return this.vari?.[0]?.DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
+        return this.lang()?.[0]?.DEMO_ENVIRONMENT == 'TRUE' && !this.userData.isSupplier 
         && this.userData.moduleId == this.enums.MODULE_NAME.SFE;
     }
 
@@ -625,7 +618,7 @@ export class DashboardComponent
             this.sfeDashboardGridContainer
         ); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getOpListGridColumns(
-            this.vari[0]
+            this.lang()
         );
         gridConfig.editing = {
             texts: {
@@ -1227,7 +1220,7 @@ export class DashboardComponent
             valueAxis: {
                 title: {
                     text:
-                        this.vari[0][chartDetails.yAxisLabel] ||
+                        this.lang()[chartDetails.yAxisLabel] ||
                         chartDetails.yAxisLabel ||
                         "",
                 },
@@ -1235,7 +1228,7 @@ export class DashboardComponent
             argumentAxis: {
                 title: {
                     text:
-                        this.vari[0][chartDetails.xAxisLabel] ||
+                        this.lang()[chartDetails.xAxisLabel] ||
                         chartDetails.xAxisLabel ||
                         "",
                 },
@@ -1712,10 +1705,6 @@ export class DashboardComponent
 
     } */
 
-    setLanguage() {
-        this.vari = this.angularDataService.returnLanguage();
-    }
-
     /* getAllChartsForUserType(userType) {
         this
             .dashboardService
@@ -1796,8 +1785,8 @@ export class DashboardComponent
     }
 
     changeLabelOfuserSupervisedBy(loginId) {
-        if (this.vari) {
-            this.userSupervisedBy = this.vari[0].USERS_SUPERVISED_BY;
+        if (!isObjectNullOrEmpty(this.lang())) {
+            this.userSupervisedBy = this.lang().USERS_SUPERVISED_BY;
             this.userSupervisedBy = this.userSupervisedBy.replace(
                 "%1%",
                 loginId
@@ -2098,7 +2087,7 @@ export class DashboardComponent
     drillDownClicked(gridKey) {
         let self = this;
         this.trendDrillDownHeader =
-            this.vari[0].DRILLDOWN + ": " + gridKey.description;
+            this.lang().DRILLDOWN + ": " + gridKey.description;
         let uniqueColumnNavigateInfo =
             self.dashboardService.getUniqueColumnInfoToNavigate(
                 gridKey.drillDownTable
@@ -2117,7 +2106,7 @@ export class DashboardComponent
                         let column: TipGridColumn = {
                             alignment: "center",
                             dataField: header,
-                            caption: self.vari[0][header],
+                            caption: self.lang()[header],
                         };
                         if (
                             data.dataTypes &&

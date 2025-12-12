@@ -247,8 +247,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     buildAdditionalGridColumns(): TipGridColumn[] {
         let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
-        let columns: TipGridColumn[] = this.gtProcessListService.getGtProcessListColumns( this.vari[0] );
-        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari, dataGrid, this.domain.gtProcessListGridData, columns, []);
+        let columns: TipGridColumn[] = this.gtProcessListService.getGtProcessListColumns( this.lang() );
+        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.gtProcessListGridData, columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
@@ -259,7 +259,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildProcessChoices(): void {
-        let lang: any = this.vari[0];
+        let lang: any = this.lang();
         this.domain.processChoices = [];
         for (let i = 0; i < gtProcessChoice.length; i++) {
             if (gtProcessChoice[i].key == 'C' && this.domain.gtData.gtPwadmin?.allowCalibrationInspection == 'T') {
@@ -284,7 +284,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildCalStatusChoices(): void {
-        let lang = this.vari[0];
+        let lang = this.lang();
         this.domain.calStatusChoices = [];
         for (let i = 0; i < gtCalibrationChoice.length; i++) {
             let entry: any = {};
@@ -298,7 +298,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildPmStatusChoices(): void {
-        let lang: any = this.vari[0];
+        let lang: any = this.lang();
         this.domain.pmStatusChoices = [];
         for (let i = 0; i < gtPmChoice.length; i++) {
             let entry: any = {};
@@ -312,7 +312,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildPmTypeChoices(): void {
-        let lang: any = this.vari[0];
+        let lang: any = this.lang();
         this.domain.pmTypeChoices = [];
         for (let i = 0; i < gtPmType.length; i++) {
             let entry: any = {};
@@ -363,7 +363,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         $log.info("getGridConfig");
         let gridConfig = this.gtProcessDataGrid.getDefaultGridConfigWithPagination<GtProcessItemDTO>(this.prepareGetGridConfigParams());
 
-        gridConfig.columns = this.gtProcessListService.getGtProcessListColumns(this.vari[0]);
+        gridConfig.columns = this.gtProcessListService.getGtProcessListColumns(this.lang());
 
         // Set dynamic keyExpr based on current query context
         gridConfig.keyExpr = this.domain.getKeyName();
@@ -388,7 +388,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         };
 
         gridConfig.toolbar = this.gtProcessGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
         return gridConfig;
     }
 

@@ -314,13 +314,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     warningClickOk(message?: string): void {
         this.warningMessage = message ? message : this.warningMessage;
-        if (this.warningMessage == this.vari[0].SUPPERVISOR_COMMENT_WARNING) {
+        if (this.warningMessage == this.lang().SUPPERVISOR_COMMENT_WARNING) {
             showModal("#supervisorOverride")
-        } else if (this.warningMessage == this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO) {
+        } else if (this.warningMessage == this.lang().QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO) {
             this.showPartialCompleteModal();
         } else if (this.warningMessage && (this.warningMessage.indexOf("cannot be greater than the remaining Work Order") !== -1)) {
             this.showPartialCompleteModal();
-        } else if (this.warningMessage == this.vari[0].NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.getQuickQueryEntry() && (this.domain.current.gridData.length == 1)) {
+        } else if (this.warningMessage == this.lang().NO_ROUTING_EXISTS_FOR_WORK_ORDER && this.getQuickQueryEntry() && (this.domain.current.gridData.length == 1)) {
             this.doFocus('#qeInput');
             this.setQuickQueryEntry(false);
         }
@@ -837,7 +837,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     opListGetGridConfig(): TipGridConfig<ShopFloorWorkOrderStep> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.opGridController); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getOpListGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getOpListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1086,10 +1086,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     generateChangeEventRelatedMessage(workOrder: string, holdStepOrder: number, holdStepOrderSub: number,
             forApprStatus: boolean, previousPlanApprovalStatus: string): {message: string, workOrderHoldStepInfoNeedToDisplay: boolean}  {
-        let message = forApprStatus ? this.vari[0].WORK_INST_HAS_BEED_UPDATED
+        let message = forApprStatus ? this.lang().WORK_INST_HAS_BEED_UPDATED
             : (previousPlanApprovalStatus == 'APPROVED' && !isNullOrEmpty(holdStepOrder) && !isNullOrEmpty(holdStepOrderSub))
-                ? "<b>" + this.vari[0].WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n\n" + this.vari[0].WORK_INST_IS_BEING_CHANGED
-                : previousPlanApprovalStatus == 'NEW' ?  "" : this.vari[0].WORK_INST_IS_BEING_CHANGED;
+                ? "<b>" + this.lang().WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER + "</b>\n\n" + this.lang().WORK_INST_IS_BEING_CHANGED
+                : previousPlanApprovalStatus == 'NEW' ?  "" : this.lang().WORK_INST_IS_BEING_CHANGED;
 
         let workOrderHoldStepInfoNeedToDisplay = message.includes(this.getVariMessage("WORK_ORDER_IS_TO_BE_HELD_AT_STEP_ORDER_SUB_STEP_ORDER"));
 
@@ -1191,7 +1191,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         }
                     }
                     if (index > -1) {
-                        this.warningMessage = this.vari[0].NO_TIME_LAPSE_END_TIME;
+                        this.warningMessage = this.lang().NO_TIME_LAPSE_END_TIME;
                         if (!objectIsEmpty(groupManagementInfo)) {
                             this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
                         } else {
@@ -1274,7 +1274,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getTimeLapseCompletionGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.sfeTimeLapseCompletionGridContainer);
-        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCompletionGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCompletionGridColumns(this.lang());
         gridConfig.sorting = {
             "mode": "none"
         };
@@ -1300,7 +1300,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getTimeLapseCommencementGridConfig(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.sfeTimeLapseCommencementGridContainer);
-        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCommencementGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseCommencementGridColumns(this.lang());
         gridConfig.sorting = {
             "mode": "none"
         };
@@ -1320,7 +1320,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getTimeLapseNonSerializedBatchSelectGridConfig(): TipGridConfig<TimeLapseBatchSelectListRecordDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.timeLapseNonSerializedBatchSelectGenericName); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseNonSerializedBatchSelectGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseNonSerializedBatchSelectGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -1357,7 +1357,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getTimeLapseSerializedBatchSelectGridConfig(): TipGridConfig<TimeLapseBatchSelectListRecordDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.timeLapseSerializedBatchSelectGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseSerializedBatchSelectGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getTimeLapseSerializedBatchSelectGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -2139,9 +2139,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.customDataCaptureView[i].startSessionEvent = this.startSessionEvent.bind(this);
                         this.customDataCaptureView[i].viewPastResultsEvent = this.viewPastResultsEvent.bind(this);
                         if (this.customDataCaptureView[i].method == '%') {
-                            this.customDataCaptureView[i].methodDesc = this.vari[0].PERCENTAGE;
+                            this.customDataCaptureView[i].methodDesc = this.lang().PERCENTAGE;
                         } else {
-                            this.customDataCaptureView[i].methodDesc = this.vari[0].FIXED_SIZE;
+                            this.customDataCaptureView[i].methodDesc = this.lang().FIXED_SIZE;
                         }
                         let sampleSize = this.customDataCaptureView[i].sampleSize > 1 ? this.customDataCaptureView[i].sampleSize : 1;
                         if (this.customDataCaptureView[i].method === '%') {
@@ -2181,7 +2181,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         };
                         this.shopFloorExecutionService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
                             if (data.message) {
-                                let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                let message = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.groupToRequiredAssetValMap = new Map();
@@ -2216,9 +2216,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         elem.drawRedBorder = elem.isRequired;
                                         let label;
                                         if (this.customDataCaptureView[i].assetInputType == 'assetNumber') {
-                                            label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                                            label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                                         } else if (this.customDataCaptureView[i].assetInputType == 'assetFamily') {
-                                            label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                                            label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                                         }
                                         elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                         elem.id = this.customDataCaptureView[i].id + "-" + j;
@@ -2397,7 +2397,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     priorStepOrdersIncomplete(groupManagementInfo?: OperationStepBatchDTO, completeAll?: boolean, doNotShowMessageWithGrid?: boolean): boolean {
         let failedOpCodeList = this.getIncompleteOperationsList(groupManagementInfo, completeAll);
         if (failedOpCodeList && failedOpCodeList.length > 0) {
-            this.domain.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
+            this.domain.warningMessage = this.lang().WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
             this.domain.sfeIncompleteOpGridData = failedOpCodeList;
             if (!objectIsEmpty(groupManagementInfo)) {
                 this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
@@ -2578,7 +2578,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 if (data && data && data.lockStatus) {
                     let recordLockInfo: RecordLockInfo = data.lockStatus as RecordLockInfo;
                     recordLockInfo.recordLockMessage = "BATCH_RECORD_LOCK_INFO_MESSAGE";
-                    this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockInfo);
+                    this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockInfo);
                     if (data.lockStatus.lockedBy == this.userData.loginId) {
                         if (data.lockStatus.lockedInOtherSession === 'T') {
                             this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -2731,7 +2731,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     }
                                 });
                                 if (failedMaterialList.length > 0) {
-                                    let warningMessage = this.vari[0].THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE;
+                                    let warningMessage = this.lang().THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE;
                                     let replaceMessage = "";
                                     failedMaterialList.forEach(row => {
                                         replaceMessage += '\n\nInventory Item Number: ' + row.inventoryItemNumber + '\n' +
@@ -2759,7 +2759,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getInvItemNumberMultipleSelectGridConfig(): TipGridConfig<MaterialAllocationDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.promptInvItemNumberGridContainer);
-        gridConfig.columns = this.shopFloorExecutionService.getInvItemNumberGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getInvItemNumberGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -3519,10 +3519,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 let recordLockInfo: RecordLockInfo = data as RecordLockInfo;
                 recordLockInfo.recordLockMessage = "BATCH_RECORD_LOCK_INFO_MESSAGE";
                 if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockInfo);
+                    this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockInfo);
                     this.updateBatchLockStatus(0, true);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
-                    this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockInfo);
+                    this.domain.batchRecordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockInfo);
                     if (data.lockedInOtherSession === 'T') {
                         this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -3849,7 +3849,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getSpcDataEntryGridConfig(element: SfeTipQaUiElement): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(element.spcDataEntryListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getSpcDataEntryGridColumns(this.vari[0], element);
+        gridConfig.columns = this.shopFloorExecutionService.getSpcDataEntryGridColumns(this.lang(), element);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'
@@ -4018,7 +4018,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         } else if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus == 'C') {
             this.actuallyViewSpcPastResults(spcCritSnForSpcPastResults);
         } else {
-            let warningMessage = this.vari[0].INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
+            let warningMessage = this.lang().INSPECTION_NOT_COMPLETE_SPC_WILL_NOT_INCLUDE_DATA;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.actuallyViewSpcPastResults(spcCritSnForSpcPastResults);
@@ -4109,18 +4109,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             for ( let i = 0; i < data.materialAllocationList.length; i++ ) {
                                 if (!isNullOrEmpty(data.materialAllocationList[i].shelfLifeExpirationDate) && new Date(result.currentDate) > new Date(data.materialAllocationList[i].shelfLifeExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
-                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                                    let warningMessage = this.lang().ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_DAYS_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     this.openMaterialExpirationWarningMessages(warningMessage, data.materialAllocationList[i]);
 
                                 } else if (!isNullOrEmpty(data.materialAllocationList[i].shelfLifeWipExpirationDate) && new Date(result.currentDate) > new Date(data.materialAllocationList[i].shelfLifeWipExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
-                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
+                                    let warningMessage = this.lang().ONE_OR_MORE_INVENTORY_ITEM_NUMBER_SHELF_LIFE_WIP_EXPIRATION_DATE_HAVE_EXPIRED_AS_LISTED_BELOW;
                                     this.expirationWarningFromMaterialAllocationLoad = true;
                                     this.openMaterialExpirationWarningMessages(warningMessage, data.materialAllocationList[i]);
                                 } else if (!isNullOrEmpty(data.materialAllocationList[i].roomTemperatureExpirationDate) && new Date(result.currentDate) > new Date(data.materialAllocationList[i].roomTemperatureExpirationDate)) {
                                     this.tempInventoryGridData = data.materialAllocationList[i];
-                                    let warningMessage = this.vari[0].ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
+                                    let warningMessage = this.lang().ONE_OR_MORE_INVENTORY_ITEM_NUMBER_1_ROOM_LIFE_DAYS_EXPIRATION_DATE_HAS_EXPIRED_AS_LISTED_BELOW;
                                     warningMessage = warningMessage.replace("%1%", '(' + data.materialAllocationList[i].inventoryItemNumber + ')');
                                     warningMessage = warningMessage.replace("%2%", '(' + data.materialAllocationList[i].roomTemperatureExpirationDate + ')');
                                     this.expirationWarningFromMaterialAllocationLoad = true;
@@ -4188,7 +4188,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         if (!this.expirationWarningFromMaterialAllocationLoad) {
                             let lData = JSON.parse(this.currentElementRecord.attributes);
                             if (lData.requireInventoryItems === 'T' && (this.tempInventoryGridData as MaterialAllocationDTO).preReleaseState === 'T') {
-                                let warningMessage = this.vari[0].THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE;
+                                let warningMessage = this.lang().THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE;
                                 warningMessage = warningMessage.replace('%1%', '\n\nInventory Item Number: ' + this.tempInventoryGridData.inventoryItemNumber + '\n' +
                                                                         'Part Number: ' + this.tempInventoryGridData.partNumber + '\n' +
                                                                         'Inventory Status: ' + this.tempInventoryGridData.inventoryStatus);
@@ -4358,7 +4358,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getLowerLevelTransactionMaterialGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.sfeTransactMaterialGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelTransactionMaterialGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelTransactionMaterialGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -4599,7 +4599,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getSfeBatchPartialCompletionGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.sfeBatchPartialCompletionGridContainer);
-        gridConfig.columns = this.shopFloorExecutionService.getSfeBatchPartialCompletionGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getSfeBatchPartialCompletionGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -4885,7 +4885,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.domain.currentOperationInfo.operation.serialValidate = clockOnValidationResponseData;
             }
             if (preventIfPriorIncomplete == "T" && clockOnValidationResponseData.failedOpList.length > 0) {
-                this.domain.warningMessage = this.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
+                this.domain.warningMessage = this.lang().WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
                 this.domain.sfeIncompleteOpGridData = clockOnValidationResponseData.failedOpList;
                 if (!objectIsEmpty(groupManagementInfo)) {
                     this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.domain.warningMessage, true);
@@ -4895,7 +4895,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.resolveSingleStepCompletionPromise(false);
             } else {
                 if (warnOfOpenNc == "T" && (clockOnValidationResponseData.openNcList.length > 0)) {
-                    this.warningMessage = this.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", clockOnValidationResponseData.openNcList.toString());
+                    this.warningMessage = this.lang().WARN_MSG_WHEN_OPEN_NC.replace("%1%", clockOnValidationResponseData.openNcList.toString());
                     this.domain.serialsForExtendCheck = serialNumberList;
                     if (!objectIsEmpty(groupManagementInfo)) {
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, false);
@@ -4905,7 +4905,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         showModal("#serialValidationYesNoModal");
                     }
                 } else if (allowProWOpennc == "F" && (clockOnValidationResponseData.openNcList.length > 0)) {
-                    this.warningMessage = this.vari[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", clockOnValidationResponseData.openNcList.toString());
+                    this.warningMessage = this.lang().ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", clockOnValidationResponseData.openNcList.toString());
                     if (!objectIsEmpty(groupManagementInfo)) {
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
                     } else {
@@ -4961,7 +4961,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     notWitnessWarnList += data.serialList[serialNum] + "\n";
                 }
                 if (reqSfeWitness == 'M') {
-                    this.warningMessage = this.vari[0].NOT_WITNESSED_SN_WARN;
+                    this.warningMessage = this.lang().NOT_WITNESSED_SN_WARN;
                     this.warningMessage = this.warningMessage.replace("%1%", notWitnessWarnList);
                     if (!objectIsEmpty(groupManagementInfo)) {
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, false);
@@ -4971,7 +4971,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         showModal("#notWitnessedSnWarn");
                     }
                 } else if (reqSfeWitness == 'P') {
-                    this.warningMessage = this.vari[0].NOT_WITNESSED_SN_PREV;
+                    this.warningMessage = this.lang().NOT_WITNESSED_SN_PREV;
                     this.warningMessage = this.warningMessage.replace("%1%", notWitnessWarnList);
                     if (!objectIsEmpty(groupManagementInfo)) {
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
@@ -5003,7 +5003,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             resolveFunc();
         } else if (!completionQty || completionQty <= 0) {
             hideModal("#sfeCompletePartialBatchSelctionPrompt");
-            this.warningMessage = this.vari[0].QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO;
+            this.warningMessage = this.lang().QTY_TO_COMPLETE_CANNOT_BE_BLANK_ZERO;
             if (!objectIsEmpty(groupManagementInfo)) {
                 this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
             } else {
@@ -5013,7 +5013,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             rejectFunc();
         } else if (completionQty > (stepOrderQty - qtyMfg)) {
             hideModal("#sfeCompletePartialBatchSelctionPrompt");
-            let warningMessage = this.vari[0].COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace("%1%", completionQty);
+            let warningMessage = this.lang().COMPLETION_QTY_CANNOT_BE_HIGHER_THAN_REMAINING_QTY.replace("%1%", completionQty);
             this.warningMessage = warningMessage.replace("%2%", stepOrderQty - qtyMfg);
             if (!objectIsEmpty(groupManagementInfo)) {
                 this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
@@ -5037,7 +5037,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 if (data.success) {
                     resolveFunc();
                 } else if (reqSfeWitness == 'M') {
-                    this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_WARN;
+                    this.warningMessage = this.lang().NOT_WITNESSED_NONSERIAL_QTY_WARN;
                     //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     if (!objectIsEmpty(groupManagementInfo)) {
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, false);
@@ -5048,7 +5048,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     }
                     rejectFunc();
                 } else if (reqSfeWitness == 'P') {
-                    this.warningMessage = this.vari[0].NOT_WITNESSED_NONSERIAL_QTY_PREV;
+                    this.warningMessage = this.lang().NOT_WITNESSED_NONSERIAL_QTY_PREV;
                     //this.warningMessage = warningMessage.replace( "%1%", totalCompleteQty );
                     if (!objectIsEmpty(groupManagementInfo)) {
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
@@ -5117,7 +5117,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         }
                     });
                     if (failedPreReleaseMaterials.length > 0) {
-                        let warningMessage = this.vari[0].OPERATION_CANNOT_BE_COMPLETED_WITH_PRERELEASE_MATERIAL_ALLOCATED;
+                        let warningMessage = this.lang().OPERATION_CANNOT_BE_COMPLETED_WITH_PRERELEASE_MATERIAL_ALLOCATED;
                         let serialNumbers = "";
                         if (serialNumberList && serialNumberList.length > 0) {
                             serialNumberList.forEach(record => {
@@ -5226,14 +5226,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.elementToOverride = this.failedValidationList[0];
             this.failedValidationList.shift();
             if (this.elementToOverride.customElement.toleranceValidation === 'P') {
-                let warningMessage = this.vari[0].PREVENT_ACCEPTABLE_TOLERANCE_MESSAGE;
+                let warningMessage = this.lang().PREVENT_ACCEPTABLE_TOLERANCE_MESSAGE;
                 let replaceString = "for Data Segment " + this.elementToOverride.customElement.label + "(Batch No " + this.elementToOverride.batchRecord.batchNumber + ")";
                 warningMessage = warningMessage.replace("(%1%)", replaceString);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                     showModal("#supervisorOverrideForDataSegment");
                 });
             } else if (this.elementToOverride.customElement.toleranceValidation === 'M') {
-                let warningMessage = this.vari[0].WARN_ACCEPTABLE_TOLERANCE_MESSAGE;
+                let warningMessage = this.lang().WARN_ACCEPTABLE_TOLERANCE_MESSAGE;
                 let replaceString = "for Data Segment " + this.elementToOverride.customElement.label + "(Batch No " + this.elementToOverride.batchRecord.batchNumber + ")";
                 warningMessage = warningMessage.replace("(%1%)", replaceString);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
@@ -5260,7 +5260,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     for (let element of spcDataEntries) {
                         for (let row of element.spcDataEntryList) {
                             if (!row.variable && row.variable != 0) {
-                                this.warningMessage = this.vari[0].SHOP_DATA_SPC_DATA_ENTRY_ROWS_NOT_POPULATED;
+                                this.warningMessage = this.lang().SHOP_DATA_SPC_DATA_ENTRY_ROWS_NOT_POPULATED;
                                 this.openWarningModel();
                                 this.resolveSingleStepCompletionPromise(false);
                                 reject(this.warningMessage);
@@ -5330,31 +5330,31 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         if (result.wecoResult) {
                             let rulesViolated = [];
                             if (result.wecoResult.xbar1OutsideZoneA === 'T' || result.wecoResult.range1OutsideZoneA === 'T') {
-                                rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
+                                rulesViolated.push(this.lang().A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
                             }
                             if (result.wecoResult.xbar2Of3SuccInZoneA === 'T' || result.wecoResult.range2Of3SuccInZoneA === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                                rulesViolated.push(this.lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
                             }
                             if (result.wecoResult.xbar4Of5SuccInZoneB === 'T' || result.wecoResult.range4Of5SuccInZoneB === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                                rulesViolated.push(this.lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
                             }
                             if (result.wecoResult.xbar8SuccInZoneC === 'T' || result.wecoResult.range8SuccInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                                rulesViolated.push(this.lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
                             }
                             if (result.wecoResult.xbar9SuccInZoneC === 'T' || result.wecoResult.range9SuccInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                                rulesViolated.push(this.lang().NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
                             }
                             if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
-                                rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                                rulesViolated.push(this.lang().SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                             }
                             if (result.wecoResult.xbar14ConsAlt === 'T' || result.wecoResult.range14ConsAlt === 'T') {
-                                rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                                rulesViolated.push(this.lang().FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                             }
                             if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
+                                rulesViolated.push(this.lang().MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
                             }
                             if (result.wecoResult.xbar15ConsInZoneC === 'T' || result.wecoResult.range15ConsInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
+                                rulesViolated.push(this.lang().MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
                             }
                             let rulesViolatedMessage;
                             if (rulesViolated.length > 0) {
@@ -5384,15 +5384,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                                     }
                                                 }
                                                 if (name) {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER_AND_NAME
+                                                    rulesViolatedMessage = this.lang().SPC_RULE_VIOLATION_WITH_USER_AND_NAME
                                                         .replace('%1%', rulesViolatedText)
                                                         .replace('%2%', this.spcSetup.shopEmailRecipient)
                                                         .replace('%3%', name);
                                                 } else {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                                    rulesViolatedMessage = this.lang().SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                                 }
                                             } else {
-                                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                                rulesViolatedMessage = this.lang().SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                             }
                                             this.messageDialogBoxService.show(rulesViolatedMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                                                 resolvedOrRejected = true;
@@ -5401,7 +5401,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                         }
                                     });
                                 } else {
-                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                                    rulesViolatedMessage = this.lang().SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
                                     this.messageDialogBoxService.show(rulesViolatedMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
                                         resolvedOrRejected = true;
                                         resolve();
@@ -6204,7 +6204,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     return true;
                 } else {
                     this.domain.currentOperationInfo.hasBeenOverridden = false;
-                    this.warningMessage = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
+                    this.warningMessage = this.lang().USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION; //Override functionality here will be chnaged in different task
                     this.domain.currentOperationInfo.isOperationEditable = false;
                     this.domain.currentOperationInfo.isOperationReadOnly = false;
                     this.domain.currentOperationInfo.isOperationNotesReadOnly = false;
@@ -6300,7 +6300,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     openSkillLevelModal(data: ValidateUserSkillsResponseDTO, validFor: string, fromSfeList: boolean = false): void {
-        this.domain.parentScope.skillLevelWarning = this.vari[0].USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
+        this.domain.parentScope.skillLevelWarning = this.lang().USER_DOESNOT_HAVE_SKILL_LEVEL_FOR_OPERATION;
         this.domain.parentScope.skillLevelWarning = this.domain.parentScope.skillLevelWarning.replace("%1%", data.operationRecord.operationCode);
         if (fromSfeList) {
             showModal("#skillLevelModalSfeList");
@@ -6324,7 +6324,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getSkillLevelGridConfigs(): TipGridConfig<UserSkillLevelAccessInfo> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.skillLevelInfoGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getSkillLevelInfoGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getSkillLevelInfoGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -6480,7 +6480,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (reqToolUsage == 'T' && minToolsRequired) {
             return this.loadAssetUsageData(false, groupManagementInfo).then(data => {
                 if (this.shopToolsGridData && this.shopToolsGridData.length < minToolsRequired) {
-                    this.warningMessage = this.vari[0].MINIMUM_TOOLS_PREVENT;
+                    this.warningMessage = this.lang().MINIMUM_TOOLS_PREVENT;
                     if (!objectIsEmpty(groupManagementInfo)) {
                         this.checkForGroupCompletionDeferResolve(groupManagementInfo, GROUP_MANAGEMENT_VALIDATION.FAILED, this.warningMessage, true);
                     } else {
@@ -6564,7 +6564,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getSfeRequiredToolListingGridConfig(): TipGridConfig<OpCritRequiredToolsExtended> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.sfeRequiredToolListingGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getSfeRequiredToolListingGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getSfeRequiredToolListingGridColumns(this.lang());
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.onRowPrepared = (e) => {
             if (e.rowType == 'data') {
@@ -6619,7 +6619,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getShopToolsGridConfig(): TipGridConfig<SFEToolUsageDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.parentScope.shopToolsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getShopDataCollectionGridColumns(this.vari[0]);
+        gridConfig.columns = this.shopFloorExecutionService.getShopDataCollectionGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -6692,8 +6692,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         reject();
                     });
                 } else if (data.missingTraceabilityList && data.missingTraceabilityList.length > 0) {
-                    var warningMessage = this.vari[0].TRACEABILITY_CONFIRM;
-                    warningMessage = warningMessage.replace('%1%', this.getMissingComponentMessage(data.missingTraceabilityList, this.vari[0]));
+                    var warningMessage = this.lang().TRACEABILITY_CONFIRM;
+                    warningMessage = warningMessage.replace('%1%', this.getMissingComponentMessage(data.missingTraceabilityList, this.lang()));
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             resolve();
@@ -6756,7 +6756,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let isValid = true;
         if (this.enableCustomDataCapture || (this.customDataCaptureInstView && this.customDataCaptureInstView.length)
         || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {  //validate required field if completing partially/all
-            this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
+            this.warningMessage = this.lang().CUSTOM_FIELDS_ARE_EMPTY;
             let batches: SfeBatchRecords[] =  [];
             if (completeAll && this.domain.batchList && this.domain.batchList.length >  0) {
                 batches = lodash.cloneDeep(this.domain.batchList);
@@ -7210,9 +7210,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     element.startSessionEvent = this.startSessionEvent.bind(this);
                     element.viewPastResultsEvent = this.viewPastResultsEvent.bind(this);
                     if (element.method == '%') {
-                        element.methodDesc = this.vari[0].PERCENTAGE;
+                        element.methodDesc = this.lang().PERCENTAGE;
                     } else {
-                        element.methodDesc = this.vari[0].FIXED_SIZE;
+                        element.methodDesc = this.lang().FIXED_SIZE;
                     }
                     let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
                     if (element.method === '%') {
@@ -7319,7 +7319,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     };
                     this.shopFloorExecutionService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
                         if (data.message) {
-                            let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            let message = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.groupToRequiredAssetValMap = new Map();
@@ -7356,9 +7356,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     elem.drawRedBorder = elem.required;
                                     let label;
                                     if (element.assetInputType == 'assetNumber') {
-                                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                                        label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                                     } else if (element.assetInputType == 'assetFamily') {
-                                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                                        label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                                     }
                                     elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
                                     elem.id = element.id + "-" + j;
@@ -7445,7 +7445,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     showSaveCancelChangesWarningMessage(): void {
-        let warningMessage = this.vari[0].PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
+        let warningMessage = this.lang().PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -7536,14 +7536,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             //Add other modules with Active status here &&
             params.conditions = JSON.stringify(q);
             this.domain.listQuery.loadFunction(params).then(() => {
-                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
+                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
                     this.navigateToListTab();
                 }
             });
         } else if (this.domain.current.lastQuery) {
             // sfeList.refreshData
             this.domain.listQuery.refreshFunction().then(() => {
-                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.shopfloorexecution.sfelist")) {
+                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
                     this.navigateToListTab();
                 }
             });
@@ -7885,7 +7885,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             self = this;
         }
         let gridConfig = GridComponent.getGridDefaultConfig(container);
-        gridConfig.columns = self.shopFloorExecutionService.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
+        gridConfig.columns = self.shopFloorExecutionService.getMaterialExpirViewOverrideGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -8103,7 +8103,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         //! TODO
     getPieceLevelElementsGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.pieceLevelDataCaptureGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.shopFloorExecutionService.getDefaultColumnsForPieceLevelDataSegments(this.vari[0]);
+        gridConfig['columns'] = this.shopFloorExecutionService.getDefaultColumnsForPieceLevelDataSegments(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.pieceLevelElementsGridCanEdit,
@@ -8168,7 +8168,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 this.pieceLevelGridFirstRender = false;
 
                 //delete dynamic columns from previous setup
-                let defaultColumnDataFields = this.shopFloorExecutionService.getDefaultColumnsForPieceLevelDataSegments(this.vari[0]).map(column => (column as Column).dataField);
+                let defaultColumnDataFields = this.shopFloorExecutionService.getDefaultColumnsForPieceLevelDataSegments(this.lang()).map(column => (column as Column).dataField);
                 let dynamicColumnsFromPreviousSetup = e.component.getVisibleColumns().filter(column => !defaultColumnDataFields.includes(column.dataField));
                 dynamicColumnsFromPreviousSetup.forEach(column => {
                     e.component.deleteColumn(column.dataField);
@@ -8498,7 +8498,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             } else {
                 let ldata = JSON.parse(data.ldata);
                 if(ldata?.size) {
-                    this.domain.firstPaneSize = ldata.size > 90 ? 50 : ldata.size; //In angular.js, size was saved in pixels. However,it is better to save the size in percent because of responsiveness. 
+                    this.domain.firstPaneSize = ldata.size > 90 ? 50 : ldata.size; //In angular.js, size was saved in pixels. However,it is better to save the size in percent because of responsiveness.Â 
                     this.domain.secondPaneSize = 100 - this.domain.firstPaneSize;
                 }
 
@@ -8676,7 +8676,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getCustomDataCalcGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.shopFloorExecutionService.getCustomDataCalcGridColumns(this.vari[0], this.retrievalMethods);
+        gridConfig.columns = this.shopFloorExecutionService.getCustomDataCalcGridColumns(this.lang(), this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['height'] = 350;
@@ -8759,8 +8759,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     }
 
     initiateMachineFunction(element: SfeTipQaUiElement, customElementUpdateFunction?: Function): void {
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+        if (this.lang().GET_REQUEST_URL_PREFIX && this.lang().GET_REQUEST_URL_PREFIX != null) {
+            let url = this.lang().GET_REQUEST_URL_PREFIX;
             let params = this.getMachineDataParams(element);
             if (params.machineDataRetrievalMethod == 'S') {
                 this.machineFunction(element, url, params, element.selectedRowIndex, customElementUpdateFunction);
@@ -8992,8 +8992,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
                     this.shopFloorExecutionService.validateAllRecordAssetElementData(params).subscribe(data => {
                         if (data.message) {
-                            let errorMessage = this.vari[0].FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
-                                getErrorMessageFromErrorMap(JSON.parse(data.message), subElementsForLabel, this.vari[0]));
+                            let errorMessage = this.lang().FOLLOWING_RECORD_ASSET_ELEMENT_HAVE_ERRORS.replace('%1%',
+                                getErrorMessageFromErrorMap(JSON.parse(data.message), subElementsForLabel, this.lang()));
                             this.messageDialogBoxService.show(errorMessage, MESSAGE_DIALOG_BOX.OK);
                             reject();
                         } else {
@@ -9102,10 +9102,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let string = `
         <div class="row" style="margin-bottom: 10px;" [hidden]="element.elementType != 'customDataCalculation'" >
             <div class='col-sm-3 text-left'>
-                <label>{{vari[0].CUSTOM_DATA_CALCULATION}}</label>
+                <label>{{lang().CUSTOM_DATA_CALCULATION}}</label>
             </div>
             <div class="col-sm-3">
-                <label (mouseenter)="openHelpInfo('Description', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                <label (mouseenter)="openHelpInfo('Description', vm)" (mouseleave)="cleanHelpTimer(timer)">{{lang().CHARACTERISTIC_DESCRIPTION}}</label>
                 <div class="row">
                     <div class="col-sm-12">
                         <input type="text" class="form-control" readonly [(ngModel)]="element.label"  name="none" autocomplete="off"/>
@@ -9113,25 +9113,25 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 </div>
             </div>
             <div class = "col-sm-3">
-                <button class="btn btn-md btn-sm btn-primary" [hidden] = "!hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" [disabled]="isMachineDisabled(element)" (click)="machine(element)"> {{ vari[0].MACHINE }}</button>
-                <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine(element)" (click)="acceptPolingValueForMachineFunction(element)"> {{ vari[0].ACCEPT }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden] = "!hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" [disabled]="isMachineDisabled(element)" (click)="machine(element)"> {{ lang().MACHINE }}</button>
+                <button class="btn btn-md btn-sm btn-primary" [hidden] = "hideAcceptForMachine(element)" (click)="acceptPolingValueForMachineFunction(element)"> {{ lang().ACCEPT }}</button>
             </div>
             <div class="col-sm-3">
-                <button class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="disableBackCustom(element)" (click)="goFirstCustom(element)">
+                <button class="btn" attr.title="{{lang().BEGINNING}}" [disabled]="disableBackCustom(element)" (click)="goFirstCustom(element)">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].BACK}}" [disabled]="disableBackCustom(element)" (click)="goBackCustom(element)">
+                <button class="btn" attr.title="{{lang().BACK}}" [disabled]="disableBackCustom(element)" (click)="goBackCustom(element)">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].FORWARD}}" [disabled]="disableForwardCustom(element)" (click)="goForwardCustom(element)">
+                <button class="btn" attr.title="{{lang().FORWARD}}" [disabled]="disableForwardCustom(element)" (click)="goForwardCustom(element)">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" attr.title="{{vari[0].END}}" [disabled]="disableForwardCustom(element)" (click)="goLastCustom(element)">
+                <button class="btn" attr.title="{{lang().END}}" [disabled]="disableForwardCustom(element)" (click)="goLastCustom(element)">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button class="btn" title="Save" [disabled]="!editCustomDataRow.get(element.id as number) ||objectIsEmpty(domain.currentSelectedBatch)" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" [disabled]="!editCustomDataRow(element.id as number) ||objectIsEmpty(domain.currentSelectedBatch)" (click)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <!-- <button type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button> -->
+                <!-- <button type="button" class="btn btn-primary center-block" attr.title="{{lang().OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button> -->
             </div>
         </div>
         <div class="row margin-btn-rows" *ngIf="element.elementType === 'customDataCalculation'" >
@@ -9142,18 +9142,18 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         [results]="customDataCalcGridData.get(element.id)"
                         [stateGenericName]="customDataCalcGridGenericName + element.id"
                         [gridHelper]="customDataCalcGridHelper.get(element.id)"
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
             </div>
         </div>
         <div class="margin-btn-rows" style="margin:5px;" *ngIf="element.elementType === 'timeLapseEvent'">
             <div class="row">
                 <div class="col-sm-9">
-                    <h3><strong>{{vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                    <h3><strong>{{lang().TIME_LAPSE_EVENT}}</strong></h3>
                 </div>
                 <div class="col-sm-3">
                     <div class="row">
-                        <label>{{vari[0].BATCH_NUMBER}}</label>
+                        <label>{{lang().BATCH_NUMBER}}</label>
                     </div>
                     <div class="row">
                         <input class="col-sm-12" type="text" readonly [(ngModel)]="element.dateTimeRow.opCollectionBatchNumber" />
@@ -9162,21 +9162,21 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             </div>
             <div class="row">
                 <div class="col-sm-3">
-                    <label (mouseenter)="openHelpInfo('Operation_Code', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].OPERATION_CODE}}</label>
+                    <label (mouseenter)="openHelpInfo('Operation_Code', vm)" (mouseleave)="cleanHelpTimer(timer)">{{lang().OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-3" style="padding: 0px">
                     <div class="col-sm-6">
-                        <label (mouseenter)="openHelpInfo('Step_Order_Sub_Step_Order', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].STEP_ORDER}}</label>
+                        <label (mouseenter)="openHelpInfo('Step_Order_Sub_Step_Order', vm)" (mouseleave)="cleanHelpTimer(timer)">{{lang().STEP_ORDER}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <label>{{vari[0].SUB_DASH_STEP_ORDER}}</label>
+                        <label>{{lang().SUB_DASH_STEP_ORDER}}</label>
                     </div>
                 </div>
                 <div class="col-sm-3">
-                    <label>{{vari[0].SEGMENT_NAME}}</label>
+                    <label>{{lang().SEGMENT_NAME}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <label>{{vari[0].COMPLETION_DATE_TIME}}</label>
+                    <label>{{lang().COMPLETION_DATE_TIME}}</label>
                 </div>
             </div>
             <div class="row">
@@ -9203,7 +9203,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 <div class="col-sm-8">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label (mouseenter)="openHelpInfo('End_Time', vm)" (mouseleave)="cleanHelpTimer(timer)">{{vari[0].END_TIME}}</label>
+                            <label (mouseenter)="openHelpInfo('End_Time', vm)" (mouseleave)="cleanHelpTimer(timer)">{{lang().END_TIME}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -9212,10 +9212,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         </div>
                         <div class="col-sm-1">
                             <button class="btn btn-default btn-sm" *ngIf="!customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent(element)">
-                                {{vari[0].STAMP}}
+                                {{lang().STAMP}}
                             </button>
                             <button class="btn btn-default btn-sm" *ngIf="customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent(element)">
-                                {{vari[0].UN_STAMP}}
+                                {{lang().UN_STAMP}}
                             </button>
                         </div>
                     </div>
@@ -9230,7 +9230,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         [results]="timeLapseInfoGridDataCollection.get(element.id)"
                         [stateGenericName]="sfeTimeLapseInfoGridGenericName"
                         [gridHelper]="sfeTimeLapseInfoGridHelper.get(element.id)"
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
                 </div>
             </div>

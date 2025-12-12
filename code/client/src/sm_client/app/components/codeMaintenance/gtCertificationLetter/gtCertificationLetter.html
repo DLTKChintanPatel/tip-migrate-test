@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{vari[0].CALIBRATION_CERTIFICATION_LETTER}}</h4>
+            <h4>{{lang().CALIBRATION_CERTIFICATION_LETTER}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -14,16 +14,16 @@
         <div class="col-md-6 col-lg-6">  
             <div class="row">
                 <div class="col-md-12">
-                    <label class="wrap-lablel" attr.title="{{vari[0].CALIBRATION_SEQ_NUM}}">{{vari[0].CALIBRATION_SEQ_NUM}}</label>
+                    <label class="wrap-lablel" attr.title="{{lang().CALIBRATION_SEQ_NUM}}">{{lang().CALIBRATION_SEQ_NUM}}</label>
                     <input id='gtCertificationLetter1' type="number" validate-number min="0" class="form-control" [(ngModel)]="record.gtsn"
-                    (focus)="helpModalListener(vari[0].CALIBRATION_SEQ_NUM, 'Sequence_Number', 'de8afdb1a878bff650a16fbcb42df329aec217f3f450a2d556ce651b49cb7b09:0')">
+                    (focus)="helpModalListener(lang().CALIBRATION_SEQ_NUM, 'Sequence_Number', 'de8afdb1a878bff650a16fbcb42df329aec217f3f450a2d556ce651b49cb7b09:0')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].INCLUDE_GRAPHIC_IMAGE}}">{{vari[0].INCLUDE_GRAPHIC_IMAGE}}
-                        <input id='gtCertificationLetter2' type="checkbox" [(ngModel)]="record.showImage" (focus)="helpModalListener(vari[0].INCLUDE_GRAPHIC_IMAGE, 'Include_Graphic_Image_on_Header', 'de8afdb1a878bff650a16fbcb42df329aec217f3f450a2d556ce651b49cb7b09:1')" />
+                        <legend class="scheduler-border" attr.title="{{lang().INCLUDE_GRAPHIC_IMAGE}}">{{lang().INCLUDE_GRAPHIC_IMAGE}}
+                        <input id='gtCertificationLetter2' type="checkbox" [(ngModel)]="record.showImage" (focus)="helpModalListener(lang().INCLUDE_GRAPHIC_IMAGE, 'Include_Graphic_Image_on_Header', 'de8afdb1a878bff650a16fbcb42df329aec217f3f450a2d556ce651b49cb7b09:1')" />
                         </legend>
                     </fieldset>
                 </div>
@@ -39,7 +39,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info">
                 <div class="modal-header">
-                    <div class="modal-title text-center">{{vari[0].Export_Report}}</div>
+                    <div class="modal-title text-center">{{lang().Export_Report}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body">
                     <div class="row" style="margin-left: 10px;">
@@ -52,9 +52,9 @@
                         <!-- Button -->
                         <div class="col-sm-12 controls">
                             <a   class="btn btn-default" data-dismiss="modal"
-                                attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                                attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                             <a   class="btn btn-primary" (click)="downloadReport()"
-                                attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
+                                attr.title="{{lang().OK }}">{{lang().OK}}</a>
                         </div>
                     </div>
                 </div>
@@ -63,4 +63,4 @@
     </div>
 </div>
 
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

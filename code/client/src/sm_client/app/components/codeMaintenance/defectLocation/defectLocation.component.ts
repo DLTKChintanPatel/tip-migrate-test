@@ -26,7 +26,6 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
     defectLocationService: DefectLocationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DefectLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,7 +39,6 @@ export class DefectLocation extends DefectLocationCommonController implements On
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectLocationService = defectLocationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
 
@@ -79,8 +77,8 @@ export class DefectLocation extends DefectLocationCommonController implements On
         this.defectLocationService.saveUpdateDefectLocation( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_LOCATION));
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().DEFECT_LOCATION));
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let defectRecord = data.defectRecord;
@@ -124,7 +122,7 @@ export class DefectLocation extends DefectLocationCommonController implements On
     }
 
     triggerDelete() {
-        let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
+        let warningMessage = this.getVariMessage(this.lang().DELETE_RECORD_CONFIRM);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
@@ -143,8 +141,8 @@ export class DefectLocation extends DefectLocationCommonController implements On
         this.defectLocationService.saveUpdateDefectLocation( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().DEFECT_LOCATION);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                 } else {
                     this.removeFromGrid();
@@ -153,8 +151,8 @@ export class DefectLocation extends DefectLocationCommonController implements On
     }
 
     reactivateSegment() {
-        let warningMessage = this.getVariMessage(this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE);
-        warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
+        let warningMessage = this.getVariMessage(this.lang().REACTIVATE_CONFIRMATION_MESSAGE);
+        warningMessage = warningMessage.replace("%1%", this.lang().DEFECT_LOCATION);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -170,8 +168,8 @@ export class DefectLocation extends DefectLocationCommonController implements On
                         .subscribe(data => {
                             if ( data.message ) {
                                 params.defectRecord.RStatus = "I";
-                                let warningMessage = this.vari[0][data.message];
-                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_LOCATION));
+                                let warningMessage = this.lang()[data.message];
+                                warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().DEFECT_LOCATION));
                                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
                             } else {
                                 this.removeFromGrid();

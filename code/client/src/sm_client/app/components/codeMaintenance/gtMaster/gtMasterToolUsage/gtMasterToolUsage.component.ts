@@ -92,7 +92,7 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
 
     getToolUsageListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridToolUsageListContainer, true); //Load default config from Grid Component
-        gridConfig.columns = this.gtMasterToolUsageService.getToolUsageListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtMasterToolUsageService.getToolUsageListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

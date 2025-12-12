@@ -50,7 +50,6 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     API_BASE_URL: string;
     processReport: any; 
     customerNumberMRUValues: any[];
@@ -88,7 +87,6 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.processReport = {};
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
@@ -110,7 +108,6 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         })
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', (event) => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         })
 
         this.subscribeToEventQueueService(this.domain,'tip:logout', ( ) => {
@@ -285,7 +282,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.gageRRService.deleteGtRrRecord(params).subscribe( data => {
             // TODO: Fix hlog usage - $log.info("deleteRecord result: ", data);
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
@@ -323,7 +320,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.gageRRService.saveGtRrValues(params).subscribe( data => {
             // TODO: Fix hlog usage - $log.info("saveGtRrValues result: ", data);
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.clearChanged();
@@ -360,7 +357,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
 
     checkIfUnsavedDataAvailable() {
         if (this.domain.dataChanged) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }

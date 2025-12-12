@@ -4,9 +4,9 @@
         <div  class="white-bk">
             <div class="row" style="margin-left: 0px;margin-right: 0px">
                 <div class="pull-right">
-                    <button id='auditResultButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow?.auditStatus == 'W' || domain.isAuditReadOnly || this.params?.auditApproved == 'T'" (click)="openInsertCriteria()" [attr.title]="vari[0].INSERT_CRITERIA_MOUSE_HOVER"> {{ vari[0].INSERT_CRITERIA }}</button>
+                    <button id='auditResultButton1' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.hasEdit || domain.amPwadmin.insertCriteria != 'T' || domain.selectedListRow?.auditStatus == 'W' || domain.isAuditReadOnly || this.params?.auditApproved == 'T'" (click)="openInsertCriteria()" [attr.title]="lang().INSERT_CRITERIA_MOUSE_HOVER"> {{ lang().INSERT_CRITERIA }}</button>
                     <button id='auditResultButton2' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromAmUIConfig || amTypeDomain.isScreenReadOnly || !userData.isWebAdmin"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
             <div [hidden]="domain.isFromUIConfiguration" class="row">
@@ -17,7 +17,7 @@
                         [results]="auditCriteriaGridData"
                         [stateGenericName]="auditResultGenericName"
                         [gridHelper]="auditCriteriaGridHelper"
-                        [lang]="vari[0]"
+                        [lang]="lang()"
                         [templates]="[
                             {templateName: 'revisedByViewTemplate', template: revisedByViewTemplate},
                             {templateName: 'passFailViewTemplate', template: passFailViewTemplate},
@@ -32,7 +32,7 @@
                 connectWith="#parentId .tipitem"
                 [elementsArray]="adminDrawerView"
                 [isVisible]="true"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 *ngIf="domain.isFromUIConfiguration && userData.isWebAdmin"
                 [sortableOptions]="sortableObptions">
             </tip-admin-ui-drawer>
@@ -40,7 +40,7 @@
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
-                        <p>{{vari[0].CRITERIA}}</p>
+                        <p>{{lang().CRITERIA}}</p>
                         <hr>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
                             <div *ngFor="let element of criteriaSectionElements"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -65,7 +65,7 @@
             <div class="">
                 <div class="row">
                     <div class="col-md-12">
-                        <p>{{vari[0].RESULTS}}</p>
+                        <p>{{lang().RESULTS}}</p>
                         <hr>
                     </div>
                 </div>
@@ -79,13 +79,13 @@
                             <div *ngFor="let element of resultSectionElements"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div class="col-xs-12">
                                 <button id='popUpDetailsBtn' class="btn btn-md btn-sm btn-primary pull-right" type="button" name="button" (click)="openPopup(domain.getAmType()?.typeCostPopup)"
                                 [ngClass]="{'required-button': domain.getAmType()?.popupComplete == 'T' && domain.amRecord.auditStatus == 'S'}"
-                                [hidden]="domain.getAmType()?.typeCostPopup === 'N'">{{vari[0].POP_UP_DETAILS}}</button>
-                                <button id='auditResultButton3' class="btn btn-md btn-sm btn-primary pull-right" [disabled]="!canGoSupplier()" (click)="gotoSupplierStatus()"> {{ vari[0].SUPPLIER_STATUS }}</button>
+                                [hidden]="domain.getAmType()?.typeCostPopup === 'N'">{{lang().POP_UP_DETAILS}}</button>
+                                <button id='auditResultButton3' class="btn btn-md btn-sm btn-primary pull-right" [disabled]="!canGoSupplier()" (click)="gotoSupplierStatus()"> {{ lang().SUPPLIER_STATUS }}</button>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -99,7 +99,7 @@
                                     <div class="panel panel-default panel-border" id="panel1">
                                         <div class="panel-heading">
                                             <h4 class="panel-title">
-                                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed"><b>{{vari[0].AUDIT_SCORE_TOTALS}}</b></a>
+                                                <a data-toggle="collapse" data-target="#collapseOne" class="collapsed"><b>{{lang().AUDIT_SCORE_TOTALS}}</b></a>
                                             </h4>
                                         </div>
                                         <div id="collapseOne" class="panel-collapse collapse">
@@ -107,81 +107,81 @@
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
                                                             <tip-qa-ui-label [element]="totalPossibleScoreElement" 
-                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
                                                             <input id='auditResult1' type="text" [(ngModel)]="uiDataSource.totalPossible" [readonly]="true" class="form-control" name="none" autocomplete="off"
-                                                            (focus)="helpModalListener(vari[0].TOTAL_POSSIBLE_SCORE, 'Total_Possible_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:0')" />
+                                                            (focus)="helpModalListener(lang().TOTAL_POSSIBLE_SCORE, 'Total_Possible_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:0')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
                                                             <tip-qa-ui-label [element]="totalScoreElement" 
-                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
                                                             <input id='auditResult2' type="text" [(ngModel)]="uiDataSource.totalScore" [readonly]="true" class="form-control" name="none" autocomplete="off"
-                                                            (focus)="helpModalListener(vari[0].TOTAL_SCORE, 'Total_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:1')" />
+                                                            (focus)="helpModalListener(lang().TOTAL_SCORE, 'Total_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:1')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12">
                                                             <tip-qa-ui-label [element]="totalPossibleWeightedScoreElement" 
-                                                                [lang]="vari[0]" parentSelector=".col-sm-12"
+                                                                [lang]="lang()" parentSelector=".col-sm-12"
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
                                                             <input id='auditResult3' type="text" [(ngModel)]="uiDataSource.totalPosWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
-                                                            (focus)="helpModalListener(vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE, 'Total_Possible_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:2')" />
+                                                            (focus)="helpModalListener(lang().TOTAL_POSSIBLE_WEIGHTED_SCORE, 'Total_Possible_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:2')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12">
                                                             <tip-qa-ui-label [element]="totalWeightedScoreElement" 
-                                                                [lang]="vari[0]" parentSelector=".col-sm-12"
+                                                                [lang]="lang()" parentSelector=".col-sm-12"
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
                                                             <input id='auditResult4' type="text" [(ngModel)]="uiDataSource.totalWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
-                                                            (focus)="helpModalListener(vari[0].TOTAL_WEIGHTED_SCORE, 'Total_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:3')" />
+                                                            (focus)="helpModalListener(lang().TOTAL_WEIGHTED_SCORE, 'Total_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:3')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12">
                                                             <tip-qa-ui-label [element]="percentQuantityPassedElement" 
-                                                                [lang]="vari[0]" parentSelector=".col-sm-12"
+                                                                [lang]="lang()" parentSelector=".col-sm-12"
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
                                                             <input id='auditResult5' type="text" [(ngModel)]="uiDataSource.qtyPassedPercent" [readonly]="true" class="form-control" name="none" autocomplete="off"
-                                                            (focus)="helpModalListener(vari[0].PERCENT_QUANTITY_PASSED, 'Percent_Quality_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:4')" />
+                                                            (focus)="helpModalListener(lang().PERCENT_QUANTITY_PASSED, 'Percent_Quality_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:4')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12">
                                                             <tip-qa-ui-label [element]="percentOfWeightedScoreElement" 
-                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
                                                             <input id='auditResult6' type="text" [(ngModel)]="uiDataSource.pcntMaxWeighted" [readonly]="true" class="form-control" name="none" autocomplete="off"
-                                                            (focus)="helpModalListener(vari[0].PERCENT_OF_WEIGHTED_SCORE, 'Percent_Of_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:5')"/>
+                                                            (focus)="helpModalListener(lang().PERCENT_OF_WEIGHTED_SCORE, 'Percent_Of_Weighted_Score', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:5')"/>
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12">
                                                             <tip-qa-ui-label [element]="totalPassedElement" 
-                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
                                                             <input id='auditResult7' type="text" [(ngModel)]="uiDataSource.totalPassed" [readonly]="true" class="form-control" name="none" autocomplete="off"
-                                                            (focus)="helpModalListener(vari[0].TOTAL_PASSED, 'Total_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:6')" />
+                                                            (focus)="helpModalListener(lang().TOTAL_PASSED, 'Total_Passed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:6')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12">
                                                             <tip-qa-ui-label [element]="totalFailedElement" 
-                                                                [lang]="vari[0]" parentSelector=".col-sm-12" 
+                                                                [lang]="lang()" parentSelector=".col-sm-12" 
                                                                 class="tipui-label">
                                                             </tip-qa-ui-label>
                                                             <input id='auditResult8' type="text" [(ngModel)]="uiDataSource.totalFailed" [readonly]="true" class="form-control" name="none" autocomplete="off"
-                                                            (focus)="helpModalListener(vari[0].TOTAL_FAILED, 'Total_Failed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
+                                                            (focus)="helpModalListener(lang().TOTAL_FAILED, 'Total_Failed', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
                                                         </div>
                                                     </div>
                                             </div>
@@ -192,30 +192,30 @@
                         </div>
                         <div class="col-sm-8 " *ngIf="isAuditApprReq == 'T'" >
                             <fieldset class="scheduler-border">
-                                <legend class="scheduler-border" [attr.title]="vari[0].REVIEW_APPROVAL">{{vari[0].REVIEW_APPROVAL}}</legend>
+                                <legend class="scheduler-border" [attr.title]="lang().REVIEW_APPROVAL">{{lang().REVIEW_APPROVAL}}</legend>
                                 <div class="row">
-                                    <button id='auditResultButton4' class="btn btn-primary btn-md" type="button"*ngIf="params.auditApproved != 'T'" [disabled]="!canMarkApproved()" (click)="markApproved()">{{vari[0].MARK_AS_APPROVED}}</button>
-                                    <button id='auditResultButton5' class="btn btn-primary btn-md" type="button"*ngIf="params.auditApproved == 'T'" [disabled]="!canMarkUnapproved()" (click)="markUnapproved()">{{vari[0].MARK_AS_UNAPPROVED}}</button>
+                                    <button id='auditResultButton4' class="btn btn-primary btn-md" type="button"*ngIf="params.auditApproved != 'T'" [disabled]="!canMarkApproved()" (click)="markApproved()">{{lang().MARK_AS_APPROVED}}</button>
+                                    <button id='auditResultButton5' class="btn btn-primary btn-md" type="button"*ngIf="params.auditApproved == 'T'" [disabled]="!canMarkUnapproved()" (click)="markUnapproved()">{{lang().MARK_AS_UNAPPROVED}}</button>
                                 </div>
                                 <div class="row">
                                     <tip-qa-ui-label [element]="auditApprovedLabelElement" 
-                                        [lang]="vari[0]" parentSelector=".row" 
+                                        [lang]="lang()" parentSelector=".row" 
                                         class="tipui-label tipui-checkbox-label" 
                                         siblingSelectorToNegate="#auditApprovedElmnt"
                                         fontClass="normal-font-weight" 
                                         extraSpace="10">
-                                    </tip-qa-ui-label>&nbsp;<input id="auditApprovedElmnt" type="checkbox" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="params.auditApproved" (focus)="helpModalListener(vari[0].AUDIT_APPROVED, 'Audit_Approved')"></div>
+                                    </tip-qa-ui-label>&nbsp;<input id="auditApprovedElmnt" type="checkbox" [disabled]="true" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="params.auditApproved" (focus)="helpModalListener(lang().AUDIT_APPROVED, 'Audit_Approved')"></div>
                                 <div class="row">
                                     <tip-qa-ui-label [element]="whoApprovedLabelElement" 
-                                        [lang]="vari[0]" parentSelector=".row" 
+                                        [lang]="lang()" parentSelector=".row" 
                                         class="tipui-label" 
                                         siblingSelectorToNegate="#whoApprovedElmnt" 
                                         fontClass="normal-font-weight" 
                                         extraSpace="10">
-                                    </tip-qa-ui-label>&nbsp;<input id="whoApprovedElmnt" type="text" readonly [(ngModel)]="params.whoApproved" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].APPROVED_BY, 'Approved_By')"></div>
+                                    </tip-qa-ui-label>&nbsp;<input id="whoApprovedElmnt" type="text" readonly [(ngModel)]="params.whoApproved" name="none" autocomplete="off" (focus)="helpModalListener(lang().APPROVED_BY, 'Approved_By')"></div>
                                 <div class="row">
                                     <tip-qa-ui-label [element]="dateApprovedLabelElement" 
-                                        [lang]="vari[0]" parentSelector=".row" 
+                                        [lang]="lang()" parentSelector=".row" 
                                         class="tipui-label" 
                                         siblingSelectorToNegate="#dateApprovedElmnt" 
                                         fontClass="normal-font-weight" 
@@ -225,7 +225,7 @@
                                         type="datetime"
                                         inputId="dateApprovedElmnt"
                                         [(value)]="params.dateApproved"
-                                        (onFocusIn)="helpModalListener(vari[0].DATE_APPROVED, 'Date_Approved')" 
+                                        (onFocusIn)="helpModalListener(lang().DATE_APPROVED, 'Date_Approved')" 
                                         readOnly="true">
                                     </tip-date-field>
                                 </div>
@@ -241,19 +241,19 @@
                             [results]="auditToCaListGridData"
                             [stateGenericName]="auditToCaListGeneraicName"
                             [gridHelper]="auditToCaListGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>
             </div>            
             <div class="margin-betn-divs" *ngIf="domain.isFromUIConfiguration">
-                <i class="fa fa-lock"></i>&nbsp;<label>{{vari[0].V_TYPE_LOCKED}}</label><br/>
-                <i class="fa fa-eye"></i>&nbsp;<label>{{vari[0].V_TYPE_LOOKUP}}</label><br/>
-                <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
-                <i class="fa fa-registered"></i>&nbsp;<label>{{vari[0].V_TYPE_REQUIRED}}</label><br/>
-                <i class="fa fa-shield"></i>&nbsp;<label>{{vari[0].V_TYPE_VALIDATE}}</label><br/>
-                &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_OFF}}</label><br/>
-                &nbsp;&nbsp;&nbsp;<label>{{vari[0].V_TYPE_DISABLED}}</label><br/>
+                <i class="fa fa-lock"></i>&nbsp;<label>{{lang().V_TYPE_LOCKED}}</label><br/>
+                <i class="fa fa-eye"></i>&nbsp;<label>{{lang().V_TYPE_LOOKUP}}</label><br/>
+                <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{lang().V_TYPE_ALLOW_NULL}}</label><br/>
+                <i class="fa fa-registered"></i>&nbsp;<label>{{lang().V_TYPE_REQUIRED}}</label><br/>
+                <i class="fa fa-shield"></i>&nbsp;<label>{{lang().V_TYPE_VALIDATE}}</label><br/>
+                &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_OFF}}</label><br/>
+                &nbsp;&nbsp;&nbsp;<label>{{lang().V_TYPE_DISABLED}}</label><br/>
             </div>
         </div>
     </div>
@@ -268,7 +268,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='auditResultButton6' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].OK"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='auditResultButton6' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="lang().OK"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -281,8 +281,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='auditResultButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickNo()">{{vari[0].NO}}</button>
-                <button id='auditResultButton8' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickYes()">{{vari[0].YES}}</button>
+                <button id='auditResultButton7' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickNo()">{{lang().NO}}</button>
+                <button id='auditResultButton8' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="clickYes()">{{lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -293,7 +293,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_CRITERIA_FOR_GENERATING_CA}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_CRITERIA_FOR_GENERATING_CA}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -304,7 +304,7 @@
                                     [gridContainer]="generatingCaSelectListGridContainer"
                                     [gridConfig]="generatingCaSelectListGridConfig"
                                     [results]="generatingCaSelectListGridData"
-                                    [lang]="vari[0]">
+                                    [lang]="lang()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -312,8 +312,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='auditResultButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='auditResultButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="generatingCaSelectOKClick()">{{vari[0].OK}}</button>
+                <button id='auditResultButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='auditResultButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="generatingCaSelectOKClick()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -324,7 +324,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_CA_TYPE}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_CA_TYPE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -337,7 +337,7 @@
                                     [results]="caTypeListGridData"
                                     [stateGenericName]="caTypeListGridGenericName"
                                     [gridHelper]="caTypeListGridHelper"
-                                    [lang]="vari[0]">
+                                    [lang]="lang()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -345,9 +345,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='auditResultButton11' type="button" class="btn btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='auditResultButton11' type="button" class="btn btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
                 <button id='auditResultButton12' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" 
-                    [disabled]="!caTypeListGridData?.length" (click)="caTypeSelectOKClick()">{{vari[0].OK}}</button>
+                    [disabled]="!caTypeListGridData?.length" (click)="caTypeSelectOKClick()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -358,10 +358,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{vari[0].UNSAVED_DATA_ONSCREEN_DO_YOU_WANT_TO_SAVE}}
+                {{lang().UNSAVED_DATA_ONSCREEN_DO_YOU_WANT_TO_SAVE}}
             </div>
             <div class="modal-footer">
-                <button id='auditResultButton13' type="button" class="btn btn-md btn-primary" data-dismiss="modal" (click)="unsavedDataOk()">{{vari[0].OK}}</button>
+                <button id='auditResultButton13' type="button" class="btn btn-md btn-primary" data-dismiss="modal" (click)="unsavedDataOk()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -372,24 +372,24 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA}}</h5>
+                <h5 class="modal-title">{{lang().MAINTAIN_UNPLANNED_INSERTION_OF_ADDITIONAL_CRITERIA}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows" style="text-align: center">
-                    <button id='auditResultButton14' type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" [disabled]="!selRowData?.amResult" [attr.title]="vari[0].INSERT_BLANK"><div class="fixed-length" >{{vari[0].INSERT_BLANK }}</div></button>
-                    <button id='auditResultButton15' type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" [attr.title]="vari[0].INSERT_COMMON"><div class="fixed-length" >{{vari[0].INSERT_COMMON }}</div></button>
-                    <button id='auditResultButton16' type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="selRowData?.amResult?.critType != 'X' && selRowData?.amResult?.critType != 'I'" [attr.title]="vari[0].DELETE_INSERTED"><div class="fixed-length" >{{vari[0].DELETE_INSERTED }}</div></button>
+                    <button id='auditResultButton14' type="button" class="btn btn-primary" (click)="insertCriteriaType(false)" [disabled]="!selRowData?.amResult" [attr.title]="lang().INSERT_BLANK"><div class="fixed-length" >{{lang().INSERT_BLANK }}</div></button>
+                    <button id='auditResultButton15' type="button" class="btn btn-primary" (click)="insertCriteriaType(true)" [attr.title]="lang().INSERT_COMMON"><div class="fixed-length" >{{lang().INSERT_COMMON }}</div></button>
+                    <button id='auditResultButton16' type="button" data-dismiss="modal" class="btn btn-primary" (click)="deleteCriteria()" [hidden]="selRowData?.amResult?.critType != 'X' && selRowData?.amResult?.critType != 'I'" [attr.title]="lang().DELETE_INSERTED"><div class="fixed-length" >{{lang().DELETE_INSERTED }}</div></button>
                     <div style="margin-top: 5px; margin-bottom: 5px">
-                        <button id='auditResultButton17' type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="selRowData?.amResult?.critType != 'X'" [attr.title]="vari[0].EDIT_INSERTED"><div class="fixed-length" >{{vari[0].EDIT_INSERTED }}</div></button>
-                        <button id='auditResultButton18' type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="selRowData?.amResult?.critType != 'X'" [attr.title]="vari[0].INSERTED_CRITERIA_INSTRUCTION"><div class="fixed-length" >{{vari[0].INSERTED_CRITERIA_INSTRUCTION }}</div></button>
+                        <button id='auditResultButton17' type="button"  class="btn btn-primary" (click)="editCriteria(true)" [hidden]="selRowData?.amResult?.critType != 'X'" [attr.title]="lang().EDIT_INSERTED"><div class="fixed-length" >{{lang().EDIT_INSERTED }}</div></button>
+                        <button id='auditResultButton18' type="button"  class="btn btn-primary" (click)="editCriteria(false)" [hidden]="selRowData?.amResult?.critType != 'X'" [attr.title]="lang().INSERTED_CRITERIA_INSTRUCTION"><div class="fixed-length" >{{lang().INSERTED_CRITERIA_INSTRUCTION }}</div></button>
                     </div>
                 </div>
                 <div [hidden]="insertCriteriaObj.insertCommon != true">  
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label>{{vari[0].COMMON_CRITERIA }}</label>
+                            <label>{{lang().COMMON_CRITERIA }}</label>
                             <input id='auditResult9' type="text" [(ngModel)]="insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
+                            (focus)="helpModalListener(lang().COMMON_CRITERIA, 'Common_Criteria_Code', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:7')" />
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -397,9 +397,9 @@
                 <div [hidden]="insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vari[0].DESCRIPTION}}</label>
+                            <label>{{lang().DESCRIPTION}}</label>
                             <input id='auditResult10' type="text" [(ngModel)]="insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:8')" />
+                            (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:8')" />
                         </div> 
                     </div>
                 </div>
@@ -407,29 +407,29 @@
                 <div [hidden]="insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vari[0].DESCRIPTION}}</label>
+                            <label>{{lang().DESCRIPTION}}</label>
                             <input id='auditResult11' type="text" [(ngModel)]="insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:9')"/>
+                            (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:9')"/>
                         </div> 
                     </div>
                 </div>
                 <div [hidden]="insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label>{{vari[0].INSTRUCTIONS}}</label>
+                            <label>{{lang().INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
                             <textarea id="instructionsMemo" [readonly]='false' [(ngModel)]="insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"
-                            (focus)="helpModalListener(vari[0].INSTRUCTIONS, 'Instructions', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:10')" ></textarea>
+                            (focus)="helpModalListener(lang().INSTRUCTIONS, 'Instructions', '564f22e83eabaa6c310b279a3c7ae7a51a2cf891257ea90a160e67645424ef0a:10')" ></textarea>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='auditResultButton19' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="vari[0].CANCEL"><div class="fixed-length" >{{vari[0].CANCEL }}</div></button>
-                <button id='auditResultButton20' type="button" class="btn btn-primary" (click)="insertCriteriaDone()" [disabled]="!insertCriteriaObj.commonCriteria && !insertCriteriaObj.blankCriteria && !insertCriteriaObj.blankDescription && !insertCriteriaObj.blankInstructions" data-dismiss="modal" [attr.title]="vari[0].DONE"><div class="fixed-length" >{{vari[0].DONE }}</div></button>
+                <button id='auditResultButton19' type="button" class="btn btn-primary" data-dismiss="modal" [attr.title]="lang().CANCEL"><div class="fixed-length" >{{lang().CANCEL }}</div></button>
+                <button id='auditResultButton20' type="button" class="btn btn-primary" (click)="insertCriteriaDone()" [disabled]="!insertCriteriaObj.commonCriteria && !insertCriteriaObj.blankCriteria && !insertCriteriaObj.blankDescription && !insertCriteriaObj.blankInstructions" data-dismiss="modal" [attr.title]="lang().DONE"><div class="fixed-length" >{{lang().DONE }}</div></button>
             </div>
         </div>
     </div>
@@ -439,7 +439,7 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" 
-            (click)="drilldownRevisedBy(options.value, vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+            (click)="drilldownRevisedBy(options.value, lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
     </div>
 </ng-template>
 
@@ -470,19 +470,19 @@
     </div>
 </ng-template>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 
-<tip-data-segment-find-form [lang]='vari[0]' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-data-segment-find-form [lang]='lang()' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 
 <tip-standard-text-find-form 
     *ngIf="standardTextFindForm.componentLoaded"
-    [lang]="vari[0]" [businessUnit]="userData.businessUnit" 
+    [lang]="lang()" [businessUnit]="userData.businessUnit" 
     [module]="'AM'" (onOkClicked)="standardTextFindFormGridClickOK($event)">
 </tip-standard-text-find-form>
 
-<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-common-criteria-find-form [lang]="lang()" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
 
-<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="vari[0]"
+<tip-reassignee-find-form *ngIf="reassigneeFindForm.componentLoaded" [lang]="lang()"
     [fromModuleScreen]="reassignFindFormSettings.fromModule"
     [approvalOnly]="reassignFindFormSettings.approvalOnly"
     [supplierRestObj]="reassignFindFormSettings.supplierRestObj"

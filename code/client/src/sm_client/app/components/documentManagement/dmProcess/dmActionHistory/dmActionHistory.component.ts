@@ -22,6 +22,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'dm-action-history',
@@ -78,7 +79,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                    let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
@@ -89,13 +90,6 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
         this.screenIsViewOnly = true;
         if ( this.userData.suppliers && this.userData.suppliers.length > 0 ) {
             this.navigate([this.tipSharedService.stateInfoService.getPreviousState()]); 
-        } else {
-            if ( !this.vari ) {
-               this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY',  () => {
-                    this.vari = this.angularDataService.returnLanguage();
-                    this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
-                } );
-            }
         }
         this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
             this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState(), {});
@@ -109,13 +103,12 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.dmActionHistoryGridContainer, this.dmActionHistoryGenericName, this.dataGrid.getGridInstance());
         if (listNullOrEmpty(this.userData.suppliers)) {
-            if (this.vari) {
-                this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
-            } else {
+            if (isObjectNullOrEmpty(this.lang())) {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                    this.vari = this.angularDataService.returnLanguage();
                     this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig( );
                 } );
+            } else {
+                this.dmActionHistoryGridConfig = this.getActionHistoryGridConfig();
             }
             this.loadData();
         } else {
@@ -151,7 +144,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     getActionHistoryGridConfig(): TipGridConfig<DmAging> {
         this.screenIsViewOnly = true;
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmActionHistoryGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.dmActionHistoryService.getActionHistoryGridColumns( this.vari[0] );
+        gridConfig.columns = this.dmActionHistoryService.getActionHistoryGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = "300px";
@@ -276,7 +269,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                     //Need to show warning when user wants to navigate to different screen without creating a DM
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        let warningMessage = this.getVariMessage(this.vari[0].WARN_ON_NAVIGATION);
+                        let warningMessage = this.getVariMessage(this.lang().WARN_ON_NAVIGATION);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

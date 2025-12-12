@@ -2,14 +2,14 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <label>{{vari[0].ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION}}</label>
+            <label>{{lang().ASSET_NUMBER_TO_STOCK_ROOM_LOCATION_RELATION}}</label>
             <input id='gtMasterStockRoomLocation1' type="checkbox" tipTrueFalseValue  trueValue="T" falseValue="F" 
                 [disabled]="isGtMasterDisabled() || originalGridData.length > 0 || relationDataEdited || tabViewOnly"
                 [(ngModel)]="domain.gtMaster.useAssetStockLocRel" (ngModelChange)="useAssetToStockLocRelCheckBoxClick()">
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button id='gtMasterStockRoomLocationButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="isGtMasterDisabled() || domain.gtMaster.useAssetStockLocRel != 'T' || !domain.saveDataDisable || relationDataEdited || tabViewOnly"
-                    (click)="openStockRoomLocationFindForm(null, true)">{{vari[0].INSERT_MULTIPLE}}</button>
+                    (click)="openStockRoomLocationFindForm(null, true)">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button id='gtMasterStockRoomLocationButton2' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -37,7 +37,7 @@
                 [stateGenericName]="assetToStockRoomLocationGridGenericName"
                 [results]="originalGridData"
                 [gridHelper]="assetToStockRoomLocationGridHelper"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [templates]="[
                     {
                         templateName: 'locationViewTemplate',
@@ -61,7 +61,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='gtMasterStockRoomLocationButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='gtMasterStockRoomLocationButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -85,4 +85,4 @@
 </ng-template>
 
 
-<tip-stock-room-loc-find-form [lang]="vari[0]" *ngIf="stockRoomLocFindForm.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
+<tip-stock-room-loc-find-form [lang]="lang()" *ngIf="stockRoomLocFindForm.componentLoaded" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>

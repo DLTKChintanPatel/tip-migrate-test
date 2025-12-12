@@ -31,7 +31,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   })
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: GtEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
@@ -42,7 +41,6 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
         
         this.angularDataService = angularDataService;
         this.domain = gtEscalationDomain;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -66,7 +64,7 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'gtEscalationList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.gtMasterResponseList;

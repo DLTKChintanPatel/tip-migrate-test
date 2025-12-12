@@ -67,7 +67,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
 
         if (this.userData.businessUnitObj.printCsvLblFile == 'C') {
             if ( this.domain.riSetup.labelPrompt === "T" ) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.lang().PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.createCsv();
                     }
@@ -98,7 +98,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
             if ( data.message ) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].RI_INSP_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.tipSharedService.messageDialogBoxService.show(this.lang().RI_INSP_LABEL_RECORD_SAVED, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -169,7 +169,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
             }
         } else if (i < this.form.completeLabelCount) {
             if ( this.domain.riSetup.labelPrompt === "T" ) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.lang().PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.printLabel(this.form.qtyPerLabel);
                         this.printLabels(i + 1);
@@ -181,7 +181,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
             }
         } else if (this.form.oddLabelQty > 0) {
             if ( this.domain.riSetup.labelPrompt === "T" ) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.lang().PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.printLabel(this.form.oddLabelQty);
                     }
@@ -278,7 +278,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
 
     getRiPrintSerialLabelGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riPrintSerialLabelGridContainer);
-        gridConfig.columns = this.riLabelService.getSeiralListColumns(this.vari[0]);
+        gridConfig.columns = this.riLabelService.getSeiralListColumns(this.lang());
         let self = this;
         let superContentReady = gridConfig.onContentReady;
 

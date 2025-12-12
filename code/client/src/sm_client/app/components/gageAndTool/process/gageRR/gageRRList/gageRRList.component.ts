@@ -25,7 +25,6 @@ export class GageRRList extends GageRRCommonController implements OnInit, OnDest
     domain: GageRRDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GageRRAnalysisObjDTO> = {};
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -38,8 +37,6 @@ export class GageRRList extends GageRRCommonController implements OnInit, OnDest
         this.domain = gageRRDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridInfo.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.GAGE_R_R_LIST_GRID_CONTAINER;
         this.gridInfo.gridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.GAGE_R_R_LIST_GENERIC_NAME;
     }
@@ -47,7 +44,7 @@ export class GageRRList extends GageRRCommonController implements OnInit, OnDest
     ngAfterViewInit(): void {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GageRRAnalysisObjDTO, GageRRDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.gageRRListService.getListGridColumns(this.vari[0]), 
+            this.gageRRListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

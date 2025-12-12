@@ -76,7 +76,6 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     messageDialogBoxService: MessageDialogBoxService;
     domain: RiSpecificCriteriaDomain;
     navigationService: NavigationService;
-    vari: any[];
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -402,7 +401,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         if (rows.selectedRows && rows.selectedRows.length > 0) {
             if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === rows.selectedRows[0].toolNum;}).length > 0) {
-                    let warningMessage = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
+                    let warningMessage = this.lang().THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
             }
@@ -423,7 +422,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         if (rows && rows.length > 0) {
             if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === rows[0].toolFamily;}).length > 0) {
-                    let warningMessage = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
+                    let warningMessage = this.lang().THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return;
             }
@@ -614,7 +613,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         };
         return firstValueFrom(this.riSpecificCriteriaFormViewService.getDescriptionListsData(params)).then( data =>{
             if ( data.message ) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else {
@@ -802,7 +801,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             };
             this.riSpecificCriteriaFormViewService.getAqlSampleList( params ).subscribe( data =>{
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let initAqlArrayList = [];
@@ -1090,7 +1089,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             };
             this.riSpecificCriteriaFormViewService.getRiSpecificCriteriaHistory(params).subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     showModal('#criteriaAuditTrailModal');
@@ -1107,7 +1106,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     getRiSpecificCriteriaHistoryGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.riSpecificCriteriaHistoryListGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaFormViewService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.riSpecificCriteriaFormViewService.getListGridColumns( this.lang() );
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
@@ -1161,12 +1160,12 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     showInfoDrilldownFrom (spcCritSn: string) {
-        this.tipInfoDrilldownComponent.viewInfoDrilldown(spcCritSn, this.vari[0].SPC_CRITERIA_SN, INFO_DRILLDOWN_TYPE.SPCCRITERIA);
+        this.tipInfoDrilldownComponent.viewInfoDrilldown(spcCritSn, this.lang().SPC_CRITERIA_SN, INFO_DRILLDOWN_TYPE.SPCCRITERIA);
     }
 
     requiredToolsListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaFormViewService.getrequiredToolsGridColumns( this.vari[0] );
+        gridConfig.columns = this.riSpecificCriteriaFormViewService.getrequiredToolsGridColumns( this.lang() );
         gridConfig.height = 300;
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1277,7 +1276,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.riSpecificCriteriaFormViewService.getAllCustomElements(params).subscribe(data => {
                 showModal('#customDataCalcModal');
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -1331,7 +1330,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     getCustomDataCalcGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
-        gridConfig.columns = this.riSpecificCriteriaFormViewService.getCustomDataCalcGridColumns(this.vari[0], this.retrievalMethods);
+        gridConfig.columns = this.riSpecificCriteriaFormViewService.getCustomDataCalcGridColumns(this.lang(), this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.filterRow = {
@@ -1389,7 +1388,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
 
     customModalClickOk() {
         if (this.editCustomDataRow) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             hideModal('#customDataCalcModal');
@@ -1430,7 +1429,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         let rowKeys = this.customDataGrid.getGridInstance().getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1465,12 +1464,12 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 for (; index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
-                        let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
+                        let warningMessage = this.lang().A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return;
                     } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
-                        let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                        let warningMessage = this.lang().PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
                             if (rowIndex != -1) {
@@ -1504,8 +1503,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     testConnection() {
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+        if (this.lang().GET_REQUEST_URL_PREFIX && this.lang().GET_REQUEST_URL_PREFIX != null) {
+            let url = this.lang().GET_REQUEST_URL_PREFIX;
             let params: any = {
                 deviceId:      this.domain.record.machineDataDeviceId ?? "",
                 testName:      this.domain.record.machineDataTestName ?? "",
@@ -1514,12 +1513,12 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             };
             this.riSpecificCriteriaFormViewService.getInspectMachineFuncResponse(url, params).then(data=>{
                 if ((data as any).message) {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().CONNECTION_FAILED + "\n " + (data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }, response => {
-                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }
@@ -1560,7 +1559,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.isRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -1,39 +1,39 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
     
     <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label>{{vari[0].SPECIFIC_CRIT_CODE }}</label>
+                <label>{{lang().SPECIFIC_CRIT_CODE }}</label>
                 <input type="text" maxlength="20" id="critCode" [disabled]="!domain.isNewRecord()" [(ngModel)]="domain.record.critCode" class="form-control"
                 (ngModelChange)="dataChanged()" ngClass="{'required-field': element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"
-                (focus)="helpModalListener(vari[0].SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:0')"/>
+                (focus)="helpModalListener(lang().SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:0')"/>
             </div>
             <div class="col-md-3">
-                <label>{{vari[0].DESCRIPTION }}</label>
+                <label>{{lang().DESCRIPTION }}</label>
                 <input id='specificCriteriaFormView1' type="text" maxlength="30" [(ngModel)]="domain.record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
                 ngClass="{'required-field': element.drawRedBorder}" name="critDesc" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:1')" />
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:1')" />
             </div>
             <div class="col-md-3">
-                <label>{{ vari[0].CLASSIFICATION_CODE }}</label>
+                <label>{{ lang().CLASSIFICATION_CODE }}</label>
                 <span *ngIf="isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                         <select id='specificCriteriaFormViewDropdown1' [(ngModel)]="domain.record.classification" name="classification" (ngModelChange)="classificationCodeToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
-                            [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:2')" >
+                            [disabled]="readOnly" (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:2')" >
                             <option *ngFor="let classCode of classCodeElementArrayList" name="classificationSelect" [value]="classCode.value">{{ classCode.label }}</option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
-                <label>{{ vari[0].SKILL_LEVEL }}</label>
+                <label>{{ lang().SKILL_LEVEL }}</label>
                 <span *ngIf="isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                         <select id='specificCriteriaFormViewDropdown2' [(ngModel)]="domain.record.skillLevel" (ngModelChange)="dataChanged()" name="skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
-                            [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:3')" >
+                            [disabled]="readOnly" (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:3')" >
                             <option *ngFor="let skillLevel of skillLevelElementArrayList" name="skillLevelSelect" [value]="skillLevel.value">{{ skillLevel.label }}</option>
                         </select>
                     </div>
@@ -42,30 +42,30 @@
         </div>
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label>{{vari[0].DISPLAY_ORDER }}</label>
+                <label>{{lang().DISPLAY_ORDER }}</label>
                 <input id='specificCriteriaFormView2' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.displayOrder" [disabled]="readOnly" class="form-control"
                 (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="displayOrder" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_global', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:4')"/>
+                (focus)="helpModalListener(lang().DISPLAY_ORDER, 'Display_Order_global', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:4')"/>
             </div>
             <div class="col-md-3">
-                <label>{{vari[0].DEFECT_LOCATION }}</label>
+                <label>{{lang().DEFECT_LOCATION }}</label>
                 <select id='specificCriteriaFormViewDropdown3' [(ngModel)]="domain.record.defectLocation" (ngModelChange)="dataChanged()" class="form-control" name="defectLocation" ngClass="{'required-field': element.drawRedBorder}"
-                    [disabled]="readOnly" (focus)="helpModalListener(vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:5')" >
+                    [disabled]="readOnly" (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:5')" >
                     <option *ngFor="let defectLocation of defectLocationElementArrayList" name="defectLocationSelect" [value]="defectLocation.value">{{ defectLocation.label }}</option>
                 </select>
             </div>
             <div class="col-md-3">
-                <label>{{vari[0].REFERENCE_LOCATION }}</label>
+                <label>{{lang().REFERENCE_LOCATION }}</label>
                 <input id='specificCriteriaFormView3' type="text" maxlength="20" [(ngModel)]="domain.record.referenceLocation" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
                 ngClass="{'required-field': drawRedBorder}" name="referenceLocation" autocomplete="off"
-                (focus)="helpModalListener(vari[0].REFERENCE_LOCATION, 'Reference_Location', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:6')" />
+                (focus)="helpModalListener(lang().REFERENCE_LOCATION, 'Reference_Location', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:6')" />
             </div>
             <div class="col-md-3">
-                <label>{{vari[0].COMPONENT_PART_NUMBER }}</label>
+                <label>{{lang().COMPONENT_PART_NUMBER }}</label>
                 <div class="input-group" style="width: 100%;">
                     <input id='specificCriteriaFormView4' maxlength="50" type="text" [(ngModel)]="domain.record.componentPartNumber" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
                     ngClass="{'required-field': drawRedBorder}" name="componentPartNumber" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].COMPONENT_PART_NUMBER, 'Component', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:7')" />
+                    (focus)="helpModalListener(lang().COMPONENT_PART_NUMBER, 'Component', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:7')" />
                     <span (click)="!readOnly && openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -74,29 +74,29 @@
         </div>
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label>{{vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
+                <label>{{lang().FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
                 <input id='specificCriteriaFormView5' type="number" maxlength="10" validate-number [(ngModel)]="domain.record.forceCompReplacementCount" [disabled]="readOnly" class="form-control"
                 (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="forceCompReplacementCount"
-                (focus)="helpModalListener(vari[0].FORCE_COMPONENT_REPLACEMENT_VALUE, 'Force_Component_Replacement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:8')" />
+                (focus)="helpModalListener(lang().FORCE_COMPONENT_REPLACEMENT_VALUE, 'Force_Component_Replacement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:8')" />
             </div>
             <div class="col-md-3">
-                    <label>{{vari[0].ACCOUNTABILITY_TYPE }}</label>
+                    <label>{{lang().ACCOUNTABILITY_TYPE }}</label>
                     <select id='specificCriteriaFormViewDropdown4' [(ngModel)]="domain.record.accountability" (ngModelChange)="dataChanged()" class="form-control" name="accountability" ngClass="{'required-field': element.drawRedBorder}"
-                        [disabled]="readOnly" (focus)="helpModalListener(vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:9')" >
+                        [disabled]="readOnly" (focus)="helpModalListener(lang().ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:9')" >
                         <option *ngFor="let accountability of accountabilityValues" name="accountabilitySelect" [value]="accountability.value">{{ accountability.label }}</option>
                     </select>           
                 </div>
             <div class="col-md-3">
-                <label>{{vari[0].BUSINESS_UNIT }}</label>
+                <label>{{lang().BUSINESS_UNIT }}</label>
                 <input id='specificCriteriaFormView6' type="text" [ngModel]="domain.record.businessUnit" class="form-control" readonly  name="businessUnit" autocomplete="off"
-                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:9')" />
+                (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:9')" />
             </div>
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
                         <input id='specificCriteriaFormView7' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.requireRevision" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
-                        name="requireRevision" (focus)="helpModalListener(vari[0].REVISION_REQUIRED, 'Revision_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:10')" >
-                        {{vari[0].REVISION_REQUIRED}}
+                        name="requireRevision" (focus)="helpModalListener(lang().REVISION_REQUIRED, 'Revision_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:10')" >
+                        {{lang().REVISION_REQUIRED}}
                     </label>
                 </div>
             </div>
@@ -104,8 +104,8 @@
                 <div style="margin-top:14px">
                     <label>
                         <input id='specificCriteriaFormView8' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.prvntIfPriorCritIncmp" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
-                        name="prvntIfPriorCritIncmp" (focus)="helpModalListener(vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:11')" >
-                        {{vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}
+                        name="prvntIfPriorCritIncmp" (focus)="helpModalListener(lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:11')" >
+                        {{lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}
                     </label>
                 </div>
             </div>
@@ -113,8 +113,8 @@
                 <div style="margin-top:14px">
                     <label>
                         <input id='specificCriteriaFormView9' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.configurationReportable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
-                        name="configurationReportable" (focus)="helpModalListener(vari[0].CONFIGURATION_REPORTABLE, 'Configuration_Reportable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:12')" />
-                        {{vari[0].CONFIGURATION_REPORTABLE}}
+                        name="configurationReportable" (focus)="helpModalListener(lang().CONFIGURATION_REPORTABLE, 'Configuration_Reportable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:12')" />
+                        {{lang().CONFIGURATION_REPORTABLE}}
                     </label>
                 </div>
             </div>
@@ -122,22 +122,22 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-6">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header">{{ vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
+                    <label class="section-font-size-header">{{ lang().CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
                                     <input id='specificCriteriaFormView10' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
-                                    name="firstarticle" (focus)="helpModalListener(vari[0].FIRST_ARTICLE, 'First_Article', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:13')" >
-                                    {{vari[0].FIRST_ARTICLE}}</label>
+                                    name="firstarticle" (focus)="helpModalListener(lang().FIRST_ARTICLE, 'First_Article', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:13')" >
+                                    {{lang().FIRST_ARTICLE}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
                                     <input id='specificCriteriaFormView11' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
-                                    name="lotByLot" (focus)="helpModalListener(vari[0].STANDARD_LOT, 'Standard_Lot', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:14')" >
-                                    {{vari[0].STANDARD_LOT}}
+                                    name="lotByLot" (focus)="helpModalListener(lang().STANDARD_LOT, 'Standard_Lot', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:14')" >
+                                    {{lang().STANDARD_LOT}}
                                 </label>
                             </div>
                         </div>
@@ -147,8 +147,8 @@
                             <div>
                                 <label>
                                     <input id='specificCriteriaFormView12' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.rework" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
-                                    name="rework" (focus)="helpModalListener(vari[0].REWORK, 'Rework', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:15')" >
-                                    {{vari[0].REWORK}}
+                                    name="rework" (focus)="helpModalListener(lang().REWORK, 'Rework', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:15')" >
+                                    {{lang().REWORK}}
                                 </label>
                             </div>
                         </div>
@@ -156,8 +156,8 @@
                             <div>
                                 <label>
                                     <input id='specificCriteriaFormView13' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.engineering" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
-                                    name="engineering" (focus)="helpModalListener(vari[0].ENGINEERING, 'Engineering', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:16')" >
-                                    {{vari[0].ENGINEERING}}
+                                    name="engineering" (focus)="helpModalListener(lang().ENGINEERING, 'Engineering', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:16')" >
+                                    {{lang().ENGINEERING}}
                                 </label>
                             </div>
                         </div>
@@ -167,25 +167,25 @@
             <div class="col-md-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" style="height:58px;">
-                        <label>{{ vari[0].DM_TEMPLATE_TOOLBAR }}</label>
+                        <label>{{ lang().DM_TEMPLATE_TOOLBAR }}</label>
                         <span *ngIf="isRequired" class="required">*</span>
                         <tip-attachment-bar 
                             #dmTemplateAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="dmTemplateAttachSettings"
                             (saveAttachmentGrp)="dmTemplateAttachmentSaveEvent($event)"
-                            (focus)="helpModalListener(vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:17')"
+                            (focus)="helpModalListener(lang().DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:17')"
                         ></tip-attachment-bar>
                     </div>
                     <div class="col-sm-6" style="height:58px;">
-                        <label>{{ vari[0].VISIBLE_ATTACHMENT }}</label>
+                        <label>{{ lang().VISIBLE_ATTACHMENT }}</label>
                         <span *ngIf="isRequired" class="required">*</span>
                         <tip-attachment-bar 
                             #visibleAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="visibleAttachmentSettings"
                             (saveAttachmentGrp)="visibleAttachmentSaveEvent($event)"
-                            (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:18')"
+                            (focus)="helpModalListener(lang().VISIBLE_ATTACHMENT, 'Visible_Attachment', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:18')"
                         ></tip-attachment-bar>
                     </div>
                 </div>
@@ -194,42 +194,42 @@
         <div class="row margin-btn-rows">
             <div class="col-md-6">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header">{{ vari[0].SAMPLING }}</label>
+                    <label class="section-font-size-header">{{ lang().SAMPLING }}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{ vari[0].METHOD }}</label>
+                            <label>{{ lang().METHOD }}</label>
                             <span *ngIf="isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                                     <select id='specificCriteriaFormViewDropdown5' [(ngModel)]="domain.record.planCode" (ngModelChange)="methodToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="planCode"
-                                        [disabled]="readOnly" (focus)="helpModalListener(vari[0].METHOD, 'Sample_Method', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:19')" >
+                                        [disabled]="readOnly" (focus)="helpModalListener(lang().METHOD, 'Sample_Method', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:19')" >
                                         <option *ngFor="let method of methodElementArrayList" name="planCodeSelect" [value]="method.value">{{ method.label }}</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].QUANTITY_OR_PERCENTAGE }}</label>
+                            <label>{{lang().QUANTITY_OR_PERCENTAGE }}</label>
                             <input id='specificCriteriaFormView14' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.percentQty" name="percentQty"
                             [disabled]="readOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}"
-                            (focus)="helpModalListener(vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')"/>                
+                            (focus)="helpModalListener(lang().QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')"/>                
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].AQL }}</label>
+                            <label>{{lang().AQL }}</label>
                             <select id='specificCriteriaFormViewDropdown6' [(ngModel)]="domain.record.aql" (ngModelChange)="dataChanged()" class="form-control" name="aql" ngClass="{'required-field': element.drawRedBorder}"
-                                [disabled]="readOnly || aqlDisable" (focus)="helpModalListener(vari[0].AQL, 'AQL', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:21')" >
+                                [disabled]="readOnly || aqlDisable" (focus)="helpModalListener(lang().AQL, 'AQL', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:21')" >
                                 <option *ngFor="let aqlRecord of aqlArrayList" name="aqlSelect" [value]="aqlRecord.aql">{{ aqlRecord.aql }}</option>
                             </select>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{ vari[0].INSPECTION_LEVEL }}</label>
+                            <label>{{ lang().INSPECTION_LEVEL }}</label>
                             <span *ngIf="isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                                     <select id='specificCriteriaFormViewDropdown7' [(ngModel)]="domain.record.inspectionLevel" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="inspectionLevel"
-                                        [disabled]="readOnly || inspectionLevelDisable" (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:22')" >
+                                        [disabled]="readOnly || inspectionLevelDisable" (focus)="helpModalListener(lang().INSPECTION_LEVEL, 'Inspection_Level', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:22')" >
                                         <option *ngFor="let inspectionLevel of levelElementArrayList" name="inspectionLevelSelect" [value]="inspectionLevel.value">{{ inspectionLevel.label }}</option>
                                     </select>
                                 </div>
@@ -240,13 +240,13 @@
             </div>
             <div class="col-md-6">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].SPECIFICATION, 'Specification', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:23')" >{{vari[0].SPECIFICATION}}</label>
+                    <label class="section-font-size-header" (focus)="helpModalListener(lang().SPECIFICATION, 'Specification', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:23')" >{{lang().SPECIFICATION}}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label class="fixed-length">
                                 <input id='specificCriteriaFormView15' type="radio" [disabled]="readOnly  || isToleranceControlCustom" name="measurementType" [(ngModel)]="domain.record.measurementType" value="A" 
-                                (ngModelChange)="measurementTypeChanged()" (focus)="helpModalListener(vari[0].ATTRIBUTE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:24')">
-                                {{vari[0].ATTRIBUTE}}
+                                (ngModelChange)="measurementTypeChanged()" (focus)="helpModalListener(lang().ATTRIBUTE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:24')">
+                                {{lang().ATTRIBUTE}}
                             </label>              
                         </div>
                         <div class="col-sm-6" >
@@ -254,8 +254,8 @@
                                 <label>
                                     <input id='specificCriteriaFormView16' type="checkbox" [(ngModel)]="domain.record.measurementReq" name="measurementReq"
                                     [disabled]="readOnly || measurementReqDisable  || isToleranceControlCustom" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="measurementRequiredToggle()" 
-                                    (focus)="helpModalListener(vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:25')">
-                                    {{vari[0].MEASUREMENT_REQUIRED_FIELD}}
+                                    (focus)="helpModalListener(lang().MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:25')">
+                                    {{lang().MEASUREMENT_REQUIRED_FIELD}}
                                 </label>
                             </div>                 
                         </div>
@@ -264,73 +264,73 @@
                         <div class="col-sm-6" >
                             <label class="fixed-length" >
                                 <input id='specificCriteriaFormView17' type="radio" [disabled]="readOnly  || isToleranceControlCustom" [(ngModel)]="domain.record.measurementType" value="V" (ngModelChange)="measurementTypeChanged()"
-                                (focus)="helpModalListener(vari[0].VARIABLE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:26')" name="measurementType">
-                                {{vari[0].VARIABLE}}
+                                (focus)="helpModalListener(lang().VARIABLE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:26')" name="measurementType">
+                                {{lang().VARIABLE}}
                             </label>                
                         </div>
                         <div class="col-sm-6" >
                             <div>
                                 <label>
                                     <input id='specificCriteriaFormView18' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.allowAttributeSpecs" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="measurementRequiredToggle()"
-                                    (focus)="helpModalListener(vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:27')" name="allowAttributeSpecs">
-                                    {{vari[0].SHOW_MEASUREMENT_LIMITS}}
+                                    (focus)="helpModalListener(lang().SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:27')" name="allowAttributeSpecs">
+                                    {{lang().SHOW_MEASUREMENT_LIMITS}}
                                 </label>
                             </div>                 
                         </div>
                     </div>
-                    <label class="section-font-size-header">{{ vari[0].MACHINE_DATA }}</label>
+                    <label class="section-font-size-header">{{ lang().MACHINE_DATA }}</label>
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-sm-6">
                                 <label><input id='specificCriteriaFormView19' type="checkbox" [disabled]="toleranceControlDisable || readOnly" [(ngModel)]="domain.record.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()"
-                                    (focus)="helpModalListener(vari[0].MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:28')" name="machineCapable">
-                                    {{ vari[0].MACHINE_CAPABLE }}</label><br>
+                                    (focus)="helpModalListener(lang().MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:28')" name="machineCapable">
+                                    {{ lang().MACHINE_CAPABLE }}</label><br>
                             </div>
                             <div class="col-sm-6">
-                                <label class="wrap-lablel">{{ vari[0].TEST_NAME }}</label>
+                                <label class="wrap-lablel">{{ lang().TEST_NAME }}</label>
                                 <input id='specificCriteriaFormView20' type="text" [(ngModel)]="domain.record.machineDataTestName" [disabled]="readOnly || domain.record.machineCapable != 'T'" (ngModelChange)="dataChanged()" capitalize="true" class="form-control"
-                                name="machineDataTestName" (focus)="helpModalListener(vari[0].TEST_NAME, 'TEST_NAME', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:29')"/>
+                                name="machineDataTestName" (focus)="helpModalListener(lang().TEST_NAME, 'TEST_NAME', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:29')"/>
                             </div>
                         </div>
-                        <label>{{ vari[0].RETRIEVAL_METHOD }}</label>
+                        <label>{{ lang().RETRIEVAL_METHOD }}</label>
                         <div class="tipitem margin-betn-divs">
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
                                     <input id='specificCriteriaFormView21' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly " [(ngModel)]="domain.record.machineDataRetrievalMethod" value="S" (ngModelChange)="dataChanged()"
-                                    (focus)="helpModalListener(vari[0].STATIC, 'STATIC', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:30')" name="machineDataRetrievalMethod">
-                                    {{ vari[0].STATIC }}
+                                    (focus)="helpModalListener(lang().STATIC, 'STATIC', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:30')" name="machineDataRetrievalMethod">
+                                    {{ lang().STATIC }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
                                     <input id='specificCriteriaFormView22' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="P" (ngModelChange)="dataChanged()"
-                                    (focus)="helpModalListener(vari[0].POLLING, 'POLLING', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:31')" name="machineDataRetrievalMethod">
-                                    {{ vari[0].POLLING }}
+                                    (focus)="helpModalListener(lang().POLLING, 'POLLING', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:31')" name="machineDataRetrievalMethod">
+                                    {{ lang().POLLING }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
                                     <input id='specificCriteriaFormView23' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="A" (ngModelChange)="dataChanged()"
-                                    (focus)="helpModalListener(vari[0].AUTO_ACCEPT, 'AUTO_ACCEPT', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:32')" name="machineDataRetrievalMethod">
-                                    {{ vari[0].AUTO_ACCEPT }}
+                                    (focus)="helpModalListener(lang().AUTO_ACCEPT, 'AUTO_ACCEPT', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:32')" name="machineDataRetrievalMethod">
+                                    {{ lang().AUTO_ACCEPT }}
                                 </label>                
                             </div>
                         </div>
                         <div>
-                            <label class="wrap-lablel">{{ vari[0].DEVICE_ID }}</label>
+                            <label class="wrap-lablel">{{ lang().DEVICE_ID }}</label>
                             <input id='specificCriteriaFormView24' type="text" [(ngModel)]="domain.record.machineDataDeviceId" name="machineDataDeviceId" [disabled]="readOnly ||domain.record.machineCapable != 'T'" (ngModelChange)="dataChanged()" class="form-control"
-                            maxlength="40" (focus)="helpModalListener(vari[0].DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')"/>
+                            maxlength="40" (focus)="helpModalListener(lang().DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <button id='specificCriteriaFormViewButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction() || !domain.record.ipCriteriaPk" (click)="loadCustomElements()">
-                                {{vari[0].CUSTOM}}
+                                {{lang().CUSTOM}}
                             </button>
                         </div>
                         <div class="col-md-3" style="padding-left: 0">
                             <button id='specificCriteriaFormViewButton2' type="button" class="btn btn-primary" [disabled]="readOnly || domain.record.machineCapable != 'T'" (click)="testConnection()">
-                                {{vari[0].TEST_CONNECTION}}
+                                {{lang().TEST_CONNECTION}}
                             </button>
                         </div>
                     </div>
@@ -340,18 +340,18 @@
         <div class="row margin-btn-rows">
             <div class="col-md-6">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:34')" >{{ vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
+                    <label class="section-font-size-header" (focus)="helpModalListener(lang().PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:34')" >{{ lang().PRELOAD_DATA_CAPTURE_GRID }}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
                                 <input id='specificCriteriaFormView25' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="1" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
-                                (focus)="helpModalListener(vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:35')" > {{ vari[0].ONE_ROW_PER_CRITERIA }}
+                                (focus)="helpModalListener(lang().ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:35')" > {{ lang().ONE_ROW_PER_CRITERIA }}
                             </label>  
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12"> 
                             <label class="fixed-length">
                                 <input id='specificCriteriaFormView26' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="M" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
-                                (focus)="helpModalListener(vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:36')"> {{ vari[0].MINIMUM_SMAPLE_QUANTITY }}
+                                (focus)="helpModalListener(lang().MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:36')"> {{ lang().MINIMUM_SMAPLE_QUANTITY }}
                             </label>                     
                         </div>
                     </div>
@@ -359,7 +359,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
                                 <input id='specificCriteriaFormView27' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="S" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
-                                (focus)="helpModalListener(vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:37')" > {{ vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
+                                (focus)="helpModalListener(lang().SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:37')" > {{ lang().SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label> 
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
@@ -371,25 +371,25 @@
             </div>
             <div class="col-md-6">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:38')" >{{vari[0].TOOL_USAGE_CONTROL}}</label>
+                    <label class="section-font-size-header" (focus)="helpModalListener(lang().TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:38')" >{{lang().TOOL_USAGE_CONTROL}}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <div>
                                 <label><input id='specificCriteriaFormView28' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="requiredAssetToggle()" name="toolNumbersRequired"
-                                    (focus)="helpModalListener(vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:39')" > {{vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                                    (focus)="helpModalListener(lang().REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:39')" > {{lang().REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                             </div>
                             <div class="col-sm-12" >
-                                <label class="fixed-length">{{vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                                <label class="fixed-length">{{lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
                                 <input id='specificCriteriaFormView29' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.minimumNumberToolsRequired" [disabled]="readOnly || isToolNumberDisable" class="form-control" 
                                 (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="minimumNumberToolsRequired"
-                                (focus)="helpModalListener(vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:40')" />                     
+                                (focus)="helpModalListener(lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:40')" />                     
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <fieldset class="scheduler-border">
-                                <legend> {{vari[0].REQUIRED_TOOLS}}</legend>
+                                <legend> {{lang().REQUIRED_TOOLS}}</legend>
                                 <div class="row">
                                     <div id="navBar"class="col-sm-12">
                                         <button id='specificCriteriaFormViewButton3' class="btn" title="New" (click)="addNewRequiredTool()"
@@ -423,7 +423,7 @@
                                                 {templateName: 'requiredToolViewTemplate', template: requiredToolViewTemplate},
                                                 {templateName: 'requiredToolEditTemplate', template: requiredToolEditTemplate},
                                             ]"
-                                            [lang]="vari[0]">
+                                            [lang]="lang()">
                                         </tip-grid>
                                     </div>
                                 </div>
@@ -439,25 +439,25 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label class="section-font-size-header" (focus)="helpModalListener(vari[0].TOLERANCE_CONTROL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:40')" >{{vari[0].TOLERANCE_CONTROL}}</label>
+                            <label class="section-font-size-header" (focus)="helpModalListener(lang().TOLERANCE_CONTROL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:40')" >{{lang().TOLERANCE_CONTROL}}</label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
                                 <input id='specificCriteriaFormView30' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="B" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceType" (focus)="helpModalListener(vari[0].BI_LATETERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:41')" > {{ vari[0].BI_LATETERAL }}
+                                name="toleranceType" (focus)="helpModalListener(lang().BI_LATETERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:41')" > {{ lang().BI_LATETERAL }}
                             </label>                      
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
                                 <input id='specificCriteriaFormView31' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="U" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceType" (focus)="helpModalListener(vari[0].UNILATERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:42')" > {{ vari[0].UNILATERAL }}
+                                name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:42')" > {{ lang().UNILATERAL }}
                             </label> 
     
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
                                 <input id='specificCriteriaFormView32' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="X" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceType" (focus)="helpModalListener(vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:43')" > {{ vari[0].UNILATERAL_MAX_ONLY }}
+                                name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:43')" > {{ lang().UNILATERAL_MAX_ONLY }}
                             </label>                   
                         </div>
                     </div>
@@ -465,47 +465,47 @@
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
                                 <input id='specificCriteriaFormView33' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="N" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceType" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:44')" > {{ vari[0].UNILATERAL_MIN_ONLY }}
+                                name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:44')" > {{ lang().UNILATERAL_MIN_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
                                 <input id='specificCriteriaFormView34' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="M" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceType" (focus)="helpModalListener(vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:45')" > {{ vari[0].UNILATERAL_MIN_MAX }}
+                                name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:45')" > {{ lang().UNILATERAL_MIN_MAX }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
                                 <input id='specificCriteriaFormView35' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="T" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceType" (focus)="helpModalListener(vari[0].TARGET_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:46')"> {{ vari[0].TARGET_ONLY }}
+                                name="toleranceType" (focus)="helpModalListener(lang().TARGET_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:46')"> {{ lang().TARGET_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
-                                <input id='specificCriteriaFormView36' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="K" (ngModelChange)="toleranceTypeToggle()"> {{ vari[0].DATE_CAPTURE }}
+                                <input id='specificCriteriaFormView36' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="K" (ngModelChange)="toleranceTypeToggle()"> {{ lang().DATE_CAPTURE }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
                                 <input id='specificCriteriaFormView37' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="D" (ngModelChange)="toleranceTypeToggle()"
-                                (focus)="helpModalListener(vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:47')" > {{ vari[0].DATA_COLLECTION }}
+                                (focus)="helpModalListener(lang().DATA_COLLECTION, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:47')" > {{ lang().DATA_COLLECTION }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
-                                <input id='specificCriteriaFormView38' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="A" (ngModelChange)="toleranceTypeToggle()"> {{ vari[0].DATA_COLLECTION_ALPHA_NUMERIC }}
+                                <input id='specificCriteriaFormView38' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="A" (ngModelChange)="toleranceTypeToggle()"> {{ lang().DATA_COLLECTION_ALPHA_NUMERIC }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
                                 <input id='specificCriteriaFormView39' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="C" (ngModelChange)="toleranceTypeToggle()"
-                                (focus)="helpModalListener(vari[0].CUSTOM, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:48')" > {{ vari[0].CUSTOM }}
+                                (focus)="helpModalListener(lang().CUSTOM, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:48')" > {{ lang().CUSTOM }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
                             <label>
                                 <input id='specificCriteriaFormView40' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" 
-                                [(ngModel)]="domain.record.toleranceType" value="P" (ngModelChange)="toleranceTypeToggle()"> {{ vari[0].POSITION }}
+                                [(ngModel)]="domain.record.toleranceType" value="P" (ngModelChange)="toleranceTypeToggle()"> {{ lang().POSITION }}
                             </label>                   
                         </div>
                     </div>        
@@ -517,61 +517,61 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="section-font-size-header" (focus)="helpModalListener(vari[0].CHARECTERISTIC, 'Characteristic', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:49')" >{{ vari[0].CHARECTERISTIC }}</label>
+                            <label class="section-font-size-header" (focus)="helpModalListener(lang().CHARECTERISTIC, 'Characteristic', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:49')" >{{ lang().CHARECTERISTIC }}</label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
+                            <label>{{lang().MINIMUM_DECIMAL_PRECISION }}</label>
                             <input  type="number" validate-number max="6" min="0" step="1" id="minDecimalPrecision" [disabled]="readOnly || toleranceControlDisable || toleranceControlDisable" 
                             [(ngModel)]="domain.record.minimumDecimalPrecision" (ngModelChange)="precisionChanged()" class="form-control" name="minimumDecimalPrecision"
-                            ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:50')"/>                      
+                            ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(lang().MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:50')"/>                      
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].MINIMUM }}</label>
+                            <label>{{lang().MINIMUM }}</label>
                             <input id='specificCriteriaFormView41' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||specMinDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.specMin"
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMin" autocomplete="off" (ngModelChange)="dataChanged()"
-                            (focus)="helpModalListener(vari[0].MINIMUM, 'Minimum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:51')"/>                      
+                            (focus)="helpModalListener(lang().MINIMUM, 'Minimum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:51')"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].NEGATIVE_TOLERANCE }}</label>
+                            <label>{{lang().NEGATIVE_TOLERANCE }}</label>
                             <input id='specificCriteriaFormView42' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly || negativeToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.negativeTolerance" 
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="negativeTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
-                            (focus)="helpModalListener(vari[0].NEGATIVE_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:52')" />                      
+                            (focus)="helpModalListener(lang().NEGATIVE_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:52')" />                      
                         </div>
                     </div>    
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].TARGET }}</label>
+                            <label>{{lang().TARGET }}</label>
                             <input id='specificCriteriaFormView43' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||targetDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"  [(ngModel)]="domain.record.target"
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="target" autocomplete="off" (ngModelChange)="dataChanged()"
-                            (focus)="helpModalListener(vari[0].TARGET, 'Target', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:53')" />                      
+                            (focus)="helpModalListener(lang().TARGET, 'Target', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:53')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].BILETERAL_TOLERANCE }}</label>
+                            <label>{{lang().BILETERAL_TOLERANCE }}</label>
                             <input id='specificCriteriaFormView44' type="text" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue" 
                             makeValidFloatingPointData [integerLen]="7" [floatLen]="6" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.bilateralTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="bilateralTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
-                            (focus)="helpModalListener(vari[0].BILETERAL_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:54')" />                      
+                            (focus)="helpModalListener(lang().BILETERAL_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:54')" />                      
                         </div>
                     </div>      
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].MAXIMUM }}</label>
+                            <label>{{lang().MAXIMUM }}</label>
                             <input id='specificCriteriaFormView45' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||specMaxDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.specMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMax" autocomplete="off" (ngModelChange)="dataChanged()"
-                            (focus)="helpModalListener(vari[0].MAXIMUM, 'Maximum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:55')" />                      
+                            (focus)="helpModalListener(lang().MAXIMUM, 'Maximum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:55')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].POSITIVE_TOLERANCE }}</label>
+                            <label>{{lang().POSITIVE_TOLERANCE }}</label>
                             <input id='specificCriteriaFormView46' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
                             [disabled]="readOnly ||positiveToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
                             [(ngModel)]="domain.record.positiveTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="positiveTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
-                            (focus)="helpModalListener(vari[0].POSITIVE_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:56')"/>                      
+                            (focus)="helpModalListener(lang().POSITIVE_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:56')"/>                      
                         </div>
                     </div>   
                     <div class="row margin-btn-rows">
@@ -579,35 +579,35 @@
                             <label>
                                 <input id='specificCriteriaFormView47' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
                                     [disabled]="readOnly || domain.record.toleranceType != 'A'"
-                                    [(ngModel)]="domain.record.validateAlphanumVal" name="validateAlphanumVal" autocomplete="off" (ngModelChange)="dataChanged()"/>{{vari[0].VALIDATE_ALPHA_NUMERIC}}
+                                    [(ngModel)]="domain.record.validateAlphanumVal" name="validateAlphanumVal" autocomplete="off" (ngModelChange)="dataChanged()"/>{{lang().VALIDATE_ALPHA_NUMERIC}}
                             </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label>{{vari[0].ALPHA_NUMERIC_TARGET }}</label>
+                            <label>{{lang().ALPHA_NUMERIC_TARGET }}</label>
                             <input id='specificCriteriaFormView48' type="text" maxlength="50" [disabled]="readOnly || domain.record.toleranceType != 'A' || domain.record.validateAlphanumVal != 'T'"
                                 [(ngModel)]="domain.record.alphaNumericTarget" class="form-control" name="alphaNumericTarget" autocomplete="off" (ngModelChange)="dataChanged()"/>                      
                         </div>
                     </div>  
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;">{{vari[0].DIM_X_MAX }}</label>
+                            <label class="wrap-lablel" style="width:160px;">{{lang().DIM_X_MAX }}</label>
                             <input id='specificCriteriaFormView49' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable"
                             [(ngModel)]="domain.charDimProperties.dimXMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimXMax" autocomplete="off" (ngModelChange)="charDimPropertiesChanged()"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;">{{vari[0].DIM_X_MIN }}</label>
+                            <label class="wrap-lablel" style="width:160px;">{{lang().DIM_X_MIN }}</label>
                             <input id='specificCriteriaFormView50' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable"
                             [(ngModel)]="domain.charDimProperties.dimXMin" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimXMin" autocomplete="off" (ngModelChange)="charDimPropertiesChanged()"/>                     
                         </div>
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;">{{vari[0].DIM_Y_MAX }}</label>
+                            <label class="wrap-lablel" style="width:160px;">{{lang().DIM_Y_MAX }}</label>
                             <input id='specificCriteriaFormView51' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable"
                             [(ngModel)]="domain.charDimProperties.dimYMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimYMax" autocomplete="off" (ngModelChange)="charDimPropertiesChanged()"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;">{{vari[0].DIM_Y_MIN }}</label>
+                            <label class="wrap-lablel" style="width:160px;">{{lang().DIM_Y_MIN }}</label>
                             <input id='specificCriteriaFormView52' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable"
                             [(ngModel)]="domain.charDimProperties.dimYMin" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimYMin" autocomplete="off" (ngModelChange)="charDimPropertiesChanged()"/>                         
                         </div>
@@ -620,37 +620,37 @@
                         <div class="col-sm-12">
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].GD_AND_T }}</label>
+                                    <label>{{lang().GD_AND_T }}</label>
                                     <select id='specificCriteriaFormViewDropdown8' [(ngModel)]="domain.record.gdtPrimary" (ngModelChange)="dataChanged()" class="form-control" name="gdtPrimary" ngClass="{'required-field': element.drawRedBorder}" style="font-family: verisurfgdt;"
-                                        [disabled]="readOnly || toleranceControlDisable" (focus)="helpModalListener(vari[0].GD_AND_T, 'GD_AND_T', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:57')" >
+                                        [disabled]="readOnly || toleranceControlDisable" (focus)="helpModalListener(lang().GD_AND_T, 'GD_AND_T', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:57')" >
                                         <option *ngFor="let gd_t of gdtPrimaryList" name="gdtPrimarySelect" [value]="gd_t">{{ gd_t }}</option>
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].DESCRIPTION }}</label>
+                                    <label>{{lang().DESCRIPTION }}</label>
                                     <input id='specificCriteriaFormView53' type="text" [(ngModel)]="domain.record.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;"
                                     maxlength="30" [disabled]="readOnly || toleranceControlDisable" class="form-control" ngClass="{'required-field': drawRedBorder}" name="gdtDescription"
-                                    autocomplete="off" (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:58')" /> 
+                                    autocomplete="off" (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:58')" /> 
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label>{{vari[0].UNIT_OF_MEASURE }}</label>
+                                    <label>{{lang().UNIT_OF_MEASURE }}</label>
                                     <input id='specificCriteriaFormView54' type="text" [disabled]="readOnly || toleranceControlDisable" [(ngModel)]="domain.record.units2" (ngModelChange)="dataChanged()"
                                     maxlength="4" class="form-control" ngClass="{'required-field': drawRedBorder}" name="units2" autocomplete="off"
-                                    (focus)="helpModalListener(vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:59')"/> 
+                                    (focus)="helpModalListener(lang().UNIT_OF_MEASURE, 'Unit_of_Measure', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:59')"/> 
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header">{{vari[0].FLOW_RESULTS_TO_SPC}}</label>
+                    <label class="section-font-size-header">{{lang().FLOW_RESULTS_TO_SPC}}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <label>{{vari[0].SPC_CRITERIA_SN }}</label>
+                            <label>{{lang().SPC_CRITERIA_SN }}</label>
                             <input id='specificCriteriaFormView55' type="number" validate-number [(ngModel)]="domain.record.spcCritSn" class="form-control" name="spcCritSn" readonly ngClass="{'required-field': drawRedBorder}"
-                            (focus)="helpModalListener(vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:60')" />   
+                            (focus)="helpModalListener(lang().SPC_CRITERIA_SN, 'SPC_Criteria_SN', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:60')" />   
                             <span (click)="showInfoDrilldownFrom(domain.record.spcCritSn)" 
                                     *ngIf="((domain.record.spcCritSn != null) && (domain.record.spcCritSn > 0))" 
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 35px)" class="form-control-feedback">
@@ -658,45 +658,45 @@
                             </span>        
                         </div>
                         <div class="col-sm-6" >
-                            <button id='specificCriteriaFormViewButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="readOnly || toleranceControlDisable || domain.record.spcCritSn != null ">{{ vari[0].CREATE_SPC_CRITERIA }}</button>              
+                            <button id='specificCriteriaFormViewButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="readOnly || toleranceControlDisable || domain.record.spcCritSn != null ">{{ lang().CREATE_SPC_CRITERIA }}</button>              
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="tipitem margin-betn-divs">
-            <label class="section-font-size-header">{{ vari[0].INSPECTION_FREQUENCY }}</label>
+            <label class="section-font-size-header">{{ lang().INSPECTION_FREQUENCY }}</label>
             <div class="row margin-btn-rows">
                 <div class="col-md-6">
                     <div class="tipitem margin-betn-divs">
-                        <label class="section-font-size-header" (focus)="helpModalListener(vari[0].SCHEDULE_TYPE, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:61')" >{{ vari[0].SCHEDULE_TYPE }}</label>
+                        <label class="section-font-size-header" (focus)="helpModalListener(lang().SCHEDULE_TYPE, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:61')" >{{ lang().SCHEDULE_TYPE }}</label>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label>
                                     <input id='specificCriteriaFormView56' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="N" (ngModelChange)="scheduleTypeToggle()"
-                                    (focus)="helpModalListener(vari[0].NONE, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:62')" >
-                                    {{ vari[0].NONE }}
+                                    (focus)="helpModalListener(lang().NONE, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:62')" >
+                                    {{ lang().NONE }}
                                 </label> 
                             </div>
                             <div class="col-sm-6">   
                                 <label>
                                     <input id='specificCriteriaFormView57' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="S" (ngModelChange)="scheduleTypeToggle()"
-                                    (focus)="helpModalListener(vari[0].TIME, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:63')" >
-                                    {{ vari[0].TIME }}
+                                    (focus)="helpModalListener(lang().TIME, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:63')" >
+                                    {{ lang().TIME }}
                                 </label>  
                             </div>
                             <div class="col-sm-6"> 
                                 <label>
                                     <input id='specificCriteriaFormView58' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="Q" (ngModelChange)="scheduleTypeToggle()"
-                                    (focus)="helpModalListener(vari[0].QUANTITY, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:64')" >
-                                    {{ vari[0].QUANTITY }}
+                                    (focus)="helpModalListener(lang().QUANTITY, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:64')" >
+                                    {{ lang().QUANTITY }}
                                 </label>                     
                             </div>
                             <div class="col-sm-6">
                                 <label>
                                     <input id='specificCriteriaFormView59' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="E" (ngModelChange)="scheduleTypeToggle()"
-                                    (focus)="helpModalListener(vari[0].EXPIRES, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:65')" >
-                                    {{ vari[0].EXPIRES }}
+                                    (focus)="helpModalListener(lang().EXPIRES, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:65')" >
+                                    {{ lang().EXPIRES }}
                                 </label> 
                             </div>  
                         </div>       
@@ -705,39 +705,39 @@
                 <div class="col-md-6">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <label>{{vari[0].FREQUENCY_TYPE }}</label>
+                            <label>{{lang().FREQUENCY_TYPE }}</label>
                             <select id='specificCriteriaFormViewDropdown9' [(ngModel)]="domain.record.frequencyType" class="form-control" (ngModelChange)="dataChanged()" name="frequencyType"
-                                [disabled]="readOnly || frequencyTypeDisable" (focus)="helpModalListener(vari[0].FREQUENCY_TYPE, 'Frequency_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:66')" >
+                                [disabled]="readOnly || frequencyTypeDisable" (focus)="helpModalListener(lang().FREQUENCY_TYPE, 'Frequency_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:66')" >
                                 <option *ngFor="let frequency of frequencyTypeList" name="frequencyTypeSelect" [value]="frequency">{{ frequency }}</option>
                             </select>              
                         </div> 
                         <div class="col-sm-6">
-                            <label>{{vari[0].FREQUENCY }}</label>
+                            <label>{{lang().FREQUENCY }}</label>
                             <input type="number" validate-number min="0" max="9999" id="frequency" [(ngModel)]="domain.record.frequency"  [disabled]="readOnly || frequencyDisable"
                             class="form-control" ngClass="{'required-field': drawRedBorder}" name="frequency"
-                            (focus)="helpModalListener(vari[0].FREQUENCY, 'Frequency', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:67')" />                
+                            (focus)="helpModalListener(lang().FREQUENCY, 'Frequency', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:67')" />                
                         </div>
                         <div class="col-sm-6">
-                            <label>{{vari[0].PEICES_AND_LOTS }}</label>
+                            <label>{{lang().PEICES_AND_LOTS }}</label>
                             <select id='specificCriteriaFormViewDropdown10' [(ngModel)]="domain.record.quantityType" class="form-control" (ngModelChange)="dataChanged()" name="quantityType"
-                                [disabled]="readOnly || quantityTypeDisable" (focus)="helpModalListener(vari[0].PEICES_AND_LOTS, 'Pieces_Lots', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:68')" >
+                                [disabled]="readOnly || quantityTypeDisable" (focus)="helpModalListener(lang().PEICES_AND_LOTS, 'Pieces_Lots', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:68')" >
                                 <option *ngFor="let qtyType of qtyTypeList" name="quantityTypeSelect" [value]="qtyType">{{ qtyType }}</option>
                             </select>               
                         </div>
                         <div class="col-sm-6">
-                            <label>{{vari[0].QUANTITY }}</label>
+                            <label>{{lang().QUANTITY }}</label>
                             <input type="number" validate-number id="quantity" step='0.0001' [(ngModel)]="domain.record.quantity" [disabled]="readOnly || quantityDisable" class="form-control" name="quantity"
-                            ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(vari[0].QUANTITY, 'Quantity', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:69')" />                
+                            ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(lang().QUANTITY, 'Quantity', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:69')" />                
                         </div>
                         <div class="col-sm-6">
-                            <label>{{vari[0].DATE_EXPIRES }}</label>
+                            <label>{{lang().DATE_EXPIRES }}</label>
                             <tip-date-field
                                 inputId="specificCriteriaFormView60"
                                 className="form-control"
                                 [(value)]="domain.record.dateExpires"
                                 (onValueChanged)="dataChanged()"
                                 [readOnly]="readOnly || dateExpiresDisable"
-                                (onFocusIn)="helpModalListener(vari[0].DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')">
+                                (onFocusIn)="helpModalListener(lang().DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')">
                             </tip-date-field>                
                         </div>
                     </div>       
@@ -747,7 +747,7 @@
         <div class="margin-btn-rows">
             <div class="row">
                 <div class="col-sm-12">
-                    <label>{{ vari[0].CRITERIA_INSTRUCTION }}</label>
+                    <label>{{ lang().CRITERIA_INSTRUCTION }}</label>
                     <span *ngIf="isRequired" class="required">*</span>
                     <span class="pull-right">
                         <button id='specificCriteriaFormViewButton8' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
@@ -756,39 +756,39 @@
                         </button>
                     </span>
                     <dx-html-editor id='specificCriteriaFormViewHTMLEditor1' #htmlEditorContainer [(value)]="domain.memoText" [readOnly]="readOnly"
-                    (onFocusIn)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:71')"></dx-html-editor>
+                    (onFocusIn)="helpModalListener(lang().CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:71')"></dx-html-editor>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12" style="height:24px;">
                     <tip-attachment-bar 
                         #instructionAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="instructionAttachSettings"
                         (saveAttachmentGrp)="instAttachmentSaveEvent($event)"
-                        (focus)="helpModalListener(vari[0].CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:72')"
+                        (focus)="helpModalListener(lang().CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:72')"
                     ></tip-attachment-bar>
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label>{{vari[0].DATE_REVISED }}</label>
+                <label>{{lang().DATE_REVISED }}</label>
                 <input id='specificCriteriaFormView61' [ngModel]="domain.record.critDate" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="critDate"
-                (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:73')" />                
+                (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:73')" />                
             </div>
             <div class="col-sm-3">
-                <label>{{vari[0].REVISED_BY }}</label>
+                <label>{{lang().REVISED_BY }}</label>
                 <input id='specificCriteriaFormView62' type="text" [ngModel]="domain.record.whoModified" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="whoModified"
-                autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:74')" />                
+                autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:74')" />                
             </div>
             <div class="col-sm-3">
-                <label>{{vari[0].REVISION }}</label>
+                <label>{{lang().REVISION }}</label>
                 <input id='specificCriteriaFormView63' type="text" [ngModel]="domain.record.critRev" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="critRev"
-                autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:75')" />                
+                autocomplete="off" (focus)="helpModalListener(lang().REVISION, 'Revision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:75')" />                
             </div>
             <div class="col-sm-3">
-                <button id='specificCriteriaFormViewButton9' class="btn btn-primary" [disabled]="objectIsEmpty(domain.record) || domain.isNewRecord() || domain.isRecordEdited()" (click)="openIpCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
+                <button id='specificCriteriaFormViewButton9' class="btn btn-primary" [disabled]="objectIsEmpty(domain.record) || domain.isNewRecord() || domain.isRecordEdited()" (click)="openIpCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ lang().AUDIT_TRAIL }}</button>
             </div>
         </div>
     </div>
@@ -823,7 +823,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SPECIFIC_CRITERIA_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{lang().SPECIFIC_CRITERIA_HISTORY}}</h5>
             </div>
             <div class="modal-body" >
                     <div class="row">   
@@ -835,7 +835,7 @@
                                 [results]="specificCriteriaHistoryList"
                                 [stateGenericName]="specificCriteriaHistoryListGenericName"
                                 [gridHelper]="specificCriteriaHistoryListGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
@@ -846,14 +846,14 @@
                         <div class="col-sm-12">
                             <tip-attachment-bar 
                                 #auditTextAttachment
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="auditTextAttachSettings"
                             ></tip-attachment-bar>
                         </div>
                     </div>
             </div>
             <div class="modal-footer">
-                <button id='specificCriteriaFormViewButton10' type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='specificCriteriaFormViewButton10' type="button" class="btn btn-primary" data-dismiss="modal"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -864,32 +864,32 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header" style="white-space:pre-line;">
-                {{vari[0].SELECT_FIND_FORM}}
+                {{lang().SELECT_FIND_FORM}}
             </div>
             <div class="modal-body">
                 <div class="col-md-6">
-                    {{vari[0].SEARCH_ON}}:
+                    {{lang().SEARCH_ON}}:
                 </div>
             </div>
             <div class="modal-body">
                 <div class="col-md-6">
                     <label>
                         <input id='specificCriteriaFormView64' type="radio" name="searchOnAssetTypeAsset" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
-                        (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:76')">
-                        {{ vari[0].ASSET_NUMBER }}
+                        (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:76')">
+                        {{ lang().ASSET_NUMBER }}
                     </label>                      
                 </div>
                 <div class="col-md-6">
                     <label>
                         <input id='specificCriteriaFormView65' type="radio" name="searchOnAssetTypeAsset" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
-                        (focus)="helpModalListener(vari[0].ASSET_FAMILY, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:77')">
-                        {{ vari[0].ASSET_FAMILY }}
+                        (focus)="helpModalListener(lang().ASSET_FAMILY, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:77')">
+                        {{ lang().ASSET_FAMILY }}
                     </label>                      
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='specificCriteriaFormViewButton11' type="button" class="btn btn-default" data-dismiss="modal"><div class="fixed-length" style="width: 90px;">{{vari[0].CANCEL}}</div></button>
-                <button id='specificCriteriaFormViewButton12' type="button" class="btn btn-primary" data-dismiss="modal" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='specificCriteriaFormViewButton11' type="button" class="btn btn-default" data-dismiss="modal"><div class="fixed-length" style="width: 90px;">{{lang().CANCEL}}</div></button>
+                <button id='specificCriteriaFormViewButton12' type="button" class="btn btn-primary" data-dismiss="modal" (click)="openSearchOnTypeFindForm('hideOkay')"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -900,84 +900,84 @@
     <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].NEW_SPC_CRITERIA_CREATION}}</h5>
+                <h5 class="modal-title text-center">{{lang().NEW_SPC_CRITERIA_CREATION}}</h5>
             </div>
             <div class="modal-body">
                 <table class="table table-borderless">
                     <tr>
-                        <th scope="row">{{vari[0].CRITERIA_SN}}</th>
+                        <th scope="row">{{lang().CRITERIA_SN}}</th>
                         <td>{{ domain.record.spcCritSn }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].PART_NUMBER}}</th>
+                        <th scope="row">{{lang().PART_NUMBER}}</th>
                         <td>{{ domain.record.partNumber }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].PART_REVISION}}</th>
+                        <th scope="row">{{lang().PART_REVISION}}</th>
                         <td>{{ domain.record.partRevision }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].OPERATION_CODE}}</th>
+                        <th scope="row">{{lang().OPERATION_CODE}}</th>
                         <td>{{ domain.record.operationCode }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].CRITERIA}}</th>
+                        <th scope="row">{{lang().CRITERIA}}</th>
                         <td>{{ domain.record.critCode }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].CRITERIA_DESCRIPTION}}</th>
+                        <th scope="row">{{lang().CRITERIA_DESCRIPTION}}</th>
                         <td>{{ domain.record.critDesc }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].CRITERIA_REVISION}}</th>
+                        <th scope="row">{{lang().CRITERIA_REVISION}}</th>
                         <td>{{ domain.record.critRev }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].AQL}}</th>
+                        <th scope="row">{{lang().AQL}}</th>
                         <td>{{ domain.record.aql }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].MEASUREMENT_REQUIRED_FIELD}}</th>
+                        <th scope="row">{{lang().MEASUREMENT_REQUIRED_FIELD}}</th>
                         <td>{{ domain.record.measurementReq }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].DATE_REVISED}}</th>
+                        <th scope="row">{{lang().DATE_REVISED}}</th>
                         <td>{{ domain.record.critDate }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].LOGIN_ID}}</th>
+                        <th scope="row">{{lang().LOGIN_ID}}</th>
                         <td>{{ domain.record.whoModified }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].MINIMUM}}</th>
+                        <th scope="row">{{lang().MINIMUM}}</th>
                         <td>{{ domain.record.specMin }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].TARGET}}</th>
+                        <th scope="row">{{lang().TARGET}}</th>
                         <td>{{ domain.record.target }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].MAXIMUM}}</th>
+                        <th scope="row">{{lang().MAXIMUM}}</th>
                         <td>{{ domain.record.specMax }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].UNIT_OF_MEASURE}}</th>
+                        <th scope="row">{{lang().UNIT_OF_MEASURE}}</th>
                         <td>{{ domain.record.units2 }}</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].CHART_UCL_LCL}}</th>
+                        <th scope="row">{{lang().CHART_UCL_LCL}}</th>
                         <td>N</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].CHART_TYPE}}</th>
+                        <th scope="row">{{lang().CHART_TYPE}}</th>
                         <td>X</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].CHART_SUBTYPE}}</th>
+                        <th scope="row">{{lang().CHART_SUBTYPE}}</th>
                         <td>V</td>
                     </tr>
                     <tr>
-                        <th scope="row">{{vari[0].MODULE_LINK}}</th>
+                        <th scope="row">{{lang().MODULE_LINK}}</th>
                         <td>IP</td>
                     </tr>
                 </table>
@@ -985,8 +985,8 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
-                        <button id='specificCriteriaFormViewButton15' type="button" class="btn btn-primary btn-md" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
-                        <button id='specificCriteriaFormViewButton16' type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal">{{vari[0].OK}}</button>
+                        <button id='specificCriteriaFormViewButton15' type="button" class="btn btn-primary btn-md" data-dismiss="modal" >{{lang().CANCEL}}</button>
+                        <button id='specificCriteriaFormViewButton16' type="button" class="btn btn-primary btn-md" (click)="createSpcCriteria()" data-dismiss="modal">{{lang().OK}}</button>
                     </div>
                 </div>
             </div>
@@ -1001,7 +1001,7 @@
             <div class="modal-header">
                 <div class = "row">
                     <div class = "col-md-6">
-                        <label > {{vari[0].CUSTOM_DATA_CALCULATION}} </label>
+                        <label > {{lang().CUSTOM_DATA_CALCULATION}} </label>
                     </div>
                     <div class = "col-md-2"></div>
                     <div class = "col-mid-4">
@@ -1009,7 +1009,7 @@
                         <button id='specificCriteriaFormViewButton18' class="btn" title="Delete"  (click)="clickDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         <button id='specificCriteriaFormViewButton19' class="btn" title="Save" [disabled]="!editCustomDataRow" (click)="saveCustomDataChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button id='specificCriteriaFormViewButton20' class="btn" title="Cancel" [disabled]=" !editCustomDataRow" (click)="cancelCustomDataChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                        <button id='specificCriteriaFormViewButton21' type="button" class="btn btn-primary center-block" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button>
+                        <button id='specificCriteriaFormViewButton21' type="button" class="btn btn-primary center-block" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button>
                     </div>
                 </div>
             </div>
@@ -1023,7 +1023,7 @@
                                 [results]="customDataCalcGridData"
                                 [stateGenericName]="customDataCalcGridGenericName"
                                 [gridHelper]="customDataCalcGridHelper"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
@@ -1034,7 +1034,7 @@
     </div>
 </div>
 
-<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-asset-family-find-form [lang]="vari[0]" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
-<tip-part-number-find-form [lang]="vari[0]" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-info-drill-down [lang]='vari[0]'></tip-info-drill-down>
+<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-family-find-form [lang]="lang()" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-info-drill-down [lang]='lang()'></tip-info-drill-down>

@@ -9,14 +9,17 @@ import {
     TcmExcludedLocationCodeRequestDTO
 } from "src/sm_client/app/common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
 import {map} from "rxjs/operators";
+import {signal} from '@angular/core';
 
 export class ImSetupCommonController extends BaseComponentController {
     domain: ImSetupDomain;
+    isFieldReadOnlySignal = signal<boolean>(true);
 
     constructor(name: string, imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService, router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, imSetupDomain, tipSharedService, router);
         this.domain = imSetupDomain;
         this.setAccess();
+        this.updateIsFieldReadOnlySignal();
     }
 
     navToTab(tabName: string) {
@@ -33,6 +36,16 @@ export class ImSetupCommonController extends BaseComponentController {
                     this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
                 )
             );
+    }
+
+    updateIsFieldReadOnlySignal() {
+        const isReadOnly = this.domain.isViewOnly() || !this.domain.recordEdited ||
+            (this.domain.newRecord == false &&
+                (this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) ||
+                    this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit
+                )
+            );
+        this.isFieldReadOnlySignal.set(isReadOnly);
     }
 
     setAccess() {
@@ -93,7 +106,7 @@ export class ImSetupCommonController extends BaseComponentController {
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

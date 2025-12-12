@@ -146,20 +146,20 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.inventoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAILED_RI_COMPLETE_INVENTORY_GRID_CONTAINER;
         this.faiPartTypes = [ {
             "id":   'D',
-            "name": this.vari[0].DETAIL
+            "name": this.lang().DETAIL
         }, {
             "id":   'A',
-            "name": this.vari[0].ASSEMBLY
+            "name": this.lang().ASSEMBLY
         } ];
         this.faiFaiTypes = [ {
             "id":   '',
             "name": ''
         }, {
             "id":   'P',
-            "name": this.vari[0].PARTIAL
+            "name": this.lang().PARTIAL
         }, {
             "id":   'F',
-            "name": this.vari[0].FULL
+            "name": this.lang().FULL
         } ];
         this.acceptingRiTransactPkList = [];
         this.changedNonTraceableOpenQuantity = 0;
@@ -456,7 +456,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (riMemoTextRequestDTO.mtsn != null && riMemoTextRequestDTO.mtsn != 0) {
                     this.receivingInspectionService.getMemoText(riMemoTextRequestDTO).subscribe(data => {
                         if (data.message) {
-                            rej(this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
+                            rej(this.lang()[data.message] ? this.lang()[data.message] : data.message);
                         } else {
                             res(data.text);
                         }
@@ -480,13 +480,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     drilldownApprovedBy() {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.approvedBy, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            element.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.approvedBy, this.lang().APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 
     drilldownInspectedBy() {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            element.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.lang().INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 
@@ -610,7 +610,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         let single = rec.inventoryItemNumber + "," + rec.partNumber + "," + rec.inventoryStatus;
                         acc = acc ? (acc + " : " + single) : single;
                     }, "");
-                    let message = this.vari[0].WARN_DAYS_PAST_MANUFACTURE_EXCEEDED_DATA.replace("%1%", msgInsert);
+                    let message = this.lang().WARN_DAYS_PAST_MANUFACTURE_EXCEEDED_DATA.replace("%1%", msgInsert);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             if (this.domain.modifiedRiIdentRec.riRecord.iitype == 'F' &&
@@ -638,7 +638,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                 this.isInspectionComplete = true;
                                 this.saveRiResult(this);
                             }).catch((err) => {
-                                let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
+                                let warningMessage = this.lang()[err] ? this.lang()[err] : err;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             });
                         }
@@ -866,31 +866,31 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             if (result.wecoResult) {
                                 let rulesViolated = [];
                                 if (result.wecoResult.xbar1OutsideZoneA === 'T' || result.wecoResult.range1OutsideZoneA === 'T') {
-                                    rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
+                                    rulesViolated.push(this.lang().A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
                                 }
                                 if (result.wecoResult.xbar2Of3SuccInZoneA === 'T' || result.wecoResult.range2Of3SuccInZoneA === 'T') {
-                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                                    rulesViolated.push(this.lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
                                 }
                                 if (result.wecoResult.xbar4Of5SuccInZoneB === 'T' || result.wecoResult.range4Of5SuccInZoneB === 'T') {
-                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                                    rulesViolated.push(this.lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
                                 }
                                 if (result.wecoResult.xbar8SuccInZoneC === 'T' || result.wecoResult.range8SuccInZoneC === 'T') {
-                                    rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                                    rulesViolated.push(this.lang().SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
                                 }
                                 if (result.wecoResult.xbar9SuccInZoneC === 'T' || result.wecoResult.range9SuccInZoneC === 'T') {
-                                    rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                                    rulesViolated.push(this.lang().NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
                                 }
                                 if (result.wecoResult.xbar6ConsTrend === 'T' || result.wecoResult.range6ConsTrend === 'T') {
-                                    rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                                    rulesViolated.push(this.lang().SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                                 }
                                 if (result.wecoResult.xbar14ConsAlt === 'T' || result.wecoResult.range14ConsAlt === 'T') {
-                                    rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                                    rulesViolated.push(this.lang().FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
                                 }
                                 if (result.wecoResult.xbar8ConsNotInZoneC === 'T' || result.wecoResult.range8ConsNotInZoneC === 'T') {
-                                    rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
+                                    rulesViolated.push(this.lang().MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
                                 }
                                 if (result.wecoResult.xbar15ConsInZoneC === 'T' || result.wecoResult.range15ConsInZoneC === 'T') {
-                                    rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
+                                    rulesViolated.push(this.lang().MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
                                 }
                                 let rulesViolatedMessage;
                                 if (rulesViolated.length > 0) {
@@ -920,15 +920,15 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                                         }
                                                     }
                                                     if (name) {
-                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER_AND_NAME
+                                                        rulesViolatedMessage = this.lang().SPC_RULE_VIOLATION_WITH_USER_AND_NAME
                                                             .replace('%1%', rulesViolatedText)
                                                             .replace('%2%', this.spcSetup.riEmailRecipient)
                                                             .replace('%3%', name);
                                                     } else {
-                                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.riEmailRecipient);
+                                                        rulesViolatedMessage = this.lang().SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.riEmailRecipient);
                                                     }
                                                 } else {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.riEmailRecipient);
+                                                    rulesViolatedMessage = this.lang().SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.riEmailRecipient);
                                                 }
                                                 this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                                     resolve([]);
@@ -936,7 +936,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                             }
                                         });
                                     } else {
-                                        rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
+                                        rulesViolatedMessage = this.lang().SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
                                         this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                             resolve([]);
                                         });
@@ -1064,13 +1064,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let isValid = true;
         if (!this.riFirstArticle.faiType || this.riFirstArticle.faiType == "") {
             isValid = false;
-            this.messageDialogBoxService.show(this.vari[0].FAITYPE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+            this.messageDialogBoxService.show(this.lang().FAITYPE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 this.doFocus('faiType');
             });
         }
         if ((!this.riFirstArticle.reason || this.riFirstArticle.reason == "")) {
             isValid = false;
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+            this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_REASON_FOR_FULL_PARTIAL_FAI_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                 this.doFocus('faiPartialReason');
             });
         }
@@ -1090,7 +1090,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             } else {
                 if( data.linkedNcCount > 0 ){
                     this.linkedNCExist = true;
-                    this.messageDialogBoxService.show(this.vari[0].FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                    this.messageDialogBoxService.show(this.lang().FAI_NC_ASSOCIATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
                         this.doFocus('faiComplete');
                     });
                 }
@@ -1218,7 +1218,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     getInventoryGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inventoryGridContainer);
         gridConfig.height = 300;
-        gridConfig.columns = this.receivingInspectionService.getRiInventoryGridColumns(this.vari[0]);
+        gridConfig.columns = this.receivingInspectionService.getRiInventoryGridColumns(this.lang());
         return gridConfig;
     }
 
@@ -1229,7 +1229,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     showWarningMessages(message) {
-        message = this.vari[0][message] ? this.vari[0][message] : message;
+        message = this.lang()[message] ? this.lang()[message] : message;
         return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
@@ -1244,8 +1244,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             isJson = false;
         }
         if (message.indexOf("exception") >= 0 || !isJson) {
-            if (this.vari[0][message]) {
-                this.warningMessage = this.vari[0][message];
+            if (this.lang()[message]) {
+                this.warningMessage = this.lang()[message];
             } else {
                 this.warningMessage = message;
             }
@@ -1267,12 +1267,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (valType == 'V' || valType == 'N') {
                     validData = false;
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
+                    str = self.lang()[ekey];
                     dkey = self.domain.displayLabelID[key];
                     if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT" || dkey == undefined) {
                         errorMsg += (str.replace("%1%", key) + '\n');
                     } else {
-                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        errorMsg += (str.replace("%1%", self.lang()[dkey]) + '\n');
                     }
                     if (self.domain.focusId == "") {
                         self.domain.focusId = key;
@@ -1312,11 +1312,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let dkey = this.domain.displayLabelID[key];
 
             this.domain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
+            let createWarningMessage = this.lang()[ekey];
             if (dkey == undefined) {
                 createWarningMessage = createWarningMessage.replace("%1%", key);
             } else {
-                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+                createWarningMessage = createWarningMessage.replace("%1%", this.lang()[dkey]);
             }
 
             this.messageDialogBoxService.show(createWarningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -1477,7 +1477,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
 
             if (this.failedCriteriaListGridData.length === 0) {
-                this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             for (let criterion of this.failedCriteriaListGridData) {
@@ -1516,7 +1516,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     getFailedCriteriaListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.failedCriteriaListGridContainer); //Load default config from Grid Component
         let self = this;
-        gridConfig.columns = self.getFailedCriteriaListGridColumns(self.vari[0]);
+        gridConfig.columns = self.getFailedCriteriaListGridColumns(self.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
@@ -1547,7 +1547,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         };
         // gridConfig.stateStoring = initGridStateStoring(self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName);
         // gridConfig.onToolbarPreparing = (e) => {
-        //     getToolBarConfig(e, self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName, self.gridConfigList, self.vari[0]);
+        //     getToolBarConfig(e, self, self.failedCriteriaListGridContainer, self.failedCriteriaGenericName, self.gridConfigList, self.lang());
         // };
         gridConfig.stateStoring = this.failedCriteriaListGridHelper?.initGridStateStoring();
         gridConfig.toolbar = this.failedCriteriaListGridHelper?.getToolBarConfig(gridConfig.columns);
@@ -1626,13 +1626,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
     adjustQtysForFailedCriteria() {
         if (!this.failedCriteriaQtyInsp && this.failedCriteriaQtyInsp != 0) {
-            this.messageDialogBoxService.show(this.vari[0].QTY_INSP_NOT_SPECIFIED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().QTY_INSP_NOT_SPECIFIED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (!this.failedCriteriaQtyMrb && this.failedCriteriaQtyMrb != 0) {
-            this.messageDialogBoxService.show(this.vari[0].QTY_MRB_NOT_SPECIFIED, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().QTY_MRB_NOT_SPECIFIED, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (this.failedCriteriaQtyInsp > this.domain.riIdentRec.riRecord.lotQty) {
-            this.messageDialogBoxService.show(this.vari[0].QTY_INSP_IS_GREATER_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().QTY_INSP_IS_GREATER_THAN_LOT_QTY, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (this.failedCriteriaQtyMrb > this.failedCriteriaQtyInsp) {
-            this.messageDialogBoxService.show(this.vari[0].QTY_MRB_IS_GREATER_THAN_QTY_INSP, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().QTY_MRB_IS_GREATER_THAN_QTY_INSP, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             // angular.element('#adjustQtysModal').modal('hide');
             hideModal(this.adjustQtysModal.nativeElement);
@@ -1643,7 +1643,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     getInstructionsText(criterion) {
         if (this.domain.riSetup.critInstToNc == 'T') {
             if (this.domain.riSetup.critInstHeaderToNc == 'T') {
-                return "<p>" + this.vari[0].CRIT_INST_HEADER_TO_NC + ": </p>\n\n" + criterion.instructionText;
+                return "<p>" + this.lang().CRIT_INST_HEADER_TO_NC + ": </p>\n\n" + criterion.instructionText;
             } else {
                 return criterion.instructionText;
             }
@@ -1659,7 +1659,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 header = "\n\n";
             }
             if (this.domain.riSetup.critRmrkHeaderToNc == 'T') {
-                header = header + "<p>" + this.vari[0].CRIT_RMRK_HEADER_TO_NC + ": </p>\n\n";
+                header = header + "<p>" + this.lang().CRIT_RMRK_HEADER_TO_NC + ": </p>\n\n";
             }
             return header + criterion.resultText;
         } else {
@@ -1676,24 +1676,24 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             // header for measurement
             var colon = ": ";
             var separator = " | ";
-            text += "<p>" + this.vari[0].CRITERIA_MEASUREMENTS + colon + "</p>\n";
+            text += "<p>" + this.lang().CRITERIA_MEASUREMENTS + colon + "</p>\n";
 
-            text += "<p>" + this.vari[0].CRITERIA_CODE + colon + criterion.critCode + separator +
-                    this.vari[0].CRITERIA_DESC + colon + criterion.critDesc  + separator  +
-                    this.vari[0].MIN + colon + criterion.specMin + separator +
-                    this.vari[0].TARGET + colon + criterion.target + separator +
-                    this.vari[0].MAX_FOR_CRITERIA_COLUMN + colon + criterion.specMax + "</p>\n";
+            text += "<p>" + this.lang().CRITERIA_CODE + colon + criterion.critCode + separator +
+                    this.lang().CRITERIA_DESC + colon + criterion.critDesc  + separator  +
+                    this.lang().MIN + colon + criterion.specMin + separator +
+                    this.lang().TARGET + colon + criterion.target + separator +
+                    this.lang().MAX_FOR_CRITERIA_COLUMN + colon + criterion.specMax + "</p>\n";
 
             var sameCriteriaRows = this.selectedFailedCriteria.filter( c => {
                 return c.critCode === criterion.critCode && c.critSN === criterion.critSN && c.critType === criterion.critType;
             });
 
             sameCriteriaRows.forEach(row => {
-                text += "<p>" + this.vari[0].SN_ + colon +
+                text += "<p>" + this.lang().SN_ + colon +
                         (!row.serialNum || row.serialNum.length == 0 ?
                             "<blank>" : row.serialNum) + separator +
-                        this.vari[0].PIECE + colon + row.piece + separator +
-                        this.vari[0].VARIABLE_SLASH_ACTUAL + colon + row.measure + "</p>\n";
+                        this.lang().PIECE + colon + row.piece + separator +
+                        this.lang().VARIABLE_SLASH_ACTUAL + colon + row.measure + "</p>\n";
             });
 
             return text + "\n";
@@ -2070,7 +2070,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 // angular.element('#warningMessRiIdent').modal('show');
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -2089,7 +2089,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
         if (failedcriteriaCodes.length > 0) {
             isValid = false;
-            let warningMessage = this.vari[0].PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
+            let warningMessage = this.lang().PREVENT_COMPLETION_1916.replace("%1%", failedcriteriaCodes);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
 

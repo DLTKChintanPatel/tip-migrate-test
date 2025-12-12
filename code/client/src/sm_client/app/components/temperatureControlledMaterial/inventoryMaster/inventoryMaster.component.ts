@@ -126,12 +126,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.inventoryMasterListGenericName = GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.copyRecordGeneratorGridContainer = GRID_CONTAINERS_GENERIC_NAMES.COPY_RECORD_GENERATOR_GRID_CONTAINER;
 
-        if (!this.vari) {
-            this.initLanguage();
-        }
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
     }
     ngOnInit(): void {
         super.onInit();
@@ -795,11 +789,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                         this.inventoryMasterService.requalifyInventory(params)
                             .subscribe(data => {
                                 if (data.message === 'INVALID_LOGIN_ID') {
-                                    let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                                    let warningMessage = this.lang().ENTER_VALID_LOGIN_ID;
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                     document.getElementById('#requalifiedByInput').focus();
                                 } else if (data.message === 'ALLOCATED_MATERIAL_NOT_CURED_YES_NO') {
-                                    this.warningMessageYesNoCancel = this.vari[0][data.message];
+                                    this.warningMessageYesNoCancel = this.lang()[data.message];
                                     showModal("#warningMessYesNoCancel");
                                 } else {
                                     this.updateDmWhereUsedList(true);
@@ -873,19 +867,19 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(timeData => {
                 let date = frmtDateToDateWithoutTime(timeData.currentDate);
                 if (!record.requalifiedBy) {
-                    let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                    let warningMessage = this.lang().ENTER_VALID_LOGIN_ID;
                     resolve({ "data": false, warningMessage, "focusElement": '#requalifiedByInput' });
                 } else if (!record.newShelfLifeExpirationDate) {
-                    let warningMessage = this.vari[0].INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
+                    let warningMessage = this.lang().INVALID_NEW_SHELF_LIFE_EXPIRATION_DATE;
                     resolve({ "data": false, warningMessage, "focusElement": '#newShelfLife' });
                 } else if (!record.newShelfLifeWipExpirationDate && record.currentShelfLifeWipExpirationDate) {
-                    let warningMessage = this.vari[0].INVALID_NEW_SHELF_LIFE_WIP_EXPIRATION_DATE;
+                    let warningMessage = this.lang().INVALID_NEW_SHELF_LIFE_WIP_EXPIRATION_DATE;
                     resolve({ "data": false, warningMessage, "focusElement": '#newShelfLifeWip' });
                 } else if (!record.newRemainingRoomMinutes) {
-                    let warningMessage = this.vari[0].INVALID_NEW_REMAINING_MECHANICAL_LIFE_MINUTES;
+                    let warningMessage = this.lang().INVALID_NEW_REMAINING_MECHANICAL_LIFE_MINUTES;
                     resolve({ "data": false, warningMessage, "focusElement": '#newRoomMinutes' });
                 } else if (!record.dateOfRequalification) {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
+                    let warningMessage = this.lang().PLEASE_ENTER_A_DATE_OF_REQUALIFICATION_VALUE;
                     resolve({ "data": false, warningMessage, "focusElement": '#newDateOfRequalification' });
                 } else if (record.newShelfLifeExpirationDate && new Date(record.newShelfLifeExpirationDate) < date) {
                     return this.tipSharedService.messageDialogBoxService.show("SHELF_LIFE_EXPIRATION_DATE_IN_PAST", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -1267,7 +1261,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     getCopyRecordGeneratorGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.copyRecordGeneratorGridContainer);
-        gridConfig.columns = this.inventoryMasterService.getCopyGeneratorGridListGridColumns(this.vari[0]);
+        gridConfig.columns = this.inventoryMasterService.getCopyGeneratorGridListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -1375,7 +1369,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     getInventoryMasterListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.inventoryMasterListGridContainer);
-        gridConfig.columns = this.inventoryMasterListService.getInventoryMasterMassGridColumns(this.vari[0]);
+        gridConfig.columns = this.inventoryMasterListService.getInventoryMasterMassGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -1868,10 +1862,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         firstValueFrom(this.inventoryMasterService.requalifyInventory(requalificationData))
             .then((response) => {
                 if (response && response.message === 'INVALID_LOGIN_ID') {
-                    let warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
+                    let warningMessage = this.lang().ENTER_VALID_LOGIN_ID;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (response && response.message === 'ALLOCATED_MATERIAL_NOT_CURED_YES_NO') {
-                    this.warningMessageYesNoCancel = this.vari[0][response.message];
+                    this.warningMessageYesNoCancel = this.lang()[response.message];
                     // For enhanced modal, show the warning in a different way since we don't have the yes/no modal
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNoCancel, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

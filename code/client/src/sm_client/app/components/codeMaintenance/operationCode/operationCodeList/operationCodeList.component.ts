@@ -36,7 +36,6 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 export class OperationCodeListComponent extends BaseComponentController implements OnInit, OnDestroy {
     operationCodeListService : OperationCodeListService;
     angularDataService : AngularDataService;
-    vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
     navigationService : NavigationService;
@@ -74,8 +73,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.tipSharedService = tipSharedService;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
-        
+
         //this.loadData();
        // this.mapSource = this.getMapsource();
         // this.mapSource = new DevExpress.data.DataSource({
@@ -183,7 +181,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
 
     listGetGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(self.operationCodeListGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.operationCodeListService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.operationCodeListService.getListGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['export'] = {

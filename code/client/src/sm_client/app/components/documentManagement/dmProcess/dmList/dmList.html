@@ -4,7 +4,7 @@
         <div id="QueryParentId">
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
-                [lang]='vari[0]'
+                [lang]='lang()'
                 [quickFindQuery]='domain.qfQuery'
                 (query)="queryDm($event)"
                 (clearQuery)="clearDmQuery()">
@@ -20,7 +20,7 @@
                 [stateGenericName]="dmListGenericName" 
                 [gridHelper]="gridHelper"
                 [currentGridState]="domain.gridStateInfo"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -33,5 +33,5 @@
     [pivotGridConfig]="pivotGridConfig"
     [results]="pivotDataSource"
     [pivotGridHelper]="pivotGridHelper"
-    [lang]="vari[0]">
+    [lang]="lang()">
 </tip-pivot-grid>

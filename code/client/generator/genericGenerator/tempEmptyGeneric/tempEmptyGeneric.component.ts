@@ -19,8 +19,6 @@ export class TempEmptyGeneric extends TempEmptyParentCommonController implements
     domain: TempEmptyParentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
-    vari: any[];
-
     constructor(tempEmptyGenericService: TempEmptyGenericService, angularDataService: AngularDataService, tempEmptyParentDomain: TempEmptyParentDomain,
                 messageDialogBoxService: MessageDialogBoxService, uiRouter: UIRouter, tipSharedService: TipSharedService) {
         super("tempEmptyGeneric", angularDataService, uiRouter, tempEmptyParentDomain, tipSharedService);
@@ -29,7 +27,6 @@ export class TempEmptyGeneric extends TempEmptyParentCommonController implements
         this.domain = tempEmptyParentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.uiRouter = uiRouter;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

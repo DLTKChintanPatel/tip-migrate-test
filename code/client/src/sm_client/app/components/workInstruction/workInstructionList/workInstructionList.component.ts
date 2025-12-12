@@ -68,15 +68,14 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         
         this.routeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.routeListGridContainer, this.routeListGridGenericName,
                                 this.routeListGridComponent.getGridInstance());
-        if ( this.vari ) { 
-            this.woListGridConfig = this.getWoListGridConfig(this);
-            this.routeListGridConfig = this.getRouteListGridConfig(this);
-         } else {   
+        if (isObjectNullOrEmpty(this.lang())) {   
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                 this.vari = this.angularDataService.returnLanguage();
                  this.woListGridConfig = this.getWoListGridConfig(this);
                  this.routeListGridConfig = this.getRouteListGridConfig(this);
              })
+         } else { 
+            this.woListGridConfig = this.getWoListGridConfig(this);
+            this.routeListGridConfig = this.getRouteListGridConfig(this);
          }       
 
         if(!this.domain.woListGridData || (this.domain.woListGridData && this.domain.woListGridData.length == 0) || isObjectNullOrEmpty(this.domain.workInstructions.selectedWo)) {
@@ -90,9 +89,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
     onConstructor(): void {
 
-        if ( !this.vari ) {
-            this.initLanguage( );
-        }
         //this.clickTimer = null;
         this.domain.routeListGridData = [];
         this.routeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_ROUTE_GRID_CONTAINER;
@@ -169,7 +165,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
     getRouteListGridConfig (self): TipGridConfig<RoutingListDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.routeListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = self.getRouteListGridColumns( self.vari[0] );
+        gridConfig.columns = self.getRouteListGridColumns( self.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -220,7 +216,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
     getWoListGridConfig (self): TipGridConfig<WorkOrderQueryResultMod>  {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getWoListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getWoListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -689,7 +685,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                     this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partNumber);
                 } else {
                     // if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
-                    this.warningMessage = this.vari[0].NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                    this.warningMessage = this.lang().NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
                     showModal('#generalWorkInstructionListWarningModal');
                     // }
                 }

@@ -40,7 +40,7 @@ export class LocationToFactoryRelationListComponent extends LocationToFactoryRel
     ngAfterViewInit(): void {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GLocationCodes, DOMAIN_EVENT_TYPES>(this.gridInfo, this.angularDataService, 
             this.domain, this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.locationToFactoryRelationListService.getLocationCodeListGridColumns(this.vari[0]),
+            this.locationToFactoryRelationListService.getLocationCodeListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 }// Missing CommonModule export

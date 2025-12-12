@@ -99,7 +99,6 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.specificInstructionService = specificInstructionService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
 
@@ -123,7 +122,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             this.displayDetail = true;
         }
         if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828) {
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
+            this.warningMessage = this.lang().NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.navigate(['error'], { "data": this.warningMessage });
         }
         this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions');
@@ -448,7 +447,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
             };
         }
-        this.navigate([this.convertStateToRoute(state)], stateParams);
+        this.navigate([state], stateParams);
     }
 
     getStateInfoForOpCodeRedirection() : StateInfoObjectType {
@@ -593,8 +592,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     // getOperationStepsGridConfig() {
     //     var self = this;
     //     let gridConfig = GridComponent.getGridDefaultConfig(this.operationStepsGridContainer); //Load default config from Grid Component
-    //     //When user reload the page then vari is null that's why we are passing empty object to prevent exception
-    //     gridConfig.columns = this.getSplitScreenOpStepsGridColums(this.vari ? this.vari[0] : {});
+    //     //When user reload the page then lang is null that's why we are passing empty object to prevent exception
+    //     gridConfig.columns = this.getSplitScreenOpStepsGridColums(this.lang());
     //     gridConfig.columnAutoWidth = true;
     //     gridConfig.wordWrapEnabled = true;
     //     gridConfig['selection'] = { "mode": 'single' };
@@ -654,7 +653,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     // }
 
     triggerDelete() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSpecificInstruction();

@@ -115,17 +115,12 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.subscribeToEventQueueService(this.parentVm.domain, 'APPROVAL_PARENT_RECORD_CHANGED', () => {
             this.activate();
         });
-        this.subscribeToEventQueueService(this.parentVm.domain, 'LANGUAGE_READY',  () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-        this.subscribeToEventQueueService(this.parentVm.domain, 'UPDATE_LANG',  () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
     }
     ngAfterViewInit(): void {
        this.gaApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gaApprovalsGridComponent.getGridInstance());
-       this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
+       this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.lang());
        this.getEditorConfigForIns();
        this.getEditorConfigForComments();
        this.activate();
@@ -135,7 +130,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     onConstructor(): void {
-        this.vari = this.angularDataService.returnLanguage();
         this.gaApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_CONTAINER;
         this.gaApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_GENERIC_NAME;
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -192,7 +186,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
         } else {
-            this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
+            this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.lang());
             this.gaApprovalsGridData = [];
             this.memoText = null;
             this.commentsAttachSettings.attachmentGrp = 0;
@@ -294,8 +288,8 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     this.gaApprovalsGridData = data.gplanApprList  ? data.gplanApprList : [];
                     // this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
                     this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a: any, b: any) => (a.revision == b.revision) ? (a.asmntOrder - b.asmntOrder) : (b.revision - a.revision));
-                    //When user reload the page then vari is null that's why we are passing empty object to prevent exception
-                    this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
+                    //When user reload the page then lang is null that's why we are passing empty object to prevent exception
+                    this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.lang());
                     let dataGrid = this.gaApprovalsGridComponent.getGridInstance();
                     if (dataGrid) {
                         dataGrid.deselectAll();
@@ -304,13 +298,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
             } );
     }
 
-    getApprovalsGridConfig ( vari ): TipGridConfig<any> {
+    getApprovalsGridConfig ( lang ): TipGridConfig<any> {
         if (!this.planItem) {
             return;
         }
         let gridConfig = GridComponent.getGridDefaultConfig(this.gaApprovalsGridContainer); //Load default config from Grid Component
         let showAssignOrder = this.screenName == "workInstruction" ? true : false;
-        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.planItem, showAssignOrder);
+        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(lang, this.planItem, showAssignOrder);
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
         gridConfig.paging = {
@@ -371,7 +365,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             return;
         }
         if (!this.planApprovalType) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.hasPlanRevisionOrApprovalStatusChanged()) {
@@ -645,7 +639,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             this.nextStatus = status;
                             showModal("#changeApprovalModel");
                         } else {
-                            let message = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                            let message = this.lang().FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
                             this.showWarningMessageAndUnlock(message);
                         }
                     }

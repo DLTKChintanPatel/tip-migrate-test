@@ -82,8 +82,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this.setEditingAccess();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -123,7 +122,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     }
 
     getGridConfig(): TipGridConfig<DmCustomersDTO> {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns = this.relationService.getGridColumns(this.lang());
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmCustomersDTO,
             DmProcessDomain, DmAssociatedCustomerService>(this, gridColumns, this.domain);
 
@@ -317,7 +316,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -377,7 +376,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,7 +12,7 @@ import * as lodash from 'lodash';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
@@ -26,7 +26,8 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
@@ -34,13 +35,11 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    record: any;
-    vari: any[];
     readOnly: boolean;
     segmentRecord: any;
     viewOnly: boolean;
     dataChanged: boolean;
-    
+
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -57,14 +56,13 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
             this.initNew();
         }
     }
+
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
     ngOnInit(): void {
         super.onInit();
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.loadData();
@@ -72,7 +70,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
-            if (!this.segmentRecord.category || this.segmentRecord.category === '') {
+            if (!this.segmentRecord?.category || this.segmentRecord.category === '') {
                 this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_CATEGORY"), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.saveFormData();
@@ -82,6 +80,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
             this.cancelChanges();
         });
+
         this.subscribeToEventQueueService(this.domain, "CREATE_RECORD", () => {
             this.initNew();
         });
@@ -92,7 +91,7 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         if (this.segmentRecord && !isNullOrEmpty(this.segmentRecord.category)) {
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = this.domain.screenIsViewOnly ? true : false;
-            this.viewOnly = (this.segmentRecord.rstatus == 'I' || this.domain.screenIsViewOnly);
+            this.viewOnly = (this.segmentRecord.RStatus == 'I' || this.domain.screenIsViewOnly);
         } else {
             this.domain.deleteDisable = true;
             if (this.domain.isNew) {
@@ -115,17 +114,23 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     initNew() {
-        this.segmentRecord = {};
-        this.segmentRecord.businessUnit = this.userData.businessUnit;
-        this.segmentRecord.RStatus = "A";
-        this.segmentRecord.revisedBy = this.userData.loginId;
-        this.segmentRecord.appliesToCa = 'F';
-        this.segmentRecord.appliesToApq = 'F';
-        this.segmentRecord.appliesToFme = 'F';
-        this.segmentRecord.appliesToRsk = 'F';
-        this.segmentRecord.appliesToCm = 'F';
-        this.segmentRecord.appliesToSfe = 'F';
+        this.segmentRecord = {
+            category: '',
+            categoryDesc: '',
+            businessUnit: this.userData.businessUnit,
+            revisedBy: this.userData.loginId,
+            dateRevised: '',
+            RStatus: "A",
+            appliesToCa: 'F',
+            appliesToApq: 'F',
+            appliesToFme: 'F',
+            appliesToRsk: 'F',
+            appliesToCm: 'F',
+            appliesToSfe: 'F'
+        };
+
         this.setAppliesToCheckBox();
+
         this.domain.isNew = true;
         this.domain.saveDataDisable = false;
         this.setUserAccess();
@@ -138,6 +143,13 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
             this.segmentRecord.dateRevised = dateToFrmtDateDetailedWithoutAmPm(this.segmentRecord.dateRevised);
             this.updateRecord(this.segmentRecord, "A", null);
         }
+    }
+
+    onFormDataChange(property: string, value: any): void {
+        if (this.segmentRecord) {
+            this.segmentRecord[property] = value;
+        }
+        this.dataModified();
     }
 
     dataModified() {
@@ -181,13 +193,11 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     }
 
     cleanup(eventType, transitionInfo?) {
-        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -204,4 +214,3 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
         triStateCheckBoxToggled(event);
     }
 }
-

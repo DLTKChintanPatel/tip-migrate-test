@@ -108,10 +108,10 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         this.activeDirectoryAgentDBMappingGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ACTIVE_DIR_AND_AGENT_DB_FIELD_MAP_GRID_CONTAITER;
         this.updateSendComplete = false;
         this.radioItems = [ {
-                            "text": this.vari[0].ASSIGN,
+                            "text": this.lang().ASSIGN,
                             "id":   'A'
                         }, {
-                            "text": this.vari[0].UNASSIGN,
+                            "text": this.lang().UNASSIGN,
                             "id":   'U'
                         } ],
         this.getActiveRecords();
@@ -225,7 +225,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     getGridAgentWipOperationConfig() {
    
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentWipOperationContainer);
-        gridConfig.columns = this.optionsService.getGridAgentWipOperationColumns(this.vari[0], this);
+        gridConfig.columns = this.optionsService.getGridAgentWipOperationColumns(this.lang(), this);
         gridConfig.height = 200;
 
         gridConfig.editing = {
@@ -403,7 +403,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         this.updateSendComplete = false;
         this.origReceverOutTransactionOption = this.outboundAgentOptionsData.TransactionOption;
         if (this.currentBuRecord.sendOnlyCompletedReceiver == 'F') {
-            let warningMessage = this.getVariMessage('SEND_ONLY_COMPLETED_RECEIVER_WARNING').replace('%1%', this.vari[0].SEND_ONLY_COMPLETED_RECEIVER);
+            let warningMessage = this.getVariMessage('SEND_ONLY_COMPLETED_RECEIVER_WARNING').replace('%1%', this.lang().SEND_ONLY_COMPLETED_RECEIVER);
             
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -431,7 +431,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     getSAPVendorGridConfig() {
     
         let gridConfig = GridComponent.getGridDefaultConfig(this.sapVendorGridContainer);
-        gridConfig.columns = this.optionsService.getSAPVendorGridColumns(this.vari[0], this);
+        gridConfig.columns = this.optionsService.getSAPVendorGridColumns(this.lang(), this);
         gridConfig.height = 200;
        
         gridConfig.editing = {
@@ -467,7 +467,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
     validateSAPVendorOptionPurchasingOrg(params) {
         if (isNullOrEmptyString(params.data.purchasingOrganization)) {
-            params.rule.message = this.vari[0].BLANK_PURCHASING_ORGANIZATION;
+            params.rule.message = this.lang().BLANK_PURCHASING_ORGANIZATION;
             return false;
         }
         return this.validateSAPVendorOptionRow(params);
@@ -475,7 +475,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
     validateSAPVendorOptionCompanyCode(params) {
         if (isNullOrEmptyString(params.data.companyCode)) {
-            params.rule.message = this.vari[0].BLANK_COMPANY_CODE;
+            params.rule.message = this.lang().BLANK_COMPANY_CODE;
             return false;
         }
         return this.validateSAPVendorOptionRow(params);
@@ -496,7 +496,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         }
         if (hasVal && (this.sapVendorOptionAdd
             || (this.sapVendorOptionEdit && dupIndex != -1 && dupIndex != this.sapVendorOptionEditIndex))) {
-            params.rule.message = this.vari[0].DUPLICATE_SAP_VENDOR_OPTION;
+            params.rule.message = this.lang().DUPLICATE_SAP_VENDOR_OPTION;
             return false;
         }
         return true;
@@ -509,7 +509,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
     getActiveDirectoryPersonnelDataBaseMapGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.activeDirectoryAgentDBMappingGridContainer);
-        gridConfig.columns = this.optionsService.getActiveDirectoryPersonnelDBMapGridColumns(this.vari[0], this, !this.screenIsViewOnly);
+        gridConfig.columns = this.optionsService.getActiveDirectoryPersonnelDBMapGridColumns(this.lang(), this, !this.screenIsViewOnly);
         gridConfig.height = 500;
       
         gridConfig.editing = {

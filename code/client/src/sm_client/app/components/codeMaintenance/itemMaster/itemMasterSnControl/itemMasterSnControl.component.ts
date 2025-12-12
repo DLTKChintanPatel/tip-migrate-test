@@ -162,7 +162,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
                 this.itemMasterRecord.endingSerialNumber = "";
                 this.dataChanged();
             } else {
-                this.warningMessage = this.vari[0].ENTER_VALID_PART_FAMILY;
+                this.warningMessage = this.lang().ENTER_VALID_PART_FAMILY;
                 this.showWarningMessage(this.warningMessage);
             }
         }
@@ -192,7 +192,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
             };
             this.itemMasterSnControlService.validatePartNum(params).subscribe(data => {
                 if (!data.isValidPartNumber) {
-                    this.showWarningMessage(this.vari[0].ENTER_VALID_PART_FAMILY);
+                    this.showWarningMessage(this.lang().ENTER_VALID_PART_FAMILY);
                 } else {
                     if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber != this.itemMasterRecord.partFamily)) {
                         if (data.gItemMaster.startingSerialNumber != "") {
@@ -201,7 +201,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
                             this.itemMasterRecord.endingSerialNumber = "";
                             this.itemMasterRecord.patternNumber = data.gItemMaster.patternNumber;
                         } else {
-                            this.showWarningMessage(this.vari[0].ENTER_VALID_PART_FAMILY);
+                            this.showWarningMessage(this.lang().ENTER_VALID_PART_FAMILY);
                         }
                     } else if (this.itemMasterRecord.serialNumberUniqueness == "F" && this.itemMasterRecord.partFamily && (this.itemMasterRecord.partNumber == this.itemMasterRecord.partFamily)) {
                         this.itemMasterRecord.patternNumber = data.gItemMaster.patternNumber;
@@ -232,7 +232,7 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

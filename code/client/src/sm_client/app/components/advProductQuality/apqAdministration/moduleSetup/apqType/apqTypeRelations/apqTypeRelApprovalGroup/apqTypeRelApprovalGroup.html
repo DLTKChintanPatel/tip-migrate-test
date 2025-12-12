@@ -4,25 +4,25 @@
         <div class="col-md-8 col-xs-12">
             <button id='apqTypeRelApprovalGroupButton1' class="btn btn-md btn-sm btn-primary ng-binding"
                 [disabled]="relationIsScreenReadOnly || domain.relationDataEdited"
-                (click)="insertMultipleRelation()">{{vari[0].INSERT_MULTIPLE}}</button>
+                (click)="insertMultipleRelation()">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='apqTypeRelApprovalGroupButton2' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='apqTypeRelApprovalGroupButton2' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited == true || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='apqTypeRelApprovalGroupButton3' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='apqTypeRelApprovalGroupButton3' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited == true  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='apqTypeRelApprovalGroupButton4' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='apqTypeRelApprovalGroupButton4' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='apqTypeRelApprovalGroupButton5' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='apqTypeRelApprovalGroupButton5' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="domain.relationDataEdited == false || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -38,7 +38,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                     {templateName: 'groupIdViewTemplate', template: groupIdViewTemplate},
                     {templateName: 'groupIdEditTemplate', template: groupIdEditTemplate},
@@ -50,8 +50,8 @@
     </div>
 </div>
 
-<tip-location-find-form [lang]="vari[0]" [moduleType]="fromModule" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-reassignee-find-form [lang]="vari[0]" [fromModuleScreen]="fromModule" [approvalOnly]="true"
+<tip-location-find-form [lang]="lang()" [moduleType]="fromModule" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-reassignee-find-form [lang]="lang()" [fromModuleScreen]="fromModule" [approvalOnly]="true"
     [parentScope]="parentScope" (onOkClicked)="approvalGroupFindFormGridClickOK($event)">
 </tip-reassignee-find-form>
 
